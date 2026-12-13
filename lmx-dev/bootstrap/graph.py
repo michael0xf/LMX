@@ -173,7 +173,7 @@ def bound_head_write(program: Program, key):
 
 
 def simple_head_name(stmt: Statement) -> str | None:
-    """A bare head or contiguous @-prefixed word, never a grouped head."""
+    """A bare head, contiguous @ chain or @-prefixed word, never a grouped head."""
     colon = head_colon(stmt.tokens)
     if colon is None or colon == 0:
         return None

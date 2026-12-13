@@ -275,10 +275,12 @@ PhysicalCheck:
             @lmx: graph := Graph\arena_parent_count\create(child 0 3U)
             float: tenth := 0.1
             int: five := 5
-            @byte:
-                real := Records\arena_description_source\write(child float_type @tenth)
-                literal := Records\arena_description_source\write(child decimal_int @five)
-                named := Records\arena_description\intern(child name_type)
+            @byte: real
+            real := Records\arena_description_source\write(child float_type @tenth)
+            @byte: literal
+            literal := Records\arena_description_source\write(child decimal_int @five)
+            @byte: named
+            named := Records\arena_description\intern(child name_type)
             if: graph = 0 || real = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_index_value\put(child graph 2U named) != 0
                 return: 89
             @lmx: token := ExecutionRoots\arena_value\retain(child, (cast: (@byte) graph))

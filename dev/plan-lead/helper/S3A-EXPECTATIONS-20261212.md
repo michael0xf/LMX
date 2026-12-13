@@ -133,6 +133,23 @@ Recorded as out of S3a with no TYPE and no new refusal (the norm names none): a 
 negative or not an integer; a bare baseless rank `[](2):` with no `@` and no base; a literal array of
 sizes (`[]([2 3])Model`).
 
+## The six marker cases of F2: the counted forms with a word
+
+Each stays a Frame declaration (S3a builds no Structure yet): the declaration line prints the head
+as written and the template name, the place stays `<?>`. A square with an expression prints its
+expression list on `list head`; an empty square and a group print nothing. The words are the probe's
+(`n` size_t, `m` int (Rec's field), `a`, `b` int, `arr` `[4]int` — an Array in the role of `sizes`);
+the template names by TYPE-TEMPLATE-STRUCTURE §1. Fields in the written order.
+
+| source | the expected text |
+| --- | --- |
+| `[](n)int: v` — template `[](n0)int`, 1 field `n` | `list code` + `  [](n)int:<[](n0)int>` + `list head` + `list frame [](n)int` + `  v<?>` |
+| `@(n)int: v` — template `@(n0)int`, 1 field `n` | `list code` + `  @(n)int:<@(n0)int>` + `list head` + `list frame @(n)int` + `  v<?>` |
+| `[](n)@(m)int: v` — template `[](n0)@(n1)int`, 2 fields `n`, `m` | `list code` + `  [](n)@(m)int:<[](n0)@(n1)int>` + `list head` + `list frame [](n)@(m)int` + `  v<?>` |
+| `[n]@(a)int: v` — template `[n0]@(n1)int`, 2 fields `n`, `a`; the square prints `n<size_t>` | `list code` + `  [n]@(a)int:<[n0]@(n1)int>` + `list head` + `  n<size_t>` + `list frame [n]@(a)int` + `  v<?>` |
+| `@(a)[](b)int: v` — template `@(n0)[](n1)int`, 2 fields `a`, `b`; both squares empty | `list code` + `  @(a)[](b)int:<@(n0)[](n1)int>` + `list head` + `list frame @(a)[](b)int` + `  v<?>` |
+| `[](arr)int: v` — template `[](n0)int`, 1 field `arr` | `list code` + `  [](arr)int:<[](n0)int>` + `list head` + `list frame [](arr)int` + `  v<?>` |
+
 ## When written and the state of the runs
 
 Written from the reference files of the item-2 tree (`wip/helper-s3a` at

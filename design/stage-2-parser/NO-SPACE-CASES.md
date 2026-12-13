@@ -670,6 +670,8 @@ differently and one of them names no entry here, or a record names an entry that
 `[n0]field` and a separate editable expression field for `k`; the name does not contain the source text of `k`.
 P0 does not select TYPE versus occurrence. The 11 December form with the final atom `]field` is the representation
 implemented and tested in the older tree, not the target; its receipts and the investigation below remain historical.
+The expression is retained even when it is a literal: `[4]char` has P0 NAME `[n0]char` and an expression field `4`;
+`[]char` has no count field. Builder may subsequently fold a ready count.
 The source adjacency and the admissible space after `\` do not change. See the
 [template design](../stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-rule) and
 [parser work item](../../work_plan.md#parser-apart-from-language-20261208).

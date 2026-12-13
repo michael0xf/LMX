@@ -260,13 +260,26 @@ OVERRIDE = {
         '    atom "voidarray"\n'
         '  frame head="[5]@" body=structure fields=1\n'
         '    atom "voidarray"\n'
-        '  frame head="[](2)@(3)" body=structure fields=1\n'
+        '  frame head="[][]@@@" body=structure fields=1\n'
         '    atom "arr"\n'
         '  frame head="[][]@@@" body=structure fields=1\n'
         '    atom "alias"\n'
         '  frame head="p" body=structure fields=1\n'
         '    frame head="@" body=structure fields=1\n'
         '      atom "name"\n',
+    # P1 and P3: the placed declarations print the TYPE the builder knows, not the
+    # written head (F1 the literal counted form is a TYPE by value; the ruling of
+    # 12 December 21:06 a placed declaration keeps the TYPE and the name; K51 item 6)
+    "tests/parser/current/prefix_type_literal_count_named.lmx":
+        'structure fields=2\n'
+        '  frame head="@@int" body=structure fields=1\n'
+        '    atom "ptr"\n'
+        '  frame head="[][]int" body=structure fields=1\n'
+        '    atom "matrix"\n',
+    "tests/parser/current/spacing5_at_5.lmx":
+        'structure fields=1\n'
+        '  frame head="@@int" body=structure fields=1\n'
+        '    atom "p"\n',
     # r: S\[5]name - the occurrence name glued to the closer is the terminal ]name of the
     # square (grammar, square-occurrence-graph)
     "tests/parser/current/prefix_type_and_index_roles.lmx":

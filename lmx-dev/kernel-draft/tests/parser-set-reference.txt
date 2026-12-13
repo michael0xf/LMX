@@ -2554,11 +2554,11 @@ tests/parser/current/prefix_type_pointer_lowering.lmxstructure fields=3
 tests/parser/current/prefix_type_literal_count_heads.lmxstructure fields=2
   frame head="@(2)int" body=structure fields=0
   frame head="[](2)int" body=structure fields=0
-== 288 56 147 0 0 0 0 0 0
+== 288 56 144 0 0 0 0 0 0
 tests/parser/current/prefix_type_literal_count_named.lmxstructure fields=2
-  frame head="@(2)int" body=structure fields=1
+  frame head="@@int" body=structure fields=1
     atom "ptr"
-  frame head="[](2)int" body=structure fields=1
+  frame head="[][]int" body=structure fields=1
     atom "matrix"
 == 289 49 355 0 0 0 0 0 0
 tests/parser/current/prefix_type_pointer_cast.lmxstructure fields=3
@@ -2609,7 +2609,7 @@ tests/parser/current/prefix_type_literal_count_operands.lmxstructure fields=2
     structure fields=1
       atom "2"
     atom "int"
-== 293 53 846 0 0 0 0 0 0
+== 293 53 844 0 0 0 0 0 0
 tests/parser/current/prefix_type_reference_arrays.lmxstructure fields=9
   frame head="u" body=structure fields=1
     Square structure fields=1
@@ -2633,7 +2633,7 @@ tests/parser/current/prefix_type_reference_arrays.lmxstructure fields=9
     atom "voidarray"
   frame head="[5]@" body=structure fields=1
     atom "voidarray"
-  frame head="[](2)@(3)" body=structure fields=1
+  frame head="[][]@@@" body=structure fields=1
     atom "arr"
   frame head="[][]@@@" body=structure fields=1
     atom "alias"
@@ -6323,9 +6323,9 @@ tests/parser/current/spacing5_at_3.lmxstructure fields=1
 tests/parser/current/spacing5_at_4.lmxstructure fields=1
   frame head="x" body=structure fields=1
     atom "x@y"
-== 766 38 79 0 0 0 0 0 0
+== 766 38 77 0 0 0 0 0 0
 tests/parser/current/spacing5_at_5.lmxstructure fields=1
-  frame head="@(2)int" body=structure fields=1
+  frame head="@@int" body=structure fields=1
     atom "p"
 == 767 38 78 0 0 0 0 0 0
 tests/parser/current/spacing5_at_6.lmxstructure fields=1

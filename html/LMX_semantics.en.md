@@ -2607,7 +2607,7 @@ Declaration actuals preserve their complete Structure and ordinary namespace sub
 
 Adapter autofill uses the current call’s permitted context. Own inputs remain own places, while a transparent binding to a caller place preserves immediate writes and the source’s `context` permission. A refused write concerns the place already selected; it does not change the source selection.
 
-An empty partial identical to F uses F as its reference behavior and may reduce to F when its interface permits. Other wrappers specify their real binding point. They cannot pretend an A→B→C chain is a direct A→C call when B created no transparent link and ordinary fallback gives C its own value. Captures obey existing lifetime rules; hidden copying cannot repair an ended activation. No static gathering of every descendant's requirements or global environment snapshot is introduced.
+An empty partial identical to F uses F as its reference behavior and may reduce to F when its interface permits. Other wrappers specify their real binding point. They cannot pretend an A→B→C chain is a direct A→C call when B created no transparent link and ordinary fallback gives C its own value. Captures obey existing lifetime rules; hidden copying cannot repair an ended activation. Collecting requirements in advance is subject to the [general optimization rule](#binding-fallback). The adapter keeps no global environment snapshot.
 
 A factory supplied only types has no original F from which to inherit defaults or names. Its declarations specify `required` for an obligatory argument and `context` for caller lookup. Each permission must be explicit.
 
@@ -3494,6 +3494,8 @@ For a dynamically enabled external name, the nearest available current caller pl
 Lexical fallback first preserves an applicable active outer DATA owner and its established place. Where no active owner supplies the place, the activation retains its own value or computed description from the ordinary source. A bare assignment changes that working place. A retained reference continues to address the same target; it does not deep-copy the target.
 
 In a chain `A → B → C`, B needs no forwarding declaration for a name it does not consume. C can use the available caller context according to C's receiving declaration. If B has consumed the name, its actual place matters: B may own a copy, or may already transparently refer to A's place. A later binding preserves that ownership. Writing B's own copy changes B; writing an admitted alias of A changes A.
+
+Ordinary binding works without a static transitive closure of free-name requirements. The translator may collect those requirements in advance solely to optimize a particular region if it proves that no other calls are possible there. The optimization preserves the selected places, the order of effects and the point of diagnosis. Without that proof, ordinary binding applies.
 
 The selected binding remains stable within its scope. Replacing the source graph field later does not silently select a new binding. Selecting a computed description does not execute it eagerly. The interpreter reaches declarations and branches in execution order; a missing source fails when its use is reached. Native bridges preserve the same program caller and do not introduce service-local variables as a new language context.
 

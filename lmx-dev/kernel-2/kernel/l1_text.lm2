@@ -1,0 +1,302 @@
+# The writer of the L1 text for phase P2 of stage 3: the C reserved words a printed identifier avoids, a growing buffer of one job,
+# the identifier and the C99 string writers, and the C spelling of a system TYPE (ctype, the one spelling path of the header).
+# The receivers sys\c (include and layout) are in kernel/l1_receivers.lm2. The former writer (l1_backend_text, groups TXT-TEST,
+# TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a text with its count, and a string is its value, written as a C99
+# string. A diagnostic is a path and a message; its line and column come from the bytes.
+L1Text:
+    words:
+        equals:
+            @char: bytes
+            size_t: count
+            @char: word
+            return: int
+            text:
+                size_t: n := Memory\text\measure(word)
+                return: count = n && Memory\left_right_count\compare(bytes word count) = 0
+        ---
+        # the C reserved words (C99): a printed identifier that is one of them must not be written, so it is refused
+        reserved:
+            @char: bytes
+            size_t: count
+            return: int
+            name:
+                []@char: names := ["auto" "break" "case" "char" "const" "continue" "default" "do" "double" "else" "enum" "extern" "float" "for" "goto" "if" "inline" "int" "long" "register" "restrict" "return" "short" "signed" "sizeof" "static" "struct" "switch" "typedef" "union" "unsigned" "void" "volatile" "while" "_Bool" "_Complex" "_Imaginary"]
+                size_t: i := 0U
+                while: i < length(names)
+                    if: L1Text\words\equals\text(bytes count names[i]) != 0
+                        return: 1
+                    i := i + 1U
+                return: 0
+        ---
+    ---
+    # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec
+    # is struct timespec and c.dirent is struct dirent; bootstrap README, native TLS and platform TYPEs)
+    struct_tag:
+        @char: text
+        size_t: count
+        return: int
+        is:
+            return: L1Text\words\equals\text(text count "timespec") != 0 || L1Text\words\equals\text(text count "dirent") != 0
+    ---
+    # The C spelling of a system TYPE by its name, the receiver of the C names: the C99 spellings of the former primitive table
+    # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
+    # are the spellings of their TYPEs. The record lmx of the layout is spelled Lmx, the C struct the runtime declares (runtime.py:
+    # struct Lmx); a text that is no system name gives 0.
+    ctype:
+        @char: name
+        size_t: count
+        return: @char
+        of:
+            []@char:
+                lmx_names := ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
+                c_names := ["void" "_Bool" "char" "signed char" "unsigned char" "short" "unsigned short" "int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long" "float" "double" "long double" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "unsigned char" "signed char" "ptrdiff_t" "Lmx"]
+            size_t: i := 0U
+            while: i < length(lmx_names)
+                if: L1Text\words\equals\text(name count lmx_names[i]) != 0
+                    return: c_names[i]
+                i := i + 1U
+            return: 0
+    ---
+    # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII
+    # letters without regard to case, as the former writer read them), the comparison of two texts where a backslash is
+    # a slash, and the normalisation of a path under its unit root (., .. and the separators). A refused path gives its
+    # reason as a text; 0 is returned for an accepted one.
+    paths:
+        is_bare:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size = 0U || text[0] = 0 || text[0] = '/' || text[0] = '\\'
+                    return: 0
+                if: size > 1U && text[1] = ':'
+                    return: 0
+                size_t: i := 0U
+                while: i < size
+                    if: text[i] = '/' || text[i] = '\\'
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        is_lm1:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size < 4U
+                    return: 0
+                if: text[size - 4U] != '.' || (text[size - 3U] != 'l' && text[size - 3U] != 'L') || (text[size - 2U] != 'm' && text[size - 2U] != 'M') || text[size - 1U] != '1'
+                    return: 0
+                return: 1
+        ---
+        is_h_lm1:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size < 6U || L1Text\paths\is_lm1\test(text size) = 0
+                    return: 0
+                if: text[size - 6U] != '.' || (text[size - 5U] != 'h' && text[size - 5U] != 'H') || text[size - 4U] != '.'
+                    return: 0
+                return: 1
+        ---
+        ieq_prefix:
+            @char: a b
+            size_t: n
+            return: int
+            test:
+                size_t: i := 0U
+                while: i < n
+                    int: ca := (cast: (int) a[i]), cb := (cast: (int) b[i])
+                    if: ca >= 65 && ca <= 90
+                        ca := ca + 32
+                    if: cb >= 65 && cb <= 90
+                        cb := cb + 32
+                    if: ca = 92
+                        ca := 47
+                    if: cb = 92
+                        cb := 47
+                    if: ca != cb
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        norm:
+            @char: dst
+            size_t: cap
+            @char: src
+            size_t: size
+            return: @char
+            walk:
+                size_t:
+                    i := 0U
+                    o := 0U
+                    start := 0U
+                    seg := 0U
+                if: dst = 0 || cap < 2U || src = 0
+                    return: "invalid path"
+                while: i < size
+                    while: i < size && (src[i] = '/' || src[i] = '\\')
+                        i := i + 1U
+                    if: i = size
+                        break
+                    start := i
+                    while: i < size && src[i] != '/' && src[i] != '\\'
+                        i := i + 1U
+                    seg := i - start
+                    if: seg = 1U && src[start] = '.'
+                        continue
+                    if: seg = 2U && src[start] = '.' && src[start + 1U] = '.'
+                        if: o = 0U || (o = 2U && dst[1] = ':')
+                            return: "source outside the unit root"
+                        while: o > 0U && dst[o - 1U] != '/'
+                            o := o - 1U
+                        if: o > 0U
+                            o := o - 1U
+                        continue
+                    if: o != 0U
+                        if: o + 1U >= cap
+                            return: "path too long"
+                        dst[o] := '/'
+                        o := o + 1U
+                    if: seg >= cap - o
+                        return: "path too long"
+                    Memory\destination_source_count\copy(dst + o src + start seg)
+                    o := o + seg
+                dst[o] := 0
+                if: o = 0U
+                    return: "source outside the unit root"
+                return: 0
+        ---
+    ---
+    # One job: the actuals of a job are named (data := ..., count := ...) and fill this group's DATA, so the buffer out stays
+    # active for its writers. The buffer is begun empty by begin, grown by grow, and returned as out when the job ends.
+    sink:
+        @char: data
+        size_t: count
+        @char: out := 0
+        size_t: used := 0U, room := 0U
+        return: @char
+        begin:
+            used := 0U
+            room := 256U
+            out := (cast: (@char) Memory\count_size\allocate(room 1U))
+            if: out = 0
+                return: 0
+            out[0] := 0
+            return: out
+        ---
+        grow:
+            size_t: extra
+            return: int
+            ensure:
+                if: used + extra + 1U <= room
+                    return: 0
+                size_t: wider := (used + extra + 1U) * 2U
+                @char: grown := (cast: (@char) Memory\count_size\allocate(wider 1U))
+                if: grown = 0
+                    return: 1
+                Memory\destination_source_count\copy(grown out used)
+                Memory\address\free(out)
+                out := grown
+                room := wider
+                return: 0
+        ---
+        bytes:
+            @char: text
+            size_t: size
+            return: int
+            add:
+                if: grow\ensure(size) != 0
+                    return: 1
+                if: size != 0U
+                    Memory\destination_source_count\copy(out + used text size)
+                used := used + size
+                out[used] := 0
+                return: 0
+        ---
+        char_add:
+            char: value
+            return: int
+            add:
+                if: grow\ensure(1U) != 0
+                    return: 1
+                out[used] := value
+                used := used + 1U
+                out[used] := 0
+                return: 0
+        ---
+        text:
+            @char: word
+            return: int
+            add:
+                return: bytes\add(word Memory\text\measure(word))
+        ---
+        # the identifier as written: a name in backquotes is written without them; a reserved name is refused
+        ident:
+            @char: name
+            size_t: size
+            return: int
+            write:
+                if: L1Text\words\reserved\name(name size) != 0
+                    return: 1
+                size_t: start := 0U, n := size
+                if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
+                    start := 1U
+                    n := n - 2U
+                return: bytes\add(name + start n)
+        ---
+        # a C99 string literal body of the value: quote, question mark and backslash are escaped, LF and CR are written
+        # as two-character escapes, and every other byte outside 32..126 as a backslash and three octal digits
+        c99:
+            @char: value
+            size_t: size
+            return: int
+            write:
+                size_t: i := 0U
+                while: i < size
+                    size_t: b := (cast: (size_t) (cast: (uchar) value[i]))
+                    if: b = 34U
+                        if: text\add("\\\"") != 0
+                            return: 1
+                    else:
+                        if: b = 63U
+                            if: text\add("\\?") != 0
+                                return: 1
+                        else:
+                            if: b = 92U
+                                if: text\add("\\\\") != 0
+                                    return: 1
+                            else:
+                                if: b = 10U
+                                    if: text\add("\\n") != 0
+                                        return: 1
+                                else:
+                                    if: b = 13U
+                                        if: text\add("\\r") != 0
+                                            return: 1
+                                    else:
+                                        if: b < 32U || b > 126U
+                                            if: char_add\add('\\') != 0 || char_add\add((cast: (char) (48U + b / 64U))) != 0 || char_add\add((cast: (char) (48U + (b / 8U) % 8U))) != 0 || char_add\add((cast: (char) (48U + b % 8U))) != 0
+                                                return: 1
+                                        else:
+                                            if: char_add\add(value[i]) != 0
+                                                return: 1
+                    i := i + 1U
+                return: 0
+        ---
+        # the whole text of one identifier job (0 when the name is refused or the buffer cannot be made)
+        ident_job:
+            if: begin() = 0
+                return: 0
+            if: ident\write(data count) != 0
+                return: 0
+            return: out
+        # the whole text of one C99 string job
+        c99_job:
+            if: begin() = 0
+                return: 0
+            if: c99\write(data count) != 0
+                return: 0
+            return: out
+    ---

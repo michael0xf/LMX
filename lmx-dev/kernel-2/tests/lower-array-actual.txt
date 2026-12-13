@@ -1,0 +1,37 @@
+ArrayValue:
+    []int: values
+    return: int
+    change:
+        values[0] := 42
+        return: values[0]
+ArrayPointer:
+    @[]int: values
+    return: int
+    change:
+        values[0] := 73
+        return: values[0]
+ArrayActual:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 10
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 11
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 3600000U)
+        if: thread = 0
+            return: 12
+        Thread\item\make_current(thread)
+        []int: original [17 23]
+        int: value_result ArrayValue\change(original)
+        int: status 0
+        if: value_result != 42 || original[0] != 17
+            status := 1
+        int: pointer_result ArrayPointer\change(@original)
+        if: pointer_result != 73 || original[0] != 73
+            status := 2
+        Thread\item\make_current(0)
+        if: ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 13
+        return: status

@@ -1,0 +1,10 @@
+include: "<stddef.h>"
+
+# The gate of Expression on the draft itself (design/stage-3-translator/P4-EXPRESSIONS.md): the check of Binding on the call tree of
+# the draft (tests/binding_draft.lm2), with the lists of each method grouped into expressions after its words are bound. Every
+# grouping must succeed: the refusals are printed, with the module and the name of the method, and the check fails while one stands.
+# The number of the methods grouped is printed for each target.
+ExpressionDraftCheck:
+    return: int
+    run:
+        return: BindingDraftCheck\grouped_to_int\check(1)

@@ -2176,7 +2176,9 @@ Before a typed value is used, a computed requirement is resolved from the declar
 
 The contextual source priority is the nearest available current caller place, then available inherited caller context, then the callee's lexical source. Source `context` is not required for reading or filling; it permits direct contextual writes to that source place. The current receiving declaration decides whether lookup is enabled; missing write permission does not alter source priority. A consuming intermediate method may have formed an own working value or a transparent binding under its own declarations; a later contextual consumer receives the source actually available there. An intermediate method which does not consume the name creates no dummy local and needs neither a `context` declaration nor a transitive list of descendants' requirements.
 
-The selected binding is retained within its ordinary scope; a later replacement of a source field does not silently reselect it. Selecting a stored computed description does not eagerly execute its RHS. The interpreter does not pre-walk future declarations or unreachable branches; a missing source fails at reached use. Known native calls preserve the same source and place contracts through their ordinary hidden transport. No static transitive closure of free-name requirements, second executable graph, environment snapshot, or new initialization pass is introduced.
+The selected binding is retained within its ordinary scope; a later replacement of a source field does not silently reselect it. Selecting a stored computed description does not eagerly execute its RHS. The interpreter does not pre-walk future declarations or unreachable branches; a missing source fails at reached use. Known native calls preserve the same source and place contracts through their ordinary hidden transport. Binding requires no second executable graph, environment snapshot or new initialization pass.
+
+Ordinary binding works without a static transitive closure of free-name requirements. The translator may collect those requirements in advance solely to optimize a particular region if it proves that no other calls are possible there. The optimization preserves the selected places, the order of effects and the point of diagnosis. Without that proof, ordinary binding applies.
 
 Explicit `node\int\x`, `reference\int\x` and indexing select their ordinary graph/target places. `independent` cuts an external lexical parent as before; it does not implicitly add or remove receiving `context` declarations. `import` and `copy` preserve the original `parent` of the branches. `merge` rebuilds the tree and parent links. All three preserve declaration modifiers. The transparent caller place cannot be replaced by a copy with copy-out, and a fallback working value cannot be optimized into an alias: their writes have different targets. Address-taking extends no lifetime.
 
@@ -4330,9 +4332,7 @@ no transparent link, the ordinary fallback of C may give its own copy rather tha
 the place of A, and such a chain is not passed off as identical to a direct call. Receiving `context` permission is not invented, and the lifetime is not extended by the mere presence of
 a reference: if a deferred description depends on an ended activation, the existing
 rules of admissibility and capture apply, and a dangling pointer is not masked by
-hidden deep copying of an arbitrary graph. The requirements of all possible
-descendants are not collected statically, and no global snapshot of the environment
-is created.
+hidden deep copying of an arbitrary graph. The adapter keeps no global environment snapshot. Collecting requirements in advance is subject to the [general optimization rule](#binding-fallback).
 
 For a constructor that is given only types and has no original F, defaults and the
 origin of names are not invented: its own inputs are built by ordinary declarations

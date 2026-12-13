@@ -100,10 +100,10 @@ over: the code that worked through it is carried onto the mechanism that replace
 <a id="source-tree"></a>
 ### 0.3 The source tree
 
-The author's subsequent draft order reserves `src/` for the checked self-build sources. The current draft
-is developed and checked in `lmx-dev/kernel-draft/`; its accepted closure moves into `src/` after review.
-This is one draft, not a second implementation beside an accepted source tree. The scope, evidence and
-remaining work are in its [handoff](../../lmx-dev/kernel-draft/HANDOFF.md).
+The author reserves `src/` for the checked self-build sources. Develop and check
+[kernel 2.0](../../lmx-dev/kernel-2/README.md) in `lmx-dev/kernel-2/` under the
+[approved design](../../lmx-dev/redesign/finally/README.md). Only the accepted closure moves into `src/`.
+The [previous draft](../../lmx-dev/kernel-draft/HANDOFF.md) keeps its own evidence.
 
 ```text
 src/                    the source of the working self-build; the only input of a build
@@ -114,7 +114,8 @@ lmx-dev/                the working directory of the new line
     <step>/<agent>/     working files of a step: probes, inventories, reports
     gate/               the form gate of §0.7
     bootstrap/          the temporary first translator; removed after the first build
-    kernel-draft/       the current LMX draft and its checks, before acceptance into src/
+    kernel-2/           working LMX sources and checks before acceptance into src/
+    kernel-draft/       previous draft and evidence
 build/                  disposable build output, ignored at the repository root
 seed/                   the tracked C snapshot that starts a self-build on a clean clone
 ```
@@ -227,7 +228,7 @@ The tool reads the recipe; it does not carry texts of headers or of generated co
 | 2 | Generation 1 | The first kernel built by the new kernel. |
 | 3 | Generation 2 | The proof of the fixed point. |
 
-The accepted self-build closure is in `src/`; its current unaccepted draft remains in `lmx-dev/kernel-draft/`.
+The working closure lives in `lmx-dev/kernel-2/` until its self-build sources qualify for `src/`.
 The temporary bootstrap and development service stand outside that closure. The bootstrap translates only the
 forms that the first build uses, and it is never an input of generations 2 and 3. "Throwaway" names how long
 generation 1 is used; it allows no other semantics in it. The tools of the former line cannot produce

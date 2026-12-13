@@ -38,7 +38,7 @@ document does not report such a run.
 
 The kernel is written from scratch; its checked self-build sources belong in `src/`
 ([architecture](CORE.md#kernel-from-scratch)). By the subsequent draft order, current work is in
-[`lmx-dev/kernel-draft/`](../../lmx-dev/kernel-draft/README.md) until its closure is accepted. Its code is not
+[`lmx-dev/kernel-2/`](../../lmx-dev/kernel-2/README.md) until its closure is accepted. Its code is not
 typed in anew from nothing and is not copied from the former kernel. All the code of the former kernel is carried
 over, and while a section is carried it is rewritten by the rules of this section, so that the current semantics
 holds in it at once. The rules are the same for every section of code. A case that fits no rule is a question

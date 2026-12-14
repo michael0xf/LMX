@@ -1672,7 +1672,7 @@ This placement explains two useful arrangements:
 - A handler before a call continues into the following region, so that call can be reached again as a new activation.
 - A handler after a call continues beyond itself.
 
-The region extends to the next `catch` at the same block level or to the block's end. A block's handler covers calls in its nested statement bodies, such as `if`, loops, and anonymous blocks; it may be written after the call. Sibling blocks retain their own landing points. Two same-named handlers cannot compete at one block level, even in separate catch containers, while separate nested blocks may each have that name.
+The region extends to the next `catch` at the same block level or to the block's end. A block's handler covers calls in its nested statement bodies, such as `if`, loops, and anonymous blocks; it may be written after the call. Sibling blocks retain their own landing points. Automatic delivery has one handler for a given name at a block level, including across separate catch containers. Separate nested blocks may each have a handler with that name. An explicit path uses the [ordinary occurrence rules](#graph-field-occurrences).
 
 During failure delivery, throwing the same name again from the selected handler proceeds to the enclosing calling context instead of re-entering that handler. An explicitly called handler follows the normal failure rules of its own call. Unhandled declared failures propagate through matching `throws` contracts.
 

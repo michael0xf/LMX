@@ -1080,7 +1080,7 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 ### 6.1 Path steps
 
-A path selects successive fields inside a structure. Backslashes separate its steps. For example, `struct\struct2\field` first selects `struct2` within `struct`, then `field` within the selected structure. A step can be a name, a square region, or a square region followed by a name:
+A path selects successive fields inside a structure. Backslashes separate its steps. For example, `struct\struct2\field` first selects `struct2` within `struct`, then `field` within the selected structure. A step can be a name, a square index region, or a name immediately preceded by an occurrence prefix in parentheses:
 
 ```lmx
 result\harvest
@@ -1114,7 +1114,7 @@ Record\(0)int\x
 Record\(2)int\x
 ```
 
-The name `int` occurs three times in `Record`. The step `[0]int` selects the first occurrence and `[2]int` selects the third. The following step `x` selects a field in each. The results are 10 and 30.
+The name `int` occurs three times in `Record`. The step `(0)int` selects the first occurrence and `(2)int` selects the third. The following step `x` selects a field in each. The results are 10 and 30.
 
 The step `T` in `math\T\id()` is a literal name. In `math\choose(T)\id()` the expression `choose(T)` selects a branch by complete type. Writing `choose(T)(args)` adds a call of the selected branch.
 

@@ -12,7 +12,9 @@ python3 -B tools/lmx_dev/entry.py status
 python3 -B tools/lmx_dev/entry.py serve
 ```
 
-`mcp-config` выдаёт JSON с абсолютными путями текущего Python и checkout. Его можно использовать в клиенте из любого рабочего каталога. Репозиторный [mcp.json](mcp.json) показывает относительный запуск из корня. Launchers `start.sh`/`start.bat` сами находят корень; `LMX_DEV_PYTHON` выбирает Python явно.
+Репозиторный [mcp.json](mcp.json) запускает `sh tools/lmx_dev/start.sh` из корня репозитория. В Windows нужен `sh.exe` из Git for Windows в `PATH`. Скрипт использует `LMX_DEV_PYTHON`, если он задан, затем ищет Python своей платформы в `.venv/lmx-dev`. Если окружение отсутствует, он запускает `python` в Windows и `python3` в Linux.
+
+Для клиента без `sh` или с другим рабочим каталогом команда `mcp-config` выдаёт JSON с абсолютными путями. В Windows выполните `python -B tools/lmx_dev/entry.py mcp-config`. Для прямого запуска сервера в Windows также доступен `tools\lmx_dev\start.bat`.
 
 Для правил, синтаксиса и stdio не нужно устанавливать сторонние Python-библиотеки. Windows job management прежнего native-конвейера может использовать `pywin32`; это отдельная платформенная зависимость. `server.py` с FastMCP сохранён как необязательный совместимый вход и не импортируется штатным `serve`.
 

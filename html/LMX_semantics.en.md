@@ -831,6 +831,8 @@ A declaration introduces a name; a use does not. DATA declarations become visibl
 
 Distinct same-name declarations retain separate places in DATA and CODE. A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable. A nested declaration can shadow an outer one. Executing one original declaration again is ordinary repeated execution.
 
+With DATA `int: a / int: b`, CODE `int: fresh := 5` declares a new head with field fresh. With DATA `int: x := 3`, reaching CODE `int: x := touch()` creates a second place at the same frame level. After the declaration, `(0)x` and `(1)x` identify separate places. `return: int` describes the shared TYPE of two int heads. The path `S\(i)int\x` selects the physical head occurrence.
+
 A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
 
 <a id="reference-atoms"></a>

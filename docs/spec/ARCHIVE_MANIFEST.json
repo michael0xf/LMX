@@ -67,8 +67,8 @@
     },
     {
       "path": "CORE.md",
-      "bytes": 76229,
-      "sha256": "30f540aa2754e1ea2317ddaabbd174384b1332b9a3e2ed885b451f218749bb69"
+      "bytes": 76523,
+      "sha256": "7e32eb0313b2ca33b52d58f0f975313ef6b4b6b1a28d3a350c9930515f5d49dd"
     },
     {
       "path": "CORE_FUNCTIONS.md",
@@ -92,8 +92,8 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 47970,
-      "sha256": "4e2b7686769212af9f4ee0beda6559645c4ecd01aad028bf5c9651ccf6d10553"
+      "bytes": 48586,
+      "sha256": "b4c4b4be7932972150e8c5aef9b60b297ad3c63b6510f6cf771c1440b7446b71"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
@@ -147,8 +147,8 @@
     },
     {
       "path": "L2_L3_CODING_INSTRUCTION.md",
-      "bytes": 84359,
-      "sha256": "94979c6a6d736349a241d69af4435ade35b752397045b0ba5537b158ebdd06cb"
+      "bytes": 84612,
+      "sha256": "a65454556bb0d4e2417ae8989094efd23a0794980e24afde3e8bf74bbf17a330"
     },
     {
       "path": "L2_spec_en.md",

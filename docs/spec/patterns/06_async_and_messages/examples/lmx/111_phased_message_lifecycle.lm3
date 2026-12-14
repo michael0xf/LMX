@@ -1,4 +1,4 @@
-# OCC target is unverified; child occurrence indices retain the historical square form.
+# OCC occurrence selection requires new P0 support; not yet validated.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
@@ -56,22 +56,22 @@ PhasedChildMessage:
     i64: generation := 1
     int: phase := 0
     work:
-        if: node\[3]int\phase != 0
+        if: node\(2)int\phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: node\[3]int\phase != 0 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 0 || epoch != node\(1)i64\generation
             return
-        node\[3]int\phase := 1
-        native\beginFlush(node\[1]i64\generation selfAddress)
+        node\(2)int\phase := 1
+        native\beginFlush(node\(1)i64\generation selfAddress)
     flushed:
-        if: node\[3]int\phase != 1 || epoch != node\[1]i64\generation
+        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation
             return
         native\releaseCompleted()
-        node\[3]int\phase := 2
+        node\(2)int\phase := 2
         post:
             ask:
-                parentAddress\drained(childId := node\[2]int\childId, epoch := node\[1]i64\generation, ok := ok)
+                parentAddress\drained(childId := node\(1)int\childId, epoch := node\(1)i64\generation, ok := ok)
     query:
-        events\childStatus(node\[2]int\childId node\[3]int\phase)
+        events\childStatus(node\(1)int\childId node\(2)int\phase)

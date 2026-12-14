@@ -10,12 +10,12 @@ After `become(1)` the jobs produce **4** and **6** in order. If the handler stop
 
 ## LMX
 
-**Status:** Historical occurrence selection: owner and indices await ASTRA-OCC-1213 review. This LMX example is not validated for the new P0.
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
 
 Phases 0, 1 and 2 mean paused, running and stopped. A ring buffer stores job IDs and values. `head` identifies the first job and `count` tracks the queue length. `pump` removes a job before acting on it and posts a message to itself for the next step. An extra call cannot repeat a completed job.
 
 ```lmx
-# Historical square occurrence selection; owner and occurrence indices await review.
+# OCC occurrence selection requires new P0 support; not yet validated.
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId value mode
@@ -28,56 +28,56 @@ SelectiveMessage:
         ids := [0 0]
         values := [0 0]
     work:
-        if: node\[3]int\phase = 2
+        if: node\(1)int\phase = 2
             events\rejected(requestId 2)
             return
-        if: node\[3]int\phase = 1 && node\[3]int\count = 0
+        if: node\(1)int\phase = 1 && node\(1)int\count = 0
             events\finished(requestId, value * 2)
             return
-        if: node\[3]int\count = 2
+        if: node\(1)int\count = 2
             events\rejected(requestId 1)
             return
-        int: index := (node\[3]int\head + node\[3]int\count) % 2
+        int: index := (node\(1)int\head + node\(1)int\count) % 2
         node\[]int\ids[index] := requestId
         node\[]int\values[index] := value
-        node\[3]int\count += 1
-        if: node\[3]int\phase = 1
+        node\(1)int\count += 1
+        if: node\(1)int\phase = 1
             post:
                 ask:
                     selfAddress\pump()
     become:
-        if: node\[3]int\phase = 2 || mode < 0 || mode > 1
+        if: node\(1)int\phase = 2 || mode < 0 || mode > 1
             return
-        node\[3]int\phase := mode
-        if: node\[3]int\phase = 1 && node\[3]int\count > 0
+        node\(1)int\phase := mode
+        if: node\(1)int\phase = 1 && node\(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     pump:
-        if: node\[3]int\phase != 1 || node\[3]int\count = 0
+        if: node\(1)int\phase != 1 || node\(1)int\count = 0
             return
         int:
-            id := node\[]int\ids[node\[3]int\head]
-            nextValue := node\[]int\values[node\[3]int\head]
-        node\[3]int\head := (node\[3]int\head + 1) % 2
-        node\[3]int\count -= 1
+            id := node\[]int\ids[node\(1)int\head]
+            nextValue := node\[]int\values[node\(1)int\head]
+        node\(1)int\head := (node\(1)int\head + 1) % 2
+        node\(1)int\count -= 1
         events\finished(id, nextValue * 2)
-        if: node\[3]int\count > 0
+        if: node\(1)int\count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
         events\replySeen(requestId value)
     query:
-        events\status(node\[3]int\phase node\[3]int\count)
+        events\status(node\(1)int\phase node\(1)int\count)
     stop:
-        if: node\[3]int\phase = 2
+        if: node\(1)int\phase = 2
             return
-        node\[3]int\phase := 2
-        while: node\[3]int\count > 0
-            int: id := node\[]int\ids[node\[3]int\head]
-            node\[3]int\head := (node\[3]int\head + 1) % 2
-            node\[3]int\count -= 1
+        node\(1)int\phase := 2
+        while: node\(1)int\count > 0
+            int: id := node\[]int\ids[node\(1)int\head]
+            node\(1)int\head := (node\(1)int\head + 1) % 2
+            node\(1)int\count -= 1
             events\rejected(id 2)
         events\stopped()
 ```
@@ -187,7 +187,7 @@ All three solutions defer work alone. Putting the resume command in the same que
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1364 | 65 |
+| LMX | 1350 | 65 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

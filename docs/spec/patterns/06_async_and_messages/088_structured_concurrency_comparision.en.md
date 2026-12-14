@@ -12,10 +12,10 @@ The parent-child hierarchy alone does not compute the joined result. A stuck, un
 
 ## LMX
 
-**Status:** Historical occurrence selection: owner and indices await ASTRA-OCC-1213 review. This LMX example is not validated for the new P0.
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
 
 ```lmx
-# Historical square occurrence selection; owner and occurrence indices await review.
+# OCC occurrence selection requires new P0 support; not yet validated.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]
@@ -29,13 +29,13 @@ ScopeMessage:
             return
         node\[]int\seen[childId] := 1
         if: ok = 0
-            node\[3]int\failed := 1
+            node\(1)int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            node\[3]int\total += value
-        node\[3]int\remaining -= 1
-        if: node\[3]int\remaining = 0
-            result\finish(1 - node\[3]int\failed, node\[3]int\total)
+            node\(1)int\total += value
+        node\(1)int\remaining -= 1
+        if: node\(1)int\remaining = 0
+            result\finish(1 - node\(1)int\failed, node\(1)int\total)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -112,7 +112,7 @@ LMX uses the Message hierarchy already described and adds an explicit result bar
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 434 | 21 |
+| LMX | 420 | 21 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

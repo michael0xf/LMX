@@ -1,4 +1,4 @@
-# Historical square occurrence selection; owner and occurrence indices await review.
+# OCC occurrence selection requires new P0 support; not yet validated.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]
@@ -12,10 +12,10 @@ ScopeMessage:
             return
         node\[]int\seen[childId] := 1
         if: ok = 0
-            node\[3]int\failed := 1
+            node\(1)int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            node\[3]int\total += value
-        node\[3]int\remaining -= 1
-        if: node\[3]int\remaining = 0
-            result\finish(1 - node\[3]int\failed, node\[3]int\total)
+            node\(1)int\total += value
+        node\(1)int\remaining -= 1
+        if: node\(1)int\remaining = 0
+            result\finish(1 - node\(1)int\failed, node\(1)int\total)

@@ -79,7 +79,7 @@
 
 Кодовая приёмка открыта. Проверяются сохранение разных мест и тел при одинаковом
 имени, примыкание при печати и повторном чтении, именованная передача к выбранному
-месту и независимый вызов каждой доказанной цели. [Правило языка](../../../docs/spec/EXPRESSION_ALGORITHM.md#occurrence-selection) ·
+месту и независимый вызов каждой доказанной цели. [Справка Astra](../OCCURRENCES.ru.md) · [Правило языка](../../../docs/spec/EXPRESSION_ALGORITHM.md#occurrence-selection) ·
 [Очередь и проверки](../../../work_plan.md#occurrence-selection-20261213)
 
 <a id="graph-profiles"></a>

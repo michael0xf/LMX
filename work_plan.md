@@ -303,7 +303,7 @@ TinyCC и ELF 0/0, `stale=false`. SHA‑256 отчёта
 для неоднозначного имени в кадре, цели вызова и именованном аргументе. Повторы
 любых объявлений одного уровня допустимы. На разных уровнях сохраняются правила
 видимости и затенения.
-[Алгоритм](docs/spec/EXPRESSION_ALGORITHM.md#occurrence-selection) ·
+[Справка Astra](lmx-dev/redesign/OCCURRENCES.ru.md) · [Алгоритм](docs/spec/EXPRESSION_ALGORITHM.md#occurrence-selection) ·
 [Договор ядра](lmx-dev/redesign/finally/README.md#occurrence-selection)
 
 Реализация открыта. Сначала обеспечить [целевую голову P0](#p0-template-head-20261213)

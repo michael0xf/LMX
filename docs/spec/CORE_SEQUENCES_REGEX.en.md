@@ -220,7 +220,7 @@ A form's position and the receiving operation determine its role. Its boundaries
 | --- | --- |
 | `[5]type` in TYPE | Array type with length 5 |
 | `type[5]` in VALUE | Element 5 of an existing value |
-| `struct\[5]type` | Occurrence 5 of field `type` |
+| `struct\(5)type` | Occurrence 5 of field `type` |
 | `@type` in TYPE | Pointer type |
 | `@type` in VALUE | Address of a place |
 | `T[n]: args` | Call of a target selected by an index |

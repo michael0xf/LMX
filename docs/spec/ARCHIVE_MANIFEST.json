@@ -78,12 +78,12 @@
     {
       "path": "CORE_SEQUENCES_REGEX.en.md",
       "bytes": 83193,
-      "sha256": "1bf90a74fc63c017df2f9eb4cdafa4ded4b80ac6b319c39dd5a8782e4cb699aa"
+      "sha256": "6e7b141047a31bd3536e4ab85f1d8ca4269eeade75628dc4eec030d2d9b2ec42"
     },
     {
       "path": "CORE_SEQUENCES_REGEX.ru.md",
       "bytes": 141581,
-      "sha256": "0d0e91f58d8b269f360bc77a0cc7af3d464a3bed3b50abe197a3ee253050f794"
+      "sha256": "604a07d6b210d28f377d1f0dbed93030d5de5971489836f3df9821399cac23c4"
     },
     {
       "path": "C_ABI_TYPES_2026-11-29.md",
@@ -283,12 +283,12 @@
     {
       "path": "TERNARY_AND_SLICES.en.md",
       "bytes": 21357,
-      "sha256": "a91cb82c9928e487d913cf91965cb732f48df04d0ce349e23d036248bd6d39a5"
+      "sha256": "e594851e4d130e29d551a2cb7aac59adb816979e94a00b05d745eb15c0120631"
     },
     {
       "path": "TERNARY_AND_SLICES.ru.md",
       "bytes": 36703,
-      "sha256": "8074f2e328b0307823a9a5afdb41a7f4d914ebf8907784be61dcba9010b37282"
+      "sha256": "b07490b1ab30dac1f83a065447c81312e2c2fd7b7fd202c2204bc85e21ec409a"
     },
     {
       "path": "TYPE_DECLARATION_FORMS.md",

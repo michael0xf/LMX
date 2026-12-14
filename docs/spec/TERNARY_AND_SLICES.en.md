@@ -110,7 +110,7 @@ is a flat element, not an implicit row Array. Use actual extents/strides, never
 first-element inference. `struct[i]\[j]` is the ordinary Structure path
 corresponding to `struct\struct2\field` when i and j select those fields;
 `struct[i]\[j]\[k]` corresponds to `struct\struct2\field[k]`.
-There is no separate nested-container mechanism. `s\[N]field` retains its
+There is no separate nested-container mechanism. `s\(N)field` retains its
 named-occurrence meaning. [Storage contract](ARRAY_STORAGE.en.md#indexing).
 
 A complete scalar-only coordinate chain preserves its existing contract:

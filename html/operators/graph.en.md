@@ -75,7 +75,7 @@ A graph consists of structures, fields and links. These methods locate and compa
 | Form | Action |
 | --- | --- |
 | `object\field` | Select a field by name. For `int: x := 5` in `S` the full path is `S\int\x`. |
-| `object\[n]field` | Select zero-based occurrence `n` of the name `field`. |
+| `object\(n)field` | Select zero-based occurrence `n` of `field`. The name immediately follows `)`. |
 
 [Paths](../LMX_semantics.en.md#references)
 

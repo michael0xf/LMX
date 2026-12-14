@@ -10,9 +10,12 @@
 
 ## LMX
 
+**Статус:** Историческая запись выбора вхождения: владелец и номера требуют проверки по ASTRA-OCC-1213. Этот LMX-пример не принят для нового P0.
+
 Числа 0, 1 и 2 означают паузу, работу и остановку. В кольцевой очереди хранятся номера и значения заданий. Поле `head` указывает первое задание, `count` хранит длину очереди. Метод `pump` извлекает задание до обработки и посылает себе сообщение для следующего шага. Поэтому повторный вызов не выполнит задание дважды.
 
 ```lmx
+# Historical square occurrence selection; owner and occurrence indices await review.
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId value mode
@@ -184,7 +187,7 @@ selective_loop(Observer, Phase, Queue) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1290 | 64 |
+| LMX | 1364 | 65 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

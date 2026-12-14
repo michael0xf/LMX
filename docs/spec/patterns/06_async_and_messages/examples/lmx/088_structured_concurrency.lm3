@@ -1,3 +1,4 @@
+# Historical square occurrence selection; owner and occurrence indices await review.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]

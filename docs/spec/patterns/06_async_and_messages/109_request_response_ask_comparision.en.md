@@ -10,9 +10,12 @@ Each request has a unique `token`. A reply with token 1 is late, while the reply
 
 ## LMX
 
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
+
 The timer sends `expire(token)` as a separate message. A service reply reaches `received`. Both handlers check the token against the active request. In `finished`, status 0 means success and 1 means timeout. The value field is meaningful only on success.
 
 ```lmx
+# OCC occurrence selection requires new P0 support; not yet validated.
 # Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
     i64: token := 0
@@ -28,33 +31,33 @@ AskClientMessage:
         next := 0
         current := 0
     start:
-        if: node\[1]int\active = 1
+        if: node\(1)int\active = 1
             events\rejected(1)
             return
-        if: node\[1]i64\next = 9223372036854775807
+        if: node\(1)i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\[1]i64\next += 1
-        node\[1]i64\current := node\[1]i64\next
-        node\[1]int\active := 1
-        timer\schedule(node\[1]i64\current selfAddress)
+        node\(1)i64\next += 1
+        node\(1)i64\current := node\(1)i64\next
+        node\(1)int\active := 1
+        timer\schedule(node\(1)i64\current selfAddress)
         post:
             ask:
-                service\compute(token := node\[1]i64\current, value := value)
+                service\compute(token := node\(1)i64\current, value := value)
             answer:
                 selfAddress\received
     received:
-        if: node\[1]int\active = 0 || response\i64\token != node\[1]i64\current
+        if: node\(1)int\active = 0 || response\i64\token != node\(1)i64\current
             return
-        node\[1]int\active := 0
+        node\(1)int\active := 0
         events\finished(response\i64\token 0 response\int\value)
     expire:
-        if: node\[1]int\active = 0 || token != node\[1]i64\current
+        if: node\(1)int\active = 0 || token != node\(1)i64\current
             return
-        node\[1]int\active := 0
+        node\(1)int\active := 0
         events\finished(token 1 0)
     query:
-        events\status(node\[1]int\active node\[1]i64\current)
+        events\status(node\(1)int\active node\(1)i64\current)
 
 AskServiceMessage:
     i64: token
@@ -164,7 +167,7 @@ Each client admits one active request. A busy client or an exhausted token count
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1039 | 50 |
+| LMX | 1099 | 51 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

@@ -10,9 +10,12 @@
 
 ## LMX
 
+**Статус:** Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.
+
 Метод `submit` сразу возвращает 1, если задание принято, или 0 при отказе. Исполнитель копирует входные данные и удерживает нужные ресурсы, пока работает с внешней библиотекой. Освободив их, он посылает `completed`. Поле значения учитывается только при успешном завершении.
 
 ```lmx
+# OCC occurrence selection requires new P0 support; not yet validated.
 # Method submit is nonblocking. The physical blocking call belongs to native L2.
 BlockingClientMessage:
     int: value
@@ -26,41 +29,41 @@ BlockingClientMessage:
         next := 0
         current := 0
     submit:
-        if: node\[2]int\phase != 0 || node\[2]int\active = 1
+        if: node\(2)int\phase != 0 || node\(2)int\active = 1
             events\rejected(1)
             return
-        if: node\[1]i64\next = 9223372036854775807
+        if: node\(1)i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\[1]i64\next += 1
-        node\[1]i64\current := node\[1]i64\next
-        node\[2]int\active := 1
-        int: admitted := native\submit(node\[1]i64\current value selfAddress)
+        node\(1)i64\next += 1
+        node\(1)i64\current := node\(1)i64\next
+        node\(2)int\active := 1
+        int: admitted := native\submit(node\(1)i64\current value selfAddress)
         if: admitted != 1
-            node\[2]int\active := 0
+            node\(2)int\active := 0
             events\rejected(3)
     completed:
-        if: node\[2]int\active = 0 || token != node\[1]i64\current
+        if: node\(2)int\active = 0 || token != node\(1)i64\current
             return
-        node\[2]int\active := 0
+        node\(2)int\active := 0
         events\finished(token ok value)
-        if: node\[2]int\phase = 1
+        if: node\(2)int\phase = 1
             finishClose()
     beginClose:
-        if: node\[2]int\phase != 0
+        if: node\(2)int\phase != 0
             return
-        node\[2]int\phase := 1
-        if: node\[2]int\active = 0
+        node\(2)int\phase := 1
+        if: node\(2)int\active = 0
             finishClose()
     finishClose:
-        if: node\[2]int\phase != 1 || node\[2]int\active != 0
+        if: node\(2)int\phase != 1 || node\(2)int\active != 0
             return
         native\releaseIdle()
-        node\[2]int\phase := 2
+        node\(2)int\phase := 2
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\[2]int\phase node\[2]int\active)
+        events\status(node\(2)int\phase node\(2)int\active)
 ```
 
 [Исходник](examples/lmx/112_external_blocking_adapter.lm3)
@@ -159,7 +162,7 @@ blocking_loop(Call, ReleaseIdle, Observer, Token, Active, Closing) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 975 | 48 |
+| LMX | 1035 | 49 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

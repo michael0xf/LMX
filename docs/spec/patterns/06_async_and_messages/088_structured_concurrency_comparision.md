@@ -12,7 +12,10 @@ Parent-child hierarchy сама по себе не вычисляет join ре�
 
 ## LMX
 
+**Статус:** Историческая запись выбора вхождения: владелец и номера требуют проверки по ASTRA-OCC-1213. Этот LMX-пример не принят для нового P0.
+
 ```lmx
+# Historical square occurrence selection; owner and occurrence indices await review.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]
@@ -109,7 +112,7 @@ LMX использует уже описанную иерархию Message и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 360 | 20 |
+| LMX | 434 | 21 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

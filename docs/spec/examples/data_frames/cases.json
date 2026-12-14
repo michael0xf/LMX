@@ -206,7 +206,7 @@
       "id": "008_raw_graph_modifiers",
       "source": "008_raw_graph_modifiers.lm3",
       "title_ru": "Чистый граф, модификатор и живой кадр",
-      "note_ru": "const остаётся обычным графовым узлом; его смысл не запрещает запись сырого графа. Живое место кадра и исходная запись различаются.",
+      "note_ru": "const остаётся обычным графовым узлом; его смысл не запрещает запись сырого графа. Живое место кадра и исходная запись различаются. Выбор вхождения `(0)value` требует нового P0 и остаётся ожидающей реализации и проверки формой.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
@@ -222,7 +222,7 @@
         }
       ],
       "structural_checks": [
-        "Model\\const\\int\\value and Model\\const\\int\\[0]value select the same field. The occurrence index selects a name within the int Structure.",
+        "Model\\const\\int\\value and Model\\const\\int\\(0)value select the same field. The occurrence index selects a name within the int Structure.",
         "The admitted frame const value remains 5; no copy-back or publication from the frame is performed."
       ]
     },
@@ -296,7 +296,7 @@
       "id": "012_code_local_and_raw_record",
       "source": "012_code_local_and_raw_record.lm3",
       "title_ru": "Явный путь к исходной записи CODE",
-      "note_ru": "Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись.",
+      "note_ru": "Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись. Выбор вхождения `(0)int` требует нового P0 и остаётся ожидающей реализации и проверки формой.",
       "source_role": "DATA_FRAGMENT",
       "observations": [
         {
@@ -304,11 +304,11 @@
           "ordinary_call": "CodeGraph\\run()",
           "kind": "value",
           "expected": 95,
-          "note_ru": "В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\\run\\[0]int\\local`. Второе вхождение `[1]int` содержит `sourceValue`."
+          "note_ru": "В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\\run\\(0)int\\local`. Второе вхождение `(1)int` содержит `sourceValue`."
         }
       ],
       "structural_checks": [
-        "CodeGraph\\run\\[0]int\\local still holds 5. The active run keeps 9 in its local. CodeGraph\\run\\[1]int contains sourceValue."
+        "CodeGraph\\run\\(0)int\\local still holds 5. The active run keeps 9 in its local. CodeGraph\\run\\(1)int contains sourceValue."
       ]
     }
   ]

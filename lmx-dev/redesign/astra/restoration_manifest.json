@@ -137,7 +137,7 @@
       "target": "lmx-dev/bootstrap/graph.py",
       "sourceSha256": "12c95a2023e474285607d55c24130f9747a821c871159dac87c369990387c374",
       "action": "copied_for_migration",
-      "activeSha256": "de7cad335b9ae1e549679dcfd90ad303b29d1ccddf498abf295ac7637e56d774",
+      "activeSha256": "d1602746998c2886df374eab8e802a2129a50311e6a57457bdc8e94bab96294d",
       "activeDiffersFromArchive": true
     },
     {
@@ -209,7 +209,7 @@
       "target": "lmx-dev/bootstrap/syntax.py",
       "sourceSha256": "8fed6f708d297fe28d52271619c8c7cfe4dc6a737c8f16a3bd6061608abd5345",
       "action": "copied_for_migration",
-      "activeSha256": "89b75e77fdd1815268f61ccdf7864e6092e44168d13de9bb42ea29080bd5a22f",
+      "activeSha256": "66ca4910dde75b4c28204fa855cda699cca07feac3100610e28185143a62188f",
       "activeDiffersFromArchive": true
     },
     {
@@ -5249,7 +5249,7 @@
       "target": "lmx-dev/redesign/astra/01-LMX-rules.ru.md",
       "sourceSha256": "1e6d5fe6ac2340fe914a8dbbecda42e45aaf8e0b3846086e6d58b1e6983c1b31",
       "action": "preserved_current",
-      "activeSha256": "7fba6f6336821813ded1a3b859e364fb262462c010fb8865fc8e03906ffc96fd",
+      "activeSha256": "46d1593ffe5125236028d21566c458ea493ae0d8c2382f3dc8670aef0f36101a",
       "activeDiffersFromArchive": true
     },
     {

@@ -1157,7 +1157,28 @@ class GraphEmitter:
         if id(stmt) in self.bound_heads:
             from syntax import single_declaration
             if single_declaration(stmt.tokens) is not None:
-                self.head_field(self.program.head_fields(stmt)[0], parent, slot, context)
+                occurrence = self.program.head_fields(stmt)[0]
+                key = (id(stmt), occurrence.ordinal)
+                field = self.bound_fields.get(key)
+                first = None
+                if depth and field is not None and field.physical_place is None:
+                    typ = field.type
+                    dense = (typ.kind == 'array' and field.init is None and isinstance(typ.target, Type)
+                             and typ.target.kind == 'scalar'
+                             and all(isinstance(axis, int) for axis in typ.extent))
+                    if (not path or path[-1] != slot or self.current_scope is None
+                            or not self.current_scope.is_method or field.scope is not self.current_scope
+                            or field.occurrence is not occurrence or occurrence.owner is not stmt
+                            or (typ.kind not in ('scalar', 'pointer') and not dense) or typ.const
+                            or bound_head_write(self.program, key) is not None or key in self.nested_places):
+                        raise BootstrapError('physical TYPE-head field place is not bound', occurrence.tokens[0])
+                    # The surrounding statement is already writing this exact slot.
+                    # A single declaration occupies it directly.
+                    self.nested_places[key] = path
+                    first = len(self.provenance.rows) + 1 if parent is not None else None
+                self.head_field(occurrence, parent, slot, context)
+                if first is not None:
+                    self.provenance.occurrence(occurrence, self.current_scope, parent, first, slot)
                 return
             self.inline_head(stmt, parent, slot, context, depth, path=path,
                              nested_const=in_const and stmt.const, direct_if=direct_if)

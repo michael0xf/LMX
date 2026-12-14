@@ -26,6 +26,16 @@ class RepairSyntax(unittest.TestCase):
         expression = parse_expression(lex("@ptr@"))
         self.assertEqual((expression.kind, expression.value), ("postfix", "@"))
         self.assertEqual((expression.args[0].kind, expression.args[0].value), ("unary", "@"))
+        indexed = parse_expression(lex("@encoded[0]"))
+        self.assertEqual((indexed.kind, indexed.value), ("unary", "@"))
+        self.assertEqual(indexed.args[0].kind, "index")
+        indexed_then_read = parse_expression(lex("@encoded[0]@"))
+        self.assertEqual((indexed_then_read.kind, indexed_then_read.args[0].kind,
+                          indexed_then_read.args[0].args[0].kind), ("postfix", "unary", "index"))
+        separated = parse_expression(lex("consume(@encoded [0])"))
+        self.assertEqual([item.kind for item in separated.args[1:]], ["unary", "array"])
+        called = parse_expression(lex("@value()"))
+        self.assertEqual((called.kind, called.value, called.args[0].kind), ("unary", "@", "call"))
         for source in ("a-b", "a- b", "@ ptr", "p @"):
             with self.subTest(source=source), self.assertRaises(BootstrapError):
                 parse_expression(lex(source))
@@ -79,6 +89,53 @@ class RepairSyntax(unittest.TestCase):
                 self.assertEqual("".join(t.text for t in type_tokens), expected_type)
                 self.assertEqual(value_tokens[0].text, first_value)
 
+    def test_single_field_occupies_the_original_slot_inside_if(self):
+        source = ("Demo:\n    return: int\n    run:\n        result :int 0\n"
+                  "        if: 1\n            ready :int 4\n"
+                  "            result := ready\n        return: result\n")
+        generated = []
+        for capture in (False, True):
+            program = analyze([("nested-single.lm2", source)], abi=NumericABI.for_model("lp64"),
+                              entry="Demo\\run", target_os="linux")
+            entry = resolve(program.roots[0], "Demo\\run", program)
+            validate_entry(program, entry)
+            backend = Backend(program, program.abi)
+            generated.append(backend.compile(entry, [], capture_graph=capture))
+            if not capture:
+                continue
+            condition = entry.node.children[1]
+            occurrence = program.head_fields(condition.children[0])[0]
+            result = backend.graph_result
+            place = result.occurrence_places[(id(occurrence.owner), occurrence.ordinal)]
+            node = result.nodes[place.field_node - 1]
+            owner = result.nodes[place.head_node - 1]
+            self.assertIs(place.owner, entry)
+            self.assertEqual((node.runtime_parent, node.runtime_slot), (owner.id, 0))
+            self.assertEqual((node.kind, node.head, node.type, node.value), ("record", "ready", "scalar:int", "4"))
+            body = result.nodes[owner.parent - 1]
+            self.assertEqual((owner.type, owner.idx, body.type, body.idx), ("Structure", 1, "Body", 1))
+            self.assertEqual(body.parent, result.statement_nodes[("nested-single.lm2", 5, 9)])
+        self.assertEqual(generated[0], generated[1])
+
+    def test_fixed_array_single_uses_the_if_body_slot(self):
+        source = ("Demo:\n    return: int\n    run:\n        if: 1\n"
+                  "            encoded :[4]char\n            first :@char @encoded[0]\n"
+                  "            first[3] := 5\n"
+                  "            return: encoded[3]\n        return: 0\n")
+        program = analyze([("nested-array.lm2", source)], abi=NumericABI.for_model("lp64"),
+                          entry="Demo\\run", target_os="linux")
+        entry = resolve(program.roots[0], "Demo\\run", program)
+        validate_entry(program, entry)
+        backend = Backend(program, program.abi)
+        code = backend.compile(entry, [], capture_graph=True)
+        self.assertEqual(code, Backend(program, program.abi).compile(entry, [], capture_graph=False))
+        occurrence = program.head_fields(entry.node.children[0].children[0])[0]
+        place = backend.graph_result.occurrence_places[(id(occurrence.owner), occurrence.ordinal)]
+        node = backend.graph_result.nodes[place.field_node - 1]
+        self.assertIs(place.owner, entry)
+        self.assertEqual((node.head, node.kind, node.runtime_parent, node.runtime_slot),
+                         ("encoded", "record", place.head_node, 0))
+
 
 @unittest.skipUnless(shutil.which("cc") and sys.platform.startswith("linux"), "requires native Linux C99 compiler")
 class RepairNative(unittest.TestCase):
@@ -100,6 +157,22 @@ class RepairNative(unittest.TestCase):
 
     def test_single_data_field_and_local_are_added(self):
         self.assertEqual(self.native_result("Demo:\n    x :int 5\n    return: int\n    run:\n        y :int 7\n        return: x + y\n"), 12)
+
+    def test_single_initializer_inside_if_is_conditional(self):
+        source = ("Demo:\n    counter :int 0\n    return: int\n    bump:\n"
+                  "        counter += 1\n        return: counter\n    run:\n"
+                  "        if: {condition}\n            value :int bump()\n"
+                  "            counter += value\n        return: counter\n")
+        self.assertEqual(self.native_result(source.format(condition=1)), 2)
+        self.assertEqual(self.native_result(source.format(condition=0)), 0)
+
+    def test_address_of_array_element_evaluates_its_index_call_once(self):
+        source = ("Demo:\n    count :int 0\n    return: int\n    position:\n"
+                  "        count += 1\n        return: count\n"
+                  "    run:\n        encoded :[4]char\n"
+                  "        address :@char @encoded[position()]\n        address@ := 5\n"
+                  "        return: count + encoded[1]\n")
+        self.assertEqual(self.native_result(source), 6)
 
     def test_postfix_dereference_writes_the_addressed_local(self):
         self.assertEqual(self.native_result("Demo:\n    return: int\n    run:\n        x :int 8\n        p :@int @x\n        p@ := 9\n        return: @x@\n"), 9)

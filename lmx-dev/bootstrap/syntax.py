@@ -868,7 +868,10 @@ class _ExpressionParser:
                     # Only an attached group belongs to the item before it (grammar 2.2: bare f remains one atom;
                     # 5.5: an index is attached, as arr[k]); across a space it is the next field.
                     break
-                binding = 160 if op == "@" else 150
+                if op in {"(", "["}:
+                    binding = 180
+                else:
+                    binding = 160 if op == "@" else 150
                 if binding < minimum:
                     break
                 self.take()

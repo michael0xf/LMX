@@ -556,7 +556,7 @@ reference; an intrinsically constant structural declaration is not made into
 a variable by this syntax. Same-name variables, heads and methods remain separate
 occurrences. In an assignment, `(1)a := 9` writes to the selected existing place.
 Two declarations `int: a := 1` and `int: a := 2` introduce separate initialized places.
-With DATA `int: x := 3`, the reached CODE declaration `int: x := touch()` also introduces a second place at the same frame level. `int: fresh := 5` can declare a fresh head and field. A shared TYPE in `return: int` is resolved independently of the physical occurrence selected by `S\(i)int\x`.
+With DATA `int: x := 3`, the reached CODE declaration `int: x := touch()` also introduces a second place at the same frame level. The declarations may have different types, as in DATA `float: i` and CODE `int: i := 5`. After the declaration, `(1)i` reads 5. A bare `i` is ambiguous even if the receiving place requires int. `int: fresh := 5` can declare a fresh head and field. A shared TYPE in `return: int` is resolved independently of the physical occurrence selected by `S\(i)int\x`.
 
 ### 4.2 Named signatures and structural templates
 

@@ -746,7 +746,7 @@ Without special permission, a name is resolved **lexically**, following the writ
 
 A nested block can declare a variable with the same name. The inner declaration is visible inside the block. On leaving it, the outer declaration becomes visible again. This is called **shadowing**.
 
-A block may contain multiple declarations of one name. If several occurrences are visible, the reference needs `(i)` even inside a frame expression. For example, `b := (1)a` reads the second `a`. A later loop iteration executes the same source declaration. [Two DATA inputs](#graph-data-and-call-validation).
+A block may contain multiple declarations of one name. If several occurrences are visible, the reference needs `(i)` even inside a frame expression. For example, `b := (1)a` reads the second `a`. With DATA `float: i` and CODE `int: i := 5`, the frame has two places named `i` with different types. `(1)i` gives 5. A bare `i` remains ambiguous even with an expected TYPE. A later loop iteration executes the same source declaration. [Two DATA inputs](#graph-data-and-call-validation).
 
 During execution, the operator `node` supplies the start of a path in the lexical space above the selected method. This starting point stays fixed throughout the activation, including control bodies. The path `D\int\x` addresses the explicitly named graph object D. [§5.5](#context-binding) describes access to the caller's context.
 

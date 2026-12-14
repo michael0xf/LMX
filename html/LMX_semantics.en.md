@@ -2111,7 +2111,7 @@ size_t: i := 1
 int: selected := S\(i)int\field
 ```
 
-`S` holds two fields named `int` and two named `7`. Each sequence starts at zero. `S\(0)int\field` gives 10 and `S\(i)int\field` gives 20 for `i = 1`. In the author's scope `float: i / int: a / int: b / int: a`, `b := (1)a` and `(1)int()` identify individual occurrences. Writing `int: i := 5` in that scope is an error.
+`S` holds two fields named `int` and two named `7`. Each sequence starts at zero. `S\(0)int\field` gives 10 and `S\(i)int\field` gives 20 for `i = 1`. With the author's DATA `float: i / int: a / int: b / int: a`, reaching CODE `int: i := 5` introduces a second `i` of type int. `(0)i` has type float, `b := (1)i` gives 5, and `b := i` is ambiguous. The expected type of `b` does not select which place to read. A write by an ambiguous name also needs a prefix.
 
 <a id="node-context"></a>
 ### 13.2. `node` and the active namespace

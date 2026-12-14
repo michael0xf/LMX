@@ -1,0 +1,10 @@
+# expect: 9
+# Control: the same program as the bootstrap's own Linux-only native test,
+# run here on the host of the review.
+Demo:
+    return: int
+    run:
+        x :int 8
+        p :@int @x
+        p@ := 9
+        return: @x@

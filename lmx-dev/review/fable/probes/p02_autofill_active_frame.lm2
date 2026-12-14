@@ -1,0 +1,17 @@
+# expect: 75
+# The author's example of 7 December in the new spelling.  f(6) changes its own
+# i to 7; f2() without an actual takes i from the active frame of f; the value
+# of i in the graph stays 5.  Required: 7 * 10 + 5.
+Demo:
+    return: int
+    program:
+        i :int 5
+        return: int
+        f2:
+            return: i
+        f:
+            i += 1
+            return: f2()
+    run:
+        a :int program\f(6)
+        return: a * 10 + program\i

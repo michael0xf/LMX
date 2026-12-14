@@ -13,3 +13,5 @@
 - Синтаксический успех, выдача C и запуск программы имеют разные статусы и свежие входные хеши.
 
 [Решения автора](../redesign/astra/01-LMX-rules.ru.md), [ядро](../kernel-3/README.md), [инструменты и реальные пробы](../redesign/astra/TOOLS-RESTORATION.ru.md).
+
+[Ревью Fable от 14 декабря](fable/README.md): редизайн, служба MCP на Windows и пробы.

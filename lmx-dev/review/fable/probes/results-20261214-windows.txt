@@ -1,0 +1,16 @@
+Review probes of 14 December 2026, run by Fable.
+Translator: lmx-dev/bootstrap as committed at ed2786628, extracted with git archive (Python 3.14.7).
+The shared working tree held uncommitted edits of other sessions in lmx-dev/bootstrap; they are not part of this run.
+Host: Windows 11, x86-64. Data model llp64, target win. C compiler: gcc.exe (x86_64-posix-seh-rev1, Built by MinGW-Builds project) 13.1.0.
+Command: python -B lmx-dev/review/fable/probes/run_probes.py --cc gcc --bootstrap <the extracted copy>
+
+p01_own_formal_recursion           ran                          exit 1, required 120: DIFFERS
+p02_autofill_active_frame          ran                          exit 75, required 75: as required
+p03_callee_write_keeps_caller      ran                          exit 210, required 106: DIFFERS
+p04_free_name_changes_owner        ran                          exit 21, required 21: as required
+p05_group_of_two                   ran                          exit 3, required 3: as required
+p06_single_inside_if               ran                          exit 4, required 4: as required
+p07_address_then_dereference       ran                          exit 9, required 9: as required
+p08_two_bare_names                 refused at validate          p08_two_bare_names.lm2:13:20: read of uninitialized place 'a' | a refusal is required: as required
+p09_ldouble_from_spelling          ran                          exit 0, required 1: DIFFERS
+9 probes, 3 not as required

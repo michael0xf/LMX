@@ -9,8 +9,8 @@ Look up attribute `id` on `<root/>` using a C string for the name. The document 
 
 ```lm2
 OptionalIdentifier:
-    document\markup\ezxml\ezxml_t: root
-    const: @char: attribute
+    root :document\markup\ezxml\ezxml_t
+    const: attribute :@char
     return: const: @char
     run:
         return: document\markup\ezxml\ezxml_attr(root attribute)
@@ -57,7 +57,7 @@ ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_add_child`](../document.lm2#L69123):**
+**Call shape [`ezxml_add_child`](../document.lm2#L67704):**
 
 ```lm2
 document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -65,7 +65,7 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 
 **C implementation:** [ezxml.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-892)
 
-Source: [ezxml.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-890) · [ezxml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-124) · [LMX adapter: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69112) · [ezxml.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-126) · [LMX adapter: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69112)
+Source: [ezxml.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-890) · [ezxml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-124) · [LMX adapter: document.lm2:67693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67693) · [ezxml.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-126) · [LMX adapter: document.lm2:67693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67693)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -88,21 +88,21 @@ EzxmlRoundtrip:
             titleName := "title\0"
             titleText := "A & B\0"
             expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
-        const: @char: expected := @expectedBytes[0]
-        document\markup\ezxml\ezxml_t: root := document\markup\ezxml_new(@rootName[0])
+        const: expected :@char @expectedBytes[0]
+        root :document\markup\ezxml\ezxml_t document\markup\ezxml_new(@rootName[0])
         Standard\assert(root != 0)
         Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-        document\markup\ezxml\ezxml_t: title := document\markup\ezxml_add_child(root, @titleName[0], 0)
+        title :document\markup\ezxml\ezxml_t document\markup\ezxml_add_child(root, @titleName[0], 0)
         Standard\assert(title != 0)
         Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-        @char: encoded := document\markup\ezxml_toxml(root)
+        encoded :@char document\markup\ezxml_toxml(root)
         Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-        document\markup\ezxml\ezxml_t: restored := document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+        restored :document\markup\ezxml\ezxml_t document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
         Standard\assert(restored != 0)
-        const: @char: error := document\markup\ezxml_error(restored)
+        const: error :@char document\markup\ezxml_error(restored)
         Standard\assert(error[0] = 0)
         Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-        @char: again := document\markup\ezxml_toxml(restored)
+        again :@char document\markup\ezxml_toxml(restored)
         Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
         Standard\puts(again)
         Standard\free(again)
@@ -137,7 +137,7 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 
 **Native result:** `const char *`.
 
-**Call shape [`ezxml_attr`](../document.lm2#L69056):**
+**Call shape [`ezxml_attr`](../document.lm2#L67637):**
 
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -152,7 +152,7 @@ returns the value of the requested tag attribute or NULL if not found
 
 **C implementation:** [ezxml.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-76)
 
-Source: [ezxml.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-75) · [ezxml.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-93) · [LMX adapter: document.lm2:69048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69048) · [ezxml.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-94) · [LMX adapter: document.lm2:69048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69048)
+Source: [ezxml.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-75) · [ezxml.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-93) · [LMX adapter: document.lm2:67629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67629) · [ezxml.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-94) · [LMX adapter: document.lm2:67629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67629)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -177,7 +177,7 @@ ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_child`](../document.lm2#L69068):**
+**Call shape [`ezxml_child`](../document.lm2#L67649):**
 
 ```lm2
 document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -190,8 +190,8 @@ Collect the inputs of `ezxml_child` in one method description.
 
 ```lm2
 ReadEzxmlChild:
-    document\markup\ezxml\ezxml_t: xml
-    const: @char: name
+    xml :document\markup\ezxml\ezxml_t
+    const: name :@char
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_child(xml name)
@@ -201,7 +201,7 @@ Calling `run` yields a `ezxml_t` value that another method of the same input typ
 
 **C implementation:** [ezxml.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-60)
 
-Source: [ezxml.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-75) · [LMX adapter: document.lm2:69060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69060) · [ezxml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-77) · [LMX adapter: document.lm2:69060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69060)
+Source: [ezxml.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-75) · [LMX adapter: document.lm2:67641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67641) · [ezxml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-77) · [LMX adapter: document.lm2:67641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67641)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -225,7 +225,7 @@ ezxml_t ezxml_cut ( ezxml_t xml )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_cut`](../document.lm2#L69002):**
+**Call shape [`ezxml_cut`](../document.lm2#L67583):**
 
 ```lm2
 document\markup\ezxml\ezxml_cut(input_xml)
@@ -238,7 +238,7 @@ Collect the inputs of `ezxml_cut` in one method description.
 
 ```lm2
 ReadEzxmlCut:
-    document\markup\ezxml\ezxml_t: xml
+    xml :document\markup\ezxml\ezxml_t
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_cut(xml)
@@ -248,7 +248,7 @@ Calling `run` yields a `ezxml_t` value that another method of the same input typ
 
 **C implementation:** [ezxml.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-966)
 
-Source: [ezxml.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-965) · [ezxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-150) · [LMX adapter: document.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68996) · [ezxml.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-151) · [LMX adapter: document.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68996)
+Source: [ezxml.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-965) · [ezxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-150) · [LMX adapter: document.lm2:67577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67577) · [ezxml.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-151) · [LMX adapter: document.lm2:67577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67577)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -272,7 +272,7 @@ const char * ezxml_error ( ezxml_t xml )
 
 **Native result:** `const char *`.
 
-**Call shape [`ezxml_error`](../document.lm2#L69012):**
+**Call shape [`ezxml_error`](../document.lm2#L67593):**
 
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
@@ -287,7 +287,7 @@ return parser error message or empty string if none
 
 **C implementation:** [ezxml.c:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-827)
 
-Source: [ezxml.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-826) · [ezxml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-115) · [LMX adapter: document.lm2:69006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69006) · [ezxml.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-116) · [LMX adapter: document.lm2:69006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69006)
+Source: [ezxml.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-826) · [ezxml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-115) · [LMX adapter: document.lm2:67587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67587) · [ezxml.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-116) · [LMX adapter: document.lm2:67587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67587)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -309,7 +309,7 @@ void ezxml_free ( ezxml_t xml )
 
 **Native result:** `void`.
 
-**Call shape [`ezxml_free`](../document.lm2#L69031):**
+**Call shape [`ezxml_free`](../document.lm2#L67612):**
 
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
@@ -324,7 +324,7 @@ free the memory allocated for the ezxml structure
 
 **C implementation:** [ezxml.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-784)
 
-Source: [ezxml.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-783) · [ezxml.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-112) · [LMX adapter: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69026) · [ezxml.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-113) · [LMX adapter: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69026)
+Source: [ezxml.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-783) · [ezxml.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-112) · [LMX adapter: document.lm2:67607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67607) · [ezxml.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-113) · [LMX adapter: document.lm2:67607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67607)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -355,7 +355,7 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 **C implementation:** [ezxml.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-111)
 
-Source: [ezxml.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-96) · [LMX description: documents_ezxml.lmx:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdocuments_ezxml.lmx&lang=en#line-48) · [ezxml.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-102) · [LMX description: documents_ezxml.lmx:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdocuments_ezxml.lmx&lang=en#line-48)
+Source: [ezxml.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-96) · [ezxml.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-102)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -380,7 +380,7 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_idx`](../document.lm2#L69151):**
+**Call shape [`ezxml_idx`](../document.lm2#L67732):**
 
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -396,7 +396,7 @@ found
 
 **C implementation:** [ezxml.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-69)
 
-Source: [ezxml.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-67) · [ezxml.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-83) · [LMX adapter: document.lm2:69142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69142) · [ezxml.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-85) · [LMX adapter: document.lm2:69142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69142)
+Source: [ezxml.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-67) · [ezxml.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-83) · [LMX adapter: document.lm2:67723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67723) · [ezxml.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-85) · [LMX adapter: document.lm2:67723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67723)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -422,7 +422,7 @@ ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_insert`](../document.lm2#L69137):**
+**Call shape [`ezxml_insert`](../document.lm2#L67718):**
 
 ```lm2
 document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -430,7 +430,7 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 
 **C implementation:** [ezxml.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-849)
 
-Source: [ezxml.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-848) · [ezxml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-153) · [LMX adapter: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69128) · [ezxml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-154) · [LMX adapter: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69128)
+Source: [ezxml.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-848) · [ezxml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-153) · [LMX adapter: document.lm2:67709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67709) · [ezxml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-154) · [LMX adapter: document.lm2:67709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67709)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -454,7 +454,7 @@ ezxml_t ezxml_new ( const char * name )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_new`](../document.lm2#L68979):**
+**Call shape [`ezxml_new`](../document.lm2#L67572):**
 
 ```lm2
 document\markup\ezxml\ezxml_new(input_name)
@@ -462,7 +462,7 @@ document\markup\ezxml\ezxml_new(input_name)
 
 **C implementation:** [ezxml.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-834)
 
-Source: [ezxml.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-833) · [ezxml.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-118) · [LMX adapter: document.lm2:68973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68973) · [ezxml.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-119) · [LMX adapter: document.lm2:68973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68973)
+Source: [ezxml.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-833) · [ezxml.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-118) · [LMX adapter: document.lm2:67566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67566) · [ezxml.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-119) · [LMX adapter: document.lm2:67566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67566)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -486,7 +486,7 @@ ezxml_t ezxml_parse_fd ( int fd )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_fd`](../document.lm2#L69043):**
+**Call shape [`ezxml_parse_fd`](../document.lm2#L67624):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -494,7 +494,7 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 
 **C implementation:** [ezxml.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-626)
 
-Source: [ezxml.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-623) · [ezxml.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-62) · [LMX adapter: document.lm2:69036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69036) · [ezxml.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-65) · [LMX adapter: document.lm2:69036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69036)
+Source: [ezxml.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-623) · [ezxml.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-62) · [LMX adapter: document.lm2:67617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67617) · [ezxml.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-65) · [LMX adapter: document.lm2:67617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67617)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -518,7 +518,7 @@ ezxml_t ezxml_parse_file ( const char * file )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_file`](../document.lm2#L68969):**
+**Call shape [`ezxml_parse_file`](../document.lm2#L67562):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_file(input_file)
@@ -531,7 +531,7 @@ Collect the inputs of `ezxml_parse_file` in one method description.
 
 ```lm2
 ReadEzxmlParseFile:
-    const: @char: file
+    const: file :@char
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_parse_file(file)
@@ -548,7 +548,7 @@ a wrapper for ezxml_parse_fd that accepts a file name
 
 **C implementation:** [ezxml.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-656)
 
-Source: [ezxml.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-655) · [ezxml.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-67) · [LMX adapter: document.lm2:68963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68963) · [ezxml.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-68) · [LMX adapter: document.lm2:68963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68963)
+Source: [ezxml.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-655) · [ezxml.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-67) · [LMX adapter: document.lm2:67556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67556) · [ezxml.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-68) · [LMX adapter: document.lm2:67556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67556)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -572,7 +572,7 @@ ezxml_t ezxml_parse_fp ( FILE * fp )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_fp`](../document.lm2#L69191):**
+**Call shape [`ezxml_parse_fp`](../document.lm2#L67772):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -580,7 +580,7 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 
 **C implementation:** [ezxml.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-605)
 
-Source: [ezxml.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-602) · [ezxml.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-70) · [LMX adapter: document.lm2:69184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69184) · [ezxml.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-73) · [LMX adapter: document.lm2:69184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69184)
+Source: [ezxml.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-602) · [ezxml.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-70) · [LMX adapter: document.lm2:67765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67765) · [ezxml.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-73) · [LMX adapter: document.lm2:67765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67765)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -605,7 +605,7 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_parse_str`](../document.lm2#L69179):**
+**Call shape [`ezxml_parse_str`](../document.lm2#L67760):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -620,7 +620,7 @@ parse the given xml string and return an ezxml structure
 
 **C implementation:** [ezxml.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-470)
 
-Source: [ezxml.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-469) · [ezxml.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-56) · [LMX adapter: document.lm2:69169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69169) · [ezxml.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-60) · [LMX adapter: document.lm2:69169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69169)
+Source: [ezxml.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-469) · [ezxml.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-56) · [LMX adapter: document.lm2:67750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67750) · [ezxml.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-60) · [LMX adapter: document.lm2:67750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67750)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -645,7 +645,7 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 
 **Native result:** `const char * *`.
 
-**Call shape [`ezxml_pi`](../document.lm2#L69080):**
+**Call shape [`ezxml_pi`](../document.lm2#L67661):**
 
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -661,7 +661,7 @@ target
 
 **C implementation:** [ezxml.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-124)
 
-Source: [ezxml.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-122) · [ezxml.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-108) · [LMX adapter: document.lm2:69072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69072) · [ezxml.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-110) · [LMX adapter: document.lm2:69072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69072)
+Source: [ezxml.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-122) · [ezxml.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-108) · [LMX adapter: document.lm2:67653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67653) · [ezxml.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-110) · [LMX adapter: document.lm2:67653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67653)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -687,7 +687,7 @@ ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_attr`](../document.lm2#L69107):**
+**Call shape [`ezxml_set_attr`](../document.lm2#L67688):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -695,7 +695,7 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 
 **C implementation:** [ezxml.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-918)
 
-Source: [ezxml.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-916) · [ezxml.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-139) · [LMX adapter: document.lm2:69097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69097) · [ezxml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-141) · [LMX adapter: document.lm2:69097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69097)
+Source: [ezxml.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-916) · [ezxml.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-139) · [LMX adapter: document.lm2:67678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67678) · [ezxml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-141) · [LMX adapter: document.lm2:67678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67678)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -720,7 +720,7 @@ ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_flag`](../document.lm2#L69164):**
+**Call shape [`ezxml_set_flag`](../document.lm2#L67745):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -728,7 +728,7 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 
 **C implementation:** [ezxml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-959)
 
-Source: [ezxml.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-958) · [ezxml.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-147) · [LMX adapter: document.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69156) · [ezxml.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-148) · [LMX adapter: document.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69156)
+Source: [ezxml.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-958) · [ezxml.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-147) · [LMX adapter: document.lm2:67737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67737) · [ezxml.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-148) · [LMX adapter: document.lm2:67737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67737)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -753,7 +753,7 @@ ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 
 **Native result:** `ezxml_t`.
 
-**Call shape [`ezxml_set_txt`](../document.lm2#L69092):**
+**Call shape [`ezxml_set_txt`](../document.lm2#L67673):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -761,7 +761,7 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 
 **C implementation:** [ezxml.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-907)
 
-Source: [ezxml.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-906) · [ezxml.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-132) · [LMX adapter: document.lm2:69084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69084) · [ezxml.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-133) · [LMX adapter: document.lm2:69084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69084)
+Source: [ezxml.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-906) · [ezxml.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-132) · [LMX adapter: document.lm2:67665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67665) · [ezxml.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-133) · [LMX adapter: document.lm2:67665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67665)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -785,7 +785,7 @@ char * ezxml_toxml ( ezxml_t xml )
 
 **Native result:** `char *`.
 
-**Call shape [`ezxml_toxml`](../document.lm2#L69022):**
+**Call shape [`ezxml_toxml`](../document.lm2#L67603):**
 
 ```lm2
 document\markup\ezxml\ezxml_toxml(input_xml)
@@ -793,6 +793,6 @@ document\markup\ezxml\ezxml_toxml(input_xml)
 
 **C implementation:** [ezxml.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-745)
 
-Source: [ezxml.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-743) · [ezxml.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-104) · [LMX adapter: document.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69016) · [ezxml.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-106) · [LMX adapter: document.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69016)
+Source: [ezxml.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-743) · [ezxml.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-104) · [LMX adapter: document.lm2:67597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67597) · [ezxml.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=en#line-106) · [LMX adapter: document.lm2:67597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67597)
 
 **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)

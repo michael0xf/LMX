@@ -35,8 +35,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 251 | 482 | 17 |
-| LMX функциональный | 112 | 156 | 6 |
+| LMX процедурный | 251 | 478 | 17 |
+| LMX функциональный | 116 | 160 | 6 |
 | Julia | <span style="color:#176233"><u>59</u></span> | 75 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -45,19 +45,19 @@
 
 ```lmx
 Example:
-    []int: xs
+    xs :[]int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []int: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]int []
+        i :int 0
         while: i < length(xs)
             if: xs[i] % 2 != 0
-                int: j := 0
+                j :int 0
                 while: j < length(out) && out[j] != xs[i]
                     j += 1
                 if: j = length(out)
-                    FxSeqPush\append(out, (xs[i] record))
+                    FxSeqPush\append(out, (record(xs[i])))
             ---
             i += 1
         return: out
@@ -69,14 +69,14 @@ Example:
 
 ```lmx
 Example:
-    []int: xs
+    xs :[]int
     return: @
     run:
-        throws: copy(@compress\throws) copy(@unique\throws)
+        throws: copy(@(compress\throws)) copy(@(unique\throws))
         return: unique(compress(xs, xs % 2 != 0))
 ```
 
-[Полный исходник](source/lmx/J06.lm3). 112 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J06.lm3). 116 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

@@ -8,4 +8,4 @@ XlsNative:
             return: c.LIBXLS_OK
     ---
     LIBXLS_OKCallSignature :: LIBXLS_OKCall
-    @LIBXLS_OKCallSignature: LIBXLS_OK := LIBXLS_OKCall\run
+    LIBXLS_OK :@LIBXLS_OKCallSignature @(LIBXLS_OKCall\run)

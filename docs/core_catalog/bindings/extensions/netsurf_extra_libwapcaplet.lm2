@@ -3,17 +3,17 @@ include: "<assert.h>" "<stdio.h>" "<stdbool.h>" "<libwapcaplet/libwapcaplet.h>"
 
 WapcapletNative:
     UnrefCall:
-        @text\libwapcaplet\lwc_string: value
+        value :@text\libwapcaplet\lwc_string
         return: void
         run:
             c.lwc_string_unref(value)
     ---
     UnrefCallSignature :: UnrefCall
-    @UnrefCallSignature: unref := UnrefCall\run
+    unref :@UnrefCallSignature @(UnrefCall\run)
     Lwc_error_okCall:
         return: text\libwapcaplet\lwc_error
         run:
             return: c.lwc_error_ok
     ---
     Lwc_error_okCallSignature :: Lwc_error_okCall
-    @Lwc_error_okCallSignature: lwc_error_ok := Lwc_error_okCall\run
+    lwc_error_ok :@Lwc_error_okCallSignature @(Lwc_error_okCall\run)

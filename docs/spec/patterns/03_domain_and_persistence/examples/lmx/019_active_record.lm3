@@ -1,13 +1,12 @@
 Account:
-    int:
-        id := 7
-        cents := 100
-    @: db
-    int: amount
+    id :int 7
+    cents :int 100
+    db :@
+    amount :int
     debit:
         throws: Funds
-        if: amount < 0 || amount > up.int\cents
+        if: amount < 0 || amount > \cents
             throw: Funds()
-        up.int\cents -= amount
+        \cents -= amount
     save:
-        up.@\db\upsert(up.int\id up.int\cents)
+        \db\upsert(\id \cents)

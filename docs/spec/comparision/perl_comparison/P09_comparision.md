@@ -36,8 +36,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 275 | 458 | 15 |
-| LMX функциональный | <span style="color:#176233"><u>131</u></span> | 184 | 7 |
+| LMX процедурный | 275 | 454 | 15 |
+| LMX функциональный | <span style="color:#176233"><u>131</u></span> | 183 | 7 |
 | Perl | 155 | 191 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -46,18 +46,18 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []int: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]int []
+        i :int 0
         while: i < length(items)
-            int: j := 0
+            j :int 0
             while: j < length(out) && out[j] != items[i]
                 j += 1
             if: j = length(out)
-                FxSeqPush\append(out, (items[i] record))
+                FxSeqPush\append(out, (record(items[i])))
             i += 1
         return: (out; length(items) - length(out))
 ```
@@ -68,11 +68,11 @@ Example:
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@unique\throws)
-        @: selected := unique(items)
+        throws: copy(@(unique\throws))
+        selected :@ unique(items)
         return: (selected; length(items) - length(selected))
 ```
 

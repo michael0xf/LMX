@@ -10,7 +10,7 @@ Group: `db\sql\vector`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L32070) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
+| sqlite-vec | [Help](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Example](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L31104) | Adds vector functions and the vec0/vec_each virtual-table modules to an SQLite connection. |
 
 <a id="purpose-operations"></a>
 ## Vector search in SQL
@@ -21,9 +21,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | The SQLite connection in which to register the extension, error-message storage and the API table SQLite supplies to the entry point. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L32082)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117)
 
-  **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L32082):**
+  **Call shape [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -31,7 +31,7 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   **C implementation:** [sqlite-vec.c:10064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10064)
 
-  Source: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=en#line-34) · [LMX adapter: db.lm2:32073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-32073)
+  Source: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=en#line-34) · [LMX adapter: db.lm2:31108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31108)
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f).
 
@@ -50,8 +50,8 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
   SqliteVecDistance:
       return: int
       run:
-          @db\sql\sqlite3\sqlite3: database := 0
-          @db\sql\sqlite3\sqlite3_stmt: query := 0
+          database :@db\sql\sqlite3\sqlite3 0
+          query :@db\sql\sqlite3\sqlite3_stmt 0
           Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
@@ -66,9 +66,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L32089)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124)
 
-  **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L32089):**
+  **Call shape [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -95,9 +95,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [C source: sqlite-vec.c:10149 (sqlite_vec: sqlite3_vec_numpy_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
 
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L32096)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131)
 
-  **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L32096):**
+  **Call shape [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
@@ -118,9 +118,9 @@ Open an in-memory SQLite connection. Register sqlite-vec using that connection, 
 
 ```lm2
 EnableVectors:
-    @db\sql\vector\sqlite_vec\sqlite3: database
-    @@char: errorMessage
-    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
+    database :@db\sql\vector\sqlite_vec\sqlite3
+    errorMessage :@@char
+    const: api :@db\sql\vector\sqlite_vec\sqlite3_api_routines
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
@@ -128,7 +128,7 @@ EnableVectors:
 
 Status 0 means success. On the same connection `vec_distance_L2('[0,0]', '[3,4]')` now gives distance 5.
 
-[`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f) · [Reference inputs](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L70) · [Call check](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L93)
+[`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f) · [Reference inputs](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L62) · [Call check](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L83)
 
 **Practical examples**
 

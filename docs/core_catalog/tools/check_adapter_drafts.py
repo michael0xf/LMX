@@ -17,8 +17,9 @@ import build_c_catalog as census
 from build_adapter_drafts import grouped_fields, alias_rows, iterate_adapter_plans, plan_contract_errors, binding_index, source_locations
 from check_lmx_sources import check
 import native_bindings as native
+from lmx_declarations import inspection_line, single
 
-LEGACY_SOURCE_HEAD = re.compile(r"(?m)^[ \t]*(?:fn|sub|required):[ \t]+(?!#)\S")
+LEGACY_SOURCE_HEAD = re.compile(r"(?m)^[ \t]*(?:fn|sub):[ \t]+(?!#)\S")
 
 
 def declaration_fixtures():
@@ -95,7 +96,7 @@ def declaration_fixtures():
             ("ordinary_required_method", "required:\n    c.value()\n", False),
             ("legacy_sub_declaration", "sub: subtract (int: a; int: b) int\n", True),
             ("legacy_fn_declaration", "fn: compute (int: x) int\n", True),
-            ("explicit_required_flag", "required: x\n", True)):
+            ("explicit_required_flag", "required: x\n", False)):
         outcomes.append({"case": label, "pass": bool(LEGACY_SOURCE_HEAD.search(source)) == rejected})
     tensor = {"id": "fixture_tensor", "component": "tensors:mint", "name": "mt_fixture",
               "canonical_header": "mint.h", "availability": "application_implementation_required",
@@ -146,6 +147,7 @@ def main():
     by_alias = {row["alias_path"]: row for row in (*index.values(), *unavailable.values())}
     policy_seen = set()
     for line in (root / "bindings/defaults.lmx").read_text(encoding="utf-8").splitlines():
+        line = inspection_line(line)
         match = re.fullmatch(r"    @: choice\d+ (?::= )?(.*)", line)
         if not match:
             continue
@@ -266,7 +268,11 @@ def main():
                 target = row.get("default_target_path", target)
                 if target != row.get("prefixed_path", row["body_path"]):
                     errors.append(eid + ": default alias does not select its library-prefixed reference")
-            if not line.startswith("@") or not line.endswith(": " + name + " := " + target):
+            signature = (row["signature_path"].rsplit("\\", 1)[-1]
+                         if row[path_key] == row["alias_path"] else row["signature_path"])
+            reference_value = path_key == "public_path" and target == row.get("prefixed_path")
+            value = target if reference_value else "@(" + target + ")"
+            if line != single(name, "@" + signature, value):
                 errors.append(eid + ": alias does not reference its exact native body")
         if row["body_path"] not in row["old_routes"]:
             errors.append(eid + ": current native route would change the next index projection")

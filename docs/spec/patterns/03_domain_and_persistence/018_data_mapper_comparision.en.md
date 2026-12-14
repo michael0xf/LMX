@@ -14,15 +14,15 @@ An example with one table and two integer columns. Nullability, schema migration
 
 ```lmx
 Mapper:
-    @: rowStore
-    int: id
-    @: account
+    rowStore :@
+    id :int
+    account :@
     return: @
     load:
-        @: row := rowStore\read(id)
+        row :@ rowStore\read(id)
         return: (int: id := row[0], cents := row[1])
     save:
-        rowStore\write(account\int\id account\int\cents)
+        rowStore\write(account\id account\cents)
         return: account
 ```
 
@@ -80,7 +80,7 @@ Mapping resides in a separate component in every language. Creating a record/dat
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 172 | 11 |
+| LMX | 162 | 11 |
 | Python | 260 | 13 |
 | C# | 302 | 15 |
 

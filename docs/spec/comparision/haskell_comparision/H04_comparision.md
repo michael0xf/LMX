@@ -18,9 +18,9 @@ Addition:
 DefaultProbe:
     return: int
     run:
-        int: y := 100
+        y :int 100
         @:
-            fiveContext := (merge(@Addition, (int: y := 5)))
+            fiveContext := (merge(@Addition, (y :int 5)))
             add5 := fiveContext\add
         int:
             first := add5(1)
@@ -30,7 +30,7 @@ DefaultProbe:
         return: first * 1000000 + second * 10000 + third * 100 + fourth
 ```
 
-[Полный исходник](source/lmx/procedural/H04.lm3). 264 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H04.lm3). 260 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -44,14 +44,14 @@ Addition:
 DefaultProbe:
     return: int
     run:
-        int: y := 100
+        y :int 100
         @:
-            fiveContext := (merge(@Addition, (int: y := 5)))
+            fiveContext := (merge(@Addition, (y :int 5)))
             add5 := fiveContext\add
         return: add5(1) * 1000000 + add5(1, y := 25) * 10000 + add5(1, y := 0) * 100 + add5(1)
 ```
 
-[Полный исходник](source/lmx/H04.lm3). 208 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/H04.lm3). 204 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -90,6 +90,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 264 | 18 |
-| LMX — функциональный | 208 | 13 |
+| LMX — процедурный | 260 | 18 |
+| LMX — функциональный | 204 | 13 |
 | Haskell | 162 | 5 |

@@ -9,7 +9,7 @@ Set the proportional gain to 2 and both other gains to zero. Set the time step a
 
 ```lm2
 ProportionalResponse:
-    @control\pid\PIDController: controller
+    controller :@control\pid\PIDController
     return: float
     run:
         float: desired := 3.0, actual := 1.0
@@ -51,7 +51,7 @@ void PIDController_Init ( PIDController * pid )
 
 **Native result:** `void`.
 
-**Call shape [`PIDController_Init`](../control.lm2#L38):**
+**Call shape [`PIDController_Init`](../control.lm2#L37):**
 
 ```lm2
 control\pid\PIDController_Init(input_pid)
@@ -72,9 +72,9 @@ The next pass skips the call. Set the flag again when the settings change.
 
 **C implementation:** [PID.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-3)
 
-Source: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-33)
+Source: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-33)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
 
 
 <a id="method-capi_939f3e869425716a"></a>
@@ -96,7 +96,7 @@ float PIDController_Update ( PIDController * pid , float setpoint , float measur
 
 **Native result:** `float`.
 
-**Call shape [`PIDController_Update`](../control.lm2#L28):**
+**Call shape [`PIDController_Update`](../control.lm2#L27):**
 
 ```lm2
 control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
@@ -104,9 +104,9 @@ control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 
 **C implementation:** [PID.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=en#line-16)
 
-Source: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-19)
+Source: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:19](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-19)
+**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
 
 <a id="scenario-more_science_bounded_heater_control"></a>
 **A bounded heater control signal**
@@ -120,7 +120,7 @@ include: "../bindings/control.lm2"
 BoundedHeaterControl:
     return: int
     run:
-        control\pid\PIDController: pid
+        pid :control\pid\PIDController
         Standard\memset(@pid 0 sizeof(pid))
         pid\Kp := 2
         pid\T := 1

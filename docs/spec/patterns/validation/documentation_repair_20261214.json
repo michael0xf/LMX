@@ -1,0 +1,30 @@
+{
+  "revision": "2026-12-14",
+  "revision_name": "astra-language-repair-2026-12-14",
+  "base_commit": "e6258722a32123c7b93c435470ee97722e51d7a5",
+  "authoritative_input": "git archive --format=tar e6258722a32123c7b93c435470ee97722e51d7a5 docs/spec",
+  "authoritative_input_sha256": "58b7e3ce5205a877c0ee972a0911e259bd23c2a6feb6a0a1d8983783c4665fe2",
+  "scope": "Current source assembly, source report, publication receipts and hash inventories; no language execution.",
+  "source_parts": 54,
+  "source_lines": 11122,
+  "public_methods": 216,
+  "canonical_variants": 228,
+  "source_report": "patterns/LMX_Fn_Receivers/tests/STATIC_REPORT.json",
+  "source_report_sha256": "020f60911eadb6de32cfd0dc50b33c3fa108190c73da06bba035d541bec21bc9",
+  "assembled_source_sha256": "139062884474965073197384adbfd7753d3e0c2137867e963c5565016b20502f",
+  "publication_model": "patterns/PUBLICATION_DATA.json",
+  "publication_model_sha256": "e066c259b481f598905f3526d4e64e7a44010ef873c924a0edbb8a7c9b1be4a2",
+  "publication_receipts": [
+    {
+      "path": "patterns/validation/pdf_generation_20261214.json",
+      "sha256": "81e1f0d5c0b95a88fac60c8e0bc18cdfd57cd4a35cd1ef8cf17816940682ba7c",
+      "files": 21
+    },
+    {
+      "path": "patterns/validation/workbook_publication_20261214.json",
+      "sha256": "fb0df27093f210e623f19c22d8d42f4a8af57f5969924eab24fe6aae158123b9",
+      "files": 21
+    }
+  ],
+  "runtime_execution": "NOT_RUN"
+}

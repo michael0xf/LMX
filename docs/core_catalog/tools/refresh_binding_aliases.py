@@ -49,7 +49,10 @@ def managed_aliases(entries):
                 raise ValueError("Duplicate indexed public alias: " + path)
             aliases[path] = {"id": row["id"], "signature": row["signature_path"],
                              "target": row.get("default_target_path", row["body_path"])
-                             if field == "default_path" else row["body_path"]}
+                             if field == "default_path" else row["body_path"],
+                             "target_kind": "reference" if field == "default_path"
+                             and row.get("default_target_path", row["body_path"]) != row["body_path"]
+                             else "body"}
     return aliases
 
 

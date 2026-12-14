@@ -1,5 +1,7 @@
 # Migrate `send` and `receive` to common mail
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied migration requirements, reconciled through 2026-11-21. Companion documents are the [`post` contract and T01–T26 matrix](threadMessageAPI.en.md) and [main L3 semantics](../spec/LMX_semantics.en.md#thread-message-api). This specifies required implementation behavior and evidence; it does not claim that migration has already happened.

@@ -14,15 +14,15 @@
 
 ```lmx
 AccountMessage:
-    int: amount balance := 10
+    amount :int, balance :int 10
     return: int
     withdraw:
         if: amount < 0 || read() < amount
             return: 0
-        up.int\balance -= amount
+        \balance -= amount
         return: 1
     read:
-        return: up.int\balance
+        return: \balance
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.
@@ -72,7 +72,7 @@ impl Account {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 149 | 10 |
+| LMX | 136 | 10 |
 | Java | 184 | 8 |
 | Rust | 299 | 11 |
 

@@ -10,12 +10,12 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2064) | Память, строки, контейнеры, файлы и системные службы. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1993) | Память, строки, контейнеры, файлы и системные службы. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L9) | Переносимый доступ к файлам и каталогам, буферизация, блокировки и метаданные. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3366) | Каталоги платформы и доступ к файлам через интерфейс storage. |
-| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1269) | Реализация FAT поверх интерфейса блочного устройства приложения. |
-| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2571) | Компактная файловая система, устойчивая к потере питания. |
-| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3893) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3244) | Каталоги платформы и доступ к файлам через интерфейс storage. |
+| FatFs | [Справка](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L1234) | Реализация FAT поверх интерфейса блочного устройства приложения. |
+| littlefs | [Справка](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L2476) | Компактная файловая система, устойчивая к потере питания. |
+| SPIFFS | [Справка](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/fs.lm2#L3756) | Компактная файловая система для флеш-памяти с обработчиками доступа к памяти и файловыми дескрипторами приложения. |
 
 ## Содержание
 
@@ -39,13 +39,13 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pdrv`, `config`, `buff`, `sector`, `count`, `work`, `cfg`, `block_count` | Конфигурация устройства и рабочие буферы файловой системы. Sector/count задают участок физического носителя; cache и таблица дескрипторов имеют отдельные размеры. |
 
-- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3819)
+- [`fs\GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682)
 
   Запрашивает оставшееся пространство в контейнере хранения.
 
   **Результат:** объем оставшегося пространства в byte.
 
-  **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3819):**
+  **Форма вызова [`SDL_GetStorageSpaceRemaining`](../../docs/core_catalog/bindings/fs.lm2#L3682):**
 
   ```lm2
   fs\sdl\GetStorageSpaceRemaining(input_storage)
@@ -58,7 +58,7 @@
 
   ```lm2
   ReadGetStorageSpaceRemaining:
-      @fs\sdl\SDL_Storage: storage
+      storage :@fs\sdl\SDL_Storage
       return: fs\sdl\Uint64
       run:
           return: fs\sdl\GetStorageSpaceRemaining(storage)
@@ -78,17 +78,17 @@
 
   **Реализация C:** [SDL_storage.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-412)
 
-  Источник: [SDL_storage.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-627) · [Адаптер LMX: fs.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3812) · [SDL_storage.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-638) · [Адаптер LMX: fs.lm2:3812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3812)
+  Источник: [SDL_storage.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-627) · [Адаптер LMX: fs.lm2:3675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3675) · [SDL_storage.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-638) · [Адаптер LMX: fs.lm2:3675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3675)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d9830a7767881e7f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetStorageSpaceRemaining](https://wiki.libsdl.org/SDL3/SDL_GetStorageSpaceRemaining) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4392)
+- [`fs\SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256)
 
   Запускает проверку целостности данной файловой системы.
 
-  **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4392):**
+  **Форма вызова [`SPIFFS_check`](../../docs/core_catalog/bindings/fs.lm2#L4256):**
 
   ```lm2
   fs\spiffs\SPIFFS_check(input_fs)
@@ -96,17 +96,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1147)
 
-  Источник: [spiffs.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-601) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386) · [spiffs.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  Источник: [spiffs.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-601) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250) · [spiffs.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_031d6b881f475947).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:605 (spiffs: SPIFFS_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:605 (spiffs: SPIFFS_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
-- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4404)
+- [`fs\SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268)
 
   Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
 
-  **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4404):**
+  **Форма вызова [`SPIFFS_format`](../../docs/core_catalog/bindings/fs.lm2#L4268):**
 
   ```lm2
   fs\spiffs\SPIFFS_format(input_fs)
@@ -123,17 +123,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-30)
 
-  Источник: [spiffs.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-621) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386) · [spiffs.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-634) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  Источник: [spiffs.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-621) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250) · [spiffs.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-634) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_dca7746b18558b3d).
 
-  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:634 (spiffs: SPIFFS_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-634) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:634 (spiffs: SPIFFS_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-634) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
-- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4381)
+- [`fs\SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245)
 
   Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
 
-  **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4381):**
+  **Форма вызова [`SPIFFS_gc`](../../docs/core_catalog/bindings/fs.lm2#L4245):**
 
   ```lm2
   fs\spiffs\SPIFFS_gc(input_fs input_size)
@@ -150,17 +150,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1219)
 
-  Источник: [spiffs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:4370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4370) · [spiffs.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-684) · [Адаптер LMX: fs.lm2:4370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4370)
+  Источник: [spiffs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4234) · [spiffs.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-684) · [Адаптер LMX: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_0174057ca7a93fa8).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:684 (spiffs: SPIFFS_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-684) · [Адаптер LMX: fs.lm2:4370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4370)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:684 (spiffs: SPIFFS_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-684) · [Адаптер LMX: fs.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4234)
 
-- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4312)
+- [`fs\SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176)
 
   Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
 
-  **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4312):**
+  **Форма вызова [`SPIFFS_gc_quick`](../../docs/core_catalog/bindings/fs.lm2#L4176):**
 
   ```lm2
   fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
@@ -181,17 +181,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1199)
 
-  Источник: [spiffs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-642) · [Адаптер LMX: fs.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4302) · [spiffs.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-665) · [Адаптер LMX: fs.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4302)
+  Источник: [spiffs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-642) · [Адаптер LMX: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4166) · [spiffs.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-665) · [Адаптер LMX: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5c1f460d045df2e3).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:665 (spiffs: SPIFFS_gc_quick)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-665) · [Адаптер LMX: fs.lm2:4302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4302)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:665 (spiffs: SPIFFS_gc_quick)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-665) · [Адаптер LMX: fs.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4166)
 
-- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L4039)
+- [`fs\SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903)
 
   Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
-  **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L4039):**
+  **Форма вызова [`SPIFFS_mount`](../../docs/core_catalog/bindings/fs.lm2#L3903):**
 
   ```lm2
   fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_space_size input_cache input_cache_size input_check_cb_f)
@@ -199,17 +199,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-71)
 
-  Источник: [spiffs.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-376) · [Адаптер LMX: fs.lm2:4017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4017) · [spiffs.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-391) · [Адаптер LMX: fs.lm2:4017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4017)
+  Источник: [spiffs.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-376) · [Адаптер LMX: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3881) · [spiffs.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-391) · [Адаптер LMX: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_ba9e4ef8efb9bb83).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:391 (spiffs: SPIFFS_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-391) · [Адаптер LMX: fs.lm2:4017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4017)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:391 (spiffs: SPIFFS_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-391) · [Адаптер LMX: fs.lm2:3881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3881)
 
-- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4420)
+- [`fs\SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284)
 
   Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
-  **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4420):**
+  **Форма вызова [`SPIFFS_mounted`](../../docs/core_catalog/bindings/fs.lm2#L4284):**
 
   ```lm2
   fs\spiffs\SPIFFS_mounted(input_fs)
@@ -217,17 +217,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-26)
 
-  Источник: [spiffs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:4414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4414) · [spiffs.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:4414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4414)
+  Источник: [spiffs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4278) · [spiffs.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4278)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9f858b4a3277e95d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:640 (spiffs: SPIFFS_mounted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:4414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4414)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:640 (spiffs: SPIFFS_mounted)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:4278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4278)
 
-- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4458)
+- [`fs\SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322)
 
   Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
 
-  **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4458):**
+  **Форма вызова [`SPIFFS_probe_fs`](../../docs/core_catalog/bindings/fs.lm2#L4322):**
 
   ```lm2
   fs\spiffs\SPIFFS_probe_fs(input_config)
@@ -252,17 +252,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-63)
 
-  Источник: [spiffs.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-343) · [Адаптер LMX: fs.lm2:4451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4451) · [spiffs.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:4451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4451)
+  Источник: [spiffs.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-343) · [Адаптер LMX: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4315) · [spiffs.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d2d4d784d9a22385).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:373 (spiffs: SPIFFS_probe_fs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:4451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4451)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:373 (spiffs: SPIFFS_probe_fs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:4315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4315)
 
-- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4435)
+- [`fs\SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299)
 
   Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
-  **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4435):**
+  **Форма вызова [`SPIFFS_unmount`](../../docs/core_catalog/bindings/fs.lm2#L4299):**
 
   ```lm2
   fs\spiffs\SPIFFS_unmount(input_fs)
@@ -270,17 +270,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-155)
 
-  Источник: [spiffs.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-396) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424) · [spiffs.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424)
+  Источник: [spiffs.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-396) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288) · [spiffs.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_bc3e2686f725ce0d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:401 (spiffs: SPIFFS_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:401 (spiffs: SPIFFS_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288)
 
-- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4410)
+- [`fs\SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274)
 
   Распечатывает визуализацию файловой системы.
 
-  **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4410):**
+  **Форма вызова [`SPIFFS_vis`](../../docs/core_catalog/bindings/fs.lm2#L4274):**
 
   ```lm2
   fs\spiffs\SPIFFS_vis(input_fs)
@@ -288,11 +288,11 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1430)
 
-  Источник: [spiffs.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-796) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386) · [spiffs.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  Источник: [spiffs.h:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-796) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250) · [spiffs.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9c3719bb0e0fe071).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:800 (spiffs: SPIFFS_vis)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:800 (spiffs: SPIFFS_vis)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
 - [`fs\disk_initialize`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.md#method-capi_294fd1e9db8023cd)
 
@@ -356,11 +356,11 @@
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1805)
+- [`fs\f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727)
 
   Получить количество свободных кластеров на диске
 
-  **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1805):**
+  **Форма вызова [`f_getfree`](../../docs/core_catalog/bindings/fs.lm2#L1727):**
 
   ```lm2
   fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
@@ -368,17 +368,17 @@
 
   **Реализация C:** [ff.c:4944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4944)
 
-  Источник: [ff.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-344) · [Адаптер LMX: fs.lm2:1795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1795) · [ff.c:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4947)
+  Источник: [ff.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-344) · [Адаптер LMX: fs.lm2:1717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1717) · [ff.c:4947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_161f538904957afb).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1846)
+- [`fs\f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768)
 
   Получить метку тома
 
-  **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1846):**
+  **Форма вызова [`f_getlabel`](../../docs/core_catalog/bindings/fs.lm2#L1768):**
 
   ```lm2
   fs\fatfs\f_getlabel(input_path input_label input_vsn)
@@ -386,17 +386,17 @@
 
   **Реализация C:** [ff.c:5507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5507)
 
-  Источник: [ff.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-345) · [Адаптер LMX: fs.lm2:1836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1836) · [ff.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5509)
+  Источник: [ff.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-345) · [Адаптер LMX: fs.lm2:1758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1758) · [ff.c:5509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5509)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_eeab82ac7969cd42).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1876)
+- [`fs\f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798)
 
   Создайте том FAT.
 
-  **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1876):**
+  **Форма вызова [`f_mkfs`](../../docs/core_catalog/bindings/fs.lm2#L1798):**
 
   ```lm2
   fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
@@ -404,17 +404,17 @@
 
   **Реализация C:** [ff.c:6048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6048)
 
-  Источник: [ff.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-350) · [Адаптер LMX: fs.lm2:1864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1864) · [ff.c:6052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6052)
+  Источник: [ff.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-350) · [Адаптер LMX: fs.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1786) · [ff.c:6052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_3ba4962843481532).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1654)
+- [`fs\f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576)
 
   Подключить/отключить логический диск
 
-  **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1654):**
+  **Форма вызова [`f_mount`](../../docs/core_catalog/bindings/fs.lm2#L1576):**
 
   ```lm2
   fs\fatfs\f_mount(input_fs input_path input_opt)
@@ -422,17 +422,17 @@
 
   **Реализация C:** [ff.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3744)
 
-  Источник: [ff.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-349) · [Адаптер LMX: fs.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1644) · [ff.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3745)
+  Источник: [ff.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-349) · [Адаптер LMX: fs.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1566) · [ff.c:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_3d0c9226b48a115f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1941)
+- [`fs\f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863)
 
   Установить метку тома
 
-  **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1941):**
+  **Форма вызова [`f_setlabel`](../../docs/core_catalog/bindings/fs.lm2#L1863):**
 
   ```lm2
   fs\fatfs\f_setlabel(input_label)
@@ -440,17 +440,17 @@
 
   **Реализация C:** [ff.c:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5608)
 
-  Источник: [ff.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-346) · [Адаптер LMX: fs.lm2:1935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1935) · [ff.c:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5609)
+  Источник: [ff.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-346) · [Адаптер LMX: fs.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1857) · [ff.c:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5609)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_f44ffb14ab3399f1).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2822)
+- [`fs\lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632)
 
   Отформатируйте блочное устройство с помощью Littlefs.
 
-  **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2822):**
+  **Форма вызова [`lfs_format`](../../docs/core_catalog/bindings/fs.lm2#L2632):**
 
   ```lm2
   fs\littlefs\lfs_format(input_lfs input_config)
@@ -469,17 +469,17 @@
 
   **Реализация C:** [lfs.c:5980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-5980)
 
-  Источник: [lfs.c:5978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-5978) · [lfs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-477) · [Адаптер LMX: fs.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2813)
+  Источник: [lfs.c:5978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-5978) · [lfs.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-477) · [Адаптер LMX: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d121f19bace7d4eb).
 
-  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:484 (littlefs: lfs_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-484) · [Адаптер LMX: fs.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2813)
+  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:484 (littlefs: lfs_format)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-484) · [Адаптер LMX: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2623)
 
-- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L3105)
+- [`fs\lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915)
 
   Попробуйте любую работу по уборке
 
-  **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L3105):**
+  **Форма вызова [`lfs_fs_gc`](../../docs/core_catalog/bindings/fs.lm2#L2915):**
 
   ```lm2
   fs\littlefs\lfs_fs_gc(input_lfs)
@@ -502,17 +502,17 @@
 
   **Реализация C:** [lfs.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6497)
 
-  Источник: [lfs.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-749) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099) · [lfs.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-763) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  Источник: [lfs.h:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-749) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909) · [lfs.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-763) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_44fe64437205c7fa).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:763 (littlefs: lfs_fs_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-763) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:763 (littlefs: lfs_fs_gc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-763) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
-- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2795)
+- [`fs\lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605)
 
   Увеличивает файловую систему до нового размера, обновляя суперблок новым количеством блоков.
 
-  **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2795):**
+  **Форма вызова [`lfs_fs_grow`](../../docs/core_catalog/bindings/fs.lm2#L2605):**
 
   ```lm2
   fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
@@ -530,17 +530,17 @@
 
   **Реализация C:** [lfs.c:6513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6513)
 
-  Источник: [lfs.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-767) · [Адаптер LMX: fs.lm2:2787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2787) · [lfs.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-777) · [Адаптер LMX: fs.lm2:2787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2787)
+  Источник: [lfs.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-767) · [Адаптер LMX: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2597) · [lfs.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-777) · [Адаптер LMX: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_a00f8b023b4041c8).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:777 (littlefs: lfs_fs_grow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-777) · [Адаптер LMX: fs.lm2:2787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2787)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:777 (littlefs: lfs_fs_grow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-777) · [Адаптер LMX: fs.lm2:2597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2597)
 
-- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L3111)
+- [`fs\lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921)
 
   Попытайтесь сделать файловую систему согласованной и готовой к записи.
 
-  **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L3111):**
+  **Форма вызова [`lfs_fs_mkconsistent`](../../docs/core_catalog/bindings/fs.lm2#L2921):**
 
   ```lm2
   fs\littlefs\lfs_fs_mkconsistent(input_lfs)
@@ -557,17 +557,17 @@
 
   **Реализация C:** [lfs.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6481)
 
-  Источник: [lfs.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-737) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099) · [lfs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  Источник: [lfs.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-737) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909) · [lfs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_a1e4e1d35ef5a281).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:745 (littlefs: lfs_fs_mkconsistent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:745 (littlefs: lfs_fs_mkconsistent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
-- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2782)
+- [`fs\lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592)
 
   Пройти через все блоки, используемые файловой системой.
 
-  **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2782):**
+  **Форма вызова [`lfs_fs_traverse`](../../docs/core_catalog/bindings/fs.lm2#L2592):**
 
   ```lm2
   fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
@@ -584,17 +584,17 @@
 
   **Реализация C:** [lfs.c:6465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6465)
 
-  Источник: [lfs.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-727) · [Адаптер LMX: fs.lm2:2772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2772) · [lfs.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-734) · [Адаптер LMX: fs.lm2:2772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2772)
+  Источник: [lfs.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-727) · [Адаптер LMX: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2582) · [lfs.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-734) · [Адаптер LMX: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2582)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d281d61542ee7c6e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:734 (littlefs: lfs_fs_traverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-734) · [Адаптер LMX: fs.lm2:2772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2772)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:734 (littlefs: lfs_fs_traverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-734) · [Адаптер LMX: fs.lm2:2582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2582)
 
-- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2809)
+- [`fs\lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619)
 
   Попытки перенести предыдущую версию Littlefs
 
-  **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2809):**
+  **Форма вызова [`lfs_migrate`](../../docs/core_catalog/bindings/fs.lm2#L2619):**
 
   ```lm2
   fs\littlefs\lfs_migrate(input_lfs input_cfg)
@@ -613,17 +613,17 @@
 
   **Реализация C:** [lfs.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6529)
 
-  Источник: [lfs.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-782) · [Адаптер LMX: fs.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2800) · [lfs.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-793) · [Адаптер LMX: fs.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2800)
+  Источник: [lfs.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-782) · [Адаптер LMX: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2610) · [lfs.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-793) · [Адаптер LMX: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_be348c9b5fab59dc).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:793 (littlefs: lfs_migrate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-793) · [Адаптер LMX: fs.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2800)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:793 (littlefs: lfs_migrate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-793) · [Адаптер LMX: fs.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2610)
 
-- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2830)
+- [`fs\lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640)
 
   Крепится немного
 
-  **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2830):**
+  **Форма вызова [`lfs_mount`](../../docs/core_catalog/bindings/fs.lm2#L2640):**
 
   ```lm2
   fs\littlefs\lfs_mount(input_lfs input_config)
@@ -640,17 +640,17 @@
 
   **Реализация C:** [lfs.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6010)
 
-  Источник: [lfs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-487) · [Адаптер LMX: fs.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2813) · [lfs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-495) · [Адаптер LMX: fs.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2813)
+  Источник: [lfs.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-487) · [Адаптер LMX: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2623) · [lfs.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-495) · [Адаптер LMX: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_aced235de146b953).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:495 (littlefs: lfs_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-495) · [Адаптер LMX: fs.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2813)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:495 (littlefs: lfs_mount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-495) · [Адаптер LMX: fs.lm2:2623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2623)
 
-- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3117)
+- [`fs\lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927)
 
   Размонтирует немногоfs
 
-  **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L3117):**
+  **Форма вызова [`lfs_unmount`](../../docs/core_catalog/bindings/fs.lm2#L2927):**
 
   ```lm2
   fs\littlefs\lfs_unmount(input_lfs)
@@ -666,11 +666,11 @@
 
   **Реализация C:** [lfs.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6039)
 
-  Источник: [lfs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099) · [lfs.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-501) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  Источник: [lfs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909) · [lfs.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-501) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d2935483c91c5e03).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:501 (littlefs: lfs_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-501) · [Адаптер LMX: fs.lm2:3099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3099)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:501 (littlefs: lfs_unmount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-501) · [Адаптер LMX: fs.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2909)
 
 <a id="purpose-paths"></a>
 ## Пути и имена файлов
@@ -683,13 +683,13 @@
 | `path`, `newpath`, `oldpath`, `filepath` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `p`, `flags`, `liststr`, `pathelts`, `rootpath`, `addpath`, `org`, `app` | Части пути, корень и добавляемый участок либо организация/приложение для системного каталога. Flags/style задают правила нормализации и синтаксис пути. |
 
-- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3796)
+- [`fs\GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659)
 
   Получите каталог, из которого было запущено приложение.
 
   **Результат:** абсолютный путь в UTF-8 encoding к каталогу данных приложения. NULL будет возвращен в случае ошибки или, если платформа не реализует эту функцию, вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3796):**
+  **Форма вызова [`SDL_GetBasePath`](../../docs/core_catalog/bindings/fs.lm2#L3659):**
 
   ```lm2
   fs\sdl\GetBasePath()
@@ -728,19 +728,19 @@
 
   **Реализация C:** [SDL_filesystem.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-487)
 
-  Источник: [SDL_filesystem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-57) · [Адаптер LMX: fs.lm2:3788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3788) · [SDL_filesystem.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-101) · [Адаптер LMX: fs.lm2:3788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3788)
+  Источник: [SDL_filesystem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-57) · [Адаптер LMX: fs.lm2:3651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3651) · [SDL_filesystem.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-101) · [Адаптер LMX: fs.lm2:3651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97652b340912f89b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetBasePath](https://wiki.libsdl.org/SDL3/SDL_GetBasePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3614)
+- [`fs\GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477)
 
   Получить информацию о пути к файловой системе.
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
+  **Форма вызова [`SDL_GetPathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3477):**
 
   ```lm2
   fs\sdl\GetPathInfo(input_path input_info)
@@ -759,19 +759,19 @@
 
   **Реализация C:** [SDL_filesystem.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-130)
 
-  Источник: [SDL_filesystem.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-456) · [Адаптер LMX: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3603) · [SDL_filesystem.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-473) · [Адаптер LMX: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3603)
+  Источник: [SDL_filesystem.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-456) · [Адаптер LMX: fs.lm2:3466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3466) · [SDL_filesystem.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-473) · [Адаптер LMX: fs.lm2:3466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b36a89da1a90c489).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPathInfo](https://wiki.libsdl.org/SDL3/SDL_GetPathInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3506)
+- [`fs\GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369)
 
   Получите путь для пользователя и приложения, по которому можно записывать файлы.
 
   **Результат:** string UTF-8  каталога пользователя в нотации, зависящей от платформы. NULL, если возникла проблема (не удалось создать каталог и т. д.). Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3506):**
+  **Форма вызова [`SDL_GetPrefPath`](../../docs/core_catalog/bindings/fs.lm2#L3369):**
 
   ```lm2
   fs\sdl\GetPrefPath(input_org input_app)
@@ -819,19 +819,19 @@
 
   **Реализация C:** [SDL_filesystem.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-522)
 
-  Источник: [SDL_filesystem.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-103) · [Адаптер LMX: fs.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3497) · [SDL_filesystem.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-164) · [Адаптер LMX: fs.lm2:3497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3497)
+  Источник: [SDL_filesystem.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-103) · [Адаптер LMX: fs.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3360) · [SDL_filesystem.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-164) · [Адаптер LMX: fs.lm2:3360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2af244a456a90e8d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPrefPath](https://wiki.libsdl.org/SDL3/SDL_GetPrefPath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3735)
+- [`fs\GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598)
 
   Получите информацию о пути к файловой системе в контейнере хранения.
 
   **Результат:** true в случае успеха или false, если файл не существует или произошел другой сбой; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3735):**
+  **Форма вызова [`SDL_GetStoragePathInfo`](../../docs/core_catalog/bindings/fs.lm2#L3598):**
 
   ```lm2
   fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
@@ -848,19 +848,19 @@
 
   **Реализация C:** [SDL_storage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-387)
 
-  Источник: [SDL_storage.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-611) · [Адаптер LMX: fs.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3722) · [SDL_storage.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-625) · [Адаптер LMX: fs.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3722)
+  Источник: [SDL_storage.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-611) · [Адаптер LMX: fs.lm2:3585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3585) · [SDL_storage.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-625) · [Адаптер LMX: fs.lm2:3585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_781a7a4ec93efa1f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetStoragePathInfo](https://wiki.libsdl.org/SDL3/SDL_GetStoragePathInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3524)
+- [`fs\RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387)
 
   Удалить файл или пустой каталог.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3524):**
+  **Форма вызова [`SDL_RemovePath`](../../docs/core_catalog/bindings/fs.lm2#L3387):**
 
   ```lm2
   fs\sdl\RemovePath(input_path)
@@ -872,8 +872,8 @@
   Сохраним ответ `RemovePath` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := fs\sdl\RemovePath(path)
+  matches :int 0
+  flag :native_bool fs\sdl\RemovePath(path)
   if: flag
       matches += 1
   ```
@@ -893,19 +893,19 @@
 
   **Реализация C:** [SDL_filesystem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-28)
 
-  Источник: [SDL_filesystem.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-371) · [Адаптер LMX: fs.lm2:3510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3510) · [SDL_filesystem.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-385) · [Адаптер LMX: fs.lm2:3510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3510)
+  Источник: [SDL_filesystem.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-371) · [Адаптер LMX: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3373) · [SDL_filesystem.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-385) · [Адаптер LMX: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7b76c5154df8fd7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemovePath](https://wiki.libsdl.org/SDL3/SDL_RemovePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3636)
+- [`fs\RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499)
 
   Удалите файл или пустой каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3636):**
+  **Форма вызова [`SDL_RemoveStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3499):**
 
   ```lm2
   fs\sdl\RemoveStoragePath(input_storage input_path)
@@ -922,19 +922,19 @@
 
   **Реализация C:** [SDL_storage.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-321)
 
-  Источник: [SDL_storage.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-567) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619) · [SDL_storage.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-579) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619)
+  Источник: [SDL_storage.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-567) · [Адаптер LMX: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3482) · [SDL_storage.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-579) · [Адаптер LMX: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f839314b14c1b49).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveStoragePath](https://wiki.libsdl.org/SDL3/SDL_RemoveStoragePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3493)
+- [`fs\RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356)
 
   Переименуйте файл или каталог.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3493):**
+  **Форма вызова [`SDL_RenamePath`](../../docs/core_catalog/bindings/fs.lm2#L3356):**
 
   ```lm2
   fs\sdl\RenamePath(input_oldpath input_newpath)
@@ -957,19 +957,19 @@
 
   **Реализация C:** [SDL_filesystem.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-36)
 
-  Источник: [SDL_filesystem.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-387) · [Адаптер LMX: fs.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3477) · [SDL_filesystem.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-410) · [Адаптер LMX: fs.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3477)
+  Источник: [SDL_filesystem.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-387) · [Адаптер LMX: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3340) · [SDL_filesystem.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-410) · [Адаптер LMX: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_303d15e92f2a2e0d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RenamePath](https://wiki.libsdl.org/SDL3/SDL_RenamePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3678)
+- [`fs\RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541)
 
   Переименуйте файл или каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3678):**
+  **Форма вызова [`SDL_RenameStoragePath`](../../docs/core_catalog/bindings/fs.lm2#L3541):**
 
   ```lm2
   fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
@@ -986,17 +986,17 @@
 
   **Реализация C:** [SDL_storage.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-339)
 
-  Источник: [SDL_storage.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-581) · [Адаптер LMX: fs.lm2:3659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3659) · [SDL_storage.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-594) · [Адаптер LMX: fs.lm2:3659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3659)
+  Источник: [SDL_storage.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-581) · [Адаптер LMX: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3522) · [SDL_storage.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-594) · [Адаптер LMX: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d60c14348e5b3d3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RenameStoragePath](https://wiki.libsdl.org/SDL3/SDL_RenameStoragePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L758)
+- [`fs\filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729)
 
   Определите кодировку, используемую внутри function FilePath. Используйте apr_os_locale_encoding() и/или apr_os_default_encoding(), чтобы получить имя кодировки пути, если оно не UTF-8..
 
-  **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L758):**
+  **Форма вызова [`apr_filepath_encoding`](../../docs/core_catalog/bindings/fs.lm2#L729):**
 
   ```lm2
   fs\apr\filepath_encoding(input_style input_p)
@@ -1004,17 +1004,17 @@
 
   **Реализация C — варианты исходников:** [unix/filepath.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-306) · [win32/filepath.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-993)
 
-  Источник: [apr_file_info.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-412) · [Адаптер LMX: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-749) · [apr_file_info.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-419) · [Адаптер LMX: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-749)
+  Источник: [apr_file_info.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-412) · [Адаптер LMX: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-720) · [apr_file_info.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-419) · [Адаптер LMX: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b1a5a55affbcff30).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L1003)
+- [`fs\filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974)
 
   Вернуть путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L1003):**
+  **Форма вызова [`apr_filepath_get`](../../docs/core_catalog/bindings/fs.lm2#L974):**
 
   ```lm2
   fs\apr\filepath_get(input_path input_flags input_p)
@@ -1022,17 +1022,17 @@
 
   **Реализация C — варианты исходников:** [netware/filesys.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=ru#line-67) · [os2/filesys.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=ru#line-109) · [filepath.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-37) · [win32/filesys.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=ru#line-173)
 
-  Источник: [apr_file_info.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-386) · [Адаптер LMX: fs.lm2:993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-993) · [apr_file_info.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-393) · [Адаптер LMX: fs.lm2:993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-993)
+  Источник: [apr_file_info.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-386) · [Адаптер LMX: fs.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-964) · [apr_file_info.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-393) · [Адаптер LMX: fs.lm2:964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-964)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f433b74409a52857).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1040)
+- [`fs\filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011)
 
   Объединить список компонентов пути поиска в один путь поиска. string emtpy в исходном array игнорируются. разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1040):**
+  **Форма вызова [`apr_filepath_list_merge`](../../docs/core_catalog/bindings/fs.lm2#L1011):**
 
   ```lm2
   fs\apr\filepath_list_merge(input_liststr input_pathelts input_p)
@@ -1040,17 +1040,17 @@
 
   **Реализация C — варианты исходников:** [unix/filepath.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-299) · [win32/filepath.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-985)
 
-  Источник: [apr_file_info.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:1029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1029) · [apr_file_info.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-382) · [Адаптер LMX: fs.lm2:1029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1029)
+  Источник: [apr_file_info.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1000) · [apr_file_info.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-382) · [Адаптер LMX: fs.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ffb64ba2016ab025).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L789)
+- [`fs\filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760)
 
   Разделение пути поиска на отдельные компоненты. Пустые компоненты пути не становятся частью `pathelts.`. Разделитель путей в `liststr` зависит от системы; например, ':' в Unix, ';' в Windows и т. д.
 
-  **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L789):**
+  **Форма вызова [`apr_filepath_list_split`](../../docs/core_catalog/bindings/fs.lm2#L760):**
 
   ```lm2
   fs\apr\filepath_list_split(input_pathelts input_liststr input_p)
@@ -1058,17 +1058,17 @@
 
   **Реализация C — варианты исходников:** [unix/filepath.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-292) · [win32/filepath.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-978)
 
-  Источник: [apr_file_info.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-360) · [Адаптер LMX: fs.lm2:778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-778) · [apr_file_info.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-369) · [Адаптер LMX: fs.lm2:778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-778)
+  Источник: [apr_file_info.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-360) · [Адаптер LMX: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-749) · [apr_file_info.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-369) · [Адаптер LMX: fs.lm2:749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9095b6d45911e65b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L1024)
+- [`fs\filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995)
 
   Объедините дополнительный путь к файлу с ранее обработанным корневым путем, если задан flag APR_FILEPATH_TRUENAME, а путь добавления содержит подстановочные знаки ('*', '?') на платформах, которые не поддерживают такие символы в именах файлов, пути будут объединены, но код результата будет APR_EPATHWILD, и все последующие сегменты не будут отражать истинные имена файлов, включая подстановочные знаки и последующие сегменты.
 
-  **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L1024):**
+  **Форма вызова [`apr_filepath_merge`](../../docs/core_catalog/bindings/fs.lm2#L995):**
 
   ```lm2
   fs\apr\filepath_merge(input_newpath input_rootpath input_addpath input_flags input_p)
@@ -1076,17 +1076,17 @@
 
   **Реализация C — варианты исходников:** [unix/filepath.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-81) · [win32/filepath.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-352)
 
-  Источник: [apr_file_info.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-341) · [Адаптер LMX: fs.lm2:1008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1008) · [apr_file_info.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-354) · [Адаптер LMX: fs.lm2:1008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1008)
+  Источник: [apr_file_info.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-341) · [Адаптер LMX: fs.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-979) · [apr_file_info.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-354) · [Адаптер LMX: fs.lm2:979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d5706720145d03e1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L369)
+- [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340)
 
   Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo".
 
-  **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L369):**
+  **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L340):**
 
   ```lm2
   fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
@@ -1105,17 +1105,17 @@
 
   **Реализация C — варианты исходников:** [unix/filepath.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-64) · [win32/filepath.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-40)
 
-  Источник: [apr_file_info.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-313) · [Адаптер LMX: fs.lm2:354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-354) · [apr_file_info.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-336) · [Адаптер LMX: fs.lm2:354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-354)
+  Источник: [apr_file_info.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-313) · [Адаптер LMX: fs.lm2:325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-325) · [apr_file_info.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-336) · [Адаптер LMX: fs.lm2:325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe4c4aa63578b8c6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L421)
+- [`fs\filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392)
 
   Установите путь к файлу по умолчанию (для относительных имен файлов)
 
-  **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L421):**
+  **Форма вызова [`apr_filepath_set`](../../docs/core_catalog/bindings/fs.lm2#L392):**
 
   ```lm2
   fs\apr\filepath_set(input_path input_p)
@@ -1123,7 +1123,7 @@
 
   **Реализация C — варианты исходников:** [netware/filesys.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilesys.c&lang=ru#line-98) · [os2/filesys.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilesys.c&lang=ru#line-137) · [filepath.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-56) · [win32/filesys.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilesys.c&lang=ru#line-206)
 
-  Источник: [apr_file_info.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-396) · [Адаптер LMX: fs.lm2:413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-413) · [apr_file_info.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-413)
+  Источник: [apr_file_info.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-396) · [Адаптер LMX: fs.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-384) · [apr_file_info.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1ec7bf2314b39b02).
 
@@ -1140,13 +1140,13 @@
 | `path`, `dirname` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pattern`, `callback`, `userdata`, `fno`, `count`, `perm`, `e`, `info` | Шаблон отбора, callback обхода и сведения о записи. Wanted выбирает поля метаданных; off задаёт позицию обхода, perm/mode — права создаваемого каталога. |
 
-- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
+- [`fs\CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380)
 
   Создайте каталог и все отсутствующие родительские каталоги.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517):**
+  **Форма вызова [`SDL_CreateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3380):**
 
   ```lm2
   fs\sdl\CreateDirectory(input_path)
@@ -1158,8 +1158,8 @@
   Сохраним ответ `CreateDirectory` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := fs\sdl\CreateDirectory(path)
+  matches :int 0
+  flag :native_bool fs\sdl\CreateDirectory(path)
   if: flag
       matches += 1
   ```
@@ -1181,19 +1181,19 @@
 
   **Реализация C:** [SDL_filesystem.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-58)
 
-  Источник: [SDL_filesystem.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-288) · [Адаптер LMX: fs.lm2:3510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3510) · [SDL_filesystem.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-304) · [Адаптер LMX: fs.lm2:3510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3510)
+  Источник: [SDL_filesystem.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-288) · [Адаптер LMX: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3373) · [SDL_filesystem.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-304) · [Адаптер LMX: fs.lm2:3373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d6836e2b5b1f093f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateDirectory](https://wiki.libsdl.org/SDL3/SDL_CreateDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3628)
+- [`fs\CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491)
 
   Создайте каталог в записываемом контейнере хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3628):**
+  **Форма вызова [`SDL_CreateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3491):**
 
   ```lm2
   fs\sdl\CreateStorageDirectory(input_storage input_path)
@@ -1210,19 +1210,19 @@
 
   **Реализация C:** [SDL_storage.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-286)
 
-  Источник: [SDL_storage.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-524) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619) · [SDL_storage.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619)
+  Источник: [SDL_storage.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-524) · [Адаптер LMX: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3482) · [SDL_storage.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3482)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_211db76e32ca46d5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_CreateStorageDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3551)
+- [`fs\EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414)
 
   Перечислите каталог с помощью callback.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3551):**
+  **Форма вызова [`SDL_EnumerateDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3414):**
 
   ```lm2
   fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
@@ -1243,19 +1243,19 @@
 
   **Реализация C:** [SDL_filesystem.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-119)
 
-  Источник: [SDL_filesystem.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-346) · [Адаптер LMX: fs.lm2:3540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3540) · [SDL_filesystem.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-369) · [Адаптер LMX: fs.lm2:3540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3540)
+  Источник: [SDL_filesystem.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-346) · [Адаптер LMX: fs.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3403) · [SDL_filesystem.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-369) · [Адаптер LMX: fs.lm2:3403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_305bc1c363fa4943).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_EnumerateDirectory](https://wiki.libsdl.org/SDL3/SDL_EnumerateDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3654)
+- [`fs\EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517)
 
   Перечислите каталог в контейнере хранения с помощью callback.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3654):**
+  **Форма вызова [`SDL_EnumerateStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3517):**
 
   ```lm2
   fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
@@ -1278,19 +1278,19 @@
 
   **Реализация C:** [SDL_storage.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-304)
 
-  Источник: [SDL_storage.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-538) · [Адаптер LMX: fs.lm2:3641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3641) · [SDL_storage.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-565) · [Адаптер LMX: fs.lm2:3641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3641)
+  Источник: [SDL_storage.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-538) · [Адаптер LMX: fs.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3504) · [SDL_storage.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-565) · [Адаптер LMX: fs.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_831715042406bdf8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_EnumerateStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_EnumerateStorageDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3807)
+- [`fs\GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670)
 
   Получите то, что система считает "current working directory.".
 
   **Результат:** string UTF-8  текущего рабочего каталога в нотации, зависящей от платформы. NULL, если есть проблемы. Его следует освободить с помощью SDL_free(), когда он больше не нужен.
 
-  **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3807):**
+  **Форма вызова [`SDL_GetCurrentDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3670):**
 
   ```lm2
   fs\sdl\GetCurrentDirectory()
@@ -1313,19 +1313,19 @@
 
   **Реализация C:** [SDL_filesystem.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-537)
 
-  Источник: [SDL_filesystem.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-508) · [Адаптер LMX: fs.lm2:3799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3799) · [SDL_filesystem.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:3799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3799)
+  Источник: [SDL_filesystem.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-508) · [Адаптер LMX: fs.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3662) · [SDL_filesystem.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:3662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c6d6b69233691886).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCurrentDirectory](https://wiki.libsdl.org/SDL3/SDL_GetCurrentDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3583)
+- [`fs\GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3583):**
+  **Форма вызова [`SDL_GlobDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3446):**
 
   ```lm2
   fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
@@ -1348,19 +1348,19 @@
 
   **Реализация C:** [SDL_filesystem.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-478)
 
-  Источник: [SDL_filesystem.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-475) · [Адаптер LMX: fs.lm2:3570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3570) · [SDL_filesystem.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:3570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3570)
+  Источник: [SDL_filesystem.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-475) · [Адаптер LMX: fs.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3433) · [SDL_filesystem.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:3433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3433)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2a7cbea0d7456677).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GlobDirectory](https://wiki.libsdl.org/SDL3/SDL_GlobDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3699)
+- [`fs\GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562)
 
   Перечислить дерево каталогов, отфильтрованное по шаблону, и вернуть список.
 
   **Результат:** array string в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации. Вызывающая сторона должна передать возвращенный pointer на SDL_free, когда закончит с ним. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3699):**
+  **Форма вызова [`SDL_GlobStorageDirectory`](../../docs/core_catalog/bindings/fs.lm2#L3562):**
 
   ```lm2
   fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
@@ -1385,17 +1385,17 @@
 
   **Реализация C:** [SDL_storage.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-434)
 
-  Источник: [SDL_storage.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:3683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3683) · [SDL_storage.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-678) · [Адаптер LMX: fs.lm2:3683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3683)
+  Источник: [SDL_storage.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:3546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3546) · [SDL_storage.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-678) · [Адаптер LMX: fs.lm2:3546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ea66b209feff787).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GlobStorageDirectory](https://wiki.libsdl.org/SDL3/SDL_GlobStorageDirectory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L4060)
+- [`fs\SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924)
 
   Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
-  **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L4060):**
+  **Форма вызова [`SPIFFS_open_by_dirent`](../../docs/core_catalog/bindings/fs.lm2#L3924):**
 
   ```lm2
   fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
@@ -1403,17 +1403,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-290)
 
-  Источник: [spiffs.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-422) · [Адаптер LMX: fs.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4044) · [spiffs.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-435) · [Адаптер LMX: fs.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4044)
+  Источник: [spiffs.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-422) · [Адаптер LMX: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3908) · [spiffs.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-435) · [Адаптер LMX: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_e73c615f884b2035).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:435 (spiffs: SPIFFS_open_by_dirent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-435) · [Адаптер LMX: fs.lm2:4044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4044)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:435 (spiffs: SPIFFS_open_by_dirent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-435) · [Адаптер LMX: fs.lm2:3908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3908)
 
-- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
+- [`fs\dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022)
 
   закрыть указанный каталог.
 
-  **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1051):**
+  **Форма вызова [`apr_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L1022):**
 
   ```lm2
   fs\apr\dir_close(input_thedir)
@@ -1421,17 +1421,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-54) · [unix/dir.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-109) · [win32/dir.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-106)
 
-  Источник: [apr_file_info.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-248) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045) · [apr_file_info.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-252) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045)
+  Источник: [apr_file_info.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-248) · [Адаптер LMX: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1016) · [apr_file_info.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-252) · [Адаптер LMX: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_520432253d0f410c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L280)
+- [`fs\dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251)
 
   Создайте новый каталог в файловой системе.
 
-  **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L280):**
+  **Форма вызова [`apr_dir_make`](../../docs/core_catalog/bindings/fs.lm2#L251):**
 
   ```lm2
   fs\apr\dir_make(input_path input_perm input_pool)
@@ -1439,17 +1439,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-133) · [unix/dir.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-297) · [win32/dir.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-289)
 
-  Источник: [apr_file_io.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-895) · [Адаптер LMX: fs.lm2:270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-270) · [apr_file_io.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-901) · [Адаптер LMX: fs.lm2:270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-270)
+  Источник: [apr_file_io.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-895) · [Адаптер LMX: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-241) · [apr_file_io.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-901) · [Адаптер LMX: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d0740ae945ca9a98).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L289)
+- [`fs\dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260)
 
   Создает новый каталог в файловой системе, но ведет себя как «mkdir -p». Создает промежуточные каталоги по мере необходимости. Об ошибке не будет сообщено, если PATH уже существует.
 
-  **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L289):**
+  **Форма вызова [`apr_dir_make_recursive`](../../docs/core_catalog/bindings/fs.lm2#L260):**
 
   ```lm2
   fs\apr\dir_make_recursive(input_path input_perm input_pool)
@@ -1457,17 +1457,17 @@
 
   **Реализация C — варианты исходников:** [dir_make_recurse.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir_make_recurse.c&lang=ru#line-63) · [unix/dir.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-310) · [win32/dir.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-342)
 
-  Источник: [apr_file_io.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-904) · [Адаптер LMX: fs.lm2:270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-270) · [apr_file_io.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-911) · [Адаптер LMX: fs.lm2:270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-270)
+  Источник: [apr_file_io.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-904) · [Адаптер LMX: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-241) · [apr_file_io.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-911) · [Адаптер LMX: fs.lm2:241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9f33f97e584c1b1a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L804)
+- [`fs\dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775)
 
   Откройте указанный каталог.
 
-  **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L804):**
+  **Форма вызова [`apr_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L775):**
 
   ```lm2
   fs\apr\dir_open(input_new_dir input_dirname input_pool)
@@ -1475,17 +1475,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-32) · [unix/dir.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-75) · [win32/dir.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-48)
 
-  Источник: [apr_file_info.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-794) · [apr_file_info.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-244) · [Адаптер LMX: fs.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-794)
+  Источник: [apr_file_info.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-765) · [apr_file_info.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-244) · [Адаптер LMX: fs.lm2:765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_58d3f8992031c0ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L682)
+- [`fs\dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653)
 
   Прочитайте следующую запись из указанного каталога. Никакой порядок прочитанных записей не гарантируется.
 
-  **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L682):**
+  **Форма вызова [`apr_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L653):**
 
   ```lm2
   fs\apr\dir_read(input_finfo input_wanted input_thedir)
@@ -1500,17 +1500,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-71) · [unix/dir.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-142) · [win32/dir.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-112)
 
-  Источник: [apr_file_info.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-254) · [Адаптер LMX: fs.lm2:672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-672) · [apr_file_info.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-267) · [Адаптер LMX: fs.lm2:672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-672)
+  Источник: [apr_file_info.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-254) · [Адаптер LMX: fs.lm2:643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-643) · [apr_file_info.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-267) · [Адаптер LMX: fs.lm2:643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4ed769e871310094).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L434)
+- [`fs\dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405)
 
   Удалить каталог из файловой системы. Удаление используемого каталога (например, текущего рабочего каталога, или во время apr_dir_read, или с открытым файлом) не является переносимым.
 
-  **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L434):**
+  **Форма вызова [`apr_dir_remove`](../../docs/core_catalog/bindings/fs.lm2#L405):**
 
   ```lm2
   fs\apr\dir_remove(input_path input_pool)
@@ -1518,17 +1518,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-140) · [unix/dir.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-343) · [win32/dir.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-381)
 
-  Источник: [apr_file_io.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-915) · [Адаптер LMX: fs.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-425) · [apr_file_io.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-922) · [Адаптер LMX: fs.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-425)
+  Источник: [apr_file_io.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-915) · [Адаптер LMX: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-396) · [apr_file_io.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-922) · [Адаптер LMX: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_be557cc404fa2da8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1057)
+- [`fs\dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028)
 
   Перемотка каталога к первой записи.
 
-  **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1057):**
+  **Форма вызова [`apr_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L1028):**
 
   ```lm2
   fs\apr\dir_rewind(input_thedir)
@@ -1536,17 +1536,17 @@
 
   **Реализация C — варианты исходников:** [os2/dir.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-126) · [unix/dir.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-291) · [win32/dir.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-274)
 
-  Источник: [apr_file_info.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-270) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045) · [apr_file_info.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-274) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045)
+  Источник: [apr_file_info.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-270) · [Адаптер LMX: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1016) · [apr_file_info.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-274) · [Адаптер LMX: fs.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8e52ae2a98e41d7b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L395)
+- [`fs\temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366)
 
   Найдите существующий каталог, подходящий в качестве места временного хранения.
 
-  **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L395):**
+  **Форма вызова [`apr_temp_dir_get`](../../docs/core_catalog/bindings/fs.lm2#L366):**
 
   ```lm2
   fs\apr\temp_dir_get(input_temp_dir input_p)
@@ -1561,17 +1561,17 @@
 
   **Реализация C:** [tempdir.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ftempdir.c&lang=ru#line-40)
 
-  Источник: [apr_file_io.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-987) · [Адаптер LMX: fs.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-387) · [apr_file_io.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-996) · [Адаптер LMX: fs.lm2:387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-387)
+  Источник: [apr_file_io.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-987) · [Адаптер LMX: fs.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-358) · [apr_file_io.h:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-996) · [Адаптер LMX: fs.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2fc657f8e04622e5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1962)
+- [`fs\f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884)
 
   Изменить текущий каталог
 
-  **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1962):**
+  **Форма вызова [`f_chdir`](../../docs/core_catalog/bindings/fs.lm2#L1884):**
 
   ```lm2
   fs\fatfs\f_chdir(input_path)
@@ -1579,17 +1579,17 @@
 
   **Реализация C:** [ff.c:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4362)
 
-  Источник: [ff.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-341) · [Адаптер LMX: fs.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1956) · [ff.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4363)
+  Источник: [ff.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-341) · [Адаптер LMX: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1878) · [ff.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_f577d9c0633b09c8).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1968)
+- [`fs\f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890)
 
   Изменить текущий диск
 
-  **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1968):**
+  **Форма вызова [`f_chdrive`](../../docs/core_catalog/bindings/fs.lm2#L1890):**
 
   ```lm2
   fs\fatfs\f_chdrive(input_path)
@@ -1597,17 +1597,17 @@
 
   **Реализация C:** [ff.c:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4340)
 
-  Источник: [ff.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-342) · [Адаптер LMX: fs.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1956) · [ff.c:4341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4341)
+  Источник: [ff.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-342) · [Адаптер LMX: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1878) · [ff.c:4341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_bd2f150a1217df5d).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1626)
+- [`fs\f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548)
 
   Найти первый файл
 
-  **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1626):**
+  **Форма вызова [`f_findfirst`](../../docs/core_catalog/bindings/fs.lm2#L1548):**
 
   ```lm2
   fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
@@ -1615,17 +1615,17 @@
 
   **Реализация C:** [ff.c:4880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4880)
 
-  Источник: [ff.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-333) · [Адаптер LMX: fs.lm2:1615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1615) · [ff.c:4881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4881)
+  Источник: [ff.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-333) · [Адаптер LMX: fs.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1537) · [ff.c:4881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4881)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_8ec1ca3dd8b399b6).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1603)
+- [`fs\f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525)
 
   Найти следующий файл
 
-  **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1603):**
+  **Форма вызова [`f_findnext`](../../docs/core_catalog/bindings/fs.lm2#L1525):**
 
   ```lm2
   fs\fatfs\f_findnext(input_dp input_fno)
@@ -1633,17 +1633,17 @@
 
   **Реализация C:** [ff.c:4855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4855)
 
-  Источник: [ff.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-334) · [Адаптер LMX: fs.lm2:1595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1595) · [ff.c:4856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4856)
+  Источник: [ff.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-334) · [Адаптер LMX: fs.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1517) · [ff.c:4856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_b63876a51434d249).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1974)
+- [`fs\f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896)
 
   Создать подкаталог
 
-  **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1974):**
+  **Форма вызова [`f_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L1896):**
 
   ```lm2
   fs\fatfs\f_mkdir(input_path)
@@ -1651,17 +1651,17 @@
 
   **Реализация C:** [ff.c:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5181)
 
-  Источник: [ff.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-335) · [Адаптер LMX: fs.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1956) · [ff.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5182)
+  Источник: [ff.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-335) · [Адаптер LMX: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1878) · [ff.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_749028598b9b9a9c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2843)
+- [`fs\lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653)
 
   Закрыть каталог
 
-  **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2843):**
+  **Форма вызова [`lfs_dir_close`](../../docs/core_catalog/bindings/fs.lm2#L2653):**
 
   ```lm2
   fs\littlefs\lfs_dir_close(input_lfs input_dir)
@@ -1677,17 +1677,17 @@
 
   **Реализация C:** [lfs.c:6365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6365)
 
-  Источник: [lfs.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-676) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835) · [lfs.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-680) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835)
+  Источник: [lfs.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-676) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645) · [lfs.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-680) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_888448bad9b79919).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:680 (littlefs: lfs_dir_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-680) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:680 (littlefs: lfs_dir_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-680) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645)
 
-- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2877)
+- [`fs\lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687)
 
   Открыть каталог
 
-  **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2877):**
+  **Форма вызова [`lfs_dir_open`](../../docs/core_catalog/bindings/fs.lm2#L2687):**
 
   ```lm2
   fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
@@ -1703,17 +1703,17 @@
 
   **Реализация C:** [lfs.c:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6350)
 
-  Источник: [lfs.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-670) · [Адаптер LMX: fs.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2867) · [lfs.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2867)
+  Источник: [lfs.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-670) · [Адаптер LMX: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2677) · [lfs.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2677)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d228af52ecc9100b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:674 (littlefs: lfs_dir_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:2867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2867)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:674 (littlefs: lfs_dir_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2677)
 
-- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2907)
+- [`fs\lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717)
 
   Прочитать запись в каталоге
 
-  **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2907):**
+  **Форма вызова [`lfs_dir_read`](../../docs/core_catalog/bindings/fs.lm2#L2717):**
 
   ```lm2
   fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
@@ -1729,17 +1729,17 @@
 
   **Реализация C:** [lfs.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6379)
 
-  Источник: [lfs.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-682) · [Адаптер LMX: fs.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2897) · [lfs.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2897)
+  Источник: [lfs.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-682) · [Адаптер LMX: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2707) · [lfs.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_45e9f601871c8e69).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:687 (littlefs: lfs_dir_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2897)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:687 (littlefs: lfs_dir_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:2707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2707)
 
-- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2850)
+- [`fs\lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660)
 
   Измените положение каталога на начало каталога
 
-  **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2850):**
+  **Форма вызова [`lfs_dir_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2660):**
 
   ```lm2
   fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
@@ -1754,17 +1754,17 @@
 
   **Реализация C:** [lfs.c:6423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6423)
 
-  Источник: [lfs.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-705) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835) · [lfs.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835)
+  Источник: [lfs.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-705) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645) · [lfs.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6ee038a45fe40691).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:708 (littlefs: lfs_dir_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:2835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2835)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:708 (littlefs: lfs_dir_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:2645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2645)
 
-- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2892)
+- [`fs\lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702)
 
   Изменить положение каталога
 
-  **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2892):**
+  **Форма вызова [`lfs_dir_seek`](../../docs/core_catalog/bindings/fs.lm2#L2702):**
 
   ```lm2
   fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
@@ -1781,17 +1781,17 @@
 
   **Реализация C:** [lfs.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6394)
 
-  Источник: [lfs.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-689) · [Адаптер LMX: fs.lm2:2882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2882) · [lfs.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-695) · [Адаптер LMX: fs.lm2:2882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2882)
+  Источник: [lfs.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-689) · [Адаптер LMX: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2692) · [lfs.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-695) · [Адаптер LMX: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2692)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_83d833cf91e17ead).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:695 (littlefs: lfs_dir_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-695) · [Адаптер LMX: fs.lm2:2882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2882)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:695 (littlefs: lfs_dir_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-695) · [Адаптер LMX: fs.lm2:2692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2692)
 
-- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2862)
+- [`fs\lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672)
 
   Вернуть позицию каталога
 
-  **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2862):**
+  **Форма вызова [`lfs_dir_tell`](../../docs/core_catalog/bindings/fs.lm2#L2672):**
 
   ```lm2
   fs\littlefs\lfs_dir_tell(input_lfs input_dir)
@@ -1808,17 +1808,17 @@
 
   **Реализация C:** [lfs.c:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6409)
 
-  Источник: [lfs.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-697) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854) · [lfs.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-703) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854)
+  Источник: [lfs.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-697) · [Адаптер LMX: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2664) · [lfs.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-703) · [Адаптер LMX: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_da313469df66e007).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:703 (littlefs: lfs_dir_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-703) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:703 (littlefs: lfs_dir_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-703) · [Адаптер LMX: fs.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2664)
 
-- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2678)
+- [`fs\lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488)
 
   Создать каталог
 
-  **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2678):**
+  **Форма вызова [`lfs_mkdir`](../../docs/core_catalog/bindings/fs.lm2#L2488):**
 
   ```lm2
   fs\littlefs\lfs_mkdir(input_lfs input_path)
@@ -1833,11 +1833,11 @@
 
   **Реализация C:** [lfs.c:6335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6335)
 
-  Источник: [lfs.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-664) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670) · [lfs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670)
+  Источник: [lfs.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-664) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480) · [lfs.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6236ae4923d8b151).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:667 (littlefs: lfs_mkdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:667 (littlefs: lfs_mkdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-667) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480)
 
 <a id="purpose-handles"></a>
 ## Открытие и закрытие
@@ -1852,11 +1852,11 @@
 | `filename` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `pool`, `in`, `out`, `flags`, `blocking`, `std`, `pool_in`, `pool_out` | Концы pipe, режим ожидания и выбранный стандартный поток. Пулы памяти задают время жизни дескрипторов APR. |
 
-- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L266)
+- [`fs\file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237)
 
   Создайте именованный канал.
 
-  **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L266):**
+  **Форма вызова [`apr_file_namedpipe_create`](../../docs/core_catalog/bindings/fs.lm2#L237):**
 
   ```lm2
   fs\apr\file_namedpipe_create(input_filename input_perm input_pool)
@@ -1864,17 +1864,17 @@
 
   **Реализация C — варианты исходников:** [netware/pipe.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-232) · [os2/pipe.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-166) · [unix/pipe.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-280) · [win32/pipe.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-228)
 
-  Источник: [apr_file_io.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-760) · [Адаптер LMX: fs.lm2:256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-256) · [apr_file_io.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-766) · [Адаптер LMX: fs.lm2:256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-256)
+  Источник: [apr_file_io.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-760) · [Адаптер LMX: fs.lm2:227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-227) · [apr_file_io.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-766) · [Адаптер LMX: fs.lm2:227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_62db23e9835d74ca).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L820)
+- [`fs\file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791)
 
   открыть стандартную ошибку в виде pointer файла APR с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L820):**
+  **Форма вызова [`apr_file_open_flags_stderr`](../../docs/core_catalog/bindings/fs.lm2#L791):**
 
   ```lm2
   fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
@@ -1890,17 +1890,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-225) · [unix/open.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-333) · [win32/open.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-679)
 
-  Источник: [apr_file_io.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809) · [apr_file_io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-390) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809)
+  Источник: [apr_file_io.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-373) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780) · [apr_file_io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-390) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_60246772f8fee89f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L829)
+- [`fs\file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800)
 
   откройте стандартный ввод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L829):**
+  **Форма вызова [`apr_file_open_flags_stdin`](../../docs/core_catalog/bindings/fs.lm2#L800):**
 
   ```lm2
   fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
@@ -1916,17 +1916,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-245) · [unix/open.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-351) · [win32/open.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-717)
 
-  Источник: [apr_file_io.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-415) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809) · [apr_file_io.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-432) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809)
+  Источник: [apr_file_io.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-415) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780) · [apr_file_io.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-432) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e9c73078a15e3a1).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L838)
+- [`fs\file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809)
 
   откройте стандартный вывод как pointer файла apr с flag. #APR_FOPEN_EXCL #APR_FOPEN_BUFFERED #APR_FOPEN_XTHREAD #APR_FOPEN_SHARELOCK #APR_FOPEN_SENDFILE_ENABLED #APR_FOPEN_LARGEFILE
 
-  **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L838):**
+  **Форма вызова [`apr_file_open_flags_stdout`](../../docs/core_catalog/bindings/fs.lm2#L809):**
 
   ```lm2
   fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
@@ -1942,17 +1942,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-235) · [unix/open.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-342) · [win32/open.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-698)
 
-  Источник: [apr_file_io.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-394) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809) · [apr_file_io.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-411) · [Адаптер LMX: fs.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-809)
+  Источник: [apr_file_io.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-394) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780) · [apr_file_io.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-411) · [Адаптер LMX: fs.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4690aacf9a0e88a0).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L900)
+- [`fs\file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871)
 
   Открыть стандартную ошибку как pointer файла apr. Единственная причина существования function apr_file_open_std* заключается в том, что в Windows не всегда есть stderr/out/in. Обычно это проблема новых версий Windows и служб.
 
-  **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L900):**
+  **Форма вызова [`apr_file_open_stderr`](../../docs/core_catalog/bindings/fs.lm2#L871):**
 
   ```lm2
   fs\apr\file_open_stderr(input_thefile input_pool)
@@ -1967,17 +1967,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-255) · [unix/open.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-360) · [win32/open.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-736)
 
-  Источник: [apr_file_io.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-335) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890) · [apr_file_io.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-350) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890)
+  Источник: [apr_file_io.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-335) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861) · [apr_file_io.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-350) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_31b5660a33f5ad6b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L907)
+- [`fs\file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878)
 
   откройте стандартный ввод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L907):**
+  **Форма вызова [`apr_file_open_stdin`](../../docs/core_catalog/bindings/fs.lm2#L878):**
 
   ```lm2
   fs\apr\file_open_stdin(input_thefile input_pool)
@@ -1985,17 +1985,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-267) · [unix/open.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-372) · [win32/open.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-746)
 
-  Источник: [apr_file_io.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-363) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890) · [apr_file_io.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-370) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890)
+  Источник: [apr_file_io.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-363) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861) · [apr_file_io.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-370) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9ad779bc6b9d0370).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L914)
+- [`fs\file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885)
 
   откройте стандартный вывод как pointer файла apr. См. примечания к apr_file_open_stderr().
 
-  **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L914):**
+  **Форма вызова [`apr_file_open_stdout`](../../docs/core_catalog/bindings/fs.lm2#L885):**
 
   ```lm2
   fs\apr\file_open_stdout(input_thefile input_pool)
@@ -2003,17 +2003,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-261) · [unix/open.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-366) · [win32/open.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-741)
 
-  Источник: [apr_file_io.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890) · [apr_file_io.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-360) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890)
+  Источник: [apr_file_io.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861) · [apr_file_io.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-360) · [Адаптер LMX: fs.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fb0dab6eaaeb4e6c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L988)
+- [`fs\file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959)
 
   Создайте анонимный канал. По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
-  **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L988):**
+  **Форма вызова [`apr_file_pipe_create`](../../docs/core_catalog/bindings/fs.lm2#L959):**
 
   ```lm2
   fs\apr\file_pipe_create(input_in input_out input_pool)
@@ -2028,17 +2028,17 @@
 
   **Реализация C — варианты исходников:** [netware/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-197) · [os2/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-127) · [unix/pipe.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-244) · [win32/pipe.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-66)
 
-  Источник: [apr_file_io.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-976) · [apr_file_io.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-704) · [Адаптер LMX: fs.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-976)
+  Источник: [apr_file_io.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-947) · [apr_file_io.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-704) · [Адаптер LMX: fs.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7a96ecbcbc374075).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L951)
+- [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
-  **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L951):**
+  **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L922):**
 
   ```lm2
   fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
@@ -2057,17 +2057,17 @@
 
   **Реализация C — варианты исходников:** [netware/pipe.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-202) · [os2/pipe.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-134) · [unix/pipe.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-250) · [win32/pipe.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-74)
 
-  Источник: [apr_file_io.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-937) · [apr_file_io.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-728) · [Адаптер LMX: fs.lm2:937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-937)
+  Источник: [apr_file_io.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-708) · [Адаптер LMX: fs.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-908) · [apr_file_io.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-728) · [Адаптер LMX: fs.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cc8a7d22733b4991).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L971)
+- [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942)
 
   Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset().
 
-  **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L971):**
+  **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L942):**
 
   ```lm2
   fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
@@ -2084,15 +2084,15 @@
 
   **Реализация C — варианты исходников:** [netware/pipe.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-218) · [os2/pipe.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-149) · [unix/pipe.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-266) · [win32/pipe.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-82)
 
-  Источник: [apr_file_io.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-733) · [Адаптер LMX: fs.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-956) · [apr_file_io.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-754) · [Адаптер LMX: fs.lm2:956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-956)
+  Источник: [apr_file_io.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-733) · [Адаптер LMX: fs.lm2:927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-927) · [apr_file_io.h:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-754) · [Адаптер LMX: fs.lm2:927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0901a5455c854fd6).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2219)
+- [`fs\file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051)
 
-  **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2219):**
+  **Форма вызова [`gb_file_get_standard`](../../docs/core_catalog/bindings/fs.lm2#L2051):**
 
   ```lm2
   fs\gb\file_get_standard(input_std)
@@ -2105,21 +2105,21 @@
 
   ```lm2
   ReadFileGetStandard:
-      fs\gb\gbFileStandardType: std
-      return: const: @fs\gb\gbFile
+      std :fs\gb\gbFileStandardType
+      return: const: @(fs\gb\gbFile)
       run:
           return: fs\gb\file_get_standard(std)
   ```
 
   При вызове `run` получим значение типа `gbFile_ptr_const`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7823) · [Адаптер LMX: fs.lm2:2214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2214) · [gb.h:7873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7873) · [Адаптер LMX: fs.lm2:2214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2214)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7823) · [Адаптер LMX: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2046) · [gb.h:7873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7873) · [Адаптер LMX: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2046)
 
-  Источник: [gb.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2020) · [Адаптер LMX: fs.lm2:2214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2214)
+  Источник: [gb.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2020) · [Адаптер LMX: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2046)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8680cfcf445858e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2020 (gb: gb_file_get_standard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2020) · [Адаптер LMX: fs.lm2:2214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2214)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2020 (gb: gb_file_get_standard)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2020) · [Адаптер LMX: fs.lm2:2046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2046)
 
 ### Объекты storage и системные каталоги
 
@@ -2129,13 +2129,13 @@
 | `path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `props`, `iface`, `userdata`, `override`, `org`, `app`, `folder` | Параметры SDL storage, реализация интерфейса и её userdata. Org/app выбирают пользовательский каталог, folder — один из системных каталогов. |
 
-- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3832)
+- [`fs\CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695)
 
   Закрывает и освобождает контейнер для хранения.
 
   **Результат:** true, если контейнер был освобожден без ошибок, в противном случае — false; вызовите SDL_GetError() для получения дополнительной информации. Даже если function вернет ошибку, данные контейнера будут освобождены; ошибка носит исключительно информационный характер.
 
-  **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3832):**
+  **Форма вызова [`SDL_CloseStorage`](../../docs/core_catalog/bindings/fs.lm2#L3695):**
 
   ```lm2
   fs\sdl\CloseStorage(input_storage)
@@ -2147,8 +2147,8 @@
   Сохраним ответ `CloseStorage` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := fs\sdl\CloseStorage(storage)
+  matches :int 0
+  flag :native_bool fs\sdl\CloseStorage(storage)
   if: flag
       matches += 1
   ```
@@ -2169,19 +2169,19 @@
 
   **Реализация C:** [SDL_storage.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-204)
 
-  Источник: [SDL_storage.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-434) · [Адаптер LMX: fs.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3823) · [SDL_storage.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-450) · [Адаптер LMX: fs.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3823)
+  Источник: [SDL_storage.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-434) · [Адаптер LMX: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3686) · [SDL_storage.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-450) · [Адаптер LMX: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f851946feb817339).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CloseStorage](https://wiki.libsdl.org/SDL3/SDL_CloseStorage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3400)
+- [`fs\GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335)
 
   Находит наиболее подходящую папку пользователя для конкретной цели.
 
   **Результат:** либо string C с нулевым завершением, содержащая полный путь к папке, либо NULL, если произошла ошибка.
 
-  **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3400):**
+  **Форма вызова [`SDL_GetUserFolder`](../../docs/core_catalog/bindings/fs.lm2#L3335):**
 
   ```lm2
   fs\sdl\GetUserFolder(input_folder)
@@ -2206,19 +2206,19 @@
 
   **Реализация C:** [SDL_filesystem.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-498)
 
-  Источник: [SDL_filesystem.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-211) · [Адаптер LMX: fs.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3393) · [SDL_filesystem.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-236) · [Адаптер LMX: fs.lm2:3393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3393)
+  Источник: [SDL_filesystem.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-211) · [Адаптер LMX: fs.lm2:3328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3328) · [SDL_filesystem.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-236) · [Адаптер LMX: fs.lm2:3328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ccbd93bc0c53f339).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetUserFolder](https://wiki.libsdl.org/SDL3/SDL_GetUserFolder) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3535)
+- [`fs\OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398)
 
   Открывает контейнер для хранения локальной файловой системы.
 
   **Результат:** контейнер хранения файловой системы в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3535):**
+  **Форма вызова [`SDL_OpenFileStorage`](../../docs/core_catalog/bindings/fs.lm2#L3398):**
 
   ```lm2
   fs\sdl\OpenFileStorage(input_path)
@@ -2243,19 +2243,19 @@
 
   **Реализация C:** [SDL_storage.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-177)
 
-  Источник: [SDL_storage.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-381) · [Адаптер LMX: fs.lm2:3528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3528) · [SDL_storage.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-403) · [Адаптер LMX: fs.lm2:3528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3528)
+  Источник: [SDL_storage.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-381) · [Адаптер LMX: fs.lm2:3391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3391) · [SDL_storage.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-403) · [Адаптер LMX: fs.lm2:3391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56af0fa2cf883a5a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OpenFileStorage](https://wiki.libsdl.org/SDL3/SDL_OpenFileStorage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3784)
+- [`fs\OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647)
 
   Открывает контейнер, используя интерфейс storage, предоставленный клиентом.
 
   **Результат:** контейнер хранения в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3784):**
+  **Форма вызова [`SDL_OpenStorage`](../../docs/core_catalog/bindings/fs.lm2#L3647):**
 
   ```lm2
   fs\sdl\OpenStorage(input_iface input_userdata)
@@ -2282,19 +2282,19 @@
 
   **Реализация C:** [SDL_storage.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-182)
 
-  Источник: [SDL_storage.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-405) · [Адаптер LMX: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3774) · [SDL_storage.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-432) · [Адаптер LMX: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3774)
+  Источник: [SDL_storage.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-405) · [Адаптер LMX: fs.lm2:3637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3637) · [SDL_storage.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-432) · [Адаптер LMX: fs.lm2:3637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da91d02b23e15b1f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OpenStorage](https://wiki.libsdl.org/SDL3/SDL_OpenStorage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3565)
+- [`fs\OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428)
 
   Открывает контейнер файловой системы приложения, доступный read-only.
 
   **Результат:** контейнер для хранения титров в случае успеха или NULL в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3565):**
+  **Форма вызова [`SDL_OpenTitleStorage`](../../docs/core_catalog/bindings/fs.lm2#L3428):**
 
   ```lm2
   fs\sdl\OpenTitleStorage(input_override input_props)
@@ -2317,19 +2317,19 @@
 
   **Реализация C:** [SDL_storage.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-89)
 
-  Источник: [SDL_storage.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-334) · [Адаптер LMX: fs.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3556) · [SDL_storage.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:3556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3556)
+  Источник: [SDL_storage.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-334) · [Адаптер LMX: fs.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3419) · [SDL_storage.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:3419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_141aba106bb0a091).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OpenTitleStorage](https://wiki.libsdl.org/SDL3/SDL_OpenTitleStorage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3598)
+- [`fs\OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461)
 
   Открывает контейнер для уникальной файловой системы пользователя для чтения/записи.
 
   **Результат:** контейнер пользовательского storage в случае успеха или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3598):**
+  **Форма вызова [`SDL_OpenUserStorage`](../../docs/core_catalog/bindings/fs.lm2#L3461):**
 
   ```lm2
   fs\sdl\OpenUserStorage(input_org input_app input_props)
@@ -2355,7 +2355,7 @@
 
   **Реализация C:** [SDL_storage.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-133)
 
-  Источник: [SDL_storage.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-355) · [Адаптер LMX: fs.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3588) · [SDL_storage.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-379) · [Адаптер LMX: fs.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3588)
+  Источник: [SDL_storage.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-355) · [Адаптер LMX: fs.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3451) · [SDL_storage.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-379) · [Адаптер LMX: fs.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c73bd0d00f7320bd).
 
@@ -2369,11 +2369,11 @@
 | `path`, `filename`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `mode`, `flags`, `new_file`, `old_file`, `flag`, `perm`, `newf`, `templ` | Режим открытия/права, исходный и новый дескриптор при dup, шаблон временного имени и конфигурация файлового буфера. |
 
-- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L4090)
+- [`fs\SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954)
 
   Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
-  **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L4090):**
+  **Форма вызова [`SPIFFS_close`](../../docs/core_catalog/bindings/fs.lm2#L3954):**
 
   ```lm2
   fs\spiffs\SPIFFS_close(input_fs input_fh)
@@ -2381,17 +2381,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-894)
 
-  Источник: [spiffs.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-531) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-531) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_173f1b6ea97c8787).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:536 (spiffs: SPIFFS_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:536 (spiffs: SPIFFS_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-536) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4446)
+- [`fs\SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310)
 
   Закрывает stream каталога
 
-  **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4446):**
+  **Форма вызова [`SPIFFS_closedir`](../../docs/core_catalog/bindings/fs.lm2#L4310):**
 
   ```lm2
   fs\spiffs\SPIFFS_closedir(input_d)
@@ -2399,17 +2399,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1140)
 
-  Источник: [spiffs.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-587) · [Адаптер LMX: fs.lm2:4440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4440) · [spiffs.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-591) · [Адаптер LMX: fs.lm2:4440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4440)
+  Источник: [spiffs.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-587) · [Адаптер LMX: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4304) · [spiffs.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-591) · [Адаптер LMX: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d1d0605692f34462).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:591 (spiffs: SPIFFS_closedir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-591) · [Адаптер LMX: fs.lm2:4440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4440)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:591 (spiffs: SPIFFS_closedir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-591) · [Адаптер LMX: fs.lm2:4304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4304)
 
-- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L4012)
+- [`fs\SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876)
 
   Создает новый файл.
 
-  **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L4012):**
+  **Форма вызова [`SPIFFS_creat`](../../docs/core_catalog/bindings/fs.lm2#L3876):**
 
   ```lm2
   fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
@@ -2417,17 +2417,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-184)
 
-  Источник: [spiffs.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-403) · [Адаптер LMX: fs.lm2:4002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4002) · [spiffs.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-409) · [Адаптер LMX: fs.lm2:4002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4002)
+  Источник: [spiffs.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-403) · [Адаптер LMX: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3866) · [spiffs.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-409) · [Адаптер LMX: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_3b805087fd28709b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:409 (spiffs: SPIFFS_creat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-409) · [Адаптер LMX: fs.lm2:4002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4002)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:409 (spiffs: SPIFFS_creat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-409) · [Адаптер LMX: fs.lm2:3866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3866)
 
-- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3997)
+- [`fs\SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861)
 
   Открывает/создает файл.
 
-  **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3997):**
+  **Форма вызова [`SPIFFS_open`](../../docs/core_catalog/bindings/fs.lm2#L3861):**
 
   ```lm2
   fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
@@ -2435,17 +2435,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-209)
 
-  Источник: [spiffs.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-411) · [Адаптер LMX: fs.lm2:3984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3984) · [spiffs.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-420) · [Адаптер LMX: fs.lm2:3984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3984)
+  Источник: [spiffs.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-411) · [Адаптер LMX: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3848) · [spiffs.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-420) · [Адаптер LMX: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3848)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_7828c9983e54fee1).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:420 (spiffs: SPIFFS_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-420) · [Адаптер LMX: fs.lm2:3984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3984)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:420 (spiffs: SPIFFS_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-420) · [Адаптер LMX: fs.lm2:3848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3848)
 
-- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4297)
+- [`fs\SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161)
 
   Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
-  **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4297):**
+  **Форма вызова [`SPIFFS_open_by_page`](../../docs/core_catalog/bindings/fs.lm2#L4161):**
 
   ```lm2
   fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
@@ -2453,17 +2453,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-323)
 
-  Источник: [spiffs.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-437) · [Адаптер LMX: fs.lm2:4282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4282) · [spiffs.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-451) · [Адаптер LMX: fs.lm2:4282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4282)
+  Источник: [spiffs.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-437) · [Адаптер LMX: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4146) · [spiffs.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-451) · [Адаптер LMX: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_6b5a3d4c7e487728).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:451 (spiffs: SPIFFS_open_by_page)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-451) · [Адаптер LMX: fs.lm2:4282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4282)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:451 (spiffs: SPIFFS_open_by_page)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-451) · [Адаптер LMX: fs.lm2:4146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4146)
 
-- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3964)
+- [`fs\SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828)
 
   Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
-  **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3964):**
+  **Форма вызова [`SPIFFS_opendir`](../../docs/core_catalog/bindings/fs.lm2#L3828):**
 
   ```lm2
   fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
@@ -2471,17 +2471,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1045)
 
-  Источник: [spiffs.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-576) · [Адаптер LMX: fs.lm2:3952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3952) · [spiffs.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-585) · [Адаптер LMX: fs.lm2:3952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3952)
+  Источник: [spiffs.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-576) · [Адаптер LMX: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3816) · [spiffs.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-585) · [Адаптер LMX: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9455808d5c3552c4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:585 (spiffs: SPIFFS_opendir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-585) · [Адаптер LMX: fs.lm2:3952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3952)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:585 (spiffs: SPIFFS_opendir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-585) · [Адаптер LMX: fs.lm2:3816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3816)
 
-- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1080)
+- [`fs\file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051)
 
   Закройте указанный файл.
 
-  **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1080):**
+  **Форма вызова [`apr_file_close`](../../docs/core_catalog/bindings/fs.lm2#L1051):**
 
   ```lm2
   fs\apr\file_close(input_file)
@@ -2489,17 +2489,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-122) · [unix/open.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-253) · [win32/open.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-493)
 
-  Источник: [apr_file_io.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-254) · [Адаптер LMX: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1074) · [apr_file_io.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-258) · [Адаптер LMX: fs.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1074)
+  Источник: [apr_file_io.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-254) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045) · [apr_file_io.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-258) · [Адаптер LMX: fs.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4fc11637ae78cc36).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L875)
+- [`fs\file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
   Дублируйте указанный file descriptor. *new_file должен указывать на действительный apr_file_t или указывать на NULL.
 
-  **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L875):**
+  **Форма вызова [`apr_file_dup`](../../docs/core_catalog/bindings/fs.lm2#L846):**
 
   ```lm2
   fs\apr\file_dup(input_new_file input_old_file input_p)
@@ -2507,17 +2507,17 @@
 
   **Реализация C — варианты исходников:** [os2/filedup.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-66) · [unix/filedup.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-128) · [win32/filedup.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-26)
 
-  Источник: [apr_file_io.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-617) · [Адаптер LMX: fs.lm2:865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-865) · [apr_file_io.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-865)
+  Источник: [apr_file_io.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-617) · [Адаптер LMX: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-836) · [apr_file_io.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c0b7800318bdd098).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L607)
+- [`fs\file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578)
 
   Дублируйте указанный file descriptor и закройте исходный new_file, который должен указывать на действительный apr_file_t. Это не может быть NULL.
 
-  **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L607):**
+  **Форма вызова [`apr_file_dup2`](../../docs/core_catalog/bindings/fs.lm2#L578):**
 
   ```lm2
   fs\apr\file_dup2(input_new_file input_old_file input_p)
@@ -2525,17 +2525,17 @@
 
   **Реализация C — варианты исходников:** [os2/filedup.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-78) · [unix/filedup.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-134) · [win32/filedup.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-69)
 
-  Источник: [apr_file_io.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-628) · [Адаптер LMX: fs.lm2:597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-597) · [apr_file_io.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-597)
+  Источник: [apr_file_io.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-628) · [Адаптер LMX: fs.lm2:568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-568) · [apr_file_io.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec633c45883679ca).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L932)
+- [`fs\file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903)
 
   Открыть временный файл
 
-  **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L932):**
+  **Форма вызова [`apr_file_mktemp`](../../docs/core_catalog/bindings/fs.lm2#L903):**
 
   ```lm2
   fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
@@ -2551,17 +2551,17 @@
 
   **Реализация C — варианты исходников:** [netware/mktemp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fmktemp.c&lang=ru#line-26) · [unix/mktemp.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fmktemp.c&lang=ru#line-176)
 
-  Источник: [apr_file_io.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-966) · [Адаптер LMX: fs.lm2:919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-919) · [apr_file_io.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-983) · [Адаптер LMX: fs.lm2:919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-919)
+  Источник: [apr_file_io.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-966) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890) · [apr_file_io.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-983) · [Адаптер LMX: fs.lm2:890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d52131b97f4ac852).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L860)
+- [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L831)
 
   Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные.
 
-  **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L860):**
+  **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L831):**
 
   ```lm2
   fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
@@ -2582,17 +2582,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-33) · [unix/open.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-90) · [win32/open.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-321)
 
-  Источник: [apr_file_io.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-212) · [Адаптер LMX: fs.lm2:843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-843) · [apr_file_io.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-250) · [Адаптер LMX: fs.lm2:843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-843)
+  Источник: [apr_file_io.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-212) · [Адаптер LMX: fs.lm2:814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-814) · [apr_file_io.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-250) · [Адаптер LMX: fs.lm2:814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d1827ef6050e00ff).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1918)
+- [`fs\f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840)
 
   Закрыть открытый файловый object
 
-  **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1918):**
+  **Форма вызова [`f_close`](../../docs/core_catalog/bindings/fs.lm2#L1840):**
 
   ```lm2
   fs\fatfs\f_close(input_fp)
@@ -2605,7 +2605,7 @@
 
   ```lm2
   ReadFClose:
-      @fs\fatfs\FIL: fp
+      fp :@fs\fatfs\FIL
       return: fs\fatfs\FRESULT
       run:
           return: fs\fatfs\f_close(fp)
@@ -2615,17 +2615,17 @@
 
   **Реализация C:** [ff.c:4304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4304)
 
-  Источник: [ff.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-324) · [Адаптер LMX: fs.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1912) · [ff.c:4305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4305)
+  Источник: [ff.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-324) · [Адаптер LMX: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1834) · [ff.c:4305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_40d9de916f340e83).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1907)
+- [`fs\f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829)
 
   Закрыть открытый каталог
 
-  **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1907):**
+  **Форма вызова [`f_closedir`](../../docs/core_catalog/bindings/fs.lm2#L1829):**
 
   ```lm2
   fs\fatfs\f_closedir(input_dp)
@@ -2633,17 +2633,17 @@
 
   **Реализация C:** [ff.c:4786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4786)
 
-  Источник: [ff.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-331) · [Адаптер LMX: fs.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1901) · [ff.c:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4787)
+  Источник: [ff.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-331) · [Адаптер LMX: fs.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1823) · [ff.c:4787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_1ba4f53c16859693).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1748)
+- [`fs\f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670)
 
   Открыть или создать файл
 
-  **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1748):**
+  **Форма вызова [`f_open`](../../docs/core_catalog/bindings/fs.lm2#L1670):**
 
   ```lm2
   fs\fatfs\f_open(input_fp input_path input_mode)
@@ -2651,17 +2651,17 @@
 
   **Реализация C:** [ff.c:3804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3804)
 
-  Источник: [ff.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-323) · [Адаптер LMX: fs.lm2:1738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1738) · [ff.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3805)
+  Источник: [ff.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-323) · [Адаптер LMX: fs.lm2:1660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1660) · [ff.c:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-3805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_9e5d0e73fde725df).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1639)
+- [`fs\f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561)
 
   Открыть каталог
 
-  **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1639):**
+  **Форма вызова [`f_opendir`](../../docs/core_catalog/bindings/fs.lm2#L1561):**
 
   ```lm2
   fs\fatfs\f_opendir(input_dp input_path)
@@ -2669,81 +2669,81 @@
 
   **Реализация C:** [ff.c:4724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4724)
 
-  Источник: [ff.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-330) · [Адаптер LMX: fs.lm2:1631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1631) · [ff.c:4725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4725)
+  Источник: [ff.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-330) · [Адаптер LMX: fs.lm2:1553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1553) · [ff.c:4725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4725)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_8f202c6ecdab47c7).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2488)
+- [`fs\gb\file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284)
 
-  **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2488):**
+  **Форма вызова [`gb_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2284):**
 
   ```lm2
   fs\gb\file_close(input_file)
   ```
 
-  **Реализация в заголовке:** [gb.h:7714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7714) · [Адаптер LMX: fs.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2483)
+  **Реализация в заголовке:** [gb.h:7714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7714) · [Адаптер LMX: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2279)
 
-  Источник: [gb.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2034) · [Адаптер LMX: fs.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2483)
+  Источник: [gb.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2034) · [Адаптер LMX: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2279)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8d2ef6134158117).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2034 (gb: gb_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2034) · [Адаптер LMX: fs.lm2:2483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2483)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2034 (gb: gb_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2034) · [Адаптер LMX: fs.lm2:2279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2279)
 
-- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2294)
+- [`fs\file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090)
 
-  **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2294):**
+  **Форма вызова [`gb_file_create`](../../docs/core_catalog/bindings/fs.lm2#L2090):**
 
   ```lm2
   fs\gb\file_create(input_file input_filename)
   ```
 
-  **Реализация в заголовке:** [gb.h:7794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7794) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  **Реализация в заголовке:** [gb.h:7794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7794) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
-  Источник: [gb.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2022) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  Источник: [gb.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2022) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_03e369028914cfcf).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2022 (gb: gb_file_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2022) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2022 (gb: gb_file_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2022) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
-- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2300)
+- [`fs\gb\file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096)
 
-  **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2300):**
+  **Форма вызова [`gb_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2096):**
 
   ```lm2
   fs\gb\file_open(input_file input_filename)
   ```
 
-  **Реализация в заголовке:** [gb.h:7799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7799) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  **Реализация в заголовке:** [gb.h:7799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7799) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
-  Источник: [gb.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2023) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  Источник: [gb.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2023) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_02cce8b6e229675f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2023 (gb: gb_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2023) · [Адаптер LMX: fs.lm2:2287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2287)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2023 (gb: gb_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2023) · [Адаптер LMX: fs.lm2:2083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2083)
 
-- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2378)
+- [`fs\file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174)
 
-  **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2378):**
+  **Форма вызова [`gb_file_open_mode`](../../docs/core_catalog/bindings/fs.lm2#L2174):**
 
   ```lm2
   fs\gb\file_open_mode(input_file input_mode input_filename)
   ```
 
-  **Реализация в заголовке:** [gb.h:7701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7701) · [Адаптер LMX: fs.lm2:2369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2369)
+  **Реализация в заголовке:** [gb.h:7701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7701) · [Адаптер LMX: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2165)
 
-  Источник: [gb.h:2024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2024) · [Адаптер LMX: fs.lm2:2369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2369)
+  Источник: [gb.h:2024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2024) · [Адаптер LMX: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2165)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b59661983b80b74f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2024 (gb: gb_file_open_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2024) · [Адаптер LMX: fs.lm2:2369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2369)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2024 (gb: gb_file_open_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2024) · [Адаптер LMX: fs.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2165)
 
-- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2920)
+- [`fs\lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730)
 
   Закрыть файл
 
-  **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2920):**
+  **Форма вызова [`lfs_file_close`](../../docs/core_catalog/bindings/fs.lm2#L2730):**
 
   ```lm2
   fs\littlefs\lfs_file_close(input_lfs input_file)
@@ -2760,17 +2760,17 @@
 
   **Реализация C:** [lfs.c:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6187)
 
-  Источник: [lfs.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-596) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912) · [lfs.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-602) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  Источник: [lfs.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-596) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722) · [lfs.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-602) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fac298f7bfa02e40).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:602 (littlefs: lfs_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-602) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:602 (littlefs: lfs_file_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-602) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
-- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2970)
+- [`fs\lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780)
 
   Открыть файл
 
-  **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2970):**
+  **Форма вызова [`lfs_file_open`](../../docs/core_catalog/bindings/fs.lm2#L2780):**
 
   ```lm2
   fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
@@ -2787,17 +2787,17 @@
 
   **Реализация C:** [lfs.c:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6150)
 
-  Источник: [lfs.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-569) · [Адаптер LMX: fs.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2958) · [lfs.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-575) · [Адаптер LMX: fs.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2958)
+  Источник: [lfs.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-569) · [Адаптер LMX: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2768) · [lfs.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-575) · [Адаптер LMX: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2768)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_690940a9fd865800).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:575 (littlefs: lfs_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-575) · [Адаптер LMX: fs.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2958)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:575 (littlefs: lfs_file_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-575) · [Адаптер LMX: fs.lm2:2768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2768)
 
-- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2990)
+- [`fs\lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800)
 
   Открыть файл с дополнительной конфигурацией
 
-  **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2990):**
+  **Форма вызова [`lfs_file_opencfg`](../../docs/core_catalog/bindings/fs.lm2#L2800):**
 
   ```lm2
   fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
@@ -2816,11 +2816,11 @@
 
   **Реализация C:** [lfs.c:6167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6167)
 
-  Источник: [lfs.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-582) · [Адаптер LMX: fs.lm2:2975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2975) · [lfs.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:2975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2975)
+  Источник: [lfs.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-582) · [Адаптер LMX: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2785) · [lfs.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2785)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6e8b268b535e49a0).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:592 (littlefs: lfs_file_opencfg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:2975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2975)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:592 (littlefs: lfs_file_opencfg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:2785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2785)
 
 ### Буферы, свойства и вспомогательные операции
 
@@ -2830,11 +2830,11 @@
 | `fname`, `filename`, `from_path`, `to_path` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `data`, `key`, `perms`, `buffer`, `bufsize`, `cleanup`, `attributes`, `attr_mask` | Буферизация и пользовательские данные файла, callback очистки/события, права и маска изменяемых атрибутов. Offset/bytes задают перемещение позиции. |
 
-- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4144)
+- [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008)
 
   Регистрирует callback, которая отслеживает операции с заголовками файлов.
 
-  **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4144):**
+  **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4008):**
 
   ```lm2
   fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
@@ -2849,17 +2849,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1286)
 
-  Источник: [spiffs.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-700) · [Адаптер LMX: fs.lm2:4133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4133) · [spiffs.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-714) · [Адаптер LMX: fs.lm2:4133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4133)
+  Источник: [spiffs.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-700) · [Адаптер LMX: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3997) · [spiffs.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-714) · [Адаптер LMX: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_f1174040a3d05cbb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:714 (spiffs: SPIFFS_set_file_callback_func)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-714) · [Адаптер LMX: fs.lm2:4133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4133)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:714 (spiffs: SPIFFS_set_file_callback_func)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-714) · [Адаптер LMX: fs.lm2:3997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3997)
 
-- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L324)
+- [`fs\file_append`](../../docs/core_catalog/bindings/fs.lm2#L295)
 
   Добавить указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости. Обратите внимание, что расширенные разрешения файловой системы, такие как списки ACL, не дублируются этим API. Целевые разрешения (включая дублирование разрешений исходного файла) назначаются только в том случае, если целевой файл еще не существует.
 
-  **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L324):**
+  **Форма вызова [`apr_file_append`](../../docs/core_catalog/bindings/fs.lm2#L295):**
 
   ```lm2
   fs\apr\file_append(input_from_path input_to_path input_perms input_pool)
@@ -2867,17 +2867,17 @@
 
   **Реализация C:** [copy.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=ru#line-110)
 
-  Источник: [apr_file_io.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-308) · [Адаптер LMX: fs.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-309) · [apr_file_io.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-323) · [Адаптер LMX: fs.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-309)
+  Источник: [apr_file_io.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-308) · [Адаптер LMX: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-280) · [apr_file_io.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-323) · [Адаптер LMX: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_81ded4b79e7ab9c0).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L238)
+- [`fs\file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209)
 
   Установить атрибуты указанного файла. #APR_FILE_ATTR_READONLY — сделать файл доступным только для чтения. #APR_FILE_ATTR_EXECUTABLE — сделать файл исполняемым. #APR_FILE_ATTR_HIDDEN — сделать файл скрытым. Эту function следует использовать вместо явного манипулирования разрешениями файла, поскольку операции по предоставлению этих атрибутов зависят от платформы и могут включать в себя нечто большее, чем просто установку bit разрешений.
 
-  **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L238):**
+  **Форма вызова [`apr_file_attrs_set`](../../docs/core_catalog/bindings/fs.lm2#L209):**
 
   ```lm2
   fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
@@ -2893,17 +2893,17 @@
 
   **Реализация C — варианты исходников:** [netware/filestat.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-141) · [os2/filestat.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-180) · [unix/filestat.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-184) · [win32/filestat.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-796)
 
-  Источник: [apr_file_io.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-862) · [Адаптер LMX: fs.lm2:224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-224) · [apr_file_io.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-878) · [Адаптер LMX: fs.lm2:224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-224)
+  Источник: [apr_file_io.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-862) · [Адаптер LMX: fs.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-195) · [apr_file_io.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-878) · [Адаптер LMX: fs.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b082afbc4ce7eb92).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L637)
+- [`fs\file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608)
 
   Дать указанному file handle apr новый buffer. Можно добавить buffer к ранее небуферизованным file handle, flag #APR_FOPEN_BUFFERED будет добавлен к flag file handle. Аналогично, с argument buffer=NULL и bufsize=0 можно сделать ранее буферизованный file handle небуферизованным.
 
-  **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L637):**
+  **Форма вызова [`apr_file_buffer_set`](../../docs/core_catalog/bindings/fs.lm2#L608):**
 
   ```lm2
   fs\apr\file_buffer_set(input_thefile input_buffer input_bufsize)
@@ -2911,17 +2911,17 @@
 
   **Реализация C — варианты исходников:** [os2/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=ru#line-20) · [unix/buffer.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=ru#line-21) · [win32/buffer.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=ru#line-20)
 
-  Источник: [apr_file_io.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-655) · [Адаптер LMX: fs.lm2:625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-625) · [apr_file_io.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-666) · [Адаптер LMX: fs.lm2:625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-625)
+  Источник: [apr_file_io.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-655) · [Адаптер LMX: fs.lm2:596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-596) · [apr_file_io.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-666) · [Адаптер LMX: fs.lm2:596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac9e30e222cf1ef1).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L773)
+- [`fs\file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744)
 
   Возвращает данные, связанные с текущим файлом.
 
-  **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L773):**
+  **Форма вызова [`apr_file_data_get`](../../docs/core_catalog/bindings/fs.lm2#L744):**
 
   ```lm2
   fs\apr\file_data_get(input_data input_key input_file)
@@ -2929,17 +2929,17 @@
 
   **Реализация C:** [fileacc.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-108)
 
-  Источник: [apr_file_io.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-816) · [Адаптер LMX: fs.lm2:763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-763) · [apr_file_io.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-822) · [Адаптер LMX: fs.lm2:763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-763)
+  Источник: [apr_file_io.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-816) · [Адаптер LMX: fs.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-734) · [apr_file_io.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-822) · [Адаптер LMX: fs.lm2:734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9492d6c0968a0290).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L574)
+- [`fs\file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545)
 
   Установите данные, связанные с текущим файлом.
 
-  **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L574):**
+  **Форма вызова [`apr_file_data_set`](../../docs/core_catalog/bindings/fs.lm2#L545):**
 
   ```lm2
   fs\apr\file_data_set(input_file input_data input_key input_cleanup)
@@ -2947,19 +2947,19 @@
 
   **Реализация C:** [fileacc.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-114)
 
-  Источник: [apr_file_io.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-825) · [Адаптер LMX: fs.lm2:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-562) · [apr_file_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-832) · [Адаптер LMX: fs.lm2:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-562)
+  Источник: [apr_file_io.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-825) · [Адаптер LMX: fs.lm2:533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-533) · [apr_file_io.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-832) · [Адаптер LMX: fs.lm2:533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1b34cac6d3ac8dda).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1070)
+- [`fs\file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041)
 
   Получите flag, которые были переданы в apr_file_open() при открытии файла.
 
   **Результат:** apr_int32_t flag
 
-  **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1070):**
+  **Форма вызова [`apr_file_flags_get`](../../docs/core_catalog/bindings/fs.lm2#L1041):**
 
   ```lm2
   fs\apr\file_flags_get(input_f)
@@ -2972,7 +2972,7 @@
 
   ```lm2
   ReadFileFlagsGet:
-      @fs\apr\apr_file_t: f
+      f :@fs\apr\apr_file_t
       return: fs\apr\apr_int32_t
       run:
           return: fs\apr\file_flags_get(f)
@@ -2982,17 +2982,17 @@
 
   **Реализация C:** [fileacc.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-29)
 
-  Источник: [apr_file_io.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-943) · [Адаптер LMX: fs.lm2:1062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1062) · [apr_file_io.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-948) · [Адаптер LMX: fs.lm2:1062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1062)
+  Источник: [apr_file_io.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-943) · [Адаптер LMX: fs.lm2:1033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1033) · [apr_file_io.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-948) · [Адаптер LMX: fs.lm2:1033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1033)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1046752e221e8a0b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L382)
+- [`fs\file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353)
 
   вернуть имя текущего файла.
 
-  **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L382):**
+  **Форма вызова [`apr_file_name_get`](../../docs/core_catalog/bindings/fs.lm2#L353):**
 
   ```lm2
   fs\apr\file_name_get(input_new_path input_thefile)
@@ -3000,17 +3000,17 @@
 
   **Реализация C:** [fileacc.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffileacc.c&lang=ru#line-22)
 
-  Источник: [apr_file_io.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-374) · [apr_file_io.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-813) · [Адаптер LMX: fs.lm2:374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-374)
+  Источник: [apr_file_io.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-345) · [apr_file_io.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-813) · [Адаптер LMX: fs.lm2:345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-345)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5bd3395cb8ed3871).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L251)
+- [`fs\file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222)
 
   установить bit разрешения указанного файла.
 
-  **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L251):**
+  **Форма вызова [`apr_file_perms_set`](../../docs/core_catalog/bindings/fs.lm2#L222):**
 
   ```lm2
   fs\apr\file_perms_set(input_fname input_perms)
@@ -3028,17 +3028,17 @@
 
   **Реализация C — варианты исходников:** [netware/filestat.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-131) · [os2/filestat.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-128) · [unix/filestat.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-174) · [win32/filestat.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-567)
 
-  Источник: [apr_file_io.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-847) · [Адаптер LMX: fs.lm2:243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-243) · [apr_file_io.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-859) · [Адаптер LMX: fs.lm2:243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-243)
+  Источник: [apr_file_io.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-847) · [Адаптер LMX: fs.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-214) · [apr_file_io.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-859) · [Адаптер LMX: fs.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-214)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_57f929965ebd4766).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L885)
+- [`fs\file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856)
 
   Переместить указанный file descriptor в новый пул. В отличие от apr_file_dup2(), эта function не выполняет операцию OS dup() над базовым descriptor; он просто перемещает оболочку descriptor apr_file_t в новый пул. Новый пул не обязательно должен быть предком пула old_file. После вызова этой function old_file использовать нельзя.
 
-  **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L885):**
+  **Форма вызова [`apr_file_setaside`](../../docs/core_catalog/bindings/fs.lm2#L856):**
 
   ```lm2
   fs\apr\file_setaside(input_new_file input_old_file input_p)
@@ -3046,17 +3046,17 @@
 
   **Реализация C — варианты исходников:** [os2/filedup.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffiledup.c&lang=ru#line-85) · [unix/filedup.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffiledup.c&lang=ru#line-140) · [win32/filedup.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffiledup.c&lang=ru#line-189)
 
-  Источник: [apr_file_io.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-865) · [apr_file_io.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-651) · [Адаптер LMX: fs.lm2:865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-865)
+  Источник: [apr_file_io.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-640) · [Адаптер LMX: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-836) · [apr_file_io.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-651) · [Адаптер LMX: fs.lm2:836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_27b8c0e3e4ff41ed).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L468)
+- [`fs\file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439)
 
   Усечь длину файла до указанного offset. offset файла для чтения/записи изменяется на offset.
 
-  **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L468):**
+  **Форма вызова [`apr_file_trunc`](../../docs/core_catalog/bindings/fs.lm2#L439):**
 
   ```lm2
   fs\apr\file_trunc(input_fp input_offset)
@@ -3064,17 +3064,17 @@
 
   **Реализация C — варианты исходников:** [os2/seek.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=ru#line-107) · [unix/seek.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=ru#line-99) · [win32/seek.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=ru#line-157)
 
-  Источник: [apr_file_io.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-935) · [Адаптер LMX: fs.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-460) · [apr_file_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-941) · [Адаптер LMX: fs.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-460)
+  Источник: [apr_file_io.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-935) · [Адаптер LMX: fs.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-431) · [apr_file_io.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-941) · [Адаптер LMX: fs.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c74c947e0c5d767e).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1551)
+- [`fs\f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473)
 
   Разделите физический диск на несколько разделов
 
-  **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1551):**
+  **Форма вызова [`f_fdisk`](../../docs/core_catalog/bindings/fs.lm2#L1473):**
 
   ```lm2
   fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
@@ -3082,17 +3082,17 @@
 
   **Реализация C:** [ff.c:6554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6554)
 
-  Источник: [ff.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-351) · [Адаптер LMX: fs.lm2:1541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1541) · [ff.c:6555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6555)
+  Источник: [ff.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-351) · [Адаптер LMX: fs.lm2:1463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1463) · [ff.c:6555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_ac57f737ccf36558).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1492)
+- [`fs\f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426)
 
   Установить текущую кодовую страницу
 
-  **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1492):**
+  **Форма вызова [`f_setcp`](../../docs/core_catalog/bindings/fs.lm2#L1426):**
 
   ```lm2
   fs\fatfs\f_setcp(input_cp)
@@ -3100,107 +3100,107 @@
 
   **Реализация C:** [ff.c:7232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-7232)
 
-  Источник: [ff.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-352) · [Адаптер LMX: fs.lm2:1486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1486) · [ff.c:7233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-7233)
+  Источник: [ff.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-352) · [Адаптер LMX: fs.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1420) · [ff.c:7233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-7233)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_162b2d1a5b8bec64).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2516)
+- [`fs\file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312)
 
-  **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2516):**
+  **Форма вызова [`gb_file_free_contents`](../../docs/core_catalog/bindings/fs.lm2#L2312):**
 
   ```lm2
   fs\gb\file_free_contents(input_fc)
   ```
 
-  **Реализация в заголовке:** [gb.h:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8063) · [Адаптер LMX: fs.lm2:2512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2512)
+  **Реализация в заголовке:** [gb.h:8063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8063) · [Адаптер LMX: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2308)
 
-  Источник: [gb.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2053) · [Адаптер LMX: fs.lm2:2512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2512)
+  Источник: [gb.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2053) · [Адаптер LMX: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_761b154322dc8fd6).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2053 (gb: gb_file_free_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2053) · [Адаптер LMX: fs.lm2:2512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2512)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2053 (gb: gb_file_free_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2053) · [Адаптер LMX: fs.lm2:2308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2308)
 
-- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2470)
+- [`fs\file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266)
 
-  **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2470):**
+  **Форма вызова [`gb_file_has_changed`](../../docs/core_catalog/bindings/fs.lm2#L2266):**
 
   ```lm2
   fs\gb\file_has_changed(input_file)
   ```
 
-  **Реализация в заголовке:** [gb.h:7806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7806) · [Адаптер LMX: fs.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2465)
+  **Реализация в заголовке:** [gb.h:7806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7806) · [Адаптер LMX: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2261)
 
-  Источник: [gb.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2040) · [Адаптер LMX: fs.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2465)
+  Источник: [gb.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2040) · [Адаптер LMX: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2261)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_dee8d3e8285f6394).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2040 (gb: gb_file_has_changed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2040) · [Адаптер LMX: fs.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2465)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2040 (gb: gb_file_has_changed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2040) · [Адаптер LMX: fs.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2261)
 
-- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2085)
+- [`fs\file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013)
 
-  **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2085):**
+  **Форма вызова [`gb_file_move`](../../docs/core_catalog/bindings/fs.lm2#L2013):**
 
   ```lm2
   fs\gb\file_move(input_existing_filename input_new_filename)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7950) · [Адаптер LMX: fs.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2079) · [gb.h:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8018) · [Адаптер LMX: fs.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2079)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7950) · [Адаптер LMX: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007) · [gb.h:8018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8018) · [Адаптер LMX: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007)
 
-  Источник: [gb.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2060) · [Адаптер LMX: fs.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2079)
+  Источник: [gb.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2060) · [Адаптер LMX: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_474004d76d4a09e4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2060 (gb: gb_file_move)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2060) · [Адаптер LMX: fs.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2079)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2060 (gb: gb_file_move)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2060) · [Адаптер LMX: fs.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2007)
 
-- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2479)
+- [`fs\file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275)
 
-  **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2479):**
+  **Форма вызова [`gb_file_name`](../../docs/core_catalog/bindings/fs.lm2#L2275):**
 
   ```lm2
   fs\gb\file_name(input_file)
   ```
 
-  **Реализация в заголовке:** [gb.h:7804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7804) · [Адаптер LMX: fs.lm2:2474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2474)
+  **Реализация в заголовке:** [gb.h:7804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7804) · [Адаптер LMX: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2270)
 
-  Источник: [gb.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2038) · [Адаптер LMX: fs.lm2:2474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2474)
+  Источник: [gb.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2038) · [Адаптер LMX: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ec3d9848c7b259b0).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2038 (gb: gb_file_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2038) · [Адаптер LMX: fs.lm2:2474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2474)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2038 (gb: gb_file_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2038) · [Адаптер LMX: fs.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2270)
 
-- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2364)
+- [`fs\file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160)
 
-  **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2364):**
+  **Форма вызова [`gb_file_new`](../../docs/core_catalog/bindings/fs.lm2#L2160):**
 
   ```lm2
   fs\gb\file_new(input_file input_fd input_ops input_filename)
   ```
 
-  **Реализация в заголовке:** [gb.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7684) · [Адаптер LMX: fs.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2353)
+  **Реализация в заголовке:** [gb.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7684) · [Адаптер LMX: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2149)
 
-  Источник: [gb.h:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2025) · [Адаптер LMX: fs.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2353)
+  Источник: [gb.h:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2025) · [Адаптер LMX: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c4b9bf1c4e91af21).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2025 (gb: gb_file_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2025) · [Адаптер LMX: fs.lm2:2353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2353)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2025 (gb: gb_file_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2025) · [Адаптер LMX: fs.lm2:2149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2149)
 
-- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2390)
+- [`fs\file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186)
 
-  **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2390):**
+  **Форма вызова [`gb_file_skip`](../../docs/core_catalog/bindings/fs.lm2#L2186):**
 
   ```lm2
   fs\gb\file_skip(input_file input_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7777) · [Адаптер LMX: fs.lm2:2383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2383)
+  **Реализация в заголовке:** [gb.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7777) · [Адаптер LMX: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2179)
 
-  Источник: [gb.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2032) · [Адаптер LMX: fs.lm2:2383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2383)
+  Источник: [gb.h:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2032) · [Адаптер LMX: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6e2ddd6689a36a24).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2032 (gb: gb_file_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2032) · [Адаптер LMX: fs.lm2:2383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2383)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2032 (gb: gb_file_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2032) · [Адаптер LMX: fs.lm2:2179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2179)
 
 <a id="purpose-reading"></a>
 ## Чтение и позиционирование
@@ -3214,13 +3214,13 @@
 | `buffer`, `size`, `len`, `buf`, `buff`, `nbytes`, `bytes_read`, `destination` | Буфер назначения и запрошенное число байтов. Bytes_read/br или счётчик API принимает фактически прочитанный объём, который может быть меньше запроса. |
 | `offset`, `whence`, `ch`, `offs`, `off`, `ofs`, `fptr`, `where` | Смещение и основание seek, либо место для одного символа. Zero_terminate выбирает добавление NUL в соответствующем варианте чтения строки. |
 
-- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3769)
+- [`fs\ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632)
 
   Синхронно прочитать файл из контейнера хранения в buffer, предоставленный клиентом.
 
   **Результат:** true, если файл был прочитан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3769):**
+  **Форма вызова [`SDL_ReadStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3632):**
 
   ```lm2
   fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
@@ -3241,19 +3241,19 @@
 
   **Реализация C:** [SDL_storage.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-244)
 
-  Источник: [SDL_storage.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:3756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3756) · [SDL_storage.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-504) · [Адаптер LMX: fs.lm2:3756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3756)
+  Источник: [SDL_storage.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619) · [SDL_storage.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-504) · [Адаптер LMX: fs.lm2:3619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aa12b3b3e250ad1a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ReadStorageFile](https://wiki.libsdl.org/SDL3/SDL_ReadStorageFile) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3839)
+- [`fs\StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702)
 
   Проверяет, готов ли контейнер для хранения к использованию.
 
   **Результат:** true, если контейнер готов, и false в противном случае.
 
-  **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3839):**
+  **Форма вызова [`SDL_StorageReady`](../../docs/core_catalog/bindings/fs.lm2#L3702):**
 
   ```lm2
   fs\sdl\StorageReady(input_storage)
@@ -3265,8 +3265,8 @@
   Сохраним ответ `StorageReady` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := fs\sdl\StorageReady(storage)
+  matches :int 0
+  flag :native_bool fs\sdl\StorageReady(storage)
   if: flag
       matches += 1
   ```
@@ -3284,17 +3284,17 @@
 
   **Реализация C:** [SDL_storage.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-217)
 
-  Источник: [SDL_storage.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-452) · [Адаптер LMX: fs.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3823) · [SDL_storage.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-465) · [Адаптер LMX: fs.lm2:3823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3823)
+  Источник: [SDL_storage.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-452) · [Адаптер LMX: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3686) · [SDL_storage.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-465) · [Адаптер LMX: fs.lm2:3686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6408e5f648424621).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_StorageReady](https://wiki.libsdl.org/SDL3/SDL_StorageReady) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L4097)
+- [`fs\SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961)
 
   Проверьте, достиг ли EOF.
 
-  **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L4097):**
+  **Форма вызова [`SPIFFS_eof`](../../docs/core_catalog/bindings/fs.lm2#L3961):**
 
   ```lm2
   fs\spiffs\SPIFFS_eof(input_fs input_fh)
@@ -3302,17 +3302,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1238)
 
-  Источник: [spiffs.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-686) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-686) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cb9acf17835425ae).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:691 (spiffs: SPIFFS_eof)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:691 (spiffs: SPIFFS_eof)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-691) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4246)
+- [`fs\SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110)
 
   Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
-  **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4246):**
+  **Форма вызова [`SPIFFS_lseek`](../../docs/core_catalog/bindings/fs.lm2#L4110):**
 
   ```lm2
   fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
@@ -3320,19 +3320,19 @@
 
   **Реализация C:** [spiffs_hydrogen.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-599)
 
-  Источник: [spiffs.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-473) · [Адаптер LMX: fs.lm2:4231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4231) · [spiffs.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:4231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4231)
+  Источник: [spiffs.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-473) · [Адаптер LMX: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4095) · [spiffs.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5cc8653fdc3557d3).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:483 (spiffs: SPIFFS_lseek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:4231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4231)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:483 (spiffs: SPIFFS_lseek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-483) · [Адаптер LMX: fs.lm2:4095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4095)
 
-- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4177)
+- [`fs\SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041)
 
   Читает из заданного дескриптора файла.
 
   **Результат:** количество прочитанных byte или -1 в случае ошибки
 
-  **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4177):**
+  **Форма вызова [`SPIFFS_read`](../../docs/core_catalog/bindings/fs.lm2#L4041):**
 
   ```lm2
   fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
@@ -3340,19 +3340,19 @@
 
   **Реализация C:** [spiffs_hydrogen.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-424)
 
-  Источник: [spiffs.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-453) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164) · [spiffs.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-461) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164)
+  Источник: [spiffs.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-453) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028) · [spiffs.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-461) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5066c634cb8c45e1).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:461 (spiffs: SPIFFS_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-461) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:461 (spiffs: SPIFFS_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-461) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028)
 
-- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3905)
+- [`fs\SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769)
 
   Считывает каталог в заданную структуру spifs_dirent.
 
   **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
-  **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3905):**
+  **Форма вызова [`SPIFFS_readdir`](../../docs/core_catalog/bindings/fs.lm2#L3769):**
 
   ```lm2
   fs\spiffs\SPIFFS_readdir(input_d input_e)
@@ -3360,17 +3360,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1103)
 
-  Источник: [spiffs.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-593) · [Адаптер LMX: fs.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3896) · [spiffs.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3896)
+  Источник: [spiffs.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-593) · [Адаптер LMX: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3760) · [spiffs.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_b4ad350957b1335f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:599 (spiffs: SPIFFS_readdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3896)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:599 (spiffs: SPIFFS_readdir)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3760)
 
-- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L4128)
+- [`fs\SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992)
 
   Получить позицию в файле.
 
-  **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L4128):**
+  **Форма вызова [`SPIFFS_tell`](../../docs/core_catalog/bindings/fs.lm2#L3992):**
 
   ```lm2
   fs\spiffs\SPIFFS_tell(input_fs input_fh)
@@ -3378,17 +3378,17 @@
 
   **Реализация C:** [spiffs_hydrogen.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1262)
 
-  Источник: [spiffs.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-693) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-698) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-693) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-698) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_fd1061728c57b3a0).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:698 (spiffs: SPIFFS_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-698) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:698 (spiffs: SPIFFS_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-698) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1090)
+- [`fs\file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061)
 
   Мы находимся в конце файла. Возвращает #APR_EOF, если мы находимся в конце файла, в противном случае — #APR_SUCCESS.
 
-  **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1090):**
+  **Форма вызова [`apr_file_eof`](../../docs/core_catalog/bindings/fs.lm2#L1061):**
 
   ```lm2
   fs\apr\file_eof(input_fptr)
@@ -3396,17 +3396,17 @@
 
   **Реализация C — варианты исходников:** [os2/open.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-216) · [unix/open.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-325) · [win32/open.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-671)
 
-  Источник: [apr_file_io.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-328) · [Адаптер LMX: fs.lm2:1084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1084) · [apr_file_io.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-333) · [Адаптер LMX: fs.lm2:1084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1084)
+  Источник: [apr_file_io.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-328) · [Адаптер LMX: fs.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1055) · [apr_file_io.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-333) · [Адаптер LMX: fs.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ac8f030924868b5c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L744)
+- [`fs\file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715)
 
   Прочитать символ из указанного файла.
 
-  **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L744):**
+  **Форма вызова [`apr_file_getc`](../../docs/core_catalog/bindings/fs.lm2#L715):**
 
   ```lm2
   fs\apr\file_getc(input_ch input_thefile)
@@ -3414,17 +3414,17 @@
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-249) · [unix/readwrite.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-301) · [win32/readwrite.c:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-557)
 
-  Источник: [apr_file_io.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-567) · [Адаптер LMX: fs.lm2:736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-736) · [apr_file_io.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-572) · [Адаптер LMX: fs.lm2:736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-736)
+  Источник: [apr_file_io.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-567) · [Адаптер LMX: fs.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-707) · [apr_file_io.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-572) · [Адаптер LMX: fs.lm2:707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_19695abc2f106907).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L731)
+- [`fs\file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702)
 
   Прочитать строку из указанного файла. buffer будет завершен NUL, если в нем сохранены какие-либо символы. Новая строка в конце строки не будет удалена.
 
-  **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L731):**
+  **Форма вызова [`apr_file_gets`](../../docs/core_catalog/bindings/fs.lm2#L702):**
 
   ```lm2
   fs\apr\file_gets(input_str input_len input_thefile)
@@ -3432,17 +3432,17 @@
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-317) · [unix/readwrite.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-413) · [win32/readwrite.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-583)
 
-  Источник: [apr_file_io.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-581) · [Адаптер LMX: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-720) · [apr_file_io.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-589) · [Адаптер LMX: fs.lm2:720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-720)
+  Источник: [apr_file_io.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-581) · [Адаптер LMX: fs.lm2:691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-691) · [apr_file_io.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-589) · [Адаптер LMX: fs.lm2:691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-691)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d47bd9b96bb6d82a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L592)
+- [`fs\file_read`](../../docs/core_catalog/bindings/fs.lm2#L563)
 
   Считать данные из указанного файла. apr_file_read() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, считываются все доступные данные. Третий argument изменен, чтобы отразить количество прочитанных byte. Если char был возвращен в stream через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L592):**
+  **Форма вызова [`apr_file_read`](../../docs/core_catalog/bindings/fs.lm2#L563):**
 
   ```lm2
   fs\apr\file_read(input_thefile input_buf input_nbytes)
@@ -3457,17 +3457,17 @@
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-27) · [unix/readwrite.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-85) · [win32/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-227)
 
-  Источник: [apr_file_io.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-436) · [Адаптер LMX: fs.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-579) · [apr_file_io.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-453) · [Адаптер LMX: fs.lm2:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-579)
+  Источник: [apr_file_io.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-436) · [Адаптер LMX: fs.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-550) · [apr_file_io.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-453) · [Адаптер LMX: fs.lm2:550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7316e6875aa50689).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L557)
+- [`fs\file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528)
 
   Считайте данные из указанного файла, гарантируя, что buffer заполнен перед возвратом. apr_file_read_full() прочитает указанное количество byte, но не больше. Если данных недостаточно для заполнения этого количества byte, процесс/поток будет заблокирован до тех пор, пока они не станут доступны или не будет достигнут EOF. Если char был возвращен в поток через ungetc, это будет первый возвращенный символ.
 
-  **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L557):**
+  **Форма вызова [`apr_file_read_full`](../../docs/core_catalog/bindings/fs.lm2#L528):**
 
   ```lm2
   fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
@@ -3484,17 +3484,17 @@
 
   **Реализация C:** [fullrw.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-20)
 
-  Источник: [apr_file_io.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-493) · [Адаптер LMX: fs.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-542) · [apr_file_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-513) · [Адаптер LMX: fs.lm2:542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-542)
+  Источник: [apr_file_io.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-493) · [Адаптер LMX: fs.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-513) · [apr_file_io.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-513) · [Адаптер LMX: fs.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_df6e4d6aaea5281c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L485)
+- [`fs\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456)
 
   Переместить offset файла чтения/записи на указанный byte внутри файла. #APR_SET — установить offset на offset #APR_CUR — добавить offset к текущей позиции #APR_END — добавить offset к текущему размеру файла Третий argument изменяется и становится offset, на которое фактически переместился pointer.
 
-  **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L485):**
+  **Форма вызова [`apr_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L456):**
 
   ```lm2
   fs\apr\file_seek(input_thefile input_where input_offset)
@@ -3502,17 +3502,17 @@
 
   **Реализация C — варианты исходников:** [os2/seek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fseek.c&lang=ru#line-56) · [unix/seek.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fseek.c&lang=ru#line-52) · [win32/seek.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fseek.c&lang=ru#line-72)
 
-  Источник: [apr_file_io.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-676) · [Адаптер LMX: fs.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-473) · [apr_file_io.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-473)
+  Источник: [apr_file_io.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-676) · [Адаптер LMX: fs.lm2:444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-444) · [apr_file_io.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-687) · [Адаптер LMX: fs.lm2:444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12cbfb044421a2ec).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L219)
+- [`fs\file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190)
 
   Поместите символ обратно в указанный stream.
 
-  **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L219):**
+  **Форма вызова [`apr_file_ungetc`](../../docs/core_catalog/bindings/fs.lm2#L190):**
 
   ```lm2
   fs\apr\file_ungetc(input_ch input_thefile)
@@ -3520,17 +3520,17 @@
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-242) · [unix/readwrite.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-295) · [win32/readwrite.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-551)
 
-  Источник: [apr_file_io.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-204) · [apr_file_io.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-579) · [Адаптер LMX: fs.lm2:204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-204)
+  Источник: [apr_file_io.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-175) · [apr_file_io.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-579) · [Адаптер LMX: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_077f3893eb90d63e).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1761)
+- [`fs\f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683)
 
   Получить текущий каталог
 
-  **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1761):**
+  **Форма вызова [`f_getcwd`](../../docs/core_catalog/bindings/fs.lm2#L1683):**
 
   ```lm2
   fs\fatfs\f_getcwd(input_buff input_len)
@@ -3538,17 +3538,17 @@
 
   **Реализация C:** [ff.c:4424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4424)
 
-  Источник: [ff.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-343) · [Адаптер LMX: fs.lm2:1753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1753) · [ff.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4425)
+  Источник: [ff.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-343) · [Адаптер LMX: fs.lm2:1675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1675) · [ff.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_7191cb83e00d0cab).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1776)
+- [`fs\f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698)
 
   Получить string из файла
 
-  **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1776):**
+  **Форма вызова [`f_gets`](../../docs/core_catalog/bindings/fs.lm2#L1698):**
 
   ```lm2
   fs\fatfs\f_gets(input_buff input_len input_fp)
@@ -3556,17 +3556,17 @@
 
   **Реализация C:** [ff.c:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6594)
 
-  Источник: [ff.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-356) · [Адаптер LMX: fs.lm2:1766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1766) · [ff.c:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6595)
+  Источник: [ff.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-356) · [Адаптер LMX: fs.lm2:1688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1688) · [ff.c:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_0f9485a2f0b0de64).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1667)
+- [`fs\f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589)
 
   Переместить pointer файла файлового object
 
-  **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1667):**
+  **Форма вызова [`f_lseek`](../../docs/core_catalog/bindings/fs.lm2#L1589):**
 
   ```lm2
   fs\fatfs\f_lseek(input_fp input_ofs)
@@ -3574,17 +3574,17 @@
 
   **Реализация C:** [ff.c:4560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4560)
 
-  Источник: [ff.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-327) · [Адаптер LMX: fs.lm2:1659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1659) · [ff.c:4561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4561)
+  Источник: [ff.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-327) · [Адаптер LMX: fs.lm2:1581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1581) · [ff.c:4561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4561)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_52fdb19ad85e85a2).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1733)
+- [`fs\f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655)
 
   Чтение данных из файла
 
-  **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1733):**
+  **Форма вызова [`f_read`](../../docs/core_catalog/bindings/fs.lm2#L1655):**
 
   ```lm2
   fs\fatfs\f_read(input_fp input_buff input_btr input_br)
@@ -3592,17 +3592,17 @@
 
   **Реализация C:** [ff.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4001)
 
-  Источник: [ff.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-325) · [Адаптер LMX: fs.lm2:1721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1721) · [ff.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4005)
+  Источник: [ff.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-325) · [Адаптер LMX: fs.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1643) · [ff.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_59fbb6e1ff4223b9).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1610)
+- [`fs\f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532)
 
   Чтение элемента каталога
 
-  **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1610):**
+  **Форма вызова [`f_readdir`](../../docs/core_catalog/bindings/fs.lm2#L1532):**
 
   ```lm2
   fs\fatfs\f_readdir(input_dp input_fno)
@@ -3610,129 +3610,129 @@
 
   **Реализация C:** [ff.c:4816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4816)
 
-  Источник: [ff.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-332) · [Адаптер LMX: fs.lm2:1595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1595) · [ff.c:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4817)
+  Источник: [ff.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-332) · [Адаптер LMX: fs.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1517) · [ff.c:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_4d5f0efef7654c48).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2426)
+- [`fs\gb\file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222)
 
-  **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2426):**
+  **Форма вызова [`gb_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2222):**
 
   ```lm2
   fs\gb\file_read(input_file input_buffer input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7790) · [Адаптер LMX: fs.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2417)
+  **Реализация в заголовке:** [gb.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7790) · [Адаптер LMX: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2213)
 
-  Источник: [gb.h:2035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2035) · [Адаптер LMX: fs.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2417)
+  Источник: [gb.h:2035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2035) · [Адаптер LMX: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_144a5a6b55ac0d77).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2035 (gb: gb_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2035) · [Адаптер LMX: fs.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2417)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2035 (gb: gb_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2035) · [Адаптер LMX: fs.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2213)
 
-- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2442)
+- [`fs\file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238)
 
-  **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2442):**
+  **Форма вызова [`gb_file_read_at`](../../docs/core_catalog/bindings/fs.lm2#L2238):**
 
   ```lm2
   fs\gb\file_read_at(input_file input_buffer input_size input_offset)
   ```
 
-  **Реализация в заголовке:** [gb.h:7754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7754) · [Адаптер LMX: fs.lm2:2431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2431)
+  **Реализация в заголовке:** [gb.h:7754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7754) · [Адаптер LMX: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2227)
 
-  Источник: [gb.h:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2028) · [Адаптер LMX: fs.lm2:2431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2431)
+  Источник: [gb.h:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2028) · [Адаптер LMX: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6df142cd4568c230).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2028 (gb: gb_file_read_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2028) · [Адаптер LMX: fs.lm2:2431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2431)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2028 (gb: gb_file_read_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2028) · [Адаптер LMX: fs.lm2:2227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2227)
 
-- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2460)
+- [`fs\file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256)
 
-  **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2460):**
+  **Форма вызова [`gb_file_read_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2256):**
 
   ```lm2
   fs\gb\file_read_at_check(input_file input_buffer input_size input_offset input_bytes_read)
   ```
 
-  **Реализация в заголовке:** [gb.h:7743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7743) · [Адаптер LMX: fs.lm2:2447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2447)
+  **Реализация в заголовке:** [gb.h:7743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7743) · [Адаптер LMX: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2243)
 
-  Источник: [gb.h:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2026) · [Адаптер LMX: fs.lm2:2447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2447)
+  Источник: [gb.h:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2026) · [Адаптер LMX: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4266d094b7a15631).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2026 (gb: gb_file_read_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2026) · [Адаптер LMX: fs.lm2:2447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2447)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2026 (gb: gb_file_read_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2026) · [Адаптер LMX: fs.lm2:2243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2243)
 
-- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2282)
+- [`fs\file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078)
 
-  **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2282):**
+  **Форма вызова [`gb_file_read_contents`](../../docs/core_catalog/bindings/fs.lm2#L2078):**
 
   ```lm2
   fs\gb\file_read_contents(input_a input_zero_terminate input_filepath)
   ```
 
-  **Реализация в заголовке:** [gb.h:8040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8040) · [Адаптер LMX: fs.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2273)
+  **Реализация в заголовке:** [gb.h:8040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8040) · [Адаптер LMX: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2069)
 
-  Источник: [gb.h:2052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2052) · [Адаптер LMX: fs.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2273)
+  Источник: [gb.h:2052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2052) · [Адаптер LMX: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_116d1014a0058092).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2052 (gb: gb_file_read_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2052) · [Адаптер LMX: fs.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2273)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2052 (gb: gb_file_read_contents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2052) · [Адаптер LMX: fs.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2069)
 
-- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2401)
+- [`fs\gb\file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197)
 
-  **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2401):**
+  **Форма вызова [`gb_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2197):**
 
   ```lm2
   fs\gb\file_seek(input_file input_offset)
   ```
 
-  **Реализация в заголовке:** [gb.h:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7762) · [Адаптер LMX: fs.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2394)
+  **Реализация в заголовке:** [gb.h:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7762) · [Адаптер LMX: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2190)
 
-  Источник: [gb.h:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2030) · [Адаптер LMX: fs.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2394)
+  Источник: [gb.h:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2030) · [Адаптер LMX: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_50077bcd4d58b0e3).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2030 (gb: gb_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2030) · [Адаптер LMX: fs.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2394)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2030 (gb: gb_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2030) · [Адаптер LMX: fs.lm2:2190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2190)
 
-- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2497)
+- [`fs\file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293)
 
-  **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2497):**
+  **Форма вызова [`gb_file_seek_to_end`](../../docs/core_catalog/bindings/fs.lm2#L2293):**
 
   ```lm2
   fs\gb\file_seek_to_end(input_file)
   ```
 
-  **Реализация в заголовке:** [gb.h:7769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7769) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **Реализация в заголовке:** [gb.h:7769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7769) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-  Источник: [gb.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2031) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  Источник: [gb.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2031) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0aaf7e7296ef4ae3).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2031 (gb: gb_file_seek_to_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2031) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2031 (gb: gb_file_seek_to_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2031) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2507)
+- [`fs\file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303)
 
-  **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2507):**
+  **Форма вызова [`gb_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2303):**
 
   ```lm2
   fs\gb\file_tell(input_file)
   ```
 
-  **Реализация в заголовке:** [gb.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7784) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **Реализация в заголовке:** [gb.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7784) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-  Источник: [gb.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2033) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  Источник: [gb.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2033) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_bc5e55abee7354fd).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2033 (gb: gb_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2033) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2033 (gb: gb_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2033) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L3056)
+- [`fs\lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866)
 
   Чтение данных из файла
 
-  **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L3056):**
+  **Форма вызова [`lfs_file_read`](../../docs/core_catalog/bindings/fs.lm2#L2866):**
 
   ```lm2
   fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
@@ -3748,17 +3748,17 @@
 
   **Реализация C:** [lfs.c:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6219)
 
-  Источник: [lfs.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-610) · [Адаптер LMX: fs.lm2:3044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3044) · [lfs.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-614) · [Адаптер LMX: fs.lm2:3044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3044)
+  Источник: [lfs.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-610) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854) · [lfs.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-614) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_10fd33f8982a93bb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:614 (littlefs: lfs_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-614) · [Адаптер LMX: fs.lm2:3044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3044)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:614 (littlefs: lfs_file_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-614) · [Адаптер LMX: fs.lm2:2854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2854)
 
-- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2927)
+- [`fs\lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737)
 
   Измените положение файла на начало файла
 
-  **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2927):**
+  **Форма вызова [`lfs_file_rewind`](../../docs/core_catalog/bindings/fs.lm2#L2737):**
 
   ```lm2
   fs\littlefs\lfs_file_rewind(input_lfs input_file)
@@ -3774,17 +3774,17 @@
 
   **Реализация C:** [lfs.c:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6305)
 
-  Источник: [lfs.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-648) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912) · [lfs.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-652) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  Источник: [lfs.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-648) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722) · [lfs.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-652) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_1ce652a11d5ec996).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:652 (littlefs: lfs_file_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-652) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:652 (littlefs: lfs_file_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-652) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
-- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L3039)
+- [`fs\lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849)
 
   Изменить положение файла
 
-  **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L3039):**
+  **Форма вызова [`lfs_file_seek`](../../docs/core_catalog/bindings/fs.lm2#L2849):**
 
   ```lm2
   fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
@@ -3800,17 +3800,17 @@
 
   **Реализация C:** [lfs.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6255)
 
-  Источник: [lfs.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-628) · [Адаптер LMX: fs.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3027) · [lfs.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-632) · [Адаптер LMX: fs.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3027)
+  Источник: [lfs.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-628) · [Адаптер LMX: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2837) · [lfs.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-632) · [Адаптер LMX: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fd0262a1d612a677).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:632 (littlefs: lfs_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-632) · [Адаптер LMX: fs.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3027)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:632 (littlefs: lfs_file_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-632) · [Адаптер LMX: fs.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2837)
 
-- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2953)
+- [`fs\lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763)
 
   Вернуть позицию файла
 
-  **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2953):**
+  **Форма вызова [`lfs_file_tell`](../../docs/core_catalog/bindings/fs.lm2#L2763):**
 
   ```lm2
   fs\littlefs\lfs_file_tell(input_lfs input_file)
@@ -3826,11 +3826,11 @@
 
   **Реализация C:** [lfs.c:6290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6290)
 
-  Источник: [lfs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-642) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938) · [lfs.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-646) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938)
+  Источник: [lfs.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-642) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748) · [lfs.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-646) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_695b3e309f358952).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:646 (littlefs: lfs_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-646) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:646 (littlefs: lfs_file_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-646) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748)
 
 <a id="example-capi_5066c634cb8c45e1"></a>
 ### Пример на LMX · `SPIFFS_read`
@@ -3839,18 +3839,18 @@
 
 ```lm2
 ReadThreeBytes:
-    @fs\spiffs\spiffs: filesystem
-    fs\spiffs\spiffs_file: file
-    @: buffer
+    filesystem :@fs\spiffs\spiffs
+    file :fs\spiffs\spiffs_file
+    buffer :@
     return: fs\spiffs\s32_t
     run:
-        fs\spiffs\s32_t: count := 3
+        count :fs\spiffs\s32_t 3
         return: fs\spiffs\SPIFFS_read(filesystem file buffer count)
 ```
 
 Функция возвращает 3, то есть фактически прочитанную длину. Буфер содержит буквы L, M и X.
 
-[`SPIFFS_read`](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5066c634cb8c45e1) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L76) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L100)
+[`SPIFFS_read`](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5066c634cb8c45e1) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L67) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_spiffs.help.lm2#L89)
 
 **Практические примеры**
 
@@ -3863,18 +3863,18 @@ ReadThreeBytes:
 
 ```lm2
 ReadShortFile:
-    @fs\fatfs\FIL: file
-    @: buffer
-    @fs\fatfs\UINT: bytesRead
+    file :@fs\fatfs\FIL
+    buffer :@
+    bytesRead :@fs\fatfs\UINT
     return: fs\fatfs\FRESULT
     run:
-        fs\fatfs\UINT: capacity := 4
+        capacity :fs\fatfs\UINT 4
         return: fs\fatfs\f_read(file buffer capacity bytesRead)
 ```
 
 Код `FR_OK` (0) подтверждает успех. В `bytesRead` записано 3, потому что достигнут конец файла. Обрабатывать следует только эти три байта.
 
-[`f_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_59fbb6e1ff4223b9) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L77) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L108)
+[`f_read`](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_59fbb6e1ff4223b9) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L68) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_fatfs.help.lm2#L96)
 
 **Практические примеры**
 
@@ -3892,13 +3892,13 @@ ReadShortFile:
 | `size`, `buffer`, `nbytes`, `buf`, `bytes_written`, `vec`, `nvec`, `source` | Исходные байты и их число; bytes_written/bf принимает реально записанный объём. Vec/nvec задаёт массив буферов для writev. |
 | `str`, `offset`, `varargs`, `fsz`, `new_size`, `format`, `ch` | Позиция записи или новый размер файла; format/varargs и str/ch задают форматируемый текст, строку или символ. |
 
-- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3485)
+- [`fs\CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348)
 
   Скопируйте файл.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3485):**
+  **Форма вызова [`SDL_CopyFile`](../../docs/core_catalog/bindings/fs.lm2#L3348):**
 
   ```lm2
   fs\sdl\CopyFile(input_oldpath input_newpath)
@@ -3910,8 +3910,8 @@ ReadShortFile:
   Сохраним ответ `CopyFile` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := fs\sdl\CopyFile(oldpath newpath)
+  matches :int 0
+  flag :native_bool fs\sdl\CopyFile(oldpath newpath)
   if: flag
       matches += 1
   ```
@@ -3939,19 +3939,19 @@ ReadShortFile:
 
   **Реализация C:** [SDL_filesystem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-47)
 
-  Источник: [SDL_filesystem.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-412) · [Адаптер LMX: fs.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3477) · [SDL_filesystem.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-454) · [Адаптер LMX: fs.lm2:3477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3477)
+  Источник: [SDL_filesystem.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-412) · [Адаптер LMX: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3340) · [SDL_filesystem.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_filesystem.h&lang=ru#line-454) · [Адаптер LMX: fs.lm2:3340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3340)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_488ec7a9ef294808).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CopyFile](https://wiki.libsdl.org/SDL3/SDL_CopyFile) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3669)
+- [`fs\CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532)
 
   Скопируйте файл в записываемый контейнер для хранения.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3669):**
+  **Форма вызова [`SDL_CopyStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3532):**
 
   ```lm2
   fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
@@ -3968,19 +3968,19 @@ ReadShortFile:
 
   **Реализация C:** [SDL_storage.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-363)
 
-  Источник: [SDL_storage.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-596) · [Адаптер LMX: fs.lm2:3659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3659) · [SDL_storage.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-609) · [Адаптер LMX: fs.lm2:3659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3659)
+  Источник: [SDL_storage.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-596) · [Адаптер LMX: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3522) · [SDL_storage.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-609) · [Адаптер LMX: fs.lm2:3522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_591e50dac0874ec8).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CopyStorageFile](https://wiki.libsdl.org/SDL3/SDL_CopyStorageFile) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3717)
+- [`fs\WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580)
 
   Синхронно записать файл из memory клиента в контейнер хранения.
 
   **Результат:** true, если файл был записан, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3717):**
+  **Форма вызова [`SDL_WriteStorageFile`](../../docs/core_catalog/bindings/fs.lm2#L3580):**
 
   ```lm2
   fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
@@ -3999,17 +3999,17 @@ ReadShortFile:
 
   **Реализация C:** [SDL_storage.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-265)
 
-  Источник: [SDL_storage.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3704) · [SDL_storage.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3704)
+  Источник: [SDL_storage.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3567) · [SDL_storage.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:3567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3567)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_95b9256cd3268895).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WriteStorageFile](https://wiki.libsdl.org/SDL3/SDL_WriteStorageFile) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L4104)
+- [`fs\SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968)
 
   Сбрасывает все ожидающие операции записи из cache для данного файла.
 
-  **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L4104):**
+  **Форма вызова [`SPIFFS_fflush`](../../docs/core_catalog/bindings/fs.lm2#L3968):**
 
   ```lm2
   fs\spiffs\SPIFFS_fflush(input_fs input_fh)
@@ -4017,17 +4017,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-877)
 
-  Источник: [spiffs.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-524) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-524) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbcbaa717885764c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:529 (spiffs: SPIFFS_fflush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:529 (spiffs: SPIFFS_fflush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L4111)
+- [`fs\SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975)
 
   Удаляет файл по дескриптору файла
 
-  **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L4111):**
+  **Форма вызова [`SPIFFS_fremove`](../../docs/core_catalog/bindings/fs.lm2#L3975):**
 
   ```lm2
   fs\spiffs\SPIFFS_fremove(input_fs input_fh)
@@ -4035,19 +4035,19 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-694)
 
-  Источник: [spiffs.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-492) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-492) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_b0f084af325fcfbc).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:497 (spiffs: SPIFFS_fremove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:497 (spiffs: SPIFFS_fremove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-497) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4262)
+- [`fs\SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126)
 
   Усекает файл до заданного размера
 
   **Результат:** 0 в случае успеха, в противном случае — error code.
 
-  **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4262):**
+  **Форма вызова [`SPIFFS_ftruncate`](../../docs/core_catalog/bindings/fs.lm2#L4126):**
 
   ```lm2
   fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
@@ -4055,17 +4055,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-729)
 
-  Источник: [spiffs.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-499) · [Адаптер LMX: fs.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4251) · [spiffs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4251)
+  Источник: [spiffs.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-499) · [Адаптер LMX: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4115) · [spiffs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_00062190d14f2844).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:506 (spiffs: SPIFFS_ftruncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:4251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4251)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:506 (spiffs: SPIFFS_ftruncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4115)
 
-- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3918)
+- [`fs\SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782)
 
   Удаляет файл по пути
 
-  **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3918):**
+  **Форма вызова [`SPIFFS_remove`](../../docs/core_catalog/bindings/fs.lm2#L3782):**
 
   ```lm2
   fs\spiffs\SPIFFS_remove(input_fs input_path)
@@ -4073,17 +4073,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-651)
 
-  Источник: [spiffs.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-485) · [Адаптер LMX: fs.lm2:3910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3910) · [spiffs.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-490) · [Адаптер LMX: fs.lm2:3910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3910)
+  Источник: [spiffs.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-485) · [Адаптер LMX: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3774) · [spiffs.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-490) · [Адаптер LMX: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_d73c4f68368b6d7d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:490 (spiffs: SPIFFS_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-490) · [Адаптер LMX: fs.lm2:3910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3910)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:490 (spiffs: SPIFFS_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-490) · [Адаптер LMX: fs.lm2:3774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3774)
 
-- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3932)
+- [`fs\SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796)
 
   Переименовывает файл
 
-  **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3932):**
+  **Форма вызова [`SPIFFS_rename`](../../docs/core_catalog/bindings/fs.lm2#L3796):**
 
   ```lm2
   fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
@@ -4091,19 +4091,19 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-915)
 
-  Источник: [spiffs.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-538) · [Адаптер LMX: fs.lm2:3923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3923) · [spiffs.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-544) · [Адаптер LMX: fs.lm2:3923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3923)
+  Источник: [spiffs.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-538) · [Адаптер LMX: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3787) · [spiffs.h:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-544) · [Адаптер LMX: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_4fdf5f03beb3949b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:544 (spiffs: SPIFFS_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-544) · [Адаптер LMX: fs.lm2:3923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3923)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:544 (spiffs: SPIFFS_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-544) · [Адаптер LMX: fs.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3787)
 
-- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4187)
+- [`fs\SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051)
 
   Записывает в заданный дескриптор файла.
 
   **Результат:** количество записанных byte или -1 в случае ошибки
 
-  **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4187):**
+  **Форма вызова [`SPIFFS_write`](../../docs/core_catalog/bindings/fs.lm2#L4051):**
 
   ```lm2
   fs\spiffs\SPIFFS_write(input_fs input_fh input_buf input_len)
@@ -4111,11 +4111,11 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-458)
 
-  Источник: [spiffs.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-463) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164) · [spiffs.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164)
+  Источник: [spiffs.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-463) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028) · [spiffs.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9d3ee9e9dc17d877).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:471 (spiffs: SPIFFS_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:4164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4164)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:471 (spiffs: SPIFFS_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:4028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4028)
 
   <a id="scenario-more_data_spiffs_remount"></a>
   **Сохранить файл SPIFFS в модели флеш-памяти**
@@ -4130,11 +4130,11 @@ ReadShortFile:
   SpiffsRemount:
       return: int
       run:
-          fs\spiffs\spiffs: filesystem
-          fs\spiffs\spiffs_config: options
-          fs\spiffs\spiffs_file: file
-          [512]uint8_t: work
-          [6]char: output
+          filesystem :fs\spiffs\spiffs
+          options :fs\spiffs\spiffs_config
+          file :fs\spiffs\spiffs_file
+          work :[512]uint8_t
+          output :[6]char
           Standard\memset(@output[0], 0, 6)
           @:
               descriptors := Standard\malloc(4096)
@@ -4174,11 +4174,11 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_spiffs_remount.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L335)
+- [`fs\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306)
 
   Скопируйте указанный файл в другой файл. Новый файл не обязательно должен существовать, он будет создан при необходимости.
 
-  **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L335):**
+  **Форма вызова [`apr_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L306):**
 
   ```lm2
   fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
@@ -4193,17 +4193,17 @@ ReadShortFile:
 
   **Реализация C:** [copy.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=ru#line-99)
 
-  Источник: [apr_file_io.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-291) · [Адаптер LMX: fs.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-309) · [apr_file_io.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-303) · [Адаптер LMX: fs.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-309)
+  Источник: [apr_file_io.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-291) · [Адаптер LMX: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-280) · [apr_file_io.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-303) · [Адаптер LMX: fs.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_622f6a0911a2975c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1110)
+- [`fs\file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081)
 
   Перенесите все измененные данные файла на диск.
 
-  **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1110):**
+  **Форма вызова [`apr_file_datasync`](../../docs/core_catalog/bindings/fs.lm2#L1081):**
 
   ```lm2
   fs\apr\file_datasync(input_thefile)
@@ -4211,17 +4211,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-312) · [unix/readwrite.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-377) · [win32/readwrite.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-729)
 
-  Источник: [apr_file_io.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-611) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104) · [apr_file_io.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-615) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104)
+  Источник: [apr_file_io.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-611) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075) · [apr_file_io.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-615) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0a844364560d5893).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1116)
+- [`fs\file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087)
 
   Очистите buffer файла.
 
-  **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1116):**
+  **Форма вызова [`apr_file_flush`](../../docs/core_catalog/bindings/fs.lm2#L1087):**
 
   ```lm2
   fs\apr\file_flush(input_thefile)
@@ -4229,17 +4229,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-284) · [unix/readwrite.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-338) · [win32/readwrite.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-689)
 
-  Источник: [apr_file_io.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104) · [apr_file_io.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-603) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104)
+  Источник: [apr_file_io.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-599) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075) · [apr_file_io.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-603) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_16b398c43792622f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L199)
+- [`fs\file_link`](../../docs/core_catalog/bindings/fs.lm2#L170)
 
   Создайте жесткую ссылку на указанный файл. Оба файла должны находиться на одном устройстве.
 
-  **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L199):**
+  **Форма вызова [`apr_file_link`](../../docs/core_catalog/bindings/fs.lm2#L170):**
 
   ```lm2
   fs\apr\file_link(input_from_path input_to_path)
@@ -4247,7 +4247,7 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [unix/open.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-409) · [win32/open.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-588)
 
-  Источник: [apr_file_io.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-282) · [Адаптер LMX: fs.lm2:192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-192) · [apr_file_io.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-288) · [Адаптер LMX: fs.lm2:192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-192)
+  Источник: [apr_file_io.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-282) · [Адаптер LMX: fs.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-163) · [apr_file_io.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-288) · [Адаптер LMX: fs.lm2:163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7a67f89a6fdcaa8e).
 
@@ -4269,11 +4269,11 @@ ReadShortFile:
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L212)
+- [`fs\file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183)
 
   Записать символ в указанный файл.
 
-  **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L212):**
+  **Форма вызова [`apr_file_putc`](../../docs/core_catalog/bindings/fs.lm2#L183):**
 
   ```lm2
   fs\apr\file_putc(input_ch input_thefile)
@@ -4281,17 +4281,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-222) · [unix/readwrite.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-288) · [win32/readwrite.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-544)
 
-  Источник: [apr_file_io.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-560) · [Адаптер LMX: fs.lm2:204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-204) · [apr_file_io.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-565) · [Адаптер LMX: fs.lm2:204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-204)
+  Источник: [apr_file_io.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-560) · [Адаптер LMX: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-175) · [apr_file_io.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-565) · [Адаптер LMX: fs.lm2:175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dabc8e32d904d8aa).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L408)
+- [`fs\file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379)
 
   Запишите string в указанный файл.
 
-  **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L408):**
+  **Форма вызова [`apr_file_puts`](../../docs/core_catalog/bindings/fs.lm2#L379):**
 
   ```lm2
   fs\apr\file_puts(input_str input_thefile)
@@ -4299,17 +4299,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-275) · [unix/readwrite.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-308) · [win32/readwrite.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-576)
 
-  Источник: [apr_file_io.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-400) · [apr_file_io.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-597) · [Адаптер LMX: fs.lm2:400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-400)
+  Источник: [apr_file_io.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-592) · [Адаптер LMX: fs.lm2:371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-371) · [apr_file_io.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-597) · [Адаптер LMX: fs.lm2:371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_8b179abc63941d00).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L441)
+- [`fs\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412)
 
   Удалить указанный файл. Если файл открыт, он не будет удален, пока не будут закрыты все instance.
 
-  **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L441):**
+  **Форма вызова [`apr_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L412):**
 
   ```lm2
   fs\apr\file_remove(input_path input_pool)
@@ -4317,17 +4317,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/open.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-154) · [unix/open.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-258) · [win32/open.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-508)
 
-  Источник: [apr_file_io.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-260) · [Адаптер LMX: fs.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-425) · [apr_file_io.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-267) · [Адаптер LMX: fs.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-425)
+  Источник: [apr_file_io.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-260) · [Адаптер LMX: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-396) · [apr_file_io.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-267) · [Адаптер LMX: fs.lm2:396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70800fd3450d4b86).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L349)
+- [`fs\file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320)
 
   Переименуйте указанный файл.
 
-  **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L349):**
+  **Форма вызова [`apr_file_rename`](../../docs/core_catalog/bindings/fs.lm2#L320):**
 
   ```lm2
   fs\apr\file_rename(input_from_path input_to_path input_pool)
@@ -4342,17 +4342,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/open.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-162) · [unix/open.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-268) · [win32/open.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-531)
 
-  Источник: [apr_file_io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-269) · [Адаптер LMX: fs.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-340) · [apr_file_io.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-278) · [Адаптер LMX: fs.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-340)
+  Источник: [apr_file_io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-269) · [Адаптер LMX: fs.lm2:311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-311) · [apr_file_io.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-278) · [Адаптер LMX: fs.lm2:311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_03437c3735bb5f9b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1122)
+- [`fs\file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093)
 
   Перенесите все измененные данные и метаданные файла на диск.
 
-  **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1122):**
+  **Форма вызова [`apr_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L1093):**
 
   ```lm2
   fs\apr\file_sync(input_thefile)
@@ -4360,17 +4360,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-307) · [unix/readwrite.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-353) · [win32/readwrite.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-714)
 
-  Источник: [apr_file_io.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104) · [apr_file_io.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-609) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104)
+  Источник: [apr_file_io.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-605) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075) · [apr_file_io.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-609) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2eba101bfc2753c6).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L522)
+- [`fs\file_write`](../../docs/core_catalog/bindings/fs.lm2#L493)
 
   Записать данные в указанный файл. apr_file_write() будет записывать указанное количество byte, но не больше. Если OS не может записать столько byte, он запишет столько, сколько сможет. Третий argument изменен, чтобы отразить * количество записанных byte.
 
-  **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L522):**
+  **Форма вызова [`apr_file_write`](../../docs/core_catalog/bindings/fs.lm2#L493):**
 
   ```lm2
   fs\apr\file_write(input_thefile input_buf input_nbytes)
@@ -4385,17 +4385,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-125) · [unix/readwrite.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-147) · [win32/readwrite.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-368)
 
-  Источник: [apr_file_io.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-456) · [Адаптер LMX: fs.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-510) · [apr_file_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-510)
+  Источник: [apr_file_io.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-456) · [Адаптер LMX: fs.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-481) · [apr_file_io.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-471) · [Адаптер LMX: fs.lm2:481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-481)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb33ed27d5708a6e).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L505)
+- [`fs\file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476)
 
   Запишите данные в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_write_full() будет записывать указанное количество byte, но не больше. Если OS не может записать такое количество byte, процесс/thread будет заблокирован до тех пор, пока они не смогут быть записаны. Исключительная ошибка, такая как "out of space" или "pipe closed", завершится ошибкой.
 
-  **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L505):**
+  **Форма вызова [`apr_file_write_full`](../../docs/core_catalog/bindings/fs.lm2#L476):**
 
   ```lm2
   fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
@@ -4412,17 +4412,17 @@ ReadShortFile:
 
   **Реализация C:** [fullrw.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-42)
 
-  Источник: [apr_file_io.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-517) · [Адаптер LMX: fs.lm2:490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-490) · [apr_file_io.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-537) · [Адаптер LMX: fs.lm2:490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-490)
+  Источник: [apr_file_io.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-517) · [Адаптер LMX: fs.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-461) · [apr_file_io.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-537) · [Адаптер LMX: fs.lm2:461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_defbdecafd6ab312).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L656)
+- [`fs\file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627)
 
   Записать данные из array iovec в указанный файл. Возможна запись как byte, так и возврат ошибки. #APR_EINTR никогда не возвращается.
 
-  **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L656):**
+  **Форма вызова [`apr_file_writev`](../../docs/core_catalog/bindings/fs.lm2#L627):**
 
   ```lm2
   fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
@@ -4437,17 +4437,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-198) · [unix/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-227) · [win32/readwrite.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-521)
 
-  Источник: [apr_file_io.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-474) · [Адаптер LMX: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-642) · [apr_file_io.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-489) · [Адаптер LMX: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-642)
+  Источник: [apr_file_io.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-474) · [Адаптер LMX: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-613) · [apr_file_io.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-489) · [Адаптер LMX: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3886f11bc50ef52a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L667)
+- [`fs\file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638)
 
   Запишите данные из array iovec в указанный файл, гарантируя, что все данные записаны перед возвратом. apr_file_writev_full() доступен, даже если базовая операционная система не поддерживает writev().
 
-  **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L667):**
+  **Форма вызова [`apr_file_writev_full`](../../docs/core_catalog/bindings/fs.lm2#L638):**
 
   ```lm2
   fs\apr\file_writev_full(input_thefile input_vec input_nvec input_nbytes)
@@ -4455,17 +4455,17 @@ ReadShortFile:
 
   **Реализация C:** [fullrw.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-65)
 
-  Источник: [apr_file_io.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-543) · [Адаптер LMX: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-642) · [apr_file_io.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-556) · [Адаптер LMX: fs.lm2:642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-642)
+  Источник: [apr_file_io.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-543) · [Адаптер LMX: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-613) · [apr_file_io.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-556) · [Адаптер LMX: fs.lm2:613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_263aea955ed78401).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1682)
+- [`fs\f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604)
 
   Выделить файлу непрерывный блок
 
-  **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1682):**
+  **Форма вызова [`f_expand`](../../docs/core_catalog/bindings/fs.lm2#L1604):**
 
   ```lm2
   fs\fatfs\f_expand(input_fp input_fsz input_opt)
@@ -4473,17 +4473,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5731)
 
-  Источник: [ff.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-348) · [Адаптер LMX: fs.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1672) · [ff.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5732)
+  Источник: [ff.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-348) · [Адаптер LMX: fs.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1594) · [ff.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_d54c3636327add94).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1716)
+- [`fs\f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638)
 
   Пересылать данные в stream
 
-  **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1716):**
+  **Форма вызова [`f_forward`](../../docs/core_catalog/bindings/fs.lm2#L1638):**
 
   ```lm2
   fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
@@ -4491,7 +4491,7 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5827)
 
-  Источник: [ff.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-347) · [Адаптер LMX: fs.lm2:1704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1704) · [ff.c:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5831)
+  Источник: [ff.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-347) · [Адаптер LMX: fs.lm2:1626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1626) · [ff.c:5831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_b164a46a855ab0ee).
 
@@ -4511,11 +4511,11 @@ ReadShortFile:
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1577)
+- [`fs\f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499)
 
   Поместить символ в файл
 
-  **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1577):**
+  **Форма вызова [`f_putc`](../../docs/core_catalog/bindings/fs.lm2#L1499):**
 
   ```lm2
   fs\fatfs\f_putc(input_c input_fp)
@@ -4523,17 +4523,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:6900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6900)
 
-  Источник: [ff.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:1569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1569) · [ff.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6901)
+  Источник: [ff.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-353) · [Адаптер LMX: fs.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1491) · [ff.c:6901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_0a164f301bf89b8c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1818)
+- [`fs\f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740)
 
   Поместите string в файл
 
-  **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1818):**
+  **Форма вызова [`f_puts`](../../docs/core_catalog/bindings/fs.lm2#L1740):**
 
   ```lm2
   fs\fatfs\f_puts(input_str input_cp)
@@ -4541,17 +4541,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:6920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6920)
 
-  Источник: [ff.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-354) · [Адаптер LMX: fs.lm2:1810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1810) · [ff.c:6922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6922)
+  Источник: [ff.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-354) · [Адаптер LMX: fs.lm2:1732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1732) · [ff.c:6922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-6922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_d1566d0689001688).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1952)
+- [`fs\f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874)
 
   Переименовать/переместить файл или каталог
 
-  **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1952):**
+  **Форма вызова [`f_rename`](../../docs/core_catalog/bindings/fs.lm2#L1874):**
 
   ```lm2
   fs\fatfs\f_rename(input_path_old input_path_new)
@@ -4559,17 +4559,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5266)
 
-  Источник: [ff.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-337) · [Адаптер LMX: fs.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1945) · [ff.c:5268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5268)
+  Источник: [ff.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-337) · [Адаптер LMX: fs.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1867) · [ff.c:5268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_88250c5e2d917287).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1924)
+- [`fs\f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846)
 
   Очистить кэшированные данные записывающего файла
 
-  **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1924):**
+  **Форма вызова [`f_sync`](../../docs/core_catalog/bindings/fs.lm2#L1846):**
 
   ```lm2
   fs\fatfs\f_sync(input_fp)
@@ -4577,17 +4577,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:4223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4223)
 
-  Источник: [ff.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-329) · [Адаптер LMX: fs.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1912) · [ff.c:4224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4224)
+  Источник: [ff.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-329) · [Адаптер LMX: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1834) · [ff.c:4224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_70c715ab40f8b4d8).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1930)
+- [`fs\f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852)
 
   Обрезать файл
 
-  **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1930):**
+  **Форма вызова [`f_truncate`](../../docs/core_catalog/bindings/fs.lm2#L1852):**
 
   ```lm2
   fs\fatfs\f_truncate(input_fp)
@@ -4595,17 +4595,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5041)
 
-  Источник: [ff.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-328) · [Адаптер LMX: fs.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1912) · [ff.c:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5042)
+  Источник: [ff.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-328) · [Адаптер LMX: fs.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1834) · [ff.c:5042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_414c58f1bb7b512d).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1980)
+- [`fs\f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902)
 
   Удалить существующий файл или каталог
 
-  **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1980):**
+  **Форма вызова [`f_unlink`](../../docs/core_catalog/bindings/fs.lm2#L1902):**
 
   ```lm2
   fs\fatfs\f_unlink(input_path)
@@ -4613,17 +4613,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5092)
 
-  Источник: [ff.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-336) · [Адаптер LMX: fs.lm2:1956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1956) · [ff.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5093)
+  Источник: [ff.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-336) · [Адаптер LMX: fs.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1878) · [ff.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_cb32b6184aa1540f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1699)
+- [`fs\f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621)
 
   Записать данные в файл
 
-  **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1699):**
+  **Форма вызова [`f_write`](../../docs/core_catalog/bindings/fs.lm2#L1621):**
 
   ```lm2
   fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
@@ -4631,7 +4631,7 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:4102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4102)
 
-  Источник: [ff.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-326) · [Адаптер LMX: fs.lm2:1687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1687) · [ff.c:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4105)
+  Источник: [ff.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-326) · [Адаптер LMX: fs.lm2:1609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1609) · [ff.c:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_39ebf2fc77beda30).
 
@@ -4650,14 +4650,14 @@ ReadShortFile:
   FatfsMemoryDisk:
       return: int
       run:
-          fs\fatfs\FATFS: filesystem
-          fs\fatfs\FIL: file
+          filesystem :fs\fatfs\FATFS
+          file :fs\fatfs\FIL
           FatfsNative\FormatOptions: options
           Standard\memset(@options, 0, sizeof(options))
-          [4096]uint8_t: work
-          [6]char: output
+          work :[4096]uint8_t
+          output :[6]char
           Standard\memset(@output[0], 0, 6)
-          uint: transferred := 0
+          transferred :uint 0
           options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
           FatfsNative\resetMemoryDisk()
           Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
@@ -4678,107 +4678,107 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fatfs_memory_disk.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2268)
+- [`fs\gb\file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064)
 
-  **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2268):**
+  **Форма вызова [`gb_file_copy`](../../docs/core_catalog/bindings/fs.lm2#L2064):**
 
   ```lm2
   fs\gb\file_copy(input_existing_filename input_new_filename input_fail_if_exists)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7931) · [Адаптер LMX: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2260) · [gb.h:7998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7998) · [Адаптер LMX: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2260)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7931) · [Адаптер LMX: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056) · [gb.h:7998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7998) · [Адаптер LMX: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056)
 
-  Источник: [gb.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2059) · [Адаптер LMX: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2260)
+  Источник: [gb.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2059) · [Адаптер LMX: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1559058ac8a22cb6).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2059 (gb: gb_file_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2059) · [Адаптер LMX: fs.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2260)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2059 (gb: gb_file_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2059) · [Адаптер LMX: fs.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2056)
 
-- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2094)
+- [`fs\gb\file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022)
 
-  **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2094):**
+  **Форма вызова [`gb_file_remove`](../../docs/core_catalog/bindings/fs.lm2#L2022):**
 
   ```lm2
   fs\gb\file_remove(input_filename)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7969) · [Адаптер LMX: fs.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2089) · [gb.h:8025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8025) · [Адаптер LMX: fs.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2089)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7969) · [Адаптер LMX: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017) · [gb.h:8025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8025) · [Адаптер LMX: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017)
 
-  Источник: [gb.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2061) · [Адаптер LMX: fs.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2089)
+  Источник: [gb.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2061) · [Адаптер LMX: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a60b72607ee02635).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2061 (gb: gb_file_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2061) · [Адаптер LMX: fs.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2089)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2061 (gb: gb_file_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2061) · [Адаптер LMX: fs.lm2:2017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2017)
 
-- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2412)
+- [`fs\file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208)
 
-  **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2412):**
+  **Форма вызова [`gb_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2208):**
 
   ```lm2
   fs\gb\file_truncate(input_file input_size)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7841) · [Адаптер LMX: fs.lm2:2405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2405) · [gb.h:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7894) · [Адаптер LMX: fs.lm2:2405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2405)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7841) · [Адаптер LMX: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201) · [gb.h:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7894) · [Адаптер LMX: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201)
 
-  Источник: [gb.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2039) · [Адаптер LMX: fs.lm2:2405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2405)
+  Источник: [gb.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2039) · [Адаптер LMX: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7fa0e0d40894c993).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2039 (gb: gb_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2039) · [Адаптер LMX: fs.lm2:2405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2405)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2039 (gb: gb_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2039) · [Адаптер LMX: fs.lm2:2201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2201)
 
-- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2314)
+- [`fs\gb\file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110)
 
-  **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2314):**
+  **Форма вызова [`gb_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2110):**
 
   ```lm2
   fs\gb\file_write(input_file input_buffer input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7791) · [Адаптер LMX: fs.lm2:2305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2305)
+  **Реализация в заголовке:** [gb.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7791) · [Адаптер LMX: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2101)
 
-  Источник: [gb.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2036) · [Адаптер LMX: fs.lm2:2305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2305)
+  Источник: [gb.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2036) · [Адаптер LMX: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e49789aceb5d7098).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2036 (gb: gb_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2036) · [Адаптер LMX: fs.lm2:2305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2305)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2036 (gb: gb_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2036) · [Адаптер LMX: fs.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2101)
 
-- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2330)
+- [`fs\file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126)
 
-  **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2330):**
+  **Форма вызова [`gb_file_write_at`](../../docs/core_catalog/bindings/fs.lm2#L2126):**
 
   ```lm2
   fs\gb\file_write_at(input_file input_buffer input_size input_offset)
   ```
 
-  **Реализация в заголовке:** [gb.h:7758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7758) · [Адаптер LMX: fs.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2319)
+  **Реализация в заголовке:** [gb.h:7758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7758) · [Адаптер LMX: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2115)
 
-  Источник: [gb.h:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2029) · [Адаптер LMX: fs.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2319)
+  Источник: [gb.h:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2029) · [Адаптер LMX: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_96319c4b6766be36).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2029 (gb: gb_file_write_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2029) · [Адаптер LMX: fs.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2319)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2029 (gb: gb_file_write_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2029) · [Адаптер LMX: fs.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2115)
 
-- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2348)
+- [`fs\file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144)
 
-  **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2348):**
+  **Форма вызова [`gb_file_write_at_check`](../../docs/core_catalog/bindings/fs.lm2#L2144):**
 
   ```lm2
   fs\gb\file_write_at_check(input_file input_buffer input_size input_offset input_bytes_written)
   ```
 
-  **Реализация в заголовке:** [gb.h:7748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7748) · [Адаптер LMX: fs.lm2:2335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2335)
+  **Реализация в заголовке:** [gb.h:7748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7748) · [Адаптер LMX: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2131)
 
-  Источник: [gb.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2027) · [Адаптер LMX: fs.lm2:2335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2335)
+  Источник: [gb.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2027) · [Адаптер LMX: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_24ae88842ef7d9bb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2027 (gb: gb_file_write_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2027) · [Адаптер LMX: fs.lm2:2335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2335)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2027 (gb: gb_file_write_at_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2027) · [Адаптер LMX: fs.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2131)
 
-- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2934)
+- [`fs\lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744)
 
   Синхронизировать файл в storage
 
-  **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2934):**
+  **Форма вызова [`lfs_file_sync`](../../docs/core_catalog/bindings/fs.lm2#L2744):**
 
   ```lm2
   fs\littlefs\lfs_file_sync(input_lfs input_file)
@@ -4794,17 +4794,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6203)
 
-  Источник: [lfs.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-604) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912) · [lfs.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-608) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  Источник: [lfs.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-604) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722) · [lfs.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-608) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_fbd86351756b9f08).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:608 (littlefs: lfs_file_sync)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-608) · [Адаптер LMX: fs.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:608 (littlefs: lfs_file_sync)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-608) · [Адаптер LMX: fs.lm2:2722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2722)
 
-- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L3022)
+- [`fs\lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832)
 
   Усекает размер файла до указанного размера
 
-  **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L3022):**
+  **Форма вызова [`lfs_file_truncate`](../../docs/core_catalog/bindings/fs.lm2#L2832):**
 
   ```lm2
   fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
@@ -4819,17 +4819,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6273)
 
-  Источник: [lfs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:3012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3012) · [lfs.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-639) · [Адаптер LMX: fs.lm2:3012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3012)
+  Источник: [lfs.h:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-636) · [Адаптер LMX: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2822) · [lfs.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-639) · [Адаптер LMX: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_aaa6f67f738228e6).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:639 (littlefs: lfs_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-639) · [Адаптер LMX: fs.lm2:3012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3012)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:639 (littlefs: lfs_file_truncate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-639) · [Адаптер LMX: fs.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2822)
 
-- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L3007)
+- [`fs\lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817)
 
   Записать данные в файл
 
-  **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L3007):**
+  **Форма вызова [`lfs_file_write`](../../docs/core_catalog/bindings/fs.lm2#L2817):**
 
   ```lm2
   fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
@@ -4846,11 +4846,11 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6237)
 
-  Источник: [lfs.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-618) · [Адаптер LMX: fs.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2995) · [lfs.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2995)
+  Источник: [lfs.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-618) · [Адаптер LMX: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2805) · [lfs.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9de086690de004a7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:624 (littlefs: lfs_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2995)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:624 (littlefs: lfs_file_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-624) · [Адаптер LMX: fs.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2805)
 
   <a id="scenario-more_data_littlefs_remount"></a>
   **Сохранить файл littlefs после повторного монтирования**
@@ -4865,9 +4865,9 @@ ReadShortFile:
   LittlefsRemount:
       return: int
       run:
-          fs\littlefs\lfs_t: filesystem
-          fs\littlefs\lfs_file_t: file
-          [7]char: output
+          filesystem :fs\littlefs\lfs_t
+          file :fs\littlefs\lfs_file_t
+          output :[7]char
           Standard\memset(@output[0], 0, 7)
           LittlefsNative\resetMemoryDevice()
           Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
@@ -4887,11 +4887,11 @@ ReadShortFile:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_littlefs_remount.lm3&lang=ru&ref=main#line-1)
 
-- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2685)
+- [`fs\lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495)
 
   Удаляет файл или каталог
 
-  **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2685):**
+  **Форма вызова [`lfs_remove`](../../docs/core_catalog/bindings/fs.lm2#L2495):**
 
   ```lm2
   fs\littlefs\lfs_remove(input_lfs input_path)
@@ -4907,17 +4907,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6054)
 
-  Источник: [lfs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670) · [lfs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-510) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670)
+  Источник: [lfs.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-506) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480) · [lfs.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-510) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_7e16810b5cc7fb9c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:510 (littlefs: lfs_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-510) · [Адаптер LMX: fs.lm2:2670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2670)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:510 (littlefs: lfs_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-510) · [Адаптер LMX: fs.lm2:2480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2480)
 
-- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2729)
+- [`fs\lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539)
 
   Удаляет пользовательский атрибут
 
-  **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2729):**
+  **Форма вызова [`lfs_removeattr`](../../docs/core_catalog/bindings/fs.lm2#L2539):**
 
   ```lm2
   fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
@@ -4934,17 +4934,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6134)
 
-  Источник: [lfs.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-557) · [Адаптер LMX: fs.lm2:2719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2719) · [lfs.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-562) · [Адаптер LMX: fs.lm2:2719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2719)
+  Источник: [lfs.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-557) · [Адаптер LMX: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2529) · [lfs.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-562) · [Адаптер LMX: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_605604dc0f4d5f20).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:562 (littlefs: lfs_removeattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-562) · [Адаптер LMX: fs.lm2:2719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2719)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:562 (littlefs: lfs_removeattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-562) · [Адаптер LMX: fs.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2529)
 
-- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2699)
+- [`fs\lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509)
 
   Переименуйте или переместите файл или каталог
 
-  **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2699):**
+  **Форма вызова [`lfs_rename`](../../docs/core_catalog/bindings/fs.lm2#L2509):**
 
   ```lm2
   fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
@@ -4962,11 +4962,11 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6070)
 
-  Источник: [lfs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2690) · [lfs.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-520) · [Адаптер LMX: fs.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2690)
+  Источник: [lfs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2500) · [lfs.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-520) · [Адаптер LMX: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_165f07a9105c62e7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:520 (littlefs: lfs_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-520) · [Адаптер LMX: fs.lm2:2690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2690)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:520 (littlefs: lfs_rename)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-520) · [Адаптер LMX: fs.lm2:2500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2500)
 
 <a id="purpose-metadata"></a>
 ## Атрибуты, права и сведения о файлах
@@ -4979,13 +4979,13 @@ ReadShortFile:
 | `path`, `filepath`, `fname`, `name` | Путь объекта; old/new или from/to различают источник и назначение перемещения/копирования. |
 | `finfo`, `fno`, `meta`, `wanted`, `timeout`, `buffer`, `size`, `info` | Метаданные/атрибуты файла и маска запрашиваемых полей; mtime задаёт время изменения, total/used получают ёмкость и занятый объём хранилища. |
 
-- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3751)
+- [`fs\GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614)
 
   Запрос размера файла в контейнере хранения.
 
   **Результат:** true, если файл может быть запрошен, или false в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3751):**
+  **Форма вызова [`SDL_GetStorageFileSize`](../../docs/core_catalog/bindings/fs.lm2#L3614):**
 
   ```lm2
   fs\sdl\GetStorageFileSize(input_storage input_path input_length)
@@ -5003,17 +5003,17 @@ ReadShortFile:
 
   **Реализация C:** [SDL_storage.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-227)
 
-  Источник: [SDL_storage.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-467) · [Адаптер LMX: fs.lm2:3740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3740) · [SDL_storage.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-481) · [Адаптер LMX: fs.lm2:3740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3740)
+  Источник: [SDL_storage.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-467) · [Адаптер LMX: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3603) · [SDL_storage.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_storage.h&lang=ru#line-481) · [Адаптер LMX: fs.lm2:3603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_12abf134a1feb7ab).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetStorageFileSize](https://wiki.libsdl.org/SDL3/SDL_GetStorageFileSize) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4226)
+- [`fs\SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090)
 
   Получает статус файла по дескриптору файла
 
-  **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4226):**
+  **Форма вызова [`SPIFFS_fstat`](../../docs/core_catalog/bindings/fs.lm2#L4090):**
 
   ```lm2
   fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
@@ -5021,17 +5021,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-817)
 
-  Источник: [spiffs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-516) · [Адаптер LMX: fs.lm2:4216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4216) · [spiffs.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:4216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4216)
+  Источник: [spiffs.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-516) · [Адаптер LMX: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4080) · [spiffs.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4080)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_5234e69ce0b9efd2).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:522 (spiffs: SPIFFS_fstat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:4216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4216)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:522 (spiffs: SPIFFS_fstat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-522) · [Адаптер LMX: fs.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4080)
 
-- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4159)
+- [`fs\SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023)
 
   Обновляет метаданные файла
 
-  **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4159):**
+  **Форма вызова [`SPIFFS_fupdate_meta`](../../docs/core_catalog/bindings/fs.lm2#L4023):**
 
   ```lm2
   fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
@@ -5039,17 +5039,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1011)
 
-  Источник: [spiffs.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-555) · [Адаптер LMX: fs.lm2:4149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4149) · [spiffs.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-561) · [Адаптер LMX: fs.lm2:4149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4149)
+  Источник: [spiffs.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-555) · [Адаптер LMX: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4013) · [spiffs.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-561) · [Адаптер LMX: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_460b0907e5239997).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:561 (spiffs: SPIFFS_fupdate_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-561) · [Адаптер LMX: fs.lm2:4149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4149)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:561 (spiffs: SPIFFS_fupdate_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-561) · [Адаптер LMX: fs.lm2:4013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4013)
 
-- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L4077)
+- [`fs\SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941)
 
   Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
-  **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L4077):**
+  **Форма вызова [`SPIFFS_info`](../../docs/core_catalog/bindings/fs.lm2#L3941):**
 
   ```lm2
   fs\spiffs\SPIFFS_info(input_fs input_total input_used)
@@ -5057,17 +5057,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1174)
 
-  Источник: [spiffs.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-607) · [Адаптер LMX: fs.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4065) · [spiffs.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-619) · [Адаптер LMX: fs.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4065)
+  Источник: [spiffs.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-607) · [Адаптер LMX: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3929) · [spiffs.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-619) · [Адаптер LMX: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_2736da3112d6b159).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:619 (spiffs: SPIFFS_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-619) · [Адаптер LMX: fs.lm2:4065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4065)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:619 (spiffs: SPIFFS_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-619) · [Адаптер LMX: fs.lm2:3929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3929)
 
-- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3979)
+- [`fs\SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843)
 
   Получает статус файла по пути
 
-  **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3979):**
+  **Форма вызова [`SPIFFS_stat`](../../docs/core_catalog/bindings/fs.lm2#L3843):**
 
   ```lm2
   fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
@@ -5075,17 +5075,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-795)
 
-  Источник: [spiffs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-508) · [Адаптер LMX: fs.lm2:3969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3969) · [spiffs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:3969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3969)
+  Источник: [spiffs.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-508) · [Адаптер LMX: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3833) · [spiffs.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_3e398e7ee15d5ca2).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:514 (spiffs: SPIFFS_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:3969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3969)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:514 (spiffs: SPIFFS_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-514) · [Адаптер LMX: fs.lm2:3833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3833)
 
-- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3947)
+- [`fs\SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811)
 
   Обновляет метаданные файла
 
-  **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3947):**
+  **Форма вызова [`SPIFFS_update_meta`](../../docs/core_catalog/bindings/fs.lm2#L3811):**
 
   ```lm2
   fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
@@ -5093,17 +5093,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-971)
 
-  Источник: [spiffs.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-547) · [Адаптер LMX: fs.lm2:3937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3937) · [spiffs.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-553) · [Адаптер LMX: fs.lm2:3937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3937)
+  Источник: [spiffs.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-547) · [Адаптер LMX: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3801) · [spiffs.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-553) · [Адаптер LMX: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_ecabda1cb65f9601).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:553 (spiffs: SPIFFS_update_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-553) · [Адаптер LMX: fs.lm2:3937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3937)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:553 (spiffs: SPIFFS_update_meta)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-553) · [Адаптер LMX: fs.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3801)
 
-- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1100)
+- [`fs\file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071)
 
   Получить размер любого buffer для указанного file handle apr.
 
-  **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1100):**
+  **Форма вызова [`apr_file_buffer_size_get`](../../docs/core_catalog/bindings/fs.lm2#L1071):**
 
   ```lm2
   fs\apr\file_buffer_size_get(input_thefile)
@@ -5111,17 +5111,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [os2/buffer.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fbuffer.c&lang=ru#line-56) · [unix/buffer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fbuffer.c&lang=ru#line-57) · [win32/buffer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fbuffer.c&lang=ru#line-62)
 
-  Источник: [apr_file_io.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-670) · [Адаптер LMX: fs.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1094) · [apr_file_io.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1094)
+  Источник: [apr_file_io.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-670) · [Адаптер LMX: fs.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1065) · [apr_file_io.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-674) · [Адаптер LMX: fs.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2e8365ad0dce8f9f).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L697)
+- [`fs\file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668)
 
   получить статистику указанного файла.
 
-  **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L697):**
+  **Форма вызова [`apr_file_info_get`](../../docs/core_catalog/bindings/fs.lm2#L668):**
 
   ```lm2
   fs\apr\file_info_get(input_finfo input_wanted input_thefile)
@@ -5129,17 +5129,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/filestat.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-107) · [os2/filestat.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-89) · [unix/filestat.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-151) · [win32/filestat.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-486)
 
-  Источник: [apr_file_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-924) · [Адаптер LMX: fs.lm2:687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-687) · [apr_file_io.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-930) · [Адаптер LMX: fs.lm2:687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-687)
+  Источник: [apr_file_io.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-924) · [Адаптер LMX: fs.lm2:658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-658) · [apr_file_io.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-930) · [Адаптер LMX: fs.lm2:658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_52bf3629dbf4a40b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L537)
+- [`fs\file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508)
 
   Установить lock указанного открытого файла. lock может быть рекомендательной или принудительной, по усмотрению платформы. lock применяется к файлу в целом, а не к определенному диапазону. lock устанавливаются для каждого thread/процесса; вторая lock того же thread не будет блокироваться.
 
-  **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L537):**
+  **Форма вызова [`apr_file_lock`](../../docs/core_catalog/bindings/fs.lm2#L508):**
 
   ```lm2
   fs\apr\file_lock(input_thefile input_type)
@@ -5147,17 +5147,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/flock.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=ru#line-21) · [os2/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=ru#line-19) · [unix/flock.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=ru#line-26) · [win32/flock.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=ru#line-19)
 
-  Источник: [apr_file_io.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-789) · [Адаптер LMX: fs.lm2:527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-527) · [apr_file_io.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-798) · [Адаптер LMX: fs.lm2:527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-527)
+  Источник: [apr_file_io.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-789) · [Адаптер LMX: fs.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-498) · [apr_file_io.h:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-798) · [Адаптер LMX: fs.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a143e04bc1047cbc).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L304)
+- [`fs\file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275)
 
   Установите время указанного файла.
 
-  **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L304):**
+  **Форма вызова [`apr_file_mtime_set`](../../docs/core_catalog/bindings/fs.lm2#L275):**
 
   ```lm2
   fs\apr\file_mtime_set(input_fname input_mtime input_pool)
@@ -5173,17 +5173,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/filestat.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-376) · [os2/filestat.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-225) · [unix/filestat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-240) · [win32/filestat.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-868)
 
-  Источник: [apr_file_io.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-883) · [Адаптер LMX: fs.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-294) · [apr_file_io.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-891) · [Адаптер LMX: fs.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-294)
+  Источник: [apr_file_io.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-883) · [Адаптер LMX: fs.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-265) · [apr_file_io.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-891) · [Адаптер LMX: fs.lm2:265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bdefca3781d3a09d).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L620)
+- [`fs\file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591)
 
   Получите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L620):**
+  **Форма вызова [`apr_file_pipe_timeout_get`](../../docs/core_catalog/bindings/fs.lm2#L591):**
 
   ```lm2
   fs\apr\file_pipe_timeout_get(input_thepipe input_timeout)
@@ -5191,17 +5191,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/pipe.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-90) · [os2/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-197) · [unix/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-127) · [win32/pipe.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-58)
 
-  Источник: [apr_file_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-770) · [Адаптер LMX: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-612) · [apr_file_io.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-775) · [Адаптер LMX: fs.lm2:612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-612)
+  Источник: [apr_file_io.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-770) · [Адаптер LMX: fs.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-583) · [apr_file_io.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-775) · [Адаптер LMX: fs.lm2:583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_12df88ef2f19ba88).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L455)
+- [`fs\file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426)
 
   Установите значение timeout для канала или управляйте состоянием блокировки.
 
-  **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L455):**
+  **Форма вызова [`apr_file_pipe_timeout_set`](../../docs/core_catalog/bindings/fs.lm2#L426):**
 
   ```lm2
   fs\apr\file_pipe_timeout_set(input_thepipe input_timeout)
@@ -5209,17 +5209,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/pipe.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-71) · [os2/pipe.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-174) · [unix/pipe.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-108) · [win32/pipe.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-38)
 
-  Источник: [apr_file_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-778) · [Адаптер LMX: fs.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-446) · [apr_file_io.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-784) · [Адаптер LMX: fs.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-446)
+  Источник: [apr_file_io.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-778) · [Адаптер LMX: fs.lm2:417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-417) · [apr_file_io.h:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-784) · [Адаптер LMX: fs.lm2:417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dab7da466f853bde).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1128)
+- [`fs\file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099)
 
   Удалите все недействующие lock файла.
 
-  **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1128):**
+  **Форма вызова [`apr_file_unlock`](../../docs/core_catalog/bindings/fs.lm2#L1099):**
 
   ```lm2
   fs\apr\file_unlock(input_thefile)
@@ -5227,17 +5227,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/flock.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fflock.c&lang=ru#line-33) · [os2/flock.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fflock.c&lang=ru#line-30) · [unix/flock.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fflock.c&lang=ru#line-85) · [win32/flock.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fflock.c&lang=ru#line-65)
 
-  Источник: [apr_file_io.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104) · [apr_file_io.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-804) · [Адаптер LMX: fs.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1104)
+  Источник: [apr_file_io.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-800) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075) · [apr_file_io.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_io.h&lang=ru#line-804) · [Адаптер LMX: fs.lm2:1075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1075)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb8e3cd0d573fbdb).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L715)
+- [`fs\stat`](../../docs/core_catalog/bindings/fs.lm2#L686)
 
   получить статистику указанного файла. Файл указывается по имени вместо использования предварительно открытого файла.
 
-  **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L715):**
+  **Форма вызова [`apr_stat`](../../docs/core_catalog/bindings/fs.lm2#L686):**
 
   ```lm2
   fs\apr\stat(input_finfo input_fname input_wanted input_pool)
@@ -5252,17 +5252,17 @@ ReadShortFile:
 
   **Реализация C — варианты исходников:** [netware/filestat.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-313) · [os2/filestat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-134) · [unix/filestat.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-284) · [win32/filestat.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-573)
 
-  Источник: [apr_file_info.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-215) · [Адаптер LMX: fs.lm2:702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-702) · [apr_file_info.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-229) · [Адаптер LMX: fs.lm2:702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-702)
+  Источник: [apr_file_info.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-215) · [Адаптер LMX: fs.lm2:673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-673) · [apr_file_info.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_file_info.h&lang=ru#line-229) · [Адаптер LMX: fs.lm2:673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_87070d34a5343c60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1790)
+- [`fs\f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712)
 
   Изменить атрибут файла/каталога
 
-  **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1790):**
+  **Форма вызова [`f_chmod`](../../docs/core_catalog/bindings/fs.lm2#L1712):**
 
   ```lm2
   fs\fatfs\f_chmod(input_path input_attr input_mask)
@@ -5270,17 +5270,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5390)
 
-  Источник: [ff.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-339) · [Адаптер LMX: fs.lm2:1781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1781) · [ff.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5392)
+  Источник: [ff.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-339) · [Адаптер LMX: fs.lm2:1703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1703) · [ff.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_cede3b1efc930057).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1831)
+- [`fs\f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753)
 
   Получить статус файла
 
-  **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1831):**
+  **Форма вызова [`f_stat`](../../docs/core_catalog/bindings/fs.lm2#L1753):**
 
   ```lm2
   fs\fatfs\f_stat(input_path input_fno)
@@ -5288,17 +5288,17 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4907)
 
-  Источник: [ff.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-338) · [Адаптер LMX: fs.lm2:1823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1823) · [ff.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4909)
+  Источник: [ff.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-338) · [Адаптер LMX: fs.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1745) · [ff.c:4909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-4909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_04909a77c6946780).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1859)
+- [`fs\f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781)
 
   Изменить timestamp файла/каталога
 
-  **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1859):**
+  **Форма вызова [`f_utime`](../../docs/core_catalog/bindings/fs.lm2#L1781):**
 
   ```lm2
   fs\fatfs\f_utime(input_path input_fno)
@@ -5306,83 +5306,83 @@ ReadShortFile:
 
   **Реализация C:** [ff.c:5439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5439)
 
-  Источник: [ff.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-340) · [Адаптер LMX: fs.lm2:1851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1851) · [ff.c:5441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5441)
+  Источник: [ff.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-340) · [Адаптер LMX: fs.lm2:1773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1773) · [ff.c:5441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=ru#line-5441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_423a51211db1ed86).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2104)
+- [`fs\file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032)
 
   Должны ли они иметь разные имена, поскольку они не принимают gbFile * ???
 
-  **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2104):**
+  **Форма вызова [`gb_file_exists`](../../docs/core_catalog/bindings/fs.lm2#L2032):**
 
   ```lm2
   fs\gb\file_exists(input_filepath)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7853) · [Адаптер LMX: fs.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2098) · [gb.h:7901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7901) · [Адаптер LMX: fs.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2098)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7853) · [Адаптер LMX: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026) · [gb.h:7901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7901) · [Адаптер LMX: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026)
 
-  Источник: [gb.h:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2056) · [Адаптер LMX: fs.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2098) · [gb.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2057) · [Адаптер LMX: fs.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2098)
+  Источник: [gb.h:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2056) · [Адаптер LMX: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026) · [gb.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2057) · [Адаптер LMX: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3a32827dc94ed59b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2057 (gb: gb_file_exists)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2057) · [Адаптер LMX: fs.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2098)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2057 (gb: gb_file_exists)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2057) · [Адаптер LMX: fs.lm2:2026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2026)
 
-- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2113)
+- [`fs\file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041)
 
-  **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2113):**
+  **Форма вызова [`gb_file_last_write_time`](../../docs/core_catalog/bindings/fs.lm2#L2041):**
 
   ```lm2
   fs\gb\file_last_write_time(input_filepath)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7909) · [Адаптер LMX: fs.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2108) · [gb.h:7986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7986) · [Адаптер LMX: fs.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2108)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7909) · [Адаптер LMX: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036) · [gb.h:7986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7986) · [Адаптер LMX: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036)
 
-  Источник: [gb.h:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2058) · [Адаптер LMX: fs.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2108)
+  Источник: [gb.h:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2058) · [Адаптер LMX: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b14ce91ae27718ea).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2058 (gb: gb_file_last_write_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2058) · [Адаптер LMX: fs.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2108)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2058 (gb: gb_file_last_write_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2058) · [Адаптер LMX: fs.lm2:2036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2036)
 
-- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2502)
+- [`fs\file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298)
 
-  **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2502):**
+  **Форма вызова [`gb_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2298):**
 
   ```lm2
   fs\gb\file_size(input_file)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7835) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492) · [gb.h:7885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7885) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **Реализация в заголовке — варианты исходников:** [gb.h:7835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7835) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288) · [gb.h:7885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7885) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-  Источник: [gb.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2037) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  Источник: [gb.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2037) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a7fae2b54f384058).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2037 (gb: gb_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2037) · [Адаптер LMX: fs.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2492)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2037 (gb: gb_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2037) · [Адаптер LMX: fs.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2288)
 
-- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1886)
+- [`fs\get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808)
 
   function RTC (предоставляется пользователем)
 
-  **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1886):**
+  **Форма вызова [`get_fattime`](../../docs/core_catalog/bindings/fs.lm2#L1808):**
 
   ```lm2
   fs\fatfs\get_fattime()
   ```
 
-  Источник: [ff.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-376) · [Адаптер LMX: fs.lm2:1880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1880) · [ff.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-378) · [Адаптер LMX: fs.lm2:1880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1880)
+  Источник: [ff.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-376) · [Адаптер LMX: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1802) · [ff.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-378) · [Адаптер LMX: fs.lm2:1802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_6ece739b2b358b5c).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2946)
+- [`fs\lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756)
 
   Вернуть размер файла
 
-  **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2946):**
+  **Форма вызова [`lfs_file_size`](../../docs/core_catalog/bindings/fs.lm2#L2756):**
 
   ```lm2
   fs\littlefs\lfs_file_size(input_lfs input_file)
@@ -5398,17 +5398,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6319)
 
-  Источник: [lfs.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-654) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938) · [lfs.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-658) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938)
+  Источник: [lfs.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-654) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748) · [lfs.h:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-658) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_184f71b945ba3346).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:658 (littlefs: lfs_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-658) · [Адаптер LMX: fs.lm2:2938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2938)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:658 (littlefs: lfs_file_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-658) · [Адаптер LMX: fs.lm2:2748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2748)
 
-- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L3127)
+- [`fs\lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937)
 
   Находит текущий размер файловой системы
 
-  **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L3127):**
+  **Форма вызова [`lfs_fs_size`](../../docs/core_catalog/bindings/fs.lm2#L2937):**
 
   ```lm2
   fs\littlefs\lfs_fs_size(input_lfs)
@@ -5421,7 +5421,7 @@ ReadShortFile:
 
   ```lm2
   ReadLfsFsSize:
-      @fs\littlefs\lfs_t: lfs
+      lfs :@fs\littlefs\lfs_t
       return: fs\littlefs\lfs_ssize_t
       run:
           return: fs\littlefs\lfs_fs_size(lfs)
@@ -5440,17 +5440,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6451)
 
-  Источник: [lfs.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-719) · [Адаптер LMX: fs.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3121) · [lfs.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-725) · [Адаптер LMX: fs.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3121)
+  Источник: [lfs.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-719) · [Адаптер LMX: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2931) · [lfs.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-725) · [Адаптер LMX: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2b2c64b0a60be730).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:725 (littlefs: lfs_fs_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-725) · [Адаптер LMX: fs.lm2:3121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3121)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:725 (littlefs: lfs_fs_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-725) · [Адаптер LMX: fs.lm2:2931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2931)
 
-- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3069)
+- [`fs\lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879)
 
   Операции файловой системы на уровне файловой системы
 
-  **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L3069):**
+  **Форма вызова [`lfs_fs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2879):**
 
   ```lm2
   fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
@@ -5468,17 +5468,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6437)
 
-  Источник: [lfs.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-711) · [Адаптер LMX: fs.lm2:3061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3061) · [lfs.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-717) · [Адаптер LMX: fs.lm2:3061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3061)
+  Источник: [lfs.h:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-711) · [Адаптер LMX: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2871) · [lfs.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-717) · [Адаптер LMX: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_d3841decb195e8a7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:717 (littlefs: lfs_fs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-717) · [Адаптер LMX: fs.lm2:3061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3061)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:717 (littlefs: lfs_fs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-717) · [Адаптер LMX: fs.lm2:2871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2871)
 
-- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2767)
+- [`fs\lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577)
 
   Получить пользовательский атрибут
 
-  **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2767):**
+  **Форма вызова [`lfs_getattr`](../../docs/core_catalog/bindings/fs.lm2#L2577):**
 
   ```lm2
   fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
@@ -5496,17 +5496,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6099)
 
-  Источник: [lfs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2753) · [lfs.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-541) · [Адаптер LMX: fs.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2753)
+  Источник: [lfs.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-529) · [Адаптер LMX: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2563) · [lfs.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-541) · [Адаптер LMX: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_980354c31342d150).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:541 (littlefs: lfs_getattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-541) · [Адаптер LMX: fs.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2753)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:541 (littlefs: lfs_getattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-541) · [Адаптер LMX: fs.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2563)
 
-- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2748)
+- [`fs\lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558)
 
   Установить пользовательские атрибуты
 
-  **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2748):**
+  **Форма вызова [`lfs_setattr`](../../docs/core_catalog/bindings/fs.lm2#L2558):**
 
   ```lm2
   fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
@@ -5523,17 +5523,17 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6116)
 
-  Источник: [lfs.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-545) · [Адаптер LMX: fs.lm2:2734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2734) · [lfs.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-552) · [Адаптер LMX: fs.lm2:2734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2734)
+  Источник: [lfs.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-545) · [Адаптер LMX: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2544) · [lfs.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-552) · [Адаптер LMX: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9c2b2494b2cf7a90).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:552 (littlefs: lfs_setattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-552) · [Адаптер LMX: fs.lm2:2734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2734)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:552 (littlefs: lfs_setattr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-552) · [Адаптер LMX: fs.lm2:2544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2544)
 
-- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2714)
+- [`fs\lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524)
 
   Найти информацию о файле или каталоге
 
-  **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2714):**
+  **Форма вызова [`lfs_stat`](../../docs/core_catalog/bindings/fs.lm2#L2524):**
 
   ```lm2
   fs\littlefs\lfs_stat(input_lfs input_path input_info)
@@ -5549,11 +5549,11 @@ ReadShortFile:
 
   **Реализация C:** [lfs.c:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6085)
 
-  Источник: [lfs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-523) · [Адаптер LMX: fs.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2704) · [lfs.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-527) · [Адаптер LMX: fs.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2704)
+  Источник: [lfs.h:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-523) · [Адаптер LMX: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2514) · [lfs.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-527) · [Адаптер LMX: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_627816752992aa9c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:527 (littlefs: lfs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-527) · [Адаптер LMX: fs.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2704)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs.h:527 (littlefs: lfs_stat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.h&lang=ru#line-527) · [Адаптер LMX: fs.lm2:2514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2514)
 
 <a id="purpose-support"></a>
 ## Буферы, память и преобразования
@@ -5565,11 +5565,11 @@ ReadShortFile:
 | `fs`, `fh` | Файловая система, storage или открытый файл/каталог. Дескриптор продолжают использовать с тем API, которое его открыло. |
 | `a`, `b`, `cp`, `uni`, `alignment`, `size`, `oem`, `num_pages` | Размеры/выравнивание служебных областей, карта страниц и диапазон байтов либо преобразуемый символ кодовой страницы. CRC получает байты и предыдущее состояние суммы. |
 
-- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4366)
+- [`fs\SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230)
 
   Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
-  **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4366):**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_cache`](../../docs/core_catalog/bindings/fs.lm2#L4230):**
 
   ```lm2
   fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
@@ -5577,17 +5577,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-20)
 
-  Источник: [spiffs.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-811) · [Адаптер LMX: fs.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4358) · [spiffs.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-815) · [Адаптер LMX: fs.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4358)
+  Источник: [spiffs.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-811) · [Адаптер LMX: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4222) · [spiffs.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-815) · [Адаптер LMX: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_987d276ada44983a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:815 (spiffs: SPIFFS_buffer_bytes_for_cache)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-815) · [Адаптер LMX: fs.lm2:4358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4358)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:815 (spiffs: SPIFFS_buffer_bytes_for_cache)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-815) · [Адаптер LMX: fs.lm2:4222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4222)
 
-- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4354)
+- [`fs\SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218)
 
   Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
-  **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4354):**
+  **Форма вызова [`SPIFFS_buffer_bytes_for_filedescs`](../../docs/core_catalog/bindings/fs.lm2#L4218):**
 
   ```lm2
   fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
@@ -5595,19 +5595,19 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-16)
 
-  Источник: [spiffs.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-804) · [Адаптер LMX: fs.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4346) · [spiffs.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4346)
+  Источник: [spiffs.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-804) · [Адаптер LMX: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4210) · [spiffs.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbd45b4bc8c53f12).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:808 (spiffs: SPIFFS_buffer_bytes_for_filedescs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:4346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4346)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:808 (spiffs: SPIFFS_buffer_bytes_for_filedescs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-808) · [Адаптер LMX: fs.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4210)
 
-- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4327)
+- [`fs\SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191)
 
   Служебная function для получения количества записей spiffs_page_ix, которые должен содержать buffer карты, чтобы сопоставить заданный объем данных файла в byte. См. function SPIFFS_ix_map и SPIFFS_ix_map_entries_to_bytes.
 
   **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
-  **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4327):**
+  **Форма вызова [`SPIFFS_bytes_to_ix_map_entries`](../../docs/core_catalog/bindings/fs.lm2#L4191):**
 
   ```lm2
   fs\spiffs\SPIFFS_bytes_to_ix_map_entries(input_fs input_bytes)
@@ -5619,26 +5619,26 @@ ReadShortFile:
   Для участка файла длиной 4096 байт подготовлена таблица из 32 номеров страниц. Проверим её размер до заполнения.
 
   ```lm2
-  fs\spiffs\u32_t: byteCount := 4096
-  fs\spiffs\s32_t: entries := fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
-  int: fits := entries > 0 && entries <= 32
+  byteCount :fs\spiffs\u32_t 4096
+  entries :fs\spiffs\s32_t fs\spiffs\SPIFFS_bytes_to_ix_map_entries(volume byteCount)
+  fits :int (entries > 0 && entries <= 32)
   ```
 
   Функция учитывает размер страницы и запас на смещение внутри неё. Если `fits` равно 1, выделенных мест достаточно.
 
   **Реализация C:** [spiffs_hydrogen.c:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1416)
 
-  Источник: [spiffs.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-770) · [Адаптер LMX: fs.lm2:4317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4317) · [spiffs.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-779) · [Адаптер LMX: fs.lm2:4317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4317)
+  Источник: [spiffs.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-770) · [Адаптер LMX: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4181) · [spiffs.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-779) · [Адаптер LMX: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_faad740fc7c28d8f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:779 (spiffs: SPIFFS_bytes_to_ix_map_entries)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-779) · [Адаптер LMX: fs.lm2:4317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4317)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:779 (spiffs: SPIFFS_bytes_to_ix_map_entries)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-779) · [Адаптер LMX: fs.lm2:4181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4181)
 
-- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4429)
+- [`fs\SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293)
 
   Удаляет последнюю ошибку.
 
-  **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4429):**
+  **Форма вызова [`SPIFFS_clearerr`](../../docs/core_catalog/bindings/fs.lm2#L4293):**
 
   ```lm2
   fs\spiffs\SPIFFS_clearerr(input_fs)
@@ -5646,17 +5646,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-179)
 
-  Источник: [spiffs.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-570) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424) · [spiffs.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424)
+  Источник: [spiffs.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-570) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288) · [spiffs.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_cbb5602700c22c54).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:574 (spiffs: SPIFFS_clearerr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:4424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4424)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:574 (spiffs: SPIFFS_clearerr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-574) · [Адаптер LMX: fs.lm2:4288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4288)
 
-- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4398)
+- [`fs\SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262)
 
   Возвращает последнюю ошибку последней операции с файлом.
 
-  **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4398):**
+  **Форма вызова [`SPIFFS_errno`](../../docs/core_catalog/bindings/fs.lm2#L4262):**
 
   ```lm2
   fs\spiffs\SPIFFS_errno(input_fs)
@@ -5664,17 +5664,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-175)
 
-  Источник: [spiffs.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-564) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386) · [spiffs.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-568) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  Источник: [spiffs.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-564) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250) · [spiffs.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-568) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_064dc8b54420982e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:568 (spiffs: SPIFFS_errno)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-568) · [Адаптер LMX: fs.lm2:4386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4386)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:568 (spiffs: SPIFFS_errno)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-568) · [Адаптер LMX: fs.lm2:4250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4250)
 
-- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4211)
+- [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075)
 
   Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
 
-  **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4211):**
+  **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4075):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
@@ -5695,19 +5695,19 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1296)
 
-  Источник: [spiffs.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-718) · [Адаптер LMX: fs.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4192) · [spiffs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4192)
+  Источник: [spiffs.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-718) · [Адаптер LMX: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4056) · [spiffs.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_e299f66c1cbf6e30).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:745 (spiffs: SPIFFS_ix_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:4192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4192)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:745 (spiffs: SPIFFS_ix_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-745) · [Адаптер LMX: fs.lm2:4056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4056)
 
-- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4342)
+- [`fs\SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206)
 
   Служебная function для количества byte данных файла, которые могут быть сопоставлены при сопоставлении файла с buffer, имеющим заданное количество записей spiffs_page_ix. См. function SPIFFS_ix_map и SPIFFS_bytes_to_ix_map_entries.
 
   **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
-  **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4342):**
+  **Форма вызова [`SPIFFS_ix_map_entries_to_bytes`](../../docs/core_catalog/bindings/fs.lm2#L4206):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
@@ -5715,17 +5715,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1422)
 
-  Источник: [spiffs.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-781) · [Адаптер LMX: fs.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4331) · [spiffs.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-790) · [Адаптер LMX: fs.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4331)
+  Источник: [spiffs.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-781) · [Адаптер LMX: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4195) · [spiffs.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-790) · [Адаптер LMX: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_fd36db41e0b707f7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:790 (spiffs: SPIFFS_ix_map_entries_to_bytes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-790) · [Адаптер LMX: fs.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4331)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:790 (spiffs: SPIFFS_ix_map_entries_to_bytes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-790) · [Адаптер LMX: fs.lm2:4195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4195)
 
-- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4277)
+- [`fs\SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141)
 
   Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
-  **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4277):**
+  **Форма вызова [`SPIFFS_ix_remap`](../../docs/core_catalog/bindings/fs.lm2#L4141):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
@@ -5733,17 +5733,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1353)
 
-  Источник: [spiffs.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-761) · [Адаптер LMX: fs.lm2:4266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4266) · [spiffs.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-768) · [Адаптер LMX: fs.lm2:4266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4266)
+  Источник: [spiffs.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-761) · [Адаптер LMX: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4130) · [spiffs.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-768) · [Адаптер LMX: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_9164d3b0c2a61b3a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:768 (spiffs: SPIFFS_ix_remap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-768) · [Адаптер LMX: fs.lm2:4266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4266)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:768 (spiffs: SPIFFS_ix_remap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-768) · [Адаптер LMX: fs.lm2:4130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4130)
 
-- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L4121)
+- [`fs\SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985)
 
   Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
-  **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L4121):**
+  **Форма вызова [`SPIFFS_ix_unmap`](../../docs/core_catalog/bindings/fs.lm2#L3985):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
@@ -5751,17 +5751,17 @@ ReadShortFile:
 
   **Реализация C:** [spiffs_hydrogen.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1330)
 
-  Источник: [spiffs.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-748) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082) · [spiffs.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-759) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  Источник: [spiffs.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-748) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946) · [spiffs.h:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-759) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_spiffs.ru.md#method-capi_0a84ba82c555a96d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:759 (spiffs: SPIFFS_ix_unmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-759) · [Адаптер LMX: fs.lm2:4082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-4082)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: spiffs.h:759 (spiffs: SPIFFS_ix_unmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs.h&lang=ru#line-759) · [Адаптер LMX: fs.lm2:3946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3946)
 
-- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1457)
+- [`fs\ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415)
 
   Выделить блок memory
 
-  **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1457):**
+  **Форма вызова [`ff_memalloc`](../../docs/core_catalog/bindings/fs.lm2#L1415):**
 
   ```lm2
   fs\fatfs\ff_memalloc(input_msize)
@@ -5769,17 +5769,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-17)
 
-  Источник: [ff.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-394) · [Адаптер LMX: fs.lm2:1451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1451) · [ffsystem.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-18)
+  Источник: [ff.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-394) · [Адаптер LMX: fs.lm2:1409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1409) · [ffsystem.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-18)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_16f5f86e9828ccbc).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1896)
+- [`fs\ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818)
 
   Свободный блок memory
 
-  **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1896):**
+  **Форма вызова [`ff_memfree`](../../docs/core_catalog/bindings/fs.lm2#L1818):**
 
   ```lm2
   fs\fatfs\ff_memfree(input_mblock)
@@ -5787,17 +5787,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-25)
 
-  Источник: [ff.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-395) · [Адаптер LMX: fs.lm2:1891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1891) · [ffsystem.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-26)
+  Источник: [ff.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-395) · [Адаптер LMX: fs.lm2:1813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1813) · [ffsystem.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-26)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_db041e9eb754e70b).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1515)
+- [`fs\ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437)
 
   Создать object синхронизации
 
-  **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1515):**
+  **Форма вызова [`ff_mutex_create`](../../docs/core_catalog/bindings/fs.lm2#L1437):**
 
   ```lm2
   fs\fatfs\ff_mutex_create(input_vol)
@@ -5805,17 +5805,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-79)
 
-  Источник: [ff.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-398) · [Адаптер LMX: fs.lm2:1509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1509) · [ffsystem.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-80)
+  Источник: [ff.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-398) · [Адаптер LMX: fs.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1431) · [ffsystem.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-80)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_70763e2c8a569165).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1530)
+- [`fs\ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452)
 
   Удаление object синхронизации
 
-  **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1530):**
+  **Форма вызова [`ff_mutex_delete`](../../docs/core_catalog/bindings/fs.lm2#L1452):**
 
   ```lm2
   fs\fatfs\ff_mutex_delete(input_vol)
@@ -5823,17 +5823,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-120)
 
-  Источник: [ff.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-399) · [Адаптер LMX: fs.lm2:1525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1525) · [ffsystem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-121)
+  Источник: [ff.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-399) · [Адаптер LMX: fs.lm2:1447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1447) · [ffsystem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-121)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_20112cada1e07768).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1536)
+- [`fs\ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458)
 
   Разблокировать object синхронизации
 
-  **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1536):**
+  **Форма вызова [`ff_mutex_give`](../../docs/core_catalog/bindings/fs.lm2#L1458):**
 
   ```lm2
   fs\fatfs\ff_mutex_give(input_vol)
@@ -5841,17 +5841,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-185)
 
-  Источник: [ff.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:1525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1525) · [ffsystem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-186)
+  Источник: [ff.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-401) · [Адаптер LMX: fs.lm2:1447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1447) · [ffsystem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_c9bc79d5ae9498a9).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1521)
+- [`fs\ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443)
 
   Заблокировать object синхронизации
 
-  **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1521):**
+  **Форма вызова [`ff_mutex_take`](../../docs/core_catalog/bindings/fs.lm2#L1443):**
 
   ```lm2
   fs\fatfs\ff_mutex_take(input_vol)
@@ -5859,17 +5859,17 @@ ReadShortFile:
 
   **Реализация C:** [ffsystem.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-152)
 
-  Источник: [ff.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-400) · [Адаптер LMX: fs.lm2:1509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1509) · [ffsystem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-153)
+  Источник: [ff.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-400) · [Адаптер LMX: fs.lm2:1431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1431) · [ffsystem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=ru#line-153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_399423854342c596).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1590)
+- [`fs\ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512)
 
   function поддержки LFN (определены в ffunicode.c)
 
-  **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1590):**
+  **Форма вызова [`ff_oem2uni`](../../docs/core_catalog/bindings/fs.lm2#L1512):**
 
   ```lm2
   fs\fatfs\ff_oem2uni(input_oem input_cp)
@@ -5877,17 +5877,17 @@ ReadShortFile:
 
   **Реализация C:** [ffunicode.c:10758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10758)
 
-  Источник: [ff.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-382) · [Адаптер LMX: fs.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1582) · [ff.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-385) · [Адаптер LMX: fs.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1582)
+  Источник: [ff.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-382) · [Адаптер LMX: fs.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1504) · [ff.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-385) · [Адаптер LMX: fs.lm2:1504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1504)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_a0eb8380a2094c06).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1564)
+- [`fs\ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486)
 
   Преобразование кода Unicode в OEM
 
-  **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1564):**
+  **Форма вызова [`ff_uni2oem`](../../docs/core_catalog/bindings/fs.lm2#L1486):**
 
   ```lm2
   fs\fatfs\ff_uni2oem(input_uni input_cp)
@@ -5895,17 +5895,17 @@ ReadShortFile:
 
   **Реализация C:** [ffunicode.c:10735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10735)
 
-  Источник: [ff.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-386) · [Адаптер LMX: fs.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1556) · [ffunicode.c:10737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10737)
+  Источник: [ff.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-386) · [Адаптер LMX: fs.lm2:1478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1478) · [ffunicode.c:10737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_97db878b74e3c424).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1338)
+- [`fs\ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404)
 
   Преобразование верхнего регистра Юникода
 
-  **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1338):**
+  **Форма вызова [`ff_wtoupper`](../../docs/core_catalog/bindings/fs.lm2#L1404):**
 
   ```lm2
   fs\fatfs\ff_wtoupper(input_uni)
@@ -5913,51 +5913,51 @@ ReadShortFile:
 
   **Реализация C:** [ffunicode.c:10780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10780)
 
-  Источник: [ff.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-387) · [Адаптер LMX: fs.lm2:1332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1332) · [ffunicode.c:10781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10781)
+  Источник: [ff.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=ru#line-387) · [Адаптер LMX: fs.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-1398) · [ffunicode.c:10781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=ru#line-10781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_fatfs.ru.md#method-capi_234f37c346faef77).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: FAT](https://ru.wikipedia.org/wiki/FAT) · [Исходники автора: fatfs](https://elm-chan.org/fsw/ff/)
 
-- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3242)
+- [`fs\lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004)
 
   Выровнять по ближайшему размеру, кратному размеру
 
-  **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3242):**
+  **Форма вызова [`lfs_aligndown`](../../docs/core_catalog/bindings/fs.lm2#L3004):**
 
   ```lm2
   fs\littlefs\lfs_aligndown(input_a input_alignment)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  **Реализация в заголовке:** [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
-  Источник: [lfs_util.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-134) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235) · [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  Источник: [lfs_util.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-134) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997) · [lfs_util.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_c67498f5d593b974).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:135 (littlefs: lfs_aligndown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:135 (littlefs: lfs_aligndown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
-- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3248)
+- [`fs\lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010)
 
-  **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3248):**
+  **Форма вызова [`lfs_alignup`](../../docs/core_catalog/bindings/fs.lm2#L3010):**
 
   ```lm2
   fs\littlefs\lfs_alignup(input_a input_alignment)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  **Реализация в заголовке:** [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
-  Источник: [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  Источник: [lfs_util.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_736ce293ff8efd3e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:139 (littlefs: lfs_alignup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:3235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3235)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:139 (littlefs: lfs_alignup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:2997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
-- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L3084)
+- [`fs\lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894)
 
   Программная реализация CRC с небольшой справочной таблицей
 
-  **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L3084):**
+  **Форма вызова [`lfs_crc`](../../docs/core_catalog/bindings/fs.lm2#L2894):**
 
   ```lm2
   fs\littlefs\lfs_crc(input_crc input_buffer input_size)
@@ -5965,91 +5965,91 @@ ReadShortFile:
 
   **Реализация C:** [lfs_util.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-17)
 
-  **Реализация в заголовке:** [lfs_util.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-234) · [Адаптер LMX: fs.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3074)
+  **Реализация в заголовке:** [lfs_util.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-234) · [Адаптер LMX: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884)
 
-  Источник: [lfs_util.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-16) · [lfs_util.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3074)
+  Источник: [lfs_util.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-16) · [lfs_util.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_f288d7d026fe4d39).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:238 (littlefs: lfs_crc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:3074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3074)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:238 (littlefs: lfs_crc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-238) · [Адаптер LMX: fs.lm2:2884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884)
 
-- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L3197)
+- [`fs\lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959)
 
   Подсчитайте количество конечных двоичных нулей в lfs_ctz(0) , может быть неопределенным.
 
-  **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L3197):**
+  **Форма вызова [`lfs_ctz`](../../docs/core_catalog/bindings/fs.lm2#L2959):**
 
   ```lm2
   fs\littlefs\lfs_ctz(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-159) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191) · [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-159) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2d0092af553b87ec).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:161 (littlefs: lfs_ctz)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:161 (littlefs: lfs_ctz)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L3094)
+- [`fs\lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904)
 
   Освободить memory, используется только в том случае, если buffer не предоставлены Littlefs.
 
-  **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L3094):**
+  **Форма вызова [`lfs_free`](../../docs/core_catalog/bindings/fs.lm2#L2904):**
 
   ```lm2
   fs\littlefs\lfs_free(input_p)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3089)
+  **Реализация в заголовке:** [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
 
-  Источник: [lfs_util.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-256) · [Адаптер LMX: fs.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3089) · [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3089)
+  Источник: [lfs_util.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-256) · [Адаптер LMX: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899) · [lfs_util.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_9cca701c6004bf99).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:257 (littlefs: lfs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3089)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:257 (littlefs: lfs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:2899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
 
-- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L3203)
+- [`fs\lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L3203):**
+  **Форма вызова [`lfs_frombe32`](../../docs/core_catalog/bindings/fs.lm2#L2965):**
 
   ```lm2
   fs\littlefs\lfs_frombe32(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-209) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191) · [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-209) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_bd152e8b78fa2fcd).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:210 (littlefs: lfs_frombe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:210 (littlefs: lfs_frombe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L3209)
+- [`fs\lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971)
 
   Преобразование между 32-битным прямым порядком байтов и собственным порядком
 
-  **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L3209):**
+  **Форма вызова [`lfs_fromle32`](../../docs/core_catalog/bindings/fs.lm2#L2971):**
 
   ```lm2
   fs\littlefs\lfs_fromle32(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-186) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191) · [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-186) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_58291d026c5bef02).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:187 (littlefs: lfs_fromle32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:187 (littlefs: lfs_fromle32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L3138)
+- [`fs\lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948)
 
   Выделить memory, используется только в том случае, если для Littlefs не предоставлены buffer.
 
-  **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L3138):**
+  **Форма вызова [`lfs_malloc`](../../docs/core_catalog/bindings/fs.lm2#L2948):**
 
   ```lm2
   fs\littlefs\lfs_malloc(input_size)
@@ -6062,19 +6062,19 @@ ReadShortFile:
 
   </details>
 
-  **Реализация в заголовке:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:3132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3132)
+  **Реализация в заголовке:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
 
-  Источник: [lfs_util.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-241) · [Адаптер LMX: fs.lm2:3132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3132) · [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:3132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3132)
+  Источник: [lfs_util.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-241) · [Адаптер LMX: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942) · [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_e625f27624dd60c8).
 
-  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:245 (littlefs: lfs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:3132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3132)
+  **По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:245 (littlefs: lfs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
 
-- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3260)
+- [`fs\lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022)
 
   Встроенные function могут быть заменены более эффективными реализациями, специфичными для конкретной цепочки инструментов. LFS_NO_INTRINSICS возвращается к более дорогой базовой реализации C для целей отладки.
 
-  **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3260):**
+  **Форма вызова [`lfs_max`](../../docs/core_catalog/bindings/fs.lm2#L3022):**
 
   ```lm2
   fs\littlefs\lfs_max(input_a input_b)
@@ -6087,115 +6087,115 @@ ReadShortFile:
 
   </details>
 
-  **Реализация в заголовке:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  **Реализация в заголовке:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
-  Источник: [lfs_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-121) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252) · [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  Источник: [lfs_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-121) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014) · [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_685b4aac2078dfa0).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:126 (littlefs: lfs_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:126 (littlefs: lfs_max)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
-- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3266)
+- [`fs\lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028)
 
-  **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3266):**
+  **Форма вызова [`lfs_min`](../../docs/core_catalog/bindings/fs.lm2#L3028):**
 
   ```lm2
   fs\littlefs\lfs_min(input_a input_b)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  **Реализация в заголовке:** [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
-  Источник: [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  Источник: [lfs_util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_2f4bbe1e1dcf2f49).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:130 (littlefs: lfs_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3252)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:130 (littlefs: lfs_min)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
-- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L3215)
+- [`fs\lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977)
 
   Найдите наименьшую степень 2, большую или равную
 
-  **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L3215):**
+  **Форма вызова [`lfs_npw2`](../../docs/core_catalog/bindings/fs.lm2#L2977):**
 
   ```lm2
   fs\littlefs\lfs_npw2(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-143) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191) · [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-143) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_3476f2a76bf94a23).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:144 (littlefs: lfs_npw2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:144 (littlefs: lfs_npw2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L3221)
+- [`fs\lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983)
 
   Посчитайте количество двоичных единиц в
 
-  **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L3221):**
+  **Форма вызова [`lfs_popc`](../../docs/core_catalog/bindings/fs.lm2#L2983):**
 
   ```lm2
   fs\littlefs\lfs_popc(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-169) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191) · [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-169) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_809c15c037b7bbfc).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:170 (littlefs: lfs_popc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:170 (littlefs: lfs_popc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3277)
+- [`fs\lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039)
 
   Найдите сравнение последовательностей a и b, это расстояние между a и b, игнорируя переполнение.
 
-  **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3277):**
+  **Форма вызова [`lfs_scmp`](../../docs/core_catalog/bindings/fs.lm2#L3039):**
 
   ```lm2
   fs\littlefs\lfs_scmp(input_a input_b)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3270)
+  **Реализация в заголовке:** [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
 
-  Источник: [lfs_util.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-180) · [Адаптер LMX: fs.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3270) · [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3270)
+  Источник: [lfs_util.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-180) · [Адаптер LMX: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032) · [lfs_util.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_6e6913024e7ed885).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:182 (littlefs: lfs_scmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3270)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:182 (littlefs: lfs_scmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
 
-- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L3226)
+- [`fs\lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988)
 
-  **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L3226):**
+  **Форма вызова [`lfs_tobe32`](../../docs/core_catalog/bindings/fs.lm2#L2988):**
 
   ```lm2
   fs\littlefs\lfs_tobe32(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_c2e9f788e7390168).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:228 (littlefs: lfs_tobe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:228 (littlefs: lfs_tobe32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L3231)
+- [`fs\lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993)
 
-  **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L3231):**
+  **Форма вызова [`lfs_tole32`](../../docs/core_catalog/bindings/fs.lm2#L2993):**
 
   ```lm2
   fs\littlefs\lfs_tole32(input_a)
   ```
 
-  **Реализация в заголовке:** [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **Реализация в заголовке:** [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
-  Источник: [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  Источник: [lfs_util.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_df9ba43deda98c35).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:205 (littlefs: lfs_tole32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:3191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3191)
+  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Flash file system (англ.)](https://en.wikipedia.org/wiki/Flash_file_system) · [Википедия: Файловая система](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0) · [Исходник C: lfs_util.h:205 (littlefs: lfs_tole32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 <a id="example-capi_f288d7d026fe4d39"></a>
 ### Пример на LMX · `lfs_crc`
@@ -6204,17 +6204,17 @@ ReadShortFile:
 
 ```lm2
 CrcState:
-    const: @: bytes
+    const: bytes :@
     return: uint32_t
     run:
-        uint32_t: initial := 0xFFFFFFFF
-        size_t: count := 9
+        initial :uint32_t 0xFFFFFFFF
+        count :size_t 9
         return: fs\littlefs\lfs_crc(initial bytes count)
 ```
 
 Состояние расчёта равно 873187033. Функция оставляет его без завершающей инверсии, поэтому можно продолжить вычисление на следующей порции.
 
-[`lfs_crc`](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_f288d7d026fe4d39) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L66) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L82)
+[`lfs_crc`](../../docs/core_catalog/bindings/help/storage_extra_littlefs.ru.md#method-capi_f288d7d026fe4d39) · [Исходные данные](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/storage_extra_littlefs.help.lm2#L73)
 
 **Практические примеры**
 

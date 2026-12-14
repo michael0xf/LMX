@@ -1,60 +1,53 @@
 C99Help_base_curl:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "base:curl"
-        revision := "2026-12-06"
-        adapterFile := "net.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/base_curl.lmx"
-        methodGuide := "help/base_curl.md#method-capi_24a6fc47304e058f"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:curl"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_curl.lmx"
+    methodGuide :[]char "help/base_curl.md#method-capi_24a6fc47304e058f"
     Brief:
-        []char:
-            title := "libcurl transfers"
-            summary := "URL transfers, protocol helpers and easy/multi handles. Handles and returned allocations have matching cleanup functions; callbacks borrow user storage."
-            operation := "Compare two ASCII protocol names without case sensitivity."
-            nativeSymbol := "curl_strequal"
-            cDeclaration := "CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "8.23.0"
-            license := "curl; COPYING retained"
-            nativeAvailability := "declared_source_profile_not_link_checked"
-            upstreamNote00 := "curl_easy_perform is a blocking operation and must not execute concurrently on the same easy handle."
-            upstreamNote01 := "Choose an offline URL-parser fixture for deterministic tests; a public HTTP request is environment-dependent."
+        title :[]char "libcurl transfers"
+        summary :[]char "URL transfers, protocol helpers and easy/multi handles. Handles and returned allocations have matching cleanup functions; callbacks borrow user storage."
+        operation :[]char "Compare two ASCII protocol names without case sensitivity."
+        nativeSymbol :[]char "curl_strequal"
+        cDeclaration :[]char "CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "8.23.0"
+        license :[]char "curl; COPYING retained"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "curl_easy_perform is a blocking operation and must not execute concurrently on the same easy handle."
+        upstreamNote01 :[]char "Choose an offline URL-parser fixture for deterministic tests; a public HTTP request is environment-dependent."
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "libcurl — передача данных"
-                summary := "Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. Дескрипторы и выделенная память имеют соответствующие функции освобождения; функции обратного вызова заимствуют данные пользователя."
-                operation := "Сравнение двух ASCII-имён протоколов без учёта регистра."
-                upstreamNote00 := "curl_easy_perform — блокирующая операция; её нельзя выполнять одновременно для одного и того же дескриптора easy."
-                upstreamNote01 := "Для воспроизводимых тестов используйте разбор URL без сети; HTTP-запрос к внешнему серверу зависит от окружения."
+            title :[]char "libcurl — передача данных"
+            summary :[]char "Передача по URL, вспомогательные операции протоколов и дескрипторы easy/multi. Дескрипторы и выделенная память имеют соответствующие функции освобождения; функции обратного вызова заимствуют данные пользователя."
+            operation :[]char "Сравнение двух ASCII-имён протоколов без учёта регистра."
+            upstreamNote00 :[]char "curl_easy_perform — блокирующая операция; её нельзя выполнять одновременно для одного и того же дескриптора easy."
+            upstreamNote01 :[]char "Для воспроизводимых тестов используйте разбор URL без сети; HTTP-запрос к внешнему серверу зависит от окружения."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "Use the pinned compatibility symbol; curl_strequal is deprecated for future removal in the local public header. No network transfer is performed."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use the pinned compatibility symbol; curl_strequal is deprecated for future removal in the local public header. No network transfer is performed."
     ---
     Fixture:
-        []char:
-            entry := "capi_24a6fc47304e058f"
-            adapter := "net\\curl_strequal"
-            call := "net\\curl_strequal"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_24a6fc47304e058f"
+        adapter :[]char "net\\curl_strequal"
+        call :[]char "net\\curl_strequal"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "s1"
-                meaning := "A zero-terminated ASCII string."
-                valueNotation := "\"HTTP\""
+            name :[]char "s1"
+            meaning :[]char "A zero-terminated ASCII string."
+            valueNotation :[]char "\"HTTP\""
         argument01:
-            []char:
-                name := "s2"
-                meaning := "The same letters with different case."
-                valueNotation := "\"http\""
+            name :[]char "s2"
+            meaning :[]char "The same letters with different case."
+            valueNotation :[]char "\"http\""
     ---
     Examples:
         usage:
@@ -64,13 +57,12 @@ C99Help_base_curl:
                 return: net\curl_strequal(s1 s2)
     ---
     Tests:
-        []char:
-            file := "base_curl.help.lm2"
-            entry := "C99Help_base_curl\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_base_curl\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Compare two ASCII protocol names without case sensitivity."
+        file :[]char "base_curl.help.lm2"
+        entry :[]char "C99Help_base_curl\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_curl\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare two ASCII protocol names without case sensitivity."
         behavior:
             const: @char: s1 s2
             return: int
@@ -78,55 +70,48 @@ C99Help_base_curl:
                 const: @char:
                     input00_00 := s1
                     input00_01 := s2
-                int: actual00 := C99Help_base_curl\Examples\usage\run(input00_00 input00_01)
+                actual00 :int C99Help_base_curl\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
-            int: line := 66
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Locale-independent ASCII case-insensitive comparison returns 1 for matching text."
-                sha256 := "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
+            line :int 66
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Locale-independent ASCII case-insensitive comparison returns 1 for matching text."
+            sha256 :[]char "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
-            int: line := 2451
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Public compatibility declaration for curl_strequal; retained by this snapshot."
-                sha256 := "ad8989a81e79b407355e14d673410d51420bfec48287f4b890d0b211d9235ec3"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h"
+            line :int 2451
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Public compatibility declaration for curl_strequal; retained by this snapshot."
+            sha256 :[]char "ad8989a81e79b407355e14d673410d51420bfec48287f4b890d0b211d9235ec3"
         local002:
-            []char: file := "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "b110bc84914cbb3d6a476dfe437270f19c0259fc98f5754bd772a78d731288fc"
+            file :[]char "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/urlapi.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "b110bc84914cbb3d6a476dfe437270f19c0259fc98f5754bd772a78d731288fc"
         local003:
-            []char: file := "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/getinmemory.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "c0b2632d3fccbd7e78062e3b24ef33b481ab06b67335a294cff24afc0a18ceab"
+            file :[]char "../../../third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/getinmemory.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "c0b2632d3fccbd7e78062e3b24ef33b481ab06b67335a294cff24afc0a18ceab"
         upstream000:
-            []char:
-                url := "https://curl.se/libcurl/c/curl_easy_perform.html"
-                review := "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+            url :[]char "https://curl.se/libcurl/c/curl_easy_perform.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
         upstream001:
-            []char:
-                url := "https://curl.se/download/curl-8.23.0.tar.xz"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://curl.se/download/curl-8.23.0.tar.xz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
-            int: line := 76
-            []char:
-                kind := "c_source"
-                symbol := "curl_strequal"
-                sha256 := "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/curl/lib/strequal.c"
+            line :int 76
+            kind :[]char "c_source"
+            symbol :[]char "curl_strequal"
+            sha256 :[]char "d0f52ffd191d7cd7118980a1f479fdc63501d583b1a4e4317a3aed19a757ec32"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76"

@@ -44,19 +44,47 @@ migration = json.loads((R/'CANONICAL_MIGRATION.json').read_text())
 assert len({x['name'] for x in definitions}) == len(definitions)
 assert len({x['old'] for x in migration['entries']}) == migration['baseline_count']
 assert {x['new'] for x in migration['entries']} <= {x['name'] for x in definitions}
+def input_declarations(owner, seen=()):
+    if owner in seen:
+        raise ValueError('cyclic declaration copy in publication ' + owner)
+    data = owner_data(roots[owner][1])
+    result = list(data['declared_inputs'])
+    for written in data['declaration_copies']:
+        match = re.search(r'copy\s*(?::|\()\s*@?([A-Za-z_]\w*)', written)
+        if not match or match[1] not in roots:
+            raise ValueError('unresolved declaration copy ' + written)
+        result += input_declarations(match[1], (*seen, owner))
+    return result
+
+def template_for(operation, variant):
+    # The library's published adapters use prefix for <=1 explicit input and
+    # binary otherwise. Source descriptors retain actual declarations; the
+    # runtime query supplies explicitArity by ordinary call roles, not names.
+    if operation['name'] in {'record', 'type', 'optional'}:
+        return 'suffix'
+    if operation['name'] in {'identity', 'pipe', 'retry'}:
+        return 'prefix'
+    if variant['operand']['route'] != 'asOperand':
+        return 'binary'
+    count = len(input_declarations(variant['api'].split('\\')[0]))
+    return 'prefix' if count <= 1 else 'binary'
+
 rows = []
-operands = ['# Prepared ordinary-value forms. Built once in the actor/library', '# context before grouping; actual algorithms remain in the original methods.', '', 'StandardOperands:', '    const:', '        @:']
-public = ['# Canonical receiver projections. Complete family/role publication uses', '# PublishedFamilies and PUBLICATION_CONTRACT.md; this const projection', '# alone does not choose between semantic families or input roles.', 'fun:', '    const:', '        @:']
-families = ['# Explicit ordinary graph data for actor-context family publication.', '# Role, declared semantic family and full requirements select the same body.', '# This is not a callable kind, definition-order fallback or runtime registry.', '', 'PublishedFamilies:']
+operands = ['# Prepared ordinary-value forms. Their ordinary adapter registers', '# its method address and an explicit template before translation.', '', 'StandardOperands:', '    const:']
+public = ['# Canonical receiver projections. Complete family/role publication uses', '# PublishedFamilies and PUBLICATION_CONTRACT.md; this const projection', '# alone does not choose between semantic families or input roles.', 'fun:', '    const:']
+families = ['# Explicit ordinary graph data for actor-context family publication.', '# Role, declared semantic family and full requirements select the same body.', '# Registration is in sys.operators; L2 native uses prepared addresses.', '', 'PublishedFamilies:']
+registrations = ['# Initialize these direct forms before translating user expressions.', '# asOperand publications register themselves; adaptive profiles register the', '# real prepared method, never their construction factory.', '', 'RegisterPublicOperators:', '    register:']
+registered = set()
 for index, d in enumerate(definitions, 1):
     name = d['name']
     first = d['variants'][0]
     for variant in d['variants']:
         variant['implementation_contract'] = contract(variant['api'])
-    row = {'id':index, 'name':name, 'public_name':name, 'api':first['api'], 'source':first['source'], 'signature':d['signature'], 'scope':d['scope'], 'status':'BODY_WITH_BRIDGE', 'implementation_layer':'core', 'availability':'source_and_publication_contract', 'namespace_root':'fun\\const\\@', 'lmx_executed':False, 'forms':d['forms'], 'variants':d['variants']}
+        variant['operator_template'] = 'FxOperatorTemplates\\' + template_for(d, variant)
+    row = {'id':index, 'name':name, 'public_name':name, 'api':first['api'], 'source':first['source'], 'signature':d['signature'], 'scope':d['scope'], 'status':'BODY_WITH_BRIDGE', 'implementation_layer':'core', 'availability':'source_and_explicit_registration_contract', 'namespace_root':'fun\\const', 'registration_status':'EXPLICIT_TABLE_NOT_RUN', 'registration_contract':'OPERATOR_REGISTRATION_MIGRATION.md', 'lmx_executed':False, 'forms':d['forms'], 'variants':d['variants']}
     row['former_name'] = next((e['old'] for e in migration['entries'] if e['new']==name), None)
     rows.append(row)
-    public.append('            '+spell(name)+' := @'+first['api'])
+    public.append('        '+spell(name)+' :@ @('+first['api']+')')
     if index > 1:
         families.append('    ---')
     families.append('    '+spell(name)+':')
@@ -64,16 +92,32 @@ for index, d in enumerate(definitions, 1):
         assert (R/variant['source']).is_file(), variant
         if variant['operand']['route']=='asOperand':
             field = variant['operand']['target'].split('\\')[-1]
-            operands.append('            '+field+' := FxAsOperand\\asOperand(@'+variant['api']+', sys\\priority("+"))')
-        families += ['        '+variant['family']+':', '            @:', '                call := @'+variant['call']['target'], '                operand := '+('' if variant['operand']['route']=='asOperand' else '@')+variant['operand']['target']]
+            operands.append('        '+field+' :@ FxAsOperand\\asOperand(@('+variant['api']+'), @('+variant['operator_template']+'))')
+        elif variant['operand'].get('registration_phase') != 'after_role_preserving_profile_preparation' and variant['operand']['target'] != 'ArrayBinding\\bind':
+            key = (variant['operand']['target'], variant['operator_template'])
+            if key not in registered:
+                registrations.append('        FxRegisterOperator\\register(@('+key[0]+'), @('+key[1]+'))')
+                registered.add(key)
+        families += ['        '+variant['family']+':', '            call :@ @('+variant['call']['target']+')']
+        if variant['operand'].get('registration_phase') == 'after_role_preserving_profile_preparation':
+            # A preparation source/factory is not a callable alias that may
+            # already be registered. Its selected profile must be prepared.
+            families += ['            prepare :@ @('+variant['operand']['target']+')',
+                         '            template :lmx @('+variant['operator_template']+')']
+        else:
+            target = variant['operand']['target']
+            reference = target if variant['operand']['route']=='asOperand' or target=='ArrayBinding\\bind' else '@('+target+')'
+            families.append('            operand :@ '+reference)
+
 write_lmx(R/'src/public.lmx', public)
 write_lmx(R/'src/public_operands.lmx', operands)
 write_lmx(R/'src/public_families.lmx', families)
+write_lmx(R/'src/public_registrations.lmx', registrations)
 (R/'catalog.json').write_text(json.dumps(rows, ensure_ascii=False, indent=2)+'\n', encoding="utf-8", newline="\n")
-lines = ['# Canonical library operations and their two forms', '',
+lines = ['# Canonical library operations and publication status', '',
     f'{len(rows)} canonical names. Every input export is accounted for in [the migration inventory](CANONICAL_MIGRATION.json). Former names are not callable aliases.', '',
-    'Both forms use the same algorithms and real owner DATA. Complete family/role binding, adaptive capture and exact result projection are defined in [PUBLICATION_CONTRACT.md](PUBLICATION_CONTRACT.md).', '',
-    'One template starts with a `lmx` input for the common operation type. `operatorPriority` separates at most one input per side. Presence determines the use at each occurrence, subject to `required`. A missing side receives `nil` and stays unsupplied. A group takes one position. Only an explicit modifier supplies the final named `depth`. Grouping selects occurrences without execution. Consumer roles govern value, place and unevaluated use. Exact results and PD01 retain their documented contracts.', '',
+    'Ordinary methods retain their algorithms and real owner DATA. User forms are registered by method address and an ordinary template in sys.operators. See [the registration contract and adapter changes](OPERATOR_REGISTRATION_MIGRATION.md).', '',
+    'Unary and binary user operators require explicit registration in `sys.operators`; user operators have the highest expression priority. A unary form is adjacent to its operand, a binary form is space-separated. Automatic type and explicit named depth follow ordinary call rules. The generator emits direct registrations; asOperand registers its created method. Role-dependent profiles register the actual prepared method after their ordinary preparation. No separate kernel registration API is introduced.', '',
     '| Name | Ordinary form | Implementations and operand form |', '| --- | --- | --- |']
 for row in rows:
     variants = '; '.join(f"**{v['family']}** [{markdown_code(v['api'])}]({v['source']}) → {markdown_code(v['operand']['target'])} ({v['operand']['route']})" for v in row['variants'])

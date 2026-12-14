@@ -43,8 +43,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 907 | 1576 | 46 |
-| LMX функциональный | 106 | 145 | 6 |
+| LMX процедурный | 883 | 1542 | 46 |
+| LMX функциональный | 110 | 149 | 6 |
 | Julia | <span style="color:#176233"><u>83</u></span> | 98 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -53,22 +53,22 @@
 
 ```lmx
 Example:
-    @: batches
+    batches :@
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) copy(@FxValueSame\test\throws) SequenceSize
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws)) copy(@(sys.resize\throws)) copy(@(FxValueSame\test\throws)) SequenceSize
         FxSeqInfo\get(batches)
-        lmx: kind := []@
-        int: uniform := 1
-        bigint: count := 0
-        int: i := 0
+        kind :lmx []@
+        uniform :int 1
+        count :bigint 0
+        i :int 0
         while: i < length(batches)
             @:
                 part := FxSeqRead\read(batches i)
                 info := FxSeqInfo\get(part)
             if: i = 0
-                kind := info\lmx\arrayType
-            if: info\int\dense = 0 || info\lmx\arrayType != kind
+                kind := info\arrayType
+            if: info\dense = 0 || info\arrayType != kind
                 uniform := 0
             count += length(part)
             i += 1
@@ -77,18 +77,18 @@ Example:
         @:
             out := FxSeqAllocate\make(kind 0)
             info := FxSeqInfo\get(out)
-        if: count > info\int\maxLength
+        if: count > info\maxLength
             throw: SequenceSize()
-        int: size := count
-        sys\resize(out size)
-        int: at := 0
+        size :int count
+        sys.resize(out size)
+        at :int 0
         i := 0
         while: i < length(batches)
-            @: part := FxSeqRead\read(batches i)
-            int: j := 0
+            part :@ FxSeqRead\read(batches i)
+            j :int 0
             while: j < length(part)
-                @: item := FxSeqRead\read(part j)
-                int: k := 0
+                item :@ FxSeqRead\read(part j)
+                k :int 0
                 while: k < at && FxValueSame\test(FxSeqRead\read(out k), item, 0) = 0
                     k += 1
                 if: k = at
@@ -96,24 +96,24 @@ Example:
                     at += 1
                 j += 1
             i += 1
-        sys\resize(out at)
+        sys.resize(out at)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J21.lm3). 907 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J21.lm3). 883 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: batches
+    batches :@
     return: @
     run:
-        throws: copy(@concat\throws) copy(@unique\throws)
+        throws: copy(@(concat\throws)) copy(@(unique\throws))
         return: unique(concat(batches))
 ```
 
-[Полный исходник](source/lmx/J21.lm3). 106 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J21.lm3). 110 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

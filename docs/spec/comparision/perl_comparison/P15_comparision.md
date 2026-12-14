@@ -37,8 +37,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 684 | 1061 | 33 |
-| LMX функциональный | 363 | 465 | 13 |
+| LMX процедурный | 680 | 1053 | 33 |
+| LMX функциональный | 373 | 474 | 13 |
 | Perl | <span style="color:#176233"><u>154</u></span> | 191 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,64 +47,64 @@
 
 ```lmx
 Ascii:
-    char: value
+    value :char
     return: int
     letter:
         return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')
 
 Identifier:
-    []char: text
+    text :[]char
     return: int
     test:
         if: length(text) = 0 || Ascii\letter(text[0]) = 0
             return: 0
-        int: i := 1
+        i :int 1
         while: i < length(text)
-            char: value := text[i]
+            value :char text[i]
             if: Ascii\letter(value) = 0 && (value < '0' || value > '9') && value != '_'
                 return: 0
             i += 1
         return: 1
 
 Example:
-    @: items
+    items :@
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqPush\append\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqPush\append\throws))
         @:
             info := FxSeqInfo\get(items)
-            out := FxSeqAllocate\make(info\lmx\arrayType 0)
-        int: i := 0
+            out := FxSeqAllocate\make(info\arrayType 0)
+        i :int 0
         while: i < length(items)
-            @: value := FxSeqRead\read(items i)
-            if: Identifier\test(\value) != 0
+            value :@ FxSeqRead\read(items i)
+            if: Identifier\test(value@) != 0
                 FxSeqPush\append(out value)
             i += 1
         return: (out; length(items) - length(out))
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 684 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P15.lm3](source/lmx/procedural/P15.lm3). 680 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Identifier:
-    []char: text
+    text :[]char
     return: int
     test:
-        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@RxThenOperand\then\throws) copy(@matches\throws)
+        throws: copy(@(byteText\throws)) copy(@(atLeast\throws)) copy(@(RxThenOperand\then\throws)) copy(@(matches\throws))
         return: matches(byteText(text), then(patterns := (asciiLetter (asciiWord atLeast 0))))
 
 Example:
-    @: items
+    items :@
     return: @
     run:
-        throws: copy(@filter\throws)
-        @: accepted := filter(items, @Identifier\test)
+        throws: copy(@(filter\throws))
+        accepted :@ filter(items, @(Identifier\test))
         return: (accepted; length(items) - length(accepted))
 ```
 
-[Полный исходник](source/lmx/P15.lm3). 363 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P15.lm3). 373 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

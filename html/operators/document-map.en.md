@@ -10,7 +10,7 @@ Group: `document\map`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L67350) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
+| cute_tiled | [Help](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2) · [Example](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66018) | Read Tiled map/tileset documents and inspect layers, objects and tile identifiers. |
 
 <a id="purpose-parsing"></a>
 ## Map data reading
@@ -22,29 +22,29 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 | `mem_ctx`, `path`, `memory`, `size_in_bytes`, `map`, `tileset` | A file or in-memory JSON with its byte length; map/tileset selects a loaded object, and mem_ctx is passed to allocators. |
 | `tile_data_gid`, `flip_horizontal`, `flip_vertical`, `flip_diagonal` | A tile GID containing flip bits. Output flip_* receives individual flags; unset_flags returns the tile number with those bits removed. |
 
-- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L67484)
+- [`document\map\cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129)
 
   Free all dynamic memory associated with this external tileset.
 
-  **Call shape [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L67484):**
+  **Call shape [`cute_tiled_free_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66129):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
   ```
 
-  **Implementation in header:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3173) · [LMX adapter: document.lm2:67478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67478)
+  **Implementation in header:** [cute_tiled.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3173) · [LMX adapter: document.lm2:66123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123)
 
-  Source: [cute_tiled.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-186) · [LMX adapter: document.lm2:67478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67478) · [cute_tiled.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-189) · [LMX adapter: document.lm2:67478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67478)
+  Source: [cute_tiled.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-186) · [LMX adapter: document.lm2:66123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123) · [cute_tiled.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-189) · [LMX adapter: document.lm2:66123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_e09e1a54bf4a5f1f).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L67466)
+- [`document\map\cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111)
 
   Free all dynamic memory associated with this map.
 
-  **Call shape [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L67466):**
+  **Call shape [`cute_tiled_free_map`](../../docs/core_catalog/bindings/document.lm2#L66111):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_free_map(input_map)
@@ -63,37 +63,37 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `cute_tiled_free_map`.
 
-  **Implementation in header:** [cute_tiled.h:3140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3140) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460)
+  **Implementation in header:** [cute_tiled.h:3140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3140) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
-  Source: [cute_tiled.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-162) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460) · [cute_tiled.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-165) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460)
+  Source: [cute_tiled.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-162) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105) · [cute_tiled.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-165) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_b46b2bb3d9a209b6).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L67455)
+- [`document\map\cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are stored in the GID array `data` for flipping the image. Retrieves all three flag types.
 
-  **Call shape [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L67455):**
+  **Call shape [`cute_tiled_get_flags`](../../docs/core_catalog/bindings/document.lm2#L66100):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_horizontal input_flip_vertical input_flip_diagonal)
   ```
 
-  **Implementation in header:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:67445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67445)
+  **Implementation in header:** [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:66090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090)
 
-  Source: [cute_tiled.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-324) · [LMX adapter: document.lm2:67445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67445) · [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:67445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67445)
+  Source: [cute_tiled.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-324) · [LMX adapter: document.lm2:66090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090) · [cute_tiled.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:66090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_0a9c35c8175b407f).
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L67411)
+- [`document\map\cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056)
 
   Load an external tileset from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L67411):**
+  **Call shape [`cute_tiled_load_external_tileset`](../../docs/core_catalog/bindings/document.lm2#L66056):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
@@ -108,19 +108,19 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   </details>
 
-  **Implementation in header:** [cute_tiled.h:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3146) · [LMX adapter: document.lm2:67402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67402)
+  **Implementation in header:** [cute_tiled.h:3146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3146) · [LMX adapter: document.lm2:66047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66047)
 
-  Source: [cute_tiled.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-167) · [LMX adapter: document.lm2:67402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67402) · [cute_tiled.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-175) · [LMX adapter: document.lm2:67402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67402)
+  Source: [cute_tiled.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-167) · [LMX adapter: document.lm2:66047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66047) · [cute_tiled.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-175) · [LMX adapter: document.lm2:66047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66047)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_bacd8d415d2c5c6e).
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L67440)
+- [`document\map\cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085)
 
   Load an external tileset from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L67440):**
+  **Call shape [`cute_tiled_load_external_tileset_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66085):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
@@ -135,45 +135,45 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   </details>
 
-  **Implementation in header:** [cute_tiled.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3163) · [LMX adapter: document.lm2:67430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67430)
+  **Implementation in header:** [cute_tiled.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3163) · [LMX adapter: document.lm2:66075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66075)
 
-  Source: [cute_tiled.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-177) · [LMX adapter: document.lm2:67430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67430) · [cute_tiled.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-184) · [LMX adapter: document.lm2:67430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67430)
+  Source: [cute_tiled.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-177) · [LMX adapter: document.lm2:66075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66075) · [cute_tiled.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-184) · [LMX adapter: document.lm2:66075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_f7d52b32b7b8e664).
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L67398)
+- [`document\map\cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043)
 
   Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L67398):**
+  **Call shape [`cute_tiled_load_map_from_file`](../../docs/core_catalog/bindings/document.lm2#L66043):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
   ```
 
-  **Implementation in header:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-1445) · [LMX adapter: document.lm2:67389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67389)
+  **Implementation in header:** [cute_tiled.h:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-1445) · [LMX adapter: document.lm2:66034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034)
 
-  Source: [cute_tiled.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-146) · [LMX adapter: document.lm2:67389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67389) · [cute_tiled.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-150) · [LMX adapter: document.lm2:67389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67389)
+  Source: [cute_tiled.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-146) · [LMX adapter: document.lm2:66034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034) · [cute_tiled.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-150) · [LMX adapter: document.lm2:66034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_30a34d217c53af01).
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L67426)
+- [`document\map\cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071)
 
   Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
-  **Call shape [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L67426):**
+  **Call shape [`cute_tiled_load_map_from_memory`](../../docs/core_catalog/bindings/document.lm2#L66071):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_in_bytes input_mem_ctx)
   ```
 
-  **Implementation in header:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3091) · [LMX adapter: document.lm2:67416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67416)
+  **Implementation in header:** [cute_tiled.h:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3091) · [LMX adapter: document.lm2:66061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061)
 
-  Source: [cute_tiled.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-152) · [LMX adapter: document.lm2:67416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67416) · [cute_tiled.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-155) · [LMX adapter: document.lm2:67416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67416)
+  Source: [cute_tiled.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-152) · [LMX adapter: document.lm2:66061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061) · [cute_tiled.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-155) · [LMX adapter: document.lm2:66061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_597aeaa91faaf2d4).
 
@@ -191,8 +191,8 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
   MoreSystemsTiledMap:
       return: int
       run:
-          []char: json := "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
-          @document\map\cute_tiled\cute_tiled_map_t: map := document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
+          json :[]char "{\"height\":1,\"width\":2,\"infinite\":false,\"orientation\":\"orthogonal\",\"tileheight\":16,\"tilewidth\":16,\"type\":\"map\",\"layers\":[{\"data\":[1,2],\"height\":1,\"width\":2,\"name\":\"ground\",\"opacity\":1,\"type\":\"tilelayer\",\"visible\":true,\"x\":0,\"y\":0}],\"tilesets\":[]}"
+          map :@document\map\cute_tiled\cute_tiled_map_t document\map\cute_tiled\cute_tiled_load_map_from_memory(@json[0] Standard\strlen(@json[0]) 0)
           Standard\assert(map != 0 && map\width = 2 && map\height = 1)
           Standard\assert(map\tilewidth = 16 && map\tileheight = 16)
           Standard\assert(map\layers != 0 && map\layers\data_count = 2)
@@ -206,25 +206,25 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tiled_map.lm3&lang=en&ref=main#line-1)
 
-- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L67473)
+- [`document\map\cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118)
 
   Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor.
 
-  **Call shape [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L67473):**
+  **Call shape [`cute_tiled_reverse_layers`](../../docs/core_catalog/bindings/document.lm2#L66118):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
   ```
 
-  **Implementation in header:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3067) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460)
+  **Implementation in header:** [cute_tiled.h:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3067) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
-  Source: [cute_tiled.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-157) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460) · [cute_tiled.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-160) · [LMX adapter: document.lm2:67460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67460)
+  Source: [cute_tiled.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-157) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105) · [cute_tiled.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-160) · [LMX adapter: document.lm2:66105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_62d9235ce830da8d).
 
   **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
 
-- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L67384)
+- [`document\map\cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029)
 
   Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Unsets all of the image flipping flags in the higher bit of /p `tile_data_gid`.
 
@@ -236,15 +236,15 @@ A Tiled map contains layers, objects and tilesets. Loading creates a map object;
 
   Expected result — `7`.
 
-  **Call shape [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L67384):**
+  **Call shape [`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/document.lm2#L66029):**
 
   ```lm2
   document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
   ```
 
-  **Implementation in header:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:67377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67377)
+  **Implementation in header:** [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:66022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022)
 
-  Source: [cute_tiled.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-314) · [LMX adapter: document.lm2:67377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67377) · [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:67377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67377)
+  Source: [cute_tiled.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-314) · [LMX adapter: document.lm2:66022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022) · [cute_tiled.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:66022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845).
 
@@ -259,13 +259,13 @@ Tile code `0x40000007` combines index 7 with a vertical flip flag. Looking up th
 TileNumber:
     return: int
     run:
-        int: encodedTile := 0x40000007
+        encodedTile :int 0x40000007
         return: document\map\cute_tiled\cute_tiled_unset_flags(encodedTile)
 ```
 
 Clearing the flags gives 7. Keep the original code to recover the flip when drawing.
 
-[`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L46) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L59)
+[`cute_tiled_unset_flags`](../../docs/core_catalog/bindings/help/bundles_extra_cute_tiled.md#method-capi_1ff8f679298e1845) · [Reference inputs](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L42) · [Call check](../../docs/core_catalog/bindings/bundles_extra_cute_tiled.help.lm2#L54)
 
 **Practical examples**
 

@@ -41,13 +41,13 @@ Methods can share a header. Each call owns its declared inputs and CODE locals. 
 <a id="dynamic-binding"></a>
 ## Lexical and dynamic binding
 
-Where does a missing argument get its value? Lexical lookup follows the declaration. The `context` modifier also permits lookup in the caller’s namespace. Every declaration specifies a type. Compare `context: int: x`, `context: T: x` after `lmx: T`, and `context: type(sample): x`.
+Where does a missing argument get its value? Lexical lookup follows the declaration. The `context` modifier also permits lookup in the caller’s namespace. Every declaration specifies a type. Compare `context: x :int`, `context: x :T` after `T :lmx`, and `context: x :type(sample)`.
 
 [Description and expected results (Russian)](../docs/spec/examples/dynamic_binding/README.md).
 
 - [001_typed_own.lm3](../docs/spec/examples/dynamic_binding/001_typed_own.lm3) — A typed `context` input receives a value while retaining its own place. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__001_typed_own.lm3).
 - [002_computed_formal.lm3](../docs/spec/examples/dynamic_binding/002_computed_formal.lm3) — `T` supplies the type of `x`. Its value can be explicit or supplied by the caller’s context. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__002_computed_formal.lm3).
-- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — The declaration `context: type(sample): x` in CODE creates a local variable. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
+- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — The declaration `context: x :type(sample)` in CODE creates a local variable. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
 - [004_external_place.lm3](../docs/spec/examples/dynamic_binding/004_external_place.lm3) — Direct dynamic writing to the caller’s place with `context` on both the receiving and source declarations. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__004_external_place.lm3).
 - [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Lexical binding, an existing initial value and explicit-argument priority. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
 - [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Expected error: a caller’s local does not fill an ordinary input without `context`. [Copy](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
@@ -169,7 +169,7 @@ A condition selects one branch. A slice selects part of an array. When a conditi
 <a id="lmx-expression-revision"></a>
 ## Group boundaries and operator forms
 
-Which fields make up one argument? Compare a written group with a reference to it and then with a call that returns the reference. [One template](LMX_semantics.en.md#operand-receiver) with `operatorPriority` allows one operand on either side.
+Which fields make up one argument? Compare a written group with a reference to it and then with a call that returns the reference. [Registered forms](LMX_semantics.en.md#operand-receiver) specify one operand side for unary use and two for binary use. Unary forms adjoin their operand; binary forms are separated by spaces.
 
 [Description and expected results (Russian)](../docs/spec/examples/lmx_expression_revision/README.md).
 

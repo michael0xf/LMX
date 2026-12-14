@@ -1,10 +1,10 @@
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []int: out := []
-        sys\resize(out, length(items))
+        throws: copy(@(sys.resize\throws))
+        out :[]int []
+        sys.resize(out, length(items))
         int:
             total := 0
             i := 0

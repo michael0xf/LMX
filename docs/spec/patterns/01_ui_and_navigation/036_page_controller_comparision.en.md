@@ -14,7 +14,7 @@ Page logic after request decoding is shown. The example does not implement a tem
 
 ```lmx
 OrderPage:
-    int: quantity
+    quantity :int
     return: int
     handle:
         if: quantity < 1

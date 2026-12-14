@@ -8,18 +8,18 @@ PffftNative:
             return: c.PFFFT_REAL
     ---
     RealTransformCallSignature :: RealTransformCall
-    @RealTransformCallSignature: realTransform := RealTransformCall\run
+    realTransform :@RealTransformCallSignature @(RealTransformCall\run)
     ForwardCall:
         return: math\transform\pffft\pffft_direction_t
         run:
             return: c.PFFFT_FORWARD
     ---
     ForwardCallSignature :: ForwardCall
-    @ForwardCallSignature: forward := ForwardCall\run
+    forward :@ForwardCallSignature @(ForwardCall\run)
     BackwardCall:
         return: math\transform\pffft\pffft_direction_t
         run:
             return: c.PFFFT_BACKWARD
     ---
     BackwardCallSignature :: BackwardCall
-    @BackwardCallSignature: backward := BackwardCall\run
+    backward :@BackwardCallSignature @(BackwardCall\run)

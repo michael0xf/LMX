@@ -18,9 +18,10 @@ import sys
 from call_syntax import format_actuals
 from library_help_types import companion_header, observation_type
 from native_type_table import load_table
+from lmx_declarations import single, single_from_old
 
 MAX_HELP_BYTES = 48 * 1024
-REVISION = '2026-12-06'
+REVISION = '2026-12-14'
 LANGUAGE_TAG = re.compile(r'[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*')
 BRIEF_TEXT_FIELDS = (('title', 'title'), ('summary', 'brief'), ('operation', 'operation'))
 
@@ -114,6 +115,9 @@ def lines_text(lines):
             result.extend(items)
             continue
         indent, typ = key
+        if len(items) == 1:
+            result.append(indent + single_from_old(typ, items[0]))
+            continue
         if any(' := ' in item for item in items[:-1]):
             result.append(indent + typ + ':')
             result.extend(indent + '    ' + item for item in items)
@@ -123,7 +127,7 @@ def lines_text(lines):
 
 
 def text_field(lines, level, name, value):
-    lines.append('    ' * level + '[]char: ' + name + ' := ' + quote(value))
+    lines.append('    ' * level + single(name, '[]char', quote(value)))
 
 
 def relative(project_path):
@@ -208,7 +212,7 @@ def source_section(topic, implementations=None):
     for index, evidence in enumerate(topic['evidence']):
         lines.append(f'        local{index:03}:')
         text_field(lines, 3, 'file', relative(evidence['path']))
-        lines.append(f'            int: line := {evidence["line"]}')
+        lines.append(f'            line :int {evidence["line"]}')
         text_field(lines, 3, 'role', 'Source of this example and its expected behavior; not the LMX test entry.')
         text_field(lines, 3, 'note', evidence['note'])
         text_field(lines, 3, 'sha256', evidence['sha256'])
@@ -221,7 +225,7 @@ def source_section(topic, implementations=None):
         for index, location in enumerate(implementations):
             lines.append(f'        nativeImplementation{index:03}:')
             text_field(lines, 3, 'file', relative(location['path']))
-            lines.append(f'            int: line := {location["line"]}')
+            lines.append(f'            line :int {location["line"]}')
             text_field(lines, 3, 'kind', location['implementation_kind'])
             text_field(lines, 3, 'symbol', location['symbol'])
             text_field(lines, 3, 'sha256', location['sha256'])
@@ -232,7 +236,7 @@ def source_section(topic, implementations=None):
             for body_index, proof in enumerate(macro_bodies(location)):
                 lines.append(f'            macroBody{body_index:03}:')
                 text_field(lines, 4, 'file', relative(proof['path']))
-                lines.append(f'                int: line := {proof["line"]}')
+                lines.append(f'                line :int {proof["line"]}')
                 text_field(lines, 4, 'sha256', proof['sha256'])
                 for language in ('en', 'ru'):
                     text_field(lines, 4, 'viewer' + language.title(), source_viewer_url(
@@ -269,7 +273,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
     cases = native_cases(topic, formals)
     fixture_expected = topic.get('fixture_expected')
     available = selected.get('available', True)
-    lines = [root + ':', '    int: formatVersion := 2']
+    lines = [root + ':', '    formatVersion :int 2']
     for name, value in [('language', language), ('component', component), ('revision', REVISION),
                         ('adapterFile', relative(selected['binding_source']['path'])),
                         ('typeSettings', '../types/type_table.lmx'),
@@ -330,7 +334,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
         if observer_entries:
             lines += ['    ---', '    Contracts:']
             for item in observer_entries:
-                signature = '; '.join(typ + ': ' + ' '.join(names) for typ, names in grouped_fields(fields))
+                signature = '; '.join(single_from_old(typ, names[0]) if len(names) == 1 else typ + ': ' + ' '.join(names) for typ, names in grouped_fields(fields))
                 if signature:
                     signature += '; '
                 lines.append(f'        Observe{item["token"]} :: (' + signature + f'return: {item["result_type"]})')
@@ -422,8 +426,8 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
 
 def index_source(topics, language='en'):
     lines = ['# LMX library help index; load topic source as ordinary graph data.',
-             'C99LibraryHelpIndex:', '    int: formatVersion := 1', '    []char: language := ' + quote(language),
-             f'    int: libraries := {len(topics)}', '    Entries:']
+             'C99LibraryHelpIndex:', '    formatVersion :int 1', '    language :[]char ' + quote(language),
+             f'    libraries :int {len(topics)}', '    Entries:']
     for index, topic in enumerate(topics):
         lines.append(f'        item{index:03}:')
         text_field(lines, 3, 'component', topic['component'])

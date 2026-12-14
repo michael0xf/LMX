@@ -14,19 +14,18 @@ Fixed window допускает всплеск на границе соседн�
 
 ```lmx
 ThrottleMessage:
-    int:
-        now
-        window := -1
-        count := 0
+    now :int
+    window :int -1
+    count :int 0
     return: int
     allow:
-        int: current := now / 10
-        if: current != up.int\window
-            up.int\window := current
-            up.int\count := 0
-        if: up.int\count >= 2
+        current :int (now / 10)
+        if: current != \window
+            \window := current
+            \count := 0
+        if: \count >= 2
             return: 0
-        up.int\count += 1
+        \count += 1
         return: 1
 ```
 
@@ -74,7 +73,7 @@ sealed class Throttle {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 197 | 15 |
+| LMX | 161 | 14 |
 | Go | 177 | 7 |
 | C# | 170 | 9 |
 

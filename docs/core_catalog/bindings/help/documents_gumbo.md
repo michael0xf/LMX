@@ -9,8 +9,8 @@ Two text slices occupy different addresses. Each holds the three bytes `abc`. Se
 
 ```lm2
 SameText:
-    const: @document\markup\gumbo\GumboStringPiece: first
-    const: @document\markup\gumbo\GumboStringPiece: second
+    const: first :@document\markup\gumbo\GumboStringPiece
+    const: second :@document\markup\gumbo\GumboStringPiece
     return: native_bool
     run:
         return: document\markup\gumbo\gumbo_string_equals(first second)
@@ -69,7 +69,7 @@ void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output 
 
 Supply an HTML file. Example license — Apache-2.0.
 
-**Call shape [`gumbo_destroy_output`](../document.lm2#L69390):**
+**Call shape [`gumbo_destroy_output`](../document.lm2#L67970):**
 
 ```lm2
 document\markup\gumbo\gumbo_destroy_output(input_options input_output)
@@ -77,9 +77,9 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 
 **C implementation:** [parser.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4177)
 
-Source: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-664) · [LMX adapter: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69382) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69382) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-91)
+Source: [gumbo.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-664) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962) · [gumbo.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962) · [get_title.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-91)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:665 (gumbo: gumbo_destroy_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:69382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69382)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:665 (gumbo: gumbo_destroy_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:67962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962)
 
 
 <a id="method-capi_ae6679635bb5e163"></a>
@@ -102,7 +102,7 @@ GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * 
 
 **Native result:** `GumboAttribute *`.
 
-**Call shape [`gumbo_get_attribute`](../document.lm2#L69404):**
+**Call shape [`gumbo_get_attribute`](../document.lm2#L67984):**
 
 ```lm2
 document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
@@ -110,9 +110,9 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 
 **C implementation:** [attribute.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=en#line-28)
 
-Source: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-280) · [LMX adapter: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69395) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69395)
+Source: [gumbo.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-280) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975) · [gumbo.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:285 (gumbo: gumbo_get_attribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:69395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69395)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:285 (gumbo: gumbo_get_attribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:67975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975)
 
 
 <a id="method-capi_dd70a688154d68a9"></a>
@@ -134,7 +134,7 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 
 **Native result:** `const char *`.
 
-**Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L69450):**
+**Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L68030):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
@@ -149,9 +149,9 @@ Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org
 
 **C implementation:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 
-Source: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-186) · [LMX adapter: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69440) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69440)
+Source: [gumbo.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-186) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020) · [gumbo.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:198 (gumbo: gumbo_normalize_svg_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:69440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69440)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:198 (gumbo: gumbo_normalize_svg_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:68020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020)
 
 
 <a id="method-capi_0e1e4b31c44256f7"></a>
@@ -173,7 +173,7 @@ const char * gumbo_normalized_tagname ( GumboTag tag )
 
 **Native result:** `const char *`.
 
-**Call shape [`gumbo_normalized_tagname`](../document.lm2#L69300):**
+**Call shape [`gumbo_normalized_tagname`](../document.lm2#L67892):**
 
 ```lm2
 document\markup\gumbo\gumbo_normalized_tagname(input_tag)
@@ -181,9 +181,9 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 
 **C implementation:** [tag.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-35)
 
-Source: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-167) · [LMX adapter: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69293) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69293)
+Source: [gumbo.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-167) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885) · [gumbo.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:172 (gumbo: gumbo_normalized_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:69293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69293)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:172 (gumbo: gumbo_normalized_tagname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:67885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885)
 
 
 <a id="method-capi_c9ebbb232ddc24bc"></a>
@@ -205,7 +205,7 @@ GumboOutput * gumbo_parse ( const char * buffer )
 
 **Native result:** `GumboOutput *`.
 
-**Call shape [`gumbo_parse`](../document.lm2#L69324):**
+**Call shape [`gumbo_parse`](../document.lm2#L67904):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
@@ -220,9 +220,9 @@ This doesn't support buffers longer than 4 gigabytes.
 
 **C implementation:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
-Source: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-648) · [LMX adapter: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69317) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69317)
+Source: [gumbo.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-648) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897) · [gumbo.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:655 (gumbo: gumbo_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:69317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69317)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:655 (gumbo: gumbo_parse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:67897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897)
 
 <a id="scenario-more_data_gumbo_html"></a>
 **Read an attribute from a repaired HTML tree**
@@ -237,14 +237,14 @@ include: "../bindings/extensions/documents_gumbo.lm2"
 GumboHtml:
     return: int
     run:
-        @document\markup\gumbo\GumboOutput: output := document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
+        output :@document\markup\gumbo\GumboOutput document\markup\gumbo_parse("<p id='notice'>A&amp;B</p>")
         Standard\assert(output != 0 && output\root\v\element\tag = GumboNative\GUMBO_TAG_HTML())
         @GumboNative\Node:
-            body := (cast: (@GumboNative\Node) output\root\v\element\children\data[1])
-            paragraph := (cast: (@GumboNative\Node) body\v\element\children\data[0])
-            text := (cast: (@GumboNative\Node) paragraph\v\element\children\data[0])
+            body := (cast: (@(GumboNative\Node)) output\root\v\element\children\data[1])
+            paragraph := (cast: (@(GumboNative\Node)) body\v\element\children\data[0])
+            text := (cast: (@(GumboNative\Node)) paragraph\v\element\children\data[0])
         Standard\assert(body\v\element\tag = GumboNative\GUMBO_TAG_BODY() && paragraph\v\element\tag = GumboNative\GUMBO_TAG_P())
-        @document\markup\gumbo\GumboAttribute: id := document\markup\gumbo_get_attribute(@paragraph\v\element\attributes, "id")
+        id :@document\markup\gumbo\GumboAttribute document\markup\gumbo_get_attribute(@(paragraph\v\element\attributes), "id")
         Standard\assert(id != 0 && Standard\strcmp(id\value, "notice") = 0)
         Standard\assert(text\type = GumboNative\GUMBO_NODE_TEXT() && Standard\strcmp(text\v\text\text, "A&B") = 0)
         document\markup\gumbo_destroy_output(GumboNative\defaultOptions(), output)
@@ -297,7 +297,7 @@ GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const ch
 
 Supply an HTML file. Example license — Apache-2.0.
 
-**Call shape [`gumbo_parse_with_options`](../document.lm2#L69377):**
+**Call shape [`gumbo_parse_with_options`](../document.lm2#L67957):**
 
 ```lm2
 document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_buffer_length)
@@ -305,9 +305,9 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 
 **C implementation:** [parser.c:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4071)
 
-Source: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-657) · [LMX adapter: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69366) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69366) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-87)
+Source: [gumbo.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-657) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946) · [gumbo.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946) · [get_title.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fgumbo%2Fexamples%2Fget_title.c&lang=en#line-87)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:661 (gumbo: gumbo_parse_with_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:69366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69366)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:661 (gumbo: gumbo_parse_with_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:67946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946)
 
 
 <a id="method-capi_cafcbfab56552dae"></a>
@@ -330,7 +330,7 @@ bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiec
 
 **Native result:** `bool`.
 
-**Call shape [`gumbo_string_equals`](../document.lm2#L69429):**
+**Call shape [`gumbo_string_equals`](../document.lm2#L68009):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
@@ -338,9 +338,9 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 
 **C implementation:** [string_piece.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-30)
 
-Source: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-99) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422)
+Source: [gumbo.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-99) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002) · [gumbo.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:103 (gumbo: gumbo_string_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:103 (gumbo: gumbo_string_equals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
 
 
 <a id="method-capi_b28737df7f011191"></a>
@@ -363,7 +363,7 @@ bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const Gum
 
 **Native result:** `bool`.
 
-**Call shape [`gumbo_string_equals_ignore_case`](../document.lm2#L69436):**
+**Call shape [`gumbo_string_equals_ignore_case`](../document.lm2#L68016):**
 
 ```lm2
 document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
@@ -371,9 +371,9 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 
 **C implementation:** [string_piece.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=en#line-36)
 
-Source: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-106) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422)
+Source: [gumbo.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-106) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002) · [gumbo.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:110 (gumbo: gumbo_string_equals_ignore_case)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:69422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69422)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:110 (gumbo: gumbo_string_equals_ignore_case)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:68002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
 
 
 <a id="method-capi_1e16ec3fea535930"></a>
@@ -395,7 +395,7 @@ GumboTag gumbo_tag_enum ( const char * tagname )
 
 **Native result:** `GumboTag`.
 
-**Call shape [`gumbo_tag_enum`](../document.lm2#L69335):**
+**Call shape [`gumbo_tag_enum`](../document.lm2#L67915):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_enum(input_tagname)
@@ -408,7 +408,7 @@ Collect the inputs of `gumbo_tag_enum` in one method description.
 
 ```lm2
 ReadGumboTagEnum:
-    const: @char: tagname
+    const: tagname :@char
     return: document\markup\gumbo\GumboTag
     run:
         return: document\markup\gumbo\gumbo_tag_enum(tagname)
@@ -418,9 +418,9 @@ Calling `run` yields a `GumboTag` value that another method of the same input ty
 
 **C implementation:** [tag.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-93)
 
-Source: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-200) · [LMX adapter: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69328) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69328)
+Source: [gumbo.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-200) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908) · [gumbo.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:204 (gumbo: gumbo_tag_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:69328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69328)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:204 (gumbo: gumbo_tag_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:67908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908)
 
 
 <a id="method-capi_7888b70b8f37675f"></a>
@@ -440,7 +440,7 @@ void gumbo_tag_from_original_text ( GumboStringPiece * text )
 
 **Native result:** `void`.
 
-**Call shape [`gumbo_tag_from_original_text`](../document.lm2#L69417):**
+**Call shape [`gumbo_tag_from_original_text`](../document.lm2#L67997):**
 
 ```lm2
 document\markup\gumbo\gumbo_tag_from_original_text(input_text)
@@ -448,9 +448,9 @@ document\markup\gumbo\gumbo_tag_from_original_text(input_text)
 
 **C implementation:** [tag.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-40)
 
-Source: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-174) · [LMX adapter: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69409) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69409)
+Source: [gumbo.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-174) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989) · [gumbo.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:184 (gumbo: gumbo_tag_from_original_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:69409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69409)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:184 (gumbo: gumbo_tag_from_original_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:67989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989)
 
 
 <a id="method-capi_b63b50c074d02711"></a>
@@ -471,7 +471,7 @@ GumboTag gumbo_tagn_enum ( const char * tagname , unsigned int length )
 
 **Native result:** `GumboTag`.
 
-**Call shape [`gumbo_tagn_enum`](../document.lm2#L69347):**
+**Call shape [`gumbo_tagn_enum`](../document.lm2#L67927):**
 
 ```lm2
 document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
@@ -479,9 +479,9 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 
 **C implementation:** [tag.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=en#line-80)
 
-Source: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:69340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69340)
+Source: [gumbo.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:67920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67920)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:205 (gumbo: gumbo_tagn_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:69340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69340)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:205 (gumbo: gumbo_tagn_enum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:67920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67920)
 
 
 <a id="method-capi_2671948aec07e0bd"></a>
@@ -504,7 +504,7 @@ int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 
 **Native result:** `int`.
 
-**Call shape [`gumbo_vector_index_of`](../document.lm2#L69361):**
+**Call shape [`gumbo_vector_index_of`](../document.lm2#L67941):**
 
 ```lm2
 document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
@@ -512,6 +512,6 @@ document\markup\gumbo\gumbo_vector_index_of(input_vector input_element)
 
 **C implementation:** [vector.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=en#line-85)
 
-Source: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-138) · [LMX adapter: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69352) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69352)
+Source: [gumbo.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-138) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932) · [gumbo.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:142 (gumbo: gumbo_vector_index_of)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:69352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69352)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:142 (gumbo: gumbo_vector_index_of)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:67932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932)

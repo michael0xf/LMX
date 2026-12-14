@@ -1,11 +1,11 @@
 MobileBffMessage:
-    @: backend
+    backend :@
     return: int
     show:
         return: backend\price()
 
 WebBffMessage:
-    @: backend
+    backend :@
     return: int
     checkout:
         return: backend\price() + backend\shipping()

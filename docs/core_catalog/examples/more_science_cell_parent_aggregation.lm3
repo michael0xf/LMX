@@ -5,7 +5,7 @@ CellParentAggregation:
     return: int
     run:
         geo\h3\H3Index: cell parent
-        [17]char: text
+        text :[17]char
         Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
         Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
         Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())

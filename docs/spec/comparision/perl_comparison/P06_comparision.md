@@ -48,8 +48,8 @@ items и labels — две последовательности одинаков
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 525 | 716 | 21 |
-| LMX функциональный | 130 | 178 | 7 |
+| LMX процедурный | 529 | 719 | 21 |
+| LMX функциональный | 132 | 180 | 7 |
 | Perl | <span style="color:#176233"><u>122</u></span> | 147 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -58,15 +58,15 @@ items и labels — две последовательности одинаков
 
 ```lmx
 SelectFields:
-    @: items
-    []int: positions
+    items :@
+    positions :[]int
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws))
         @:
             info := FxSeqInfo\get(items)
-            out := FxSeqAllocate\make(info\lmx\arrayType, length(positions))
-        int: i := 0
+            out := FxSeqAllocate\make(info\arrayType, length(positions))
+        i :int 0
         while: i < length(positions)
             FxSeqStore\write(out, i, FxSeqRead\read(items, positions[i]))
             i += 1
@@ -74,28 +74,28 @@ SelectFields:
 
 Example:
     @: items labels
-    []int: positions
+    positions :[]int
     return: @
     run:
-        throws: copy(@SelectFields\run\throws)
+        throws: copy(@(SelectFields\run\throws))
         return: (SelectFields\run(items positions); SelectFields\run(labels positions))
 ```
 
-[Полный исходник](source/lmx/procedural/P06.lm3). 525 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P06.lm3). 529 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
     @: items labels
-    []int: positions
+    positions :[]int
     return: @
     run:
-        throws: copy(@select\throws)
+        throws: copy(@(select\throws))
         return: (select(items positions); select(labels positions))
 ```
 
-[Полный исходник](source/lmx/P06.lm3). 130 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P06.lm3). 132 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

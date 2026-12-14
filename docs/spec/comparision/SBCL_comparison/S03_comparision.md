@@ -91,7 +91,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 219 | 437 | 18 |
-| LMX — функциональный | 313 | 487 | 19 |
+| LMX — функциональный | 315 | 489 | 19 |
 | Common Lisp / SBCL | 239 | 348 | 7 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -100,8 +100,8 @@
 
 ```lmx
 Example:
-    int: initial
-    []int: costs
+    initial :int
+    costs :[]int
     return: @
     run:
         int:
@@ -125,28 +125,28 @@ Example:
 
 ```lmx
 Payment:
-    @: state
-    int: cost
+    state :@
+    cost :int
     return: @
     accept:
         int:
-            remaining := \state[0]
-            accepted := \state[1]
-            rejected := \state[2]
+            remaining := state[0]@
+            accepted := state[1]@
+            rejected := state[2]@
         if: cost <= remaining
             return: (remaining - cost; accepted + 1; rejected)
         return: (remaining; accepted; rejected + 1)
 
 Example:
-    int: initial
-    []int: costs
+    initial :int
+    costs :[]int
     return: @
     run:
-        throws: copy(@foldl\throws)
+        throws: copy(@(foldl\throws))
         return: (foldl costs (initial; 0; 0) Payment\accept)
 ```
 
-[Полный исходник](source/lmx/S03.lm3). 313 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S03.lm3). 315 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

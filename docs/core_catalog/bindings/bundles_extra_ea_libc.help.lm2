@@ -1,59 +1,54 @@
 C99Help_bundles_extra_ea_libc:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "bundles_extra:ea_libc"
-        revision := "2026-12-06"
-        adapterFile := "math.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/bundles_extra_ea_libc.lmx"
-        methodGuide := "help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:ea_libc"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "math.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_ea_libc.lmx"
+    methodGuide :[]char "help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84"
     Brief:
-        []char:
-            title := "EA libc collection namespace"
-            summary := "Portable libc-style helpers behind the lmx_ea_ namespace, avoiding collisions with host libc exports. Each allocation, stream and formatting helper retains its specific ownership contract."
-            operation := "Compute the absolute value of -17."
-            nativeSymbol := "lmx_ea_abs"
-            cDeclaration := "int lmx_ea_abs ( int value )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "snapshot 6f23cc0848d1"
-            license := "MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND TCL"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "EA libc collection namespace"
+        summary :[]char "Portable libc-style helpers behind the lmx_ea_ namespace, avoiding collisions with host libc exports. Each allocation, stream and formatting helper retains its specific ownership contract."
+        operation :[]char "Compute the absolute value of -17."
+        nativeSymbol :[]char "lmx_ea_abs"
+        cDeclaration :[]char "int lmx_ea_abs ( int value )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "snapshot 6f23cc0848d1"
+        license :[]char "MIT AND BSD-2-Clause AND BSD-3-Clause AND ISC AND TCL"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "EA libc — стандартные C-операции"
-                summary := "Переносимые libc-подобные операции в пространстве имён lmx_ea_, без конфликтов с libc системы. Операции памяти, потоков и форматирования сохраняют собственные правила владения."
-                operation := "Вычисление абсолютного значения -17."
+            title :[]char "EA libc — стандартные C-операции"
+            summary :[]char "Переносимые libc-подобные операции в пространстве имён lmx_ea_, без конфликтов с libc системы. Операции памяти, потоков и форматирования сохраняют собственные правила владения."
+            operation :[]char "Вычисление абсолютного значения -17."
     ---
     Requirements:
-        []char: load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
     ---
     Fixture:
-        []char:
-            entry := "capi_611d815c6d5a9e84"
-            adapter := "math\\lmx_ea_abs"
-            call := "math\\lmx_ea_abs"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_611d815c6d5a9e84"
+        adapter :[]char "math\\lmx_ea_abs"
+        call :[]char "math\\lmx_ea_abs"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
-            int: value := -17
+            value :int -17
             return: int
             run:
                 return: math\lmx_ea_abs(value)
     ---
     Tests:
-        []char:
-            file := "bundles_extra_ea_libc.help.lm2"
-            entry := "C99Help_bundles_extra_ea_libc\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_bundles_extra_ea_libc\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Compute the absolute value of -17."
+        file :[]char "bundles_extra_ea_libc.help.lm2"
+        entry :[]char "C99Help_bundles_extra_ea_libc\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_ea_libc\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compute the absolute value of -17."
         behavior:
             return: int
             check:
@@ -66,27 +61,23 @@ C99Help_bundles_extra_ea_libc:
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/extensions/bundles_extra/tests/ea_libc.c"
-            int: line := 41
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream-adaptation test asserts lmx_ea_abs(-17)==17."
-                sha256 := "d0dcd6d94006c572a4918dfcfe00e5f97b4fb03cca5dcaf1ff7df0007649d203"
+            file :[]char "../../../third_party/lmx_c99_compact/extensions/bundles_extra/tests/ea_libc.c"
+            line :int 41
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream-adaptation test asserts lmx_ea_abs(-17)==17."
+            sha256 :[]char "d0dcd6d94006c572a4918dfcfe00e5f97b4fb03cca5dcaf1ff7df0007649d203"
         upstream000:
-            []char:
-                url := "https://github.com/embeddedartistry/libc/tree/6f23cc0848d10d93b35c4ecafeff4d10f0b81795"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/embeddedartistry/libc/tree/6f23cc0848d10d93b35c4ecafeff4d10f0b81795"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://codeload.github.com/embeddedartistry/libc/tar.gz/6f23cc0848d10d93b35c4ecafeff4d10f0b81795"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/embeddedartistry/libc/tar.gz/6f23cc0848d10d93b35c4ecafeff4d10f0b81795"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/ea_libc/src/stdlib/abs.c"
-            int: line := 32
-            []char:
-                kind := "c_source"
-                symbol := "abs"
-                sha256 := "47556bf90c0f5e24bc58f15284b66a1049faad7792a448a53f6c09fd5afc9bbb"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/ea_libc/src/stdlib/abs.c"
+            line :int 32
+            kind :[]char "c_source"
+            symbol :[]char "abs"
+            sha256 :[]char "47556bf90c0f5e24bc58f15284b66a1049faad7792a448a53f6c09fd5afc9bbb"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=en#line-32"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fabs.c&lang=ru#line-32"

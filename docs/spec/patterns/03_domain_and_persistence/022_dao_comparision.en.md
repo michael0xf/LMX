@@ -14,21 +14,21 @@ Interface checking does not guarantee the correctness of SQL or transactions. Ad
 
 ```lmx
 DbDao:
-    @: db
-    int: id
+    db :@
+    id :int
     return: int
     readBalance:
         return: db\scalar("SELECT cents FROM account WHERE id = ?" id)
 
 FixedDao:
-    int: id
+    id :int
     return: int
     readBalance:
         return: 25
 
 Service:
-    @: dao
-    int: id
+    dao :@
+    id :int
     return: int
     read:
         return: dao\readBalance(id)

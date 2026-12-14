@@ -5,7 +5,7 @@ Policy:
         return: income - expense >= 30
 
 Presenter:
-    int: decision
+    decision :int
     return: int
     render:
         if: decision != 0
@@ -14,9 +14,9 @@ Presenter:
 
 UseCase:
     int: income expense
-    @: output
+    output :@
     return: int
     execute:
         return: output(decision := Policy\eligible(income expense))
     demo:
-        return: execute(100, 60, @Presenter\render)
+        return: execute(100, 60, @(Presenter\render))

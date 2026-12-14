@@ -138,9 +138,10 @@ class Server:
                 self.version = params["protocolVersion"] if params["protocolVersion"] in VERSIONS else VERSIONS[0]
                 self.state = "initializing"
                 self.respond(request_id, result={"protocolVersion": self.version, "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "astra-mcp-stdlib", "version": "1.0.0"},
-                    "instructions": "Optional transport for existing Lingvamyxa (LMX) development checks. "
-                                    "No independent parser or language-reference role; backend gates still apply."})
+                    "serverInfo": {"name": "astra-mcp-stdlib", "version": "1.1.0"},
+                    "instructions": "Current LMX document rules and restored JS syntax checks. "
+                                    "Unsupported syntax is reported separately; parsing is not semantic admission. "
+                                    "Other backend gates remain unchanged."})
                 return
             if self.state != "ready":
                 raise RpcError(-32002, "Complete initialize and notifications/initialized before using tools")

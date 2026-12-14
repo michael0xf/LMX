@@ -37,57 +37,55 @@ As in Python, each step selects the nearest reachable unsettled vertex and updat
 
 ```lmx
 DijkstraState:
-    @:
-        graph := 0
-        distance := 0
-        settled := 0
-    int:
-        n := 0
-        best := -1
+    graph :@ 0
+    distance :@ 0
+    settled :@ 0
+    n :int 0
+    best :int -1
 
 Dijkstra:
-    @: graph
-    int: start
-    @: traverse
+    graph :@
+    start :int
+    traverse :@
     return: @
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        @: state := (merge(@DijkstraState, ()))
-        state\@\graph := graph
-        state\int\n := length(graph)
-        state\@\distance := AlgorithmArray\make([]bigint, state\int\n, (-1 record))
-        state\@\settled := AlgorithmArray\make([]int, state\int\n, (0 record))
-        if: state\int\n = 0
-            return: state\@\distance
-        state\@\distance[start] := 0
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxApply\apply\throws)) ReceiverIndex
+        state :@ (merge(@DijkstraState, ()))
+        state\graph := graph
+        state\n := length(graph)
+        state\distance := AlgorithmArray\make([]bigint, state\n, (record(-1)))
+        state\settled := AlgorithmArray\make([]int, state\n, (record(0)))
+        if: state\n = 0
+            return: state\distance
+        state\distance[start] := 0
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\@\distance
+        return: state\distance
 
 DijkstraPick:
-    @: state
+    state :@
     int: chosen vertex
     return: int
     run:
         throws: ReceiverIndex
-        if: state\@\settled[vertex] = 0 && state\@\distance[vertex] >= 0
+        if: state\settled[vertex] = 0 && state\distance[vertex] >= 0
             if: chosen = -1
                 return: vertex
-            if: state\@\distance[vertex] < state\@\distance[chosen]
+            if: state\distance[vertex] < state\distance[chosen]
                 return: vertex
         ---
         return: chosen
 
 DijkstraRelax:
-    @: state
-    int: ignored
-    @: edge
+    state :@
+    ignored :int
+    edge :@
     return: int
     run:
         throws: ReceiverIndex
-        int: vertex := edge[0]
-        bigint: candidate := state\@\distance[state\int\best] + edge[1]
-        if: state\@\distance[vertex] = -1 || candidate < state\@\distance[vertex]
-            state\@\distance[vertex] := candidate
+        vertex :int edge[0]
+        candidate :bigint (state\distance[state\best] + edge[1])
+        if: state\distance[vertex] = -1 || candidate < state\distance[vertex]
+            state\distance[vertex] := candidate
         return: 0
 ```
 
@@ -97,18 +95,18 @@ DijkstraRelax:
 
 ```lmx
 DijkstraProcedural:
-    @: graph
-    int: start
+    graph :@
+    start :int
     return: @
     run:
-        throws: copy(@AlgorithmArray\make\throws) ReceiverIndex
-        int: n := length(graph)
-        @: distance := AlgorithmArray\make([]bigint, n, (-1 record))
+        throws: copy(@(AlgorithmArray\make\throws)) ReceiverIndex
+        n :int length(graph)
+        distance :@ AlgorithmArray\make([]bigint, n, (record(-1)))
         if: n = 0
             return: distance
-        @: settled := AlgorithmArray\make([]int, n, (0 record))
+        settled :@ AlgorithmArray\make([]int, n, (record(0)))
         distance[start] := 0
-        int: step := 0
+        step :int 0
         while: step < n
             int: best := -1, vertex := 0
             while: vertex < n
@@ -122,12 +120,12 @@ DijkstraProcedural:
             if: best = -1
                 return: distance
             settled[best] := 1
-            @: row := graph[best]
-            int: i := 0
+            row :@ graph[best]
+            i :int 0
             while: i < length(row)
-                @: edge := row[i]
-                int: neighbor := edge[0]
-                bigint: candidate := distance[best] + edge[1]
+                edge :@ row[i]
+                neighbor :int edge[0]
+                candidate :bigint (distance[best] + edge[1])
                 if: distance[neighbor] = -1 || candidate < distance[neighbor]
                     distance[neighbor] := candidate
                 i += 1
@@ -141,23 +139,23 @@ DijkstraProcedural:
 
 ```lmx
 DijkstraStep:
-    @: state
+    state :@
     return: int
     next:
-        throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex Stop
-        state\int\best := \foldl(range(0 state\int\n), (-1 record), partial(@DijkstraPick\run, (state)))
+        throws: copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex Stop
+        state\int\best := (foldl(range(0 state\int\n), (record(-1)), partial(@(DijkstraPick\run), (state))))@
         if: state\int\best = -1
             throw: Stop()
         state\@\settled[state\int\best] := 1
-        foldl(state\@\graph[state\int\best], (0 record), partial(@DijkstraRelax\run, (state)))
+        foldl(state\@\graph[state\int\best], (record(0)), partial(@(DijkstraRelax\run), (state)))
         return: state\int\best
 
 DijkstraFunctional:
-    @: state
+    state :@
     return: int
     run:
-        throws: copy(@collect\throws) copy(@partial\throws)
-        collect(partial(@DijkstraStep\next, (state)))
+        throws: copy(@(collect\throws)) copy(@(partial\throws))
+        collect(partial(@(DijkstraStep\next), (state)))
         return: 0
 ```
 
@@ -236,8 +234,8 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 909 | 46 |
-| LMX — functional | 1737 | 77 |
+| LMX — procedural | 901 | 46 |
+| LMX — functional | 1687 | 75 |
 | Python | <span style="color:#176233"><u>443</u></span> | 20 |
 | C++ | 753 | 25 |
 

@@ -11,7 +11,7 @@ Check for Zstandard 1.6.0 or later. The version number combines the major part t
 HasZstd16:
     return: int
     run:
-        uint: version := archive\zstd\versionNumber()
+        version :uint archive\zstd\versionNumber()
         return: version >= 10600
 ```
 
@@ -62,9 +62,9 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 **C implementation:** [zstd.c:53853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53853)
 
-Source: [zdict.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474) · [LMX description: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-57)
+Source: [zdict.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:474 (zstd: ZDICT_addEntropyTablesFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474) · [LMX description: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-57)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:474 (zstd: ZDICT_addEntropyTablesFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474)
 
 
 <a id="method-capi_b18c051e098d0327"></a>
@@ -93,7 +93,7 @@ ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t max
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L16014):**
+**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L15523):**
 
 ```lm2
 archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -127,9 +127,9 @@ since that is the cheapest to reference.
 
 **C implementation:** [zstd.c:53586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53586)
 
-Source: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-227) · [LMX adapter: archive.lm2:15990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15990) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15990)
+Source: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-227) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:262 (zstd: ZDICT_finalizeDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15990)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:262 (zstd: ZDICT_finalizeDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499)
 
 
 <a id="method-capi_6db03808d7ca41c3"></a>
@@ -152,7 +152,7 @@ ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t d
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L14483):**
+**Call shape [`ZDICT_getDictHeaderSize`](../archive.lm2#L13992):**
 
 ```lm2
 archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
@@ -164,19 +164,19 @@ archive\zstd\ZDICT_getDictHeaderSize(input_dictBuffer input_dictSize)
 A Zstandard dictionary stores a header before its content. Compute the length of the data after that header.
 
 ```lm2
-size_t: headerBytes := archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
-uint: failed := archive\zstd\ZDICT_isError(headerBytes)
+headerBytes :size_t archive\zstd\ZDICT_getDictHeaderSize(dictionary dictionaryBytes)
+failed :uint archive\zstd\ZDICT_isError(headerBytes)
 if: failed = 0
-    size_t: contentBytes := dictionaryBytes - headerBytes
+    contentBytes :size_t (dictionaryBytes - headerBytes)
 ```
 
 Subtract the header length only after checking the result. For example, a 4,096-byte dictionary with a 128-byte header has 3,968 bytes left.
 
 **C implementation:** [zstd.c:52833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52833)
 
-Source: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:14475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14475)
+Source: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:13984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13984)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:270 (zstd: ZDICT_getDictHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:14475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14475)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:270 (zstd: ZDICT_getDictHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:13984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13984)
 
 
 <a id="method-capi_04d3c199196dab74"></a>
@@ -199,7 +199,7 @@ ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSiz
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZDICT_getDictID`](../archive.lm2#L14495):**
+**Call shape [`ZDICT_getDictID`](../archive.lm2#L14004):**
 
 ```lm2
 archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
@@ -207,9 +207,9 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 
 **C implementation:** [zstd.c:52826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52826)
 
-Source: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
+Source: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:13996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13996)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:269 (zstd: ZDICT_getDictID)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:269 (zstd: ZDICT_getDictID)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:13996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13996)
 
 
 <a id="method-capi_9a6a17c6da99e008"></a>
@@ -229,7 +229,7 @@ ZDICTLIB_API const char * ZDICT_getErrorName ( size_t errorCode )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZDICT_getErrorName`](../archive.lm2#L16542):**
+**Call shape [`ZDICT_getErrorName`](../archive.lm2#L16051):**
 
 ```lm2
 archive\zstd\ZDICT_getErrorName(input_errorCode)
@@ -237,9 +237,9 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 
 **C implementation:** [zstd.c:52824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52824)
 
-Source: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16537)
+Source: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16046)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:272 (zstd: ZDICT_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16537)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:272 (zstd: ZDICT_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16046)
 
 
 <a id="method-capi_b3a9cb40516483b6"></a>
@@ -259,7 +259,7 @@ ZDICTLIB_API unsigned ZDICT_isError ( size_t errorCode )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZDICT_isError`](../archive.lm2#L16551):**
+**Call shape [`ZDICT_isError`](../archive.lm2#L16060):**
 
 ```lm2
 archive\zstd\ZDICT_isError(input_errorCode)
@@ -267,9 +267,9 @@ archive\zstd\ZDICT_isError(input_errorCode)
 
 **C implementation:** [zstd.c:52822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52822)
 
-Source: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16546)
+Source: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16055)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:271 (zstd: ZDICT_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16546)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:271 (zstd: ZDICT_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16055)
 
 
 <a id="method-capi_94bd8f06bee54e81"></a>
@@ -296,7 +296,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuff
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15889):**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15398):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -314,9 +314,9 @@ If k is non-zero then we don't check multiple values of k, otherwise we check st
 
 **C implementation:** [zstd.c:49839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-49839)
 
-Source: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-357) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+Source: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-357) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:374 (zstd: ZDICT_optimizeTrainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:374 (zstd: ZDICT_optimizeTrainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378)
 
 
 <a id="method-capi_a95b7bf003875787"></a>
@@ -343,7 +343,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dict
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15915):**
+**Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15424):**
 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -362,9 +362,9 @@ If accel is zero, default value of 1 is used.
 
 **C implementation:** [zstd.c:52573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52573)
 
-Source: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-400) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894)
+Source: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-400) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:418 (zstd: ZDICT_optimizeTrainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:418 (zstd: ZDICT_optimizeTrainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403)
 
 
 <a id="method-capi_6b3f975322b406cf"></a>
@@ -390,7 +390,7 @@ ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBuffe
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L15788):**
+**Call shape [`ZDICT_trainFromBuffer`](../archive.lm2#L15297):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples)
@@ -398,9 +398,9 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 
 **C implementation:** [zstd.c:53835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53835)
 
-Source: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-190) · [LMX adapter: archive.lm2:15770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15770) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15770)
+Source: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-190) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:210 (zstd: ZDICT_trainFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15770)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:210 (zstd: ZDICT_trainFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279)
 
 
 <a id="method-capi_ea0c70926df0a9f3"></a>
@@ -427,7 +427,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , siz
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15813):**
+**Call shape [`ZDICT_trainFromBuffer_cover`](../archive.lm2#L15322):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -435,9 +435,9 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 
 **C implementation:** [zstd.c:49452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-49452)
 
-Source: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-338) · [LMX adapter: archive.lm2:15793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15793) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15793)
+Source: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-338) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:352 (zstd: ZDICT_trainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15793)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:352 (zstd: ZDICT_trainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302)
 
 
 <a id="method-capi_adcd988bc86cb263"></a>
@@ -464,7 +464,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer ,
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15838):**
+**Call shape [`ZDICT_trainFromBuffer_fastCover`](../archive.lm2#L15347):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -472,9 +472,9 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 
 **C implementation:** [zstd.c:52505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52505)
 
-Source: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-379) · [LMX adapter: archive.lm2:15818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15818) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15818)
+Source: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-379) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:395 (zstd: ZDICT_trainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15818)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:395 (zstd: ZDICT_trainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327)
 
 
 <a id="method-capi_6252951d0241d27c"></a>
@@ -501,7 +501,7 @@ ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , si
 
 **Native result:** `size_t`.
 
-**Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15864):**
+**Call shape [`ZDICT_trainFromBuffer_legacy`](../archive.lm2#L15373):**
 
 ```lm2
 archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
@@ -509,9 +509,9 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 **C implementation:** [zstd.c:53812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53812)
 
-Source: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-428) · [LMX adapter: archive.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15843) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15843)
+Source: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-428) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:443 (zstd: ZDICT_trainFromBuffer_legacy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15843)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:443 (zstd: ZDICT_trainFromBuffer_legacy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352)
 
 
 <a id="method-capi_ded0f917ca2b318a"></a>
@@ -535,7 +535,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params 
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L16112):**
+**Call shape [`ZSTD_CCtxParams_getParameter`](../archive.lm2#L15621):**
 
 ```lm2
 archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
@@ -543,9 +543,9 @@ archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 
 **C implementation:** [zstd.c:24611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24611)
 
-Source: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2484) · [LMX adapter: archive.lm2:16100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16100) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:16100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16100)
+Source: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2484) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2489 (zstd: ZSTD_CCtxParams_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:16100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16100)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2489 (zstd: ZSTD_CCtxParams_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609)
 
 
 <a id="method-capi_801eefdd93e7c15b"></a>
@@ -568,7 +568,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams ,
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L14973):**
+**Call shape [`ZSTD_CCtxParams_init`](../archive.lm2#L14482):**
 
 ```lm2
 archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
@@ -576,9 +576,9 @@ archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 
 **C implementation:** [zstd.c:23941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23941)
 
-Source: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2462) · [LMX adapter: archive.lm2:14964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14964) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14964)
+Source: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2462) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2466 (zstd: ZSTD_CCtxParams_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14964)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2466 (zstd: ZSTD_CCtxParams_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473)
 
 
 <a id="method-capi_69505a85fb6391d9"></a>
@@ -618,7 +618,7 @@ Example:
 
 Enable the advanced Zstandard interface. The method creates a parameter set, checks the status and releases the set. Compression is a separate step.
 
-**Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14959):**
+**Call shape [`ZSTD_CCtxParams_init_advanced`](../archive.lm2#L14468):**
 
 ```lm2
 archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
@@ -633,9 +633,9 @@ This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONL
 
 **C implementation:** [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978)
 
-Source: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2468) · [LMX adapter: archive.lm2:14945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14945) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2438) · [LMX adapter: archive.lm2:14945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14945) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14945)
+Source: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2468) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2438) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2472 (zstd: ZSTD_CCtxParams_init_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14945)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2472 (zstd: ZSTD_CCtxParams_init_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454)
 
 
 <a id="method-capi_ec358fa1f7ee7801"></a>
@@ -657,7 +657,7 @@ ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_par
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14990):**
+**Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14499):**
 
 ```lm2
 archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
@@ -675,9 +675,9 @@ See tests/zstreamtest.c for example usage.
 
 **C implementation:** [zstd.c:32088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32088)
 
-Source: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14978) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14978)
+Source: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14978)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
 
 
 <a id="method-capi_f8f424ebeb24753e"></a>
@@ -699,7 +699,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L16318):**
+**Call shape [`ZSTD_CCtxParams_reset`](../archive.lm2#L15827):**
 
 ```lm2
 archive\zstd\CCtxParams_reset(input_params)
@@ -707,9 +707,9 @@ archive\zstd\CCtxParams_reset(input_params)
 
 **C implementation:** [zstd.c:23936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23936)
 
-Source: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2457) · [LMX adapter: archive.lm2:16312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16312) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:16312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16312)
+Source: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2457) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2460 (zstd: ZSTD_CCtxParams_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:16312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16312)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2460 (zstd: ZSTD_CCtxParams_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
 
 <a id="method-capi_2970801b0014132e"></a>
@@ -734,7 +734,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * para
 **Result:** : a code representing success or failure (which can be tested with
 ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14940):**
+**Call shape [`ZSTD_CCtxParams_setParameter`](../archive.lm2#L14449):**
 
 ```lm2
 archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
@@ -742,9 +742,9 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 **C implementation:** [zstd.c:24353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24353)
 
-Source: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2474) · [LMX adapter: archive.lm2:14928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14928) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14928)
+Source: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2474) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2482 (zstd: ZSTD_CCtxParams_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14928)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2482 (zstd: ZSTD_CCtxParams_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437)
 
 
 <a id="method-capi_a84059c77d420e5f"></a>
@@ -768,7 +768,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L16095):**
+**Call shape [`ZSTD_CCtx_getParameter`](../archive.lm2#L15604):**
 
 ```lm2
 archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
@@ -776,9 +776,9 @@ archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 
 **C implementation:** [zstd.c:24606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24606)
 
-Source: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2429) · [LMX adapter: archive.lm2:16084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16084) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:16084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16084)
+Source: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2429) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2434 (zstd: ZSTD_CCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:16084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16084)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2434 (zstd: ZSTD_CCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593)
 
 
 <a id="method-capi_3f17413822328e60"></a>
@@ -814,7 +814,7 @@ Note 4 : Use ZSTD_CCtx_loadDictionary_advanced()
 to precisely select how dictionary content must be interpreted. Note 5 : This method does not benefit from LDM (long distance mode). If you want to employ LDM on some large dictionary content,
 prefer employing ZSTD_CCtx_refPrefix() described below.
 
-**Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14848):**
+**Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14357):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
@@ -822,9 +822,9 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 
 **C implementation:** [zstd.c:24911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24911)
 
-Source: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1131) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827)
+Source: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1131) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1153 (zstd: ZSTD_CCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1153 (zstd: ZSTD_CCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
 
 <a id="method-capi_607374ecf6587de3"></a>
@@ -850,7 +850,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14923):**
+**Call shape [`ZSTD_CCtx_loadDictionary_advanced`](../archive.lm2#L14432):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -858,9 +858,9 @@ archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 
 **C implementation:** [zstd.c:24873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24873)
 
-Source: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1166) · [LMX adapter: archive.lm2:14906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14906) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14906)
+Source: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1166) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1170 (zstd: ZSTD_CCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14906)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1170 (zstd: ZSTD_CCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415)
 
 
 <a id="method-capi_a586a20ce5d40c8b"></a>
@@ -884,7 +884,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cct
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14857):**
+**Call shape [`ZSTD_CCtx_loadDictionary_byReference`](../archive.lm2#L14366):**
 
 ```lm2
 archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSize)
@@ -892,9 +892,9 @@ archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 
 **C implementation:** [zstd.c:24904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24904)
 
-Source: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2086) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827)
+Source: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2086) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2089 (zstd: ZSTD_CCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14827)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2089 (zstd: ZSTD_CCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
 
 <a id="method-capi_62bb525677bb6a1d"></a>
@@ -921,7 +921,7 @@ Note 1 : Currently, only one dictionary can be managed.
 Referencing a new dictionary effectively "discards" any previous one.
 Note 2 : CDict is just referenced, its lifetime must outlive its usage within CCtx.
 
-**Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L15253):**
+**Call shape [`ZSTD_CCtx_refCDict`](../archive.lm2#L14762):**
 
 ```lm2
 archive\zstd\CCtx_refCDict(input_cctx input_cdict)
@@ -929,9 +929,9 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 
 **C implementation:** [zstd.c:24918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24918)
 
-Source: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1172) · [LMX adapter: archive.lm2:15238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15238) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:15238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15238)
+Source: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1172) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1184 (zstd: ZSTD_CCtx_refCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:15238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15238)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1184 (zstd: ZSTD_CCtx_refCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747)
 
 
 <a id="method-capi_f2b4d49ad6f0de55"></a>
@@ -963,7 +963,7 @@ Note 3 : Referencing a prefix involves building tables, which are dependent on c
 
 Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent). Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
-**Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14882):**
+**Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14391):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
@@ -971,9 +971,9 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 
 **C implementation:** [zstd.c:24945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24945)
 
-Source: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1186) · [LMX adapter: archive.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14861) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14861)
+Source: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1186) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1205 (zstd: ZSTD_CCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14861)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1205 (zstd: ZSTD_CCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370)
 
 
 <a id="method-capi_db33a091ad0af70f"></a>
@@ -998,7 +998,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , cons
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14901):**
+**Call shape [`ZSTD_CCtx_refPrefix_advanced`](../archive.lm2#L14410):**
 
 ```lm2
 archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize input_dictContentType)
@@ -1006,9 +1006,9 @@ archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 
 **C implementation:** [zstd.c:24950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24950)
 
-Source: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2091) · [LMX adapter: archive.lm2:14887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14887) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14887)
+Source: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2091) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2094 (zstd: ZSTD_CCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14887)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2094 (zstd: ZSTD_CCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396)
 
 
 <a id="method-capi_7e3f469b101f525b"></a>
@@ -1029,7 +1029,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refThreadPool ( ZSTD_CCtx * cctx , ZSTD_thre
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L15022):**
+**Call shape [`ZSTD_CCtx_refThreadPool`](../archive.lm2#L14531):**
 
 ```lm2
 archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
@@ -1037,9 +1037,9 @@ archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 
 **C implementation:** [zstd.c:24928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24928)
 
-Source: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:15015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15015)
+Source: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:14524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14524)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1985 (zstd: ZSTD_CCtx_refThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:15015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15015)
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1985 (zstd: ZSTD_CCtx_refThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:14524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14524)
 
 
 <a id="method-capi_d7bc88eb5f8d7f87"></a>
@@ -1062,7 +1062,7 @@ ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective rese
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L14759):**
+**Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L14268):**
 
 ```lm2
 archive\zstd\CCtx_reset(input_cctx input_reset)
@@ -1081,9 +1081,9 @@ Resetting session never fails. - The parameters : changes all parameters back to
 
 **C implementation:** [zstd.c:24966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24966)
 
-Source: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-620) · [LMX adapter: archive.lm2:14748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14748) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14748)
+Source: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-620) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:635 (zstd: ZSTD_CCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14748)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:635 (zstd: ZSTD_CCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257)
 
 
 <a id="method-capi_743e7d1d99721176"></a>
@@ -1107,7 +1107,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compres
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 On failure, no parameters are updated.
 
-**Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L14793):**
+**Call shape [`ZSTD_CCtx_setCParams`](../archive.lm2#L14302):**
 
 ```lm2
 archive\zstd\CCtx_setCParams(input_cctx input_cparams)
@@ -1115,9 +1115,9 @@ archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 
 **C implementation:** [zstd.c:24775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24775)
 
-Source: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2040) · [LMX adapter: archive.lm2:14782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14782) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14782)
+Source: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2040) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2047 (zstd: ZSTD_CCtx_setCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14782)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2047 (zstd: ZSTD_CCtx_setCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291)
 
 
 <a id="method-capi_8e4e9c64711e31fd"></a>
@@ -1140,7 +1140,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_framePa
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L14808):**
+**Call shape [`ZSTD_CCtx_setFParams`](../archive.lm2#L14317):**
 
 ```lm2
 archive\zstd\CCtx_setFParams(input_cctx input_fparams)
@@ -1148,9 +1148,9 @@ archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 
 **C implementation:** [zstd.c:24791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24791)
 
-Source: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2049) · [LMX adapter: archive.lm2:14798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14798) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14798)
+Source: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2049) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2053 (zstd: ZSTD_CCtx_setFParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14798)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2053 (zstd: ZSTD_CCtx_setFParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307)
 
 
 <a id="method-capi_93c9693e62b6a194"></a>
@@ -1194,7 +1194,7 @@ if (nbThreads > 1) {
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L14777):**
+**Call shape [`ZSTD_CCtx_setParameter`](../archive.lm2#L14286):**
 
 ```lm2
 archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
@@ -1209,9 +1209,9 @@ Set one compression parameter, selected by enum ZSTD_cParameter. All parameters 
 
 **C implementation:** [zstd.c:24291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24291)
 
-Source: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-584) · [LMX adapter: archive.lm2:14764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14764) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14764) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-43)
+Source: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-584) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-43)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:595 (zstd: ZSTD_CCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14764)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:595 (zstd: ZSTD_CCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273)
 
 
 <a id="method-capi_6d0a56829cd2948f"></a>
@@ -1234,7 +1234,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * c
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L15233):**
+**Call shape [`ZSTD_CCtx_setParametersUsingCCtxParams`](../archive.lm2#L14742):**
 
 ```lm2
 archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
@@ -1242,9 +1242,9 @@ archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 
 **C implementation:** [zstd.c:24761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24761)
 
-Source: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2491) · [LMX adapter: archive.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15223) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15223)
+Source: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2491) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2498 (zstd: ZSTD_CCtx_setParametersUsingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:15223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15223)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2498 (zstd: ZSTD_CCtx_setParametersUsingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732)
 
 
 <a id="method-capi_de4aab0228e56298"></a>
@@ -1267,7 +1267,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_paramete
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
-**Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L14822):**
+**Call shape [`ZSTD_CCtx_setParams`](../archive.lm2#L14331):**
 
 ```lm2
 archive\zstd\CCtx_setParams(input_cctx input_params)
@@ -1275,9 +1275,9 @@ archive\zstd\CCtx_setParams(input_cctx input_params)
 
 **C implementation:** [zstd.c:24801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24801)
 
-Source: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2055) · [LMX adapter: archive.lm2:14813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14813) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14813)
+Source: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2055) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2059 (zstd: ZSTD_CCtx_setParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14813)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2059 (zstd: ZSTD_CCtx_setParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322)
 
 
 <a id="method-capi_e32c63bc2283ddaf"></a>
@@ -1309,7 +1309,7 @@ for example with ZSTD_compress2(),
 or invoking immediately ZSTD_compressStream2(,,,ZSTD_e_end),
 this value is automatically overridden by srcSize instead.
 
-**Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L15275):**
+**Call shape [`ZSTD_CCtx_setPledgedSrcSize`](../archive.lm2#L14784):**
 
 ```lm2
 archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
@@ -1317,9 +1317,9 @@ archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 
 **C implementation:** [zstd.c:24813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24813)
 
-Source: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-597) · [LMX adapter: archive.lm2:15258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15258) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:15258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15258)
+Source: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-597) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:612 (zstd: ZSTD_CCtx_setPledgedSrcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:15258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15258)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:612 (zstd: ZSTD_CCtx_setPledgedSrcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767)
 
 
 <a id="method-capi_4ae0e367a636eb2e"></a>
@@ -1359,7 +1359,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L16252):**
+**Call shape [`ZSTD_CStreamInSize`](../archive.lm2#L15761):**
 
 ```lm2
 archive\zstd\CStreamInSize()
@@ -1380,9 +1380,9 @@ for both input and output, to reduce the nb of roundtrips.
 
 **C implementation:** [zstd.c:29544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29544)
 
-Source: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-859) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-31)
+Source: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-859) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-31)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:872 (zstd: ZSTD_CStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:872 (zstd: ZSTD_CStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
 
 <a id="method-capi_1ba8316f8ac7e521"></a>
@@ -1422,7 +1422,7 @@ CHECK(cctx != NULL, "ZSTD_createCCtx() failed!");
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L16258):**
+**Call shape [`ZSTD_CStreamOutSize`](../archive.lm2#L15767):**
 
 ```lm2
 archive\zstd\CStreamOutSize()
@@ -1430,9 +1430,9 @@ archive\zstd\CStreamOutSize()
 
 **C implementation:** [zstd.c:29546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29546)
 
-Source: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-33)
+Source: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:873 (zstd: ZSTD_CStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:873 (zstd: ZSTD_CStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
 
 <a id="method-capi_61a80d3a9f791f59"></a>
@@ -1456,7 +1456,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dPara
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L15376):**
+**Call shape [`ZSTD_DCtx_getParameter`](../archive.lm2#L14885):**
 
 ```lm2
 archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
@@ -1464,9 +1464,9 @@ archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 
 **C implementation:** [zstd.c:45079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45079)
 
-Source: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2548) · [LMX adapter: archive.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15365) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15365)
+Source: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2548) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2553 (zstd: ZSTD_DCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:15365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15365)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2553 (zstd: ZSTD_DCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874)
 
 
 <a id="method-capi_cc837f674d445e3a"></a>
@@ -1499,7 +1499,7 @@ Note 2 :`dict` content will be copied internally, so `dict` can be released afte
 Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
 how dictionary content is loaded and interpreted.
 
-**Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L15400):**
+**Call shape [`ZSTD_DCtx_loadDictionary`](../archive.lm2#L14909):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
@@ -1507,9 +1507,9 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 
 **C implementation:** [zstd.c:44918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44918)
 
-Source: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1208) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+Source: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1208) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1225 (zstd: ZSTD_DCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1225 (zstd: ZSTD_DCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
 
 <a id="method-capi_7ce5520a8506281b"></a>
@@ -1535,7 +1535,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L15484):**
+**Call shape [`ZSTD_DCtx_loadDictionary_advanced`](../archive.lm2#L14993):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -1543,9 +1543,9 @@ archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 
 **C implementation:** [zstd.c:44894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44894)
 
-Source: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1227) · [LMX adapter: archive.lm2:15467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15467) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:15467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15467)
+Source: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1227) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1232 (zstd: ZSTD_DCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:15467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15467)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1232 (zstd: ZSTD_DCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976)
 
 
 <a id="method-capi_c96cee22f3ba266f"></a>
@@ -1569,7 +1569,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dct
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L15410):**
+**Call shape [`ZSTD_DCtx_loadDictionary_byReference`](../archive.lm2#L14919):**
 
 ```lm2
 archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSize)
@@ -1577,9 +1577,9 @@ archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 
 **C implementation:** [zstd.c:44913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44913)
 
-Source: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2525) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+Source: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2525) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2530 (zstd: ZSTD_DCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2530 (zstd: ZSTD_DCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
 
 <a id="method-capi_32a0586a4f99cba0"></a>
@@ -1604,7 +1604,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * dd
 Special: referencing a NULL DDict means "return to no-dictionary mode".
 Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
 
-**Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L15606):**
+**Call shape [`ZSTD_DCtx_refDDict`](../archive.lm2#L15115):**
 
 ```lm2
 archive\zstd\DCtx_refDDict(input_dctx input_ddict)
@@ -1630,9 +1630,9 @@ will be managed, and referencing a dictionary effectively "discards" any previou
 
 **C implementation:** [zstd.c:44978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44978)
 
-Source: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1234) · [LMX adapter: archive.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15594) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15594)
+Source: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1234) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1258 (zstd: ZSTD_DCtx_refDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15594)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1258 (zstd: ZSTD_DCtx_refDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
 
 <a id="method-capi_5756e43130beb926"></a>
@@ -1665,7 +1665,7 @@ streaming frame completes, or the prefix is explicitly discarded.
 Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent). Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
 Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost. A full dictionary is more costly, as it requires building tables.
 
-**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15442):**
+**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L14951):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
@@ -1692,9 +1692,9 @@ with ZSTD_error_stage_wrong during decompression.
 
 **C implementation:** [zstd.c:44930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44930)
 
-Source: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1260) · [LMX adapter: archive.lm2:15421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15421) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:15421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15421)
+Source: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1260) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1298 (zstd: ZSTD_DCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:15421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15421)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1298 (zstd: ZSTD_DCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930)
 
 
 <a id="method-capi_2d37a56a395a1ca0"></a>
@@ -1719,7 +1719,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , cons
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L15462):**
+**Call shape [`ZSTD_DCtx_refPrefix_advanced`](../archive.lm2#L14971):**
 
 ```lm2
 archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize input_dictContentType)
@@ -1727,9 +1727,9 @@ archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 
 **C implementation:** [zstd.c:44923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44923)
 
-Source: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2532) · [LMX adapter: archive.lm2:15447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15447) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:15447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15447)
+Source: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2532) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2537 (zstd: ZSTD_DCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:15447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15447)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2537 (zstd: ZSTD_DCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956)
 
 
 <a id="method-capi_49eb19328ba53014"></a>
@@ -1752,7 +1752,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective rese
 
 **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
-**Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L15342):**
+**Call shape [`ZSTD_DCtx_reset`](../archive.lm2#L14851):**
 
 ```lm2
 archive\zstd\DCtx_reset(input_dctx input_reset)
@@ -1760,9 +1760,9 @@ archive\zstd\DCtx_reset(input_dctx input_reset)
 
 **C implementation:** [zstd.c:45155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45155)
 
-Source: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-714) · [LMX adapter: archive.lm2:15330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15330) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:15330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15330)
+Source: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-714) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:724 (zstd: ZSTD_DCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:15330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15330)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:724 (zstd: ZSTD_DCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839)
 
 
 <a id="method-capi_d3c29a0d00eaf687"></a>
@@ -1785,9 +1785,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 **C implementation:** [zstd.c:45018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45018)
 
-Source: [zstd.h:2677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677) · [LMX description: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-101)
+Source: [zstd.h:2677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2677 (zstd: ZSTD_DCtx_setFormat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677) · [LMX description: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-101)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2677 (zstd: ZSTD_DCtx_setFormat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677)
 
 
 <a id="method-capi_80731b804c70b4db"></a>
@@ -1810,7 +1810,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15628):**
+**Call shape [`ZSTD_DCtx_setMaxWindowSize`](../archive.lm2#L15137):**
 
 ```lm2
 archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
@@ -1818,9 +1818,9 @@ archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 
 **C implementation:** [zstd.c:45006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45006)
 
-Source: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2539) · [LMX adapter: archive.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15617) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15617)
+Source: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2539) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2546 (zstd: ZSTD_DCtx_setMaxWindowSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15617)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2546 (zstd: ZSTD_DCtx_setMaxWindowSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126)
 
 
 <a id="method-capi_a93ca57ef335f1e9"></a>
@@ -1844,7 +1844,7 @@ ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter p
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L15360):**
+**Call shape [`ZSTD_DCtx_setParameter`](../archive.lm2#L14869):**
 
 ```lm2
 archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
@@ -1852,9 +1852,9 @@ archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 
 **C implementation:** [zstd.c:45108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45108)
 
-Source: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-705) · [LMX adapter: archive.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15347) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15347)
+Source: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-705) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:712 (zstd: ZSTD_DCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:15347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15347)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:712 (zstd: ZSTD_DCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856)
 
 
 <a id="method-capi_4d8d9157edf28331"></a>
@@ -1894,7 +1894,7 @@ static void decompressFile_orDie(const char* fname)
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L16264):**
+**Call shape [`ZSTD_DStreamInSize`](../archive.lm2#L15773):**
 
 ```lm2
 archive\zstd\DStreamInSize()
@@ -1906,17 +1906,17 @@ archive\zstd\DStreamInSize()
 Compare the result of `DStreamInSize` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured := archive\zstd\DStreamInSize()
-int: atLeast16 := measured >= 16
+measured :size_t archive\zstd\DStreamInSize()
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [zstd.c:44891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44891)
 
-Source: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-20)
+Source: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-20)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:983 (zstd: ZSTD_DStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:983 (zstd: ZSTD_DStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
 
 <a id="method-capi_c144a9956e42118b"></a>
@@ -1956,7 +1956,7 @@ ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L16271):**
+**Call shape [`ZSTD_DStreamOutSize`](../archive.lm2#L15780):**
 
 ```lm2
 archive\zstd\DStreamOutSize()
@@ -1964,9 +1964,9 @@ archive\zstd\DStreamOutSize()
 
 **C implementation:** [zstd.c:44892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44892)
 
-Source: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-23)
+Source: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-23)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:984 (zstd: ZSTD_DStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:984 (zstd: ZSTD_DStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
 
 <a id="method-capi_af69013399075e52"></a>
@@ -1990,7 +1990,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compress
 
 **Native result:** `ZSTD_compressionParameters`.
 
-**Call shape [`ZSTD_adjustCParams`](../archive.lm2#L14427):**
+**Call shape [`ZSTD_adjustCParams`](../archive.lm2#L13936):**
 
 ```lm2
 archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
@@ -1998,9 +1998,9 @@ archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 **C implementation:** [zstd.c:25216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25216)
 
-Source: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2032) · [LMX adapter: archive.lm2:14414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14414) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:14414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14414)
+Source: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2032) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2038 (zstd: ZSTD_adjustCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:14414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14414)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2038 (zstd: ZSTD_adjustCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923)
 
 
 <a id="method-capi_0638446e33efbb21"></a>
@@ -2024,7 +2024,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 - an error status field, which must be tested using ZSTD_isError()
 - lower and upper bounds, both inclusive
 
-**Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L14142):**
+**Call shape [`ZSTD_cParam_getBounds`](../archive.lm2#L13819):**
 
 ```lm2
 archive\zstd\cParam_getBounds(input_cParam)
@@ -2032,9 +2032,9 @@ archive\zstd\cParam_getBounds(input_cParam)
 
 **C implementation:** [zstd.c:24002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24002)
 
-Source: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-575) · [LMX adapter: archive.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14133) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14133)
+Source: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-575) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:582 (zstd: ZSTD_cParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:14133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14133)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:582 (zstd: ZSTD_cParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810)
 
 
 <a id="method-capi_b869fe1f5d9a625d"></a>
@@ -2056,7 +2056,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params 
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
-**Call shape [`ZSTD_checkCParams`](../archive.lm2#L14180):**
+**Call shape [`ZSTD_checkCParams`](../archive.lm2#L13845):**
 
 ```lm2
 archive\zstd\checkCParams(input_params)
@@ -2064,9 +2064,9 @@ archive\zstd\checkCParams(input_params)
 
 **C implementation:** [zstd.c:24992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24992)
 
-Source: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2027) · [LMX adapter: archive.lm2:14173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14173) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:14173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14173)
+Source: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2027) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2030 (zstd: ZSTD_checkCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:14173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14173)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2030 (zstd: ZSTD_checkCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838)
 
 
 <a id="method-capi_401975d9a2ff1e21"></a>
@@ -2113,7 +2113,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_compress`](../archive.lm2#L16037):**
+**Call shape [`ZSTD_compress`](../archive.lm2#L15546):**
 
 ```lm2
 archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2121,9 +2121,9 @@ archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 
 **C implementation:** [zstd.c:29049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29049)
 
-Source: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:16019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16019) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:16019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16019) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-28)
+Source: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-28)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:160 (zstd: ZSTD_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:16019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16019)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:160 (zstd: ZSTD_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528)
 
 
 <a id="method-capi_3168cdfe9fad46f0"></a>
@@ -2150,7 +2150,7 @@ ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCa
 **Result:** : compressed size written into `dst` (<= `dstCapacity),
 or an error code if it fails (which can be tested using ZSTD_isError()).
 
-**Call shape [`ZSTD_compress2`](../archive.lm2#L15060):**
+**Call shape [`ZSTD_compress2`](../archive.lm2#L14569):**
 
 ```lm2
 archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
@@ -2165,9 +2165,9 @@ Behave the same as ZSTD_compressCCtx(), but compression parameters are set using
 
 **C implementation:** [zstd.c:30179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30179)
 
-Source: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:15042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15042) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:15042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15042)
+Source: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:649 (zstd: ZSTD_compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:15042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15042)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:649 (zstd: ZSTD_compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551)
 
 
 <a id="method-capi_e7c80db3af5ed6a9"></a>
@@ -2190,9 +2190,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **C implementation:** [zstd.c:28887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28887)
 
-Source: [zstd.h:3100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
+Source: [zstd.h:3100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3100 (zstd: ZSTD_compressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3100 (zstd: ZSTD_compressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100)
 
 
 <a id="method-capi_ed54e9830079d9da"></a>
@@ -2220,9 +2220,9 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **C implementation:** [zstd.c:28857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28857)
 
-Source: [zstd.h:3114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
+Source: [zstd.h:3114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114)
 
 
 <a id="method-capi_bbbbd21d58448763"></a>
@@ -2247,9 +2247,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **C implementation:** [zstd.c:29471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29471)
 
-Source: [zstd.h:3104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
+Source: [zstd.h:3104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104)
 
 
 <a id="method-capi_c233b9717fb39d2c"></a>
@@ -2276,9 +2276,9 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 **C implementation:** [zstd.c:29456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29456)
 
-Source: [zstd.h:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
+Source: [zstd.h:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117)
 
 
 <a id="method-capi_0186d65c5b0142f6"></a>
@@ -2303,9 +2303,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **C implementation:** [zstd.c:28882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28882)
 
-Source: [zstd.h:3102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
+Source: [zstd.h:3102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102)
 
 
 <a id="method-capi_fa9b04f6f2324929"></a>
@@ -2331,9 +2331,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **C implementation:** [zstd.c:28426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28426)
 
-Source: [zstd.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
+Source: [zstd.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3285 (zstd: ZSTD_compressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3285 (zstd: ZSTD_compressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285)
 
 
 <a id="method-capi_c8501e55fe98b393"></a>
@@ -2375,7 +2375,7 @@ static void compress_orDie(const char* fname, const char* oname)
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_compressBound`](../archive.lm2#L16610):**
+**Call shape [`ZSTD_compressBound`](../archive.lm2#L16119):**
 
 ```lm2
 archive\zstd\compressBound(input_srcSize)
@@ -2383,9 +2383,9 @@ archive\zstd\compressBound(input_srcSize)
 
 **C implementation:** [zstd.c:23641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23641)
 
-Source: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16604) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
+Source: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:272 (zstd: ZSTD_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16604)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:272 (zstd: ZSTD_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
 
 
 <a id="method-capi_4d2b4f8b1c29abc9"></a>
@@ -2412,7 +2412,7 @@ ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t ds
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressCCtx`](../archive.lm2#L15111):**
+**Call shape [`ZSTD_compressCCtx`](../archive.lm2#L14620):**
 
 ```lm2
 archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input_srcSize input_compressionLevel)
@@ -2420,9 +2420,9 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 **C implementation:** [zstd.c:29039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29039)
 
-Source: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:15093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15093) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:15093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15093)
+Source: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:314 (zstd: ZSTD_compressCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:15093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15093)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:314 (zstd: ZSTD_compressCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602)
 
 <a id="scenario-zstd-reuse-context"></a>
 **Reuse one context for different messages**
@@ -2439,25 +2439,25 @@ ZstdReuseContext:
         []char:
             first := "first packet"
             second := "second packet: longer and independent"
-        @archive\zstd\ZSTD_CCtx: context := archive\createCCtx()
+        context :@archive\zstd\ZSTD_CCtx archive\createCCtx()
         if: context = 0
             return: 1
-        [128]uchar: packed
-        [64]uchar: restored
+        packed :[128]uchar
+        restored :[64]uchar
         int:
             failed := 0
             i := 0
         while: i < 2
-            @char: message := @first[0]
-            size_t: messageSize := length(first)
+            message :@char @first[0]
+            messageSize :size_t length(first)
             if: i = 1
                 message := @second[0]
                 messageSize := length(second)
-            size_t: count := archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
+            count :size_t archive\compressCCtx(context @packed[0] 128 message messageSize (1 + i * 4))
             if: archive\isError(count) != 0
                 failed := 1
                 break
-            size_t: decoded := archive\decompress(@restored[0] 64 @packed[0] count)
+            decoded :size_t archive\decompress(@restored[0] 64 @packed[0] count)
             if: archive\isError(decoded) != 0 || decoded != messageSize
                 failed := 1
                 break
@@ -2499,9 +2499,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **C implementation:** [zstd.c:28395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28395)
 
-Source: [zstd.h:3107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
+Source: [zstd.h:3107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3107 (zstd: ZSTD_compressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3107 (zstd: ZSTD_compressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107)
 
 
 <a id="method-capi_f1da51615ff14a8d"></a>
@@ -2527,9 +2527,9 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 **C implementation:** [zstd.c:28986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28986)
 
-Source: [zstd.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
+Source: [zstd.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3109 (zstd: ZSTD_compressEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3109 (zstd: ZSTD_compressEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109)
 
 
 <a id="method-capi_6f432648a70fbf44"></a>
@@ -2557,7 +2557,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape [`ZSTD_compressSequences`](../archive.lm2#L15192):**
+**Call shape [`ZSTD_compressSequences`](../archive.lm2#L14701):**
 
 ```lm2
 archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
@@ -2600,9 +2600,9 @@ and cannot emit an RLE block that disagrees with the repcode history.
 
 **C implementation:** [zstd.c:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30679)
 
-Source: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15169) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15169)
+Source: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1749 (zstd: ZSTD_compressSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:15169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1749 (zstd: ZSTD_compressSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678)
 
 
 <a id="method-capi_35a5ef2b5d261329"></a>
@@ -2632,7 +2632,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx ,
 
 **Result:** : final compressed size, or a ZSTD error code.
 
-**Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L15164):**
+**Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14673):**
 
 ```lm2
 archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
@@ -2651,9 +2651,9 @@ Any discrepancy will generate an error. - @litBufCapacity is the size of the und
 
 **C implementation:** [zstd.c:31706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31706)
 
-Source: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:15139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15139) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:15139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15139)
+Source: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:15139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15139)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648)
 
 
 <a id="method-capi_3f70e5f5fba5fa85"></a>
@@ -2677,7 +2677,7 @@ ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * o
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressStream`](../archive.lm2#L15325):**
+**Call shape [`ZSTD_compressStream`](../archive.lm2#L14834):**
 
 ```lm2
 archive\zstd\compressStream(input_zcs input_output input_input)
@@ -2685,9 +2685,9 @@ archive\zstd\compressStream(input_zcs input_output input_input)
 
 **C implementation:** [zstd.c:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29893)
 
-Source: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:15313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15313) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:15313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15313)
+Source: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:899 (zstd: ZSTD_compressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:15313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15313)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:899 (zstd: ZSTD_compressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822)
 
 
 <a id="method-capi_9f378ce5eb81d8eb"></a>
@@ -2732,7 +2732,7 @@ do {
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_compressStream2`](../archive.lm2#L15010):**
+**Call shape [`ZSTD_compressStream2`](../archive.lm2#L14519):**
 
 ```lm2
 archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
@@ -2755,9 +2755,9 @@ Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on 
 
 **C implementation:** [zstd.c:30039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30039)
 
-Source: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14995) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14995) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-78)
+Source: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-78)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:853 (zstd: ZSTD_compressStream2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14995)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:853 (zstd: ZSTD_compressStream2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504)
 
 
 <a id="method-capi_1324394bcea9a01a"></a>
@@ -2786,7 +2786,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , v
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L15218):**
+**Call shape [`ZSTD_compressStream2_simpleArgs`](../archive.lm2#L14727):**
 
 ```lm2
 archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos input_endOp)
@@ -2794,9 +2794,9 @@ archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 
 **C implementation:** [zstd.c:30157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30157)
 
-Source: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15197) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15197)
+Source: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:15197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15197)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706)
 
 
 <a id="method-capi_c95e85baefd4e85b"></a>
@@ -2825,9 +2825,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 **C implementation:** [zstd.c:28993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28993)
 
-Source: [zstd.h:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
+Source: [zstd.h:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067)
 
 
 <a id="method-capi_6769cf30a5489526"></a>
@@ -2874,7 +2874,7 @@ printf("%25s : %6u -> %7u - %s \n", fname, (unsigned)fSize, (unsigned)cSize, ona
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L15134):**
+**Call shape [`ZSTD_compress_usingCDict`](../archive.lm2#L14643):**
 
 ```lm2
 archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict)
@@ -2882,9 +2882,9 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 
 **C implementation:** [zstd.c:29504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29504)
 
-Source: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:15116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15116) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:15116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15116) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-55)
+Source: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:15116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15116)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625)
 
 
 <a id="method-capi_21ea11cd55880e80"></a>
@@ -2912,9 +2912,9 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 **C implementation:** [zstd.c:29491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29491)
 
-Source: [zstd.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
+Source: [zstd.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079)
 
 
 <a id="method-capi_7a8d2bfc173590cd"></a>
@@ -2943,7 +2943,7 @@ ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L15088):**
+**Call shape [`ZSTD_compress_usingDict`](../archive.lm2#L14597):**
 
 ```lm2
 archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize input_compressionLevel)
@@ -2951,9 +2951,9 @@ archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src 
 
 **C implementation:** [zstd.c:29024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29024)
 
-Source: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15065) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15065)
+Source: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:15065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15065)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574)
 
 
 <a id="method-capi_48a996bd5f8619db"></a>
@@ -2991,7 +2991,7 @@ saveFile_orDie(oname, cBuff, cSize);
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_createCCtx`](../archive.lm2#L16204):**
+**Call shape [`ZSTD_createCCtx`](../archive.lm2#L15713):**
 
 ```lm2
 archive\zstd\createCCtx()
@@ -2999,9 +2999,9 @@ archive\zstd\createCCtx()
 
 **C implementation:** [zstd.c:23668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23668)
 
-Source: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:16199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16199) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-53)
+Source: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:15708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15708) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-53)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:303 (zstd: ZSTD_createCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:16199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16199)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:303 (zstd: ZSTD_createCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:15708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15708)
 
 
 <a id="method-capi_3dc4ec7ad278a871"></a>
@@ -3021,7 +3021,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 
 **Native result:** `ZSTD_CCtx_params *`.
 
-**Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L16216):**
+**Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L15725):**
 
 ```lm2
 archive\zstd\createCCtxParams()
@@ -3037,9 +3037,9 @@ for static allocation of CCtx for single-threaded compression.
 
 **C implementation:** [zstd.c:23924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23924)
 
-Source: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2437) · [LMX adapter: archive.lm2:16207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16207) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:16207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16207)
+Source: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2437) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2454 (zstd: ZSTD_createCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:16207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16207)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2454 (zstd: ZSTD_createCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716)
 
 
 <a id="method-capi_2ef482ee099ffa8e"></a>
@@ -3059,7 +3059,7 @@ ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_createCCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_CCtx *`.
 
-**Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L14202):**
+**Call shape [`ZSTD_createCCtx_advanced`](../archive.lm2#L13855):**
 
 ```lm2
 archive\zstd\createCCtx_advanced(input_customMem)
@@ -3067,9 +3067,9 @@ archive\zstd\createCCtx_advanced(input_customMem)
 
 **C implementation:** [zstd.c:23687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23687)
 
-Source: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:14197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14197)
+Source: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13850)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1960 (zstd: ZSTD_createCCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:14197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14197)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1960 (zstd: ZSTD_createCCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13850)
 
 
 <a id="method-capi_06471215fc1afac5"></a>
@@ -3113,7 +3113,7 @@ static void compress(const char* fname, const char* oname, const ZSTD_CDict* cdi
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_createCDict`](../archive.lm2#L14699):**
+**Call shape [`ZSTD_createCDict`](../archive.lm2#L14208):**
 
 ```lm2
 archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3132,9 +3132,9 @@ This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusivel
 
 **C implementation:** [zstd.c:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29307)
 
-Source: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1022) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-33)
+Source: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1022) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1034 (zstd: ZSTD_createCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1034 (zstd: ZSTD_createCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
 
 
 <a id="method-capi_b6bcc1abbb1b473e"></a>
@@ -3159,7 +3159,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L14661):**
+**Call shape [`ZSTD_createCDict_advanced`](../archive.lm2#L14170):**
 
 ```lm2
 archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams input_customMem)
@@ -3167,9 +3167,9 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **C implementation:** [zstd.c:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29215)
 
-Source: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14644)
+Source: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14153)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1965 (zstd: ZSTD_createCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14644)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1965 (zstd: ZSTD_createCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14153)
 
 
 <a id="method-capi_5af12ec3d6fa4b3b"></a>
@@ -3196,7 +3196,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict ,
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L14639):**
+**Call shape [`ZSTD_createCDict_advanced2`](../archive.lm2#L14148):**
 
 ```lm2
 archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cctxParams input_customMem)
@@ -3204,9 +3204,9 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 **C implementation:** [zstd.c:29292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29292)
 
-Source: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1988) · [LMX adapter: archive.lm2:14621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14621) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14621)
+Source: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1988) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1991 (zstd: ZSTD_createCDict_advanced2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14621)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1991 (zstd: ZSTD_createCDict_advanced2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130)
 
 
 <a id="method-capi_64643ee7b93df014"></a>
@@ -3230,7 +3230,7 @@ ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dict
 
 **Native result:** `ZSTD_CDict *`.
 
-**Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L14709):**
+**Call shape [`ZSTD_createCDict_byReference`](../archive.lm2#L14218):**
 
 ```lm2
 archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compressionLevel)
@@ -3238,9 +3238,9 @@ archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compr
 
 **C implementation:** [zstd.c:29318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29318)
 
-Source: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2009) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686)
+Source: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2009) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2015 (zstd: ZSTD_createCDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14686)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2015 (zstd: ZSTD_createCDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
 
 
 <a id="method-capi_de49286640ae8dd7"></a>
@@ -3258,7 +3258,7 @@ ZSTDLIB_API ZSTD_CStream * ZSTD_createCStream ( void )
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_createCStream`](../archive.lm2#L16224):**
+**Call shape [`ZSTD_createCStream`](../archive.lm2#L15733):**
 
 ```lm2
 archive\zstd\createCStream()
@@ -3266,9 +3266,9 @@ archive\zstd\createCStream()
 
 **C implementation:** [zstd.c:29519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29519)
 
-Source: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:16219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16219)
+Source: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:15728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15728)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:809 (zstd: ZSTD_createCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:16219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16219)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:809 (zstd: ZSTD_createCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:15728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15728)
 
 
 <a id="method-capi_0c816f0d0bef0ce0"></a>
@@ -3288,7 +3288,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_createCStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L14211):**
+**Call shape [`ZSTD_createCStream_advanced`](../archive.lm2#L13864):**
 
 ```lm2
 archive\zstd\createCStream_advanced(input_customMem)
@@ -3296,9 +3296,9 @@ archive\zstd\createCStream_advanced(input_customMem)
 
 **C implementation:** [zstd.c:29530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29530)
 
-Source: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:14206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14206)
+Source: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13859)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1961 (zstd: ZSTD_createCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:14206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14206)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1961 (zstd: ZSTD_createCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13859)
 
 
 <a id="method-capi_9717a8c1ea09e8b2"></a>
@@ -3336,7 +3336,7 @@ CHECK(dSize == rSize, "Impossible because zstd will check this condition!");
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_createDCtx`](../archive.lm2#L16232):**
+**Call shape [`ZSTD_createDCtx`](../archive.lm2#L15741):**
 
 ```lm2
 archive\zstd\createDCtx()
@@ -3344,9 +3344,9 @@ archive\zstd\createDCtx()
 
 **C implementation:** [zstd.c:43436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43436)
 
-Source: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:16227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16227) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-62)
+Source: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:15736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15736) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-62)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:326 (zstd: ZSTD_createDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:16227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16227)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:326 (zstd: ZSTD_createDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:15736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15736)
 
 
 <a id="method-capi_b0b8b0ddbe49a107"></a>
@@ -3366,7 +3366,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_createDCtx_advanced ( ZSTD_customMem customM
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L14220):**
+**Call shape [`ZSTD_createDCtx_advanced`](../archive.lm2#L13873):**
 
 ```lm2
 archive\zstd\createDCtx_advanced(input_customMem)
@@ -3374,9 +3374,9 @@ archive\zstd\createDCtx_advanced(input_customMem)
 
 **C implementation:** [zstd.c:43431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43431)
 
-Source: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:14215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14215)
+Source: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:13868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13868)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1962 (zstd: ZSTD_createDCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:14215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14215)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1962 (zstd: ZSTD_createDCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:13868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13868)
 
 
 <a id="method-capi_6a8ab66afd95b092"></a>
@@ -3419,7 +3419,7 @@ static void decompress(const char* fname, const ZSTD_DDict* ddict)
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_createDDict`](../archive.lm2#L14462):**
+**Call shape [`ZSTD_createDDict`](../archive.lm2#L13971):**
 
 ```lm2
 archive\zstd\createDDict(input_dictBuffer input_dictSize)
@@ -3427,9 +3427,9 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 
 **C implementation:** [zstd.c:42976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42976)
 
-Source: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1055) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-24)
+Source: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1055) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-24)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1058 (zstd: ZSTD_createDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1058 (zstd: ZSTD_createDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
 
 
 <a id="method-capi_d7e3c880dff31b96"></a>
@@ -3453,7 +3453,7 @@ ZSTDLIB_STATIC_API ZSTD_DDict * ZSTD_createDDict_advanced ( const void * dict , 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L14681):**
+**Call shape [`ZSTD_createDDict_advanced`](../archive.lm2#L14190):**
 
 ```lm2
 archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod input_dictContentType input_customMem)
@@ -3461,9 +3461,9 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 **C implementation:** [zstd.c:42960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42960)
 
-Source: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14666)
+Source: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14175)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1998 (zstd: ZSTD_createDDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14666)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1998 (zstd: ZSTD_createDDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14175)
 
 
 <a id="method-capi_5b939b11f335548d"></a>
@@ -3486,7 +3486,7 @@ ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer 
 
 **Native result:** `ZSTD_DDict *`.
 
-**Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L14471):**
+**Call shape [`ZSTD_createDDict_byReference`](../archive.lm2#L13980):**
 
 ```lm2
 archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
@@ -3494,9 +3494,9 @@ archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 
 **C implementation:** [zstd.c:42986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42986)
 
-Source: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1060) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453)
+Source: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1060) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1065 (zstd: ZSTD_createDDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:14453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14453)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1065 (zstd: ZSTD_createDDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
 
 
 <a id="method-capi_27799ab343d77f2b"></a>
@@ -3514,7 +3514,7 @@ ZSTDLIB_API ZSTD_DStream * ZSTD_createDStream ( void )
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_createDStream`](../archive.lm2#L16240):**
+**Call shape [`ZSTD_createDStream`](../archive.lm2#L15749):**
 
 ```lm2
 archive\zstd\createDStream()
@@ -3522,9 +3522,9 @@ archive\zstd\createDStream()
 
 **C implementation:** [zstd.c:44867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44867)
 
-Source: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16235)
+Source: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:15744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15744)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:941 (zstd: ZSTD_createDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16235)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:941 (zstd: ZSTD_createDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:15744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15744)
 
 
 <a id="method-capi_23d5343fcde9726c"></a>
@@ -3544,7 +3544,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_createDStream_advanced ( ZSTD_customMem c
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L14229):**
+**Call shape [`ZSTD_createDStream_advanced`](../archive.lm2#L13882):**
 
 ```lm2
 archive\zstd\createDStream_advanced(input_customMem)
@@ -3552,9 +3552,9 @@ archive\zstd\createDStream_advanced(input_customMem)
 
 **C implementation:** [zstd.c:44878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44878)
 
-Source: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:14224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14224)
+Source: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:13877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13877)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1963 (zstd: ZSTD_createDStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:14224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14224)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1963 (zstd: ZSTD_createDStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:13877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13877)
 
 
 <a id="method-capi_90a57ad6d60eae0c"></a>
@@ -3574,7 +3574,7 @@ ZSTDLIB_STATIC_API ZSTD_threadPool * ZSTD_createThreadPool ( size_t numThreads )
 
 **Native result:** `ZSTD_threadPool *`.
 
-**Call shape [`ZSTD_createThreadPool`](../archive.lm2#L16579):**
+**Call shape [`ZSTD_createThreadPool`](../archive.lm2#L16088):**
 
 ```lm2
 archive\zstd\createThreadPool(input_numThreads)
@@ -3582,9 +3582,9 @@ archive\zstd\createThreadPool(input_numThreads)
 
 **C implementation:** [zstd.c:7925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-7925)
 
-Source: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16574)
+Source: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16083)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1983 (zstd: ZSTD_createThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16574)
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1983 (zstd: ZSTD_createThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16083)
 
 
 <a id="method-capi_566072334303ae06"></a>
@@ -3608,7 +3608,7 @@ ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 - an error status field, which must be tested using ZSTD_isError()
 - both lower and upper bounds, inclusive
 
-**Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L14255):**
+**Call shape [`ZSTD_dParam_getBounds`](../archive.lm2#L13896):**
 
 ```lm2
 archive\zstd\dParam_getBounds(input_dParam)
@@ -3616,9 +3616,9 @@ archive\zstd\dParam_getBounds(input_dParam)
 
 **C implementation:** [zstd.c:45023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45023)
 
-Source: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-696) · [LMX adapter: archive.lm2:14246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14246) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:14246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14246)
+Source: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-696) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:703 (zstd: ZSTD_dParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:14246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14246)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:703 (zstd: ZSTD_dParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887)
 
 
 <a id="method-capi_2cf106090bb714d1"></a>
@@ -3641,7 +3641,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windo
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16631):**
+**Call shape [`ZSTD_decodingBufferSize_min`](../archive.lm2#L16140):**
 
 ```lm2
 archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
@@ -3649,9 +3649,9 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 
 **C implementation:** [zstd.c:45195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45195)
 
-Source: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16623)
+Source: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3197 (zstd: ZSTD_decodingBufferSize_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16623)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3197 (zstd: ZSTD_decodingBufferSize_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
 
 
 <a id="method-capi_ad16ae631e328c4a"></a>
@@ -3697,7 +3697,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_decompress`](../archive.lm2#L15937):**
+**Call shape [`ZSTD_decompress`](../archive.lm2#L15446):**
 
 ```lm2
 archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
@@ -3705,9 +3705,9 @@ archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSi
 
 **C implementation:** [zstd.c:44373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44373)
 
-Source: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-164) · [LMX adapter: archive.lm2:15920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15920) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15920) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-37)
+Source: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-164) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-37)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:173 (zstd: ZSTD_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15920)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:173 (zstd: ZSTD_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429)
 
 
 <a id="method-capi_5274d213365784b7"></a>
@@ -3729,7 +3729,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin`](../archive.lm2#L16369):**
+**Call shape [`ZSTD_decompressBegin`](../archive.lm2#L15878):**
 
 ```lm2
 archive\zstd\decompressBegin(input_dctx)
@@ -3737,9 +3737,9 @@ archive\zstd\decompressBegin(input_dctx)
 
 **C implementation:** [zstd.c:44747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44747)
 
-Source: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3199) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360)
+Source: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3199) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3206 (zstd: ZSTD_decompressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3206 (zstd: ZSTD_decompressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
 
 <a id="method-capi_3820e06f91e5ef2a"></a>
@@ -3760,7 +3760,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDDict ( ZSTD_DCtx * dctx , c
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15612):**
+**Call shape [`ZSTD_decompressBegin_usingDDict`](../archive.lm2#L15121):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
@@ -3768,9 +3768,9 @@ archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 
 **C implementation:** [zstd.c:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44792)
 
-Source: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15594)
+Source: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3208 (zstd: ZSTD_decompressBegin_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15594)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3208 (zstd: ZSTD_decompressBegin_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
 
 <a id="method-capi_a3ef8128b5314c9a"></a>
@@ -3792,7 +3792,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin_usingDict ( ZSTD_DCtx * dctx , co
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L15417):**
+**Call shape [`ZSTD_decompressBegin_usingDict`](../archive.lm2#L14926):**
 
 ```lm2
 archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
@@ -3800,9 +3800,9 @@ archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 
 **C implementation:** [zstd.c:44776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44776)
 
-Source: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+Source: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3207 (zstd: ZSTD_decompressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:15381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15381)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3207 (zstd: ZSTD_decompressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
 
 <a id="method-capi_bf8b1a4f34d984b4"></a>
@@ -3828,9 +3828,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **C implementation:** [zstd.c:47985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-47985)
 
-Source: [zstd.h:3287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287) · [LMX description: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-160)
+Source: [zstd.h:3287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3287 (zstd: ZSTD_decompressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287) · [LMX description: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-160)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3287 (zstd: ZSTD_decompressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287)
 
 
 <a id="method-capi_1f25ccb11bc703ff"></a>
@@ -3861,7 +3861,7 @@ When this exact size is representable, `ZSTD_findDecompressedSize` and `ZSTD_dec
 note 3  : when the decompressed size field isn't available, the upper-bound for that frame is calculated by:
 upper-bound = # blocks * min(128 KB, Window_Size)
 
-**Call shape [`ZSTD_decompressBound`](../archive.lm2#L14585):**
+**Call shape [`ZSTD_decompressBound`](../archive.lm2#L14094):**
 
 ```lm2
 archive\zstd\decompressBound(input_src input_srcSize)
@@ -3869,9 +3869,9 @@ archive\zstd\decompressBound(input_src input_srcSize)
 
 **C implementation:** [zstd.c:43957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43957)
 
-Source: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1578) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569)
+Source: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1578) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1592 (zstd: ZSTD_decompressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1592 (zstd: ZSTD_decompressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
 
 <a id="method-capi_9c211fad7df28e49"></a>
@@ -3897,7 +3897,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * ds
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressContinue`](../archive.lm2#L15505):**
+**Call shape [`ZSTD_decompressContinue`](../archive.lm2#L15014):**
 
 ```lm2
 archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3905,9 +3905,9 @@ archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 
 **C implementation:** [zstd.c:44447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44447)
 
-Source: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3212) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44444)
+Source: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3212) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44444)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3218 (zstd: ZSTD_decompressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3218 (zstd: ZSTD_decompressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
 
 
 <a id="method-capi_bfaccc708e5dbecf"></a>
@@ -3933,7 +3933,7 @@ ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L15517):**
+**Call shape [`ZSTD_decompressDCtx`](../archive.lm2#L15026):**
 
 ```lm2
 archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
@@ -3941,9 +3941,9 @@ archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src inp
 
 **C implementation:** [zstd.c:44358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44358)
 
-Source: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-329) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489)
+Source: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-329) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:337 (zstd: ZSTD_decompressDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:15489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15489)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:337 (zstd: ZSTD_decompressDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
 
 
 <a id="method-capi_679d14c1ce5224b2"></a>
@@ -3998,7 +3998,7 @@ if (isEmpty) {
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_decompressStream`](../archive.lm2#L15654):**
+**Call shape [`ZSTD_decompressStream`](../archive.lm2#L15163):**
 
 ```lm2
 archive\zstd\decompressStream(input_zds input_output input_input)
@@ -4013,9 +4013,9 @@ Streaming decompression function. Call repetitively to consume full input updati
 
 **C implementation:** [zstd.c:45293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45293)
 
-Source: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-956) · [LMX adapter: archive.lm2:15633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15633) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15633) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-56)
+Source: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-956) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-56)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:981 (zstd: ZSTD_decompressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15633)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:981 (zstd: ZSTD_decompressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142)
 
 
 <a id="method-capi_de82321fd284fd28"></a>
@@ -4043,7 +4043,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15589):**
+**Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15098):**
 
 ```lm2
 archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
@@ -4051,9 +4051,9 @@ archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 
 **C implementation:** [zstd.c:45621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45621)
 
-Source: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2679) · [LMX adapter: archive.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15570) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15570)
+Source: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2679) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2685 (zstd: ZSTD_decompressStream_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15570)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2685 (zstd: ZSTD_decompressStream_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079)
 
 
 <a id="method-capi_9300c14320bcd1df"></a>
@@ -4100,7 +4100,7 @@ printf("%25s : %6u -> %7u \n", fname, (unsigned)cSize, (unsigned)rSize);
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L15565):**
+**Call shape [`ZSTD_decompress_usingDDict`](../archive.lm2#L15074):**
 
 ```lm2
 archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
@@ -4108,9 +4108,9 @@ archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 
 **C implementation:** [zstd.c:44851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44851)
 
-Source: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1072) · [LMX adapter: archive.lm2:15547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15547) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15547) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-64)
+Source: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1072) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-64)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1078 (zstd: ZSTD_decompress_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15547)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1078 (zstd: ZSTD_decompress_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056)
 
 
 <a id="method-capi_b3552a02896e9e53"></a>
@@ -4138,7 +4138,7 @@ ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , s
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L15542):**
+**Call shape [`ZSTD_decompress_usingDict`](../archive.lm2#L15051):**
 
 ```lm2
 archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
@@ -4146,9 +4146,9 @@ archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_s
 
 **C implementation:** [zstd.c:44330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44330)
 
-Source: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1003) · [LMX adapter: archive.lm2:15522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15522) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15522)
+Source: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1003) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1011 (zstd: ZSTD_decompress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15522)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1011 (zstd: ZSTD_decompress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031)
 
 
 <a id="method-capi_e6c5d428dab7e149"></a>
@@ -4171,7 +4171,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t s
 
 **Result:** The decompression margin or an error that can be checked with ZSTD_isError().
 
-**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14523):**
+**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14032):**
 
 ```lm2
 archive\zstd\decompressionMargin(input_src input_srcSize)
@@ -4196,9 +4196,9 @@ NOTE: This function supports multi-frame input.
 
 </details>
 
-Source: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1605) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+Source: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1605) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1628 (zstd: ZSTD_decompressionMargin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1628 (zstd: ZSTD_decompressionMargin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
 
 <a id="method-capi_dfaf2482220625de"></a>
@@ -4218,7 +4218,7 @@ ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L16175):**
+**Call shape [`ZSTD_defaultCLevel`](../archive.lm2#L15684):**
 
 ```lm2
 archive\zstd\defaultCLevel()
@@ -4226,9 +4226,9 @@ archive\zstd\defaultCLevel()
 
 **C implementation:** [zstd.c:31933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31933)
 
-Source: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+Source: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:286 (zstd: ZSTD_defaultCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:286 (zstd: ZSTD_defaultCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
 
 <a id="method-capi_fe1d50c3f54854fe"></a>
@@ -4251,7 +4251,7 @@ ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_endStream`](../archive.lm2#L15301):**
+**Call shape [`ZSTD_endStream`](../archive.lm2#L14810):**
 
 ```lm2
 archive\zstd\endStream(input_zcs input_output)
@@ -4259,9 +4259,9 @@ archive\zstd\endStream(input_zcs input_output)
 
 **C implementation:** [zstd.c:31777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31777)
 
-Source: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-902) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293)
+Source: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-902) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:903 (zstd: ZSTD_endStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:903 (zstd: ZSTD_endStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
 
 <a id="method-capi_71d2b336e05d254d"></a>
@@ -4283,7 +4283,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L14400):**
+**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L13909):**
 
 ```lm2
 archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
@@ -4317,9 +4317,9 @@ ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWo
 
 **C implementation:** [zstd.c:25407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25407)
 
-Source: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1826) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392)
+Source: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1826) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1853 (zstd: ZSTD_estimateCCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1853 (zstd: ZSTD_estimateCCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
 
 <a id="method-capi_63daf399bfb00f0a"></a>
@@ -4339,7 +4339,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCCtxParams ( const ZSTD_CCt
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L16453):**
+**Call shape [`ZSTD_estimateCCtxSize_usingCCtxParams`](../archive.lm2#L15962):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
@@ -4347,9 +4347,9 @@ archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 
 **C implementation:** [zstd.c:25358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25358)
 
-Source: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16448)
+Source: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1855 (zstd: ZSTD_estimateCCtxSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16448)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1855 (zstd: ZSTD_estimateCCtxSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
 
 <a id="method-capi_d7d6a878e04b7eca"></a>
@@ -4369,7 +4369,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize_usingCParams ( ZSTD_compressionP
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L14164):**
+**Call shape [`ZSTD_estimateCCtxSize_usingCParams`](../archive.lm2#L13829):**
 
 ```lm2
 archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
@@ -4377,9 +4377,9 @@ archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 
 **C implementation:** [zstd.c:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25377)
 
-Source: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:14159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14159)
+Source: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1854 (zstd: ZSTD_estimateCCtxSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:14159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14159)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1854 (zstd: ZSTD_estimateCCtxSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
 
 <a id="method-capi_7b98909dc81e2d4a"></a>
@@ -4402,7 +4402,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compres
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L16156):**
+**Call shape [`ZSTD_estimateCDictSize`](../archive.lm2#L15665):**
 
 ```lm2
 archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
@@ -4410,9 +4410,9 @@ archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 
 **C implementation:** [zstd.c:29109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29109)
 
-Source: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1884) · [LMX adapter: archive.lm2:16145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16145) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:16145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16145)
+Source: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1884) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1891 (zstd: ZSTD_estimateCDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:16145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16145)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1891 (zstd: ZSTD_estimateCDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654)
 
 
 <a id="method-capi_5af7d6123f171e3b"></a>
@@ -4434,7 +4434,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize_advanced ( size_t dictSize , ZS
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L16127):**
+**Call shape [`ZSTD_estimateCDictSize_advanced`](../archive.lm2#L15636):**
 
 ```lm2
 archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictLoadMethod)
@@ -4442,9 +4442,9 @@ archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 
 **C implementation:** [zstd.c:29096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29096)
 
-Source: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:16117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16117)
+Source: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1892 (zstd: ZSTD_estimateCDictSize_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:16117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16117)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1892 (zstd: ZSTD_estimateCDictSize_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15626)
 
 
 <a id="method-capi_54b1dee9d87ca3d2"></a>
@@ -4466,7 +4466,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L14409):**
+**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L13918):**
 
 ```lm2
 archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
@@ -4495,9 +4495,9 @@ In this case, get total size by adding ZSTD_estimate?DictSize
 
 **C implementation:** [zstd.c:25466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25466)
 
-Source: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1858) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392)
+Source: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1858) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1878 (zstd: ZSTD_estimateCStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:14392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14392)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1878 (zstd: ZSTD_estimateCStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
 
 <a id="method-capi_e17b59ec85ca081b"></a>
@@ -4517,7 +4517,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCCtxParams ( const ZSTD_
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L16458):**
+**Call shape [`ZSTD_estimateCStreamSize_usingCCtxParams`](../archive.lm2#L15967):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
@@ -4525,9 +4525,9 @@ archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 
 **C implementation:** [zstd.c:25419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25419)
 
-Source: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16448)
+Source: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1880 (zstd: ZSTD_estimateCStreamSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:16448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16448)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1880 (zstd: ZSTD_estimateCStreamSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
 
 <a id="method-capi_af004c4456b31fea"></a>
@@ -4547,7 +4547,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize_usingCParams ( ZSTD_compressi
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L14169):**
+**Call shape [`ZSTD_estimateCStreamSize_usingCParams`](../archive.lm2#L13834):**
 
 ```lm2
 archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
@@ -4555,9 +4555,9 @@ archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 
 **C implementation:** [zstd.c:25443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25443)
 
-Source: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:14159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14159)
+Source: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1879 (zstd: ZSTD_estimateCStreamSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:14159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14159)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1879 (zstd: ZSTD_estimateCStreamSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
 
 <a id="method-capi_4593046add561c9c"></a>
@@ -4575,7 +4575,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDCtxSize ( void )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L16276):**
+**Call shape [`ZSTD_estimateDCtxSize`](../archive.lm2#L15785):**
 
 ```lm2
 archive\zstd\estimateDCtxSize()
@@ -4583,9 +4583,9 @@ archive\zstd\estimateDCtxSize()
 
 **C implementation:** [zstd.c:43353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43353)
 
-Source: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+Source: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1856 (zstd: ZSTD_estimateDCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:16243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16243)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1856 (zstd: ZSTD_estimateDCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
 
 <a id="method-capi_e774c65661fac9f3"></a>
@@ -4606,7 +4606,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDDictSize ( size_t dictSize , ZSTD_dictLo
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L16140):**
+**Call shape [`ZSTD_estimateDDictSize`](../archive.lm2#L15649):**
 
 ```lm2
 archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
@@ -4614,9 +4614,9 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 **C implementation:** [zstd.c:43030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43030)
 
-Source: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
+Source: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:15641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15641)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1893 (zstd: ZSTD_estimateDDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1893 (zstd: ZSTD_estimateDDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:15641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15641)
 
 
 <a id="method-capi_b12d9dc9727f1800"></a>
@@ -4636,7 +4636,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize ( size_t maxWindowSize )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L16570):**
+**Call shape [`ZSTD_estimateDStreamSize`](../archive.lm2#L16079):**
 
 ```lm2
 archive\zstd\estimateDStreamSize(input_maxWindowSize)
@@ -4644,9 +4644,9 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 **C implementation:** [zstd.c:45200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45200)
 
-Source: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16565)
+Source: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16074)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1881 (zstd: ZSTD_estimateDStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16565)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1881 (zstd: ZSTD_estimateDStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16074)
 
 
 <a id="method-capi_a522d9c627454efb"></a>
@@ -4667,7 +4667,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_estimateDStreamSize_fromFrame ( const void * src 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14529):**
+**Call shape [`ZSTD_estimateDStreamSize_fromFrame`](../archive.lm2#L14038):**
 
 ```lm2
 archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
@@ -4675,9 +4675,9 @@ archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 **C implementation:** [zstd.c:45208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45208)
 
-Source: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+Source: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1882 (zstd: ZSTD_estimateDStreamSize_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1882 (zstd: ZSTD_estimateDStreamSize_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
 
 <a id="method-capi_b20cfa599edf96bd"></a>
@@ -4715,7 +4715,7 @@ read each contained frame header.
 This is fast as most of the data is skipped,
 however it does mean that all frame data must be present and valid.
 
-**Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L14605):**
+**Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L14114):**
 
 ```lm2
 archive\zstd\findDecompressedSize(input_src input_srcSize)
@@ -4723,9 +4723,9 @@ archive\zstd\findDecompressedSize(input_src input_srcSize)
 
 **C implementation:** [zstd.c:43786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43786)
 
-Source: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1555) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569)
+Source: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1555) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1576 (zstd: ZSTD_findDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1576 (zstd: ZSTD_findDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
 
 <a id="method-capi_aa79a7c76921c349"></a>
@@ -4755,7 +4755,7 @@ Note 2: this method also works with Skippable Frames. In which case,
 it returns the size of the complete skippable frame,
 which is always equal to its content size + 8 bytes for headers.
 
-**Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14542):**
+**Call shape [`ZSTD_findFrameCompressedSize`](../archive.lm2#L14051):**
 
 ```lm2
 archive\zstd\findFrameCompressedSize(input_src input_srcSize)
@@ -4767,17 +4767,17 @@ archive\zstd\findFrameCompressedSize(input_src input_srcSize)
 Compare the result of `findFrameCompressedSize` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed := archive\zstd\findFrameCompressedSize(src srcSize)
-int: matches := observed = expected
+observed :size_t archive\zstd\findFrameCompressedSize(src srcSize)
+matches :int (observed = expected)
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [zstd.c:43946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43946)
 
-Source: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+Source: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
 
 <a id="method-capi_0edae9e26573f9c2"></a>
@@ -4800,7 +4800,7 @@ ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * outp
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_flushStream`](../archive.lm2#L15308):**
+**Call shape [`ZSTD_flushStream`](../archive.lm2#L14817):**
 
 ```lm2
 archive\zstd\flushStream(input_zcs input_output)
@@ -4808,9 +4808,9 @@ archive\zstd\flushStream(input_zcs input_output)
 
 **C implementation:** [zstd.c:31770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31770)
 
-Source: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-900) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293)
+Source: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-900) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:901 (zstd: ZSTD_flushStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:15293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15293)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:901 (zstd: ZSTD_flushStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
 
 <a id="method-capi_d0600b77263e088d"></a>
@@ -4834,7 +4834,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSi
 **Result:** : size of the Frame Header,
 or an error code (if srcSize is too small)
 
-**Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L14550):**
+**Call shape [`ZSTD_frameHeaderSize`](../archive.lm2#L14059):**
 
 ```lm2
 archive\zstd\frameHeaderSize(input_src input_srcSize)
@@ -4846,19 +4846,19 @@ archive\zstd\frameHeaderSize(input_src input_srcSize)
 Locate the byte after the Zstandard frame header before reading the first block.
 
 ```lm2
-size_t: headerBytes := archive\zstd\frameHeaderSize(source sourceBytes)
-uint: failed := archive\zstd\isError(headerBytes)
+headerBytes :size_t archive\zstd\frameHeaderSize(source sourceBytes)
+failed :uint archive\zstd\isError(headerBytes)
 if: failed = 0
-    size_t: firstBlockOffset := headerBytes
+    firstBlockOffset :size_t headerBytes
 ```
 
 The offset is relative to the frame start. Too few input bytes yield an error code that cannot serve as an offset.
 
 **C implementation:** [zstd.c:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43578)
 
-Source: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1594) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+Source: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1594) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1598 (zstd: ZSTD_frameHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14512)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1598 (zstd: ZSTD_frameHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
 
 <a id="method-capi_e3f5c3c6e141fcc6"></a>
@@ -4900,7 +4900,7 @@ static char* createOutFilename_orDie(const char* filename)
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_freeCCtx`](../archive.lm2#L16296):**
+**Call shape [`ZSTD_freeCCtx`](../archive.lm2#L15805):**
 
 ```lm2
 archive\zstd\freeCCtx(input_cctx)
@@ -4908,9 +4908,9 @@ archive\zstd\freeCCtx(input_cctx)
 
 **C implementation:** [zstd.c:23756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23756)
 
-Source: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:16290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16290) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-63)
+Source: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-63)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:304 (zstd: ZSTD_freeCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:16290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16290)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:304 (zstd: ZSTD_freeCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
 
 
 <a id="method-capi_a988b594bb4a21c9"></a>
@@ -4932,7 +4932,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L16324):**
+**Call shape [`ZSTD_freeCCtxParams`](../archive.lm2#L15833):**
 
 ```lm2
 archive\zstd\freeCCtxParams(input_params)
@@ -4940,9 +4940,9 @@ archive\zstd\freeCCtxParams(input_params)
 
 **C implementation:** [zstd.c:23929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23929)
 
-Source: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:16312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16312)
+Source: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2455 (zstd: ZSTD_freeCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:16312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16312)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2455 (zstd: ZSTD_freeCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
 
 <a id="method-capi_b8f26b19fb621e5a"></a>
@@ -4980,7 +4980,7 @@ ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_freeCDict`](../archive.lm2#L16335):**
+**Call shape [`ZSTD_freeCDict`](../archive.lm2#L15844):**
 
 ```lm2
 archive\zstd\freeCDict(input_CDict)
@@ -4988,9 +4988,9 @@ archive\zstd\freeCDict(input_CDict)
 
 **C implementation:** [zstd.c:29329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29329)
 
-Source: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1037) · [LMX adapter: archive.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16329) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16329) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-104)
+Source: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1037) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-104)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1040 (zstd: ZSTD_freeCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:16329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16329)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1040 (zstd: ZSTD_freeCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838)
 
 
 <a id="method-capi_e48f3c63ea7fe5c7"></a>
@@ -5012,7 +5012,7 @@ ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeCStream`](../archive.lm2#L16346):**
+**Call shape [`ZSTD_freeCStream`](../archive.lm2#L15855):**
 
 ```lm2
 archive\zstd\freeCStream(input_zcs)
@@ -5020,9 +5020,9 @@ archive\zstd\freeCStream(input_zcs)
 
 **C implementation:** [zstd.c:29535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29535)
 
-Source: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:16340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16340)
+Source: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:15849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15849)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:810 (zstd: ZSTD_freeCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:16340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16340)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:810 (zstd: ZSTD_freeCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:15849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15849)
 
 
 <a id="method-capi_9519bc16376e96aa"></a>
@@ -5064,7 +5064,7 @@ int main(int argc, const char** argv)
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_freeDCtx`](../archive.lm2#L16375):**
+**Call shape [`ZSTD_freeDCtx`](../archive.lm2#L15884):**
 
 ```lm2
 archive\zstd\freeDCtx(input_dctx)
@@ -5072,9 +5072,9 @@ archive\zstd\freeDCtx(input_dctx)
 
 **C implementation:** [zstd.c:43476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43476)
 
-Source: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-72)
+Source: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-72)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:327 (zstd: ZSTD_freeDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:327 (zstd: ZSTD_freeDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
 
 <a id="method-capi_8194a25f0ec8d847"></a>
@@ -5112,7 +5112,7 @@ ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_freeDDict`](../archive.lm2#L16391):**
+**Call shape [`ZSTD_freeDDict`](../archive.lm2#L15900):**
 
 ```lm2
 archive\zstd\freeDDict(input_ddict)
@@ -5120,9 +5120,9 @@ archive\zstd\freeDDict(input_ddict)
 
 **C implementation:** [zstd.c:43017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43017)
 
-Source: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1067) · [LMX adapter: archive.lm2:16385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16385) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:16385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16385) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-96)
+Source: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1067) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-96)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1070 (zstd: ZSTD_freeDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:16385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16385)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1070 (zstd: ZSTD_freeDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894)
 
 
 <a id="method-capi_529d7b119ee8f933"></a>
@@ -5144,7 +5144,7 @@ ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_freeDStream`](../archive.lm2#L16402):**
+**Call shape [`ZSTD_freeDStream`](../archive.lm2#L15911):**
 
 ```lm2
 archive\zstd\freeDStream(input_zds)
@@ -5152,9 +5152,9 @@ archive\zstd\freeDStream(input_zds)
 
 **C implementation:** [zstd.c:44883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44883)
 
-Source: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:16396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16396)
+Source: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:942 (zstd: ZSTD_freeDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:16396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16396)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:942 (zstd: ZSTD_freeDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
 
 <a id="method-capi_b625862812a3c2ab"></a>
@@ -5174,7 +5174,7 @@ ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L16419):**
+**Call shape [`ZSTD_freeThreadPool`](../archive.lm2#L15928):**
 
 ```lm2
 archive\zstd\freeThreadPool(input_pool)
@@ -5182,9 +5182,9 @@ archive\zstd\freeThreadPool(input_pool)
 
 **C implementation:** [zstd.c:8018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-8018)
 
-Source: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:16414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16414)
+Source: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:15923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15923)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1984 (zstd: ZSTD_freeThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:16414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16414)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1984 (zstd: ZSTD_freeThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:15923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15923)
 
 
 <a id="method-capi_90803b6c8419d2ee"></a>
@@ -5210,9 +5210,9 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 **C implementation:** [zstd.c:27050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27050)
 
-Source: [zstd.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196) · [zstd.c:6089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6089) · [zstd.c:6090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6090) · [zstd.c:6093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6093) · [zstd.c:6094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6094) · [zstd.c:6087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6087)
+Source: [zstd.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [zstd.c:6089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6089) · [zstd.c:6090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6090) · [zstd.c:6093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6093) · [zstd.c:6094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6094) · [zstd.c:6087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6087)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1695 (zstd: ZSTD_generateSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1695 (zstd: ZSTD_generateSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695)
 
 
 <a id="method-capi_6d220f0cceac8118"></a>
@@ -5234,9 +5234,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **C implementation:** [zstd.c:28410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28410)
 
-Source: [zstd.h:3283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283) · [LMX description: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-197)
+Source: [zstd.h:3283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3283 (zstd: ZSTD_getBlockSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283) · [LMX description: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-197)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3283 (zstd: ZSTD_getBlockSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283)
 
 
 <a id="method-capi_a3addaaba370fde2"></a>
@@ -5259,7 +5259,7 @@ ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_getCParams ( int compressionL
 **Result:** ZSTD_compressionParameters structure for a selected compression level and estimated srcSize.
 `estimatedSrcSize` value is optional, select 0 if not known
 
-**Call shape [`ZSTD_getCParams`](../archive.lm2#L14726):**
+**Call shape [`ZSTD_getCParams`](../archive.lm2#L14235):**
 
 ```lm2
 archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5267,9 +5267,9 @@ archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 **C implementation:** [zstd.c:32045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32045)
 
-Source: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2017) · [LMX adapter: archive.lm2:14714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14714) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14714)
+Source: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2017) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2020 (zstd: ZSTD_getCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14714)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2020 (zstd: ZSTD_getCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223)
 
 
 <a id="method-capi_a30eb585b0e111be"></a>
@@ -5292,9 +5292,9 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 **C implementation:** [zstd.c:43833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43833)
 
-Source: [zstd.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214) · [LMX description: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-199)
+Source: [zstd.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:214 (zstd: ZSTD_getDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214) · [LMX description: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-199)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:214 (zstd: ZSTD_getDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214)
 
 
 <a id="method-capi_1a6f075cf11d4ffb"></a>
@@ -5316,7 +5316,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L16480):**
+**Call shape [`ZSTD_getDictID_fromCDict`](../archive.lm2#L15989):**
 
 ```lm2
 archive\zstd\getDictID_fromCDict(input_cdict)
@@ -5324,9 +5324,9 @@ archive\zstd\getDictID_fromCDict(input_cdict)
 
 **C implementation:** [zstd.c:29406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29406)
 
-Source: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1094) · [LMX adapter: archive.lm2:16472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16472) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:16472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16472)
+Source: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1094) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1098 (zstd: ZSTD_getDictID_fromCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:16472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16472)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1098 (zstd: ZSTD_getDictID_fromCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981)
 
 
 <a id="method-capi_6ae584679becb71d"></a>
@@ -5368,7 +5368,7 @@ CHECK(actualDictID == expectedDictID,
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16522):**
+**Call shape [`ZSTD_getDictID_fromDDict`](../archive.lm2#L16031):**
 
 ```lm2
 archive\zstd\getDictID_fromDDict(input_ddict)
@@ -5376,9 +5376,9 @@ archive\zstd\getDictID_fromDDict(input_ddict)
 
 **C implementation:** [zstd.c:43048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43048)
 
-Source: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1100) · [LMX adapter: archive.lm2:16514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16514) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16514) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-50)
+Source: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1100) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-50)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1104 (zstd: ZSTD_getDictID_fromDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16514)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1104 (zstd: ZSTD_getDictID_fromDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023)
 
 
 <a id="method-capi_041813f41e26ad9d"></a>
@@ -5401,7 +5401,7 @@ ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSi
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L14508):**
+**Call shape [`ZSTD_getDictID_fromDict`](../archive.lm2#L14017):**
 
 ```lm2
 archive\zstd\getDictID_fromDict(input_dict input_dictSize)
@@ -5409,9 +5409,9 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 **C implementation:** [zstd.c:44819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44819)
 
-Source: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1088) · [LMX adapter: archive.lm2:14499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14499) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14499)
+Source: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1088) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1092 (zstd: ZSTD_getDictID_fromDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14499)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1092 (zstd: ZSTD_getDictID_fromDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008)
 
 
 <a id="method-capi_c5e192fbf915632c"></a>
@@ -5454,7 +5454,7 @@ CHECK(actualDictID == expectedDictID,
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14565):**
+**Call shape [`ZSTD_getDictID_fromFrame`](../archive.lm2#L14074):**
 
 ```lm2
 archive\zstd\getDictID_fromFrame(input_src input_srcSize)
@@ -5471,9 +5471,9 @@ Whatever dictionary is necessary is a hidden piece of information. Note : this u
 
 **C implementation:** [zstd.c:44839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44839)
 
-Source: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1106) · [LMX adapter: archive.lm2:14554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14554) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14554) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-51)
+Source: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1106) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-51)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1116 (zstd: ZSTD_getDictID_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14554)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1116 (zstd: ZSTD_getDictID_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063)
 
 
 <a id="method-capi_76814638b8f45501"></a>
@@ -5495,7 +5495,7 @@ ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 
 **Native result:** `ZSTD_ErrorCode`.
 
-**Call shape [`ZSTD_getErrorCode`](../archive.lm2#L16561):**
+**Call shape [`ZSTD_getErrorCode`](../archive.lm2#L16070):**
 
 ```lm2
 archive\zstd\getErrorCode(input_functionResult)
@@ -5503,9 +5503,9 @@ archive\zstd\getErrorCode(input_functionResult)
 
 **C implementation:** [zstd.c:16061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16061)
 
-Source: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16555)
+Source: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16064)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:282 (zstd: ZSTD_getErrorCode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16555)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:282 (zstd: ZSTD_getErrorCode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16064)
 
 
 <a id="method-capi_44bbfeb8d8ce01cb"></a>
@@ -5527,7 +5527,7 @@ ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_getErrorName`](../archive.lm2#L16589):**
+**Call shape [`ZSTD_getErrorName`](../archive.lm2#L16098):**
 
 ```lm2
 archive\zstd\getErrorName(input_result)
@@ -5535,9 +5535,9 @@ archive\zstd\getErrorName(input_result)
 
 **C implementation:** [zstd.c:16057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16057)
 
-Source: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16583)
+Source: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16092)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:283 (zstd: ZSTD_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16583)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:283 (zstd: ZSTD_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16092)
 
 
 <a id="method-capi_58f634ae736cf2c3"></a>
@@ -5559,7 +5559,7 @@ ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_getErrorString`](../archive.lm2#L14068):**
+**Call shape [`ZSTD_getErrorString`](../archive.lm2#L13805):**
 
 ```lm2
 archive\zstd\getErrorString(input_code)
@@ -5567,9 +5567,9 @@ archive\zstd\getErrorString(input_code)
 
 **C implementation:** [zstd.c:16065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16065)
 
-Source: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:14062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14062)
+Source: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:13799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13799)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd_errors.h:100 (zstd: ZSTD_getErrorString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:14062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14062)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd_errors.h:100 (zstd: ZSTD_getErrorString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:13799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13799)
 
 
 <a id="method-capi_13af5c9a3b508a69"></a>
@@ -5614,7 +5614,7 @@ void* const rBuff = malloc_orDie((size_t)rSize);
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L14616):**
+**Call shape [`ZSTD_getFrameContentSize`](../archive.lm2#L14125):**
 
 ```lm2
 archive\zstd\getFrameContentSize(input_src input_srcSize)
@@ -5646,9 +5646,9 @@ note: This function replaces `ZSTD_getDecompressedSize()`.
 
 **C implementation:** [zstd.c:43712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43712)
 
-Source: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-179) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-26)
+Source: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-179) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-26)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:205 (zstd: ZSTD_getFrameContentSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14569)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:205 (zstd: ZSTD_getFrameContentSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
 <a id="scenario-zstd-frame-size"></a>
 **Read the decoded size from a Zstandard frame**
@@ -5663,21 +5663,21 @@ include: "../bindings/extensions/zstd.lm2"
 ZstdFrameSize:
     return: int
     run:
-        [512]uchar: input
-        [600]uchar: packed
-        [512]uchar: restored
-        size_t: i := 0
+        input :[512]uchar
+        packed :[600]uchar
+        restored :[512]uchar
+        i :size_t 0
         while: i < 512
             input[i] := i % 17
             i += 1
-        size_t: count := archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
+        count :size_t archive\zstd\compress(@packed[0] 600 @input[0] 512 3)
         if: archive\isError(count) != 0
             return: 1
         if: archive\getFrameContentSize(@packed[0] count) != 512
             return: 1
         if: archive\getFrameContentSize(@packed[0] 3) != ZstdNative\ZSTD_CONTENTSIZE_ERROR()
             return: 1
-        size_t: decoded := archive\decompress(@restored[0] 512 @packed[0] count)
+        decoded :size_t archive\decompress(@restored[0] 512 @packed[0] count)
         if: archive\isError(decoded) != 0 || decoded != 512
             return: 1
         if: Standard\memcmp(@input[0] @restored[0] 512) != 0
@@ -5714,7 +5714,7 @@ ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void 
 >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
 or an error code, which can be tested using ZSTD_isError()
 
-**Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L15672):**
+**Call shape [`ZSTD_getFrameHeader`](../archive.lm2#L15181):**
 
 ```lm2
 archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
@@ -5722,9 +5722,9 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 **C implementation:** [zstd.c:43702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43702)
 
-Source: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-244) · [LMX adapter: archive.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15659) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15659)
+Source: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-244) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:249 (zstd: ZSTD_getFrameHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15659)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:249 (zstd: ZSTD_getFrameHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168)
 
 
 <a id="method-capi_2346f1c391c9ea22"></a>
@@ -5749,7 +5749,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhP
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15690):**
+**Call shape [`ZSTD_getFrameHeader_advanced`](../archive.lm2#L15199):**
 
 ```lm2
 archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_format)
@@ -5757,9 +5757,9 @@ archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 **C implementation:** [zstd.c:43590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43590)
 
-Source: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1600) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15677) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15677)
+Source: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1600) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1603 (zstd: ZSTD_getFrameHeader_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15677)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1603 (zstd: ZSTD_getFrameHeader_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186)
 
 
 <a id="method-capi_87f801e8240409ad"></a>
@@ -5781,7 +5781,7 @@ ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_C
 
 **Native result:** `ZSTD_frameProgression`.
 
-**Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L16432):**
+**Call shape [`ZSTD_getFrameProgression`](../archive.lm2#L15941):**
 
 ```lm2
 archive\zstd\getFrameProgression(input_cctx)
@@ -5789,9 +5789,9 @@ archive\zstd\getFrameProgression(input_cctx)
 
 **C implementation:** [zstd.c:25481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25481)
 
-Source: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2818) · [LMX adapter: archive.lm2:16424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16424) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:16424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16424)
+Source: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2818) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2824 (zstd: ZSTD_getFrameProgression)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:16424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16424)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2824 (zstd: ZSTD_getFrameProgression)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933)
 
 
 <a id="method-capi_622bc55c200ead3e"></a>
@@ -5815,7 +5815,7 @@ ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsig
 
 **Native result:** `ZSTD_parameters`.
 
-**Call shape [`ZSTD_getParams`](../archive.lm2#L14743):**
+**Call shape [`ZSTD_getParams`](../archive.lm2#L14252):**
 
 ```lm2
 archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictSize)
@@ -5823,9 +5823,9 @@ archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictS
 
 **C implementation:** [zstd.c:32071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32071)
 
-Source: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2022) · [LMX adapter: archive.lm2:14730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14730) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14730)
+Source: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2022) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2025 (zstd: ZSTD_getParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14730)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2025 (zstd: ZSTD_getParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239)
 
 
 <a id="method-capi_fe3cad5a76fe302e"></a>
@@ -5848,7 +5848,7 @@ ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel 
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_initCStream`](../archive.lm2#L15288):**
+**Call shape [`ZSTD_initCStream`](../archive.lm2#L14797):**
 
 ```lm2
 archive\zstd\initCStream(input_zcs input_compressionLevel)
@@ -5868,9 +5868,9 @@ to compress with a dictionary.
 
 **C implementation:** [zstd.c:29669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29669)
 
-Source: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-882) · [LMX adapter: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15280) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15280)
+Source: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-882) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:892 (zstd: ZSTD_initCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:15280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15280)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:892 (zstd: ZSTD_initCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789)
 
 
 <a id="method-capi_36ff9e540b219002"></a>
@@ -5896,9 +5896,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **C implementation:** [zstd.c:29627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29627)
 
-Source: [zstd.h:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750) · [LMX description: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-213)
+Source: [zstd.h:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2750 (zstd: ZSTD_initCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750) · [LMX description: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-213)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2750 (zstd: ZSTD_initCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750)
 
 
 <a id="method-capi_e78c155bac5860e5"></a>
@@ -5922,9 +5922,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **C implementation:** [zstd.c:29654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29654)
 
-Source: [zstd.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714) · [LMX description: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-214)
+Source: [zstd.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2714 (zstd: ZSTD_initCStream_srcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714) · [LMX description: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-214)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2714 (zstd: ZSTD_initCStream_srcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714)
 
 
 <a id="method-capi_d73c0b39a455dd4a"></a>
@@ -5947,9 +5947,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **C implementation:** [zstd.c:29614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29614)
 
-Source: [zstd.h:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765) · [LMX description: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-215)
+Source: [zstd.h:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2765 (zstd: ZSTD_initCStream_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765) · [LMX description: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-215)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2765 (zstd: ZSTD_initCStream_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765)
 
 
 <a id="method-capi_a2f606ed3fcaf549"></a>
@@ -5974,9 +5974,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 **C implementation:** [zstd.c:29600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29600)
 
-Source: [zstd.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781) · [LMX description: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-216)
+Source: [zstd.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2781 (zstd: ZSTD_initCStream_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781) · [LMX description: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-216)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2781 (zstd: ZSTD_initCStream_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781)
 
 
 <a id="method-capi_cc19338a9fd0065e"></a>
@@ -6001,9 +6001,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **C implementation:** [zstd.c:29645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29645)
 
-Source: [zstd.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732) · [LMX description: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-217)
+Source: [zstd.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2732 (zstd: ZSTD_initCStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732) · [LMX description: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-217)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2732 (zstd: ZSTD_initCStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732)
 
 
 <a id="method-capi_4b578587d85d89db"></a>
@@ -6025,7 +6025,7 @@ ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_initDStream`](../archive.lm2#L16409):**
+**Call shape [`ZSTD_initDStream`](../archive.lm2#L15918):**
 
 ```lm2
 archive\zstd\initDStream(input_zds)
@@ -6042,9 +6042,9 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 **C implementation:** [zstd.c:44948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44948)
 
-Source: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-946) · [LMX adapter: archive.lm2:16396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16396) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:16396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16396)
+Source: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-946) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:954 (zstd: ZSTD_initDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:16396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16396)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:954 (zstd: ZSTD_initDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
 
 <a id="method-capi_db92c717ae962271"></a>
@@ -6067,9 +6067,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 **C implementation:** [zstd.c:44959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44959)
 
-Source: [zstd.h:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864) · [LMX description: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-219)
+Source: [zstd.h:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2864 (zstd: ZSTD_initDStream_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864) · [LMX description: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-219)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2864 (zstd: ZSTD_initDStream_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864)
 
 
 <a id="method-capi_bf58228fbdd4a13d"></a>
@@ -6093,9 +6093,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 **C implementation:** [zstd.c:44939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44939)
 
-Source: [zstd.h:2853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853) · [LMX description: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-220)
+Source: [zstd.h:2853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2853 (zstd: ZSTD_initDStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853) · [LMX description: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-220)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2853 (zstd: ZSTD_initDStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853)
 
 
 <a id="method-capi_b674299c1eca324c"></a>
@@ -6130,7 +6130,7 @@ For one-shot decompression, ZSTD_decompress_usingDict() needs no allocation. Oth
 
 Limitation 3 : static dctx is incompatible with legacy support.
 
-**Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L15730):**
+**Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L15239):**
 
 ```lm2
 archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
@@ -6138,9 +6138,9 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 
 **C implementation:** [zstd.c:23699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23699)
 
-Source: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15711) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15711)
+Source: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1919 (zstd: ZSTD_initStaticCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15711)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1919 (zstd: ZSTD_initStaticCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220)
 
 
 <a id="method-capi_fa5375ef900d0d39"></a>
@@ -6166,7 +6166,7 @@ ZSTDLIB_STATIC_API const ZSTD_CDict * ZSTD_initStaticCDict ( void * workspace , 
 
 **Native result:** `const ZSTD_CDict *`.
 
-**Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L15963):**
+**Call shape [`ZSTD_initStaticCDict`](../archive.lm2#L15472):**
 
 ```lm2
 archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType input_cParams)
@@ -6174,9 +6174,9 @@ archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict inpu
 
 **C implementation:** [zstd.c:29355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29355)
 
-Source: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15942) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29347)
+Source: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15451) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29347)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1925 (zstd: ZSTD_initStaticCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15942)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1925 (zstd: ZSTD_initStaticCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15451)
 
 
 <a id="method-capi_bcd3b262c5c0ff73"></a>
@@ -6199,7 +6199,7 @@ ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , si
 
 **Native result:** `ZSTD_CStream *`.
 
-**Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L15742):**
+**Call shape [`ZSTD_initStaticCStream`](../archive.lm2#L15251):**
 
 ```lm2
 archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
@@ -6207,9 +6207,9 @@ archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 
 **C implementation:** [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525)
 
-Source: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15734) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15734)
+Source: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1920 (zstd: ZSTD_initStaticCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15734)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1920 (zstd: ZSTD_initStaticCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243)
 
 
 <a id="method-capi_eb12b2fe87c7e12e"></a>
@@ -6230,7 +6230,7 @@ ZSTDLIB_STATIC_API ZSTD_DCtx * ZSTD_initStaticDCtx ( void * workspace , size_t w
 
 **Native result:** `ZSTD_DCtx *`.
 
-**Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L15753):**
+**Call shape [`ZSTD_initStaticDCtx`](../archive.lm2#L15262):**
 
 ```lm2
 archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
@@ -6238,9 +6238,9 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 
 **C implementation:** [zstd.c:43408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43408)
 
-Source: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15746)
+Source: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15255)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1922 (zstd: ZSTD_initStaticDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15746)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1922 (zstd: ZSTD_initStaticDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15255)
 
 
 <a id="method-capi_c4f5334b719e9e88"></a>
@@ -6265,7 +6265,7 @@ ZSTDLIB_STATIC_API const ZSTD_DDict * ZSTD_initStaticDDict ( void * workspace , 
 
 **Native result:** `const ZSTD_DDict *`.
 
-**Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L15985):**
+**Call shape [`ZSTD_initStaticDDict`](../archive.lm2#L15494):**
 
 ```lm2
 archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict input_dictSize input_dictLoadMethod input_dictContentType)
@@ -6273,9 +6273,9 @@ archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 
 **C implementation:** [zstd.c:42993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-42993)
 
-Source: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15968)
+Source: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15477)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1932 (zstd: ZSTD_initStaticDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15968)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1932 (zstd: ZSTD_initStaticDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15477)
 
 
 <a id="method-capi_956e2742c7fd5dd6"></a>
@@ -6298,7 +6298,7 @@ ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , si
 
 **Native result:** `ZSTD_DStream *`.
 
-**Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L15765):**
+**Call shape [`ZSTD_initStaticDStream`](../archive.lm2#L15274):**
 
 ```lm2
 archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
@@ -6306,9 +6306,9 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 
 **C implementation:** [zstd.c:44873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44873)
 
-Source: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15757)
+Source: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15266)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1923 (zstd: ZSTD_initStaticDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15757)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1923 (zstd: ZSTD_initStaticDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15266)
 
 
 <a id="method-capi_357cc420a044f45f"></a>
@@ -6334,9 +6334,9 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 **C implementation:** [zstd.c:44029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44029)
 
-Source: [zstd.h:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289) · [LMX description: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-227)
+Source: [zstd.h:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3289 (zstd: ZSTD_insertBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289) · [LMX description: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-227)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3289 (zstd: ZSTD_insertBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289)
 
 
 <a id="method-capi_b631dccf97cf6f6a"></a>
@@ -6356,7 +6356,7 @@ ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L16184):**
+**Call shape [`ZSTD_isDeterministicBuild`](../archive.lm2#L15693):**
 
 ```lm2
 archive\zstd\isDeterministicBuild()
@@ -6364,9 +6364,9 @@ archive\zstd\isDeterministicBuild()
 
 **C implementation:** [zstd.c:16067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16067)
 
-Source: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3226) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+Source: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3226) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3236 (zstd: ZSTD_isDeterministicBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3236 (zstd: ZSTD_isDeterministicBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
 
 <a id="method-capi_9dd75f33780541a0"></a>
@@ -6408,7 +6408,7 @@ if (nbThreads > 1) {
 
 Supply the input files. The `dictionary_*` examples also need a dictionary file. Example license — BSD-3-Clause.
 
-**Call shape [`ZSTD_isError`](../archive.lm2#L16600):**
+**Call shape [`ZSTD_isError`](../archive.lm2#L16109):**
 
 ```lm2
 archive\zstd\isError(input_result)
@@ -6416,9 +6416,9 @@ archive\zstd\isError(input_result)
 
 **C implementation:** [zstd.c:16053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16053)
 
-Source: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-276) · [LMX adapter: archive.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16593) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16593) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-47)
+Source: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-276) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-47)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:281 (zstd: ZSTD_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16593)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:281 (zstd: ZSTD_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102)
 
 
 <a id="method-capi_e42cdb55c836df41"></a>
@@ -6441,7 +6441,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_isFrame`](../archive.lm2#L14442):**
+**Call shape [`ZSTD_isFrame`](../archive.lm2#L13951):**
 
 ```lm2
 archive\zstd\isFrame(input_buffer input_size)
@@ -6449,9 +6449,9 @@ archive\zstd\isFrame(input_buffer input_size)
 
 **C implementation:** [zstd.c:43528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43528)
 
-Source: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2518) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432)
+Source: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2518) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2523 (zstd: ZSTD_isFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2523 (zstd: ZSTD_isFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
 
 <a id="method-capi_9dad9af652a2116d"></a>
@@ -6474,7 +6474,7 @@ ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t
 
 **Native result:** `unsigned`.
 
-**Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L14449):**
+**Call shape [`ZSTD_isSkippableFrame`](../archive.lm2#L13958):**
 
 ```lm2
 archive\zstd\isSkippableFrame(input_buffer input_size)
@@ -6482,9 +6482,9 @@ archive\zstd\isSkippableFrame(input_buffer input_size)
 
 **C implementation:** [zstd.c:43545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43545)
 
-Source: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1815) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432)
+Source: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1815) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1818 (zstd: ZSTD_isSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:14432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14432)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1818 (zstd: ZSTD_isSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
 
 <a id="method-capi_4e215c2c331de2c6"></a>
@@ -6504,7 +6504,7 @@ ZSTDLIB_API int ZSTD_maxCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_maxCLevel`](../archive.lm2#L16190):**
+**Call shape [`ZSTD_maxCLevel`](../archive.lm2#L15699):**
 
 ```lm2
 archive\zstd\maxCLevel()
@@ -6512,9 +6512,9 @@ archive\zstd\maxCLevel()
 
 **C implementation:** [zstd.c:31931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31931)
 
-Source: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+Source: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:285 (zstd: ZSTD_maxCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:285 (zstd: ZSTD_maxCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
 
 <a id="method-capi_78817dc0b704ec5a"></a>
@@ -6537,7 +6537,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences 
 
 **Result:** : number of sequences left after merging
 
-**Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15706):**
+**Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15215):**
 
 ```lm2
 archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
@@ -6556,9 +6556,9 @@ setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
 
 **C implementation:** [zstd.c:27085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27085)
 
-Source: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1699) · [LMX adapter: archive.lm2:15695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15695) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15695)
+Source: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1699) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1710 (zstd: ZSTD_mergeBlockDelimiters)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15695)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1710 (zstd: ZSTD_mergeBlockDelimiters)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204)
 
 
 <a id="method-capi_97ca6b7d954da259"></a>
@@ -6578,7 +6578,7 @@ ZSTDLIB_API int ZSTD_minCLevel ( void )
 
 **Native result:** `int`.
 
-**Call shape [`ZSTD_minCLevel`](../archive.lm2#L16196):**
+**Call shape [`ZSTD_minCLevel`](../archive.lm2#L15705):**
 
 ```lm2
 archive\zstd\minCLevel()
@@ -6586,9 +6586,9 @@ archive\zstd\minCLevel()
 
 **C implementation:** [zstd.c:31932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31932)
 
-Source: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+Source: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:284 (zstd: ZSTD_minCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:16169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16169)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:284 (zstd: ZSTD_minCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
 
 <a id="method-capi_43befd72b02b80f0"></a>
@@ -6608,7 +6608,7 @@ ZSTDLIB_STATIC_API ZSTD_nextInputType_e ZSTD_nextInputType ( ZSTD_DCtx * dctx )
 
 **Native result:** `ZSTD_nextInputType_e`.
 
-**Call shape [`ZSTD_nextInputType`](../archive.lm2#L16356):**
+**Call shape [`ZSTD_nextInputType`](../archive.lm2#L15865):**
 
 ```lm2
 archive\zstd\nextInputType(input_dctx)
@@ -6616,9 +6616,9 @@ archive\zstd\nextInputType(input_dctx)
 
 **C implementation:** [zstd.c:44414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44414)
 
-Source: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:16351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16351)
+Source: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:15860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15860)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3222 (zstd: ZSTD_nextInputType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:16351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16351)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3222 (zstd: ZSTD_nextInputType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:15860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15860)
 
 
 <a id="method-capi_4704d1af4174d333"></a>
@@ -6638,7 +6638,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_nextSrcSizeToDecompress ( ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L16380):**
+**Call shape [`ZSTD_nextSrcSizeToDecompress`](../archive.lm2#L15889):**
 
 ```lm2
 archive\zstd\nextSrcSizeToDecompress(input_dctx)
@@ -6646,9 +6646,9 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 
 **C implementation:** [zstd.c:44394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44394)
 
-Source: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360)
+Source: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3210 (zstd: ZSTD_nextSrcSizeToDecompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:16360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16360)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3210 (zstd: ZSTD_nextSrcSizeToDecompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
 
 <a id="method-capi_c2bf796aa3e0957d"></a>
@@ -6674,7 +6674,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapac
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L16079):**
+**Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L15588):**
 
 ```lm2
 archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
@@ -6693,9 +6693,9 @@ Returns an error if destination buffer is not large enough, or if the frame is n
 
 **C implementation:** [zstd.c:43757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43757)
 
-Source: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1800) · [LMX adapter: archive.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16062) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16062) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43749)
+Source: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1800) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43749)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1811 (zstd: ZSTD_readSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:16062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16062)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1811 (zstd: ZSTD_readSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571)
 
 
 <a id="method-capi_0204a01127fc15e3"></a>
@@ -6717,7 +6717,7 @@ ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void 
 
 **Native result:** `void`.
 
-**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L15037):**
+**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L14546):**
 
 ```lm2
 archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
@@ -6747,9 +6747,9 @@ calling this function.
 
 **C implementation:** [zstd.c:32077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32077)
 
-Source: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15027) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15027)
+Source: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:15027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15027)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536)
 
 
 <a id="method-capi_29cc3122c194a213"></a>
@@ -6772,9 +6772,9 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 **C implementation:** [zstd.c:29561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29561)
 
-Source: [zstd.h:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806) · [LMX description: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-239)
+Source: [zstd.h:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2806 (zstd: ZSTD_resetCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806) · [LMX description: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-239)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2806 (zstd: ZSTD_resetCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806)
 
 
 <a id="method-capi_8a854b1a8d75c682"></a>
@@ -6796,9 +6796,9 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 **C implementation:** [zstd.c:44970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44970)
 
-Source: [zstd.h:2874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874) · [LMX description: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-240)
+Source: [zstd.h:2874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2874 (zstd: ZSTD_resetDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874) · [LMX description: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-240)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2874 (zstd: ZSTD_resetDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874)
 
 
 <a id="method-capi_7dbefc9b47df67de"></a>
@@ -6823,7 +6823,7 @@ from a buffer of srcSize bytes
 
 note : returns number of sequences - to get bytes, multiply by sizeof(ZSTD_Sequence).
 
-**Call shape [`ZSTD_sequenceBound`](../archive.lm2#L16618):**
+**Call shape [`ZSTD_sequenceBound`](../archive.lm2#L16127):**
 
 ```lm2
 archive\zstd\sequenceBound(input_srcSize)
@@ -6831,9 +6831,9 @@ archive\zstd\sequenceBound(input_srcSize)
 
 **C implementation:** [zstd.c:27044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27044)
 
-Source: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16604) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16604)
+Source: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16604)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
 
 
 <a id="method-capi_94accdbfaea32920"></a>
@@ -6855,7 +6855,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L16443):**
+**Call shape [`ZSTD_sizeof_CCtx`](../archive.lm2#L15952):**
 
 ```lm2
 archive\zstd\sizeof_CCtx(input_cctx)
@@ -6863,9 +6863,9 @@ archive\zstd\sizeof_CCtx(input_cctx)
 
 **C implementation:** [zstd.c:23781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23781)
 
-Source: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1303) · [LMX adapter: archive.lm2:16436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16436) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:16436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16436)
+Source: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1303) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1306 (zstd: ZSTD_sizeof_CCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:16436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16436)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1306 (zstd: ZSTD_sizeof_CCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945)
 
 
 <a id="method-capi_8fe3f13389cb8466"></a>
@@ -6885,7 +6885,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CDict ( const ZSTD_CDict * cdict )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L16468):**
+**Call shape [`ZSTD_sizeof_CDict`](../archive.lm2#L15977):**
 
 ```lm2
 archive\zstd\sizeof_CDict(input_cdict)
@@ -6897,17 +6897,17 @@ archive\zstd\sizeof_CDict(input_cdict)
 Compare the result of `sizeof_CDict` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured := archive\zstd\sizeof_CDict(cdict)
-int: atLeast16 := measured >= 16
+measured :size_t archive\zstd\sizeof_CDict(cdict)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [zstd.c:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29115)
 
-Source: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:16463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16463)
+Source: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:15972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15972)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1310 (zstd: ZSTD_sizeof_CDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:16463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16463)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1310 (zstd: ZSTD_sizeof_CDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:15972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15972)
 
 
 <a id="method-capi_ca2a92c5df8c382a"></a>
@@ -6927,7 +6927,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_CStream ( const ZSTD_CStream * zcs )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L16490):**
+**Call shape [`ZSTD_sizeof_CStream`](../archive.lm2#L15999):**
 
 ```lm2
 archive\zstd\sizeof_CStream(input_zcs)
@@ -6935,9 +6935,9 @@ archive\zstd\sizeof_CStream(input_zcs)
 
 **C implementation:** [zstd.c:23791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23791)
 
-Source: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:16485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16485)
+Source: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:15994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15994)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1308 (zstd: ZSTD_sizeof_CStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:16485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16485)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1308 (zstd: ZSTD_sizeof_CStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:15994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15994)
 
 
 <a id="method-capi_0831aef15fc5b10a"></a>
@@ -6957,7 +6957,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DCtx ( const ZSTD_DCtx * dctx )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L16500):**
+**Call shape [`ZSTD_sizeof_DCtx`](../archive.lm2#L16009):**
 
 ```lm2
 archive\zstd\sizeof_DCtx(input_dctx)
@@ -6965,9 +6965,9 @@ archive\zstd\sizeof_DCtx(input_dctx)
 
 **C implementation:** [zstd.c:43345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43345)
 
-Source: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16495)
+Source: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16004)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1307 (zstd: ZSTD_sizeof_DCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16495)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1307 (zstd: ZSTD_sizeof_DCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16004)
 
 
 <a id="method-capi_072bdc2ab5be510c"></a>
@@ -6987,7 +6987,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DDict ( const ZSTD_DDict * ddict )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L16510):**
+**Call shape [`ZSTD_sizeof_DDict`](../archive.lm2#L16019):**
 
 ```lm2
 archive\zstd\sizeof_DDict(input_ddict)
@@ -6995,9 +6995,9 @@ archive\zstd\sizeof_DDict(input_ddict)
 
 **C implementation:** [zstd.c:43038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43038)
 
-Source: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16505)
+Source: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16014)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1311 (zstd: ZSTD_sizeof_DDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16505)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1311 (zstd: ZSTD_sizeof_DDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16014)
 
 
 <a id="method-capi_df7c54bc0fbf57d6"></a>
@@ -7017,7 +7017,7 @@ ZSTDLIB_API size_t ZSTD_sizeof_DStream ( const ZSTD_DStream * zds )
 
 **Native result:** `size_t`.
 
-**Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L16532):**
+**Call shape [`ZSTD_sizeof_DStream`](../archive.lm2#L16041):**
 
 ```lm2
 archive\zstd\sizeof_DStream(input_zds)
@@ -7025,9 +7025,9 @@ archive\zstd\sizeof_DStream(input_zds)
 
 **C implementation:** [zstd.c:45172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45172)
 
-Source: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16527)
+Source: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16036)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1309 (zstd: ZSTD_sizeof_DStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16527)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1309 (zstd: ZSTD_sizeof_DStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16036)
 
 
 <a id="method-capi_4838977939ca9de9"></a>
@@ -7055,7 +7055,7 @@ but everything it has produced has also been flushed so far,
 therefore flush speed is limited by production speed of oldest job
 irrespective of the speed of concurrent (and newer) jobs.
 
-**Call shape [`ZSTD_toFlushNow`](../archive.lm2#L16307):**
+**Call shape [`ZSTD_toFlushNow`](../archive.lm2#L15816):**
 
 ```lm2
 archive\zstd\toFlushNow(input_cctx)
@@ -7063,9 +7063,9 @@ archive\zstd\toFlushNow(input_cctx)
 
 **C implementation:** [zstd.c:25505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25505)
 
-Source: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2826) · [LMX adapter: archive.lm2:16290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16290) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:16290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16290)
+Source: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2826) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2839 (zstd: ZSTD_toFlushNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:16290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16290)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2839 (zstd: ZSTD_toFlushNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
 
 
 <a id="method-capi_4ff949c990ba23b6"></a>
@@ -7093,7 +7093,7 @@ archive\zstd\versionNumber()
 
 Expected result — `10600`.
 
-**Call shape [`ZSTD_versionNumber`](../archive.lm2#L16285):**
+**Call shape [`ZSTD_versionNumber`](../archive.lm2#L15794):**
 
 ```lm2
 archive\zstd\versionNumber()
@@ -7101,9 +7101,9 @@ archive\zstd\versionNumber()
 
 **C implementation:** [zstd.c:16041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16041)
 
-Source: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-117) · [LMX adapter: archive.lm2:16279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16279) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:16279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16279)
+Source: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-117) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:119 (zstd: ZSTD_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:16279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16279)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:119 (zstd: ZSTD_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788)
 
 
 <a id="method-capi_fb3d37ab8d5de945"></a>
@@ -7123,7 +7123,7 @@ ZSTDLIB_API const char * ZSTD_versionString ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`ZSTD_versionString`](../archive.lm2#L16166):**
+**Call shape [`ZSTD_versionString`](../archive.lm2#L15675):**
 
 ```lm2
 archive\zstd\versionString()
@@ -7131,9 +7131,9 @@ archive\zstd\versionString()
 
 **C implementation:** [zstd.c:16043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-16043)
 
-Source: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-126) · [LMX adapter: archive.lm2:16160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16160) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:16160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16160)
+Source: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-126) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:128 (zstd: ZSTD_versionString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:16160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16160)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:128 (zstd: ZSTD_versionString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669)
 
 
 <a id="method-capi_8e7ef085db6d9595"></a>
@@ -7159,7 +7159,7 @@ ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapa
 
 **Result:** : number of bytes written or a ZSTD error.
 
-**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L16057):**
+**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L15566):**
 
 ```lm2
 archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
@@ -7180,6 +7180,6 @@ with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 
 
 **C implementation:** [zstd.c:28284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28284)
 
-Source: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1783) · [LMX adapter: archive.lm2:16042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16042) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:16042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16042)
+Source: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1783) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1796 (zstd: ZSTD_writeSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:16042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16042)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1796 (zstd: ZSTD_writeSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551)

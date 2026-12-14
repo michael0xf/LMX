@@ -9,7 +9,7 @@
 
 ```lm2
 StartAnimation:
-    @image\msf_gif\MsfGifState: encoder
+    encoder :@image\msf_gif\MsfGifState
     return: int
     run:
         int: width := 16, height := 16
@@ -55,17 +55,17 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_begin`](../image.lm2#L71780):**
+**Форма вызова [`msf_gif_begin`](../image.lm2#L69919):**
 
 ```lm2
 image\msf_gif\msf_gif_begin(input_handle input_width input_height)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:71771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
+**Реализация в заголовке:** [msf_gif.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
 
-Источник: [msf_gif.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:71771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:71771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:71771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
+Источник: [msf_gif.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910) · [msf_gif.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:119 (msf_gif: msf_gif_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:71771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71771)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:119 (msf_gif: msf_gif_begin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
 
 <a id="scenario-more_systems_msf_gif_memory"></a>
 **Собрать GIF в памяти и прочитать его кадр**
@@ -79,20 +79,20 @@ include: "../bindings/standard.lm2"
 MoreSystemsMsfGifMemory:
     return: int
     run:
-        []uchar: pixels := [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
-        image\msf_gif\MsfGifState: state
+        pixels :[]uchar [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
+        state :image\msf_gif\MsfGifState
         Standard\memset(@state 0 sizeof(state))
         Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
         Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
-        image\msf_gif\MsfGifResult: result := image\msf_gif\msf_gif_end(@state)
+        result :image\msf_gif\MsfGifResult image\msf_gif\msf_gif_end(@state)
         Standard\assert(result\data != 0 && result\dataSize > 0)
         int:
             width := 0
             height := 0
             channels := 0
-        @uchar: rgb := image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+        rgb :@uchar image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
         Standard\assert(rgb != 0 && width = 2 && height = 2)
-        int: i := 0
+        i :int 0
         while: i < 4
             Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
             i += 1
@@ -130,7 +130,7 @@ int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfG
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L71801):**
+**Форма вызова [`msf_gif_begin_to_file`](../image.lm2#L69940):**
 
 ```lm2
 image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
@@ -147,11 +147,11 @@ TO-FILE FUNCTIONS Эти function эквивалентны приведенны�
 
 </details>
 
-**Реализация в заголовке:** [msf_gif.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [Адаптер LMX: image.lm2:71785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
+**Реализация в заголовке:** [msf_gif.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667) · [Адаптер LMX: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
 
-Источник: [msf_gif.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [Адаптер LMX: image.lm2:71785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:71785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:71785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
+Источник: [msf_gif.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-162) · [Адаптер LMX: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924) · [msf_gif.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:71785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71785)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:69924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
 
 
 <a id="method-capi_e362bf5394bf3291"></a>
@@ -172,7 +172,7 @@ MsfGifResult msf_gif_end ( MsfGifState * handle )
 **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
 Вы несете ответственность за его освобождение через `msf_gif_free()`.
 
-**Форма вызова [`msf_gif_end`](../image.lm2#L71848):**
+**Форма вызова [`msf_gif_end`](../image.lm2#L69987):**
 
 ```lm2
 image\msf_gif\msf_gif_end(input_handle)
@@ -185,7 +185,7 @@ image\msf_gif\msf_gif_end(input_handle)
 
 ```lm2
 ReadMsfGifEnd:
-    @image\msf_gif\MsfGifState: handle
+    handle :@image\msf_gif\MsfGifState
     return: image\msf_gif\MsfGifResult
     run:
         return: image\msf_gif\msf_gif_end(handle)
@@ -193,11 +193,11 @@ ReadMsfGifEnd:
 
 При вызове `run` получим значение типа `MsfGifResult`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [msf_gif.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
+**Реализация в заголовке:** [msf_gif.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
 
-Источник: [msf_gif.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
+Источник: [msf_gif.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980) · [msf_gif.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:144 (msf_gif: msf_gif_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71841)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:144 (msf_gif: msf_gif_end)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:69980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
 
 
 <a id="method-capi_bfd93ef75c1c7915"></a>
@@ -217,17 +217,17 @@ int msf_gif_end_to_file ( MsfGifState * handle )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L71857):**
+**Форма вызова [`msf_gif_end_to_file`](../image.lm2#L69996):**
 
 ```lm2
 image\msf_gif\msf_gif_end_to_file(input_handle)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:71852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
+**Реализация в заголовке:** [msf_gif.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
 
-Источник: [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852) · [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
+Источник: [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991) · [msf_gif.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:71852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71852)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
 
 
 <a id="method-capi_3ceab790ef2a7849"></a>
@@ -251,17 +251,17 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 
 **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
-**Форма вызова [`msf_gif_frame`](../image.lm2#L71827):**
+**Форма вызова [`msf_gif_frame`](../image.lm2#L69966):**
 
 ```lm2
 image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+**Реализация в заголовке:** [msf_gif.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
-Источник: [msf_gif.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+Источник: [msf_gif.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-121) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:138 (msf_gif: msf_gif_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:138 (msf_gif: msf_gif_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
 
 <a id="method-capi_9736a133ad7c4c13"></a>
@@ -285,17 +285,17 @@ int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int cen
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L71836):**
+**Форма вызова [`msf_gif_frame_to_file`](../image.lm2#L69975):**
 
 ```lm2
 image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+**Реализация в заголовке:** [msf_gif.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
-Источник: [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806) · [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+Источник: [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945) · [msf_gif.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:71806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71806)
+**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
 
 
 <a id="method-capi_5cc2ad6823eafb44"></a>
@@ -313,14 +313,14 @@ void msf_gif_free ( MsfGifResult result )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`msf_gif_free`](../image.lm2#L71754):**
+**Форма вызова [`msf_gif_free`](../image.lm2#L69905):**
 
 ```lm2
 image\msf_gif\msf_gif_free(input_result)
 ```
 
-**Реализация в заголовке:** [msf_gif.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [Адаптер LMX: image.lm2:71750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
+**Реализация в заголовке:** [msf_gif.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [Адаптер LMX: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
 
-Источник: [msf_gif.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [Адаптер LMX: image.lm2:71750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750) · [msf_gif.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:71750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
+Источник: [msf_gif.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-146) · [Адаптер LMX: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901) · [msf_gif.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:149 (msf_gif: msf_gif_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:71750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71750)
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:149 (msf_gif: msf_gif_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)

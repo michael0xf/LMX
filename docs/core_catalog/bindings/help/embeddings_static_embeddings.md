@@ -9,14 +9,14 @@ Store vectors (1, 0) and (0, 1) in two table rows. Supply row indices 0 and 1, r
 
 ```lm2
 MeanVector:
-    const: @ml\embedding\static_embeddings\lmx_embedding_table: table
-    const: @uint32_t: ids
-    @float: output
+    const: table :@ml\embedding\static_embeddings\lmx_embedding_table
+    const: ids :@uint32_t
+    output :@float
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:
-        size_t: count := 2
-        int: normalize := 0
-        size_t: capacity := 2
+        count :size_t 2
+        normalize :int 0
+        capacity :size_t 2
         return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
 ```
 
@@ -57,7 +57,7 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Native result:** `const char *`.
 
-**Call shape [`lmx_embedding_status_string`](../ml.lm2#L238):**
+**Call shape [`lmx_embedding_status_string`](../ml.lm2#L221):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -69,15 +69,15 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 Save the address returned by `lmx_embedding_status_string` and check it before accessing the data.
 
 ```lm2
-const: @char: address := ml\embedding\static_embeddings\lmx_embedding_status_string(status)
-int: hasAddress := address != 0
+const: address :@char ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-64)
 
-Source: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-233)
+Source: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-47) · [LMX adapter: ml.lm2:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-216)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -106,7 +106,7 @@ lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_tabl
 
 **Native result:** `lmx_embedding_status`.
 
-**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L273):**
+**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L244):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -132,7 +132,7 @@ not a promise of bit-identical NumPy/Model2Vec inference.
 
 **C implementation:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 
-Source: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-255) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-255)
+Source: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-27) · [LMX adapter: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-226) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=en#line-42) · [LMX adapter: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-226)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -149,19 +149,19 @@ include: "../bindings/extensions/embeddings_static_embeddings.lm2"
 MeanTokenVector:
     return: int
     run:
-        [4]float: values := [3, 0, 0, 3]
-        [2]uint32_t: ids := [0, 1]
+        values :[4]float [3, 0, 0, 3]
+        ids :[2]uint32_t [0, 1]
         # Vocabulary table with two vectors, each containing two coordinates.
         StaticEmbeddingsNative\Table: table
         table\values := @values[0]
         table\value_count := 4
         table\vocabulary_size := 2
         table\dimensions := 2
-        [2]float: out
+        out :[2]float
         Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
-        Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-        Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-        Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+        Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
+        Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
+        Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
         Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
         return: 0
 ```

@@ -21,14 +21,14 @@ RetryMessage:
     @: request delay
     return: int
     Wait:
-        @: delay
-        int: attempt
+        delay :@
+        attempt :int
         pause:
             delay(1 << (attempt - 1))
     ---
     run:
-        throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))
+        throws: copy(@(FxThrows\call)) copy(@(partial\throws)) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), (delay)))
 ```
 
 `retry` calls the supplied method, checks its result and decides whether to try again. `Http503` allows a retry only after status 503. `Wait` converts the completed attempt number into delays of 1 and 2.
@@ -77,7 +77,7 @@ A later reply message is covered by the [asynchronous example](extended_comparis
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 262 | 12 |
+| LMX | 270 | 12 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 

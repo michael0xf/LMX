@@ -17,7 +17,7 @@ Checkout:
     @: db repository
     int: accountId amount
     body:
-        @: account := repository\load(accountId)
+        account :@ repository\load(accountId)
         account\debit(amount := amount)
         repository\save(account := account)
     execute:
@@ -72,7 +72,7 @@ The transport interfaces are thin; the service coordinates the domain and infras
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 170 | 9 |
+| LMX | 168 | 9 |
 | Python | 150 | 6 |
 | C# | 387 | 16 |
 

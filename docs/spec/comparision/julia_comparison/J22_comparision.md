@@ -23,8 +23,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 323 | 564 | 19 |
-| LMX функциональный | 158 | 217 | 7 |
+| LMX процедурный | 327 | 564 | 19 |
+| LMX функциональный | 160 | 218 | 7 |
 | Julia | <span style="color:#176233"><u>72</u></span> | 95 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -33,41 +33,41 @@
 
 ```lmx
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws) copy(@sys\resize\throws)
-        []char: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws)) copy(@(sys.resize\throws))
+        out :[]char []
+        i :int 0
         while: i < length(text)
             if: text[i] >= '0' && text[i] <= '9'
-                FxSeqPush\append(out, (text[i] record))
+                FxSeqPush\append(out, (record(text[i])))
             i += 1
-        int: drop := length(out) - 4
+        drop :int (length(out) - 4)
         if: drop > 0
             i := 0
             while: i < 4
                 out[i] := out[drop + i]
                 i += 1
-            sys\resize(out 4)
+            sys.resize(out 4)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J22.lm3). 323 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J22.lm3). 327 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@compress\throws) copy(@last\throws)
-        []char: digits := \compress(text, (text >= '0') * (text <= '9'))
-        return: \last(digits 4)
+        throws: copy(@(compress\throws)) copy(@(last\throws))
+        digits :[]char compress(text, (text >= '0') * (text <= '9'))@
+        return: last(digits 4)@
 ```
 
-[Полный исходник](source/lmx/J22.lm3). 158 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J22.lm3). 160 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

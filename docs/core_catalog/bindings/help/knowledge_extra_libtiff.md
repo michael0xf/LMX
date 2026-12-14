@@ -11,7 +11,7 @@ TIFF LogL10 reserves code zero for black. Convert that code to linear luminance.
 BlackLuminance:
     return: double
     run:
-        int: sample := 0
+        sample :int 0
         return: image\tiff\libtiff\LogL10toY(sample)
 ```
 
@@ -63,7 +63,7 @@ extern int LogL10fromY ( double , int )
 
 **Native result:** `int`.
 
-**Call shape [`LogL10fromY`](../image.lm2#L79511):**
+**Call shape [`LogL10fromY`](../image.lm2#L77385):**
 
 ```lm2
 image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
@@ -71,7 +71,7 @@ image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-888)
 
-Source: [tiffio.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-630) · [LMX adapter: image.lm2:79504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79504) · [tif_luv.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-888)
+Source: [tiffio.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-630) · [LMX adapter: image.lm2:77378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77378) · [tif_luv.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-888)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -101,7 +101,7 @@ image\tiff\libtiff\LogL10toY(0)
 
 Expected result — `0.0`.
 
-**Call shape [`LogL10toY`](../image.lm2#L79387):**
+**Call shape [`LogL10toY`](../image.lm2#L77261):**
 
 ```lm2
 image\tiff\libtiff\LogL10toY(input_arg1)
@@ -109,7 +109,7 @@ image\tiff\libtiff\LogL10toY(input_arg1)
 
 **C implementation:** [tif_luv.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878)
 
-Source: [tiffio.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-617) · [LMX adapter: image.lm2:79382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79382) · [tif_luv.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878)
+Source: [tiffio.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-617) · [LMX adapter: image.lm2:77256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77256) · [tif_luv.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -132,7 +132,7 @@ extern int LogL16fromY ( double , int )
 
 **Native result:** `int`.
 
-**Call shape [`LogL16fromY`](../image.lm2#L79517):**
+**Call shape [`LogL16fromY`](../image.lm2#L77391):**
 
 ```lm2
 image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
@@ -140,7 +140,7 @@ image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-810)
 
-Source: [tiffio.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-629) · [LMX adapter: image.lm2:79504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79504) · [tif_luv.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-810)
+Source: [tiffio.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-629) · [LMX adapter: image.lm2:77378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77378) · [tif_luv.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-810)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -162,7 +162,7 @@ extern double LogL16toY ( int )
 
 **Native result:** `double`.
 
-**Call shape [`LogL16toY`](../image.lm2#L79392):**
+**Call shape [`LogL16toY`](../image.lm2#L77266):**
 
 ```lm2
 image\tiff\libtiff\LogL16toY(input_arg1)
@@ -183,7 +183,7 @@ The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
 **C implementation:** [tif_luv.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-796)
 
-Source: [tiffio.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-616) · [LMX adapter: image.lm2:79382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79382) · [tif_luv.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-796)
+Source: [tiffio.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-616) · [LMX adapter: image.lm2:77256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77256) · [tif_luv.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-796)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -206,7 +206,7 @@ extern uint32_t LogLuv24fromXYZ ( float * , int )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`LogLuv24fromXYZ`](../image.lm2#L80577):**
+**Call shape [`LogLuv24fromXYZ`](../image.lm2#L78451):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
@@ -214,7 +214,7 @@ image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1057)
 
-Source: [tiffio.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-632) · [LMX adapter: image.lm2:80570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80570) · [tif_luv.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1057)
+Source: [tiffio.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-632) · [LMX adapter: image.lm2:78444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78444) · [tif_luv.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1057)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -235,7 +235,7 @@ extern void LogLuv24toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Call shape [`LogLuv24toXYZ`](../image.lm2#L80684):**
+**Call shape [`LogLuv24toXYZ`](../image.lm2#L78558):**
 
 ```lm2
 image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
@@ -243,7 +243,7 @@ image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1027)
 
-Source: [tiffio.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-620) · [LMX adapter: image.lm2:80678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80678) · [tif_luv.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1027)
+Source: [tiffio.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-620) · [LMX adapter: image.lm2:78552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78552) · [tif_luv.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1027)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -266,7 +266,7 @@ extern uint32_t LogLuv32fromXYZ ( float * , int )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`LogLuv32fromXYZ`](../image.lm2#L80583):**
+**Call shape [`LogLuv32fromXYZ`](../image.lm2#L78457):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
@@ -274,7 +274,7 @@ image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1198)
 
-Source: [tiffio.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-633) · [LMX adapter: image.lm2:80570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80570) · [tif_luv.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1198)
+Source: [tiffio.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-633) · [LMX adapter: image.lm2:78444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78444) · [tif_luv.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1198)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -295,7 +295,7 @@ extern void LogLuv32toXYZ ( uint32_t , float * )
 
 **Native result:** `void`.
 
-**Call shape [`LogLuv32toXYZ`](../image.lm2#L80690):**
+**Call shape [`LogLuv32toXYZ`](../image.lm2#L78564):**
 
 ```lm2
 image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
@@ -303,7 +303,7 @@ image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1173)
 
-Source: [tiffio.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-621) · [LMX adapter: image.lm2:80678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80678) · [tif_luv.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1173)
+Source: [tiffio.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-621) · [LMX adapter: image.lm2:78552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78552) · [tif_luv.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1173)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -327,7 +327,7 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 
 **Native result:** `TIFFTagMethods *`.
 
-**Call shape [`TIFFAccessTagMethods`](../image.lm2#L80932):**
+**Call shape [`TIFFAccessTagMethods`](../image.lm2#L78806):**
 
 ```lm2
 image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
@@ -335,7 +335,7 @@ image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 
 **C implementation:** [tif_extension.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-58)
 
-Source: [tif_extension.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-53) · [tiffio.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-380) · [LMX adapter: image.lm2:80925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80925) · [tif_extension.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-58)
+Source: [tif_extension.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-53) · [tiffio.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-380) · [LMX adapter: image.lm2:78799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78799) · [tif_extension.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-58)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -361,7 +361,7 @@ extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCIELabToRGBInit`](../image.lm2#L79578):**
+**Call shape [`TIFFCIELabToRGBInit`](../image.lm2#L77452):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -369,7 +369,7 @@ image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_color.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-135)
 
-Source: [tif_color.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-131) · [tiffio.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-637) · [LMX adapter: image.lm2:79568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79568) · [tif_color.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-135)
+Source: [tif_color.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-131) · [tiffio.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-637) · [LMX adapter: image.lm2:77442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77442) · [tif_color.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-135)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -397,7 +397,7 @@ extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t ,
 
 **Native result:** `void`.
 
-**Call shape [`TIFFCIELabToXYZ`](../image.lm2#L79597):**
+**Call shape [`TIFFCIELabToXYZ`](../image.lm2#L77471):**
 
 ```lm2
 image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -405,7 +405,7 @@ image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 i
 
 **C implementation:** [tif_color.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-43)
 
-Source: [tif_color.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-40) · [tiffio.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-639) · [LMX adapter: image.lm2:79583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79583) · [tif_color.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-43)
+Source: [tif_color.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-40) · [tiffio.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-639) · [LMX adapter: image.lm2:77457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77457) · [tif_color.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-43)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -433,7 +433,7 @@ extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , u
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCheckTile`](../image.lm2#L80472):**
+**Call shape [`TIFFCheckTile`](../image.lm2#L78346):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
@@ -441,7 +441,7 @@ image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 
 **C implementation:** [tif_tile.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-109)
 
-Source: [tif_tile.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-105) · [tiffio.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-559) · [LMX adapter: image.lm2:80460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80460)
+Source: [tif_tile.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-105) · [tiffio.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-559) · [LMX adapter: image.lm2:78334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78334)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -465,7 +465,7 @@ extern int TIFFCheckpointDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCheckpointDirectory`](../image.lm2#L80807):**
+**Call shape [`TIFFCheckpointDirectory`](../image.lm2#L78681):**
 
 ```lm2
 image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
@@ -473,7 +473,7 @@ image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 
 **C implementation:** [tif_dirwrite.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-292)
 
-Source: [tif_dirwrite.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-286) · [tiffio.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-458) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dirwrite.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-292)
+Source: [tif_dirwrite.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-286) · [tiffio.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-458) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dirwrite.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-292)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -495,7 +495,7 @@ extern void TIFFCleanup ( TIFF * tif )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFCleanup`](../image.lm2#L81121):**
+**Call shape [`TIFFCleanup`](../image.lm2#L78995):**
 
 ```lm2
 image\tiff\libtiff\TIFFCleanup(input_tif)
@@ -503,7 +503,7 @@ image\tiff\libtiff\TIFFCleanup(input_tif)
 
 **C implementation:** [tif_close.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-44)
 
-Source: [tif_close.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-35) · [tiffio.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-384) · [LMX adapter: image.lm2:81114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81114)
+Source: [tif_close.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-35) · [tiffio.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-384) · [LMX adapter: image.lm2:78988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78988)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -534,7 +534,7 @@ extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFRea
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFClientOpen`](../image.lm2#L79431):**
+**Call shape [`TIFFClientOpen`](../image.lm2#L77305):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
@@ -542,7 +542,7 @@ image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 **C implementation:** [tif_open.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-289)
 
-Source: [tiffio.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-547) · [LMX adapter: image.lm2:79410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79410) · [tif_open.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-289)
+Source: [tiffio.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-547) · [LMX adapter: image.lm2:77284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77284) · [tif_open.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-289)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -574,7 +574,7 @@ extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFF
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFClientOpenExt`](../image.lm2#L79459):**
+**Call shape [`TIFFClientOpenExt`](../image.lm2#L77333):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
@@ -582,7 +582,7 @@ image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4
 
 **C implementation:** [tif_open.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-300)
 
-Source: [tiffio.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-551) · [LMX adapter: image.lm2:79436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79436) · [tif_open.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-300)
+Source: [tiffio.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-551) · [LMX adapter: image.lm2:77310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77310) · [tif_open.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-300)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -606,7 +606,7 @@ extern thandle_t TIFFClientdata ( TIFF * )
 
 **Native result:** `thandle_t`.
 
-**Call shape [`TIFFClientdata`](../image.lm2#L80958):**
+**Call shape [`TIFFClientdata`](../image.lm2#L78832):**
 
 ```lm2
 image\tiff\libtiff\TIFFClientdata(input_arg1)
@@ -614,7 +614,7 @@ image\tiff\libtiff\TIFFClientdata(input_arg1)
 
 **C implementation:** [tif_open.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-835)
 
-Source: [tif_open.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-832) · [tiffio.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-417) · [LMX adapter: image.lm2:80952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80952) · [tif_open.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-835)
+Source: [tif_open.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-832) · [tiffio.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-417) · [LMX adapter: image.lm2:78826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78826) · [tif_open.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-835)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -636,7 +636,7 @@ extern void TIFFClose ( TIFF * tif )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFClose`](../image.lm2#L81127):**
+**Call shape [`TIFFClose`](../image.lm2#L79001):**
 
 ```lm2
 image\tiff\libtiff\TIFFClose(input_tif)
@@ -653,7 +653,7 @@ the current directory (if modified); and all resources are reclaimed.
 
 **C implementation:** [tif_close.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-155)
 
-Source: [tif_close.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-145) · [tiffio.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-385) · [LMX adapter: image.lm2:81114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81114)
+Source: [tif_close.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-145) · [tiffio.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-385) · [LMX adapter: image.lm2:78988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78988)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -679,7 +679,7 @@ extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFComputeStrip`](../image.lm2#L80385):**
+**Call shape [`TIFFComputeStrip`](../image.lm2#L78259):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
@@ -687,7 +687,7 @@ image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_strip.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-35)
 
-Source: [tif_strip.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-32) · [tiffio.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-566) · [LMX adapter: image.lm2:80375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80375) · [tif_strip.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-35)
+Source: [tif_strip.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-32) · [tiffio.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-566) · [LMX adapter: image.lm2:78249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78249) · [tif_strip.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-35)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -715,7 +715,7 @@ extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFComputeTile`](../image.lm2#L80488):**
+**Call shape [`TIFFComputeTile`](../image.lm2#L78362):**
 
 ```lm2
 image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
@@ -723,7 +723,7 @@ image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 
 **C implementation:** [tif_tile.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-35)
 
-Source: [tif_tile.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-32) · [tiffio.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-557) · [LMX adapter: image.lm2:80476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80476)
+Source: [tif_tile.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-32) · [tiffio.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-557) · [LMX adapter: image.lm2:78350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78350)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -746,7 +746,7 @@ extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateCustomDirectory`](../image.lm2#L79951):**
+**Call shape [`TIFFCreateCustomDirectory`](../image.lm2#L77825):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
@@ -754,7 +754,7 @@ image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 
 **C implementation:** [tif_dir.c:1742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1742)
 
-Source: [tiffio.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-446) · [LMX adapter: image.lm2:79944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79944) · [tif_dir.c:1742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1742)
+Source: [tiffio.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-446) · [LMX adapter: image.lm2:77818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77818) · [tif_dir.c:1742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1742)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -778,7 +778,7 @@ extern int TIFFCreateDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateDirectory`](../image.lm2#L80813):**
+**Call shape [`TIFFCreateDirectory`](../image.lm2#L78687):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
@@ -794,7 +794,7 @@ TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
 
 **C implementation:** [tif_dir.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1730)
 
-Source: [tif_dir.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1723) · [tiffio.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-445) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dir.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1730)
+Source: [tif_dir.c:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1723) · [tiffio.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-445) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dir.c:1730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1730)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -816,7 +816,7 @@ extern int TIFFCreateEXIFDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateEXIFDirectory`](../image.lm2#L80818):**
+**Call shape [`TIFFCreateEXIFDirectory`](../image.lm2#L78692):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
@@ -824,7 +824,7 @@ image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 
 **C implementation:** [tif_dir.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1767)
 
-Source: [tiffio.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-447) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dir.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1767)
+Source: [tiffio.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-447) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dir.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1767)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -848,7 +848,7 @@ extern int TIFFCreateGPSDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFCreateGPSDirectory`](../image.lm2#L80824):**
+**Call shape [`TIFFCreateGPSDirectory`](../image.lm2#L78698):**
 
 ```lm2
 image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
@@ -856,7 +856,7 @@ image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 
 **C implementation:** [tif_dir.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1777)
 
-Source: [tif_dir.c:1774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1774) · [tiffio.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-448) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dir.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1777)
+Source: [tif_dir.c:1774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1774) · [tiffio.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-448) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dir.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1777)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -880,7 +880,7 @@ extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFCurrentDirOffset`](../image.lm2#L80996):**
+**Call shape [`TIFFCurrentDirOffset`](../image.lm2#L78870):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
@@ -888,7 +888,7 @@ image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 
 **C implementation:** [tif_dir.c:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2260)
 
-Source: [tif_dir.c:2257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2257) · [tiffio.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-437) · [LMX adapter: image.lm2:80990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80990) · [tif_dir.c:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2260)
+Source: [tif_dir.c:2257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2257) · [tiffio.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-437) · [LMX adapter: image.lm2:78864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78864) · [tif_dir.c:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2260)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -912,7 +912,7 @@ extern tdir_t TIFFCurrentDirectory ( TIFF * )
 
 **Native result:** `tdir_t`.
 
-**Call shape [`TIFFCurrentDirectory`](../image.lm2#L80942):**
+**Call shape [`TIFFCurrentDirectory`](../image.lm2#L78816):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
@@ -920,7 +920,7 @@ image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 
 **C implementation:** [tif_open.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-876)
 
-Source: [tif_open.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-873) · [tiffio.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-435) · [LMX adapter: image.lm2:80936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80936) · [tif_open.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-876)
+Source: [tif_open.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-873) · [tiffio.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-435) · [LMX adapter: image.lm2:78810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78810) · [tif_open.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-876)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -944,7 +944,7 @@ extern uint32_t TIFFCurrentRow ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentRow`](../image.lm2#L80968):**
+**Call shape [`TIFFCurrentRow`](../image.lm2#L78842):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentRow(input_arg1)
@@ -952,7 +952,7 @@ image\tiff\libtiff\TIFFCurrentRow(input_arg1)
 
 **C implementation:** [tif_open.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-871)
 
-Source: [tif_open.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-868) · [tiffio.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-434) · [LMX adapter: image.lm2:80962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80962) · [tif_open.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-871)
+Source: [tif_open.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-868) · [tiffio.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-434) · [LMX adapter: image.lm2:78836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78836) · [tif_open.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-871)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -976,7 +976,7 @@ extern uint32_t TIFFCurrentStrip ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentStrip`](../image.lm2#L80974):**
+**Call shape [`TIFFCurrentStrip`](../image.lm2#L78848):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
@@ -984,7 +984,7 @@ image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
 
 **C implementation:** [tif_open.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-881)
 
-Source: [tif_open.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-878) · [tiffio.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-438) · [LMX adapter: image.lm2:80962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80962) · [tif_open.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-881)
+Source: [tif_open.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-878) · [tiffio.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-438) · [LMX adapter: image.lm2:78836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78836) · [tif_open.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-881)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1008,7 +1008,7 @@ extern uint32_t TIFFCurrentTile ( TIFF * tif )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFCurrentTile`](../image.lm2#L81067):**
+**Call shape [`TIFFCurrentTile`](../image.lm2#L78941):**
 
 ```lm2
 image\tiff\libtiff\TIFFCurrentTile(input_tif)
@@ -1016,7 +1016,7 @@ image\tiff\libtiff\TIFFCurrentTile(input_tif)
 
 **C implementation:** [tif_open.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-886)
 
-Source: [tif_open.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-883) · [tiffio.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-439) · [LMX adapter: image.lm2:81061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81061)
+Source: [tif_open.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-883) · [tiffio.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-439) · [LMX adapter: image.lm2:78935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78935)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1040,7 +1040,7 @@ extern int TIFFDataWidth ( TIFFDataType )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFDataWidth`](../image.lm2#L79100):**
+**Call shape [`TIFFDataWidth`](../image.lm2#L77190):**
 
 ```lm2
 image\tiff\libtiff\TIFFDataWidth(input_arg1)
@@ -1068,7 +1068,7 @@ Return size of TIFFDataType within TIFF-file in bytes
 
 **C implementation:** [tif_dirinfo.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-695)
 
-Source: [tif_dirinfo.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-692) · [tiffio.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-588) · [LMX adapter: image.lm2:79094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79094) · [tif_dirinfo.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-695)
+Source: [tif_dirinfo.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-692) · [tiffio.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-588) · [LMX adapter: image.lm2:77184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77184) · [tif_dirinfo.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-695)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1093,7 +1093,7 @@ extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFDefaultStripSize`](../image.lm2#L80131):**
+**Call shape [`TIFFDefaultStripSize`](../image.lm2#L78005):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
@@ -1101,7 +1101,7 @@ image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 
 **C implementation:** [tif_strip.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-252)
 
-Source: [tif_strip.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-246) · [tiffio.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-413) · [LMX adapter: image.lm2:80122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80122)
+Source: [tif_strip.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-246) · [tiffio.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-413) · [LMX adapter: image.lm2:77996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77996)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1125,7 +1125,7 @@ extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFDefaultTileSize`](../image.lm2#L79965):**
+**Call shape [`TIFFDefaultTileSize`](../image.lm2#L77839):**
 
 ```lm2
 image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
@@ -1133,7 +1133,7 @@ image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_tile.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-260)
 
-Source: [tif_tile.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-254) · [tiffio.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-414) · [LMX adapter: image.lm2:79956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79956) · [tif_tile.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-260)
+Source: [tif_tile.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-254) · [tiffio.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-414) · [LMX adapter: image.lm2:77830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77830) · [tif_tile.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-260)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1157,7 +1157,7 @@ extern int TIFFDeferStrileArrayWriting ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L80833):**
+**Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L78707):**
 
 ```lm2
 image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
@@ -1186,7 +1186,7 @@ Returns 1 in case of success, 0 otherwise.
 
 **C implementation:** [tif_dirwrite.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-268)
 
-Source: [tif_dirwrite.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-243) · [tiffio.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-460) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dirwrite.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-268)
+Source: [tif_dirwrite.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-243) · [tiffio.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-460) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dirwrite.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-268)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1214,7 +1214,7 @@ extern void TIFFError ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( ( _
 
 **C implementation:** [tif_error.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-46)
 
-Source: [tiffio.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-498) · [LMX description: knowledge_extra_libtiff.lmx:89](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-89) · [tif_error.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-46)
+Source: [tiffio.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-498) · [tif_error.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-46)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1243,7 +1243,7 @@ extern void TIFFErrorExt ( thandle_t , const char * , const char * , ... ) TIFF_
 
 **C implementation:** [tif_error.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-63)
 
-Source: [tiffio.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-500) · [LMX description: knowledge_extra_libtiff.lmx:90](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-90) · [tif_error.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-63)
+Source: [tiffio.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-500) · [tif_error.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-63)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1272,7 +1272,7 @@ extern void TIFFErrorExtR ( TIFF * , const char * , const char * , ... ) TIFF_AT
 
 **C implementation:** [tif_error.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-107)
 
-Source: [tiffio.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-513) · [LMX description: knowledge_extra_libtiff.lmx:91](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-91) · [tif_error.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-107)
+Source: [tiffio.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-513) · [tif_error.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-107)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1296,7 +1296,7 @@ extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFFdOpen`](../image.lm2#L79530):**
+**Call shape [`TIFFFdOpen`](../image.lm2#L77404):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
@@ -1304,7 +1304,7 @@ image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 
 **C implementation — source variants:** [tif_unix.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-210) · [tif_win32.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-209)
 
-Source: [tiffio.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-544) · [LMX adapter: image.lm2:79522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79522)
+Source: [tiffio.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-544) · [LMX adapter: image.lm2:77396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77396)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1329,7 +1329,7 @@ extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOption
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFFdOpenExt`](../image.lm2#L79545):**
+**Call shape [`TIFFFdOpenExt`](../image.lm2#L77419):**
 
 ```lm2
 image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
@@ -1337,7 +1337,7 @@ image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
 
 **C implementation — source variants:** [tif_unix.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-215) · [tif_win32.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-214)
 
-Source: [tiffio.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-545) · [LMX adapter: image.lm2:79535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79535)
+Source: [tiffio.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-545) · [LMX adapter: image.lm2:77409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77409)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1359,7 +1359,7 @@ extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 
 **Native result:** `TIFFDataType`.
 
-**Call shape [`TIFFFieldDataType`](../image.lm2#L81164):**
+**Call shape [`TIFFFieldDataType`](../image.lm2#L79038):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldDataType(input_arg1)
@@ -1367,7 +1367,7 @@ image\tiff\libtiff\TIFFFieldDataType(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-959)
 
-Source: [tiffio.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-357) · [LMX adapter: image.lm2:81159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81159) · [tif_dirinfo.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-959)
+Source: [tiffio.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-357) · [LMX adapter: image.lm2:79033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79033) · [tif_dirinfo.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-959)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1389,7 +1389,7 @@ extern int TIFFFieldIsAnonymous ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldIsAnonymous`](../image.lm2#L81182):**
+**Call shape [`TIFFFieldIsAnonymous`](../image.lm2#L79056):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
@@ -1397,7 +1397,7 @@ image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-967)
 
-Source: [tiffio.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-367) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-967)
+Source: [tiffio.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-367) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-967)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1419,7 +1419,7 @@ extern const char * TIFFFieldName ( const TIFFField * )
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFFieldName`](../image.lm2#L81173):**
+**Call shape [`TIFFFieldName`](../image.lm2#L79047):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldName(input_arg1)
@@ -1427,7 +1427,7 @@ image\tiff\libtiff\TIFFFieldName(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-957)
 
-Source: [tiffio.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-356) · [LMX adapter: image.lm2:81168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81168) · [tif_dirinfo.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-957)
+Source: [tiffio.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-356) · [LMX adapter: image.lm2:79042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79042) · [tif_dirinfo.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-957)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1449,7 +1449,7 @@ extern int TIFFFieldPassCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldPassCount`](../image.lm2#L81187):**
+**Call shape [`TIFFFieldPassCount`](../image.lm2#L79061):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
@@ -1457,7 +1457,7 @@ image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-961)
 
-Source: [tiffio.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-358) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-961)
+Source: [tiffio.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-358) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-961)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1479,7 +1479,7 @@ extern int TIFFFieldReadCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldReadCount`](../image.lm2#L81192):**
+**Call shape [`TIFFFieldReadCount`](../image.lm2#L79066):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
@@ -1487,7 +1487,7 @@ image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-963)
 
-Source: [tiffio.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-359) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-963)
+Source: [tiffio.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-359) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-963)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1511,7 +1511,7 @@ extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldSetGetCountSize`](../image.lm2#L81199):**
+**Call shape [`TIFFFieldSetGetCountSize`](../image.lm2#L79073):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
@@ -1519,7 +1519,7 @@ image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-815)
 
-Source: [tif_dirinfo.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-811) · [tiffio.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-364) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-815)
+Source: [tif_dirinfo.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-811) · [tiffio.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-364) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-815)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1543,7 +1543,7 @@ extern int TIFFFieldSetGetSize ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldSetGetSize`](../image.lm2#L81207):**
+**Call shape [`TIFFFieldSetGetSize`](../image.lm2#L79081):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
@@ -1551,7 +1551,7 @@ image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-731)
 
-Source: [tif_dirinfo.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-725) · [tiffio.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-362) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-731)
+Source: [tif_dirinfo.c:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-725) · [tiffio.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-362) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-731)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1573,7 +1573,7 @@ extern uint32_t TIFFFieldTag ( const TIFFField * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFFieldTag`](../image.lm2#L81221):**
+**Call shape [`TIFFFieldTag`](../image.lm2#L79095):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldTag(input_arg1)
@@ -1581,7 +1581,7 @@ image\tiff\libtiff\TIFFFieldTag(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-955)
 
-Source: [tiffio.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-355) · [LMX adapter: image.lm2:81216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81216) · [tif_dirinfo.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-955)
+Source: [tiffio.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-355) · [LMX adapter: image.lm2:79090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79090) · [tif_dirinfo.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-955)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1604,7 +1604,7 @@ extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFieldWithName`](../image.lm2#L79786):**
+**Call shape [`TIFFFieldWithName`](../image.lm2#L77660):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
@@ -1612,7 +1612,7 @@ image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 
 **C implementation:** [tif_dirinfo.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-944)
 
-Source: [tiffio.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-353) · [LMX adapter: image.lm2:79779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79779) · [tif_dirinfo.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-944)
+Source: [tiffio.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-353) · [LMX adapter: image.lm2:77653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77653) · [tif_dirinfo.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-944)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1635,7 +1635,7 @@ extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFieldWithTag`](../image.lm2#L80082):**
+**Call shape [`TIFFFieldWithTag`](../image.lm2#L77956):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
@@ -1643,7 +1643,7 @@ image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
 
 **C implementation:** [tif_dirinfo.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-933)
 
-Source: [tiffio.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-352) · [LMX adapter: image.lm2:80075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80075) · [tif_dirinfo.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-933)
+Source: [tiffio.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-352) · [LMX adapter: image.lm2:77949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77949) · [tif_dirinfo.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-933)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1665,7 +1665,7 @@ extern int TIFFFieldWriteCount ( const TIFFField * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFieldWriteCount`](../image.lm2#L81212):**
+**Call shape [`TIFFFieldWriteCount`](../image.lm2#L79086):**
 
 ```lm2
 image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
@@ -1673,7 +1673,7 @@ image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 
 **C implementation:** [tif_dirinfo.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-965)
 
-Source: [tiffio.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-360) · [LMX adapter: image.lm2:81177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81177) · [tif_dirinfo.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-965)
+Source: [tiffio.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-360) · [LMX adapter: image.lm2:79051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79051) · [tif_dirinfo.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-965)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1697,7 +1697,7 @@ extern const char * TIFFFileName ( TIFF * )
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFFileName`](../image.lm2#L80795):**
+**Call shape [`TIFFFileName`](../image.lm2#L78669):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileName(input_arg1)
@@ -1705,7 +1705,7 @@ image\tiff\libtiff\TIFFFileName(input_arg1)
 
 **C implementation:** [tif_open.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-805)
 
-Source: [tif_open.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-802) · [tiffio.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-496) · [LMX adapter: image.lm2:80789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80789) · [tif_open.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-805)
+Source: [tif_open.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-802) · [tiffio.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-496) · [LMX adapter: image.lm2:78663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78663) · [tif_open.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-805)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1729,7 +1729,7 @@ extern int TIFFFileno ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFileno`](../image.lm2#L80839):**
+**Call shape [`TIFFFileno`](../image.lm2#L78713):**
 
 ```lm2
 image\tiff\libtiff\TIFFFileno(input_arg1)
@@ -1750,7 +1750,7 @@ If the descriptor has not been changed since opening, the original number is ret
 
 **C implementation:** [tif_open.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-820)
 
-Source: [tif_open.c:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-817) · [tiffio.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-415) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-820)
+Source: [tif_open.c:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-817) · [tiffio.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-415) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-820)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1772,7 +1772,7 @@ extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 
 **Native result:** `const TIFFCodec *`.
 
-**Call shape [`TIFFFindCODEC`](../image.lm2#L81336):**
+**Call shape [`TIFFFindCODEC`](../image.lm2#L79162):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindCODEC(input_arg1)
@@ -1780,7 +1780,7 @@ image\tiff\libtiff\TIFFFindCODEC(input_arg1)
 
 **C implementation:** [tif_compress.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-214)
 
-Source: [tiffio.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-316) · [LMX adapter: image.lm2:81331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81331) · [tif_compress.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-214)
+Source: [tiffio.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-316) · [LMX adapter: image.lm2:79157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79157) · [tif_compress.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-214)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1804,7 +1804,7 @@ extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 
 **Native result:** `const TIFFField *`.
 
-**Call shape [`TIFFFindField`](../image.lm2#L80187):**
+**Call shape [`TIFFFindField`](../image.lm2#L78061):**
 
 ```lm2
 image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
@@ -1812,7 +1812,7 @@ image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_dirinfo.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-881)
 
-Source: [tiffio.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-351) · [LMX adapter: image.lm2:80178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80178) · [tif_dirinfo.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-881)
+Source: [tiffio.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-351) · [LMX adapter: image.lm2:78052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78052) · [tif_dirinfo.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-881)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1836,7 +1836,7 @@ extern int TIFFFlush ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFlush`](../image.lm2#L81015):**
+**Call shape [`TIFFFlush`](../image.lm2#L78889):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlush(input_tif)
@@ -1855,7 +1855,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_flush.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-30)
 
-Source: [tif_flush.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-25) · [tiffio.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-386) · [LMX adapter: image.lm2:81009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81009)
+Source: [tif_flush.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-25) · [tiffio.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-386) · [LMX adapter: image.lm2:78883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78883)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1879,7 +1879,7 @@ extern int TIFFFlushData ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFFlushData`](../image.lm2#L81021):**
+**Call shape [`TIFFFlushData`](../image.lm2#L78895):**
 
 ```lm2
 image\tiff\libtiff\TIFFFlushData(input_tif)
@@ -1898,7 +1898,7 @@ problems for other people.
 
 **C implementation:** [tif_flush.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-146)
 
-Source: [tif_flush.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-137) · [tiffio.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-387) · [LMX adapter: image.lm2:81009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81009)
+Source: [tif_flush.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-137) · [tiffio.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-387) · [LMX adapter: image.lm2:78883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78883)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1922,7 +1922,7 @@ extern int TIFFForceStrileArrayWriting ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L80847):**
+**Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L78721):**
 
 ```lm2
 image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
@@ -1947,7 +1947,7 @@ Returns 1 in case of success, 0 otherwise.
 
 **C implementation:** [tif_flush.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-76)
 
-Source: [tif_flush.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-57) · [tiffio.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-461) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_flush.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-76)
+Source: [tif_flush.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-57) · [tiffio.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-461) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_flush.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-76)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1969,7 +1969,7 @@ extern void TIFFFreeDirectory ( TIFF * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFFreeDirectory`](../image.lm2#L81005):**
+**Call shape [`TIFFFreeDirectory`](../image.lm2#L78879):**
 
 ```lm2
 image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
@@ -1977,7 +1977,7 @@ image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
 
 **C implementation:** [tif_dir.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1659)
 
-Source: [tif_dir.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1656) · [tiffio.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-444) · [LMX adapter: image.lm2:81000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81000) · [tif_dir.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1659)
+Source: [tif_dir.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1656) · [tiffio.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-444) · [LMX adapter: image.lm2:78874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78874) · [tif_dir.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1659)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -1999,7 +1999,7 @@ extern const unsigned char * TIFFGetBitRevTable ( int )
 
 **Native result:** `const unsigned char *`.
 
-**Call shape [`TIFFGetBitRevTable`](../image.lm2#L79378):**
+**Call shape [`TIFFGetBitRevTable`](../image.lm2#L77252):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
@@ -2007,7 +2007,7 @@ image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 
 **C implementation:** [tif_swab.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-305)
 
-Source: [tiffio.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-603) · [LMX adapter: image.lm2:79373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79373) · [tif_swab.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-305)
+Source: [tiffio.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-603) · [LMX adapter: image.lm2:77247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77247) · [tif_swab.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-305)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2030,7 +2030,7 @@ extern void * TIFFGetClientInfo ( TIFF * , const char * )
 
 **Native result:** `void *`.
 
-**Call shape [`TIFFGetClientInfo`](../image.lm2#L79775):**
+**Call shape [`TIFFGetClientInfo`](../image.lm2#L77649):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
@@ -2038,7 +2038,7 @@ image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 
 **C implementation:** [tif_extension.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-64)
 
-Source: [tiffio.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-381) · [LMX adapter: image.lm2:79768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79768) · [tif_extension.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-64)
+Source: [tiffio.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-381) · [LMX adapter: image.lm2:77642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77642) · [tif_extension.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-64)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2062,7 +2062,7 @@ extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 
 **Native result:** `TIFFCloseProc`.
 
-**Call shape [`TIFFGetCloseProc`](../image.lm2#L80729):**
+**Call shape [`TIFFGetCloseProc`](../image.lm2#L78603):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
@@ -2070,7 +2070,7 @@ image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
 
 **C implementation:** [tif_open.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-934)
 
-Source: [tif_open.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-931) · [tiffio.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-430) · [LMX adapter: image.lm2:80723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80723) · [tif_open.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-934)
+Source: [tif_open.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-931) · [tiffio.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-430) · [LMX adapter: image.lm2:78597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78597) · [tif_open.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-934)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2093,7 +2093,7 @@ extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 **Result:** returns array of TIFFCodec records (the last record should be NULL)
 or NULL if function failed.
 
-**Call shape [`TIFFGetConfiguredCODECs`](../image.lm2#L80710):**
+**Call shape [`TIFFGetConfiguredCODECs`](../image.lm2#L78584):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetConfiguredCODECs()
@@ -2101,7 +2101,7 @@ image\tiff\libtiff\TIFFGetConfiguredCODECs()
 
 **C implementation:** [tif_compress.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-285)
 
-Source: [tif_compress.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-277) · [tiffio.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-320) · [LMX adapter: image.lm2:80702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80702)
+Source: [tif_compress.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-277) · [tiffio.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-320) · [LMX adapter: image.lm2:78576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78576)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2131,7 +2131,7 @@ extern int TIFFGetField ( TIFF * tif , uint32_t tag , ... )
 
 **C implementation:** [tif_dir.c:1607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1607)
 
-Source: [tiffio.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-388) · [LMX description: knowledge_extra_libtiff.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-123)
+Source: [tiffio.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-388)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2161,7 +2161,7 @@ extern int TIFFGetFieldDefaulted ( TIFF * tif , uint32_t tag , ... )
 
 **C implementation:** [tif_aux.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-477)
 
-Source: [tiffio.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-390) · [LMX description: knowledge_extra_libtiff.lmx:124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-124)
+Source: [tiffio.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-390)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2185,7 +2185,7 @@ extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 
 **Native result:** `TIFFMapFileProc`.
 
-**Call shape [`TIFFGetMapFileProc`](../image.lm2#L80739):**
+**Call shape [`TIFFGetMapFileProc`](../image.lm2#L78613):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
@@ -2193,7 +2193,7 @@ image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
 
 **C implementation:** [tif_open.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-944)
 
-Source: [tif_open.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-941) · [tiffio.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-432) · [LMX adapter: image.lm2:80733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80733) · [tif_open.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-944)
+Source: [tif_open.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-941) · [tiffio.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-432) · [LMX adapter: image.lm2:78607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78607) · [tif_open.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-944)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2215,7 +2215,7 @@ extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetMaxCompressionRatio`](../image.lm2#L81076):**
+**Call shape [`TIFFGetMaxCompressionRatio`](../image.lm2#L78950):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
@@ -2223,7 +2223,7 @@ image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 
 **C implementation:** [tif_compress.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-195)
 
-Source: [tiffio.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-587) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tiffio.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-587) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2247,7 +2247,7 @@ extern int TIFFGetMode ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFGetMode`](../image.lm2#L80853):**
+**Call shape [`TIFFGetMode`](../image.lm2#L78727):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetMode(input_arg1)
@@ -2255,7 +2255,7 @@ image\tiff\libtiff\TIFFGetMode(input_arg1)
 
 **C implementation:** [tif_open.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-850)
 
-Source: [tif_open.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-847) · [tiffio.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-419) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-850)
+Source: [tif_open.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-847) · [tiffio.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-419) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-850)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2279,7 +2279,7 @@ extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Call shape [`TIFFGetReadProc`](../image.lm2#L80749):**
+**Call shape [`TIFFGetReadProc`](../image.lm2#L78623):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetReadProc(input_arg1)
@@ -2287,7 +2287,7 @@ image\tiff\libtiff\TIFFGetReadProc(input_arg1)
 
 **C implementation:** [tif_open.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-919)
 
-Source: [tif_open.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-916) · [tiffio.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-427) · [LMX adapter: image.lm2:80743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80743) · [tif_open.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-919)
+Source: [tif_open.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-916) · [tiffio.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-427) · [LMX adapter: image.lm2:78617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78617) · [tif_open.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-919)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2311,7 +2311,7 @@ extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 
 **Native result:** `TIFFSeekProc`.
 
-**Call shape [`TIFFGetSeekProc`](../image.lm2#L80765):**
+**Call shape [`TIFFGetSeekProc`](../image.lm2#L78639):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
@@ -2324,7 +2324,7 @@ Collect the inputs of `TIFFGetSeekProc` in one method description.
 
 ```lm2
 ReadTIFFGetSeekProc:
-    @image\tiff\libtiff\TIFF: inputTIFF1
+    inputTIFF1 :@image\tiff\libtiff\TIFF
     return: image\tiff\libtiff\TIFFSeekProc
     run:
         return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
@@ -2334,7 +2334,7 @@ Calling `run` yields a `TIFFSeekProc` value that another method of the same inpu
 
 **C implementation:** [tif_open.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-929)
 
-Source: [tif_open.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-926) · [tiffio.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-429) · [LMX adapter: image.lm2:80759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80759) · [tif_open.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-929)
+Source: [tif_open.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-926) · [tiffio.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-429) · [LMX adapter: image.lm2:78633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78633) · [tif_open.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-929)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2358,7 +2358,7 @@ extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 
 **Native result:** `TIFFSizeProc`.
 
-**Call shape [`TIFFGetSizeProc`](../image.lm2#L80775):**
+**Call shape [`TIFFGetSizeProc`](../image.lm2#L78649):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
@@ -2366,7 +2366,7 @@ image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
 
 **C implementation:** [tif_open.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-939)
 
-Source: [tif_open.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-936) · [tiffio.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-431) · [LMX adapter: image.lm2:80769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80769) · [tif_open.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-939)
+Source: [tif_open.c:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-936) · [tiffio.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-431) · [LMX adapter: image.lm2:78643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78643) · [tif_open.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-939)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2391,7 +2391,7 @@ extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileByteCount`](../image.lm2#L80143):**
+**Call shape [`TIFFGetStrileByteCount`](../image.lm2#L78017):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
@@ -2403,15 +2403,15 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 Compare the result of `TIFFGetStrileByteCount` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured := image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
-int: atLeast16 := measured >= 16
+measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tif_dirread.c:8524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8524)
 
-Source: [tif_dirread.c:8522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8522) · [tiffio.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-606) · [LMX adapter: image.lm2:80135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80135)
+Source: [tif_dirread.c:8522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8522) · [tiffio.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-606) · [LMX adapter: image.lm2:78009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78009)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2437,7 +2437,7 @@ extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , i
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileByteCountWithErr`](../image.lm2#L80329):**
+**Call shape [`TIFFGetStrileByteCountWithErr`](../image.lm2#L78203):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
@@ -2445,7 +2445,7 @@ image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pb
 
 **C implementation:** [tif_dirread.c:8531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8531)
 
-Source: [tif_dirread.c:8529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8529) · [tiffio.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-609) · [LMX adapter: image.lm2:80319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80319)
+Source: [tif_dirread.c:8529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8529) · [tiffio.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-609) · [LMX adapter: image.lm2:78193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78193)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2470,7 +2470,7 @@ extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileOffset`](../image.lm2#L80150):**
+**Call shape [`TIFFGetStrileOffset`](../image.lm2#L78024):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
@@ -2482,15 +2482,15 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 Compare the result of `TIFFGetStrileOffset` with a reference value `expected` of the same type.
 
 ```lm2
-uint64_t: observed := image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
-int: matches := observed = expected
+observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+matches :int (observed = expected)
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [tif_dirread.c:8507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8507)
 
-Source: [tif_dirread.c:8505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8505) · [tiffio.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-605) · [LMX adapter: image.lm2:80135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80135)
+Source: [tif_dirread.c:8505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8505) · [tiffio.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-605) · [LMX adapter: image.lm2:78009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78009)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2516,7 +2516,7 @@ extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int 
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFGetStrileOffsetWithErr`](../image.lm2#L80337):**
+**Call shape [`TIFFGetStrileOffsetWithErr`](../image.lm2#L78211):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
@@ -2524,7 +2524,7 @@ image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr
 
 **C implementation:** [tif_dirread.c:8514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8514)
 
-Source: [tif_dirread.c:8512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8512) · [tiffio.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-607) · [LMX adapter: image.lm2:80319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80319)
+Source: [tif_dirread.c:8512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8512) · [tiffio.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-607) · [LMX adapter: image.lm2:78193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78193)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2548,7 +2548,7 @@ extern int TIFFGetTagListCount ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFGetTagListCount`](../image.lm2#L80859):**
+**Call shape [`TIFFGetTagListCount`](../image.lm2#L78733):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
@@ -2579,7 +2579,7 @@ application extension capabilities.
 
 **C implementation:** [tif_extension.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-34)
 
-Source: [tif_extension.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-25) · [tiffio.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-335) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tiffio.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-338) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_extension.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-34)
+Source: [tif_extension.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-25) · [tiffio.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-335) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tiffio.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-338) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_extension.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-34)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2602,7 +2602,7 @@ extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFGetTagListEntry`](../image.lm2#L79817):**
+**Call shape [`TIFFGetTagListEntry`](../image.lm2#L77691):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
@@ -2610,7 +2610,7 @@ image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 
 **C implementation:** [tif_extension.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-42)
 
-Source: [tiffio.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-339) · [LMX adapter: image.lm2:79810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79810) · [tif_extension.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-42)
+Source: [tiffio.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-339) · [LMX adapter: image.lm2:77684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77684) · [tif_extension.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-42)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2634,7 +2634,7 @@ extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 
 **Native result:** `TIFFUnmapFileProc`.
 
-**Call shape [`TIFFGetUnmapFileProc`](../image.lm2#L80785):**
+**Call shape [`TIFFGetUnmapFileProc`](../image.lm2#L78659):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
@@ -2642,7 +2642,7 @@ image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
 
 **C implementation:** [tif_open.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-949)
 
-Source: [tif_open.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-946) · [tiffio.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-433) · [LMX adapter: image.lm2:80779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80779) · [tif_open.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-949)
+Source: [tif_open.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-946) · [tiffio.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-433) · [LMX adapter: image.lm2:78653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78653) · [tif_open.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-949)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2662,7 +2662,7 @@ extern const char * TIFFGetVersion ( void )
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFGetVersion`](../image.lm2#L80699):**
+**Call shape [`TIFFGetVersion`](../image.lm2#L78573):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetVersion()
@@ -2674,15 +2674,15 @@ image\tiff\libtiff\TIFFGetVersion()
 Save the address returned by `TIFFGetVersion` and check it before accessing the data.
 
 ```lm2
-const: @char: address := image\tiff\libtiff\TIFFGetVersion()
-int: hasAddress := address != 0
+const: address :@char image\tiff\libtiff\TIFFGetVersion()
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [tif_version.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_version.c&lang=en#line-28)
 
-Source: [tiffio.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-314) · [LMX adapter: image.lm2:80694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80694)
+Source: [tiffio.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-314) · [LMX adapter: image.lm2:78568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78568)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2706,7 +2706,7 @@ extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 
 **Native result:** `TIFFReadWriteProc`.
 
-**Call shape [`TIFFGetWriteProc`](../image.lm2#L80755):**
+**Call shape [`TIFFGetWriteProc`](../image.lm2#L78629):**
 
 ```lm2
 image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
@@ -2719,7 +2719,7 @@ Collect the inputs of `TIFFGetWriteProc` in one method description.
 
 ```lm2
 ReadTIFFGetWriteProc:
-    @image\tiff\libtiff\TIFF: inputTIFF1
+    inputTIFF1 :@image\tiff\libtiff\TIFF
     return: image\tiff\libtiff\TIFFReadWriteProc
     run:
         return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
@@ -2729,7 +2729,7 @@ Calling `run` yields a `TIFFReadWriteProc` value that another method of the same
 
 **C implementation:** [tif_open.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-924)
 
-Source: [tif_open.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-921) · [tiffio.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-428) · [LMX adapter: image.lm2:80743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80743) · [tif_open.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-924)
+Source: [tif_open.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-921) · [tiffio.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-428) · [LMX adapter: image.lm2:78617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78617) · [tif_open.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-924)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2753,7 +2753,7 @@ extern int TIFFIsBigEndian ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsBigEndian`](../image.lm2#L80865):**
+**Call shape [`TIFFIsBigEndian`](../image.lm2#L78739):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
@@ -2761,7 +2761,7 @@ image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
 
 **C implementation:** [tif_open.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-906)
 
-Source: [tif_open.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-903) · [tiffio.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-425) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-906)
+Source: [tif_open.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-903) · [tiffio.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-425) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2785,7 +2785,7 @@ extern int TIFFIsBigTIFF ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsBigTIFF`](../image.lm2#L80871):**
+**Call shape [`TIFFIsBigTIFF`](../image.lm2#L78745):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
@@ -2793,7 +2793,7 @@ image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 
 **C implementation:** [tif_open.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-914)
 
-Source: [tif_open.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-911) · [tiffio.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-426) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-914)
+Source: [tif_open.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-911) · [tiffio.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-426) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-914)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2817,7 +2817,7 @@ extern int TIFFIsByteSwapped ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsByteSwapped`](../image.lm2#L80877):**
+**Call shape [`TIFFIsByteSwapped`](../image.lm2#L78751):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
@@ -2825,7 +2825,7 @@ image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 
 **C implementation:** [tif_open.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-891)
 
-Source: [tif_open.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-888) · [tiffio.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-422) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-891)
+Source: [tif_open.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-888) · [tiffio.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-422) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-891)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2850,7 +2850,7 @@ extern int TIFFIsCODECConfigured ( uint16_t )
 **Result:** returns 1 if the codec is configured and working. Otherwise
 0 will be returned.
 
-**Call shape [`TIFFIsCODECConfigured`](../image.lm2#L81327):**
+**Call shape [`TIFFIsCODECConfigured`](../image.lm2#L79153):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
@@ -2858,7 +2858,7 @@ image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 
 **C implementation:** [tif_codec.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-146)
 
-Source: [tif_codec.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-139) · [tiffio.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-319) · [LMX adapter: image.lm2:81320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81320) · [tif_codec.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-146)
+Source: [tif_codec.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-139) · [tiffio.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-319) · [LMX adapter: image.lm2:79146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79146) · [tif_codec.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-146)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2882,7 +2882,7 @@ extern int TIFFIsMSB2LSB ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsMSB2LSB`](../image.lm2#L80883):**
+**Call shape [`TIFFIsMSB2LSB`](../image.lm2#L78757):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
@@ -2890,7 +2890,7 @@ image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 
 **C implementation:** [tif_open.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-901)
 
-Source: [tif_open.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-898) · [tiffio.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-424) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-901)
+Source: [tif_open.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-898) · [tiffio.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-424) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-901)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2914,7 +2914,7 @@ extern int TIFFIsTiled ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsTiled`](../image.lm2#L80889):**
+**Call shape [`TIFFIsTiled`](../image.lm2#L78763):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsTiled(input_arg1)
@@ -2935,7 +2935,7 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [tif_open.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-866)
 
-Source: [tif_open.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-862) · [tiffio.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-421) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-866)
+Source: [tif_open.c:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-862) · [tiffio.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-421) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-866)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2959,7 +2959,7 @@ extern int TIFFIsUpSampled ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFIsUpSampled`](../image.lm2#L80895):**
+**Call shape [`TIFFIsUpSampled`](../image.lm2#L78769):**
 
 ```lm2
 image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
@@ -2967,7 +2967,7 @@ image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
 
 **C implementation:** [tif_open.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-896)
 
-Source: [tif_open.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-893) · [tiffio.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-423) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_open.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-896)
+Source: [tif_open.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-893) · [tiffio.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-423) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_open.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-896)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -2991,7 +2991,7 @@ extern int TIFFLastDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFLastDirectory`](../image.lm2#L80901):**
+**Call shape [`TIFFLastDirectory`](../image.lm2#L78775):**
 
 ```lm2
 image\tiff\libtiff\TIFFLastDirectory(input_arg1)
@@ -2999,7 +2999,7 @@ image\tiff\libtiff\TIFFLastDirectory(input_arg1)
 
 **C implementation:** [tif_dir.c:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2266)
 
-Source: [tif_dir.c:2262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2262) · [tiffio.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-449) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dir.c:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2266)
+Source: [tif_dir.c:2262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2262) · [tiffio.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-449) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dir.c:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2266)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3023,7 +3023,7 @@ extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFMergeFieldInfo`](../image.lm2#L79751):**
+**Call shape [`TIFFMergeFieldInfo`](../image.lm2#L77625):**
 
 ```lm2
 image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
@@ -3031,7 +3031,7 @@ image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_dirinfo.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-1244)
 
-Source: [tiffio.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-666) · [LMX adapter: image.lm2:79742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79742) · [tif_dirinfo.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-1244)
+Source: [tiffio.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-666) · [LMX adapter: image.lm2:77616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77616) · [tif_dirinfo.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-1244)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3055,7 +3055,7 @@ extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 
 **Native result:** `tdir_t`.
 
-**Call shape [`TIFFNumberOfDirectories`](../image.lm2#L80948):**
+**Call shape [`TIFFNumberOfDirectories`](../image.lm2#L78822):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
@@ -3063,7 +3063,7 @@ image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 
 **C implementation:** [tif_dir.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2069)
 
-Source: [tif_dir.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2066) · [tiffio.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-436) · [LMX adapter: image.lm2:80936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80936) · [tif_dir.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2069)
+Source: [tif_dir.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2066) · [tiffio.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-436) · [LMX adapter: image.lm2:78810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78810) · [tif_dir.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2069)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3087,7 +3087,7 @@ extern uint32_t TIFFNumberOfStrips ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFNumberOfStrips`](../image.lm2#L80980):**
+**Call shape [`TIFFNumberOfStrips`](../image.lm2#L78854):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
@@ -3095,7 +3095,7 @@ image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 
 **C implementation:** [tif_strip.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-76)
 
-Source: [tif_strip.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-73) · [tiffio.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-567) · [LMX adapter: image.lm2:80962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80962) · [tif_strip.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-76)
+Source: [tif_strip.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-73) · [tiffio.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-567) · [LMX adapter: image.lm2:78836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78836) · [tif_strip.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-76)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3119,7 +3119,7 @@ extern uint32_t TIFFNumberOfTiles ( TIFF * )
 
 **Native result:** `uint32_t`.
 
-**Call shape [`TIFFNumberOfTiles`](../image.lm2#L80986):**
+**Call shape [`TIFFNumberOfTiles`](../image.lm2#L78860):**
 
 ```lm2
 image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
@@ -3127,7 +3127,7 @@ image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 
 **C implementation:** [tif_tile.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-146)
 
-Source: [tif_tile.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-143) · [tiffio.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-561) · [LMX adapter: image.lm2:80962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80962) · [tif_tile.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-146)
+Source: [tif_tile.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-143) · [tiffio.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-561) · [LMX adapter: image.lm2:78836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78836) · [tif_tile.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-146)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3152,7 +3152,7 @@ extern TIFF * TIFFOpen ( const char * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpen`](../image.lm2#L79368):**
+**Call shape [`TIFFOpen`](../image.lm2#L77242):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
@@ -3160,7 +3160,7 @@ image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 
 **C implementation — source variants:** [tif_unix.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-233) · [tif_win32.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-246)
 
-Source: [tif_unix.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-230) · [tiffio.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-537) · [LMX adapter: image.lm2:79361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79361) · [tif_unix.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-233)
+Source: [tif_unix.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-230) · [tiffio.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-537) · [LMX adapter: image.lm2:77235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77235) · [tif_unix.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-233)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3184,7 +3184,7 @@ extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenExt`](../image.lm2#L79405):**
+**Call shape [`TIFFOpenExt`](../image.lm2#L77279):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
@@ -3192,7 +3192,7 @@ image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 
 **C implementation — source variants:** [tif_unix.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-238) · [tif_win32.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-251)
 
-Source: [tiffio.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-538) · [LMX adapter: image.lm2:79397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79397) · [tif_unix.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-238)
+Source: [tiffio.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-538) · [LMX adapter: image.lm2:77271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77271) · [tif_unix.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-238)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3212,7 +3212,7 @@ extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 
 **Native result:** `TIFFOpenOptions *`.
 
-**Call shape [`TIFFOpenOptionsAlloc`](../image.lm2#L80718):**
+**Call shape [`TIFFOpenOptionsAlloc`](../image.lm2#L78592):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsAlloc()
@@ -3220,7 +3220,7 @@ image\tiff\libtiff\TIFFOpenOptionsAlloc()
 
 **C implementation:** [tif_open.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-80)
 
-Source: [tiffio.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-517) · [LMX adapter: image.lm2:80713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80713)
+Source: [tiffio.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-517) · [LMX adapter: image.lm2:78587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78587)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3240,7 +3240,7 @@ extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsFree`](../image.lm2#L81145):**
+**Call shape [`TIFFOpenOptionsFree`](../image.lm2#L79019):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
@@ -3248,7 +3248,7 @@ image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 
 **C implementation:** [tif_open.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-87)
 
-Source: [tiffio.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-518) · [LMX adapter: image.lm2:81141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81141) · [tif_open.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-87)
+Source: [tiffio.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-518) · [LMX adapter: image.lm2:79015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79015) · [tif_open.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-87)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3270,7 +3270,7 @@ extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFEr
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L79610):**
+**Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L77484):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
@@ -3278,7 +3278,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler i
 
 **C implementation:** [tif_open.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-121)
 
-Source: [tiffio.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-529) · [LMX adapter: image.lm2:79602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79602)
+Source: [tiffio.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-529) · [LMX adapter: image.lm2:77476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77476)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3301,7 +3301,7 @@ extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tm
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L79648):**
+**Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L77522):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
@@ -3309,7 +3309,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_c
 
 **C implementation:** [tif_open.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-106)
 
-Source: [tif_open.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-100) · [tiffio.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-523) · [LMX adapter: image.lm2:79639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79639)
+Source: [tif_open.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-100) · [tiffio.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-523) · [LMX adapter: image.lm2:77513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77513)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3332,7 +3332,7 @@ extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsiz
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L79662):**
+**Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L77536):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
@@ -3340,7 +3340,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_sing
 
 **C implementation:** [tif_open.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-94)
 
-Source: [tif_open.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-89) · [tiffio.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-520) · [LMX adapter: image.lm2:79652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79652)
+Source: [tif_open.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-89) · [tiffio.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-520) · [LMX adapter: image.lm2:77526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77526)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3363,7 +3363,7 @@ extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , in
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L79634):**
+**Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L77508):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
@@ -3371,7 +3371,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_
 
 **C implementation:** [tif_open.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-115)
 
-Source: [tif_open.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-112) · [tiffio.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-526) · [LMX adapter: image.lm2:79627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79627)
+Source: [tif_open.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-112) · [tiffio.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-526) · [LMX adapter: image.lm2:77501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77501)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3393,7 +3393,7 @@ extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFF
 
 **Native result:** `void`.
 
-**Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L79622):**
+**Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L77496):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
@@ -3401,7 +3401,7 @@ image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler
 
 **C implementation:** [tif_open.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-129)
 
-Source: [tiffio.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-533) · [LMX adapter: image.lm2:79614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79614)
+Source: [tiffio.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-533) · [LMX adapter: image.lm2:77488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77488)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3426,7 +3426,7 @@ extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenW`](../image.lm2#L79472):**
+**Call shape [`TIFFOpenW`](../image.lm2#L77346):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
@@ -3434,7 +3434,7 @@ image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 
 **C implementation — source variants:** [tif_unix.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-279) · [tif_win32.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-302)
 
-Source: [tif_unix.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-276) · [tiffio.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-540) · [LMX adapter: image.lm2:79464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79464) · [tif_unix.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-279)
+Source: [tif_unix.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-276) · [tiffio.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-540) · [LMX adapter: image.lm2:77338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77338) · [tif_unix.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-279)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3458,7 +3458,7 @@ extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * 
 
 **Native result:** `TIFF *`.
 
-**Call shape [`TIFFOpenWExt`](../image.lm2#L79486):**
+**Call shape [`TIFFOpenWExt`](../image.lm2#L77360):**
 
 ```lm2
 image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
@@ -3466,7 +3466,7 @@ image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 
 **C implementation — source variants:** [tif_unix.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-283) · [tif_win32.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-307)
 
-Source: [tiffio.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-541) · [LMX adapter: image.lm2:79477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79477) · [tif_unix.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-283)
+Source: [tiffio.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-541) · [LMX adapter: image.lm2:77351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77351) · [tif_unix.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-283)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3490,7 +3490,7 @@ extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFPrintDirectory`](../image.lm2#L79847):**
+**Call shape [`TIFFPrintDirectory`](../image.lm2#L77721):**
 
 ```lm2
 image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
@@ -3498,7 +3498,7 @@ image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_print.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-248)
 
-Source: [tif_print.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-244) · [tiffio.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-474) · [LMX adapter: image.lm2:79838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79838) · [tif_print.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-248)
+Source: [tif_print.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-244) · [tiffio.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-474) · [LMX adapter: image.lm2:77712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77712) · [tif_print.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-248)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3523,7 +3523,7 @@ extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageBegin`](../image.lm2#L79678):**
+**Call shape [`TIFFRGBAImageBegin`](../image.lm2#L77552):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3531,7 +3531,7 @@ image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg
 
 **C implementation:** [tif_getimage.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-311)
 
-Source: [tiffio.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-491) · [LMX adapter: image.lm2:79667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79667) · [tif_getimage.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-311)
+Source: [tiffio.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-491) · [LMX adapter: image.lm2:77541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77541) · [tif_getimage.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-311)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3551,7 +3551,7 @@ extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFRGBAImageEnd`](../image.lm2#L81154):**
+**Call shape [`TIFFRGBAImageEnd`](../image.lm2#L79028):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
@@ -3559,7 +3559,7 @@ image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 
 **C implementation:** [tif_getimage.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-254)
 
-Source: [tiffio.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-494) · [LMX adapter: image.lm2:81150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81150) · [tif_getimage.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-254)
+Source: [tiffio.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-494) · [LMX adapter: image.lm2:79024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79024) · [tif_getimage.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-254)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3584,7 +3584,7 @@ extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageGet`](../image.lm2#L79693):**
+**Call shape [`TIFFRGBAImageGet`](../image.lm2#L77567):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3592,7 +3592,7 @@ image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [tif_getimage.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-590)
 
-Source: [tiffio.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-492) · [LMX adapter: image.lm2:79683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79683) · [tif_getimage.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-590)
+Source: [tiffio.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-492) · [LMX adapter: image.lm2:77557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77557) · [tif_getimage.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-590)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3615,7 +3615,7 @@ extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRGBAImageOK`](../image.lm2#L79737):**
+**Call shape [`TIFFRGBAImageOK`](../image.lm2#L77611):**
 
 ```lm2
 image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
@@ -3623,7 +3623,7 @@ image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
 
 **C implementation:** [tif_getimage.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-84)
 
-Source: [tiffio.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-490) · [LMX adapter: image.lm2:79730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79730) · [tif_getimage.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-84)
+Source: [tiffio.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-490) · [LMX adapter: image.lm2:77604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77604) · [tif_getimage.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-84)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3645,7 +3645,7 @@ extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFRasterScanlineSize`](../image.lm2#L81037):**
+**Call shape [`TIFFRasterScanlineSize`](../image.lm2#L78911):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
@@ -3658,7 +3658,7 @@ Collect the inputs of `TIFFRasterScanlineSize` in one method description.
 
 ```lm2
 ReadTIFFRasterScanlineSize:
-    @image\tiff\libtiff\TIFF: tif
+    tif :@image\tiff\libtiff\TIFF
     return: image\tiff\libtiff\tmsize_t
     run:
         return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)
@@ -3668,7 +3668,7 @@ Calling `run` yields a `tmsize_t` value that another method of the same input ty
 
 **C implementation:** [tif_strip.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-409)
 
-Source: [tiffio.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-400) · [LMX adapter: image.lm2:81032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81032)
+Source: [tiffio.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-400) · [LMX adapter: image.lm2:78906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3692,7 +3692,7 @@ extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFRasterScanlineSize64`](../image.lm2#L81083):**
+**Call shape [`TIFFRasterScanlineSize64`](../image.lm2#L78957):**
 
 ```lm2
 image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
@@ -3700,7 +3700,7 @@ image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 
 **C implementation:** [tif_strip.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-391)
 
-Source: [tif_strip.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-385) · [tiffio.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-399) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tif_strip.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-385) · [tiffio.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-399) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3723,7 +3723,7 @@ extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFRawStripSize`](../image.lm2#L80161):**
+**Call shape [`TIFFRawStripSize`](../image.lm2#L78035):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
@@ -3731,7 +3731,7 @@ image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 
 **C implementation:** [tif_strip.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-202)
 
-Source: [tiffio.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-404) · [LMX adapter: image.lm2:80154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80154)
+Source: [tiffio.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-404) · [LMX adapter: image.lm2:78028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78028)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3756,7 +3756,7 @@ extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFRawStripSize64`](../image.lm2#L80173):**
+**Call shape [`TIFFRawStripSize64`](../image.lm2#L78047):**
 
 ```lm2
 image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
@@ -3764,7 +3764,7 @@ image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 
 **C implementation:** [tif_strip.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-187)
 
-Source: [tif_strip.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-184) · [tiffio.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-403) · [LMX adapter: image.lm2:80165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80165)
+Source: [tif_strip.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-184) · [tiffio.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-403) · [LMX adapter: image.lm2:78039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78039)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3790,7 +3790,7 @@ extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadBufferSetup`](../image.lm2#L79877):**
+**Call shape [`TIFFReadBufferSetup`](../image.lm2#L77751):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
@@ -3798,7 +3798,7 @@ image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 
 **C implementation:** [tif_read.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1486)
 
-Source: [tif_read.c:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1477) · [tiffio.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-440) · [LMX adapter: image.lm2:79865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79865)
+Source: [tif_read.c:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1477) · [tiffio.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-440) · [LMX adapter: image.lm2:77739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77739)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3824,7 +3824,7 @@ extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFiel
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadCustomDirectory`](../image.lm2#L80058):**
+**Call shape [`TIFFReadCustomDirectory`](../image.lm2#L77932):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
@@ -3832,7 +3832,7 @@ image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarra
 
 **C implementation:** [tif_dirread.c:5374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5374)
 
-Source: [tif_dirread.c:5370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5370) · [tiffio.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-393) · [LMX adapter: image.lm2:80048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80048)
+Source: [tif_dirread.c:5370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5370) · [tiffio.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-393) · [LMX adapter: image.lm2:77922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77922)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3856,7 +3856,7 @@ extern int TIFFReadDirectory ( TIFF * tif )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadDirectory`](../image.lm2#L81028):**
+**Call shape [`TIFFReadDirectory`](../image.lm2#L78902):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadDirectory(input_tif)
@@ -3875,7 +3875,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_dirread.c:4328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-4328)
 
-Source: [tif_dirread.c:4324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-4324) · [tiffio.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-392) · [LMX adapter: image.lm2:81009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81009)
+Source: [tif_dirread.c:4324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-4324) · [tiffio.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-392) · [LMX adapter: image.lm2:78883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78883)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3900,7 +3900,7 @@ extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadEXIFDirectory`](../image.lm2#L80024):**
+**Call shape [`TIFFReadEXIFDirectory`](../image.lm2#L77898):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
@@ -3908,7 +3908,7 @@ image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 
 **C implementation:** [tif_dirread.c:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5560)
 
-Source: [tif_dirread.c:5556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5556) · [tiffio.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-395) · [LMX adapter: image.lm2:80016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80016)
+Source: [tif_dirread.c:5556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5556) · [tiffio.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-395) · [LMX adapter: image.lm2:77890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77890)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3935,7 +3935,7 @@ extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadEncodedStrip`](../image.lm2#L80204):**
+**Call shape [`TIFFReadEncodedStrip`](../image.lm2#L78078):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
@@ -3943,7 +3943,7 @@ image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_si
 
 **C implementation:** [tif_read.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-570)
 
-Source: [tif_read.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-566) · [tiffio.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-568) · [LMX adapter: image.lm2:80192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80192)
+Source: [tif_read.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-566) · [tiffio.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-568) · [LMX adapter: image.lm2:78066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78066)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -3970,7 +3970,7 @@ extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadEncodedTile`](../image.lm2#L80254):**
+**Call shape [`TIFFReadEncodedTile`](../image.lm2#L78128):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
@@ -3978,7 +3978,7 @@ image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size
 
 **C implementation:** [tif_read.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1039)
 
-Source: [tif_read.c:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1035) · [tiffio.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-572) · [LMX adapter: image.lm2:80242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80242)
+Source: [tif_read.c:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1035) · [tiffio.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-572) · [LMX adapter: image.lm2:78116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78116)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4007,7 +4007,7 @@ extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadFromUserBuffer`](../image.lm2#L80314):**
+**Call shape [`TIFFReadFromUserBuffer`](../image.lm2#L78188):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
@@ -4015,7 +4015,7 @@ image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf inp
 
 **C implementation:** [tif_read.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1661)
 
-Source: [tif_read.c:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1652) · [tiffio.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-576) · [LMX adapter: image.lm2:80296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80296)
+Source: [tif_read.c:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1652) · [tiffio.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-576) · [LMX adapter: image.lm2:78170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78170)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4040,7 +4040,7 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadGPSDirectory`](../image.lm2#L80031):**
+**Call shape [`TIFFReadGPSDirectory`](../image.lm2#L77905):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
@@ -4048,7 +4048,7 @@ image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 
 **C implementation:** [tif_dirread.c:5568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5568)
 
-Source: [tif_dirread.c:5565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5565) · [tiffio.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-396) · [LMX adapter: image.lm2:80016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80016)
+Source: [tif_dirread.c:5565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5565) · [tiffio.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-396) · [LMX adapter: image.lm2:77890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77890)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4076,7 +4076,7 @@ extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAImage`](../image.lm2#L80420):**
+**Call shape [`TIFFReadRGBAImage`](../image.lm2#L78294):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
@@ -4084,7 +4084,7 @@ image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4
 
 **C implementation:** [tif_getimage.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-659)
 
-Source: [tif_getimage.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-655) · [tiffio.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-479) · [LMX adapter: image.lm2:80407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80407) · [tif_getimage.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-659)
+Source: [tif_getimage.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-655) · [tiffio.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-479) · [LMX adapter: image.lm2:78281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78281) · [tif_getimage.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-659)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4113,7 +4113,7 @@ extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t *
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAImageOriented`](../image.lm2#L80455):**
+**Call shape [`TIFFReadRGBAImageOriented`](../image.lm2#L78329):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
@@ -4121,7 +4121,7 @@ image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 in
 
 **C implementation:** [tif_getimage.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-634)
 
-Source: [tif_getimage.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-630) · [tiffio.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-480) · [LMX adapter: image.lm2:80441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80441) · [tif_getimage.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-634)
+Source: [tif_getimage.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-630) · [tiffio.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-480) · [LMX adapter: image.lm2:78315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78315) · [tif_getimage.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-634)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4147,7 +4147,7 @@ extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAStrip`](../image.lm2#L80354):**
+**Call shape [`TIFFReadRGBAStrip`](../image.lm2#L78228):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
@@ -4168,7 +4168,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_getimage.c:3426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3426)
 
-Source: [tif_getimage.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3419) · [tiffio.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-484) · [LMX adapter: image.lm2:80342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80342) · [tif_getimage.c:3426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3426)
+Source: [tif_getimage.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3419) · [tiffio.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-484) · [LMX adapter: image.lm2:78216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78216) · [tif_getimage.c:3426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3426)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4193,7 +4193,7 @@ extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_e
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBAStripExt`](../image.lm2#L80370):**
+**Call shape [`TIFFReadRGBAStripExt`](../image.lm2#L78244):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
@@ -4201,7 +4201,7 @@ image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_s
 
 **C implementation:** [tif_getimage.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3432)
 
-Source: [tiffio.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-486) · [LMX adapter: image.lm2:80359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80359) · [tif_getimage.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3432)
+Source: [tiffio.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-486) · [LMX adapter: image.lm2:78233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78233) · [tif_getimage.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3432)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4228,7 +4228,7 @@ extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBATile`](../image.lm2#L80402):**
+**Call shape [`TIFFReadRGBATile`](../image.lm2#L78276):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -4236,7 +4236,7 @@ image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 
 **C implementation:** [tif_getimage.c:3501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3501)
 
-Source: [tif_getimage.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3495) · [tiffio.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-485) · [LMX adapter: image.lm2:80390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80390) · [tif_getimage.c:3501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3501)
+Source: [tif_getimage.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3495) · [tiffio.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-485) · [LMX adapter: image.lm2:78264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78264) · [tif_getimage.c:3501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3501)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4262,7 +4262,7 @@ extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadRGBATileExt`](../image.lm2#L80436):**
+**Call shape [`TIFFReadRGBATileExt`](../image.lm2#L78310):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
@@ -4270,7 +4270,7 @@ image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_ar
 
 **C implementation:** [tif_getimage.c:3507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3507)
 
-Source: [tiffio.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-488) · [LMX adapter: image.lm2:80424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80424) · [tif_getimage.c:3507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3507)
+Source: [tiffio.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-488) · [LMX adapter: image.lm2:78298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78298) · [tif_getimage.c:3507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3507)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4297,7 +4297,7 @@ extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tm
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadRawStrip`](../image.lm2#L80213):**
+**Call shape [`TIFFReadRawStrip`](../image.lm2#L78087):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
@@ -4310,10 +4310,10 @@ Collect the inputs of `TIFFReadRawStrip` in one method description.
 
 ```lm2
 ReadTIFFReadRawStrip:
-    @image\tiff\libtiff\TIFF: tif
-    uint32_t: strip
-    @: buf
-    image\tiff\libtiff\tmsize_t: size
+    tif :@image\tiff\libtiff\TIFF
+    strip :uint32_t
+    buf :@
+    size :image\tiff\libtiff\tmsize_t
     return: image\tiff\libtiff\tmsize_t
     run:
         return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
@@ -4323,7 +4323,7 @@ Calling `run` yields a `tmsize_t` value that another method of the same input ty
 
 **C implementation:** [tif_read.c:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-775)
 
-Source: [tif_read.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-772) · [tiffio.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-570) · [LMX adapter: image.lm2:80192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80192)
+Source: [tif_read.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-772) · [tiffio.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-570) · [LMX adapter: image.lm2:78066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78066)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4350,7 +4350,7 @@ extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsi
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadRawTile`](../image.lm2#L80263):**
+**Call shape [`TIFFReadRawTile`](../image.lm2#L78137):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
@@ -4358,7 +4358,7 @@ image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 
 **C implementation:** [tif_read.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1260)
 
-Source: [tif_read.c:1257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1257) · [tiffio.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-574) · [LMX adapter: image.lm2:80242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80242)
+Source: [tif_read.c:1257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1257) · [tiffio.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-574) · [LMX adapter: image.lm2:78116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78116)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4383,7 +4383,7 @@ extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t 
 
 **Native result:** `int`.
 
-**Call shape [`TIFFReadScanline`](../image.lm2#L79901):**
+**Call shape [`TIFFReadScanline`](../image.lm2#L77775):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
@@ -4391,7 +4391,7 @@ image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 
 **C implementation:** [tif_read.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-489)
 
-Source: [tiffio.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-475) · [LMX adapter: image.lm2:79890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79890)
+Source: [tiffio.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-475) · [LMX adapter: image.lm2:77764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77764)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4408,11 +4408,11 @@ include: "fixtures/more_data_tiff_scanline.lm3"
 TiffScanline:
     return: int
     run:
-        @Standard\File: file := Standard\fopen("pixels.tif", "wb")
-        Standard\assert(file != 0 && Standard\fwrite(@TiffScanlineFixture\bytes[0], 1, 124, file) = 124)
+        file :@Standard\File Standard\fopen("pixels.tif", "wb")
+        Standard\assert(file != 0 && Standard\fwrite(@(TiffScanlineFixture\bytes[0]), 1, 124, file) = 124)
         Standard\assert(Standard\fclose(file) = 0)
-        @image\tiff\libtiff\TIFF: tiffImage := image\tiff\TIFFOpen("pixels.tif", "r")
-        [2]uint8_t: pixels
+        tiffImage :@image\tiff\libtiff\TIFF image\tiff\TIFFOpen("pixels.tif", "r")
+        pixels :[2]uint8_t
         Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
         Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
         Standard\assert(pixels[0] = 0 && pixels[1] = 255)
@@ -4451,7 +4451,7 @@ extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFReadTile`](../image.lm2#L79928):**
+**Call shape [`TIFFReadTile`](../image.lm2#L77802):**
 
 ```lm2
 image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
@@ -4459,7 +4459,7 @@ image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z inpu
 
 **C implementation:** [tif_read.c:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1026)
 
-Source: [tif_read.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1022) · [tiffio.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-562) · [LMX adapter: image.lm2:79914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79914)
+Source: [tif_read.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1022) · [tiffio.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-562) · [LMX adapter: image.lm2:77788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77788)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4483,7 +4483,7 @@ extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod 
 
 **Native result:** `TIFFCodec *`.
 
-**Call shape [`TIFFRegisterCODEC`](../image.lm2#L80673):**
+**Call shape [`TIFFRegisterCODEC`](../image.lm2#L78547):**
 
 ```lm2
 image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
@@ -4491,7 +4491,7 @@ image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_compress.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-228)
 
-Source: [tiffio.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-317) · [LMX adapter: image.lm2:80664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80664) · [tif_compress.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-228)
+Source: [tiffio.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-317) · [LMX adapter: image.lm2:78538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78538) · [tif_compress.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-228)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4512,7 +4512,7 @@ extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFReverseBits`](../image.lm2#L80649):**
+**Call shape [`TIFFReverseBits`](../image.lm2#L78523):**
 
 ```lm2
 image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
@@ -4520,7 +4520,7 @@ image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
 
 **C implementation:** [tif_swab.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-310)
 
-Source: [tiffio.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-602) · [LMX adapter: image.lm2:80643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80643)
+Source: [tiffio.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-602) · [LMX adapter: image.lm2:78517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78517)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4544,7 +4544,7 @@ extern int TIFFRewriteDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFRewriteDirectory`](../image.lm2#L80909):**
+**Call shape [`TIFFRewriteDirectory`](../image.lm2#L78783):**
 
 ```lm2
 image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
@@ -4552,7 +4552,7 @@ image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
 
 **C implementation:** [tif_dirwrite.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-482)
 
-Source: [tif_dirwrite.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-476) · [tiffio.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-459) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dirwrite.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-482)
+Source: [tif_dirwrite.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-476) · [tiffio.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-459) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dirwrite.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-482)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4574,7 +4574,7 @@ extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFScanlineSize`](../image.lm2#L81042):**
+**Call shape [`TIFFScanlineSize`](../image.lm2#L78916):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize(input_tif)
@@ -4582,7 +4582,7 @@ image\tiff\libtiff\TIFFScanlineSize(input_tif)
 
 **C implementation:** [tif_strip.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-377)
 
-Source: [tiffio.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-398) · [LMX adapter: image.lm2:81032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81032)
+Source: [tiffio.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-398) · [LMX adapter: image.lm2:78906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4606,7 +4606,7 @@ extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFScanlineSize64`](../image.lm2#L81092):**
+**Call shape [`TIFFScanlineSize64`](../image.lm2#L78966):**
 
 ```lm2
 image\tiff\libtiff\TIFFScanlineSize64(input_tif)
@@ -4614,7 +4614,7 @@ image\tiff\libtiff\TIFFScanlineSize64(input_tif)
 
 **C implementation:** [tif_strip.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-291)
 
-Source: [tif_strip.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-281) · [tiffio.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-397) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tif_strip.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-281) · [tiffio.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-397) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4636,7 +4636,7 @@ extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSetClientInfo`](../image.lm2#L79860):**
+**Call shape [`TIFFSetClientInfo`](../image.lm2#L77734):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
@@ -4644,7 +4644,7 @@ image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_extension.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-78)
 
-Source: [tiffio.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-382) · [LMX adapter: image.lm2:79852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79852) · [tif_extension.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-78)
+Source: [tiffio.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-382) · [LMX adapter: image.lm2:77726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77726) · [tif_extension.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-78)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4669,7 +4669,7 @@ extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 
 **Native result:** `thandle_t`.
 
-**Call shape [`TIFFSetClientdata`](../image.lm2#L80011):**
+**Call shape [`TIFFSetClientdata`](../image.lm2#L77885):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
@@ -4677,7 +4677,7 @@ image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 
 **C implementation:** [tif_open.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-840)
 
-Source: [tif_open.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-837) · [tiffio.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-418) · [LMX adapter: image.lm2:80003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80003) · [tif_open.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-840)
+Source: [tif_open.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-837) · [tiffio.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-418) · [LMX adapter: image.lm2:77877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77877) · [tif_open.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-840)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4702,7 +4702,7 @@ extern int TIFFSetDirectory ( TIFF * , tdir_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetDirectory`](../image.lm2#L79990):**
+**Call shape [`TIFFSetDirectory`](../image.lm2#L77864):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
@@ -4710,7 +4710,7 @@ image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 
 **C implementation:** [tif_dir.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2094)
 
-Source: [tif_dir.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2090) · [tiffio.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-450) · [LMX adapter: image.lm2:79982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79982) · [tif_dir.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2094)
+Source: [tif_dir.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2090) · [tiffio.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-450) · [LMX adapter: image.lm2:77856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77856) · [tif_dir.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2094)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4732,7 +4732,7 @@ extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Call shape [`TIFFSetErrorHandler`](../image.lm2#L79173):**
+**Call shape [`TIFFSetErrorHandler`](../image.lm2#L77215):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
@@ -4740,7 +4740,7 @@ image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 
 **C implementation:** [tif_error.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-32)
 
-Source: [tiffio.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-506) · [LMX adapter: image.lm2:79168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79168) · [tif_error.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-32)
+Source: [tiffio.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-506) · [LMX adapter: image.lm2:77210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77210) · [tif_error.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-32)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4762,7 +4762,7 @@ extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Call shape [`TIFFSetErrorHandlerExt`](../image.lm2#L79158):**
+**Call shape [`TIFFSetErrorHandlerExt`](../image.lm2#L77200):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
@@ -4770,7 +4770,7 @@ image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 
 **C implementation:** [tif_error.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-39)
 
-Source: [tiffio.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-507) · [LMX adapter: image.lm2:79153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79153) · [tif_error.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-39)
+Source: [tiffio.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-507) · [LMX adapter: image.lm2:77195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77195) · [tif_error.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4800,7 +4800,7 @@ extern int TIFFSetField ( TIFF * , uint32_t , ... )
 
 **C implementation:** [tif_dir.c:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1167)
 
-Source: [tiffio.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-453) · [LMX description: knowledge_extra_libtiff.lmx:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-207) · [tif_dir.c:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1167)
+Source: [tiffio.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-453) · [tif_dir.c:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1167)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4825,7 +4825,7 @@ extern const char * TIFFSetFileName ( TIFF * , const char * )
 
 **Native result:** `const char *`.
 
-**Call shape [`TIFFSetFileName`](../image.lm2#L79764):**
+**Call shape [`TIFFSetFileName`](../image.lm2#L77638):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
@@ -4833,7 +4833,7 @@ image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 
 **C implementation:** [tif_open.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-810)
 
-Source: [tif_open.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-807) · [tiffio.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-497) · [LMX adapter: image.lm2:79756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79756) · [tif_open.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-810)
+Source: [tif_open.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-807) · [tiffio.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-497) · [LMX adapter: image.lm2:77630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77630) · [tif_open.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-810)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4858,7 +4858,7 @@ extern int TIFFSetFileno ( TIFF * , int )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetFileno`](../image.lm2#L79799):**
+**Call shape [`TIFFSetFileno`](../image.lm2#L77673):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
@@ -4866,7 +4866,7 @@ image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 
 **C implementation:** [tif_open.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-825)
 
-Source: [tif_open.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-822) · [tiffio.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-416) · [LMX adapter: image.lm2:79791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79791) · [tif_open.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-825)
+Source: [tif_open.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-822) · [tiffio.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-416) · [LMX adapter: image.lm2:77665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77665) · [tif_open.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-825)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4891,7 +4891,7 @@ extern int TIFFSetMode ( TIFF * , int )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetMode`](../image.lm2#L79806):**
+**Call shape [`TIFFSetMode`](../image.lm2#L77680):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
@@ -4899,7 +4899,7 @@ image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 
 **C implementation:** [tif_open.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-855)
 
-Source: [tif_open.c:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-852) · [tiffio.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-420) · [LMX adapter: image.lm2:79791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79791) · [tif_open.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-855)
+Source: [tif_open.c:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-852) · [tiffio.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-420) · [LMX adapter: image.lm2:77665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77665) · [tif_open.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-855)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4924,7 +4924,7 @@ extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetSubDirectory`](../image.lm2#L80541):**
+**Call shape [`TIFFSetSubDirectory`](../image.lm2#L78415):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
@@ -4932,7 +4932,7 @@ image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 
 **C implementation:** [tif_dir.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2190)
 
-Source: [tif_dir.c:2184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2184) · [tiffio.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-451) · [LMX adapter: image.lm2:80532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80532) · [tif_dir.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2190)
+Source: [tif_dir.c:2184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2184) · [tiffio.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-451) · [LMX adapter: image.lm2:78406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78406) · [tif_dir.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2190)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4954,7 +4954,7 @@ extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 
 **Native result:** `TIFFExtendProc`.
 
-**Call shape [`TIFFSetTagExtender`](../image.lm2#L79200):**
+**Call shape [`TIFFSetTagExtender`](../image.lm2#L77230):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
@@ -4962,7 +4962,7 @@ image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
 
 **C implementation:** [tif_dir.c:1716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1716)
 
-Source: [tiffio.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-556) · [LMX adapter: image.lm2:79195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79195) · [tif_dir.c:1716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1716)
+Source: [tiffio.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-556) · [LMX adapter: image.lm2:77225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77225) · [tif_dir.c:1716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1716)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -4984,7 +4984,7 @@ extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 
 **Native result:** `TIFFErrorHandler`.
 
-**Call shape [`TIFFSetWarningHandler`](../image.lm2#L79178):**
+**Call shape [`TIFFSetWarningHandler`](../image.lm2#L77220):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
@@ -4992,7 +4992,7 @@ image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 
 **C implementation:** [tif_warning.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-32)
 
-Source: [tiffio.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-508) · [LMX adapter: image.lm2:79168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79168) · [tif_warning.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-32)
+Source: [tiffio.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-508) · [LMX adapter: image.lm2:77210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77210) · [tif_warning.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-32)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5014,7 +5014,7 @@ extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 
 **Native result:** `TIFFErrorHandlerExt`.
 
-**Call shape [`TIFFSetWarningHandlerExt`](../image.lm2#L79163):**
+**Call shape [`TIFFSetWarningHandlerExt`](../image.lm2#L77205):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
@@ -5022,7 +5022,7 @@ image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 
 **C implementation:** [tif_warning.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-39)
 
-Source: [tiffio.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-509) · [LMX adapter: image.lm2:79153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79153) · [tif_warning.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-39)
+Source: [tiffio.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-509) · [LMX adapter: image.lm2:77195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77195) · [tif_warning.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-39)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5045,7 +5045,7 @@ extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSetWriteOffset`](../image.lm2#L80043):**
+**Call shape [`TIFFSetWriteOffset`](../image.lm2#L77917):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
@@ -5053,7 +5053,7 @@ image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
 
 **C implementation:** [tif_write.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-1022)
 
-Source: [tif_write.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-1016) · [tiffio.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-590) · [LMX adapter: image.lm2:80035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80035)
+Source: [tif_write.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-1016) · [tiffio.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-590) · [LMX adapter: image.lm2:77909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77909)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5075,7 +5075,7 @@ extern int TIFFSetupStrips ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFSetupStrips`](../image.lm2#L80914):**
+**Call shape [`TIFFSetupStrips`](../image.lm2#L78788):**
 
 ```lm2
 image\tiff\libtiff\TIFFSetupStrips(input_arg1)
@@ -5083,7 +5083,7 @@ image\tiff\libtiff\TIFFSetupStrips(input_arg1)
 
 **C implementation:** [tif_write.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-587)
 
-Source: [tiffio.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-442) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799)
+Source: [tiffio.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-442) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5105,7 +5105,7 @@ extern tmsize_t TIFFStripSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFStripSize`](../image.lm2#L81047):**
+**Call shape [`TIFFStripSize`](../image.lm2#L78921):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize(input_tif)
@@ -5113,7 +5113,7 @@ image\tiff\libtiff\TIFFStripSize(input_tif)
 
 **C implementation:** [tif_strip.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-238)
 
-Source: [tiffio.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-402) · [LMX adapter: image.lm2:81032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81032)
+Source: [tiffio.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-402) · [LMX adapter: image.lm2:78906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5137,7 +5137,7 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFStripSize64`](../image.lm2#L81098):**
+**Call shape [`TIFFStripSize64`](../image.lm2#L78972):**
 
 ```lm2
 image\tiff\libtiff\TIFFStripSize64(input_tif)
@@ -5155,7 +5155,7 @@ to hold the strip.
 
 **C implementation:** [tif_strip.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-230)
 
-Source: [tif_strip.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-222) · [tiffio.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-401) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tif_strip.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-222) · [tiffio.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-401) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5176,7 +5176,7 @@ extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfDouble`](../image.lm2#L80565):**
+**Call shape [`TIFFSwabArrayOfDouble`](../image.lm2#L78439):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
@@ -5184,7 +5184,7 @@ image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 
 **C implementation:** [tif_swab.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-222)
 
-Source: [tiffio.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-601) · [LMX adapter: image.lm2:80559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80559)
+Source: [tiffio.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-601) · [LMX adapter: image.lm2:78433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78433)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5205,7 +5205,7 @@ extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfFloat`](../image.lm2#L80605):**
+**Call shape [`TIFFSwabArrayOfFloat`](../image.lm2#L78479):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
@@ -5213,7 +5213,7 @@ image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 
 **C implementation:** [tif_swab.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-180)
 
-Source: [tiffio.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-600) · [LMX adapter: image.lm2:80599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80599)
+Source: [tiffio.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-600) · [LMX adapter: image.lm2:78473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78473)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5234,7 +5234,7 @@ extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfLong`](../image.lm2#L80627):**
+**Call shape [`TIFFSwabArrayOfLong`](../image.lm2#L78501):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
@@ -5242,7 +5242,7 @@ image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 
 **C implementation:** [tif_swab.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-117)
 
-Source: [tiffio.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-598) · [LMX adapter: image.lm2:80621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80621)
+Source: [tiffio.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-598) · [LMX adapter: image.lm2:78495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78495)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5263,7 +5263,7 @@ extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfLong8`](../image.lm2#L80638):**
+**Call shape [`TIFFSwabArrayOfLong8`](../image.lm2#L78512):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
@@ -5271,7 +5271,7 @@ image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 
 **C implementation:** [tif_swab.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-138)
 
-Source: [tiffio.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-599) · [LMX adapter: image.lm2:80632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80632)
+Source: [tiffio.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-599) · [LMX adapter: image.lm2:78506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78506)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5292,7 +5292,7 @@ extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfShort`](../image.lm2#L80616):**
+**Call shape [`TIFFSwabArrayOfShort`](../image.lm2#L78490):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
@@ -5300,7 +5300,7 @@ image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 
 **C implementation:** [tif_swab.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-81)
 
-Source: [tiffio.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-596) · [LMX adapter: image.lm2:80610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80610)
+Source: [tiffio.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-596) · [LMX adapter: image.lm2:78484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78484)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5321,7 +5321,7 @@ extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabArrayOfTriples`](../image.lm2#L80659):**
+**Call shape [`TIFFSwabArrayOfTriples`](../image.lm2#L78533):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
@@ -5329,7 +5329,7 @@ image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 
 **C implementation:** [tif_swab.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-99)
 
-Source: [tiffio.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-597) · [LMX adapter: image.lm2:80653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80653) · [tif_swab.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-99)
+Source: [tiffio.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-597) · [LMX adapter: image.lm2:78527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78527) · [tif_swab.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-99)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5349,7 +5349,7 @@ extern void TIFFSwabDouble ( double * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabDouble`](../image.lm2#L81230):**
+**Call shape [`TIFFSwabDouble`](../image.lm2#L79104):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabDouble(input_arg1)
@@ -5357,7 +5357,7 @@ image\tiff\libtiff\TIFFSwabDouble(input_arg1)
 
 **C implementation:** [tif_swab.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-201)
 
-Source: [tiffio.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-595) · [LMX adapter: image.lm2:81226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81226) · [tif_swab.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-201)
+Source: [tiffio.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-595) · [LMX adapter: image.lm2:79100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79100) · [tif_swab.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-201)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5377,7 +5377,7 @@ extern void TIFFSwabFloat ( float * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabFloat`](../image.lm2#L81239):**
+**Call shape [`TIFFSwabFloat`](../image.lm2#L79113):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabFloat(input_arg1)
@@ -5385,7 +5385,7 @@ image\tiff\libtiff\TIFFSwabFloat(input_arg1)
 
 **C implementation:** [tif_swab.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-165)
 
-Source: [tiffio.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-594) · [LMX adapter: image.lm2:81235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81235) · [tif_swab.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-165)
+Source: [tiffio.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-594) · [LMX adapter: image.lm2:79109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79109) · [tif_swab.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-165)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5405,7 +5405,7 @@ extern void TIFFSwabLong ( uint32_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabLong`](../image.lm2#L81258):**
+**Call shape [`TIFFSwabLong`](../image.lm2#L79132):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong(input_arg1)
@@ -5413,7 +5413,7 @@ image\tiff\libtiff\TIFFSwabLong(input_arg1)
 
 **C implementation:** [tif_swab.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-45)
 
-Source: [tiffio.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-592) · [LMX adapter: image.lm2:81254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81254) · [tif_swab.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-45)
+Source: [tiffio.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-592) · [LMX adapter: image.lm2:79128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79128) · [tif_swab.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-45)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5433,7 +5433,7 @@ extern void TIFFSwabLong8 ( uint64_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabLong8`](../image.lm2#L81267):**
+**Call shape [`TIFFSwabLong8`](../image.lm2#L79141):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabLong8(input_arg1)
@@ -5441,7 +5441,7 @@ image\tiff\libtiff\TIFFSwabLong8(input_arg1)
 
 **C implementation:** [tif_swab.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-60)
 
-Source: [tiffio.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-593) · [LMX adapter: image.lm2:81263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81263) · [tif_swab.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-60)
+Source: [tiffio.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-593) · [LMX adapter: image.lm2:79137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79137) · [tif_swab.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-60)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5463,7 +5463,7 @@ extern void TIFFSwabShort ( uint16_t * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFSwabShort`](../image.lm2#L81249):**
+**Call shape [`TIFFSwabShort`](../image.lm2#L79123):**
 
 ```lm2
 image\tiff\libtiff\TIFFSwabShort(input_arg1)
@@ -5478,7 +5478,7 @@ XXX We assume short = 16-bits and long = 32-bits XXX
 
 **C implementation:** [tif_swab.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-33)
 
-Source: [tif_swab.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-25) · [tiffio.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-591) · [LMX adapter: image.lm2:81244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81244) · [tif_swab.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-33)
+Source: [tif_swab.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-25) · [tiffio.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-591) · [LMX adapter: image.lm2:79118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79118) · [tif_swab.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-33)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5500,7 +5500,7 @@ extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFTileRowSize`](../image.lm2#L81052):**
+**Call shape [`TIFFTileRowSize`](../image.lm2#L78926):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize(input_tif)
@@ -5508,7 +5508,7 @@ image\tiff\libtiff\TIFFTileRowSize(input_tif)
 
 **C implementation:** [tif_tile.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-215)
 
-Source: [tiffio.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-408) · [LMX adapter: image.lm2:81032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81032)
+Source: [tiffio.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-408) · [LMX adapter: image.lm2:78906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5532,7 +5532,7 @@ extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFTileRowSize64`](../image.lm2#L81104):**
+**Call shape [`TIFFTileRowSize64`](../image.lm2#L78978):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileRowSize64(input_tif)
@@ -5540,7 +5540,7 @@ image\tiff\libtiff\TIFFTileRowSize64(input_tif)
 
 **C implementation:** [tif_tile.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-178)
 
-Source: [tif_tile.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-175) · [tiffio.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-407) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tif_tile.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-175) · [tiffio.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-407) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5562,7 +5562,7 @@ extern tmsize_t TIFFTileSize ( TIFF * tif )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFTileSize`](../image.lm2#L81057):**
+**Call shape [`TIFFTileSize`](../image.lm2#L78931):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize(input_tif)
@@ -5570,7 +5570,7 @@ image\tiff\libtiff\TIFFTileSize(input_tif)
 
 **C implementation:** [tif_tile.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-246)
 
-Source: [tiffio.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-410) · [LMX adapter: image.lm2:81032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81032)
+Source: [tiffio.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-410) · [LMX adapter: image.lm2:78906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78906)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5594,7 +5594,7 @@ extern uint64_t TIFFTileSize64 ( TIFF * tif )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFTileSize64`](../image.lm2#L81110):**
+**Call shape [`TIFFTileSize64`](../image.lm2#L78984):**
 
 ```lm2
 image\tiff\libtiff\TIFFTileSize64(input_tif)
@@ -5606,15 +5606,15 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 Compare the result of `TIFFTileSize64` with a threshold of 16, including the boundary.
 
 ```lm2
-uint64_t: measured := image\tiff\libtiff\TIFFTileSize64(tif)
-int: atLeast16 := measured >= 16
+measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tif_tile.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-242)
 
-Source: [tif_tile.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-239) · [tiffio.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-409) · [LMX adapter: image.lm2:81071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81071)
+Source: [tif_tile.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-239) · [tiffio.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-409) · [LMX adapter: image.lm2:78945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78945)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5634,7 +5634,7 @@ extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 
 **Native result:** `void`.
 
-**Call shape [`TIFFUnRegisterCODEC`](../image.lm2#L81136):**
+**Call shape [`TIFFUnRegisterCODEC`](../image.lm2#L79010):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
@@ -5642,7 +5642,7 @@ image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 
 **C implementation:** [tif_compress.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-256)
 
-Source: [tiffio.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-318) · [LMX adapter: image.lm2:81132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-81132) · [tif_compress.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-256)
+Source: [tiffio.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-318) · [LMX adapter: image.lm2:79006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79006) · [tif_compress.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-256)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5667,7 +5667,7 @@ extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFUnlinkDirectory`](../image.lm2#L79998):**
+**Call shape [`TIFFUnlinkDirectory`](../image.lm2#L77872):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
@@ -5684,7 +5684,7 @@ Note: First directory starts with number dirn=1. This is different to TIFFSetDir
 
 **C implementation:** [tif_dir.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2274)
 
-Source: [tif_dir.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2268) · [tiffio.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-452) · [LMX adapter: image.lm2:79982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79982) · [tif_dir.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2274)
+Source: [tif_dir.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2268) · [tiffio.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-452) · [LMX adapter: image.lm2:77856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77856) · [tif_dir.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2274)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5709,7 +5709,7 @@ extern int TIFFUnsetField ( TIFF * , uint32_t )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFUnsetField`](../image.lm2#L80071):**
+**Call shape [`TIFFUnsetField`](../image.lm2#L77945):**
 
 ```lm2
 image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
@@ -5717,7 +5717,7 @@ image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 
 **C implementation:** [tif_dir.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1181)
 
-Source: [tif_dir.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1178) · [tiffio.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-455) · [LMX adapter: image.lm2:80063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80063) · [tif_dir.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1181)
+Source: [tif_dir.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1178) · [tiffio.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-455) · [LMX adapter: image.lm2:77937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77937) · [tif_dir.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1181)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5743,7 +5743,7 @@ extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVGetField`](../image.lm2#L80519):**
+**Call shape [`TIFFVGetField`](../image.lm2#L78393):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
@@ -5751,7 +5751,7 @@ image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 
 **C implementation:** [tif_dir.c:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1624)
 
-Source: [tif_dir.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1618) · [tiffio.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-389) · [LMX adapter: image.lm2:80508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80508)
+Source: [tif_dir.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1618) · [tiffio.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-389) · [LMX adapter: image.lm2:78382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78382)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5777,7 +5777,7 @@ extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L80527):**
+**Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L78401):**
 
 ```lm2
 image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
@@ -5794,7 +5794,7 @@ place in the library -- in TIFFDefaultDirectory.
 
 **C implementation:** [tif_aux.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-308)
 
-Source: [tif_aux.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-300) · [tiffio.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-391) · [LMX adapter: image.lm2:80508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80508)
+Source: [tif_aux.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-300) · [tiffio.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-391) · [LMX adapter: image.lm2:78382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78382)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5820,7 +5820,7 @@ extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFVSetField`](../image.lm2#L80504):**
+**Call shape [`TIFFVSetField`](../image.lm2#L78378):**
 
 ```lm2
 image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
@@ -5828,7 +5828,7 @@ image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_dir.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1226)
 
-Source: [tif_dir.c:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1220) · [tiffio.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-454) · [LMX adapter: image.lm2:80493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80493) · [tif_dir.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1226)
+Source: [tif_dir.c:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1220) · [tiffio.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-454) · [LMX adapter: image.lm2:78367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78367) · [tif_dir.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1226)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5851,7 +5851,7 @@ extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFVStripSize`](../image.lm2#L80093):**
+**Call shape [`TIFFVStripSize`](../image.lm2#L77967):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
@@ -5859,7 +5859,7 @@ image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 
 **C implementation:** [tif_strip.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-176)
 
-Source: [tiffio.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-406) · [LMX adapter: image.lm2:80086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80086)
+Source: [tiffio.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-406) · [LMX adapter: image.lm2:77960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77960)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5884,7 +5884,7 @@ extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFVStripSize64`](../image.lm2#L80111):**
+**Call shape [`TIFFVStripSize64`](../image.lm2#L77985):**
 
 ```lm2
 image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
@@ -5892,7 +5892,7 @@ image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 
 **C implementation:** [tif_strip.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-171)
 
-Source: [tif_strip.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-168) · [tiffio.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-405) · [LMX adapter: image.lm2:80103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80103)
+Source: [tif_strip.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-168) · [tiffio.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-405) · [LMX adapter: image.lm2:77977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77977)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5915,7 +5915,7 @@ extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFVTileSize`](../image.lm2#L80099):**
+**Call shape [`TIFFVTileSize`](../image.lm2#L77973):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
@@ -5923,7 +5923,7 @@ image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 
 **C implementation:** [tif_tile.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-231)
 
-Source: [tiffio.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-412) · [LMX adapter: image.lm2:80086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80086)
+Source: [tiffio.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-412) · [LMX adapter: image.lm2:77960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77960)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5948,7 +5948,7 @@ extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`TIFFVTileSize64`](../image.lm2#L80118):**
+**Call shape [`TIFFVTileSize64`](../image.lm2#L77992):**
 
 ```lm2
 image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
@@ -5956,7 +5956,7 @@ image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 
 **C implementation:** [tif_tile.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-226)
 
-Source: [tif_tile.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-223) · [tiffio.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-411) · [LMX adapter: image.lm2:80103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80103)
+Source: [tif_tile.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-223) · [tiffio.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-411) · [LMX adapter: image.lm2:77977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77977)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -5984,7 +5984,7 @@ extern void TIFFWarning ( const char * , const char * , ... ) TIFF_ATTRIBUTE ( (
 
 **C implementation:** [tif_warning.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-46)
 
-Source: [tiffio.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-502) · [LMX description: knowledge_extra_libtiff.lmx:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-248) · [tif_warning.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-46)
+Source: [tiffio.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-502) · [tif_warning.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-46)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6013,7 +6013,7 @@ extern void TIFFWarningExt ( thandle_t , const char * , const char * , ... ) TIF
 
 **C implementation:** [tif_warning.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-63)
 
-Source: [tiffio.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-504) · [LMX description: knowledge_extra_libtiff.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-249) · [tif_warning.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-63)
+Source: [tiffio.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-504) · [tif_warning.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-63)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6042,7 +6042,7 @@ extern void TIFFWarningExtR ( TIFF * , const char * , const char * , ... ) TIFF_
 
 **C implementation:** [tif_warning.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-80)
 
-Source: [tiffio.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-511) · [LMX description: knowledge_extra_libtiff.lmx:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_libtiff.lmx&lang=en#line-250) · [tif_warning.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-80)
+Source: [tiffio.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-511) · [tif_warning.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-80)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6068,7 +6068,7 @@ extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteBufferSetup`](../image.lm2#L79885):**
+**Call shape [`TIFFWriteBufferSetup`](../image.lm2#L77759):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
@@ -6076,7 +6076,7 @@ image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 
 **C implementation:** [tif_write.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-713)
 
-Source: [tif_write.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-710) · [tiffio.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-441) · [LMX adapter: image.lm2:79865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79865)
+Source: [tif_write.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-710) · [tiffio.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-441) · [LMX adapter: image.lm2:77739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77739)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6102,7 +6102,7 @@ extern int TIFFWriteCheck ( TIFF * , int , const char * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteCheck`](../image.lm2#L79833):**
+**Call shape [`TIFFWriteCheck`](../image.lm2#L77707):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
@@ -6110,7 +6110,7 @@ image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 
 **C implementation:** [tif_write.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-641)
 
-Source: [tif_write.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-635) · [tiffio.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-443) · [LMX adapter: image.lm2:79822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79822) · [tif_write.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-641)
+Source: [tif_write.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-635) · [tiffio.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-443) · [LMX adapter: image.lm2:77696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77696) · [tif_write.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-641)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6133,7 +6133,7 @@ extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteCustomDirectory`](../image.lm2#L79977):**
+**Call shape [`TIFFWriteCustomDirectory`](../image.lm2#L77851):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
@@ -6141,7 +6141,7 @@ image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 
 **C implementation:** [tif_dirwrite.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-303)
 
-Source: [tiffio.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-457) · [LMX adapter: image.lm2:79970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79970) · [tif_dirwrite.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-303)
+Source: [tiffio.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-457) · [LMX adapter: image.lm2:77844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77844) · [tif_dirwrite.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-303)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6165,7 +6165,7 @@ extern int TIFFWriteDirectory ( TIFF * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteDirectory`](../image.lm2#L80921):**
+**Call shape [`TIFFWriteDirectory`](../image.lm2#L78795):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
@@ -6186,7 +6186,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_dirwrite.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-238)
 
-Source: [tif_dirwrite.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-232) · [tiffio.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-456) · [LMX adapter: image.lm2:80799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80799) · [tif_dirwrite.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-238)
+Source: [tif_dirwrite.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-232) · [tiffio.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-456) · [LMX adapter: image.lm2:78673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78673) · [tif_dirwrite.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-238)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6213,7 +6213,7 @@ extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * dat
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L80229):**
+**Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L78103):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
@@ -6228,7 +6228,7 @@ NB: Image length must be setup before writing.
 
 **C implementation:** [tif_write.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-249)
 
-Source: [tif_write.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-243) · [tiffio.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-579) · [LMX adapter: image.lm2:80217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80217)
+Source: [tif_write.c:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-243) · [tiffio.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-579) · [LMX adapter: image.lm2:78091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78091)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6255,7 +6255,7 @@ extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteEncodedTile`](../image.lm2#L80281):**
+**Call shape [`TIFFWriteEncodedTile`](../image.lm2#L78155):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
@@ -6272,7 +6272,7 @@ the image on each write (as TIFFWriteScanline does).
 
 **C implementation:** [tif_write.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-448)
 
-Source: [tif_write.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-436) · [tiffio.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-583) · [LMX adapter: image.lm2:80267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80267)
+Source: [tif_write.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-436) · [tiffio.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-583) · [LMX adapter: image.lm2:78141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78141)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6299,7 +6299,7 @@ extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteRawStrip`](../image.lm2#L80238):**
+**Call shape [`TIFFWriteRawStrip`](../image.lm2#L78112):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
@@ -6312,10 +6312,10 @@ Collect the inputs of `TIFFWriteRawStrip` in one method description.
 
 ```lm2
 ReadTIFFWriteRawStrip:
-    @image\tiff\libtiff\TIFF: tif
-    uint32_t: strip
-    @: data
-    image\tiff\libtiff\tmsize_t: cc
+    tif :@image\tiff\libtiff\TIFF
+    strip :uint32_t
+    data :@
+    cc :image\tiff\libtiff\tmsize_t
     return: image\tiff\libtiff\tmsize_t
     run:
         return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
@@ -6332,7 +6332,7 @@ NB: Image length must be setup before writing.
 
 **C implementation:** [tif_write.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-362)
 
-Source: [tif_write.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-357) · [tiffio.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-581) · [LMX adapter: image.lm2:80217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80217)
+Source: [tif_write.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-357) · [tiffio.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-581) · [LMX adapter: image.lm2:78091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78091)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6359,7 +6359,7 @@ extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tm
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteRawTile`](../image.lm2#L80291):**
+**Call shape [`TIFFWriteRawTile`](../image.lm2#L78165):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
@@ -6372,10 +6372,10 @@ Collect the inputs of `TIFFWriteRawTile` in one method description.
 
 ```lm2
 ReadTIFFWriteRawTile:
-    @image\tiff\libtiff\TIFF: tif
-    uint32_t: tile
-    @: data
-    image\tiff\libtiff\tmsize_t: cc
+    tif :@image\tiff\libtiff\TIFF
+    tile :uint32_t
+    data :@
+    cc :image\tiff\libtiff\tmsize_t
     return: image\tiff\libtiff\tmsize_t
     run:
         return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
@@ -6394,7 +6394,7 @@ the image on each write (as TIFFWriteScanline does).
 
 **C implementation:** [tif_write.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-567)
 
-Source: [tif_write.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-558) · [tiffio.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-585) · [LMX adapter: image.lm2:80267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80267)
+Source: [tif_write.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-558) · [tiffio.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-585) · [LMX adapter: image.lm2:78141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78141)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6419,7 +6419,7 @@ extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t
 
 **Native result:** `int`.
 
-**Call shape [`TIFFWriteScanline`](../image.lm2#L79909):**
+**Call shape [`TIFFWriteScanline`](../image.lm2#L77783):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
@@ -6427,7 +6427,7 @@ image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 
 **C implementation:** [tif_write.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-47)
 
-Source: [tiffio.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-477) · [LMX adapter: image.lm2:79890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79890)
+Source: [tiffio.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-477) · [LMX adapter: image.lm2:77764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77764)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6456,7 +6456,7 @@ extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t 
 
 **Native result:** `tmsize_t`.
 
-**Call shape [`TIFFWriteTile`](../image.lm2#L79939):**
+**Call shape [`TIFFWriteTile`](../image.lm2#L77813):**
 
 ```lm2
 image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
@@ -6464,7 +6464,7 @@ image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z inp
 
 **C implementation:** [tif_write.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-421)
 
-Source: [tif_write.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-417) · [tiffio.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-564) · [LMX adapter: image.lm2:79914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79914)
+Source: [tif_write.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-417) · [tiffio.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-564) · [LMX adapter: image.lm2:77788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77788)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6492,7 +6492,7 @@ extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t 
 
 **Native result:** `void`.
 
-**Call shape [`TIFFXYZToRGB`](../image.lm2#L79563):**
+**Call shape [`TIFFXYZToRGB`](../image.lm2#L77437):**
 
 ```lm2
 image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -6500,7 +6500,7 @@ image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 inpu
 
 **C implementation:** [tif_color.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-89)
 
-Source: [tif_color.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-86) · [tiffio.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-641) · [LMX adapter: image.lm2:79550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79550) · [tif_color.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-89)
+Source: [tif_color.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-86) · [tiffio.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-641) · [LMX adapter: image.lm2:77424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77424) · [tif_color.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-89)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6526,7 +6526,7 @@ extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
 
 **Native result:** `int`.
 
-**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L79707):**
+**Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L77581):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
@@ -6551,7 +6551,7 @@ assumes conversion is being done for 8-bit samples).
 
 **C implementation:** [tif_color.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-251)
 
-Source: [tif_color.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-235) · [tiffio.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-644) · [LMX adapter: image.lm2:79698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79698) · [tif_color.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-251)
+Source: [tif_color.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-235) · [tiffio.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-644) · [LMX adapter: image.lm2:77572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77572) · [tif_color.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-251)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6577,7 +6577,7 @@ extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , u
 
 **Native result:** `void`.
 
-**Call shape [`TIFFYCbCrtoRGB`](../image.lm2#L79725):**
+**Call shape [`TIFFYCbCrtoRGB`](../image.lm2#L77599):**
 
 ```lm2
 image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
@@ -6585,7 +6585,7 @@ image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 in
 
 **C implementation:** [tif_color.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-199)
 
-Source: [tiffio.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-645) · [LMX adapter: image.lm2:79712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79712) · [tif_color.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-199)
+Source: [tiffio.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-645) · [LMX adapter: image.lm2:77586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77586) · [tif_color.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-199)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6606,7 +6606,7 @@ extern void XYZtoRGB24 ( float * , uint8_t * )
 
 **Native result:** `void`.
 
-**Call shape [`XYZtoRGB24`](../image.lm2#L80594):**
+**Call shape [`XYZtoRGB24`](../image.lm2#L78468):**
 
 ```lm2
 image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
@@ -6614,7 +6614,7 @@ image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 
 **C implementation:** [tif_luv.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-858)
 
-Source: [tiffio.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-618) · [LMX adapter: image.lm2:80588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80588) · [tif_luv.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-858)
+Source: [tiffio.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-618) · [LMX adapter: image.lm2:78462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78462) · [tif_luv.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-858)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6638,7 +6638,7 @@ extern int uv_decode ( double * , double * , int )
 
 **Native result:** `int`.
 
-**Call shape [`uv_decode`](../image.lm2#L80554):**
+**Call shape [`uv_decode`](../image.lm2#L78428):**
 
 ```lm2
 image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
@@ -6659,7 +6659,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_luv.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-993)
 
-Source: [tiffio.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-619) · [LMX adapter: image.lm2:80546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-80546) · [tif_luv.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-993)
+Source: [tiffio.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-619) · [LMX adapter: image.lm2:78420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-78420) · [tif_luv.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-993)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)
 
@@ -6683,7 +6683,7 @@ extern int uv_encode ( double , double , int )
 
 **Native result:** `int`.
 
-**Call shape [`uv_encode`](../image.lm2#L79499):**
+**Call shape [`uv_encode`](../image.lm2#L77373):**
 
 ```lm2
 image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
@@ -6704,6 +6704,6 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tif_luv.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-962)
 
-Source: [tiffio.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-631) · [LMX adapter: image.lm2:79491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-79491) · [tif_luv.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-962)
+Source: [tiffio.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftiffio.h&lang=en#line-631) · [LMX adapter: image.lm2:77365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-77365) · [tif_luv.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-962)
 
 **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: TIFF](https://en.wikipedia.org/wiki/TIFF) · [Repository: libtiff](https://gitlab.com/libtiff/libtiff)

@@ -14,7 +14,7 @@
 
 ```lmx
 ProducerMessage:
-    @: consumer
+    consumer :@
     run:
         post:
             ask:
@@ -24,12 +24,12 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value total := 0
-    @: sink
+    value :int, total :int 0
+    sink :@
     accept:
-        up.int\total += value
+        \total += value
     finish:
-        sink\write(up.int\total)
+        sink\write(\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -78,7 +78,7 @@ LMX и Erlang выражают consumer владельцем состояния;
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 231 | 16 |
+| LMX | 218 | 16 |
 | Go | 154 | 7 |
 | Erlang | 276 | 11 |
 

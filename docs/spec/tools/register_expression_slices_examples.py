@@ -67,7 +67,7 @@ def expected_files():
         places.extend([[ident, file_doc, "file", "-", 1],
                        [ident, md_doc, "block", block, first_line]])
         index.append([ident, "fragment", 2, "-", "-", "-", "не проверен",
-                      "2026-12-13", "Normative source; P0/translator/LMX runtime NOT_RUN"])
+                      "2026-12-14", "Normative source; P0/translator/LMX runtime NOT_RUN"])
         cases.append({"id": ident, "source": source.relative_to(DOCS).as_posix(),
                       "sha256": hashlib.sha256(code.encode()).hexdigest(),
                       "markdown": readme_path.relative_to(DOCS).as_posix(),
@@ -89,8 +89,8 @@ def expected_files():
 Обновить копии из каталога `docs` можно командой `python spec/tools/register_expression_slices_examples.py`.
 Параметр `--check` позволяет сравнить файлы без записи.
 """
-    outputs[SPEC / "validation/expression_slices_examples_20261213.json"] = json.dumps(
-        {"revision": "2026-12-13", "status": "SOURCE_MD_SYNC_PASS",
+    outputs[SPEC / "validation/expression_slices_examples_20261214.json"] = json.dumps(
+        {"revision": "2026-12-14", "status": "SOURCE_MD_SYNC_PASS",
          "historical_reports": ["validation/expression_slices_examples_20261202_v5.json", "validation/expression_slices_examples_20261127.json"],
          "scope": "Additive expression_slices cohort; no production execution",
          "examples": len(cases), "places": len(places),

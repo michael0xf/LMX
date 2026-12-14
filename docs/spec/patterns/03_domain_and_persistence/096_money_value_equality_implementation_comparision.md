@@ -23,7 +23,7 @@ FxEquals:
         same := 0
     return: int
     equals:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         @:
             heldFirst := first
             heldSecond := second
@@ -89,7 +89,7 @@ Python использует базовый immutable tuple, запрещает i
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 295 | 17 |
+| LMX | 297 | 17 |
 | Python | 268 | 10 |
 | C# | 335 | 10 |
 

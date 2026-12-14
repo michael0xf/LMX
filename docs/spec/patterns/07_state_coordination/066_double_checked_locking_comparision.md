@@ -14,16 +14,15 @@
 
 ```lmx
 LazyMessage:
-    @: build
-    int:
-        ready := 0
-        value := 0
+    build :@
+    ready :int 0
+    value :int 0
     return: int
     get:
-        if: up.int\ready = 0
-            up.int\value := build()
-            up.int\ready := 1
-        return: up.int\value
+        if: \ready = 0
+            \value := build()
+            \ready := 1
+        return: \value
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.
@@ -77,7 +76,7 @@ impl Lazy {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 133 | 11 |
+| LMX | 101 | 10 |
 | Java | 292 | 15 |
 | Rust | 179 | 8 |
 

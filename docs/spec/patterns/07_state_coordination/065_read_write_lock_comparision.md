@@ -14,12 +14,12 @@
 
 ```lmx
 ValueMessage:
-    int: newValue value := 10
+    newValue :int, value :int 10
     return: int
     read:
-        return: up.int\value
+        return: \value
     write:
-        up.int\value := newValue
+        \value := newValue
         return: read()
 ```
 
@@ -75,7 +75,7 @@ impl Value {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 113 | 8 |
+| LMX | 100 | 8 |
 | Java | 348 | 14 |
 | Rust | 239 | 10 |
 

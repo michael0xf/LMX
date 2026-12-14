@@ -1,5 +1,7 @@
 # Покрытие переноса: storage, Cursor, collections, bytes
 
+**Граница редакции LMX.** Этот документ описывает сохранённый проект Java → LMX. Исходные `.lmx` и прежние receipts не перенесены на последующий ремонт. [Статус и конкретные отличия](CURRENT_RULES_STATUS.md) отделяют действующие правила от исторического проекта; Java и нативные исходники здесь не изменяются.
+
 **DRAFT; production LMX: NOT_RUN.** Этот документ объясняет изменения API. Полная таблица по каждому Java-объявлению находится в [validation/coverage_storage.json](validation/coverage_storage.json).
 
 ## Как получен список

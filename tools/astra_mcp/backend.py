@@ -15,6 +15,7 @@ import sys
 import tempfile
 
 from tools.lmx_dev.server_state import relative_paths
+from .documentation_backend import check_examples, check_file, parser_status, read_rule
 
 
 PACKAGE = Path(__file__).resolve().parent
@@ -41,6 +42,8 @@ class Backend:
         self.started_at = datetime.now(timezone.utc).isoformat()
         self.loaded = [PACKAGE / name for name in ("__init__.py", "entry.py", "server.py", "tool_registry.py", "backend.py")]
         self.loaded.append(CODE_ROOT / "tools/lmx_dev/server_state.py")
+        self.loaded.append(PACKAGE / "documentation_backend.py")
+        self.loaded.append(PACKAGE / "catalogue.json")
         self.started = snapshot(self.loaded)
 
     def status(self, tools, protocol_version):
@@ -58,6 +61,7 @@ class Backend:
                         "workerInterpreterFlags": ["-E", "-s", "-B", "-X", "utf8"],
                         "dependencies": "existing backend/platform dependencies are unchanged (e.g. pywin32 for Windows jobs)",
                         "permissionPolicy": "existing backend permits, locks and producer pins are unchanged"},
+            "documentationParser": parser_status(self.root),
             "tools": [{"name": tool["name"],
                        "descriptionSha256": hashlib.sha256(tool["description"].encode()).hexdigest(),
                        "parameters": sorted(tool["inputSchema"]["properties"]),
@@ -83,6 +87,13 @@ class Backend:
             await process.wait()
 
     async def call(self, operation, arguments):
+        if operation == "spec":
+            return await asyncio.to_thread(read_rule, self.root, arguments)
+        if operation == "graph" and arguments.get("name") == "check_doc_examples":
+            return await asyncio.to_thread(check_examples, self.root, *arguments["arguments"])
+        if (operation == "run" and arguments.get("operation") == "check:syntax"
+                and not arguments.get("entry") and not arguments.get("closure")):
+            return await asyncio.to_thread(check_file, self.root, arguments["file"])
         # A private temporary stop file uses the worker's existing cancellation
         # API. It is not a permit, configuration edit or source-tree mutation.
         with tempfile.TemporaryDirectory(prefix="astra-mcp-stop-") as directory:

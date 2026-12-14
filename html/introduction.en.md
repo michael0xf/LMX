@@ -3,7 +3,7 @@ observer:
     int: last := 0, total := 0
     return: int
     events:
-        int: value
+        value :int
         @:
             first := @remember
             second := @accumulate
@@ -28,7 +28,7 @@ In the [Observer example](../docs/spec/patterns/05_observer_comparison.en.md), `
 
 **Built-in AI integration.** The LMX runtime provides a full-featured textual API for LLM agents and also acts as an MCP server compatible with the Model Context Protocol developed by Anthropic. It indexes its current state in a database to help models navigate it.
 
-**Architecture and data model.** Code and data in LMX are isomorphic: they are represented by the same universal primitive arrays, and every executable body is a complete abstract expression. Structurally, a program is a lexical forest of these arrays connected into a dynamic graph. This architecture scales uniformly from local actors, with direct physical addressing in memory, to distributed interactions between machines, with compound network addressing.
+**Architecture and data model.** Code and data in LMX are isomorphic: both use the same universal arrays. An atom stream forms LMX storage; expressions belong to it as structures of operations and operands. Structurally, a program is a lexical forest of these arrays connected into a dynamic graph. This architecture scales uniformly from local actors, with direct physical addressing in memory, to distributed interactions between machines, with compound network addressing.
 
 **A unified syntax for all data.** With a minimal set of rules and markup symbols, the LMX grammar supports the description of hierarchical and tabular structures, as well as overlapping sets — which is particularly useful for complex text markup. As a result, LMX applications do not need external formats such as JSON, XML, or CSV: configurations, knowledge bases, and user data can all be described directly in the language itself.
 
@@ -38,17 +38,18 @@ For example, the white level is `255` on an 8-bit scale and `1.0` on a normalize
 
 ```lmx
 light:
-    int:
-        return: int
-        white:
-            return: 255
-    double:
-        return: double
-        white:
-            return: 1.0
+    case:
+        int:
+            return: int
+            white:
+                return: 255
+        double:
+            return: double
+            white:
+                return: 1.0
 ```
 
-The expression `light\choose(type(pixel))\white()` returns `255` for `int: pixel` and `1.0` for `double: pixel`.
+The expression `light\(choose(type(pixel)))\white()` returns `255` for `pixel :int` and `1.0` for `pixel :double`.
 
 `satisfies` checks the used fields at every nesting level explicitly accessed by the receiving expression (`Consumer`) and primitive compatibility under the actor’s conversion table. A child actor inherits that table. `satisfies` then runs the specified `test`, the analytical check of behavior. The `satisfies` result is cached, including checks made during compilation.
 
@@ -59,7 +60,7 @@ The expression `light\choose(type(pixel))\white()` returns `255` for `int: pixel
 
 The runtime can switch on the fly between two execution modes for the same code: a **safe sandbox** (strictly controlled interpretation) and **native mode** (maximally optimized execution of compiled machine code).
 
-Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations of the 23 basic GoF patterns use 12% fewer non-whitespace characters in total than the Python implementations without optional type annotations (6,065 versus 6,870).
+Unlike traditional languages, where brevity comes at the cost of control, LMX combines the expressiveness of dynamic languages with the rigor of systems languages. With explicit contracts, a type system, and pervasive low-level operations — such as taking an address (@) — the LMX implementations of the 23 basic GoF patterns use 15% fewer non-whitespace characters in total than the Python implementations without optional type annotations (5,817 versus 6,870).
 
 1. [Comparative examples of design pattern implementations in LMX](patterns.html?lang=en)
 2. [Grammar](read.html?doc=grammar&lang=en) — how to write data, expressions and Mix markup.

@@ -141,11 +141,11 @@ Structure. [Договор инициализации](../../ARRAY_STORAGE.ru.md
 
 ```lmx
 Example:
-    [2][2][2]int: arr
+    arr :[2][2][2]int
     return: @
     run:
-        throws: copy(@slice\throws)
-        @: selected := arr[1:7:2]
+        throws: copy(@(slice\throws))
+        selected :@ arr[1:7:2]
         return: (length(arr) arr[5] arr[1][0][1] length(selected) selected[2])
 ```
 
@@ -155,7 +155,7 @@ Example:
 
 ```lmx
 Example:
-    [2][2][2]int: arr
+    arr :[2][2][2]int
     return: int
     run:
         arr[5] := 42
@@ -170,7 +170,7 @@ Example:
 Example:
     return: @
     run:
-        []int: arr2 := [10 20]
+        arr2 :[]int [10 20]
         @: wrapper := [arr2], empty := []
         arr2[1] := 21
         return: (length(wrapper) wrapper[0]\[1] length(empty))
@@ -184,22 +184,21 @@ Example:
 struct:
     struct2:
         field:
-            int:
-                first := 10
-                second := 20
+            first :int 10
+            second :int 20
 
 Replacement:
-    int: second := 21
+    second :int 21
 
 Example:
     return: @
     run:
-        @: named := @struct\struct2\field\int
+        named :@ @(struct\struct2\field)
         @[]@:
-            indexed := @struct[0]\[0]\[0]
-            replacement := @Replacement\int
+            indexed := @(struct[0]\[0])
+            replacement := @Replacement
         indexed[1] := replacement[0]
-        return: (named\second struct\struct2\field\int\second indexed\second)
+        return: (named\second struct\struct2\field\second indexed\second)
 ```
 
 ### 005_axis_depth.lm3
@@ -208,11 +207,11 @@ Example:
 
 ```lmx
 Example:
-    [2][2][2]int: arr
+    arr :[2][2][2]int
     return: @
     run:
-        throws: copy(@`+`\throws)
-        @: shifted := arr .(3)+ 10
+        throws: copy(@(`+`\throws))
+        shifted :@ (arr .(3)+ 10)
         return: (length(arr) arr[5] shifted[5] shifted[1][0][1])
 ```
 
@@ -254,7 +253,7 @@ Example:
         Struct: (a b c) (a b d) (a b c d)
     return: @
     run:
-        return: (length(@Square\Struct) length(@Square\Struct[0]) length(@Square\Struct[1]) length(@Square\Struct[2]) Square\Struct[2]\[3] Round\Struct[2]\[3])
+        return: (length(@(Square\Struct)) length(@(Square\Struct[0])) length(@(Square\Struct[1])) length(@(Square\Struct[2])) Square\Struct[2]\[3] Round\Struct[2]\[3])
 ```
 
 ### 012_flatten_rank1.lm3
@@ -311,9 +310,9 @@ Example:
 Example:
     return: @
     run:
-        []int: empty
+        empty :[]int
         [2]int: destination source := [8 13]
-        @[]int: alias := @destination
+        alias :@[]int @destination
         destination := source
         source[0] := 21
         return: (length(empty) destination[0] alias[1] length(destination))
@@ -328,15 +327,15 @@ Example:
     return: @
     run:
         [2]int: first := [1 2], second := [8 13]
-        @[]int: p := @first
+        p :@[]int @first
         p := second
-        int: copied := first[0]
+        copied :int first[0]
         p := @second
         p[1] := 21
-        int: scalar := 7
-        @int: pointer := @scalar
+        scalar :int 7
+        pointer :@int @scalar
         pointer := 0
-        @: rawAddress := 0
+        rawAddress :@ 0
         rawAddress := 16384
         rawAddress := 0
         return: (copied first[1] second[1] scalar)
@@ -348,8 +347,8 @@ Example:
 
 ```lmx
 Example:
-    @[][3]int: pending
-    @@[][3]int: indirect
+    pending :@[][3]int
+    indirect :@@[][3]int
 ```
 
 ### 007_unequal_semicolon_rows.lm3

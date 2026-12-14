@@ -1,5 +1,5 @@
 Provider:
-    int: value := 7
+    value :int 7
     return: int
     read:
         return: value
@@ -13,6 +13,6 @@ ImportProbe:
             original := read()
         @:
             copied := (merge(@Provider, ()))
-            copiedOwner := parent(@copied\read)
-        copiedOwner\int\value := 12
+            copiedOwner := parent(@(copied\read))
+        copiedOwner\value := 12
         return: original * 100 + copied\read()

@@ -1,28 +1,28 @@
 Counter:
-    int: value := 0
+    value :int 0
     Add:
-        int: delta
+        delta :int
         return: int
         add:
-            @: owner := parent()
-            owner\int\value += delta
-            return: owner\int\value
+            owner :@ parent()
+            owner\value += delta
+            return: owner\value
 
 Example:
-    int: initial
+    initial :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
         @:
-            first := (merge(@Counter, (int: value := initial)))
-            second := (merge(@Counter, (int: value := 100)))
-        []@: out := []
-        int: value := first\Add\add(1)
-        FxSeqPush\append(out, (value record))
+            first := (merge(@Counter, (value :int initial)))
+            second := (merge(@Counter, (value :int 100)))
+        out :[]@ []
+        value :int first\Add\add(1)
+        FxSeqPush\append(out, (record(value)))
         value := first\Add\add(3)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         value := second\Add\add(2)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         value := first\Add\add(-2)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         return: out

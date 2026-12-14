@@ -1,10 +1,10 @@
 Trampoline:
-    int: n
+    n :int
     return: @
-    Throws: copy(@partial\throws) FxCallFailure
+    Throws: copy(@(partial\throws)) FxCallFailure
     lib:
         int: x n
-        @: next
+        next :@
         f:
             throws: copy(@Throws)
             if: n = 0
@@ -18,8 +18,8 @@ Trampoline:
         throws: copy(@Throws)
         return: lib\f(0, n, @evenStep)
     Example:
-        int: n
+        n :int
         return: int
         run:
             throws: copy(@Throws)
-            return: \trampoline(evenStep(n))
+            return: trampoline(evenStep(n))@

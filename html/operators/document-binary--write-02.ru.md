@@ -10,9 +10,9 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L652) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
-| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2788) | Чтение и запись MessagePack, теги и деревья. |
-| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7911) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
+| CMP | [Справка](../../docs/core_catalog/bindings/archives_cmp.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L646) | Чтение и запись MessagePack через функции ввода-вывода, переданные вызывающим кодом. |
+| MPack | [Справка](../../docs/core_catalog/bindings/archives_mpack.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L2756) | Чтение и запись MessagePack, теги и деревья. |
+| Nanopb | [Справка](../../docs/core_catalog/bindings/archives_nanopb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L7788) | Компактный кодер и декодер Protocol Buffers с генерируемыми описаниями сообщений и ограниченными потоками. |
 
 <a id="purpose-write"></a>
 ## Кодирование и запись
@@ -26,11 +26,11 @@
 | `writer`, `ctx` | Контекст кодирования/декодирования, reader/writer или текущая позиция обхода. Каждый объект продолжают операциями того формата, для которого он создан. |
 | `size`, `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document\binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L2003)
+- [`document\binary\cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938)
 
   Записывает карту в бэкэнд.
 
-  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L2003):**
+  **Форма вызова [`cmp_write_map`](../../docs/core_catalog/bindings/document.lm2#L1938):**
 
   ```lm2
   document\binary\cmp\cmp_write_map(input_ctx input_size)
@@ -42,8 +42,8 @@
   Сохраним ответ `cmp_write_map` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := document\binary\cmp\cmp_write_map(ctx size)
+  matches :int 0
+  flag :native_bool document\binary\cmp\cmp_write_map(ctx size)
   if: flag
       matches += 1
   ```
@@ -52,15 +52,15 @@
 
   **Реализация C:** [cmp.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1335)
 
-  Источник: [cmp.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961) · [cmp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  Источник: [cmp.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_587d1535266d2638).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:224 (cmp: cmp_write_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:224 (cmp: cmp_write_map)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-224) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
-- [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1936)
+- [`document\binary\cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871)
 
-  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1936):**
+  **Форма вызова [`cmp_write_map16`](../../docs/core_catalog/bindings/document.lm2#L1871):**
 
   ```lm2
   document\binary\cmp\cmp_write_map16(input_ctx input_size)
@@ -68,15 +68,15 @@
 
   **Реализация C:** [cmp.c:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1309)
 
-  Источник: [cmp.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1913)
+  Источник: [cmp.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_24493c349a6ed228).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:443 (cmp: cmp_write_map16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1913)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:443 (cmp: cmp_write_map16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-443) · [Адаптер LMX: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
 
-- [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L2010)
+- [`document\binary\cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945)
 
-  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L2010):**
+  **Форма вызова [`cmp_write_map32`](../../docs/core_catalog/bindings/document.lm2#L1945):**
 
   ```lm2
   document\binary\cmp\cmp_write_map32(input_ctx input_size)
@@ -84,17 +84,17 @@
 
   **Реализация C:** [cmp.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1322)
 
-  Источник: [cmp.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  Источник: [cmp.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_dd7be8ae41042fa6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:444 (cmp: cmp_write_map32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:444 (cmp: cmp_write_map32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-444) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
-- [`document\binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L7058)
+- [`document\binary\mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737)
 
   Завершает запись array.
 
-  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L7058):**
+  **Форма вызова [`mpack_finish_array`](../../docs/core_catalog/bindings/document.lm2#L6737):**
 
   ```lm2
   document\binary\mpack\mpack_finish_array(input_writer)
@@ -111,19 +111,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-731) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-731) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d71cbb29de71125c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L7076)
+- [`document\binary\mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755)
 
   Заканчивает писать карту.
 
-  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L7076):**
+  **Форма вызова [`mpack_finish_map`](../../docs/core_catalog/bindings/document.lm2#L6755):**
 
   ```lm2
   document\binary\mpack\mpack_finish_map(input_writer)
@@ -140,19 +140,19 @@
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9e61dcedef2fc997).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5651)
+- [`document\binary\mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606)
 
   Открывает array.
 
-  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5651):**
+  **Форма вызова [`mpack_start_array`](../../docs/core_catalog/bindings/document.lm2#L5606):**
 
   ```lm2
   document\binary\mpack\mpack_start_array(input_writer input_count)
@@ -172,17 +172,17 @@
 
   **Реализация C:** [mpack-writer.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1143)
 
-  Источник: [mpack-writer.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-688) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
+  Источник: [mpack-writer.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-688) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fb45552f692c8c72).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5666)
+- [`document\binary\mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621)
 
   Открывает карту.
 
-  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5666):**
+  **Форма вызова [`mpack_start_map`](../../docs/core_catalog/bindings/document.lm2#L5621):**
 
   ```lm2
   document\binary\mpack\mpack_start_map(input_writer input_count)
@@ -204,7 +204,7 @@
 
   **Реализация C:** [mpack-writer.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1150)
 
-  Источник: [mpack-writer.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-690) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-706) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
+  Источник: [mpack-writer.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-690) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-706) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bd2f290699c30e4c).
 
@@ -218,9 +218,9 @@
 | `value`, `val`, `b`, `data` | Значение для кодирования: число, boolean, текст или байтовый диапазон. Длину текстового/байтового буфера передают в предусмотренном этим вариантом поле. |
 | `count` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 
-- [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L882)
+- [`document\binary\cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817)
 
-  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L882):**
+  **Форма вызова [`cmp_write_float`](../../docs/core_catalog/bindings/document.lm2#L817):**
 
   ```lm2
   document\binary\cmp\cmp_write_float(input_ctx input_f)
@@ -228,17 +228,17 @@
 
   **Реализация C:** [cmp.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-941)
 
-  Источник: [cmp.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
+  Источник: [cmp.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_03a5dad719bd7c3b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:418 (cmp: cmp_write_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:418 (cmp: cmp_write_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-809)
 
-- [`document\binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L922)
+- [`document\binary\cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857)
 
   Записывает integer со знаком в серверную часть
 
-  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L922):**
+  **Форма вызова [`cmp_write_integer`](../../docs/core_catalog/bindings/document.lm2#L857):**
 
   ```lm2
   document\binary\cmp\cmp_write_integer(input_ctx input_d)
@@ -250,8 +250,8 @@
   Сохраним ответ `cmp_write_integer` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := document\binary\cmp\cmp_write_integer(ctx d)
+  matches :int 0
+  flag :native_bool document\binary\cmp\cmp_write_integer(ctx d)
   if: flag
       matches += 1
   ```
@@ -260,15 +260,15 @@
 
   **Реализация C:** [cmp.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-874)
 
-  Источник: [cmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-913) · [cmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-913)
+  Источник: [cmp.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-848) · [cmp.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-848)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c92bc0c0b3b53402).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:151 (cmp: cmp_write_integer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-913)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:151 (cmp: cmp_write_integer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-848)
 
-- [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L895)
+- [`document\binary\cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830)
 
-  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L895):**
+  **Форма вызова [`cmp_write_s16`](../../docs/core_catalog/bindings/document.lm2#L830):**
 
   ```lm2
   document\binary\cmp\cmp_write_s16(input_ctx input_s)
@@ -276,15 +276,15 @@
 
   **Реализация C:** [cmp.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-847)
 
-  Источник: [cmp.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-887)
+  Источник: [cmp.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1fbec8cea52790c4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:407 (cmp: cmp_write_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-887)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:407 (cmp: cmp_write_s16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-407) · [Адаптер LMX: document.lm2:822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-822)
 
-- [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L908)
+- [`document\binary\cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843)
 
-  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L908):**
+  **Форма вызова [`cmp_write_s32`](../../docs/core_catalog/bindings/document.lm2#L843):**
 
   ```lm2
   document\binary\cmp\cmp_write_s32(input_ctx input_i)
@@ -292,15 +292,15 @@
 
   **Реализация C:** [cmp.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-856)
 
-  Источник: [cmp.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  Источник: [cmp.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_25953c1b0b0d750b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:408 (cmp: cmp_write_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:408 (cmp: cmp_write_s32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-835)
 
-- [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L934)
+- [`document\binary\cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869)
 
-  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L934):**
+  **Форма вызова [`cmp_write_s64`](../../docs/core_catalog/bindings/document.lm2#L869):**
 
   ```lm2
   document\binary\cmp\cmp_write_s64(input_ctx input_l)
@@ -308,15 +308,15 @@
 
   **Реализация C:** [cmp.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-865)
 
-  Источник: [cmp.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-926)
+  Источник: [cmp.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-861)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3d24718fc35f3030).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:409 (cmp: cmp_write_s64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-926)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:409 (cmp: cmp_write_s64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-861)
 
-- [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L954)
+- [`document\binary\cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889)
 
-  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L954):**
+  **Форма вызова [`cmp_write_s8`](../../docs/core_catalog/bindings/document.lm2#L889):**
 
   ```lm2
   document\binary\cmp\cmp_write_s8(input_ctx input_c)
@@ -324,15 +324,15 @@
 
   **Реализация C:** [cmp.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-840)
 
-  Источник: [cmp.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  Источник: [cmp.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_50867ca57f36e0f1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:406 (cmp: cmp_write_s8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:406 (cmp: cmp_write_s8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
-- [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1909)
+- [`document\binary\cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844)
 
-  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1909):**
+  **Форма вызова [`cmp_write_u16`](../../docs/core_catalog/bindings/document.lm2#L1844):**
 
   ```lm2
   document\binary\cmp\cmp_write_u16(input_ctx input_s)
@@ -340,15 +340,15 @@
 
   **Реализация C:** [cmp.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-900)
 
-  Источник: [cmp.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1901)
+  Источник: [cmp.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:1836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1836)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_58d3858325613e12).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:413 (cmp: cmp_write_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1901)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:413 (cmp: cmp_write_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:1836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1836)
 
-- [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1957)
+- [`document\binary\cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892)
 
-  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1957):**
+  **Форма вызова [`cmp_write_u32`](../../docs/core_catalog/bindings/document.lm2#L1892):**
 
   ```lm2
   document\binary\cmp\cmp_write_u32(input_ctx input_i)
@@ -356,15 +356,15 @@
 
   **Реализация C:** [cmp.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-909)
 
-  Источник: [cmp.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [Адаптер LMX: document.lm2:1949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1949)
+  Источник: [cmp.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [Адаптер LMX: document.lm2:1884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_21fdd4ba2f3b4552).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:414 (cmp: cmp_write_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [Адаптер LMX: document.lm2:1949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1949)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:414 (cmp: cmp_write_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-414) · [Адаптер LMX: document.lm2:1884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1884)
 
-- [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L2052)
+- [`document\binary\cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987)
 
-  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L2052):**
+  **Форма вызова [`cmp_write_u64`](../../docs/core_catalog/bindings/document.lm2#L1987):**
 
   ```lm2
   document\binary\cmp\cmp_write_u64(input_ctx input_l)
@@ -372,15 +372,15 @@
 
   **Реализация C:** [cmp.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-918)
 
-  Источник: [cmp.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2044)
+  Источник: [cmp.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_043abc8fada47c4b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:415 (cmp: cmp_write_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2044)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:415 (cmp: cmp_write_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1979)
 
-- [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2099)
+- [`document\binary\cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034)
 
-  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2099):**
+  **Форма вызова [`cmp_write_u8`](../../docs/core_catalog/bindings/document.lm2#L2034):**
 
   ```lm2
   document\binary\cmp\cmp_write_u8(input_ctx input_c)
@@ -388,17 +388,17 @@
 
   **Реализация C:** [cmp.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-893)
 
-  Источник: [cmp.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  Источник: [cmp.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cb8543a1759378ee).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:412 (cmp: cmp_write_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:412 (cmp: cmp_write_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
-- [`document\binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2080)
+- [`document\binary\cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015)
 
   Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
-  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2080):**
+  **Форма вызова [`cmp_write_u8_as_bool`](../../docs/core_catalog/bindings/document.lm2#L2015):**
 
   ```lm2
   document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
@@ -406,17 +406,17 @@
 
   **Реализация C:** [cmp.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1013)
 
-  Источник: [cmp.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2070) · [cmp.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2070)
+  Источник: [cmp.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:2005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2005) · [cmp.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:2005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2005)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ddda511c45fb181c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:180 (cmp: cmp_write_u8_as_bool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2070)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:180 (cmp: cmp_write_u8_as_bool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-180) · [Адаптер LMX: document.lm2:2005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2005)
 
-- [`document\binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2065)
+- [`document\binary\cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000)
 
   Записывает integer без знака на серверную часть
 
-  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2065):**
+  **Форма вызова [`cmp_write_uinteger`](../../docs/core_catalog/bindings/document.lm2#L2000):**
 
   ```lm2
   document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
@@ -424,15 +424,15 @@
 
   **Реализация C:** [cmp.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-927)
 
-  Источник: [cmp.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2056) · [cmp.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2056)
+  Источник: [cmp.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1991) · [cmp.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_5ad8b72c153de5cf).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:154 (cmp: cmp_write_uinteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2056)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:154 (cmp: cmp_write_uinteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:1991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1991)
 
-- [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3707)
+- [`document\binary\mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662)
 
-  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3707):**
+  **Форма вызова [`mpack_print_append`](../../docs/core_catalog/bindings/document.lm2#L3662):**
 
   ```lm2
   document\binary\mpack\mpack_print_append(input_print input_data input_count)
@@ -440,129 +440,129 @@
 
   **Реализация C:** [mpack-common.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-708)
 
-  Источник: [mpack-common.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [Адаптер LMX: document.lm2:3699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3699)
+  Источник: [mpack-common.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [Адаптер LMX: document.lm2:3654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_09c5fbd06acc061d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:728 (mpack: mpack_print_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [Адаптер LMX: document.lm2:3699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3699)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:728 (mpack: mpack_print_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-728) · [Адаптер LMX: document.lm2:3654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3654)
 
-- [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3694)
+- [`document\binary\mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649)
 
-  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3694):**
+  **Форма вызова [`mpack_print_append_cstr`](../../docs/core_catalog/bindings/document.lm2#L3649):**
 
   ```lm2
   document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3688)
+  **Реализация в заголовке:** [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
 
-  Источник: [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3688)
+  Источник: [mpack-common.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_efe7902cc6c20e57).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:730 (mpack: mpack_print_append_cstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3688)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:730 (mpack: mpack_print_append_cstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:3643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3643)
 
-- [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3584)
+- [`document\binary\mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539)
 
-  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3584):**
+  **Форма вызова [`mpack_store_double`](../../docs/core_catalog/bindings/document.lm2#L3539):**
 
   ```lm2
   document\binary\mpack\mpack_store_double(input_p input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3578)
+  **Реализация в заголовке:** [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
 
-  Источник: [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3578)
+  Источник: [mpack-common.h:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_29274a4e3c6cc227).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:986 (mpack: mpack_store_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3578)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:986 (mpack: mpack_store_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-986) · [Адаптер LMX: document.lm2:3533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3533)
 
-- [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3595)
+- [`document\binary\mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550)
 
-  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3595):**
+  **Форма вызова [`mpack_store_float`](../../docs/core_catalog/bindings/document.lm2#L3550):**
 
   ```lm2
   document\binary\mpack\mpack_store_float(input_p input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3589)
+  **Реализация в заголовке:** [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
 
-  Источник: [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3589)
+  Источник: [mpack-common.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_25aa60895af49d20).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:974 (mpack: mpack_store_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3589)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:974 (mpack: mpack_store_float)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:3544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3544)
 
-- [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3650)
+- [`document\binary\mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605)
 
-  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3650):**
+  **Форма вызова [`mpack_store_u16`](../../docs/core_catalog/bindings/document.lm2#L3605):**
 
   ```lm2
   document\binary\mpack\mpack_store_u16(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3644)
+  **Реализация в заголовке:** [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
 
-  Источник: [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3644)
+  Источник: [mpack-common.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ba6a49ea38e2fdb1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:897 (mpack: mpack_store_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3644)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:897 (mpack: mpack_store_u16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-897) · [Адаптер LMX: document.lm2:3599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3599)
 
-- [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3661)
+- [`document\binary\mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616)
 
-  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3661):**
+  **Форма вызова [`mpack_store_u32`](../../docs/core_catalog/bindings/document.lm2#L3616):**
 
   ```lm2
   document\binary\mpack\mpack_store_u32(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3655)
+  **Реализация в заголовке:** [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
 
-  Источник: [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3655)
+  Источник: [mpack-common.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4a1f90953d74d6e5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:908 (mpack: mpack_store_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3655)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:908 (mpack: mpack_store_u32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-908) · [Адаптер LMX: document.lm2:3610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3610)
 
-- [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3672)
+- [`document\binary\mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627)
 
-  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3672):**
+  **Форма вызова [`mpack_store_u64`](../../docs/core_catalog/bindings/document.lm2#L3627):**
 
   ```lm2
   document\binary\mpack\mpack_store_u64(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3666)
+  **Реализация в заголовке:** [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
 
-  Источник: [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3666)
+  Источник: [mpack-common.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e1353552cf7bf3d9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:921 (mpack: mpack_store_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3666)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:921 (mpack: mpack_store_u64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:3621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3621)
 
-- [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3683)
+- [`document\binary\mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638)
 
-  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3683):**
+  **Форма вызова [`mpack_store_u8`](../../docs/core_catalog/bindings/document.lm2#L3638):**
 
   ```lm2
   document\binary\mpack\mpack_store_u8(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3677)
+  **Реализация в заголовке:** [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
 
-  Источник: [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3677)
+  Источник: [mpack-common.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2020525d38ffc6af).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:892 (mpack: mpack_store_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3677)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:892 (mpack: mpack_store_u8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:3632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3632)
 
-- [`document\binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5560)
+- [`document\binary\mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515)
 
   Записывает boolean значение.
 
-  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5560):**
+  **Форма вызова [`mpack_write_bool`](../../docs/core_catalog/bindings/document.lm2#L5515):**
 
   ```lm2
   document\binary\mpack\mpack_write_bool(input_writer input_value)
@@ -570,17 +570,17 @@
 
   **Реализация C:** [mpack-writer.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-648)
 
-  Источник: [mpack-writer.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-618) · [Адаптер LMX: document.lm2:5553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5553) · [mpack-writer.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-619) · [Адаптер LMX: document.lm2:5553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5553)
+  Источник: [mpack-writer.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-618) · [Адаптер LMX: document.lm2:5508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5508) · [mpack-writer.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-619) · [Адаптер LMX: document.lm2:5508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_835683f852b2a7d8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5278)
+- [`document\binary\mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233)
 
   Пишет double.
 
-  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5278):**
+  **Форма вызова [`mpack_write_double`](../../docs/core_catalog/bindings/document.lm2#L5233):**
 
   ```lm2
   document\binary\mpack\mpack_write_double(input_writer input_value)
@@ -588,17 +588,17 @@
 
   **Реализация C:** [mpack-writer.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1084)
 
-  Источник: [mpack-writer.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-611) · [Адаптер LMX: document.lm2:5271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5271) · [mpack-writer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:5271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5271)
+  Источник: [mpack-writer.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-611) · [Адаптер LMX: document.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5226) · [mpack-writer.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:5226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7442950fa35fd528).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5290)
+- [`document\binary\mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245)
 
   Пишет float.
 
-  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5290):**
+  **Форма вызова [`mpack_write_float`](../../docs/core_catalog/bindings/document.lm2#L5245):**
 
   ```lm2
   document\binary\mpack\mpack_write_float(input_writer input_value)
@@ -606,35 +606,35 @@
 
   **Реализация C:** [mpack-writer.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1072)
 
-  Источник: [mpack-writer.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-603) · [Адаптер LMX: document.lm2:5283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5283) · [mpack-writer.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-604) · [Адаптер LMX: document.lm2:5283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5283)
+  Источник: [mpack-writer.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-603) · [Адаптер LMX: document.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5238) · [mpack-writer.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-604) · [Адаптер LMX: document.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_3e6baab94dd58df6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5344)
+- [`document\binary\mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299)
 
   Записывает integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5344):**
+  **Форма вызова [`mpack_write_int`](../../docs/core_catalog/bindings/document.lm2#L5299):**
 
   ```lm2
   document\binary\mpack\mpack_write_int(input_writer input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330)
+  **Реализация в заголовке:** [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
 
-  Источник: [mpack-writer.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-571) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330) · [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330)
+  Источник: [mpack-writer.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-571) · [Адаптер LMX: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285) · [mpack-writer.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-572) · [Адаптер LMX: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0bd2ec2bd48cd56d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5708)
+- [`document\binary\mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663)
 
   Записывает double из необработанного uint64_t.
 
-  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5708):**
+  **Форма вызова [`mpack_write_raw_double`](../../docs/core_catalog/bindings/document.lm2#L5663):**
 
   ```lm2
   document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
@@ -642,17 +642,17 @@
 
   **Реализация C:** [mpack-writer.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1089)
 
-  Источник: [mpack-writer.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-614) · [Адаптер LMX: document.lm2:5701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5701) · [mpack-writer.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-615) · [Адаптер LMX: document.lm2:5701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5701)
+  Источник: [mpack-writer.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-614) · [Адаптер LMX: document.lm2:5656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5656) · [mpack-writer.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-615) · [Адаптер LMX: document.lm2:5656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5656)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c7f5cd4217023529).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5685)
+- [`document\binary\mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640)
 
   Записывает float из необработанного uint32_t.
 
-  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5685):**
+  **Форма вызова [`mpack_write_raw_float`](../../docs/core_catalog/bindings/document.lm2#L5640):**
 
   ```lm2
   document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
@@ -660,17 +660,17 @@
 
   **Реализация C:** [mpack-writer.c:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1077)
 
-  Источник: [mpack-writer.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-606) · [Адаптер LMX: document.lm2:5678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5678) · [mpack-writer.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-607) · [Адаптер LMX: document.lm2:5678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5678)
+  Источник: [mpack-writer.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-606) · [Адаптер LMX: document.lm2:5633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5633) · [mpack-writer.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-607) · [Адаптер LMX: document.lm2:5633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5633)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cfb729cd54ec5cb6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5639)
+- [`document\binary\mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594)
 
   Записывает 16-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5639):**
+  **Форма вызова [`mpack_write_u16`](../../docs/core_catalog/bindings/document.lm2#L5594):**
 
   ```lm2
   document\binary\mpack\mpack_write_u16(input_writer input_value)
@@ -678,17 +678,17 @@
 
   **Реализация C:** [mpack-writer.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-924)
 
-  Источник: [mpack-writer.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5632) · [mpack-writer.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-580) · [Адаптер LMX: document.lm2:5632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5632)
+  Источник: [mpack-writer.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:5587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5587) · [mpack-writer.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-580) · [Адаптер LMX: document.lm2:5587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_d89ddcc75333315a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5696)
+- [`document\binary\mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651)
 
   Записывает 32-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5696):**
+  **Форма вызова [`mpack_write_u32`](../../docs/core_catalog/bindings/document.lm2#L5651):**
 
   ```lm2
   document\binary\mpack\mpack_write_u32(input_writer input_value)
@@ -696,17 +696,17 @@
 
   **Реализация C:** [mpack-writer.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-939)
 
-  Источник: [mpack-writer.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-582) · [Адаптер LMX: document.lm2:5689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5689) · [mpack-writer.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:5689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5689)
+  Источник: [mpack-writer.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-582) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b697484f272de59).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5719)
+- [`document\binary\mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674)
 
   Записывает 64-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5719):**
+  **Форма вызова [`mpack_write_u64`](../../docs/core_catalog/bindings/document.lm2#L5674):**
 
   ```lm2
   document\binary\mpack\mpack_write_u64(input_writer input_value)
@@ -714,17 +714,17 @@
 
   **Реализация C:** [mpack-writer.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-956)
 
-  Источник: [mpack-writer.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-585) · [Адаптер LMX: document.lm2:5712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5712) · [mpack-writer.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:5712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5712)
+  Источник: [mpack-writer.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-585) · [Адаптер LMX: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667) · [mpack-writer.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b40115b7786d8fa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5738)
+- [`document\binary\mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693)
 
   Записывает 8-битное integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5738):**
+  **Форма вызова [`mpack_write_u8`](../../docs/core_catalog/bindings/document.lm2#L5693):**
 
   ```lm2
   document\binary\mpack\mpack_write_u8(input_writer input_value)
@@ -732,35 +732,35 @@
 
   **Реализация C:** [mpack-writer.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-911)
 
-  Источник: [mpack-writer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-576) · [Адаптер LMX: document.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5731) · [mpack-writer.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-577) · [Адаптер LMX: document.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5731)
+  Источник: [mpack-writer.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-576) · [Адаптер LMX: document.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5686) · [mpack-writer.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-577) · [Адаптер LMX: document.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b442bbd42e269639).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5726)
+- [`document\binary\mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681)
 
   Записывает integer без знака в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5726):**
+  **Форма вызова [`mpack_write_uint`](../../docs/core_catalog/bindings/document.lm2#L5681):**
 
   ```lm2
   document\binary\mpack\mpack_write_uint(input_writer input_value)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:5712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5712)
+  **Реализация в заголовке:** [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
 
-  Источник: [mpack-writer.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-588) · [Адаптер LMX: document.lm2:5712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5712) · [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:5712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5712)
+  Источник: [mpack-writer.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-588) · [Адаптер LMX: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667) · [mpack-writer.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:5667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93efe0fac0270d80).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8271)
+- [`document\binary\pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149)
 
   Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
-  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8271):**
+  **Форма вызова [`pb_encode_float_as_double`](../../docs/core_catalog/bindings/document.lm2#L8149):**
 
   ```lm2
   document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
@@ -768,17 +768,17 @@
 
   **Реализация C:** [pb_encode.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-964)
 
-  Источник: [pb_encode.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:8262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8262) · [pb_encode.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8262)
+  Источник: [pb_encode.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-179) · [Адаптер LMX: document.lm2:8140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140) · [pb_encode.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_4d8e57d91903814f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:181 (nanopb: pb_encode_float_as_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8262)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Число с плавающей запятой](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%BE_%D1%81_%D0%BF%D0%BB%D0%B0%D0%B2%D0%B0%D1%8E%D1%89%D0%B5%D0%B9_%D0%B7%D0%B0%D0%BF%D1%8F%D1%82%D0%BE%D0%B9) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:181 (nanopb: pb_encode_float_as_double)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:8140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8140)
 
-- [`document\binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8285)
+- [`document\binary\pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163)
 
   Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
-  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8285):**
+  **Форма вызова [`pb_encode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8163):**
 
   ```lm2
   document\binary\nanopb\pb_encode_svarint(input_stream input_value)
@@ -786,17 +786,17 @@
 
   **Реализация C:** [pb_encode.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-634)
 
-  Источник: [pb_encode.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [Адаптер LMX: document.lm2:8276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8276) · [pb_encode.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8276)
+  Источник: [pb_encode.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-157) · [Адаптер LMX: document.lm2:8154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154) · [pb_encode.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_80b46ca6f04d3e98).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:160 (nanopb: pb_encode_svarint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8276)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:160 (nanopb: pb_encode_svarint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:8154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8154)
 
-- [`document\binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8416)
+- [`document\binary\pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294)
 
   Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
-  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8416):**
+  **Форма вызова [`pb_encode_varint`](../../docs/core_catalog/bindings/document.lm2#L8294):**
 
   ```lm2
   document\binary\nanopb\pb_encode_varint(input_stream input_value)
@@ -804,11 +804,11 @@
 
   **Реализация C:** [pb_encode.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-616)
 
-  Источник: [pb_encode.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:8407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8407) · [pb_encode.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8407)
+  Источник: [pb_encode.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-149) · [Адаптер LMX: document.lm2:8285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285) · [pb_encode.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_c147d1fb808842eb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:152 (nanopb: pb_encode_varint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8407)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:152 (nanopb: pb_encode_varint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:8285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8285)
 
 <a id="example-capi_c147d1fb808842eb"></a>
 #### Пример на LMX · `pb_encode_varint`
@@ -817,16 +817,16 @@
 
 ```lm2
 WriteCounter:
-    @document\binary\nanopb\pb_ostream_t: stream
+    stream :@document\binary\nanopb\pb_ostream_t
     return: native_bool
     run:
-        uint64_t: counter := 150
+        counter :uint64_t 150
         return: document\binary\nanopb\pb_encode_varint(stream counter)
 ```
 
 При успехе в буфере окажутся байты `96 01` в шестнадцатеричной записи. Старший бит первого байта сообщает, что число продолжается.
 
-[`pb_encode_varint`](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_c147d1fb808842eb) · [Исходные данные](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L65) · [Проверка вызова](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L94)
+[`pb_encode_varint`](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_c147d1fb808842eb) · [Исходные данные](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L58) · [Проверка вызова](../../docs/core_catalog/bindings/archives_nanopb.help.lm2#L84)
 
 **Практические примеры**
 
@@ -842,9 +842,9 @@ WriteCounter:
 | `type`, `exttype`, `tag`, `wiretype`, `field_number`, `field` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `buffer` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L973)
+- [`document\binary\cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908)
 
-  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L973):**
+  **Форма вызова [`cmp_write_fixext16_marker`](../../docs/core_catalog/bindings/document.lm2#L908):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
@@ -852,15 +852,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1432)
 
-  Источник: [cmp.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  Источник: [cmp.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b4e503628c013b0a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:454 (cmp: cmp_write_fixext16_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:454 (cmp: cmp_write_fixext16_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
-- [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L980)
+- [`document\binary\cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915)
 
-  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L980):**
+  **Форма вызова [`cmp_write_fixext1_marker`](../../docs/core_catalog/bindings/document.lm2#L915):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
@@ -868,15 +868,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1344)
 
-  Источник: [cmp.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  Источник: [cmp.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_ba41197947096747).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:446 (cmp: cmp_write_fixext1_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:446 (cmp: cmp_write_fixext1_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
-- [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1032)
+- [`document\binary\cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967)
 
-  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L1032):**
+  **Форма вызова [`cmp_write_fixext2`](../../docs/core_catalog/bindings/document.lm2#L967):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
@@ -884,15 +884,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1377)
 
-  Источник: [cmp.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  Источник: [cmp.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2a800ce247d9cbdc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:449 (cmp: cmp_write_fixext2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:449 (cmp: cmp_write_fixext2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
-- [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L987)
+- [`document\binary\cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922)
 
-  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L987):**
+  **Форма вызова [`cmp_write_fixext2_marker`](../../docs/core_catalog/bindings/document.lm2#L922):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
@@ -900,15 +900,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1366)
 
-  Источник: [cmp.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  Источник: [cmp.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_7af59ec3d236ee05).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:448 (cmp: cmp_write_fixext2_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:448 (cmp: cmp_write_fixext2_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
-- [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1040)
+- [`document\binary\cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975)
 
-  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L1040):**
+  **Форма вызова [`cmp_write_fixext4`](../../docs/core_catalog/bindings/document.lm2#L975):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
@@ -916,15 +916,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1399)
 
-  Источник: [cmp.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  Источник: [cmp.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_bbaa73d8af176a04).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:451 (cmp: cmp_write_fixext4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:451 (cmp: cmp_write_fixext4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-451) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
-- [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L994)
+- [`document\binary\cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929)
 
-  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L994):**
+  **Форма вызова [`cmp_write_fixext4_marker`](../../docs/core_catalog/bindings/document.lm2#L929):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
@@ -932,15 +932,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1388)
 
-  Источник: [cmp.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  Источник: [cmp.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_f799e18d25c89f2f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:450 (cmp: cmp_write_fixext4_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:450 (cmp: cmp_write_fixext4_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-450) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
-- [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1048)
+- [`document\binary\cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983)
 
-  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L1048):**
+  **Форма вызова [`cmp_write_fixext8`](../../docs/core_catalog/bindings/document.lm2#L983):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
@@ -948,15 +948,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1421)
 
-  Источник: [cmp.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  Источник: [cmp.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d4609ac2e34c47af).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:453 (cmp: cmp_write_fixext8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:1006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1006)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:453 (cmp: cmp_write_fixext8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-941)
 
-- [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1001)
+- [`document\binary\cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936)
 
-  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1001):**
+  **Форма вызова [`cmp_write_fixext8_marker`](../../docs/core_catalog/bindings/document.lm2#L936):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
@@ -964,15 +964,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1410)
 
-  Источник: [cmp.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  Источник: [cmp.h:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1a28b87a4ad856e7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:452 (cmp: cmp_write_fixext8_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-965)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:452 (cmp: cmp_write_fixext8_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-900)
 
-- [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L781)
+- [`document\binary\cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716)
 
-  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L781):**
+  **Форма вызова [`cmp_write_fixstr`](../../docs/core_catalog/bindings/document.lm2#L716):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
@@ -980,15 +980,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1028)
 
-  Источник: [cmp.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-770)
+  Источник: [cmp.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_4d65966295a18e77).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:423 (cmp: cmp_write_fixstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-770)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:423 (cmp: cmp_write_fixstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-423) · [Адаптер LMX: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
 
-- [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2141)
+- [`document\binary\cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076)
 
-  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2141):**
+  **Форма вызова [`cmp_write_fixstr_marker`](../../docs/core_catalog/bindings/document.lm2#L2076):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
@@ -996,17 +996,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1020)
 
-  Источник: [cmp.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  Источник: [cmp.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_cee901a9b04e0b15).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:422 (cmp: cmp_write_fixstr_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:422 (cmp: cmp_write_fixstr_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-422) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
-- [`document\binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2406)
+- [`document\binary\cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341)
 
   Записывает NULL на серверную часть.
 
-  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2406):**
+  **Форма вызова [`cmp_write_nil`](../../docs/core_catalog/bindings/document.lm2#L2341):**
 
   ```lm2
   document\binary\cmp\cmp_write_nil(input_ctx)
@@ -1018,8 +1018,8 @@ WriteCounter:
   Сохраним ответ `cmp_write_nil` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := document\binary\cmp\cmp_write_nil(ctx)
+  matches :int 0
+  flag :native_bool document\binary\cmp\cmp_write_nil(ctx)
   if: flag
       matches += 1
   ```
@@ -1028,17 +1028,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-994)
 
-  Источник: [cmp.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378) · [cmp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378)
+  Источник: [cmp.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313) · [cmp.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8a6b8dfd0594c33f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:165 (cmp: cmp_write_nil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:165 (cmp: cmp_write_nil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
 
-- [`document\binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L744)
+- [`document\binary\cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679)
 
   Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
-  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L744):**
+  **Форма вызова [`cmp_write_str`](../../docs/core_catalog/bindings/document.lm2#L679):**
 
   ```lm2
   document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
@@ -1046,15 +1046,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1141)
 
-  Источник: [cmp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731) · [cmp.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  Источник: [cmp.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666) · [cmp.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d98cbbd83f8b4c6f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:186 (cmp: cmp_write_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:186 (cmp: cmp_write_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
-- [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L726)
+- [`document\binary\cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661)
 
-  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L726):**
+  **Форма вызова [`cmp_write_str16`](../../docs/core_catalog/bindings/document.lm2#L661):**
 
   ```lm2
   document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
@@ -1062,15 +1062,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1080)
 
-  Источник: [cmp.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-715)
+  Источник: [cmp.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_82f40d3ba4b38e2a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:427 (cmp: cmp_write_str16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-715)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:427 (cmp: cmp_write_str16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-427) · [Адаптер LMX: document.lm2:650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-650)
 
-- [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1944)
+- [`document\binary\cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879)
 
-  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1944):**
+  **Форма вызова [`cmp_write_str16_marker`](../../docs/core_catalog/bindings/document.lm2#L1879):**
 
   ```lm2
   document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
@@ -1078,15 +1078,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1067)
 
-  Источник: [cmp.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [Адаптер LMX: document.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1913)
+  Источник: [cmp.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [Адаптер LMX: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9345929c8d49aee0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:426 (cmp: cmp_write_str16_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [Адаптер LMX: document.lm2:1913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1913)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:426 (cmp: cmp_write_str16_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-426) · [Адаптер LMX: document.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1848)
 
-- [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L753)
+- [`document\binary\cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688)
 
-  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L753):**
+  **Форма вызова [`cmp_write_str32`](../../docs/core_catalog/bindings/document.lm2#L688):**
 
   ```lm2
   document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
@@ -1094,15 +1094,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1107)
 
-  Источник: [cmp.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  Источник: [cmp.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_3313000eb1c39f14).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:429 (cmp: cmp_write_str32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:429 (cmp: cmp_write_str32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-429) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
-- [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L2018)
+- [`document\binary\cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953)
 
-  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L2018):**
+  **Форма вызова [`cmp_write_str32_marker`](../../docs/core_catalog/bindings/document.lm2#L1953):**
 
   ```lm2
   document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
@@ -1110,15 +1110,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1094)
 
-  Источник: [cmp.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  Источник: [cmp.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_9b05a96305eddb4b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:428 (cmp: cmp_write_str32_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:428 (cmp: cmp_write_str32_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-428) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
-- [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L790)
+- [`document\binary\cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725)
 
-  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L790):**
+  **Форма вызова [`cmp_write_str8`](../../docs/core_catalog/bindings/document.lm2#L725):**
 
   ```lm2
   document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
@@ -1126,15 +1126,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1053)
 
-  Источник: [cmp.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-770)
+  Источник: [cmp.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c63e11c28651fd46).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:425 (cmp: cmp_write_str8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-770)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:425 (cmp: cmp_write_str8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-705)
 
-- [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2149)
+- [`document\binary\cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084)
 
-  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2149):**
+  **Форма вызова [`cmp_write_str8_marker`](../../docs/core_catalog/bindings/document.lm2#L2084):**
 
   ```lm2
   document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
@@ -1142,17 +1142,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1042)
 
-  Источник: [cmp.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  Источник: [cmp.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_8096cbc1ca38e988).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:424 (cmp: cmp_write_str8_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:424 (cmp: cmp_write_str8_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
-- [`document\binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L2028)
+- [`document\binary\cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
-  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L2028):**
+  **Форма вызова [`cmp_write_str_marker`](../../docs/core_catalog/bindings/document.lm2#L1963):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
@@ -1160,17 +1160,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1121)
 
-  Источник: [cmp.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961) · [cmp.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  Источник: [cmp.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_43010949c1792447).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:200 (cmp: cmp_write_str_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:200 (cmp: cmp_write_str_marker)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
-- [`document\binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L2039)
+- [`document\binary\cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974)
 
   Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L2039):**
+  **Форма вызова [`cmp_write_str_marker_v4`](../../docs/core_catalog/bindings/document.lm2#L1974):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
@@ -1178,17 +1178,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1132)
 
-  Источник: [cmp.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961) · [cmp.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  Источник: [cmp.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-202) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896) · [cmp.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_1eeba44b5b193d99).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:209 (cmp: cmp_write_str_marker_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:1961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1961)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:209 (cmp: cmp_write_str_marker_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:1896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1896)
 
-- [`document\binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L765)
+- [`document\binary\cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700)
 
   Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
-  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L765):**
+  **Форма вызова [`cmp_write_str_v4`](../../docs/core_catalog/bindings/document.lm2#L700):**
 
   ```lm2
   document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
@@ -1196,17 +1196,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1152)
 
-  Источник: [cmp.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731) · [cmp.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  Источник: [cmp.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-188) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666) · [cmp.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_49aca786596f7d3c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:194 (cmp: cmp_write_str_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-731)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:194 (cmp: cmp_write_str_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-194) · [Адаптер LMX: document.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-666)
 
-- [`document\binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L7064)
+- [`document\binary\mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743)
 
   Завершает запись двоичного объекта.
 
-  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L7064):**
+  **Форма вызова [`mpack_finish_bin`](../../docs/core_catalog/bindings/document.lm2#L6743):**
 
   ```lm2
   document\binary\mpack\mpack_finish_bin(input_writer)
@@ -1224,19 +1224,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7ccd7367ff5cd067).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L7070)
+- [`document\binary\mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749)
 
   Завершает запись двоичного объекта расширенного type.
 
-  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L7070):**
+  **Форма вызова [`mpack_finish_ext`](../../docs/core_catalog/bindings/document.lm2#L6749):**
 
   ```lm2
   document\binary\mpack\mpack_finish_ext(input_writer)
@@ -1256,19 +1256,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1055) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1055) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2a8809877d0dec24).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L7082)
+- [`document\binary\mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761)
 
   Завершает запись string.
 
-  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L7082):**
+  **Форма вызова [`mpack_finish_str`](../../docs/core_catalog/bindings/document.lm2#L6761):**
 
   ```lm2
   document\binary\mpack\mpack_finish_str(input_writer)
@@ -1286,19 +1286,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1024) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1024) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b51951e7af6ef4c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5659)
+- [`document\binary\mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614)
 
   Открывает двоичный объект. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_bin().
 
-  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5659):**
+  **Форма вызова [`mpack_start_bin`](../../docs/core_catalog/bindings/document.lm2#L5614):**
 
   ```lm2
   document\binary\mpack\mpack_start_bin(input_writer input_count)
@@ -1306,17 +1306,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1202)
 
-  Источник: [mpack-writer.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-979) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-984) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
+  Источник: [mpack-writer.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-979) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-984) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ff07501cb1ac410a).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5413)
+- [`document\binary\mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368)
 
   Открывает type расширения. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_ext().
 
-  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5413):**
+  **Форма вызова [`mpack_start_ext`](../../docs/core_catalog/bindings/document.lm2#L5368):**
 
   ```lm2
   document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
@@ -1333,17 +1333,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1209)
 
-  Источник: [mpack-writer.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-987) · [Адаптер LMX: document.lm2:5403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5403) · [mpack-writer.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:5403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5403)
+  Источник: [mpack-writer.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-987) · [Адаптер LMX: document.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5358) · [mpack-writer.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-997) · [Адаптер LMX: document.lm2:5358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5358)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e3ccc3e330654e04).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5674)
+- [`document\binary\mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629)
 
   Открывает string. byte `count` следует записывать с помощью вызовов mpack_write_bytes(), а после завершения следует вызывать mpack_finish_str().
 
-  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5674):**
+  **Форма вызова [`mpack_start_str`](../../docs/core_catalog/bindings/document.lm2#L5629):**
 
   ```lm2
   document\binary\mpack\mpack_start_str(input_writer input_count)
@@ -1360,17 +1360,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1196)
 
-  Источник: [mpack-writer.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-966) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644) · [mpack-writer.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:5644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5644)
+  Источник: [mpack-writer.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-966) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599) · [mpack-writer.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:5599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bb8280610c50e2db).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5245)
+- [`document\binary\mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200)
 
   Записывает двоичный объект.
 
-  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5245):**
+  **Форма вызова [`mpack_write_bin`](../../docs/core_catalog/bindings/document.lm2#L5200):**
 
   ```lm2
   document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
@@ -1387,7 +1387,7 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1303)
 
-  Источник: [mpack-writer.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-930) · [Адаптер LMX: document.lm2:5236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5236) · [mpack-writer.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:5236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5236)
+  Источник: [mpack-writer.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-930) · [Адаптер LMX: document.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5191) · [mpack-writer.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-938) · [Адаптер LMX: document.lm2:5191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41bdf82b81018ad8).
 
@@ -1406,19 +1406,19 @@ WriteCounter:
   MpackBinary:
       return: int
       run:
-          []char: payloadBytes := "A\0B!\0"
-          const: @char: payload := @payloadBytes[0]
-          document\binary\mpack\mpack_writer_t: writer
-          document\binary\mpack\mpack_tree_t: tree
-          @char: data := 0
-          size_t: bytes := 0
+          payloadBytes :[]char "A\0B!\0"
+          const: payload :@char @payloadBytes[0]
+          writer :document\binary\mpack\mpack_writer_t
+          tree :document\binary\mpack\mpack_tree_t
+          data :@char 0
+          bytes :size_t 0
           document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
           document\binary\mpack_write_bin(@writer, payload, 4)
           Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
           document\binary\mpack_tree_init_data(@tree, data, bytes)
           document\binary\mpack_tree_parse(@tree)
           Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-          document\binary\mpack\mpack_node_t: value := document\binary\mpack_tree_root(@tree)
+          value :document\binary\mpack\mpack_node_t document\binary\mpack_tree_root(@tree)
           Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
           Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
           Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
@@ -1431,11 +1431,11 @@ WriteCounter:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_mpack_binary.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5231)
+- [`document\binary\mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186)
 
   Записывает часть byte для string, двоичного объекта или type расширения, который был открыт mpack_write_tag() или одной из function mpack_start_*().
 
-  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5231):**
+  **Форма вызова [`mpack_write_bytes`](../../docs/core_catalog/bindings/document.lm2#L5186):**
 
   ```lm2
   document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
@@ -1463,17 +1463,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1319)
 
-  Источник: [mpack-writer.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1000) · [Адаптер LMX: document.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5221) · [mpack-writer.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1022) · [Адаптер LMX: document.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5221)
+  Источник: [mpack-writer.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1000) · [Адаптер LMX: document.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5176) · [mpack-writer.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1022) · [Адаптер LMX: document.lm2:5176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_82bdb2ab5af035be).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5148)
+- [`document\binary\mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103)
 
   Записывает string, завершающуюся нулем. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5148):**
+  **Форма вызова [`mpack_write_cstr`](../../docs/core_catalog/bindings/document.lm2#L5103):**
 
   ```lm2
   document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
@@ -1490,17 +1490,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1325)
 
-  Источник: [mpack-writer.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-874) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141) · [mpack-writer.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-885) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141)
+  Источник: [mpack-writer.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-874) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-885) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b07f3659922b6d07).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5156)
+- [`document\binary\mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111)
 
   Записывает string с нулевым завершением или нулевой узел, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5156):**
+  **Форма вызова [`mpack_write_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5111):**
 
   ```lm2
   document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
@@ -1517,17 +1517,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1333)
 
-  Источник: [mpack-writer.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-887) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141) · [mpack-writer.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-899) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141)
+  Источник: [mpack-writer.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-887) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-899) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7fa961f4f87b4eae).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5398)
+- [`document\binary\mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353)
 
   Записывает type расширения.
 
-  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5398):**
+  **Форма вызова [`mpack_write_ext`](../../docs/core_catalog/bindings/document.lm2#L5353):**
 
   ```lm2
   document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
@@ -1548,17 +1548,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1311)
 
-  Источник: [mpack-writer.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:5387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5387) · [mpack-writer.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-954) · [Адаптер LMX: document.lm2:5387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5387)
+  Источник: [mpack-writer.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:5342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5342) · [mpack-writer.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-954) · [Адаптер LMX: document.lm2:5342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2229d4f1c281bfe2).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L7094)
+- [`document\binary\mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773)
 
   Пишет ноль.
 
-  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L7094):**
+  **Форма вызова [`mpack_write_nil`](../../docs/core_catalog/bindings/document.lm2#L6773):**
 
   ```lm2
   document\binary\mpack\mpack_write_nil(input_writer)
@@ -1566,17 +1566,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-644)
 
-  Источник: [mpack-writer.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-627) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-628) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-627) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-628) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cefc3dba276d9ec8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5217)
+- [`document\binary\mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172)
 
   Напишите предварительно закодированный object пакета сообщений.
 
-  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5217):**
+  **Форма вызова [`mpack_write_object_bytes`](../../docs/core_catalog/bindings/document.lm2#L5172):**
 
   ```lm2
   document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
@@ -1584,17 +1584,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-660)
 
-  Источник: [mpack-writer.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:5208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5208) · [mpack-writer.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-631) · [Адаптер LMX: document.lm2:5208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5208)
+  Источник: [mpack-writer.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:5163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5163) · [mpack-writer.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-631) · [Адаптер LMX: document.lm2:5163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_23fd96a6c4aba9f1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5258)
+- [`document\binary\mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213)
 
   Пишет string.
 
-  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5258):**
+  **Форма вызова [`mpack_write_str`](../../docs/core_catalog/bindings/document.lm2#L5213):**
 
   ```lm2
   document\binary\mpack\mpack_write_str(input_writer input_str input_length)
@@ -1615,17 +1615,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1248)
 
-  Источник: [mpack-writer.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1244) · [mpack-writer.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-846) · [Адаптер LMX: document.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5249)
+  Источник: [mpack-writer.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1244) · [mpack-writer.h:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-846) · [Адаптер LMX: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1fa06c4dd09eba00).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5445)
+- [`document\binary\mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400)
 
   Записывает заголовок object MessagePack (тег MPack).
 
-  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5445):**
+  **Форма вызова [`mpack_write_tag`](../../docs/core_catalog/bindings/document.lm2#L5400):**
 
   ```lm2
   document\binary\mpack\mpack_write_tag(input_writer input_tag)
@@ -1648,17 +1648,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-592)
 
-  Источник: [mpack-writer.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-532) · [Адаптер LMX: document.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5438) · [mpack-writer.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-548) · [Адаптер LMX: document.lm2:5438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5438)
+  Источник: [mpack-writer.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-532) · [Адаптер LMX: document.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5393) · [mpack-writer.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-548) · [Адаптер LMX: document.lm2:5393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_41db42b324b84b29).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5457)
+- [`document\binary\mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5457):**
+  **Форма вызова [`mpack_write_timestamp_struct`](../../docs/core_catalog/bindings/document.lm2#L5412):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
@@ -1671,19 +1671,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:5450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5450)
+  **Реализация в заголовке:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
 
-  Источник: [mpack-writer.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:5450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5450) · [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:5450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5450)
+  Источник: [mpack-writer.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405) · [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:5405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c315c6bcdba2c294).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5163)
+- [`document\binary\mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна. UTF-8. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5163):**
+  **Форма вызова [`mpack_write_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L5118):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
@@ -1702,17 +1702,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1349)
 
-  Источник: [mpack-writer.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-901) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141) · [mpack-writer.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-913) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141)
+  Источник: [mpack-writer.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-901) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-913) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4dad4c2af4a596f6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5171)
+- [`document\binary\mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126)
 
   Записывает string с нулевым завершением, гарантируя, что она действительна UTF-8, или записывает ноль, если данный pointer cstr равен NULL. (Нулевой терминатор не записывается.)
 
-  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5171):**
+  **Форма вызова [`mpack_write_utf8_cstr_or_nil`](../../docs/core_catalog/bindings/document.lm2#L5126):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
@@ -1731,17 +1731,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1359)
 
-  Источник: [mpack-writer.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-915) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141) · [mpack-writer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-928) · [Адаптер LMX: document.lm2:5141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5141)
+  Источник: [mpack-writer.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-915) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096) · [mpack-writer.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-928) · [Адаптер LMX: document.lm2:5096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5096)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f3f8c85f230e598b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L7014)
+- [`document\binary\mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693)
 
   Возвращает пользовательский context для callback записи.
 
-  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L7014):**
+  **Форма вызова [`mpack_writer_context`](../../docs/core_catalog/bindings/document.lm2#L6693):**
 
   ```lm2
   document\binary\mpack\mpack_writer_context(input_writer)
@@ -1755,19 +1755,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7008)
+  **Реализация в заголовке:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
 
-  Источник: [mpack-writer.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7008) · [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:7008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7008)
+  Источник: [mpack-writer.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-394) · [Адаптер LMX: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687) · [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:6687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_ab9d21f22d7f79c3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6998)
+- [`document\binary\mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677)
 
   Очищает модуль записи MPack, очищая и закрывая базовый stream, если таковой имеется. Возвращает окончательное состояние ошибки средства записи.
 
-  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6998):**
+  **Форма вызова [`mpack_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L6677):**
 
   ```lm2
   document\binary\mpack\mpack_writer_destroy(input_writer)
@@ -1792,17 +1792,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-531)
 
-  Источник: [mpack-writer.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:6991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6991) · [mpack-writer.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-356) · [Адаптер LMX: document.lm2:6991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6991)
+  Источник: [mpack-writer.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-330) · [Адаптер LMX: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670) · [mpack-writer.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-356) · [Адаптер LMX: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_1feed7fdf766ac83).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5572)
+- [`document\binary\mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527)
 
   Устанавливает пользовательский pointer для передачи в callback средства записи, такие как сброс или удаление.
 
-  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5572):**
+  **Форма вызова [`mpack_writer_set_context`](../../docs/core_catalog/bindings/document.lm2#L5527):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_context(input_writer input_context)
@@ -1815,17 +1815,17 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5565)
+  **Реализация в заголовке:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
 
-  Источник: [mpack-writer.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-381) · [Адаптер LMX: document.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5565) · [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5565)
+  Источник: [mpack-writer.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-381) · [Адаптер LMX: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520) · [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:5520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8bf1978dceba90f3).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5627)
+- [`document\binary\mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582)
 
-  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5627):**
+  **Форма вызова [`mpack_writer_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L5582):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
@@ -1833,19 +1833,19 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-60)
 
-  **Реализация в заголовке:** [mpack-writer.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:5621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5621)
+  **Реализация в заголовке:** [mpack-writer.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:5576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
 
-  Источник: [mpack-writer.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:5621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5621)
+  Источник: [mpack-writer.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:5576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_93abca2121690913).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8334)
+- [`document\binary\pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212)
 
   Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
-  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8334):**
+  **Форма вызова [`pb_encode_string`](../../docs/core_catalog/bindings/document.lm2#L8212):**
 
   ```lm2
   document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
@@ -1853,17 +1853,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-725)
 
-  Источник: [pb_encode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8323) · [pb_encode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8323)
+  Источник: [pb_encode.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:8201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201) · [pb_encode.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_485f0b4ddeac7324).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:166 (nanopb: pb_encode_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8323)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:166 (nanopb: pb_encode_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:8201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8201)
 
-- [`document\binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8302)
+- [`document\binary\pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180)
 
   Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
-  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8302):**
+  **Форма вызова [`pb_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L8180):**
 
   ```lm2
   document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_number)
@@ -1871,11 +1871,11 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-684)
 
-  Источник: [pb_encode.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [Адаптер LMX: document.lm2:8290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8290) · [pb_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8290)
+  Источник: [pb_encode.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-145) · [Адаптер LMX: document.lm2:8168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168) · [pb_encode.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_a54e4a7cd9436da1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:147 (nanopb: pb_encode_tag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8290)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:147 (nanopb: pb_encode_tag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:8168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8168)
 
   <a id="scenario-more_data_nanopb_varint"></a>
   **Записать поле Protocol Buffers вручную**
@@ -1890,13 +1890,13 @@ WriteCounter:
   NanopbVarint:
       return: int
       run:
-          [16]uint8_t: bytes
-          document\binary\nanopb\pb_ostream_t: output := document\binary\pb_ostream_from_buffer(@bytes[0], 16)
-          document\binary\nanopb\pb_istream_t: input
-          document\binary\nanopb\pb_wire_type_t: wire
-          uint32_t: field
-          uint64_t: value
-          native_bool: eof
+          bytes :[16]uint8_t
+          output :document\binary\nanopb\pb_ostream_t document\binary\pb_ostream_from_buffer(@bytes[0], 16)
+          input :document\binary\nanopb\pb_istream_t
+          wire :document\binary\nanopb\pb_wire_type_t
+          field :uint32_t
+          value :uint64_t
+          eof :native_bool
           Standard\assert(document\binary\pb_encode_tag(@output, NanopbNative\PB_WT_VARINT(), 1))
           Standard\assert(document\binary\pb_encode_varint(@output, 150))
           Standard\assert(output\bytes_written = 3 && bytes[0] = 8 && bytes[1] = 150 && bytes[2] = 1)
@@ -1913,11 +1913,11 @@ WriteCounter:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_nanopb_varint.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8349)
+- [`document\binary\pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227)
 
   Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
-  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8349):**
+  **Форма вызова [`pb_encode_tag_for_field`](../../docs/core_catalog/bindings/document.lm2#L8227):**
 
   ```lm2
   document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
@@ -1925,17 +1925,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-690)
 
-  Источник: [pb_encode.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:8339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8339) · [pb_encode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8339)
+  Источник: [pb_encode.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:8217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217) · [pb_encode.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_cc645e2bce8325eb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:143 (nanopb: pb_encode_tag_for_field)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8339)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:143 (nanopb: pb_encode_tag_for_field)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:8217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8217)
 
-- [`document\binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7962)
+- [`document\binary\pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840)
 
   Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
 
-  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7962):**
+  **Форма вызова [`pb_ostream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7840):**
 
   ```lm2
   document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
@@ -1951,11 +1951,11 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
-  Источник: [pb_encode.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:7953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7953) · [pb_encode.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7953)
+  Источник: [pb_encode.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:7831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831) · [pb_encode.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_8176051447849d37).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:114 (nanopb: pb_ostream_from_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7953)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:114 (nanopb: pb_ostream_from_buffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:7831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7831)
 
 ### Состояние, буферы и завершение
 
@@ -1967,9 +1967,9 @@ WriteCounter:
 | `type` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `src_struct`, `fields`, `buffer`, `flush`, `teardown`, `error_fn`, `close_when_done` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2133)
+- [`document\binary\cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068)
 
-  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2133):**
+  **Форма вызова [`cmp_write_fixmap`](../../docs/core_catalog/bindings/document.lm2#L2068):**
 
   ```lm2
   document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
@@ -1977,15 +1977,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1301)
 
-  Источник: [cmp.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  Источник: [cmp.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_36a44cbd4e0e9502).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:442 (cmp: cmp_write_fixmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [Адаптер LMX: document.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2110)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:442 (cmp: cmp_write_fixmap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-442) · [Адаптер LMX: document.lm2:2045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2045)
 
-- [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L947)
+- [`document\binary\cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882)
 
-  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L947):**
+  **Форма вызова [`cmp_write_nfix`](../../docs/core_catalog/bindings/document.lm2#L882):**
 
   ```lm2
   document\binary\cmp\cmp_write_nfix(input_ctx input_c)
@@ -1993,17 +1993,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-822)
 
-  Источник: [cmp.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  Источник: [cmp.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d96adb997b6fc456).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:403 (cmp: cmp_write_nfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:403 (cmp: cmp_write_nfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
-- [`document\binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1304)
+- [`document\binary\cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239)
 
   Записывает object в бэкэнд
 
-  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1304):**
+  **Форма вызова [`cmp_write_object`](../../docs/core_catalog/bindings/document.lm2#L1239):**
 
   ```lm2
   document\binary\cmp\cmp_write_object(input_ctx input_obj)
@@ -2011,17 +2011,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1577)
 
-  Источник: [cmp.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-236) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295) · [cmp.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295)
+  Источник: [cmp.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-236) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230) · [cmp.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_d9ddecef8467c90d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:237 (cmp: cmp_write_object)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:237 (cmp: cmp_write_object)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
 
-- [`document\binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1313)
+- [`document\binary\cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248)
 
   Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
-  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1313):**
+  **Форма вызова [`cmp_write_object_v4`](../../docs/core_catalog/bindings/document.lm2#L1248):**
 
   ```lm2
   document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
@@ -2029,15 +2029,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1671)
 
-  Источник: [cmp.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295) · [cmp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295)
+  Источник: [cmp.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230) · [cmp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_48b11c380099c404).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:244 (cmp: cmp_write_object_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:1295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1295)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:244 (cmp: cmp_write_object_v4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-1230)
 
-- [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2092)
+- [`document\binary\cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027)
 
-  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2092):**
+  **Форма вызова [`cmp_write_pfix`](../../docs/core_catalog/bindings/document.lm2#L2027):**
 
   ```lm2
   document\binary\cmp\cmp_write_pfix(input_ctx input_c)
@@ -2045,15 +2045,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-814)
 
-  Источник: [cmp.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  Источник: [cmp.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_eedd40dad7a83583).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:402 (cmp: cmp_write_pfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:402 (cmp: cmp_write_pfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-402) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
-- [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L961)
+- [`document\binary\cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896)
 
-  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L961):**
+  **Форма вызова [`cmp_write_sfix`](../../docs/core_catalog/bindings/document.lm2#L896):**
 
   ```lm2
   document\binary\cmp\cmp_write_sfix(input_ctx input_c)
@@ -2061,17 +2061,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-830)
 
-  Источник: [cmp.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  Источник: [cmp.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_c8ff0112bfdd724f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:405 (cmp: cmp_write_sfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-939)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:405 (cmp: cmp_write_sfix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-405) · [Адаптер LMX: document.lm2:874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-874)
 
-- [`document\binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2413)
+- [`document\binary\cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348)
 
   Пишет правду на серверную часть
 
-  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2413):**
+  **Форма вызова [`cmp_write_true`](../../docs/core_catalog/bindings/document.lm2#L2348):**
 
   ```lm2
   document\binary\cmp\cmp_write_true(input_ctx)
@@ -2079,15 +2079,15 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-998)
 
-  Источник: [cmp.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378) · [cmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378)
+  Источник: [cmp.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313) · [cmp.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_b8a09e70b3398efd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:168 (cmp: cmp_write_true)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:2378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2378)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:168 (cmp: cmp_write_true)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2313)
 
-- [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2106)
+- [`document\binary\cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041)
 
-  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2106):**
+  **Форма вызова [`cmp_write_ufix`](../../docs/core_catalog/bindings/document.lm2#L2041):**
 
   ```lm2
   document\binary\cmp\cmp_write_ufix(input_ctx input_c)
@@ -2095,17 +2095,17 @@ WriteCounter:
 
   **Реализация C:** [cmp.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-889)
 
-  Источник: [cmp.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  Источник: [cmp.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_cmp.ru.md#method-capi_2ac5310d4e9e3df0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:411 (cmp: cmp_write_ufix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2084)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: cmp.h:411 (cmp: cmp_write_ufix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:2019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2019)
 
-- [`document\binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L7116)
+- [`document\binary\mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795)
 
   Начинает создавать array.
 
-  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L7116):**
+  **Форма вызова [`mpack_build_array`](../../docs/core_catalog/bindings/document.lm2#L6795):**
 
   ```lm2
   document\binary\mpack\mpack_build_array(input_writer)
@@ -2128,17 +2128,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1815)
 
-  Источник: [mpack-writer.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-763) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111) · [mpack-writer.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-781) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111)
+  Источник: [mpack-writer.h:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-763) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-781) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7f5fd06cbe309516).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L7122)
+- [`document\binary\mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801)
 
   Начинает строить карту.
 
-  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L7122):**
+  **Форма вызова [`mpack_build_map`](../../docs/core_catalog/bindings/document.lm2#L6801):**
 
   ```lm2
   document\binary\mpack\mpack_build_map(input_writer)
@@ -2169,49 +2169,49 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1811)
 
-  Источник: [mpack-writer.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-783) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111) · [mpack-writer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-821) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111)
+  Источник: [mpack-writer.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-783) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-821) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_67770a2733cdbc24).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L7047)
+- [`document\binary\mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726)
 
-  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L7047):**
+  **Форма вызова [`mpack_builder_compound_pop`](../../docs/core_catalog/bindings/document.lm2#L6726):**
 
   ```lm2
   document\binary\mpack\mpack_builder_compound_pop(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-719) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_bdc3b3e486d7cbc8).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L7052)
+- [`document\binary\mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731)
 
-  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L7052):**
+  **Форма вызова [`mpack_builder_compound_push`](../../docs/core_catalog/bindings/document.lm2#L6731):**
 
   ```lm2
   document\binary\mpack\mpack_builder_compound_push(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  **Реализация в заголовке:** [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
-  Источник: [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_733a67333bb950fd).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L7128)
+- [`document\binary\mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807)
 
   Завершает строящийся array.
 
-  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L7128):**
+  **Форма вызова [`mpack_complete_array`](../../docs/core_catalog/bindings/document.lm2#L6807):**
 
   ```lm2
   document\binary\mpack\mpack_complete_array(input_writer)
@@ -2226,17 +2226,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1823)
 
-  Источник: [mpack-writer.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-823) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111) · [mpack-writer.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-828) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111)
+  Источник: [mpack-writer.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-823) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-828) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2f54a3195e816cc1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L7134)
+- [`document\binary\mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813)
 
   Завершает построение карты.
 
-  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L7134):**
+  **Форма вызова [`mpack_complete_map`](../../docs/core_catalog/bindings/document.lm2#L6813):**
 
   ```lm2
   document\binary\mpack\mpack_complete_map(input_writer)
@@ -2251,17 +2251,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1819)
 
-  Источник: [mpack-writer.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-830) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111) · [mpack-writer.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-835) · [Адаптер LMX: document.lm2:7111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7111)
+  Источник: [mpack-writer.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-830) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790) · [mpack-writer.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-835) · [Адаптер LMX: document.lm2:6790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2e869dc675c38adb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Ассоциативный массив](https://ru.wikipedia.org/wiki/%D0%90%D1%81%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B9_%D0%BC%D0%B0%D1%81%D1%81%D0%B8%D0%B2) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5469)
+- [`document\binary\mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424)
 
   Завершает запись данного составного type.
 
-  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5469):**
+  **Форма вызова [`mpack_finish_type`](../../docs/core_catalog/bindings/document.lm2#L5424):**
 
   ```lm2
   document\binary\mpack\mpack_finish_type(input_writer input_type)
@@ -2276,83 +2276,83 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  **Реализация в заголовке:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
-  Источник: [mpack-writer.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1073) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462) · [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  Источник: [mpack-writer.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1073) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417) · [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_614d576dd6da1bd1).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3606)
+- [`document\binary\mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561)
 
-  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3606):**
+  **Форма вызова [`mpack_store_i16`](../../docs/core_catalog/bindings/document.lm2#L3561):**
 
   ```lm2
   document\binary\mpack\mpack_store_i16(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3600)
+  **Реализация в заголовке:** [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
 
-  Источник: [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3600)
+  Источник: [mpack-common.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_75dca7baaf3576b1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:943 (mpack: mpack_store_i16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3600)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:943 (mpack: mpack_store_i16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:3555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3555)
 
-- [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3617)
+- [`document\binary\mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572)
 
-  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3617):**
+  **Форма вызова [`mpack_store_i32`](../../docs/core_catalog/bindings/document.lm2#L3572):**
 
   ```lm2
   document\binary\mpack\mpack_store_i32(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3611)
+  **Реализация в заголовке:** [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
 
-  Источник: [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3611)
+  Источник: [mpack-common.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e721a25d72d990e1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:944 (mpack: mpack_store_i32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3611)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:944 (mpack: mpack_store_i32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:3566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3566)
 
-- [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3628)
+- [`document\binary\mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583)
 
-  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3628):**
+  **Форма вызова [`mpack_store_i64`](../../docs/core_catalog/bindings/document.lm2#L3583):**
 
   ```lm2
   document\binary\mpack\mpack_store_i64(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3622)
+  **Реализация в заголовке:** [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
 
-  Источник: [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3622)
+  Источник: [mpack-common.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f13c67308d97362f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:945 (mpack: mpack_store_i64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3622)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:945 (mpack: mpack_store_i64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-945) · [Адаптер LMX: document.lm2:3577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3577)
 
-- [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3639)
+- [`document\binary\mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594)
 
-  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3639):**
+  **Форма вызова [`mpack_store_i8`](../../docs/core_catalog/bindings/document.lm2#L3594):**
 
   ```lm2
   document\binary\mpack\mpack_store_i8(input_p input_val)
   ```
 
-  **Реализация в заголовке:** [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3633)
+  **Реализация в заголовке:** [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
 
-  Источник: [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3633)
+  Источник: [mpack-common.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2596d32edeebfe11).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:942 (mpack: mpack_store_i8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3633)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: mpack-common.h:942 (mpack: mpack_store_i8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-942) · [Адаптер LMX: document.lm2:3588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-3588)
 
-- [`document\binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5371)
+- [`document\binary\mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326)
 
   Универсальные средства записи C++ для примитивных значений
 
-  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5371):**
+  **Форма вызова [`mpack_write`](../../docs/core_catalog/bindings/document.lm2#L5326):**
 
   ```lm2
   document\binary\mpack\mpack_write(input_writer input_value)
@@ -2361,33 +2361,33 @@ WriteCounter:
   <details>
   <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
-  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
+  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
+  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
 
   </details>
 
-  Источник: [mpack-writer.h:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1176) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363) · [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:5363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5363)
+  Источник: [mpack-writer.h:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1176) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318) · [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:5318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f0839668df1a57fa).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L7088)
+- [`document\binary\mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767)
 
   Записывает boolean значение со значением false.
 
-  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L7088):**
+  **Форма вызова [`mpack_write_false`](../../docs/core_catalog/bindings/document.lm2#L6767):**
 
   ```lm2
   document\binary\mpack\mpack_write_false(input_writer)
@@ -2395,17 +2395,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-656)
 
-  Источник: [mpack-writer.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-624) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-625) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-624) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-625) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f67947729fefdee6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5302)
+- [`document\binary\mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257)
 
   Записывает 16-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5302):**
+  **Форма вызова [`mpack_write_i16`](../../docs/core_catalog/bindings/document.lm2#L5257):**
 
   ```lm2
   document\binary\mpack\mpack_write_i16(input_writer input_value)
@@ -2413,17 +2413,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-986)
 
-  Источник: [mpack-writer.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-562) · [Адаптер LMX: document.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5295) · [mpack-writer.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-563) · [Адаптер LMX: document.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5295)
+  Источник: [mpack-writer.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-562) · [Адаптер LMX: document.lm2:5250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5250) · [mpack-writer.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-563) · [Адаптер LMX: document.lm2:5250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e47410e655b94d05).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5314)
+- [`document\binary\mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269)
 
   Записывает 32-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5314):**
+  **Форма вызова [`mpack_write_i32`](../../docs/core_catalog/bindings/document.lm2#L5269):**
 
   ```lm2
   document\binary\mpack\mpack_write_i32(input_writer input_value)
@@ -2431,17 +2431,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1008)
 
-  Источник: [mpack-writer.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-565) · [Адаптер LMX: document.lm2:5307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5307) · [mpack-writer.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-566) · [Адаптер LMX: document.lm2:5307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5307)
+  Источник: [mpack-writer.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-565) · [Адаптер LMX: document.lm2:5262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5262) · [mpack-writer.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-566) · [Адаптер LMX: document.lm2:5262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c1eafd5678fd8bab).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5337)
+- [`document\binary\mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292)
 
   Записывает 64-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5337):**
+  **Форма вызова [`mpack_write_i64`](../../docs/core_catalog/bindings/document.lm2#L5292):**
 
   ```lm2
   document\binary\mpack\mpack_write_i64(input_writer input_value)
@@ -2449,17 +2449,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1034)
 
-  Источник: [mpack-writer.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-568) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330) · [mpack-writer.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-569) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330)
+  Источник: [mpack-writer.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-568) · [Адаптер LMX: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285) · [mpack-writer.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-569) · [Адаптер LMX: document.lm2:5285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_a9a9b202f7e51c5b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5382)
+- [`document\binary\mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337)
 
   Записывает 8-битное integer в наиболее эффективной доступной упаковке.
 
-  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5382):**
+  **Форма вызова [`mpack_write_i8`](../../docs/core_catalog/bindings/document.lm2#L5337):**
 
   ```lm2
   document\binary\mpack\mpack_write_i8(input_writer input_value)
@@ -2467,17 +2467,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-972)
 
-  Источник: [mpack-writer.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-559) · [Адаптер LMX: document.lm2:5375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5375) · [mpack-writer.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-560) · [Адаптер LMX: document.lm2:5375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5375)
+  Источник: [mpack-writer.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-559) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330) · [mpack-writer.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-560) · [Адаптер LMX: document.lm2:5330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5330)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_0fce32f512f6b486).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5203)
+- [`document\binary\mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158)
 
   Универсальная запись C++ для пар ключ-значение
 
-  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5203):**
+  **Форма вызова [`mpack_write_kv`](../../docs/core_catalog/bindings/document.lm2#L5158):**
 
   ```lm2
   document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
@@ -2486,33 +2486,33 @@ WriteCounter:
   <details>
   <summary>Реализация в заголовке — варианты исходников (13)</summary>
 
-  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
-  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
+  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
+  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
 
   </details>
 
-  Источник: [mpack-writer.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1237) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194) · [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:5194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5194)
+  Источник: [mpack-writer.h:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1237) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149) · [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:5149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_b53f1222a57a609b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5358)
+- [`document\binary\mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313)
 
   Записывает timestamp.
 
-  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5358):**
+  **Форма вызова [`mpack_write_timestamp`](../../docs/core_catalog/bindings/document.lm2#L5313):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
@@ -2527,17 +2527,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1096)
 
-  Источник: [mpack-writer.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:5349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5349) · [mpack-writer.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-643) · [Адаптер LMX: document.lm2:5349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5349)
+  Источник: [mpack-writer.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:5304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5304) · [mpack-writer.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-643) · [Адаптер LMX: document.lm2:5304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_7b216b4948881c38).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5326)
+- [`document\binary\mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281)
 
   Записывает метку времени с заданным количеством секунд (и нулевыми наносекундами).
 
-  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5326):**
+  **Форма вызова [`mpack_write_timestamp_seconds`](../../docs/core_catalog/bindings/document.lm2#L5281):**
 
   ```lm2
   document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
@@ -2550,19 +2550,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5319)
+  **Реализация в заголовке:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
 
-  Источник: [mpack-writer.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-645) · [Адаптер LMX: document.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5319) · [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5319)
+  Источник: [mpack-writer.h:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-645) · [Адаптер LMX: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274) · [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:5274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9365c7522e4c4420).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L7100)
+- [`document\binary\mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779)
 
   Записывает boolean значение со значением true.
 
-  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L7100):**
+  **Форма вызова [`mpack_write_true`](../../docs/core_catalog/bindings/document.lm2#L6779):**
 
   ```lm2
   document\binary\mpack\mpack_write_true(input_writer)
@@ -2570,17 +2570,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-652)
 
-  Источник: [mpack-writer.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-621) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-622) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-621) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-622) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_02f008906efffc20).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5266)
+- [`document\binary\mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221)
 
   Записывает string, проверяя ее корректность UTF-8..
 
-  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5266):**
+  **Форма вызова [`mpack_write_utf8`](../../docs/core_catalog/bindings/document.lm2#L5221):**
 
   ```lm2
   document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
@@ -2599,35 +2599,35 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1340)
 
-  Источник: [mpack-writer.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-861) · [Адаптер LMX: document.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5249) · [mpack-writer.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-872) · [Адаптер LMX: document.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5249)
+  Источник: [mpack-writer.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-861) · [Адаптер LMX: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204) · [mpack-writer.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-872) · [Адаптер LMX: document.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6ae4f0263848e039).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L7025)
+- [`document\binary\mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704)
 
   Возвращает объем оставшегося места в buffer. Это значение может быть сброшено после записи, если byte сбрасываются в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L7025):**
+  **Форма вызова [`mpack_writer_buffer_left`](../../docs/core_catalog/bindings/document.lm2#L6704):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_left(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  **Реализация в заголовке:** [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
-  Источник: [mpack-writer.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018) · [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  Источник: [mpack-writer.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_2b8976a67a745d6f).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L7032)
+- [`document\binary\mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711)
 
   Возвращает (текущий) размер buffer. Это может измениться после записи, если callback сброса изменит buffer.
 
-  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L7032):**
+  **Форма вызова [`mpack_writer_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L6711):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_size(input_writer)
@@ -2639,43 +2639,43 @@ WriteCounter:
   Сверим ответ `mpack_writer_buffer_size` с контрольным значением `expected` того же типа.
 
   ```lm2
-  size_t: observed := document\binary\mpack\mpack_writer_buffer_size(writer)
-  int: matches := observed = expected
+  observed :size_t document\binary\mpack\mpack_writer_buffer_size(writer)
+  matches :int (observed = expected)
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  **Реализация в заголовке:** [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  **Реализация в заголовке:** [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
-  Источник: [mpack-writer.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018) · [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  Источник: [mpack-writer.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_c65c200fe1e86757).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L7039)
+- [`document\binary\mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718)
 
   Возвращает количество byte, хранящихся в данный момент в buffer. Это может быть меньше общего количества записанных byte, если byte были сброшены в базовый stream.
 
-  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L7039):**
+  **Форма вызова [`mpack_writer_buffer_used`](../../docs/core_catalog/bindings/document.lm2#L6718):**
 
   ```lm2
   document\binary\mpack\mpack_writer_buffer_used(input_writer)
   ```
 
-  **Реализация в заголовке:** [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  **Реализация в заголовке:** [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
-  Источник: [mpack-writer.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018) · [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [Адаптер LMX: document.lm2:7018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7018)
+  Источник: [mpack-writer.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697) · [mpack-writer.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-484) · [Адаптер LMX: document.lm2:6697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6697)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4bdcb9ebc7c45162).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L7004)
+- [`document\binary\mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683)
 
   Запрашивает состояние ошибки средства записи MPack.
 
-  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L7004):**
+  **Форма вызова [`mpack_writer_error`](../../docs/core_catalog/bindings/document.lm2#L6683):**
 
   ```lm2
   document\binary\mpack\mpack_writer_error(input_writer)
@@ -2688,19 +2688,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6991)
+  **Реализация в заголовке:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
 
-  Источник: [mpack-writer.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-522) · [Адаптер LMX: document.lm2:6991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6991) · [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6991)
+  Источник: [mpack-writer.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-522) · [Адаптер LMX: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670) · [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:6670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_031ac310a99cd714).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5425)
+- [`document\binary\mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380)
 
   Помещает средство записи в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
-  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5425):**
+  **Форма вызова [`mpack_writer_flag_error`](../../docs/core_catalog/bindings/document.lm2#L5380):**
 
   ```lm2
   document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
@@ -2720,17 +2720,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-363)
 
-  Источник: [mpack-writer.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-504) · [Адаптер LMX: document.lm2:5418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5418) · [mpack-writer.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:5418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5418)
+  Источник: [mpack-writer.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-504) · [Адаптер LMX: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373) · [mpack-writer.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4faaa64440a4d631).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L7106)
+- [`document\binary\mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785)
 
   Сбрасывает любые буферизованные данные в базовый stream.
 
-  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L7106):**
+  **Форма вызова [`mpack_writer_flush_message`](../../docs/core_catalog/bindings/document.lm2#L6785):**
 
   ```lm2
   document\binary\mpack\mpack_writer_flush_message(input_writer)
@@ -2751,17 +2751,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-382)
 
-  Источник: [mpack-writer.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-459) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043) · [mpack-writer.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-477) · [Адаптер LMX: document.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-7043)
+  Источник: [mpack-writer.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-459) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722) · [mpack-writer.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-477) · [Адаптер LMX: document.lm2:6722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6722)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_4028be0111232b5d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5602)
+- [`document\binary\mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557)
 
   Инициализирует модуль записи MPack с заданным buffer. Средство записи не принимает на себя владение buffer.
 
-  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5602):**
+  **Форма вызова [`mpack_writer_init`](../../docs/core_catalog/bindings/document.lm2#L5557):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
@@ -2776,17 +2776,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-124)
 
-  Источник: [mpack-writer.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-231) · [Адаптер LMX: document.lm2:5593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5593) · [mpack-writer.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:5593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5593)
+  Источник: [mpack-writer.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-231) · [Адаптер LMX: document.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5548) · [mpack-writer.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:5548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_07873768560b69d6).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5433)
+- [`document\binary\mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388)
 
   Инициализирует модуль записи MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для mpack_writer_init(), которая может привести к сбою при настройке.
 
-  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5433):**
+  **Форма вызова [`mpack_writer_init_error`](../../docs/core_catalog/bindings/document.lm2#L5388):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_error(input_writer input_error)
@@ -2794,17 +2794,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-139)
 
-  Источник: [mpack-writer.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:5418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5418) · [mpack-writer.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:5418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5418)
+  Источник: [mpack-writer.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373) · [mpack-writer.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-271) · [Адаптер LMX: document.lm2:5373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_673b615344c00b20).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5182)
+- [`document\binary\mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137)
 
   Устарело.
 
-  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5182):**
+  **Форма вызова [`mpack_writer_init_file`](../../docs/core_catalog/bindings/document.lm2#L5137):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
@@ -2817,19 +2817,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175)
+  **Реализация в заголовке:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
 
-  Источник: [mpack-writer.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175) · [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175)
+  Источник: [mpack-writer.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-282) · [Адаптер LMX: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130) · [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_cbff09b5417446b4).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5189)
+- [`document\binary\mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144)
 
   Инициализирует модуль записи MPack, который записывает в файл.
 
-  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5189):**
+  **Форма вызова [`mpack_writer_init_filename`](../../docs/core_catalog/bindings/document.lm2#L5144):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
@@ -2844,17 +2844,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-350)
 
-  Источник: [mpack-writer.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175) · [mpack-writer.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:5175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5175)
+  Источник: [mpack-writer.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-274) · [Адаптер LMX: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130) · [mpack-writer.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:5130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5130)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_13c0e4297473490b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5616)
+- [`document\binary\mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571)
 
   Инициализирует модуль записи MPack, используя расширяемый buffer.
 
-  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5616):**
+  **Форма вызова [`mpack_writer_init_growable`](../../docs/core_catalog/bindings/document.lm2#L5571):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
@@ -2873,17 +2873,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-276)
 
-  Источник: [mpack-writer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-247) · [Адаптер LMX: document.lm2:5607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5607) · [mpack-writer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:5607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5607)
+  Источник: [mpack-writer.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-247) · [Адаптер LMX: document.lm2:5562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5562) · [mpack-writer.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-264) · [Адаптер LMX: document.lm2:5562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_076a676cd78471eb).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5588)
+- [`document\binary\mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543)
 
   Инициализирует модуль записи MPack, который записывает в libc FILE. Это можно использовать для записи в стандартный вывод или стандартный поток ошибок или в файл, открытый отдельно.
 
-  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5588):**
+  **Форма вызова [`mpack_writer_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5543):**
 
   ```lm2
   document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
@@ -2900,17 +2900,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-329)
 
-  Источник: [mpack-writer.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-291) · [Адаптер LMX: document.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5577) · [mpack-writer.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5577)
+  Источник: [mpack-writer.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-291) · [Адаптер LMX: document.lm2:5532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5532) · [mpack-writer.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:5532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_6c37617af322963d).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5524)
+- [`document\binary\mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479)
 
   Устанавливает function ошибки, которая будет вызываться, когда на записывающем устройстве отмечена ошибка.
 
-  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5524):**
+  **Форма вызова [`mpack_writer_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5479):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
@@ -2927,19 +2927,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:5517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5517)
+  **Реализация в заголовке:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
 
-  Источник: [mpack-writer.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-420) · [Адаптер LMX: document.lm2:5517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5517) · [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:5517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5517)
+  Источник: [mpack-writer.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-420) · [Адаптер LMX: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472) · [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_fbe555075402e1db).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5536)
+- [`document\binary\mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491)
 
   Устанавливает function сброса для записи данных, когда buffer заполнен.
 
-  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5536):**
+  **Форма вызова [`mpack_writer_set_flush`](../../docs/core_catalog/bindings/document.lm2#L5491):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
@@ -2958,17 +2958,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-147)
 
-  Источник: [mpack-writer.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-404) · [Адаптер LMX: document.lm2:5529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5529) · [mpack-writer.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:5529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5529)
+  Источник: [mpack-writer.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-404) · [Адаптер LMX: document.lm2:5484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5484) · [mpack-writer.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:5484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_97db13325372ab5e).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5548)
+- [`document\binary\mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении средства записи.
 
-  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5548):**
+  **Форма вызова [`mpack_writer_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5503):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
@@ -2981,19 +2981,19 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:5541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5541)
+  **Реализация в заголовке:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
 
-  Источник: [mpack-writer.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-437) · [Адаптер LMX: document.lm2:5541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5541) · [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:5541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5541)
+  Источник: [mpack-writer.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-437) · [Адаптер LMX: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496) · [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:5496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_165b885842a63868).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5512)
+- [`document\binary\mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467)
 
   Устанавливает версию спецификации MessagePack, которая будет создана.
 
-  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5512):**
+  **Форма вызова [`mpack_writer_set_version`](../../docs/core_catalog/bindings/document.lm2#L5467):**
 
   ```lm2
   document\binary\mpack\mpack_writer_set_version(input_writer input_version)
@@ -3008,17 +3008,17 @@ WriteCounter:
 
   </details>
 
-  **Реализация в заголовке:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:5505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5505)
+  **Реализация в заголовке:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
 
-  Источник: [mpack-writer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:5505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5505) · [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:5505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5505)
+  Источник: [mpack-writer.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-368) · [Адаптер LMX: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460) · [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376) · [Адаптер LMX: document.lm2:5460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_e4fb99da4091d31b).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5475)
+- [`document\binary\mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430)
 
-  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5475):**
+  **Форма вызова [`mpack_writer_track_pop`](../../docs/core_catalog/bindings/document.lm2#L5430):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
@@ -3026,17 +3026,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-50)
 
-  **Реализация в заголовке:** [mpack-writer.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  **Реализация в заголовке:** [mpack-writer.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-210) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
-  Источник: [mpack-writer.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  Источник: [mpack-writer.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_317809427e13ad07).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5481)
+- [`document\binary\mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436)
 
-  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5481):**
+  **Форма вызова [`mpack_writer_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L5436):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
@@ -3044,17 +3044,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-55)
 
-  **Реализация в заголовке:** [mpack-writer.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  **Реализация в заголовке:** [mpack-writer.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
-  Источник: [mpack-writer.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  Источник: [mpack-writer.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_f66dcbc1716a3c2c).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5500)
+- [`document\binary\mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455)
 
-  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5500):**
+  **Форма вызова [`mpack_writer_track_push`](../../docs/core_catalog/bindings/document.lm2#L5455):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
@@ -3062,17 +3062,17 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-40)
 
-  **Реализация в заголовке:** [mpack-writer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5492)
+  **Реализация в заголовке:** [mpack-writer.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:5447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
 
-  Источник: [mpack-writer.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5492)
+  Источник: [mpack-writer.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:5447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_8b2b1b22443529e5).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5487)
+- [`document\binary\mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442)
 
-  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5487):**
+  **Форма вызова [`mpack_writer_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L5442):**
 
   ```lm2
   document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
@@ -3080,19 +3080,19 @@ WriteCounter:
 
   **Реализация C:** [mpack-writer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-45)
 
-  **Реализация в заголовке:** [mpack-writer.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  **Реализация в заголовке:** [mpack-writer.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-206) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
-  Источник: [mpack-writer.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:5462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5462)
+  Источник: [mpack-writer.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-196) · [Адаптер LMX: document.lm2:5417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-5417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_mpack.ru.md#method-capi_9b4691253f72c131).
 
   **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MessagePack (англ.)](https://en.wikipedia.org/wiki/MessagePack) · [Википедия: Сериализация](https://ru.wikipedia.org/wiki/%D0%A1%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Репозиторий: mpack](https://github.com/ludocode/mpack)
 
-- [`document\binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8369)
+- [`document\binary\pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247)
 
   Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
 
-  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8369):**
+  **Форма вызова [`pb_encode`](../../docs/core_catalog/bindings/document.lm2#L8247):**
 
   ```lm2
   document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
@@ -3118,17 +3118,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
-  Источник: [pb_encode.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [Адаптер LMX: document.lm2:8354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8354)
+  Источник: [pb_encode.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-517) · [pb_encode.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-63) · [Адаптер LMX: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_33f10b4ea11fed0d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:77 (nanopb: pb_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:8354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8354)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:77 (nanopb: pb_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
 
-- [`document\binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8402)
+- [`document\binary\pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280)
 
   Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
 
-  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8402):**
+  **Форма вызова [`pb_encode_ex`](../../docs/core_catalog/bindings/document.lm2#L8280):**
 
   ```lm2
   document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
@@ -3147,17 +3147,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 
-  Источник: [pb_encode.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:8387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8387) · [pb_encode.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8387)
+  Источник: [pb_encode.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:8265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265) · [pb_encode.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_fd5681b3d8d2645f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:93 (nanopb: pb_encode_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8387)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:93 (nanopb: pb_encode_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:8265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8265)
 
-- [`document\binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8249)
+- [`document\binary\pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127)
 
   Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
-  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8249):**
+  **Форма вызова [`pb_encode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L8127):**
 
   ```lm2
   document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
@@ -3165,17 +3165,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-646)
 
-  Источник: [pb_encode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240) · [pb_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240)
+  Источник: [pb_encode.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-168) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_21725e27a32d82e2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:170 (nanopb: pb_encode_fixed32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:170 (nanopb: pb_encode_fixed32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-170) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
 
-- [`document\binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8257)
+- [`document\binary\pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135)
 
   Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
-  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8257):**
+  **Форма вызова [`pb_encode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L8135):**
 
   ```lm2
   document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
@@ -3183,17 +3183,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-663)
 
-  Источник: [pb_encode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240) · [pb_encode.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240)
+  Источник: [pb_encode.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-173) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118) · [pb_encode.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_88816a066ece8c87).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:175 (nanopb: pb_encode_fixed64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8240)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:175 (nanopb: pb_encode_fixed64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8118)
 
-- [`document\binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8382)
+- [`document\binary\pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260)
 
   Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
-  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8382):**
+  **Форма вызова [`pb_encode_submessage`](../../docs/core_catalog/bindings/document.lm2#L8260):**
 
   ```lm2
   document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_struct)
@@ -3201,17 +3201,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-733)
 
-  Источник: [pb_encode.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:8354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8354) · [pb_encode.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8354)
+  Источник: [pb_encode.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232) · [pb_encode.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_59ee3ef668f7aa1b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:189 (nanopb: pb_encode_submessage)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8354)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:189 (nanopb: pb_encode_submessage)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:8232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8232)
 
-- [`document\binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8433)
+- [`document\binary\pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311)
 
   Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
-  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8433):**
+  **Форма вызова [`pb_get_encoded_size`](../../docs/core_catalog/bindings/document.lm2#L8311):**
 
   ```lm2
   document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_struct)
@@ -3219,17 +3219,17 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-566)
 
-  Источник: [pb_encode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:8421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8421) · [pb_encode.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8421)
+  Источник: [pb_encode.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:8299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299) · [pb_encode.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_2c2de848b28f8979).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:101 (nanopb: pb_get_encoded_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8421)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:101 (nanopb: pb_get_encoded_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:8299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8299)
 
-- [`document\binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8319)
+- [`document\binary\pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197)
 
   function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
-  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8319):**
+  **Форма вызова [`pb_write`](../../docs/core_catalog/bindings/document.lm2#L8197):**
 
   ```lm2
   document\binary\nanopb\pb_write(input_stream input_buf input_count)
@@ -3237,10 +3237,10 @@ WriteCounter:
 
   **Реализация C:** [pb_encode.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-93)
 
-  Источник: [pb_encode.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:8307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8307) · [pb_encode.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8307)
+  Источник: [pb_encode.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:8185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185) · [pb_encode.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_nanopb.ru.md#method-capi_7cbc287123f968c0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:134 (nanopb: pb_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8307)
+  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Protocol Buffers](https://ru.wikipedia.org/wiki/Protocol_Buffers) · [Исходник C: pb_encode.h:134 (nanopb: pb_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:8185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-8185)
 
 [Все группы операторов](../operators.ru.md) · [Бинарные форматы данных](document-binary.ru.md)

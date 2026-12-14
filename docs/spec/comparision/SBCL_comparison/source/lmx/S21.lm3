@@ -1,5 +1,5 @@
 Checked:
-    int: value
+    value :int
     return: int
     checked:
         throws: InputFailure
@@ -8,20 +8,20 @@ Checked:
         return: value * 2
 
 ResultValue:
-    int: value
+    value :int
     return: int
     use:
         return: value
 
 FailureValue:
-    @: reason
+    reason :@
     return: int
     use:
         return: 99
 
 Example:
-    int: value
+    value :int
     return: int
     run:
-        throws: copy(@attempt\throws) copy(@foldResult\throws)
-        return: \(foldResult (attempt Checked\checked (value)) FailureValue\use ResultValue\use)
+        throws: copy(@(attempt\throws)) copy(@(foldResult\throws))
+        return: ((foldResult (attempt Checked\checked (value)) FailureValue\use ResultValue\use))@

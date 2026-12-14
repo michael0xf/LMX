@@ -9,11 +9,11 @@ LibBfNative:
             return: c.BF_RNDN
     ---
     RoundToNearestCallSignature :: RoundToNearestCall
-    @RoundToNearestCallSignature: roundToNearest := RoundToNearestCall\run
+    roundToNearest :@RoundToNearestCallSignature @(RoundToNearestCall\run)
     ReallocatorCall:
         return: number\real\libbf\bf_realloc_func_t
         run:
             return: c.more_science_real_allocator
     ---
     ReallocatorCallSignature :: ReallocatorCall
-    @ReallocatorCallSignature: reallocator := ReallocatorCall\run
+    reallocator :@ReallocatorCallSignature @(ReallocatorCall\run)

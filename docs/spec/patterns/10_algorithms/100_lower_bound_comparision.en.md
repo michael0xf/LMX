@@ -40,15 +40,15 @@ FxLowerBound:
     @: items needle less
     return: int
     lowerBound:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
-        @: sourceItems := items
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
         int: low := 0, high := length(sourceItems)
         if: high = 0
             return: 0
         @: sought := needle, compare := less
         while: low < high
-            int: middle := low + (high - low) / 2
+            middle :int (low + (high - low) / 2)
             @:
                 item := FxSeqRead\read(sourceItems middle)
                 flag := FxApply\apply(compare, FxTwo\make(item sought))
@@ -70,7 +70,7 @@ LowerBoundStep:
     int: low high
     return: int
     search:
-        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
+        throws: copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws))
         int: begin := low, finish := high
         if: begin >= finish
             return: begin
@@ -78,7 +78,7 @@ LowerBoundStep:
             sourceItems := items
             searchKey := needle
             comparator := less
-        int: middle := begin + (finish - begin) / 2
+        middle :int (begin + (finish - begin) / 2)
         @:
             item := FxSeqRead\read(sourceItems middle)
             flag := FxApply\apply(comparator, FxTwo\make(item searchKey))
@@ -90,10 +90,10 @@ LowerBound:
     @: items needle less
     return: int
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@LowerBoundStep\search\throws)
-        @: sourceItems := items
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(LowerBoundStep\search\throws))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 0
         return: LowerBoundStep\search(sourceItems needle less 0 count)
@@ -155,8 +155,8 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 512 | 22 |
-| LMX — functional | 809 | 31 |
+| LMX — procedural | 518 | 22 |
+| LMX — functional | 815 | 31 |
 | Python | <span style="color:#176233"><u>182</u></span> | 10 |
 | C++ | 328 | 13 |
 

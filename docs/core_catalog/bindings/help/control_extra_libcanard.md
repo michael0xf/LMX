@@ -11,7 +11,7 @@ In protocol v0 the checksum starts from a value derived from the data type signa
 InitialChecksum:
     return: uint16_t
     run:
-        const: uint64_t: signature := 0
+        const: signature :uint64_t 0
         return: net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(signature)
 ```
 
@@ -54,7 +54,7 @@ void canard_destroy ( canard_t * const self )
 
 **Native result:** `void`.
 
-**Call shape [`canard_destroy`](../net.lm2#L1237):**
+**Call shape [`canard_destroy`](../net.lm2#L1200):**
 
 ```lm2
 net\can\libcanard\canard_destroy(input_self)
@@ -75,9 +75,9 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 **C implementation:** [canard.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1994)
 
-Source: [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-399) · [LMX adapter: net.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1229) · [canard.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402) · [LMX adapter: net.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1229) · [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-399) · [LMX adapter: net.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1229)
+Source: [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-399) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192) · [canard.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192) · [canard.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-399) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:402 (libcanard: canard_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402) · [LMX adapter: net.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1229)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:402 (libcanard: canard_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402) · [LMX adapter: net.lm2:1192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192)
 
 
 <a id="method-capi_73fbbec55f05cc4f"></a>
@@ -101,7 +101,7 @@ canard_subscription_t * canard_find_subscription ( const canard_t * const self ,
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_find_subscription`](../net.lm2#L1851):**
+**Call shape [`canard_find_subscription`](../net.lm2#L1790):**
 
 ```lm2
 net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
@@ -109,9 +109,9 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 
 **C implementation:** [canard.c:1843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1843)
 
-Source: [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-540) · [LMX adapter: net.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1838) · [canard.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-542) · [LMX adapter: net.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1838) · [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-540) · [LMX adapter: net.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1838)
+Source: [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-540) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777) · [canard.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-542) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777) · [canard.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-540) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:542 (libcanard: canard_find_subscription)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-542) · [LMX adapter: net.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1838)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:542 (libcanard: canard_find_subscription)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-542) · [LMX adapter: net.lm2:1777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777)
 
 
 <a id="method-capi_458b5233f44f5823"></a>
@@ -137,7 +137,7 @@ bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp ,
 
 **Native result:** `bool`.
 
-**Call shape [`canard_ingest_frame`](../net.lm2#L1679):**
+**Call shape [`canard_ingest_frame`](../net.lm2#L1618):**
 
 ```lm2
 net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_index input_extended_can_id input_can_data)
@@ -149,8 +149,8 @@ net\can\libcanard\canard_ingest_frame(input_self input_timestamp input_iface_ind
 Record the answer from `canard_ingest_frame` and count true results.
 
 ```lm2
-int: matches := 0
-native_bool: flag := net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
+matches :int 0
+flag :native_bool net\can\libcanard\canard_ingest_frame(self timestamp iface_index extended_can_id can_data)
 if: flag
     matches += 1
 ```
@@ -159,9 +159,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [canard.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2071)
 
-Source: [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-422) · [LMX adapter: net.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1661) · [canard.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-429) · [LMX adapter: net.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1661) · [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-422) · [LMX adapter: net.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1661)
+Source: [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-422) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600) · [canard.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-429) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600) · [canard.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-422) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:429 (libcanard: canard_ingest_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-429) · [LMX adapter: net.lm2:1661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1661)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:429 (libcanard: canard_ingest_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-429) · [LMX adapter: net.lm2:1600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600)
 
 
 <a id="method-capi_0429dec83766e5b5"></a>
@@ -181,7 +181,7 @@ static inline uint_least8_t canard_kind_version ( const canard_kind_t kind )
 
 **Native result:** `uint_least8_t`.
 
-**Call shape [`canard_kind_version`](../net.lm2#L1284):**
+**Call shape [`canard_kind_version`](../net.lm2#L1223):**
 
 ```lm2
 net\can\libcanard\canard_kind_version(input_kind)
@@ -194,7 +194,7 @@ Collect the inputs of `canard_kind_version` in one method description.
 
 ```lm2
 ReadCanardKindVersion:
-    const: net\can\libcanard\canard_kind_t: kind
+    const: kind :net\can\libcanard\canard_kind_t
     return: uint_least8_t
     run:
         return: net\can\libcanard\canard_kind_version(kind)
@@ -202,11 +202,11 @@ ReadCanardKindVersion:
 
 Calling `run` yields a `uint_least8_t` value that another method of the same input type can receive.
 
-**Implementation in header:** [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1278)
+**Implementation in header:** [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
 
-Source: [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1278)
+Source: [canard.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:107 (libcanard: canard_kind_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1278)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:107 (libcanard: canard_kind_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
 
 
 <a id="method-capi_076a70152a96d111"></a>
@@ -234,7 +234,7 @@ bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable ,
 
 **Native result:** `bool`.
 
-**Call shape [`canard_new`](../net.lm2#L1801):**
+**Call shape [`canard_new`](../net.lm2#L1740):**
 
 ```lm2
 net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
@@ -246,8 +246,8 @@ net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bi
 Record the answer from `canard_new` and count true results.
 
 ```lm2
-int: matches := 0
-native_bool: flag := net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+matches :int 0
+flag :native_bool net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
 if: flag
     matches += 1
 ```
@@ -287,9 +287,9 @@ Returns true on success, false if any of the parameters are invalid.
 
 **C implementation:** [canard.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1964)
 
-Source: [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-363) · [LMX adapter: net.lm2:1775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1775) · [canard.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391) · [LMX adapter: net.lm2:1775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1775) · [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-363) · [LMX adapter: net.lm2:1775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1775)
+Source: [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-363) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714) · [canard.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714) · [canard.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-363) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:391 (libcanard: canard_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391) · [LMX adapter: net.lm2:1775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1775)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:391 (libcanard: canard_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391) · [LMX adapter: net.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714)
 
 <a id="scenario-more_systems_canard_frame"></a>
 **Serialize a short message into a CAN frame**
@@ -321,10 +321,10 @@ MoreSystemsCanardFrame:
         CanardNative\configureCallbacks(@callbacks)
         CanardNative\Node: node
         Standard\assert(net\can\libcanard\canard_new(@node @callbacks resources 1 8 123 0))
-        up.user_context := @bus
-        up.tx\fd := 0
+        \user_context := @bus
+        \tx\fd := 0
         Standard\assert(net\can\libcanard\canard_set_node_id(@node 11))
-        []uchar: payload := [10 20 30]
+        payload :[]uchar [10 20 30]
         CanardNative\Payload: data
         data\bytes\size := 3
         data\bytes\data := @payload[0]
@@ -364,7 +364,7 @@ uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 
 **Native result:** `uint_least8_t`.
 
-**Call shape [`canard_pending_ifaces`](../net.lm2#L1296):**
+**Call shape [`canard_pending_ifaces`](../net.lm2#L1235):**
 
 ```lm2
 net\can\libcanard\canard_pending_ifaces(input_self)
@@ -372,9 +372,9 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 
 **C implementation:** [canard.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-870)
 
-Source: [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-419) · [LMX adapter: net.lm2:1289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1289) · [canard.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-420) · [LMX adapter: net.lm2:1289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1289) · [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-419) · [LMX adapter: net.lm2:1289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1289)
+Source: [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-419) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228) · [canard.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-420) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228) · [canard.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-419) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:420 (libcanard: canard_pending_ifaces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-420) · [LMX adapter: net.lm2:1289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1289)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:420 (libcanard: canard_pending_ifaces)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-420) · [LMX adapter: net.lm2:1228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228)
 
 
 <a id="method-capi_0fa886432a59bebe"></a>
@@ -395,7 +395,7 @@ void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bi
 
 **Native result:** `void`.
 
-**Call shape [`canard_poll`](../net.lm2#L1833):**
+**Call shape [`canard_poll`](../net.lm2#L1772):**
 
 ```lm2
 net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
@@ -403,9 +403,9 @@ net\can\libcanard\canard_poll(input_self input_tx_ready_iface_bitmap)
 
 **C implementation:** [canard.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2023)
 
-Source: [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-411) · [LMX adapter: net.lm2:1822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1822) · [canard.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-417) · [LMX adapter: net.lm2:1822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1822) · [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-411) · [LMX adapter: net.lm2:1822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1822)
+Source: [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-411) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1761) · [canard.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-417) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1761) · [canard.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-411) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:417 (libcanard: canard_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-417) · [LMX adapter: net.lm2:1822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1822)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:417 (libcanard: canard_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-417) · [LMX adapter: net.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1761)
 
 
 <a id="method-capi_8a00fee45bf17b3d"></a>
@@ -432,7 +432,7 @@ bool canard_publish_13b ( canard_t * const self , const canard_us_t deadline , c
 
 **Native result:** `bool`.
 
-**Call shape [`canard_publish_13b`](../net.lm2#L1711):**
+**Call shape [`canard_publish_13b`](../net.lm2#L1650):**
 
 ```lm2
 net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -440,9 +440,9 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 
 **C implementation:** [canard.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-916)
 
-Source: [canard.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-465) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684)
+Source: [canard.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-465) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:465 (libcanard: canard_publish_13b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-465) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:465 (libcanard: canard_publish_13b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-465) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
 
 
 <a id="method-capi_e58831eb81f471a7"></a>
@@ -471,7 +471,7 @@ bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , c
 
 **Native result:** `bool`.
 
-**Call shape [`canard_publish_16b`](../net.lm2#L1735):**
+**Call shape [`canard_publish_16b`](../net.lm2#L1674):**
 
 ```lm2
 net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
@@ -491,9 +491,9 @@ increments no counter.
 
 **C implementation:** [canard.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-881)
 
-Source: [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-444) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684) · [canard.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-457) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684) · [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-444) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684)
+Source: [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-444) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623) · [canard.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-457) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623) · [canard.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-444) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:457 (libcanard: canard_publish_16b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-457) · [LMX adapter: net.lm2:1684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1684)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:457 (libcanard: canard_publish_16b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-457) · [LMX adapter: net.lm2:1623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
 
 
 <a id="method-capi_e3ddba7cf40ddc84"></a>
@@ -514,7 +514,7 @@ void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 
 **Native result:** `void`.
 
-**Call shape [`canard_refcount_dec`](../net.lm2#L1526):**
+**Call shape [`canard_refcount_dec`](../net.lm2#L1465):**
 
 ```lm2
 net\can\libcanard\canard_refcount_dec(input_self input_obj)
@@ -535,9 +535,9 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [canard.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-388)
 
-Source: [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-440) · [LMX adapter: net.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1517) · [canard.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-442) · [LMX adapter: net.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1517) · [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-440) · [LMX adapter: net.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1517)
+Source: [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-440) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456) · [canard.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-442) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456) · [canard.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-440) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:442 (libcanard: canard_refcount_dec)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-442) · [LMX adapter: net.lm2:1517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1517)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:442 (libcanard: canard_refcount_dec)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-442) · [LMX adapter: net.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456)
 
 
 <a id="method-capi_e575c723ba17d47c"></a>
@@ -557,7 +557,7 @@ void canard_refcount_inc ( const canard_bytes_t obj )
 
 **Native result:** `void`.
 
-**Call shape [`canard_refcount_inc`](../net.lm2#L1273):**
+**Call shape [`canard_refcount_inc`](../net.lm2#L1212):**
 
 ```lm2
 net\can\libcanard\canard_refcount_inc(input_obj)
@@ -565,9 +565,9 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 
 **C implementation:** [canard.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-379)
 
-Source: [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-435) · [LMX adapter: net.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1266) · [canard.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-438) · [LMX adapter: net.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1266) · [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-435) · [LMX adapter: net.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1266)
+Source: [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-435) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205) · [canard.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-438) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205) · [canard.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-435) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:438 (libcanard: canard_refcount_inc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-438) · [LMX adapter: net.lm2:1266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1266)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:438 (libcanard: canard_refcount_inc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-438) · [LMX adapter: net.lm2:1205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205)
 
 
 <a id="method-capi_f80451e2c334d396"></a>
@@ -596,7 +596,7 @@ bool canard_request ( canard_t * const self , const canard_us_t deadline , const
 
 **Native result:** `bool`.
 
-**Call shape [`canard_request`](../net.lm2#L1589):**
+**Call shape [`canard_request`](../net.lm2#L1528):**
 
 ```lm2
 net\can\libcanard\canard_request(input_self input_deadline input_priority input_service_id input_server_node_id input_transfer_id input_payload input_user_context)
@@ -604,9 +604,9 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 **C implementation:** [canard.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-960)
 
-Source: [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-474) · [LMX adapter: net.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1562) · [canard.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-475) · [LMX adapter: net.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1562) · [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-474) · [LMX adapter: net.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1562)
+Source: [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-474) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501) · [canard.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-475) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501) · [canard.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-474) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:475 (libcanard: canard_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-475) · [LMX adapter: net.lm2:1562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1562)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:475 (libcanard: canard_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-475) · [LMX adapter: net.lm2:1501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501)
 
 
 <a id="method-capi_ad6fb6be0c2e7b5c"></a>
@@ -635,7 +635,7 @@ bool canard_respond ( canard_t * const self , const canard_us_t deadline , const
 
 **Native result:** `bool`.
 
-**Call shape [`canard_respond`](../net.lm2#L1558):**
+**Call shape [`canard_respond`](../net.lm2#L1497):**
 
 ```lm2
 net\can\libcanard\canard_respond(input_self input_deadline input_priority input_service_id input_client_node_id input_transfer_id input_payload input_user_context)
@@ -643,9 +643,9 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 
 **C implementation:** [canard.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-973)
 
-Source: [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-484) · [LMX adapter: net.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1531) · [canard.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-485) · [LMX adapter: net.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1531) · [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-484) · [LMX adapter: net.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1531)
+Source: [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-484) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470) · [canard.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-485) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470) · [canard.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-484) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:485 (libcanard: canard_respond)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-485) · [LMX adapter: net.lm2:1531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1531)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:485 (libcanard: canard_respond)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-485) · [LMX adapter: net.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470)
 
 
 <a id="method-capi_746362f4d7058aec"></a>
@@ -668,7 +668,7 @@ bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 
 **Native result:** `bool`.
 
-**Call shape [`canard_set_node_id`](../net.lm2#L1818):**
+**Call shape [`canard_set_node_id`](../net.lm2#L1757):**
 
 ```lm2
 net\can\libcanard\canard_set_node_id(input_self input_node_id)
@@ -680,8 +680,8 @@ net\can\libcanard\canard_set_node_id(input_self input_node_id)
 Record the answer from `canard_set_node_id` and count true results.
 
 ```lm2
-int: matches := 0
-native_bool: flag := net\can\libcanard\canard_set_node_id(self node_id)
+matches :int 0
+flag :native_bool net\can\libcanard\canard_set_node_id(self node_id)
 if: flag
     matches += 1
 ```
@@ -690,9 +690,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [canard.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2010)
 
-Source: [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-404) · [LMX adapter: net.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1806) · [canard.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-409) · [LMX adapter: net.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1806) · [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-404) · [LMX adapter: net.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1806)
+Source: [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-404) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745) · [canard.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-409) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745) · [canard.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-404) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:409 (libcanard: canard_set_node_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-409) · [LMX adapter: net.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1806)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:409 (libcanard: canard_set_node_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-409) · [LMX adapter: net.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745)
 
 
 <a id="method-capi_429562ab10d6ee24"></a>
@@ -717,7 +717,7 @@ canard_subscription_t * canard_subscribe_13b ( canard_t * const self , canard_su
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_13b`](../net.lm2#L1379):**
+**Call shape [`canard_subscribe_13b`](../net.lm2#L1318):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -725,9 +725,9 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 
 **C implementation:** [canard.c:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1801)
 
-Source: [canard.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-510) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358)
+Source: [canard.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-510) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:510 (libcanard: canard_subscribe_13b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-510) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:510 (libcanard: canard_subscribe_13b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-510) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
 
 
 <a id="method-capi_9818ddd012a577a6"></a>
@@ -754,7 +754,7 @@ canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_su
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_16b`](../net.lm2#L1398):**
+**Call shape [`canard_subscribe_16b`](../net.lm2#L1337):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
@@ -774,9 +774,9 @@ or NULL if any of the arguments are invalid. Clobbers the passed subscription on
 
 **C implementation:** [canard.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1790)
 
-Source: [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-494) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358) · [canard.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-504) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358) · [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-494) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358)
+Source: [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-494) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297) · [canard.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-504) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297) · [canard.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-494) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:504 (libcanard: canard_subscribe_16b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-504) · [LMX adapter: net.lm2:1358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1358)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:504 (libcanard: canard_subscribe_16b)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-504) · [LMX adapter: net.lm2:1297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
 
 
 <a id="method-capi_33b0b9606b7943bd"></a>
@@ -803,7 +803,7 @@ canard_subscription_t * canard_subscribe_request ( canard_t * const self , canar
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_request`](../net.lm2#L1354):**
+**Call shape [`canard_subscribe_request`](../net.lm2#L1293):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_request(input_self input_subscription input_service_id input_extent input_transfer_id_timeout input_vtable)
@@ -811,9 +811,9 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 
 **C implementation:** [canard.c:1819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1819)
 
-Source: [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-517) · [LMX adapter: net.lm2:1329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1329) · [canard.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-523) · [LMX adapter: net.lm2:1329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1329) · [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-517) · [LMX adapter: net.lm2:1329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1329)
+Source: [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-517) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268) · [canard.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-523) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268) · [canard.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-517) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:523 (libcanard: canard_subscribe_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-523) · [LMX adapter: net.lm2:1329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1329)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:523 (libcanard: canard_subscribe_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-523) · [LMX adapter: net.lm2:1268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268)
 
 
 <a id="method-capi_9b821bbc59d88c26"></a>
@@ -839,7 +839,7 @@ canard_subscription_t * canard_subscribe_response ( canard_t * const self , cana
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_subscribe_response`](../net.lm2#L1454):**
+**Call shape [`canard_subscribe_response`](../net.lm2#L1393):**
 
 ```lm2
 net\can\libcanard\canard_subscribe_response(input_self input_subscription input_service_id input_extent input_vtable)
@@ -847,9 +847,9 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 
 **C implementation:** [canard.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1832)
 
-Source: [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-530) · [LMX adapter: net.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1433) · [canard.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-534) · [LMX adapter: net.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1433) · [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-530) · [LMX adapter: net.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1433)
+Source: [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-530) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372) · [canard.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-534) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372) · [canard.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-530) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:534 (libcanard: canard_subscribe_response)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-534) · [LMX adapter: net.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1433)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:534 (libcanard: canard_subscribe_response)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-534) · [LMX adapter: net.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372)
 
 
 <a id="method-capi_273567bd55378b53"></a>
@@ -870,7 +870,7 @@ void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const 
 
 **Native result:** `void`.
 
-**Call shape [`canard_unsubscribe`](../net.lm2#L1324):**
+**Call shape [`canard_unsubscribe`](../net.lm2#L1263):**
 
 ```lm2
 net\can\libcanard\canard_unsubscribe(input_self input_subscription)
@@ -878,9 +878,9 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 
 **C implementation:** [canard.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1891)
 
-Source: [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-546) · [LMX adapter: net.lm2:1314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1314) · [canard.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-548) · [LMX adapter: net.lm2:1314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1314) · [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-546) · [LMX adapter: net.lm2:1314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1314)
+Source: [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-546) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253) · [canard.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-548) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253) · [canard.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-546) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:548 (libcanard: canard_unsubscribe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-548) · [LMX adapter: net.lm2:1314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1314)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:548 (libcanard: canard_unsubscribe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-548) · [LMX adapter: net.lm2:1253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253)
 
 
 <a id="method-capi_15f79afcd27ddaef"></a>
@@ -902,7 +902,7 @@ uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_
 
 **Native result:** `uint16_t`.
 
-**Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1309):**
+**Call shape [`canard_v0_crc_seed_from_data_type_signature`](../net.lm2#L1248):**
 
 ```lm2
 net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_signature)
@@ -910,9 +910,9 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 **C implementation:** [canard.c:2097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-2097)
 
-Source: [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-655) · [LMX adapter: net.lm2:1301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1301) · [canard.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-657) · [LMX adapter: net.lm2:1301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1301) · [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-655) · [LMX adapter: net.lm2:1301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1301)
+Source: [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-655) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240) · [canard.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-657) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240) · [canard.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-655) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:657 (libcanard: canard_v0_crc_seed_from_data_type_signature)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-657) · [LMX adapter: net.lm2:1301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1301)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:657 (libcanard: canard_v0_crc_seed_from_data_type_signature)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-657) · [LMX adapter: net.lm2:1240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240)
 
 
 <a id="method-capi_27e9f985243c6dff"></a>
@@ -942,7 +942,7 @@ bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , co
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_publish`](../net.lm2#L1770):**
+**Call shape [`canard_v0_publish`](../net.lm2#L1709):**
 
 ```lm2
 net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
@@ -991,9 +991,9 @@ A nonzero local node-ID is required.
 
 **C implementation:** [canard.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-986)
 
-Source: [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-550) · [LMX adapter: net.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1740) · [canard.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-587) · [LMX adapter: net.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1740) · [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-550) · [LMX adapter: net.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1740)
+Source: [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-550) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679) · [canard.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-587) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679) · [canard.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-550) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:587 (libcanard: canard_v0_publish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-587) · [LMX adapter: net.lm2:1740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1740)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:587 (libcanard: canard_v0_publish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-587) · [LMX adapter: net.lm2:1679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679)
 
 
 <a id="method-capi_83b69a62541fde90"></a>
@@ -1023,7 +1023,7 @@ bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , co
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_request`](../net.lm2#L1656):**
+**Call shape [`canard_v0_request`](../net.lm2#L1595):**
 
 ```lm2
 net\can\libcanard\canard_v0_request(input_self input_deadline input_priority input_data_type_id input_crc_seed input_server_node_id input_transfer_id input_payload input_user_context)
@@ -1031,9 +1031,9 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 **C implementation:** [canard.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1031)
 
-Source: [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-597) · [LMX adapter: net.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1627) · [canard.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-599) · [LMX adapter: net.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1627) · [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-597) · [LMX adapter: net.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1627)
+Source: [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-597) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566) · [canard.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-599) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566) · [canard.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-597) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:599 (libcanard: canard_v0_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-599) · [LMX adapter: net.lm2:1627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1627)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:599 (libcanard: canard_v0_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-599) · [LMX adapter: net.lm2:1566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566)
 
 
 <a id="method-capi_c407748969543ebf"></a>
@@ -1063,7 +1063,7 @@ bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , co
 
 **Native result:** `bool`.
 
-**Call shape [`canard_v0_respond`](../net.lm2#L1623):**
+**Call shape [`canard_v0_respond`](../net.lm2#L1562):**
 
 ```lm2
 net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority input_data_type_id input_crc_seed input_client_node_id input_transfer_id input_payload input_user_context)
@@ -1071,9 +1071,9 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 **C implementation:** [canard.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1045)
 
-Source: [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-609) · [LMX adapter: net.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1594) · [canard.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-611) · [LMX adapter: net.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1594) · [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-609) · [LMX adapter: net.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1594)
+Source: [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-609) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533) · [canard.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-611) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533) · [canard.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-609) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:611 (libcanard: canard_v0_respond)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-611) · [LMX adapter: net.lm2:1594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1594)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:611 (libcanard: canard_v0_respond)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-611) · [LMX adapter: net.lm2:1533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533)
 
 
 <a id="method-capi_e5d59546f2ec7acf"></a>
@@ -1101,7 +1101,7 @@ canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_sub
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe`](../net.lm2#L1428):**
+**Call shape [`canard_v0_subscribe`](../net.lm2#L1367):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -1109,9 +1109,9 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 **C implementation:** [canard.c:1850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1850)
 
-Source: [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-621) · [LMX adapter: net.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1403) · [canard.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-625) · [LMX adapter: net.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1403) · [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-621) · [LMX adapter: net.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1403)
+Source: [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-621) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342) · [canard.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-625) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342) · [canard.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-621) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:625 (libcanard: canard_v0_subscribe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-625) · [LMX adapter: net.lm2:1403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1403)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:625 (libcanard: canard_v0_subscribe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-625) · [LMX adapter: net.lm2:1342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342)
 
 
 <a id="method-capi_73faa8fb783953bc"></a>
@@ -1139,7 +1139,7 @@ canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , ca
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe_request`](../net.lm2#L1484):**
+**Call shape [`canard_v0_subscribe_request`](../net.lm2#L1423):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription input_data_type_id input_crc_seed input_extent input_transfer_id_timeout input_vtable)
@@ -1147,9 +1147,9 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 
 **C implementation:** [canard.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1862)
 
-Source: [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-633) · [LMX adapter: net.lm2:1459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1459) · [canard.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-636) · [LMX adapter: net.lm2:1459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1459) · [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-633) · [LMX adapter: net.lm2:1459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1459)
+Source: [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-633) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398) · [canard.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-636) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398) · [canard.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-633) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:636 (libcanard: canard_v0_subscribe_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-636) · [LMX adapter: net.lm2:1459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1459)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:636 (libcanard: canard_v0_subscribe_request)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-636) · [LMX adapter: net.lm2:1398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398)
 
 
 <a id="method-capi_842d7fafd0c42c74"></a>
@@ -1176,7 +1176,7 @@ canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , c
 
 **Native result:** `canard_subscription_t *`.
 
-**Call shape [`canard_v0_subscribe_response`](../net.lm2#L1512):**
+**Call shape [`canard_v0_subscribe_response`](../net.lm2#L1451):**
 
 ```lm2
 net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription input_data_type_id input_crc_seed input_extent input_vtable)
@@ -1184,6 +1184,6 @@ net\can\libcanard\canard_v0_subscribe_response(input_self input_subscription inp
 
 **C implementation:** [canard.c:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1880)
 
-Source: [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-644) · [LMX adapter: net.lm2:1489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1489) · [canard.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-648) · [LMX adapter: net.lm2:1489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1489) · [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-644) · [LMX adapter: net.lm2:1489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1489)
+Source: [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-644) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428) · [canard.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-648) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428) · [canard.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-644) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:648 (libcanard: canard_v0_subscribe_response)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-648) · [LMX adapter: net.lm2:1489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1489)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:648 (libcanard: canard_v0_subscribe_response)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-648) · [LMX adapter: net.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428)

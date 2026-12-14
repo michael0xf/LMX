@@ -10,7 +10,7 @@ Group: `document\xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L107358) | XML parsing, creation and editing, XPath queries and document validation. |
+| libxml2 | [Help](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104977) | XML parsing, creation and editing, XPath queries and document validation. |
 
 <a id="purpose-catalogs"></a>
 ## Catalogs and external resources
@@ -24,13 +24,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 | `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `catal`, `pubID`, `sysID`, `catalogs`, `filename`, `URI`, `type`, `orig` | A catalog and mapping entry: original identifier and replacement URI. Prefer/allow controls selection and permitted catalog sources. |
 
-- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L111243)
+- [`document\xml\xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108783)
 
   Add an entry in the catalog, it may overwrite existing but different entries.
 
   **Result:** 0 if successful, -1 otherwise
 
-  **Call shape [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L111243):**
+  **Call shape [`xmlACatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L108783):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
@@ -45,17 +45,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3071)
 
-  Source: [catalog.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3058) · [catalog.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-89) · [LMX adapter: document.lm2:111232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111232)
+  Source: [catalog.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3058) · [catalog.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-89) · [LMX adapter: document.lm2:108772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108772)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_89339c5fffdbdea8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L111159)
+- [`document\xml\xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108699)
 
   Dump the given catalog to the given file.
 
-  **Call shape [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L111159):**
+  **Call shape [`xmlACatalogDump`](../../docs/core_catalog/bindings/document.lm2#L108699):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogDump(input_catal input_out)
@@ -70,19 +70,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3043)
 
-  Source: [catalog.c:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3034) · [catalog.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-117) · [LMX adapter: document.lm2:111151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111151)
+  Source: [catalog.c:3034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3034) · [catalog.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-117) · [LMX adapter: document.lm2:108691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a291925821a19bd7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L111212)
+- [`document\xml\xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108752)
 
   Remove an entry from the catalog
 
   **Result:** the number of entries removed if successful, -1 otherwise
 
-  **Call shape [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L111212):**
+  **Call shape [`xmlACatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L108752):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
@@ -97,20 +97,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3113)
 
-  Source: [catalog.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3103) · [catalog.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-95) · [LMX adapter: document.lm2:111203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111203)
+  Source: [catalog.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3103) · [catalog.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-95) · [LMX adapter: document.lm2:108743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108743)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d2186d97afb4a6ad).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L111227)
+- [`document\xml\xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108767)
 
   Do a complete resolution lookup of an External Identifier
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L111227):**
+  **Call shape [`xmlACatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L108767):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
@@ -125,20 +125,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2957)
 
-  Source: [catalog.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2945) · [catalog.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-99) · [LMX adapter: document.lm2:111217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111217)
+  Source: [catalog.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2945) · [catalog.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-99) · [LMX adapter: document.lm2:108757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6093bc361447d843).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L111186)
+- [`document\xml\xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108726)
 
   Try to lookup the catalog local reference associated to a public ID in that catalog
 
   **Result:** the local resource if found or NULL otherwise, the value returned
   must be freed by the caller.
 
-  **Call shape [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L111186):**
+  **Call shape [`xmlACatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L108726):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
@@ -153,20 +153,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2918)
 
-  Source: [catalog.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2907) · [catalog.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-108) · [LMX adapter: document.lm2:111177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111177)
+  Source: [catalog.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2907) · [catalog.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-108) · [LMX adapter: document.lm2:108717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108717)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9ce7ddaa55eb2fcf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L111199)
+- [`document\xml\xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108739)
 
   Try to lookup the catalog resource for a system ID
 
   **Result:** the resource if found or NULL otherwise, the value returned
   must be freed by the caller.
 
-  **Call shape [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L111199):**
+  **Call shape [`xmlACatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L108739):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
@@ -181,20 +181,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2880)
 
-  Source: [catalog.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2869) · [catalog.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-104) · [LMX adapter: document.lm2:111190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111190)
+  Source: [catalog.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2869) · [catalog.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-104) · [LMX adapter: document.lm2:108730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b22186e1071b20e7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L111173)
+- [`document\xml\xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108713)
 
   Do a complete resolution lookup of an URI
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L111173):**
+  **Call shape [`xmlACatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L108713):**
 
   ```lm2
   document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
@@ -209,19 +209,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3006)
 
-  Source: [catalog.c:2995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2995) · [catalog.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-112) · [LMX adapter: document.lm2:111164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111164)
+  Source: [catalog.c:2995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2995) · [catalog.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-112) · [LMX adapter: document.lm2:108704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ffaa5a3de6188426).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L117787)
+- [`document\xml\xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115327)
 
   Add an entry in the catalog, it may overwrite existing but different entries. If called before any other catalog routine, allows to override the default shared catalog put in place by #xmlInitializeCatalog;
 
   **Result:** 0 if successful, -1 otherwise
 
-  **Call shape [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L117787):**
+  **Call shape [`xmlCatalogAdd`](../../docs/core_catalog/bindings/document.lm2#L115327):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
@@ -229,19 +229,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3503)
 
-  Source: [catalog.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3491) · [catalog.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-154) · [LMX adapter: document.lm2:117777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117777)
+  Source: [catalog.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3491) · [catalog.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-154) · [LMX adapter: document.lm2:115317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ee7074fe1f03c41).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L109408)
+- [`document\xml\xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106948)
 
   Add the new entry to the catalog list
 
   **Result:** the updated list
 
-  **Call shape [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L109408):**
+  **Call shape [`xmlCatalogAddLocal`](../../docs/core_catalog/bindings/document.lm2#L106948):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
@@ -249,17 +249,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3706)
 
-  Source: [catalog.c:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3698) · [catalog.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-175) · [LMX adapter: document.lm2:109399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109399)
+  Source: [catalog.c:3698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3698) · [catalog.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-175) · [LMX adapter: document.lm2:106939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0751473ea7883196).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L117057)
+- [`document\xml\xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114597)
 
   Free up all the memory associated with catalogs
 
-  **Call shape [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L117057):**
+  **Call shape [`xmlCatalogCleanup`](../../docs/core_catalog/bindings/document.lm2#L114597):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogCleanup()
@@ -267,19 +267,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3361)
 
-  Source: [catalog.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3357) · [catalog.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-137) · [LMX adapter: document.lm2:117052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117052)
+  Source: [catalog.c:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3357) · [catalog.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-137) · [LMX adapter: document.lm2:114592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ff09a2c23b6b00d8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L116767)
+- [`document\xml\xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114307)
 
   Convert all the SGML catalog entries as XML ones
 
   **Result:** the number of entries converted if successful, -1 otherwise
 
-  **Call shape [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L116767):**
+  **Call shape [`xmlCatalogConvert`](../../docs/core_catalog/bindings/document.lm2#L114307):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogConvert()
@@ -287,17 +287,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3557)
 
-  Source: [catalog.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3551) · [catalog.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-165) · [LMX adapter: document.lm2:116760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116760)
+  Source: [catalog.c:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3551) · [catalog.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-165) · [LMX adapter: document.lm2:114300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e6ec5a301f6defcf).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L117353)
+- [`document\xml\xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114893)
 
   Dump all the global catalog content to the given file.
 
-  **Call shape [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L117353):**
+  **Call shape [`xmlCatalogDump`](../../docs/core_catalog/bindings/document.lm2#L114893):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogDump(input_out)
@@ -305,19 +305,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3466)
 
-  Source: [catalog.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3460) · [catalog.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-140) · [LMX adapter: document.lm2:117348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117348)
+  Source: [catalog.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3460) · [catalog.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-140) · [LMX adapter: document.lm2:114888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114888)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2fb9dcf17c60ded8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L117137)
+- [`document\xml\xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114677)
 
   Dump all the global catalog content as a xmlDoc This function is just for testing/debugging purposes
 
   **Result:** The catalog as xmlDoc or NULL if failed, it must be freed by the caller.
 
-  **Call shape [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L117137):**
+  **Call shape [`xmlCatalogDumpDoc`](../../docs/core_catalog/bindings/document.lm2#L114677):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogDumpDoc()
@@ -325,17 +325,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3483)
 
-  Source: [catalog.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3476) · [catalog.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-142) · [LMX adapter: document.lm2:117130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117130)
+  Source: [catalog.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3476) · [catalog.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-142) · [LMX adapter: document.lm2:114670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_446a23928b7a74e5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L117157)
+- [`document\xml\xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114697)
 
   Strictly minimal interfaces for per-document catalogs used by the parser.
 
-  **Call shape [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L117157):**
+  **Call shape [`xmlCatalogFreeLocal`](../../docs/core_catalog/bindings/document.lm2#L114697):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
@@ -350,19 +350,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3689)
 
-  Source: [catalog.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3683) · [catalog.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-168) · [LMX adapter: document.lm2:117152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117152)
+  Source: [catalog.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3683) · [catalog.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-168) · [LMX adapter: document.lm2:114692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114692)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6d27a69df2917383).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117127)
+- [`document\xml\xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114667)
 
   Used to get the user preference w.r.t. to what catalogs should be accepted
 
   **Result:** the current xmlCatalogAllow value
 
-  **Call shape [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117127):**
+  **Call shape [`xmlCatalogGetDefaults`](../../docs/core_catalog/bindings/document.lm2#L114667):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetDefaults()
@@ -378,19 +378,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3586)
 
-  Source: [catalog.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3576) · [catalog.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-195) · [LMX adapter: document.lm2:117120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117120)
+  Source: [catalog.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3576) · [catalog.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-195) · [LMX adapter: document.lm2:114660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b2e2321241bf0809).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L117621)
+- [`document\xml\xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115161)
 
   Try to lookup the catalog reference associated to a public ID
 
   **Result:** the resource if found or NULL otherwise.
 
-  **Call shape [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L117621):**
+  **Call shape [`xmlCatalogGetPublic`](../../docs/core_catalog/bindings/document.lm2#L115161):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
@@ -402,8 +402,8 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   Save the address returned by `xmlCatalogGetPublic` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\XML_DEPRECATED_const_xmlChar: address := document\xml\libxml2\xmlCatalogGetPublic(pubID)
-  int: hasAddress := address != 0
+  address :@document\xml\libxml2\XML_DEPRECATED_const_xmlChar document\xml\libxml2\xmlCatalogGetPublic(pubID)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -417,19 +417,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3863)
 
-  Source: [catalog.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3854) · [catalog.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-204) · [LMX adapter: document.lm2:117614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117614)
+  Source: [catalog.c:3854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3854) · [catalog.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-204) · [LMX adapter: document.lm2:115154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5984e74a3143a625).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L117750)
+- [`document\xml\xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115290)
 
   DEPRECATED interfaces
 
   **Result:** the resource if found or NULL otherwise.
 
-  **Call shape [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L117750):**
+  **Call shape [`xmlCatalogGetSystem`](../../docs/core_catalog/bindings/document.lm2#L115290):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
@@ -446,19 +446,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3818)
 
-  Source: [catalog.c:3809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3809) · [catalog.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-198) · [LMX adapter: document.lm2:117743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117743)
+  Source: [catalog.c:3809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3809) · [catalog.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-198) · [LMX adapter: document.lm2:115283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115283)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9b5903ca30ba19ea).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L118185)
+- [`document\xml\xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115725)
 
   Check is a catalog is empty
 
   **Result:** 1 if the catalog is empty, 0 if not, amd -1 in case of error.
 
-  **Call shape [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L118185):**
+  **Call shape [`xmlCatalogIsEmpty`](../../docs/core_catalog/bindings/document.lm2#L115725):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
@@ -473,20 +473,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3170)
 
-  Source: [catalog.c:3161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3161) · [catalog.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-125) · [LMX adapter: document.lm2:118178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118178)
+  Source: [catalog.c:3161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3161) · [catalog.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-125) · [LMX adapter: document.lm2:115718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7ae570e58ffe3839).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L109556)
+- [`document\xml\xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107096)
 
   Do a complete resolution lookup of an External Identifier using a document's private catalog list
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L109556):**
+  **Call shape [`xmlCatalogLocalResolve`](../../docs/core_catalog/bindings/document.lm2#L107096):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
@@ -494,20 +494,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3744)
 
-  Source: [catalog.c:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3733) · [catalog.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-178) · [LMX adapter: document.lm2:109546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109546)
+  Source: [catalog.c:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3733) · [catalog.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-178) · [LMX adapter: document.lm2:107086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107086)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e91805d5395923f4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L109395)
+- [`document\xml\xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106935)
 
   Do a complete resolution lookup of an URI using a document's private catalog list
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L109395):**
+  **Call shape [`xmlCatalogLocalResolveURI`](../../docs/core_catalog/bindings/document.lm2#L106935):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
@@ -515,19 +515,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3784)
 
-  Source: [catalog.c:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3774) · [catalog.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-182) · [LMX adapter: document.lm2:109386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109386)
+  Source: [catalog.c:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3774) · [catalog.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-182) · [LMX adapter: document.lm2:106926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106926)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_165c3fdaf22992d1).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L117840)
+- [`document\xml\xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115380)
 
   Remove an entry from the catalog
 
   **Result:** the number of entries removed if successful, -1 otherwise
 
-  **Call shape [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L117840):**
+  **Call shape [`xmlCatalogRemove`](../../docs/core_catalog/bindings/document.lm2#L115380):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogRemove(input_value)
@@ -535,20 +535,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3538)
 
-  Source: [catalog.c:3531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3531) · [catalog.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-158) · [LMX adapter: document.lm2:117833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117833)
+  Source: [catalog.c:3531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3531) · [catalog.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-158) · [LMX adapter: document.lm2:115373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1d399b087a8b1892).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L117610)
+- [`document\xml\xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115150)
 
   Do a complete resolution lookup of an External Identifier
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L117610):**
+  **Call shape [`xmlCatalogResolve`](../../docs/core_catalog/bindings/document.lm2#L115150):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
@@ -556,20 +556,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3431)
 
-  Source: [catalog.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3422) · [catalog.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-145) · [LMX adapter: document.lm2:117602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117602)
+  Source: [catalog.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3422) · [catalog.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-145) · [LMX adapter: document.lm2:115142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8dd20d3e65733f2d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L117632)
+- [`document\xml\xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115172)
 
   Try to lookup the catalog reference associated to a public ID
 
   **Result:** the resource if found or NULL otherwise, the value returned
   must be freed by the caller.
 
-  **Call shape [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L117632):**
+  **Call shape [`xmlCatalogResolvePublic`](../../docs/core_catalog/bindings/document.lm2#L115172):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolvePublic(input_pubID)
@@ -577,20 +577,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3412)
 
-  Source: [catalog.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3404) · [catalog.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-150) · [LMX adapter: document.lm2:117625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117625)
+  Source: [catalog.c:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3404) · [catalog.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-150) · [LMX adapter: document.lm2:115165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_04695c0c4711e518).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L117761)
+- [`document\xml\xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115301)
 
   Try to lookup the catalog resource for a system ID
 
   **Result:** the resource if found or NULL otherwise, the value returned
   must be freed by the caller.
 
-  **Call shape [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L117761):**
+  **Call shape [`xmlCatalogResolveSystem`](../../docs/core_catalog/bindings/document.lm2#L115301):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolveSystem(input_sysID)
@@ -598,20 +598,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3394)
 
-  Source: [catalog.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3386) · [catalog.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-148) · [LMX adapter: document.lm2:117754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117754)
+  Source: [catalog.c:3386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3386) · [catalog.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-148) · [LMX adapter: document.lm2:115294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_938a52faaa1a5527).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L117434)
+- [`document\xml\xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114974)
 
   Do a complete resolution lookup of an URI
 
   **Result:** the URI of the resource or NULL if not found, it must be freed
   by the caller.
 
-  **Call shape [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L117434):**
+  **Call shape [`xmlCatalogResolveURI`](../../docs/core_catalog/bindings/document.lm2#L114974):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogResolveURI(input_URI)
@@ -619,19 +619,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3449)
 
-  Source: [catalog.c:3441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3441) · [catalog.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-152) · [LMX adapter: document.lm2:117427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117427)
+  Source: [catalog.c:3441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3441) · [catalog.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-152) · [LMX adapter: document.lm2:114967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e61c7ccbb16b9419).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L108142)
+- [`document\xml\xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105682)
 
   Preference settings.
 
   **Result:** the previous value of the catalog debugging level
 
-  **Call shape [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L108142):**
+  **Call shape [`xmlCatalogSetDebug`](../../docs/core_catalog/bindings/document.lm2#L105682):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDebug(input_level)
@@ -647,19 +647,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3667)
 
-  Source: [catalog.c:3659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3659) · [catalog.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-184) · [LMX adapter: document.lm2:108135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108135)
+  Source: [catalog.c:3659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3659) · [catalog.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-184) · [LMX adapter: document.lm2:105675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fafced785fc0b10a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L120587)
+- [`document\xml\xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117911)
 
   Allows to set the preference between public and system for deletion in XML Catalog resolution. C.f. section 4.1.1 of the spec Values accepted are XML_CATA_PREFER_PUBLIC or XML_CATA_PREFER_SYSTEM
 
   **Result:** the previous value of the default preference for delegation
 
-  **Call shape [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L120587):**
+  **Call shape [`xmlCatalogSetDefaultPrefer`](../../docs/core_catalog/bindings/document.lm2#L117911):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
@@ -674,17 +674,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3635)
 
-  Source: [catalog.c:3624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3624) · [catalog.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-191) · [LMX adapter: document.lm2:120579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120579)
+  Source: [catalog.c:3624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3624) · [catalog.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-191) · [LMX adapter: document.lm2:117903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8f1fe395804babca).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L120562)
+- [`document\xml\xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117898)
 
   Used to set the user preference w.r.t. to what catalogs should be accepted
 
-  **Call shape [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L120562):**
+  **Call shape [`xmlCatalogSetDefaults`](../../docs/core_catalog/bindings/document.lm2#L117898):**
 
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
@@ -700,19 +700,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3600)
 
-  Source: [catalog.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3590) · [catalog.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-193) · [LMX adapter: document.lm2:120557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120557)
+  Source: [catalog.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3590) · [catalog.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-193) · [LMX adapter: document.lm2:117893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117893)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9f245c9379398ff8).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L118192)
+- [`document\xml\xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115732)
 
   Convert all the SGML catalog entries as XML ones
 
   **Result:** the number of entries converted if successful, -1 otherwise
 
-  **Call shape [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L118192):**
+  **Call shape [`xmlConvertSGMLCatalog`](../../docs/core_catalog/bindings/document.lm2#L115732):**
 
   ```lm2
   document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
@@ -727,17 +727,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-849)
 
-  Source: [catalog.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-840) · [catalog.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-85) · [LMX adapter: document.lm2:118178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118178)
+  Source: [catalog.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-840) · [catalog.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-85) · [LMX adapter: document.lm2:115718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fbd45aa7d8e4695e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L119178)
+- [`document\xml\xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116718)
 
   **Result:** the local catalogs.
 
-  **Call shape [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L119178):**
+  **Call shape [`xmlCtxtGetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L116718):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
@@ -752,17 +752,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3107)
 
-  Source: [parserInternals.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3100) · [parser.h:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1912) · [LMX adapter: document.lm2:119172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119172)
+  Source: [parserInternals.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3100) · [parser.h:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1912) · [LMX adapter: document.lm2:116712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116712)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5920d2834aa6f6f4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L113766)
+- [`document\xml\xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111306)
 
   Set the local catalogs.
 
-  **Call shape [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L113766):**
+  **Call shape [`xmlCtxtSetCatalogs`](../../docs/core_catalog/bindings/document.lm2#L111306):**
 
   ```lm2
   document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
@@ -777,17 +777,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3123)
 
-  Source: [parserInternals.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3114) · [parser.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1914) · [LMX adapter: document.lm2:113759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113759)
+  Source: [parserInternals.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3114) · [parser.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1914) · [LMX adapter: document.lm2:111299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111299)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1affcae3b4b1add4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L118202)
+- [`document\xml\xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115742)
 
   Free the memory allocated to a Catalog
 
-  **Call shape [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L118202):**
+  **Call shape [`xmlFreeCatalog`](../../docs/core_catalog/bindings/document.lm2#L115742):**
 
   ```lm2
   document\xml\libxml2\xmlFreeCatalog(input_catal)
@@ -802,17 +802,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-486)
 
-  Source: [catalog.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-478) · [catalog.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-122) · [LMX adapter: document.lm2:118196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118196)
+  Source: [catalog.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-478) · [catalog.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-122) · [LMX adapter: document.lm2:115736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115736)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5fde0302a428e77f).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L117087)
+- [`document\xml\xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114627)
 
   Global operations.
 
-  **Call shape [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L117087):**
+  **Call shape [`xmlInitializeCatalog`](../../docs/core_catalog/bindings/document.lm2#L114627):**
 
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
@@ -827,19 +827,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3221)
 
-  Source: [catalog.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3217) · [catalog.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-127) · [LMX adapter: document.lm2:117052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117052)
+  Source: [catalog.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3217) · [catalog.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-127) · [LMX adapter: document.lm2:114592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_004e3a0f8c120c85).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L107946)
+- [`document\xml\xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105486)
 
   Load the catalog and build the associated data structures. This can be either an XML Catalog or an SGML Catalog It will recurse in SGML CATALOG entries. On the other hand XML Catalogs are not handled recursively.
 
   **Result:** the catalog parsed or NULL in case of error
 
-  **Call shape [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L107946):**
+  **Call shape [`xmlLoadACatalog`](../../docs/core_catalog/bindings/document.lm2#L105486):**
 
   ```lm2
   document\xml\libxml2\xmlLoadACatalog(input_filename)
@@ -854,19 +854,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2768)
 
-  Source: [catalog.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2756) · [catalog.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-78) · [LMX adapter: document.lm2:107938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107938)
+  Source: [catalog.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2756) · [catalog.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-78) · [LMX adapter: document.lm2:105478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad1d31b887bd4559).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L107919)
+- [`document\xml\xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105459)
 
   Load the catalog and makes its definitions effective for the default external entity loader. It will recurse in SGML CATALOG entries. this function is not thread safe, catalog initialization should preferably be done once at startup
 
   **Result:** 0 in case of success -1 in case of error
 
-  **Call shape [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L107919):**
+  **Call shape [`xmlLoadCatalog`](../../docs/core_catalog/bindings/document.lm2#L105459):**
 
   ```lm2
   document\xml\libxml2\xmlLoadCatalog(input_filename)
@@ -874,17 +874,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3284)
 
-  Source: [catalog.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3274) · [catalog.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-133) · [LMX adapter: document.lm2:107910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107910)
+  Source: [catalog.c:3274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3274) · [catalog.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-133) · [LMX adapter: document.lm2:105450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_79949bad6fcf4061).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108071)
+- [`document\xml\xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105611)
 
   Load the catalogs and makes their definitions effective for the default external entity loader. this function is not thread safe, catalog initialization should preferably be done once at startup
 
-  **Call shape [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L108071):**
+  **Call shape [`xmlLoadCatalogs`](../../docs/core_catalog/bindings/document.lm2#L105611):**
 
   ```lm2
   document\xml\libxml2\xmlLoadCatalogs(input_paths)
@@ -892,19 +892,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3320)
 
-  Source: [catalog.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3311) · [catalog.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-135) · [LMX adapter: document.lm2:108065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108065)
+  Source: [catalog.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3311) · [catalog.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-135) · [LMX adapter: document.lm2:105605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105605)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_70a71a2cd5a64975).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L107954)
+- [`document\xml\xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105494)
 
   Load an SGML super catalog. It won't expand CATALOG or DELEGATE references. This is only needed for manipulating SGML Super Catalogs like adding and removing CATALOG or DELEGATE entries.
 
   **Result:** the catalog parsed or NULL in case of error
 
-  **Call shape [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L107954):**
+  **Call shape [`xmlLoadSGMLSuperCatalog`](../../docs/core_catalog/bindings/document.lm2#L105494):**
 
   ```lm2
   document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
@@ -919,19 +919,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2730)
 
-  Source: [catalog.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2719) · [catalog.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-82) · [LMX adapter: document.lm2:107938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107938)
+  Source: [catalog.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2719) · [catalog.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-82) · [LMX adapter: document.lm2:105478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1d8f948e88831d2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L108163)
+- [`document\xml\xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105703)
 
   Operations on a given catalog.
 
   **Result:** the xmlCatalog or NULL in case of error
 
-  **Call shape [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L108163):**
+  **Call shape [`xmlNewCatalog`](../../docs/core_catalog/bindings/document.lm2#L105703):**
 
   ```lm2
   document\xml\libxml2\xmlNewCatalog(input_sgml)
@@ -948,19 +948,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3141)
 
-  Source: [catalog.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3132) · [catalog.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-70) · [LMX adapter: document.lm2:108156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108156)
+  Source: [catalog.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3132) · [catalog.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-70) · [LMX adapter: document.lm2:105696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_097fa967d21168a9).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L107965)
+- [`document\xml\xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105505)
 
   parse an XML file and build a tree. It's like #xmlParseFile except it bypass all catalog lookups.
 
   **Result:** the resulting document tree or NULL in case of error
 
-  **Call shape [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L107965):**
+  **Call shape [`xmlParseCatalogFile`](../../docs/core_catalog/bindings/document.lm2#L105505):**
 
   ```lm2
   document\xml\libxml2\xmlParseCatalogFile(input_filename)
@@ -975,7 +975,7 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [catalog.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-944)
 
-  Source: [catalog.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-933) · [catalog.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-161) · [LMX adapter: document.lm2:107958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107958)
+  Source: [catalog.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-933) · [catalog.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fcatalog.h&lang=en#line-161) · [LMX adapter: document.lm2:105498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_843544dfd8c6ed4f).
 
@@ -988,13 +988,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 | `ctxt`, `doc`, `ctx` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `publicId`, `systemId`, `URL`, `ID`, `content`, `type`, `entity` | An entity name, public/system identifier and contents or base URI for external-entity loading. |
 
-- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L111719)
+- [`document\xml\xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109259)
 
   Add a new entity to the document's internal subset.
 
   **Result:** a pointer to the entity or NULL in case of error
 
-  **Call shape [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L111719):**
+  **Call shape [`xmlAddDocEntity`](../../docs/core_catalog/bindings/document.lm2#L109259):**
 
   ```lm2
   document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1009,19 +1009,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-370)
 
-  Source: [entities.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-356) · [entities.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-113) · [LMX adapter: document.lm2:111704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111704)
+  Source: [entities.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-356) · [entities.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-113) · [LMX adapter: document.lm2:109244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fbde31efbc5d0b9a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L111573)
+- [`document\xml\xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109113)
 
   Register a new entity for this document.
 
   **Result:** an xmlParserErrors error code.
 
-  **Call shape [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L111573):**
+  **Call shape [`xmlAddEntity`](../../docs/core_catalog/bindings/document.lm2#L109113):**
 
   ```lm2
   document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
@@ -1036,19 +1036,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-186)
 
-  Source: [entities.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-170) · [entities.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-104) · [LMX adapter: document.lm2:111554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111554)
+  Source: [entities.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-170) · [entities.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-104) · [LMX adapter: document.lm2:109094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109094)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c57a4a4765df68f0).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118438)
+- [`document\xml\xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115978)
 
   Build a copy of an entity table.
 
   **Result:** the new xmlEntitiesTable or NULL in case of error.
 
-  **Call shape [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118438):**
+  **Call shape [`xmlCopyEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115978):**
 
   ```lm2
   document\xml\libxml2\xmlCopyEntitiesTable(input_table)
@@ -1063,19 +1063,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-665)
 
-  Source: [entities.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-656) · [entities.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-148) · [LMX adapter: document.lm2:118431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118431)
+  Source: [entities.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-656) · [entities.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-148) · [LMX adapter: document.lm2:115971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5e8043a2db11b06c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L116958)
+- [`document\xml\xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114498)
 
   Create and initialize an empty entities hash table.
 
   **Result:** the xmlEntitiesTable just created or NULL in case of error.
 
-  **Call shape [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L116958):**
+  **Call shape [`xmlCreateEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L114498):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEntitiesTable()
@@ -1090,19 +1090,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-564)
 
-  Source: [entities.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-556) · [entities.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-145) · [LMX adapter: document.lm2:116951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116951)
+  Source: [entities.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-556) · [entities.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-145) · [LMX adapter: document.lm2:114491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c0e51e5b3092e85).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117448)
+- [`document\xml\xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114988)
 
   Create a parser context for an external entity Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time.
 
   **Result:** the new parser context or NULL
 
-  **Call shape [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L117448):**
+  **Call shape [`xmlCreateEntityParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114988):**
 
   ```lm2
   document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
@@ -1117,17 +1117,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:12408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12408)
 
-  Source: [parser.c:12395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12395) · [parserInternals.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-274) · [LMX adapter: document.lm2:117438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117438)
+  Source: [parser.c:12395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12395) · [parserInternals.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-274) · [LMX adapter: document.lm2:114978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114978)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d44b45075a1ef2ea).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L109218)
+- [`document\xml\xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106758)
 
   Dumps debug information for all the entities in use by the document
 
-  **Call shape [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L109218):**
+  **Call shape [`xmlDebugDumpEntities`](../../docs/core_catalog/bindings/document.lm2#L106758):**
 
   ```lm2
   document\xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
@@ -1135,17 +1135,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [debugXML.c:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1341)
 
-  Source: [debugXML.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1334) · [debugXML.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-64) · [LMX adapter: document.lm2:109197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109197)
+  Source: [debugXML.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1334) · [debugXML.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FdebugXML.h&lang=en#line-64) · [LMX adapter: document.lm2:106737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eee96d4ac2a97c89).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L111062)
+- [`document\xml\xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108602)
 
   This will dump the content of the entity table as an XML DTD definition.
 
-  **Call shape [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L111062):**
+  **Call shape [`xmlDumpEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L108602):**
 
   ```lm2
   document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
@@ -1160,17 +1160,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-717)
 
-  Source: [entities.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-707) · [entities.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-155) · [LMX adapter: document.lm2:111054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111054)
+  Source: [entities.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-707) · [entities.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-155) · [LMX adapter: document.lm2:108594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108594)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e11269afd4d8ddad).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L111075)
+- [`document\xml\xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108615)
 
   This will dump the content of the entity table as an XML DTD definition.
 
-  **Call shape [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L111075):**
+  **Call shape [`xmlDumpEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L108615):**
 
   ```lm2
   document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
@@ -1185,19 +1185,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-681)
 
-  Source: [entities.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-671) · [entities.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-159) · [LMX adapter: document.lm2:111067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111067)
+  Source: [entities.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-671) · [entities.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-159) · [LMX adapter: document.lm2:108607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb79e9f89fdcace0).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L111626)
+- [`document\xml\xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109166)
 
   Replace special characters with predefined entities or numeric character references.
 
   **Result:** a newly allocated string with substitutions.
 
-  **Call shape [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L111626):**
+  **Call shape [`xmlEncodeEntitiesReentrant`](../../docs/core_catalog/bindings/document.lm2#L109166):**
 
   ```lm2
   document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
@@ -1224,17 +1224,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-522)
 
-  Source: [entities.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-500) · [entities.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-138) · [LMX adapter: document.lm2:111617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111617)
+  Source: [entities.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-500) · [entities.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-138) · [LMX adapter: document.lm2:109157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3af3562d1b1ee7e3).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118427)
+- [`document\xml\xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115967)
 
   Deallocate the memory used by an entities hash table.
 
-  **Call shape [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L118427):**
+  **Call shape [`xmlFreeEntitiesTable`](../../docs/core_catalog/bindings/document.lm2#L115967):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEntitiesTable(input_table)
@@ -1249,17 +1249,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-588)
 
-  Source: [entities.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-580) · [entities.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-151) · [LMX adapter: document.lm2:118421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118421)
+  Source: [entities.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-580) · [entities.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-151) · [LMX adapter: document.lm2:115961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c92929dd081cade6).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L118448)
+- [`document\xml\xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115988)
 
   Frees the entity.
 
-  **Call shape [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L118448):**
+  **Call shape [`xmlFreeEntity`](../../docs/core_catalog/bindings/document.lm2#L115988):**
 
   ```lm2
   document\xml\libxml2\xmlFreeEntity(input_entity)
@@ -1267,19 +1267,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-84)
 
-  Source: [entities.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-78) · [entities.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-102) · [LMX adapter: document.lm2:118443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118443)
+  Source: [entities.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-78) · [entities.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-102) · [LMX adapter: document.lm2:115983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d69dfdac84890da4).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L110247)
+- [`document\xml\xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107787)
 
   Look up a general entity in the internal and external subset of `doc`. Also checks for predefined entities.
 
   **Result:** a pointer to the entity or NULL if not found.
 
-  **Call shape [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L110247):**
+  **Call shape [`xmlGetDocEntity`](../../docs/core_catalog/bindings/document.lm2#L107787):**
 
   ```lm2
   document\xml\libxml2\xmlGetDocEntity(input_doc input_name)
@@ -1287,19 +1287,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-476)
 
-  Source: [entities.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-467) · [entities.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-129) · [LMX adapter: document.lm2:110238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110238)
+  Source: [entities.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-467) · [entities.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-129) · [LMX adapter: document.lm2:107778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_843d83d1883a3f67).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117147)
+- [`document\xml\xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114687)
 
   Get the default external entity resolver function for the application
 
   **Result:** the #xmlExternalEntityLoader function pointer
 
-  **Call shape [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117147):**
+  **Call shape [`xmlGetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L114687):**
 
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
@@ -1314,19 +1314,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2628)
 
-  Source: [parserInternals.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2620) · [parser.h:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1677) · [LMX adapter: document.lm2:117140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117140)
+  Source: [parserInternals.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2620) · [parser.h:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1677) · [LMX adapter: document.lm2:114680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f9a83d01ca80b58a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L111661)
+- [`document\xml\xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109201)
 
   Look up a paramater entity in the internal and external subset of `doc`.
 
   **Result:** a pointer to the entity or NULL if not found.
 
-  **Call shape [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L111661):**
+  **Call shape [`xmlGetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109201):**
 
   ```lm2
   document\xml\libxml2\xmlGetParameterEntity(input_doc input_name)
@@ -1334,19 +1334,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-428)
 
-  Source: [entities.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-419) · [entities.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-135) · [LMX adapter: document.lm2:111644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111644)
+  Source: [entities.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-419) · [entities.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-135) · [LMX adapter: document.lm2:109184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_796c59e50a6db516).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L117555)
+- [`document\xml\xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115095)
 
   Look up a predefined entity.
 
   **Result:** the entity, or NULL if not found.
 
-  **Call shape [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L117555):**
+  **Call shape [`xmlGetPredefinedEntity`](../../docs/core_catalog/bindings/document.lm2#L115095):**
 
   ```lm2
   document\xml\libxml2\xmlGetPredefinedEntity(input_name)
@@ -1358,27 +1358,27 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   Save the address returned by `xmlGetPredefinedEntity` and check it before accessing the data.
 
   ```lm2
-  @document\xml\libxml2\xmlEntity: address := document\xml\libxml2\xmlGetPredefinedEntity(name)
-  int: hasAddress := address != 0
+  address :@document\xml\libxml2\xmlEntity document\xml\libxml2\xmlGetPredefinedEntity(name)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [entities.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-306)
 
-  Source: [entities.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-299) · [entities.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-127) · [LMX adapter: document.lm2:117548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117548)
+  Source: [entities.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-299) · [entities.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-127) · [LMX adapter: document.lm2:115088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60f6e7f179fb840f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L108445)
+- [`document\xml\xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105985)
 
   `URL` is a filename or URL. If if contains the substring "://", it is assumed to be a Legacy Extended IRI. Otherwise, it is treated as a filesystem path.
 
   **Result:** the xmlParserInput or NULL
 
-  **Call shape [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L108445):**
+  **Call shape [`xmlLoadExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L105985):**
 
   ```lm2
   document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
@@ -1411,19 +1411,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2743)
 
-  Source: [parserInternals.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2712) · [parser.h:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1679) · [LMX adapter: document.lm2:108434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108434)
+  Source: [parserInternals.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2712) · [parser.h:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1679) · [LMX adapter: document.lm2:105974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55a646d247e9f701).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L111743)
+- [`document\xml\xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109283)
 
   Create a new entity.
 
   **Result:** a pointer to the entity or NULL in case of error
 
-  **Call shape [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L111743):**
+  **Call shape [`xmlNewEntity`](../../docs/core_catalog/bindings/document.lm2#L109283):**
 
   ```lm2
   document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
@@ -1441,19 +1441,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-396)
 
-  Source: [entities.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-379) · [entities.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-95) · [LMX adapter: document.lm2:111704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111704)
+  Source: [entities.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-379) · [entities.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-95) · [LMX adapter: document.lm2:109244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8288f2312938b35).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L114138)
+- [`document\xml\xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111678)
 
   Create a new input stream based on an xmlEntity
 
   **Result:** the new input stream or NULL
 
-  **Call shape [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L114138):**
+  **Call shape [`xmlNewEntityInputStream`](../../docs/core_catalog/bindings/document.lm2#L111678):**
 
   ```lm2
   document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
@@ -1468,19 +1468,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2224)
 
-  Source: [parserInternals.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2214) · [parserInternals.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-302) · [LMX adapter: document.lm2:114129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114129)
+  Source: [parserInternals.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2214) · [parserInternals.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-302) · [LMX adapter: document.lm2:111669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25c2ec0b3d246763).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L108430)
+- [`document\xml\xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105970)
 
   A specific entity loader disabling network accesses, though still allowing local catalog accesses for resolution.
 
   **Result:** a new allocated xmlParserInput, or NULL.
 
-  **Call shape [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L108430):**
+  **Call shape [`xmlNoNetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L105970):**
 
   ```lm2
   document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
@@ -1495,20 +1495,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2582)
 
-  Source: [parserInternals.c:2570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2570) · [xmlIO.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-327) · [LMX adapter: document.lm2:108419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108419)
+  Source: [parserInternals.c:2570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2570) · [xmlIO.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxmlIO.h&lang=en#line-327) · [LMX adapter: document.lm2:105959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3d8ca4d26d8c24f2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113897)
+- [`document\xml\xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111437)
 
   Parse an external general entity within an existing parsing context An external general parsed entity is well-formed if it matches the production labeled extParsedEnt.
 
   **Result:** 0 if the entity is well formed, -1 in case of args problem and
   the parser error code otherwise
 
-  **Call shape [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113897):**
+  **Call shape [`xmlParseCtxtExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L111437):**
 
   ```lm2
   document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
@@ -1523,19 +1523,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11920)
 
-  Source: [parser.c:11904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11904) · [parser.h:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1584) · [LMX adapter: document.lm2:113884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113884)
+  Source: [parser.c:11904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11904) · [parser.h:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1584) · [LMX adapter: document.lm2:111424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111424)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7005b4344002d76f).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L107972)
+- [`document\xml\xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105512)
 
   Parse an XML external entity out of context and build a tree.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L107972):**
+  **Call shape [`xmlParseEntity`](../../docs/core_catalog/bindings/document.lm2#L105512):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntity(input_filename)
@@ -1557,17 +1557,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:12390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12390)
 
-  Source: [parser.c:12373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12373) · [parser.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1520) · [LMX adapter: document.lm2:107958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107958)
+  Source: [parser.c:12373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12373) · [parser.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1520) · [LMX adapter: document.lm2:105498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105498)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2fa7c4468f174e5e).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L119051)
+- [`document\xml\xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116591)
 
   Parse an entity declaration. Always consumes '<!'.
 
-  **Call shape [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L119051):**
+  **Call shape [`xmlParseEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L116591):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
@@ -1597,17 +1597,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:5447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5447)
 
-  Source: [parser.c:5423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5423) · [parserInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-377) · [LMX adapter: document.lm2:118997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118997)
+  Source: [parser.c:5423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5423) · [parserInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-377) · [LMX adapter: document.lm2:116537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116537)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6c2b4ead08016bf2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L119287)
+- [`document\xml\xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116827)
 
   **Result:** the xmlEntity if found, or NULL otherwise.
 
-  **Call shape [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L119287):**
+  **Call shape [`xmlParseEntityRef`](../../docs/core_catalog/bindings/document.lm2#L116827):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityRef(input_ctxt)
@@ -1622,19 +1622,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7530)
 
-  Source: [parser.c:7523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7523) · [parserInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-425) · [LMX adapter: document.lm2:119281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-119281)
+  Source: [parser.c:7523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7523) · [parserInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-425) · [LMX adapter: document.lm2:116821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116821)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fd9a566aff0f77f6).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L114003)
+- [`document\xml\xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111543)
 
   Parse a value for ENTITY declarations
 
   **Result:** the EntityValue parsed with reference substituted or NULL
 
-  **Call shape [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L114003):**
+  **Call shape [`xmlParseEntityValue`](../../docs/core_catalog/bindings/document.lm2#L111543):**
 
   ```lm2
   document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
@@ -1652,20 +1652,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3647)
 
-  Source: [parser.c:3634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3634) · [parserInternals.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-343) · [LMX adapter: document.lm2:113994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113994)
+  Source: [parser.c:3634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3634) · [parserInternals.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-343) · [LMX adapter: document.lm2:111534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111534)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25173f0af46ddca3).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L112261)
+- [`document\xml\xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109801)
 
   Parse an external general entity An external general parsed entity is well-formed if it matches the production labeled extParsedEnt.
 
   **Result:** 0 if the entity is well formed, -1 in case of args problem and
   the parser error code otherwise
 
-  **Call shape [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L112261):**
+  **Call shape [`xmlParseExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L109801):**
 
   ```lm2
   document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
@@ -1685,17 +1685,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:11973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11973)
 
-  Source: [parser.c:11949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11949) · [parser.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1575) · [LMX adapter: document.lm2:112242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112242)
+  Source: [parser.c:11949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11949) · [parser.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1575) · [LMX adapter: document.lm2:109782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f385bdecab13f9a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109525)
+- [`document\xml\xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107065)
 
   An entity definition has been parsed
 
-  **Call shape [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109525):**
+  **Call shape [`xmlSAX2EntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107065):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
@@ -1703,19 +1703,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [SAX2.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-520)
 
-  Source: [SAX2.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-509) · [SAX2.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-66) · [LMX adapter: document.lm2:109511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109511)
+  Source: [SAX2.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-509) · [SAX2.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-66) · [LMX adapter: document.lm2:107051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107051)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8f41acc9cb9c62fc).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L109432)
+- [`document\xml\xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106972)
 
   Get an entity by name
 
   **Result:** the xmlEntity if found.
 
-  **Call shape [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L109432):**
+  **Call shape [`xmlSAX2GetEntity`](../../docs/core_catalog/bindings/document.lm2#L106972):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
@@ -1723,19 +1723,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [SAX2.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-453)
 
-  Source: [SAX2.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-445) · [SAX2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-55) · [LMX adapter: document.lm2:109423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109423)
+  Source: [SAX2.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-445) · [SAX2.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-55) · [LMX adapter: document.lm2:106963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_57ec6985ef5a6228).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109440)
+- [`document\xml\xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106980)
 
   Get a parameter entity by name
 
   **Result:** the xmlEntity if found.
 
-  **Call shape [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L109440):**
+  **Call shape [`xmlSAX2GetParameterEntity`](../../docs/core_catalog/bindings/document.lm2#L106980):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
@@ -1743,19 +1743,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [SAX2.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-497)
 
-  Source: [SAX2.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-489) · [SAX2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-58) · [LMX adapter: document.lm2:109423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109423)
+  Source: [SAX2.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-489) · [SAX2.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-58) · [LMX adapter: document.lm2:106963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-106963)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c9353fee3578c16).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L109570)
+- [`document\xml\xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107110)
 
   This is only used to load DTDs. The preferred way to install custom resolvers is #xmlCtxtSetResourceLoader.
 
   **Result:** a parser input.
 
-  **Call shape [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L109570):**
+  **Call shape [`xmlSAX2ResolveEntity`](../../docs/core_catalog/bindings/document.lm2#L107110):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
@@ -1763,17 +1763,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [SAX2.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-394)
 
-  Source: [SAX2.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-384) · [SAX2.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-61) · [LMX adapter: document.lm2:109560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109560)
+  Source: [SAX2.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-384) · [SAX2.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-61) · [LMX adapter: document.lm2:107100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_051e20c268cda768).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109685)
+- [`document\xml\xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107225)
 
   What to do when an unparsed entity declaration is parsed
 
-  **Call shape [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L109685):**
+  **Call shape [`xmlSAX2UnparsedEntityDecl`](../../docs/core_catalog/bindings/document.lm2#L107225):**
 
   ```lm2
   document\xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
@@ -1781,19 +1781,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [SAX2.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-766)
 
-  Source: [SAX2.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-756) · [SAX2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-91) · [LMX adapter: document.lm2:109675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109675)
+  Source: [SAX2.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-756) · [SAX2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=en#line-91) · [LMX adapter: document.lm2:107215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1b34fa161afb3f9).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L114656)
+- [`document\xml\xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112196)
 
   Parse an XML external entity out of context and build a tree. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
   **Result:** the resulting document tree
 
-  **Call shape [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L114656):**
+  **Call shape [`xmlSAXParseEntity`](../../docs/core_catalog/bindings/document.lm2#L112196):**
 
   ```lm2
   document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
@@ -1815,17 +1815,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12341)
 
-  Source: [parser.c:12321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12321) · [parser.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1516) · [LMX adapter: document.lm2:114646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114646)
+  Source: [parser.c:12321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12321) · [parser.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1516) · [LMX adapter: document.lm2:112186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-112186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081fb6d8c61f1944).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Simple API for XML](https://en.wikipedia.org/wiki/Simple_API_for_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L120962)
+- [`document\xml\xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117974)
 
   External entities handling actually implemented in xmlIO.
 
-  **Call shape [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L120962):**
+  **Call shape [`xmlSetExternalEntityLoader`](../../docs/core_catalog/bindings/document.lm2#L117974):**
 
   ```lm2
   document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
@@ -1844,15 +1844,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2616)
 
-  Source: [parserInternals.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2606) · [parser.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1670) · [LMX adapter: document.lm2:120957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120957)
+  Source: [parserInternals.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2606) · [parser.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1670) · [LMX adapter: document.lm2:117969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2496e55456346fad).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113865)
+- [`document\xml\xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111405)
 
-  **Call shape [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113865):**
+  **Call shape [`xmlStringDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111405):**
 
   ```lm2
   document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
@@ -1860,15 +1860,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2823)
 
-  Source: [parserInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-490) · [LMX adapter: document.lm2:113851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113851) · [parserInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-493) · [LMX adapter: document.lm2:113851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113851)
+  Source: [parserInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-490) · [LMX adapter: document.lm2:111391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111391) · [parserInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-493) · [LMX adapter: document.lm2:111391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111391)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_963e1e2115358ba5).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113846)
+- [`document\xml\xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111386)
 
-  **Call shape [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L113846):**
+  **Call shape [`xmlStringLenDecodeEntities`](../../docs/core_catalog/bindings/document.lm2#L111386):**
 
   ```lm2
   document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
@@ -1876,19 +1876,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parser.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2797)
 
-  Source: [parserInternals.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-501) · [LMX adapter: document.lm2:113831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113831)
+  Source: [parserInternals.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FparserInternals.h&lang=en#line-501) · [LMX adapter: document.lm2:111371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111371)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a1ff2af3a272d8f4).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L108273)
+- [`document\xml\xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105813)
 
   Set and return the previous value for default entity support.
 
   **Result:** the last value for 0 for no substitution, 1 for substitution.
 
-  **Call shape [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L108273):**
+  **Call shape [`xmlSubstituteEntitiesDefault`](../../docs/core_catalog/bindings/document.lm2#L105813):**
 
   ```lm2
   document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
@@ -1903,19 +1903,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [parserInternals.c:3714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3714)
 
-  Source: [parserInternals.c:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3704) · [parser.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1415) · [LMX adapter: document.lm2:108254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108254)
+  Source: [parserInternals.c:3704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3704) · [parser.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1415) · [LMX adapter: document.lm2:105794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0000c583b0508da9).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108239)
+- [`document\xml\xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105779)
 
   Set per-thread default value.
 
   **Result:** the old value
 
-  **Call shape [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L108239):**
+  **Call shape [`xmlThrDefSubstituteEntitiesDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105779):**
 
   ```lm2
   document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
@@ -1930,7 +1930,7 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [globals.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1052)
 
-  Source: [globals.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1044) · [parser.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1429) · [LMX adapter: document.lm2:108178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-108178)
+  Source: [globals.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1044) · [parser.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fparser.h&lang=en#line-1429) · [LMX adapter: document.lm2:105718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-105718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f7145269d39e963).
 
@@ -1943,13 +1943,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 | `ctxt`, `doc`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `doc`, `flags`, `tree`, `data`, `handler`, `node`, `func`, `loader` | The document/subtree for XInclude, processing flags and a loader with user data. Loader returns input for an external document. |
 
-- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L116879)
+- [`document\xml\xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114419)
 
   The default detection routine, can be overridden, they call the default detection callbacks.
 
   **Result:** the current function or NULL;
 
-  **Call shape [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L116879):**
+  **Call shape [`xlinkGetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L114419):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultDetect()
@@ -1980,19 +1980,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xlink.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-69)
 
-  Source: [xlink.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-61) · [xlink.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-161) · [LMX adapter: document.lm2:116872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116872)
+  Source: [xlink.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-61) · [xlink.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-161) · [LMX adapter: document.lm2:114412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114412)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2276a243e749ca88).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L116938)
+- [`document\xml\xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114478)
 
   Routines to set/get the default handlers.
 
   **Result:** the current xlinkHandler value.
 
-  **Call shape [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L116938):**
+  **Call shape [`xlinkGetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L114478):**
 
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
@@ -2009,20 +2009,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xlink.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-44)
 
-  Source: [xlink.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-36) · [xlink.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-173) · [LMX adapter: document.lm2:116931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116931)
+  Source: [xlink.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-36) · [xlink.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-173) · [LMX adapter: document.lm2:114471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114471)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f13928b393602cf7).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L111962)
+- [`document\xml\xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109502)
 
   Link detection module itself.
 
   **Result:** the xlinkType of the node (XLINK_TYPE_NONE if there is no
   link detected.
 
-  **Call shape [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L111962):**
+  **Call shape [`xlinkIsLink`](../../docs/core_catalog/bindings/document.lm2#L109502):**
 
   ```lm2
   document\xml\libxml2\xlinkIsLink(input_doc input_node)
@@ -2043,17 +2043,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xlink.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-107)
 
-  Source: [xlink.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-92) · [xlink.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-183) · [LMX adapter: document.lm2:111953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111953)
+  Source: [xlink.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-92) · [xlink.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-183) · [LMX adapter: document.lm2:109493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109493)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6fb82afcdc6cd20c).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L120385)
+- [`document\xml\xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117877)
 
   Set the default xlink detection routine
 
-  **Call shape [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L120385):**
+  **Call shape [`xlinkSetDefaultDetect`](../../docs/core_catalog/bindings/document.lm2#L117877):**
 
   ```lm2
   document\xml\libxml2\xlinkSetDefaultDetect(input_func)
@@ -2068,17 +2068,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xlink.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-81)
 
-  Source: [xlink.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-73) · [xlink.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-171) · [LMX adapter: document.lm2:120379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120379)
+  Source: [xlink.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-73) · [xlink.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-171) · [LMX adapter: document.lm2:117871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117871)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_474f7490d29d38f2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L118023)
+- [`document\xml\xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115563)
 
   Set the default xlink handlers
 
-  **Call shape [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L118023):**
+  **Call shape [`xlinkSetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L115563):**
 
   ```lm2
   document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
@@ -2093,15 +2093,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xlink.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-57)
 
-  Source: [xlink.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-49) · [xlink.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-181) · [LMX adapter: document.lm2:118017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118017)
+  Source: [xlink.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-49) · [xlink.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxlink.h&lang=en#line-181) · [LMX adapter: document.lm2:115557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115557)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36d9fc72e660c58d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L110234)
+- [`document\xml\xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107774)
 
-  **Call shape [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L110234):**
+  **Call shape [`xmlEncodeSpecialChars`](../../docs/core_catalog/bindings/document.lm2#L107774):**
 
   ```lm2
   document\xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
@@ -2109,17 +2109,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [entities.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-548)
 
-  Source: [entities.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-141) · [LMX adapter: document.lm2:110227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110227)
+  Source: [entities.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fentities.h&lang=en#line-141) · [LMX adapter: document.lm2:107767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_33d3379b2bfc2fb2).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L120250)
+- [`document\xml\xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117790)
 
   Free an XInclude context
 
-  **Call shape [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L120250):**
+  **Call shape [`xmlXIncludeFreeContext`](../../docs/core_catalog/bindings/document.lm2#L117790):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
@@ -2127,17 +2127,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-281)
 
-  Source: [xinclude.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-275) · [xinclude.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-112) · [LMX adapter: document.lm2:120245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120245)
+  Source: [xinclude.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-275) · [xinclude.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-112) · [LMX adapter: document.lm2:117785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117785)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7afb7be9afdb3b06).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L120241)
+- [`document\xml\xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117781)
 
   **Result:** the last error code.
 
-  **Call shape [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L120241):**
+  **Call shape [`xmlXIncludeGetLastError`](../../docs/core_catalog/bindings/document.lm2#L117781):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
@@ -2152,19 +2152,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1978)
 
-  Source: [xinclude.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1971) · [xinclude.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-110) · [LMX adapter: document.lm2:120235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-120235)
+  Source: [xinclude.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1971) · [xinclude.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-110) · [LMX adapter: document.lm2:117775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-117775)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_64ba0307348ee735).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L118350)
+- [`document\xml\xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115890)
 
   contextual processing
 
   **Result:** the new set
 
-  **Call shape [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L118350):**
+  **Call shape [`xmlXIncludeNewContext`](../../docs/core_catalog/bindings/document.lm2#L115890):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeNewContext(input_doc)
@@ -2179,20 +2179,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-258)
 
-  Source: [xinclude.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-251) · [xinclude.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-93) · [LMX adapter: document.lm2:118343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118343)
+  Source: [xinclude.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-251) · [xinclude.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-93) · [LMX adapter: document.lm2:115883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115883)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b1f76d10f91fca44).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L118317)
+- [`document\xml\xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115857)
 
   standalone processing
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L118317):**
+  **Call shape [`xmlXIncludeProcess`](../../docs/core_catalog/bindings/document.lm2#L115857):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcess(input_doc)
@@ -2207,20 +2207,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2126)
 
-  Source: [xinclude.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2118) · [xinclude.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-72) · [LMX adapter: document.lm2:118310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118310)
+  Source: [xinclude.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2118) · [xinclude.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-72) · [LMX adapter: document.lm2:115850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-115850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fe3a5f8bf493eb1d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L111508)
+- [`document\xml\xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109048)
 
   Implement the XInclude substitution on the XML document `doc`
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L111508):**
+  **Call shape [`xmlXIncludeProcessFlags`](../../docs/core_catalog/bindings/document.lm2#L109048):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
@@ -2228,20 +2228,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2114)
 
-  Source: [xinclude.c:2105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2105) · [xinclude.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-78) · [LMX adapter: document.lm2:111499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111499)
+  Source: [xinclude.c:2105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2105) · [xinclude.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-78) · [LMX adapter: document.lm2:109039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109039)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_54f835528add937a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L111549)
+- [`document\xml\xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109089)
 
   Implement the XInclude substitution on the XML document `doc`
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L111549):**
+  **Call shape [`xmlXIncludeProcessFlagsData`](../../docs/core_catalog/bindings/document.lm2#L109089):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
@@ -2249,20 +2249,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2094)
 
-  Source: [xinclude.c:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2083) · [xinclude.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-81) · [LMX adapter: document.lm2:111537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-111537)
+  Source: [xinclude.c:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2083) · [xinclude.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-81) · [LMX adapter: document.lm2:109077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-109077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_804314a11c15a16a).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L116476)
+- [`document\xml\xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114016)
 
   Implement the XInclude substitution for the given subtree reusing the information and data coming from the given context.
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L116476):**
+  **Call shape [`xmlXIncludeProcessNode`](../../docs/core_catalog/bindings/document.lm2#L114016):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
@@ -2270,20 +2270,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2180)
 
-  Source: [xinclude.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2170) · [xinclude.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-114) · [LMX adapter: document.lm2:116466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116466)
+  Source: [xinclude.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2170) · [xinclude.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-114) · [LMX adapter: document.lm2:114006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ca24df80b2efd99).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L118828)
+- [`document\xml\xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116368)
 
   Implement the XInclude substitution for the given subtree
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L118828):**
+  **Call shape [`xmlXIncludeProcessTree`](../../docs/core_catalog/bindings/document.lm2#L116368):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTree(input_tree)
@@ -2291,20 +2291,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2166)
 
-  Source: [xinclude.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2158) · [xinclude.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-89) · [LMX adapter: document.lm2:118821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-118821)
+  Source: [xinclude.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2158) · [xinclude.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-89) · [LMX adapter: document.lm2:116361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_09be2b1e7c486444).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L113038)
+- [`document\xml\xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110578)
 
   Implement the XInclude substitution for the given subtree
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L113038):**
+  **Call shape [`xmlXIncludeProcessTreeFlags`](../../docs/core_catalog/bindings/document.lm2#L110578):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
@@ -2312,20 +2312,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2139)
 
-  Source: [xinclude.c:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2130) · [xinclude.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-91) · [LMX adapter: document.lm2:113029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113029)
+  Source: [xinclude.c:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2130) · [xinclude.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-91) · [LMX adapter: document.lm2:110569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110569)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bb00ba9e08a6f1dd).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L113055)
+- [`document\xml\xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110595)
 
   Implement the XInclude substitution on the XML node `tree`
 
   **Result:** 0 if no substitution were done, -1 if some processing failed
   or the number of substitutions done.
 
-  **Call shape [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L113055):**
+  **Call shape [`xmlXIncludeProcessTreeFlagsData`](../../docs/core_catalog/bindings/document.lm2#L110595):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
@@ -2333,17 +2333,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2062)
 
-  Source: [xinclude.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2050) · [xinclude.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-85) · [LMX adapter: document.lm2:113043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113043)
+  Source: [xinclude.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2050) · [xinclude.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-85) · [LMX adapter: document.lm2:110583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-110583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3cde7367f71fb5ab).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L116505)
+- [`document\xml\xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114045)
 
   Register a callback function that will be called on errors and warnings. If handler is NULL, the error handler will be deactivated.
 
-  **Call shape [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L116505):**
+  **Call shape [`xmlXIncludeSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L114045):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
@@ -2358,19 +2358,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1994)
 
-  Source: [xinclude.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1984) · [xinclude.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-102) · [LMX adapter: document.lm2:116495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116495)
+  Source: [xinclude.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1984) · [xinclude.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-102) · [LMX adapter: document.lm2:114035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114035)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_25211cfa64b2d51d).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L116461)
+- [`document\xml\xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114001)
 
   Set the flags used for further processing of XML resources.
 
   **Result:** 0 in case of success and -1 in case of error.
 
-  **Call shape [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L116461):**
+  **Call shape [`xmlXIncludeSetFlags`](../../docs/core_catalog/bindings/document.lm2#L114001):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
@@ -2378,17 +2378,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2028)
 
-  Source: [xinclude.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2020) · [xinclude.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-99) · [LMX adapter: document.lm2:116452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116452)
+  Source: [xinclude.c:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2020) · [xinclude.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-99) · [LMX adapter: document.lm2:113992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-113992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ad6a8e4b00b6af49).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
 
-- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L116490)
+- [`document\xml\xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114030)
 
   Register a callback function that will be called to load included documents.
 
-  **Call shape [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L116490):**
+  **Call shape [`xmlXIncludeSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L114030):**
 
   ```lm2
   document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
@@ -2403,7 +2403,7 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   **C implementation:** [xinclude.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2012)
 
-  Source: [xinclude.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2002) · [xinclude.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-106) · [LMX adapter: document.lm2:116481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-116481)
+  Source: [xinclude.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2002) · [xinclude.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxinclude.h&lang=en#line-106) · [LMX adapter: document.lm2:114021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-114021)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_90b0d45d45b785d7).
 

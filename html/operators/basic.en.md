@@ -2,7 +2,7 @@
 
 [All operator groups](../operators.en.md)
 
-A form can describe data or specify an action. For instance, `int: x := 5` creates a place for a number, `x := 7` changes its contents, and `f(x)` passes the value to a method expecting a number.
+A form can describe data or specify an action. For instance, `x :int 5` creates a place for a number, `x := 7` changes its contents, and `f(x)` passes the value to a method expecting a number.
 
 Look up a sign in the tables. The links below them lead to its rules and examples.
 
@@ -14,8 +14,8 @@ Look up a sign in the tables. The links below them lead to its rules and example
 
 | Form | Action |
 | --- | --- |
-| `@value` | Obtain the address of the selected place; for an `lmx` link, obtain a pointer to its target Structure. |
-| `\pointer` | Access the place addressed by the pointer. |
+| `@value` | Obtain the address of the selected variable place, or the named Structure itself. |
+| `pointer@` | Dereference the pointer; the postfix sign adjoins its operand. |
 | `place := value` | Write to the selected place and return the written value. |
 | `places := values` | Match a group of places to a group of values; obtain all values and check the count before the first write. |
 
@@ -35,18 +35,23 @@ Look up a sign in the tables. The links below them lead to its rules and example
 
 | Form | Action |
 | --- | --- |
-| `T: name := value` | In Structure `T` declare an unknown name with an initial value. |
-| `T: name` | Describe a place requiring T without an initial value. |
-| `@: name := value`, `@T: name := value` | Declare and initialize a pointer. |
-| `[]: name`, `[]T: name`, `[N]T: name` | Declare an Array without an explicit element type, a dynamic typed Array or a fixed typed Array. |
-| `@T`, `[]T`, `[N]T` in TYPE role | Construct a pointer or Array type description. |
-| `nil: T` | Represent absence of a value of primitive type T. |
+| `name :T value` | Declare one named place using descriptor variable T. |
+| `name :int value` | Declare one named primitive leaf; reach it as `S\name`. |
+| `name :T` | Declare a formal place filled by common argument/default rules. |
+| `int: a := 1, b := 2` | Declare a named dense `[2]int` group; reach fields through `S\int\a`. |
+| `p :@T value` | Declare and initialize a typed pointer. |
+| `values :[]T source` | Declare an Array under its complete requirement. |
+| `@T`, `[]T`, `[N]T` in TYPE | Describe a pointer or Array type. |
+| `case: int: fields` | Declare an ordinary branch named int, not int variables. |
+| `nil: T` | Represent absence under the receiving contract. |
 
-Array construction also takes place without an initializer. A graph path retains the type, as in `S\int\x`. The call namespace sees the short name `x`. The pair `lmx: T` and `T: x` specifies a type by reference. A head such as `type(sample): x` can compute it directly.
+Ordinary user Structures do not declare variables. A supplied argument skips its default; an unfilled required place is an error. An explicit empty Array is a value with a descriptor. Constant types have shared descriptions; computed types are resolved anew in a frame-local descriptor. Published storage uses single declarations; other multi-variable series retain their group.
 
-Storage for returned locals and computed results is provided automatically, including `return: @(\right / 2)`.
+Returned local values and computed results receive storage automatically, for example `return: @(right / 2)`.
 
-**User operator.** A single first input `lmx: T` receives the common operation type. The marker `operatorPriority: "*"` sets precedence and separates the left and right inputs, one per side. Each use determines the form. An absent side receives `nil` and counts as unsupplied. Explicit 0 counts as supplied. Only a supplied depth adds `depth := n` last. See the [example and grouping rules](../LMX_semantics.en.md#operand-receiver).
+**User operator.** Unary and binary forms are registered in `sys.operators`; unary registration selects its attachment side. User operators have the highest expression-operator priority. Generic `T` is supplied automatically under the common call contract, also for ordinary calls. `operatorPriority` no longer separates DATA. `required` checks the supplied inputs; an admitted absent side is `nil`, while explicit zero is a value. Only a written depth modifier adds named `depth := n`. [Grouping rules](../LMX_semantics.en.md#operand-receiver).
+
+The library example stores `operation :@` and `template :lmx` in `FxOperatorRegistration`. `FxOperatorTemplates\prefix`, `\suffix` and `\binary` contain `left :int` and `right :int` with values `0/1`, `1/0` and `1/1`; `0/0` is invalid. Type and depth arguments do not count as operands. One method may have several registrations. `FxRegisterOperator\register(operation template)` and `FxAsOperand\asOperand(operation template)` return the same method. These are ordinary LMX library names. [Registration source](../../docs/spec/patterns/LMX_Fn_Receivers/src/operator_registration.lmx).
 
 [Signatures and calls](call.en.md#base-call-forms)
 
@@ -84,12 +89,12 @@ An unlabelled transfer selects the nearest eligible region. A label can select a
 | `satisfies(candidate, requirement, Consumer)` | Check Consumer's used fields at every explicitly used nesting level and primitive compatibility under the actor's table, then run the specified `test`; cache the result. |
 | `test` | Define an analytical check of a value or behavior to run during `satisfies`. |
 | `required` | Check explicit supply of an input in this call. DATA checks before CODE begins, CODE checks when the line is reached. |
-| `context` | Accept a value from the caller. Supply a type, e.g. `context: int: x` or `context: T: x` after `lmx: T`. |
+| `context` | Accept a value from the caller. Supply a type, e.g. `context: x :int` or `context: x :T` after `T :lmx`. |
 | `const` | Protect a binding against assignment. |
 | `immutable` | Protect a value through every reference to it. |
 | `independent` | Construct an independent structural root with `parent = 0`. |
 
-Each actor has a conversion table inherited by child actors. Compiled L2 calls `satisfies` explicitly; the interpreter and L3 perform the specified automatic checks.
+Modifiers are arena address sets containing only true entries; absence means false. `const` and `case` affect direct children. Native L2 performs no implicit runtime modifier or name lookup. Each actor has a conversion table inherited by child actors. Compiled L2 calls `satisfies` explicitly; the interpreter and L3 perform the specified automatic checks.
 
 [Requirements and complete T01](../LMX_semantics.en.md#three-argument-satisfies) · [Qualifiers](../LMX_semantics.en.md#qualification) · [`context`](../LMX_semantics.en.md#context-binding)
 

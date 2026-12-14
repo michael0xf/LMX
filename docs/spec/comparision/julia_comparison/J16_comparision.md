@@ -31,8 +31,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 186 | 384 | 17 |
-| LMX функциональный | 177 | 313 | 13 |
+| LMX процедурный | 184 | 380 | 17 |
+| LMX функциональный | 177 | 312 | 13 |
 | Julia | <span style="color:#176233"><u>103</u></span> | 139 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -41,11 +41,11 @@
 
 ```lmx
 Example:
-    []int: xs
+    xs :[]int
     int: lo hi
     return: int
     run:
-        int: n := length(xs)
+        n :int length(xs)
         if: n = 0
             return: 0
         int:
@@ -55,26 +55,26 @@ Example:
             if: xs[i] >= lo && xs[i] <= hi
                 accepted += 1
             i += 1
-        int: scaled := 1000 * accepted
+        scaled :int (1000 * accepted)
         return: (scaled - scaled % n) / n
 ```
 
-[Полный исходник](source/lmx/procedural/J16.lm3). 186 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J16.lm3). 184 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []int: xs
+    xs :[]int
     int: lo hi
     return: int
     run:
-        throws: copy(@sum\throws)
-        int: n := length(xs)
+        throws: copy(@(sum\throws))
+        n :int length(xs)
         if: n = 0
             return: 0
         int:
-            accepted := \sum((xs >= lo) * (xs <= hi))
+            accepted := sum((xs >= lo) * (xs <= hi))@
             scaled := 1000 * accepted
         return: (scaled - scaled % n) / n
 ```

@@ -4,14 +4,14 @@ include: "../bindings/crypto.lm2"
 MonocypherAuthenticatedMessage:
     return: int
     run:
-        [32]uint8_t: key
-        [24]uint8_t: nonce
+        key :[32]uint8_t
+        nonce :[24]uint8_t
         []uint8_t:
             header := [1 0 2 0]
             message := [108 97 117 110 99 104 32 97 116 32 100 97 119 110]
         [14]uint8_t: ciphertext restored
-        [16]uint8_t: tag
-        size_t: i := 0
+        tag :[16]uint8_t
+        i :size_t 0
         while: i < 32
             key[i] := i
             i += 1
@@ -20,7 +20,7 @@ MonocypherAuthenticatedMessage:
             nonce[i] := 80 + i
             i += 1
         crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-        int: ok := crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+        ok :int (crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
         if: ok != 0
             ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
         ciphertext[0] ^= 1

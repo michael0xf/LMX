@@ -1,21 +1,21 @@
 Probe:
-    int: calls := 0
+    calls :int 0
     Test:
-        int: value
+        value :int
         return: int
         run:
-            Probe\int\calls += 1
+            Probe\calls += 1
             return: value > 0
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@FxThrows\predicate)
-        Probe\int\calls := 0
+        throws: copy(@(FxThrows\predicate))
+        Probe\calls := 0
         int:
-            a := any(items, @Probe\Test\run)
-            ac := Probe\int\calls
-        Probe\int\calls := 0
-        int: b := all(items, @Probe\Test\run)
-        return: (a; ac; b; Probe\int\calls)
+            a := any(items, @(Probe\Test\run))
+            ac := Probe\calls
+        Probe\calls := 0
+        b :int all(items, @(Probe\Test\run))
+        return: (a; ac; b; Probe\calls)

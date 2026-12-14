@@ -16,20 +16,20 @@ FxSort:
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        @: info := FxSeqInfo\get(items)
-        int: count := length(items)
-        @: current := FxSeqSlice\slice(items 0 count)
+        info :@ FxSeqInfo\get(items)
+        count :int length(items)
+        current :@ FxSeqSlice\slice(items 0 count)
         if: count < 2
             return: current
-        @: heldCompare := compare, scratch := FxSeqAllocate\make(info\lmx\arrayType count)
-        int: width := 1
+        @: heldCompare := compare, scratch := FxSeqAllocate\make(info\arrayType count)
+        width :int 1
         while: width < count
-            int: start := 0
+            start :int 0
             while: start < count
-                int: middle := count
+                middle :int count
                 if: width < count - start
                     middle := start + width
-                int: end := count
+                end :int count
                 if: width < count - middle
                     end := middle + width
                 int:
@@ -37,7 +37,7 @@ FxSort:
                     right := middle
                     at := start
                 while: at < end
-                    int: takeLeft := 0
+                    takeLeft :int 0
                     if: right = end
                         takeLeft := 1
                     else:
@@ -46,10 +46,10 @@ FxSort:
                                 a := FxSeqRead\read(current left)
                                 b := FxSeqRead\read(current right)
                                 answer := FxApply\apply(heldCompare, FxTwo\make(a b))
-                            int: order := FxSeqInteger\read(answer)
+                            order :int FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
-                    @: selected := 0
+                    selected :@ 0
                     if: takeLeft != 0
                         selected := FxSeqRead\read(current left)
                         left += 1
@@ -59,7 +59,7 @@ FxSort:
                     FxSeqStore\write(scratch at selected)
                     at += 1
                 start := end
-            @: previous := current
+            previous :@ current
             current := scratch
             scratch := previous
             # Guard before doubling: count bounds the array length and bytes.
@@ -74,18 +74,18 @@ FxUnique:
     @: items same := 0
     return: @
     unique:
-        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
         @: heldItems := items, info := FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
-        @: result := FxSeqAllocate\make(info\lmx\arrayType count), heldSame := 0
+        count :int length(heldItems)
+        @: result := FxSeqAllocate\make(info\arrayType count), heldSame := 0
         if: count > 1
             heldSame := same
         int: used := 0, i := 0
         while: i < count
-            @: item := FxSeqRead\read(heldItems i)
+            item :@ FxSeqRead\read(heldItems i)
             int: duplicate := 0, j := 0
             while: j < used
-                @: previous := FxSeqRead\read(result j)
+                previous :@ FxSeqRead\read(result j)
                 if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
@@ -94,13 +94,12 @@ FxUnique:
                 FxSeqStore\write(result used item)
                 used += 1
             i += 1
-        sys\resize(result used)
+        sys.resize(result used)
         return: result
 
 FxGroup:
-    @:
-        key := 0
-        items := 0
+    key :@ 0
+    items :@ 0
 
 FxGroupBy:
     @:
@@ -109,37 +108,37 @@ FxGroupBy:
         sameKey := 0
     return: @
     groupBy:
-        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
-        @: sourceItems := items
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
-        @: result := FxSeqAllocate\make([]@, 0)
+        count :int length(sourceItems)
+        result :@ FxSeqAllocate\make([]@, 0)
         if: count = 0
             return: result
         @: projectKey := keyOf, equalKey := 0
         if: count > 1
             equalKey := sameKey
-        int: i := 0
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
                 key := FxProjectValue\get(item projectKey)
                 group := 0
-            int: j := 0
+            j :int 0
             while: j < length(result)
-                @FxGroup: candidate := result[j]
-                int: flag := FxValueSame\test(candidate\@\key key equalKey)
+                candidate :@FxGroup result[j]
+                flag :int FxValueSame\test(candidate\key key equalKey)
                 if: flag != 0
                     group := candidate
                     break
                 j += 1
             if: group = 0
-                @: freshGroup := (merge(@FxGroup, ()))
+                freshGroup :@ (merge(@FxGroup, ()))
                 group := freshGroup
-                group\@\key := key
-                group\@\items := FxSeqAllocate\make([]@, 0)
+                group\key := key
+                group\items := FxSeqAllocate\make([]@, 0)
                 FxSeqPush\append(result group)
-            FxSeqPush\append(group\@\items item)
+            FxSeqPush\append(group\items item)
             i += 1
         return: result
 ```
@@ -240,7 +239,7 @@ end
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2424 | 4570 | 128 |
+| LMX | 2366 | 4477 | 127 |
 | Julia | <span style="color:#176233"><u>1614</u></span> | 2610 | 86 |
 
 Общие зависимости считаются один раз; отдельные style-копии библиотечных тел не создаются. Runtime execution: NOT_RUN.

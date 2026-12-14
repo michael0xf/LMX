@@ -1,47 +1,43 @@
 C99Help_base_mpdecimal:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "base:mpdecimal"
-        revision := "2026-12-06"
-        adapterFile := "number.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/base_mpdecimal.lmx"
-        methodGuide := "help/base_mpdecimal.md#method-capi_f065b1982630f0cd"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "base:mpdecimal"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "number.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/base_mpdecimal.lmx"
+    methodGuide :[]char "help/base_mpdecimal.md#method-capi_f065b1982630f0cd"
     Brief:
-        []char:
-            title := "mpdecimal arithmetic"
-            summary := "Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. Decimal values require the corresponding allocation/cleanup discipline."
-            operation := "Query the arithmetic radix."
-            nativeSymbol := "mpd_radix"
-            cDeclaration := "long mpd_radix ( void )"
-            nativeResult := "long"
-            resultModel := "long"
-            adapterResult := "long"
-            version := "4.0.1"
-            license := "BSD-2-Clause"
-            nativeAvailability := "declared_source_profile_not_link_checked"
-            upstreamNote00 := "The quiet API writes status flags supplied by the caller; initialize and inspect that status for each independent operation."
-            upstreamNote01 := "Release decimal objects with mpd_del and strings allocated by mpdecimal with mpd_free."
+        title :[]char "mpdecimal arithmetic"
+        summary :[]char "Arbitrary-precision decimal arithmetic controlled by explicit rounding and status contexts. Decimal values require the corresponding allocation/cleanup discipline."
+        operation :[]char "Query the arithmetic radix."
+        nativeSymbol :[]char "mpd_radix"
+        cDeclaration :[]char "long mpd_radix ( void )"
+        nativeResult :[]char "long"
+        resultModel :[]char "long"
+        adapterResult :[]char "long"
+        version :[]char "4.0.1"
+        license :[]char "BSD-2-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "The quiet API writes status flags supplied by the caller; initialize and inspect that status for each independent operation."
+        upstreamNote01 :[]char "Release decimal objects with mpd_del and strings allocated by mpdecimal with mpd_free."
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "mpdecimal — десятичная арифметика"
-                summary := "Десятичная арифметика произвольной точности с явными контекстами округления и состояния. Значения создаются и освобождаются соответствующими операциями библиотеки."
-                operation := "Чтение основания системы счисления."
-                upstreamNote00 := "Функции quiet записывают флаги состояния в переменную вызывающего кода. Для каждой независимой операции её нужно инициализировать и проверить."
-                upstreamNote01 := "Объекты десятичных чисел освобождайте через mpd_del, а строки, выделенные mpdecimal, — через mpd_free."
+            title :[]char "mpdecimal — десятичная арифметика"
+            summary :[]char "Десятичная арифметика произвольной точности с явными контекстами округления и состояния. Значения создаются и освобождаются соответствующими операциями библиотеки."
+            operation :[]char "Чтение основания системы счисления."
+            upstreamNote00 :[]char "Функции quiet записывают флаги состояния в переменную вызывающего кода. Для каждой независимой операции её нужно инициализировать и проверить."
+            upstreamNote01 :[]char "Объекты десятичных чисел освобождайте через mpd_del, а строки, выделенные mpdecimal, — через mpd_free."
     ---
     Requirements:
-        []char: load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
     ---
     Fixture:
-        []char:
-            entry := "capi_f065b1982630f0cd"
-            adapter := "number\\decimal\\radix"
-            call := "number\\decimal\\radix"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_f065b1982630f0cd"
+        adapter :[]char "number\\decimal\\radix"
+        call :[]char "number\\decimal\\radix"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
@@ -50,66 +46,57 @@ C99Help_base_mpdecimal:
                 return: number\decimal\radix()
     ---
     Tests:
-        []char:
-            file := "base_mpdecimal.help.lm2"
-            entry := "C99Help_base_mpdecimal\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_base_mpdecimal\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Query the arithmetic radix."
+        file :[]char "base_mpdecimal.help.lm2"
+        entry :[]char "C99Help_base_mpdecimal\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_base_mpdecimal\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Query the arithmetic radix."
         behavior:
             return: int
             check:
-                long: actual00 := C99Help_base_mpdecimal\Examples\usage\run()
+                actual00 :long C99Help_base_mpdecimal\Examples\usage\run()
                 if: actual00 != (10)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
-            int: line := 397
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "mpd_radix returns the constant 10."
-                sha256 := "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
+            line :int 397
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "mpd_radix returns the constant 10."
+            sha256 :[]char "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/examples/collection/precision.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "09909b1ab7f24bfb69ea3f1e6907f04a0130a3abf38d38bdc9b2f2588e3a7194"
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/precision.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "09909b1ab7f24bfb69ea3f1e6907f04a0130a3abf38d38bdc9b2f2588e3a7194"
         local002:
-            []char: file := "../../../third_party/lmx_c99_compact/examples/checks/scientific/precision_mpdecimal.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "745a2d801d822012d3f2014802af0fde921c87c8d5225dffe9998d1a15ad74e5"
+            file :[]char "../../../third_party/lmx_c99_compact/examples/checks/scientific/precision_mpdecimal.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "745a2d801d822012d3f2014802af0fde921c87c8d5225dffe9998d1a15ad74e5"
         upstream000:
-            []char:
-                url := "https://www.bytereef.org/mpdecimal/doc/libmpdec/decimals.html"
-                review := "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+            url :[]char "https://www.bytereef.org/mpdecimal/doc/libmpdec/decimals.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
         upstream001:
-            []char:
-                url := "https://www.bytereef.org/mpdecimal/doc/libmpdec/arithmetic.html"
-                review := "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+            url :[]char "https://www.bytereef.org/mpdecimal/doc/libmpdec/arithmetic.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
         upstream002:
-            []char:
-                url := "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream003:
-            []char:
-                url := "https://www.bytereef.org/mpdecimal/"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://www.bytereef.org/mpdecimal/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
-            int: line := 398
-            []char:
-                kind := "c_source"
-                symbol := "mpd_radix"
-                sha256 := "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-398"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-398"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c"
+            line :int 398
+            kind :[]char "c_source"
+            symbol :[]char "mpd_radix"
+            sha256 :[]char "04f7291a2f132e6faa562f67ed7d59625584ec10e23bcad79c5f7412ac1eab39"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-398"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-398"

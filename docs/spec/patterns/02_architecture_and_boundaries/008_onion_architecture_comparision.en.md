@@ -22,11 +22,10 @@ Order:
         return: quantity * price
 
 Repository:
-    @:
-        last := 0
-        order
+    last :@ 0
+    order :@
     save:
-        up.@\last := order
+        \last := order
 
 Application:
     @: order save
@@ -35,7 +34,7 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order, @Repository\save)
+        return: submit(@Order, @(Repository\save))
 ```
 
 Call `Application\demo()`. Order does not depend on Repository; save(order:@) retains the reference in the test adapter. November 23 simplification: The retained save callback receives the caller order by its declared same-name input.
@@ -85,7 +84,7 @@ The scenario emphasizes Onion's entity-centric organization. It is closely relat
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 236 | 21 |
+| LMX | 232 | 20 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

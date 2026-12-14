@@ -1,6 +1,6 @@
 CounterMessage:
-    int: count := 0
+    count :int 0
     return: int
     next:
-        up.int\count += 1
-        return: up.int\count
+        \count += 1
+        return: \count

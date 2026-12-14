@@ -14,10 +14,10 @@ The listing does not execute a network round trip. The transport profile specifi
 
 ```lmx
 Export:
-    @: account
+    account :@
     return: @
     dto:
-        return: (int: id := account\int\id, cents := account\int\cents)
+        return: (int: id := account\id, cents := account\cents)
 ```
 
 `dto` constructs a two-integer record. It retains no account link, token or domain method.
@@ -58,7 +58,7 @@ Projection is explicit in all three variants. The mere presence of a serializer 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 84 | 5 |
+| LMX | 76 | 5 |
 | Python | 145 | 7 |
 | C# | 197 | 5 |
 

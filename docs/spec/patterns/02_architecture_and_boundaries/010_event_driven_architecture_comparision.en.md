@@ -15,17 +15,16 @@ Delivery, publication, and processing are different events. A durable broker, re
 ```lmx
 Publisher:
     @: audit stock sendEvent
-    int: quantity
+    quantity :int
     publish:
         sendEvent(destination := audit, quantity := quantity)
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int:
-        total := 0
-        quantity
+    total :int 0
+    quantity :int
     receiveEvent:
-        up.int\total += quantity
+        \total += quantity
 ```
 
 sendEvent(destination:Message-ref,quantity:int)→no result is a supplied adapter for the existing Message send/post; it creates a separate letter with the prepared arguments and delivers receiveEvent in the recipient's sequential turn. Audit and Stock are two separately created executable Messages derived from Consumer.
@@ -73,7 +72,7 @@ Explicit recipients make the example deterministic; the subscription catalog can
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 213 | 12 |
+| LMX | 207 | 11 |
 | Java | 263 | 11 |
 | Go | 241 | 8 |
 

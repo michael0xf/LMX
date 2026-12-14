@@ -14,13 +14,13 @@
 
 ```lmx
 Silent:
-    int: value
+    value :int
     write:
         return
 
 Client:
-    int: value
-    @: log := @Silent\write
+    value :int
+    log :@ @(Silent\write)
     return: int
     execute:
         log(value)

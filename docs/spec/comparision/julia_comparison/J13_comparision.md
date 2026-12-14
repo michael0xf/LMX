@@ -30,8 +30,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 114 | 227 | 11 |
-| LMX функциональный | 269 | 364 | 13 |
+| LMX процедурный | 112 | 224 | 11 |
+| LMX функциональный | 277 | 372 | 13 |
 | Julia | <span style="color:#176233"><u>94</u></span> | 119 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -40,11 +40,11 @@
 
 ```lmx
 Example:
-    []int: xs
-    int: limit
+    xs :[]int
+    limit :int
     return: int
     run:
-        int: i := 1
+        i :int 1
         while: i < length(xs)
             if: xs[i - 1] > limit && xs[i] > limit
                 return: 1
@@ -52,28 +52,28 @@ Example:
         return: 0
 ```
 
-[Полный исходник](source/lmx/procedural/J13.lm3). 114 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J13.lm3). 112 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Consecutive:
-    []int: xs
+    xs :[]int
     int: limit i
     return: int
     accepts:
         return: xs[i - 1] > limit && xs[i] > limit
 
 Example:
-    []int: xs
-    int: limit
+    xs :[]int
+    limit :int
     return: int
     run:
-        throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@any\throws)
-        return: any(range(1, length(xs), 1), partial(@Consecutive\accepts, (xs; limit)))
+        throws: copy(@(partial\throws)) copy(@(FxSeqRange\range\throws)) copy(@(any\throws))
+        return: any(range(1, length(xs), 1), partial(@(Consecutive\accepts), (xs; limit)))
 ```
 
-[Полный исходник](source/lmx/J13.lm3). 269 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J13.lm3). 277 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

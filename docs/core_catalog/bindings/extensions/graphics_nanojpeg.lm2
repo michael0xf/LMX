@@ -8,4 +8,4 @@ NanojpegNative:
             return: c.NJ_OK
     ---
     NJ_OKCallSignature :: NJ_OKCall
-    @NJ_OKCallSignature: NJ_OK := NJ_OKCall\run
+    NJ_OK :@NJ_OKCallSignature @(NJ_OKCall\run)

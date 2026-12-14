@@ -1,5 +1,7 @@
 # Local declarations and explicit initialization
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Reconciled · 30 November 2026.** An uninitialized primitive record contains only its TypeRef. Initializing its execution-frame place does not create payload in the graph. A graph field intended for value writes needs an initializer in its declaration. [Current references](README.md#standalone-status)
 
 **Status:** applied documentation requirement, reconciled through 2026-12-01.

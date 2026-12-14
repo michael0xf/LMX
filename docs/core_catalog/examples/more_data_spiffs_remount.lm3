@@ -5,11 +5,11 @@ include: "../bindings/extensions/storage_extra_spiffs.lm2"
 SpiffsRemount:
     return: int
     run:
-        fs\spiffs\spiffs: filesystem
-        fs\spiffs\spiffs_config: options
-        fs\spiffs\spiffs_file: file
-        [512]uint8_t: work
-        [6]char: output
+        filesystem :fs\spiffs\spiffs
+        options :fs\spiffs\spiffs_config
+        file :fs\spiffs\spiffs_file
+        work :[512]uint8_t
+        output :[6]char
         Standard\memset(@output[0], 0, 6)
         @:
             descriptors := Standard\malloc(4096)

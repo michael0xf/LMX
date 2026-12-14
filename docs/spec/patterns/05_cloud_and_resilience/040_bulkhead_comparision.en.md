@@ -14,15 +14,15 @@ Admission isolation is shown, not process or memory isolation. Crash recovery re
 
 ```lmx
 BulkheadMessage:
-    int: used := 0
+    used :int 0
     return: int
     acquire:
-        if: up.int\used = 1
+        if: \used = 1
             return: 0
-        up.int\used := 1
+        \used := 1
         return: 1
     release:
-        up.int\used := 0
+        \used := 0
         return: 1
 ```
 
@@ -71,7 +71,7 @@ LMX places permit ownership with two owners; Go and C# use two independent semap
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 127 | 11 |
+| LMX | 101 | 11 |
 | Go | 238 | 7 |
 | C# | 196 | 6 |
 

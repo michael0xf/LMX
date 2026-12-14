@@ -1,12 +1,12 @@
 Frequency:
-    @FxGroup: group
+    group :@FxGroup
     return: @
     row:
-        return: (\group\@\key; length(group\@\items))
+        return: ((group\key)@; length(group\items))
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items), @Frequency\row)
+        throws: copy(@(map\throws)) copy(@(groupBy\throws))
+        return: map(groupBy(items), @(Frequency\row))

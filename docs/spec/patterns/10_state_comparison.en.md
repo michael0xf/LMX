@@ -14,17 +14,17 @@ The call `machine\demo()` returns **1**.
 machine:
     return: int
     closed:
-        up.lmx\state := @opened
+        \state := @opened
         return: 0
     opened:
-        up.lmx\state := @closed
+        \state := @closed
         return: 1
-    lmx: state := @closed
+    state :lmx @closed
     demo:
-        @: m := (merge(@machine, ()))
-        int: result := m\lmx\state()
-        result += m\lmx\state()
-        result += m\lmx\state()
+        m :@ (merge(@machine, ()))
+        result :int m\state()
+        result += m\state()
+        result += m\state()
         return: result
 ```
 
@@ -237,7 +237,7 @@ pub fn demo() -> i32 {
 
 ## What the example shows
 
-`merge` copies the machine graph and remaps its `parent` links. A write to `up.lmx\state` therefore changes the field that the next `m\lmx\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
+`merge` copies the machine graph and remaps its `parent` links. A write to `\state` therefore changes the field that the next `m\state()` reads. Empty parentheses call the selected method without arguments. After the third call `m` points to `opened` and the `machine` prototype still points to `closed`.
 
 `import` uses the source declarations and `copy` transfers the addresses held in source slots. Both retain the original parent of the method. This example requires an independent instance for each run.
 
@@ -247,14 +247,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 222 | 351 | 15 | 1.00× |
-| Python | 250 | 362 | 18 | 1.13× |
-| Java | 326 | 481 | 23 | 1.47× |
-| C++ | 307 | 435 | 22 | 1.38× |
-| C# | 267 | 443 | 27 | 1.20× |
-| TypeScript | 283 | 414 | 21 | 1.27× |
-| Go | 325 | 429 | 24 | 1.46× |
-| Rust | 340 | 481 | 23 | 1.53× |
+| LMX | 188 | 314 | 15 | 1.00× |
+| Python | 250 | 362 | 18 | 1.33× |
+| Java | 326 | 481 | 23 | 1.73× |
+| C++ | 307 | 435 | 22 | 1.63× |
+| C# | 267 | 443 | 27 | 1.42× |
+| TypeScript | 283 | 414 | 21 | 1.51× |
+| Go | 325 | 429 | 24 | 1.73× |
+| Rust | 340 | 481 | 23 | 1.81× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

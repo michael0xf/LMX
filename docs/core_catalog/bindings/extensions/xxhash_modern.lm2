@@ -3,9 +3,8 @@ include: "lmx_xxhash_modern.h"
 
 XxhashNative:
     Canonical128:
-        []char:
-            lmxType := "Canonical128"
-            cType := "XXH128_canonical_t"
-            cRole := "any"
-            header := "lmx_xxhash_modern.h"
-            binding := "native_alias"
+        lmxType :[]char "Canonical128"
+        cType :[]char "XXH128_canonical_t"
+        cRole :[]char "any"
+        header :[]char "lmx_xxhash_modern.h"
+        binding :[]char "native_alias"

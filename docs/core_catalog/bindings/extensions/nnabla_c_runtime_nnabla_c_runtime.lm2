@@ -3,37 +3,34 @@ include: "../ml.lm2"
 
 NnablaNative:
     Variable:
-        []char:
-            lmxType := "Variable"
-            cType := "rt_variable_t"
-            cRole := "any"
-            header := "nnablart/functions.h"
-            binding := "native_alias"
+        lmxType :[]char "Variable"
+        cType :[]char "rt_variable_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/functions.h"
+        binding :[]char "native_alias"
     ReluContext:
-        []char:
-            lmxType := "ReluContext"
-            cType := "relu_local_context_t"
-            cRole := "any"
-            header := "nnablart/functions.h"
-            binding := "native_alias"
+        lmxType :[]char "ReluContext"
+        cType :[]char "relu_local_context_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/functions.h"
+        binding :[]char "native_alias"
     DataType:
-        []char:
-            lmxType := "DataType"
-            cType := "nn_data_type_t"
-            cRole := "any"
-            header := "nnablart/network.h"
-            binding := "native_alias"
+        lmxType :[]char "DataType"
+        cType :[]char "nn_data_type_t"
+        cRole :[]char "any"
+        header :[]char "nnablart/network.h"
+        binding :[]char "native_alias"
     FloatDataCall:
         return: NnablaNative\DataType
         run:
             return: c.NN_DATA_TYPE_FLOAT
     ---
     FloatDataCallSignature :: FloatDataCall
-    @FloatDataCallSignature: floatData := FloatDataCall\run
+    floatData :@FloatDataCallSignature @(FloatDataCall\run)
     SuccessCall:
         return: ml\nnabla\nnabla_c_runtime\rt_function_error_t
         run:
             return: c.RT_FUNCTION_ERROR_NOERROR
     ---
     SuccessCallSignature :: SuccessCall
-    @SuccessCallSignature: success := SuccessCall\run
+    success :@SuccessCallSignature @(SuccessCall\run)

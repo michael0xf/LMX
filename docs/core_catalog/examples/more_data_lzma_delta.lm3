@@ -4,7 +4,7 @@ include: "../bindings/standard.lm2"
 LzmaDelta:
     return: int
     run:
-        [256]uint8_t: state
+        state :[256]uint8_t
         [4]uint8_t:
             samples := [10, 13, 16, 19]
             original := [10, 13, 16, 19]

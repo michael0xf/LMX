@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_libfixmath.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\fixed](../bindings/number.lm2#L12580).
+Адаптеры: [number\fixed](../bindings/number.lm2#L12328).
 
 Версия: `snapshot aa19cbf9142c`.
 Записей: **54**; кандидатов вызова: **48**; scalar prototypes: **0**.

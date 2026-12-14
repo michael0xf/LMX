@@ -1,9 +1,9 @@
 BufferMessage:
-    int: job
+    job :int
     @: queue process
     accept:
         queue\push(job)
     tick:
         if: queue\size() > 0
-            int: next := queue\pop()
+            next :int queue\pop()
             process(next)

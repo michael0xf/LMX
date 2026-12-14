@@ -14,18 +14,18 @@ kind is limited to 0 and 1; other kind values use the second variant in this fix
 
 ```lmx
 Factory:
-    int: kind
+    kind :int
     return: @
     create:
         if: kind = 0
-            return: (int: cost := 5)
-        return: (int: cost := 9)
+            return: (cost :int 5)
+        return: (cost :int 9)
 
 Demo:
     return: int
     run:
         @: a := Factory\create(0), b := Factory\create(1)
-        return: a\int\cost + b\int\cost
+        return: a\cost + b\cost
 ```
 
 Each `create` call constructs a record with one `cost` field. `Demo\run()` adds the prices of the two products and returns 14.
@@ -72,7 +72,7 @@ Product-type selection is encapsulated in a function. This is Simple Factory, wi
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 170 | 12 |
+| LMX | 158 | 12 |
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 

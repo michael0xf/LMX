@@ -23,8 +23,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 285 | 576 | 22 |
-| LMX функциональный | 131 | 172 | 6 |
+| LMX процедурный | 281 | 569 | 22 |
+| LMX функциональный | 135 | 176 | 6 |
 | Perl | <span style="color:#176233"><u>90</u></span> | 115 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -33,19 +33,19 @@
 
 ```lmx
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@sys\resize\throws)
+        throws: copy(@(sys.resize\throws))
         []char:
             from := "ACGT"
             to := "TGCA"
             out := []
-        sys\resize(out, length(text))
-        int: i := 0
+        sys.resize(out, length(text))
+        i :int 0
         while: i < length(text)
-            char: value := text[i]
-            int: j := 0
+            value :char text[i]
+            j :int 0
             while: j < length(from)
                 if: value = from[j]
                     value := to[j]
@@ -56,20 +56,20 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P21.lm3). 285 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P21.lm3). 281 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@translate\throws) copy(@reverse\throws)
-        return: \reverse(translate(text "ACGT" "TGCA"))
+        throws: copy(@(translate\throws)) copy(@(reverse\throws))
+        return: reverse(translate(text "ACGT" "TGCA"))@
 ```
 
-[Полный исходник](source/lmx/P21.lm3). 131 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P21.lm3). 135 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

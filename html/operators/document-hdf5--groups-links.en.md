@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L40337) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39488) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 <a id="purpose-groups-links"></a>
 ## Groups, links and objects
@@ -27,7 +27,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `ginfo`, `idx`, `idx_type`, `order`, `n`, `buf`, `size`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L43156)
+- [`document\hdf5\H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L41954)
 
   ------------------------------------------------------------------------- group_id cannot be used again until another H5Gcreate() or H5Gopen() is called on it.
 
@@ -35,7 +35,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L43156):**
+  **Call shape [`H5Gclose`](../../docs/core_catalog/bindings/document.lm2#L41954):**
 
   ```lm2
   document\hdf5\hdf5\H5Gclose(input_group_id)
@@ -62,13 +62,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-866)
 
-  Source: [H5G.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-855) · [H5Gpublic.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-453) · [LMX adapter: document.lm2:43148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43148)
+  Source: [H5G.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-855) · [H5Gpublic.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-453) · [LMX adapter: document.lm2:41946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d2f9e5524f967dee).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L45824)
+- [`document\hdf5\H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44586)
 
   ------------------------------------------------------------------------- Function: H5Gclose_async
 
@@ -76,7 +76,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L45824):**
+  **Call shape [`H5Gclose_async`](../../docs/core_catalog/bindings/document.lm2#L44586):**
 
   ```lm2
   document\hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
@@ -91,13 +91,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-896)
 
-  Source: [H5G.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-886) · [H5Gpublic.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-488) · [LMX adapter: document.lm2:45808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45808)
+  Source: [H5G.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-886) · [H5Gpublic.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-488) · [LMX adapter: document.lm2:44570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44570)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b1f9db2faaf8c19).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L51347)
+- [`document\hdf5\H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50109)
 
   ------------------------------------------------------------------------- H5Gcreate1() creates a new group with the specified name at the specified location, `loc_id.` `loc_id` may be a file, group, dataset, named datatype or attribute. If an attribute, dataset, or named datatype is specified for `loc_id` then the group will be created at the location where the attribute, dataset, or named datatype is attached. The name, name, must not already be taken by some other object and all parent groups must already exist.
 
@@ -111,7 +111,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L51347):**
+  **Call shape [`H5Gcreate1`](../../docs/core_catalog/bindings/document.lm2#L50109):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
@@ -167,13 +167,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-153)
 
-  Source: [H5Gdeprec.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-130) · [H5Gpublic.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-591) · [LMX adapter: document.lm2:51331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51331)
+  Source: [H5Gdeprec.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-130) · [H5Gpublic.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-591) · [LMX adapter: document.lm2:50093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23ceeab0dbfb0cbe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L50391)
+- [`document\hdf5\H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49153)
 
   ------------------------------------------------------------------------- H5Gcreate2() creates a new group in a file. After a group has been created, links to datasets and to other groups can be added.
 
@@ -187,7 +187,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L50391):**
+  **Call shape [`H5Gcreate2`](../../docs/core_catalog/bindings/document.lm2#L49153):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
@@ -241,13 +241,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-222)
 
-  Source: [H5G.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-198) · [H5Gpublic.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-74) · [LMX adapter: document.lm2:50375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50375)
+  Source: [H5G.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-198) · [H5Gpublic.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-74) · [LMX adapter: document.lm2:49137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49137)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a202d5f52b92edb7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L43290)
+- [`document\hdf5\H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42088)
 
   ------------------------------------------------------------------------- H5Gcreate1() does not provide for the use of custom property lists; H5Gcreate1() always uses default properties.
 
@@ -259,7 +259,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L43290):**
+  **Call shape [`H5Gcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42088):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
@@ -306,13 +306,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-314)
 
-  Source: [H5G.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-281) · [H5Gpublic.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-134) · [LMX adapter: document.lm2:43277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43277)
+  Source: [H5G.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-281) · [H5Gpublic.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-134) · [LMX adapter: document.lm2:42075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8deb8692e0644a3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L45573)
+- [`document\hdf5\H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44335)
 
   ------------------------------------------------------------------------- Function: H5Gcreate_async
 
@@ -321,7 +321,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L45573):**
+  **Call shape [`H5Gcreate_async`](../../docs/core_catalog/bindings/document.lm2#L44335):**
 
   ```lm2
   document\hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
@@ -336,13 +336,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-247)
 
-  Source: [H5G.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-236) · [H5Gpublic.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-127) · [LMX adapter: document.lm2:45549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45549)
+  Source: [H5G.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-236) · [H5Gpublic.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-127) · [LMX adapter: document.lm2:44311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5522145850a8a69b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L43164)
+- [`document\hdf5\H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L41962)
 
   ------------------------------------------------------------------------- Function: H5Gflush
 
@@ -350,7 +350,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L43164):**
+  **Call shape [`H5Gflush`](../../docs/core_catalog/bindings/document.lm2#L41962):**
 
   ```lm2
   document\hdf5\hdf5\H5Gflush(input_group_id)
@@ -365,20 +365,20 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-956)
 
-  Source: [H5G.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-946) · [H5Gpublic.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-428) · [LMX adapter: document.lm2:43148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43148)
+  Source: [H5G.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-946) · [H5Gpublic.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-428) · [LMX adapter: document.lm2:41946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_338be3e10d833781).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L51525)
+- [`document\hdf5\H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50287)
 
   ------------------------------------------------------------------------- bufsize. Otherwise returns a negative value.
 
   **Result:** Returns the number of characters in the comment, counting the `NULL`
   terminator, if successful; the value returned may be larger than
 
-  **Call shape [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L51525):**
+  **Call shape [`H5Gget_comment`](../../docs/core_catalog/bindings/document.lm2#L50287):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
@@ -414,13 +414,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-764)
 
-  Source: [H5Gpublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-933) · [LMX adapter: document.lm2:51508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51508) · [H5Gpublic.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-974) · [LMX adapter: document.lm2:51508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51508)
+  Source: [H5Gpublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-933) · [LMX adapter: document.lm2:50270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50270) · [H5Gpublic.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-974) · [LMX adapter: document.lm2:50270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8dee9ba7f8749c3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43144)
+- [`document\hdf5\H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41942)
 
   ------------------------------------------------------------------------- Function: H5Gget_create_plist
 
@@ -432,7 +432,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43144):**
+  **Call shape [`H5Gget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41942):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_create_plist(input_group_id)
@@ -447,19 +447,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-502)
 
-  Source: [H5G.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-488) · [H5Gpublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-247) · [LMX adapter: document.lm2:43135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43135)
+  Source: [H5G.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-488) · [H5Gpublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-247) · [LMX adapter: document.lm2:41933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41933)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a7a2d0c585b3230).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L53757)
+- [`document\hdf5\H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L52519)
 
   ------------------------------------------------------------------------- H5Gget_info() retrieves information about the group at location specified by `loc_id.` The information is returned in the `ginfo.`
 
   **Result:** \hid_t{group}
 
-  **Call shape [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L53757):**
+  **Call shape [`H5Gget_info`](../../docs/core_catalog/bindings/document.lm2#L52519):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
@@ -481,15 +481,15 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-584)
 
-  Source: [H5Gpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-249) · [LMX adapter: document.lm2:53746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53746) · [H5Gpublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-273) · [LMX adapter: document.lm2:53746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53746)
+  Source: [H5Gpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-249) · [LMX adapter: document.lm2:52508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52508) · [H5Gpublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-273) · [LMX adapter: document.lm2:52508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52508)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ea2a01d51de53f05).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L46116)
+- [`document\hdf5\H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L44878)
 
-  **Call shape [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L46116):**
+  **Call shape [`H5Gget_info_async`](../../docs/core_catalog/bindings/document.lm2#L44878):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
@@ -497,19 +497,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-608)
 
-  Source: [H5Gpublic.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-284) · [LMX adapter: document.lm2:46098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46098) · [H5Gpublic.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-501) · [LMX adapter: document.lm2:46098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46098)
+  Source: [H5Gpublic.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-284) · [LMX adapter: document.lm2:44860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44860) · [H5Gpublic.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-501) · [LMX adapter: document.lm2:44860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_01e6fdfaf42ef8d7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48799)
+- [`document\hdf5\H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47561)
 
   ------------------------------------------------------------------------- The size of the object name if successful, or 0 if no name is associated with the group identifier, or negative value, if failure occurred
 
   **Result:** Returns
 
-  **Call shape [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48799):**
+  **Call shape [`H5Gget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47561):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
@@ -543,15 +543,15 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-797)
 
-  Source: [H5Gpublic.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-339) · [LMX adapter: document.lm2:48778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48778) · [H5Gpublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-382) · [LMX adapter: document.lm2:48778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48778)
+  Source: [H5Gpublic.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-339) · [LMX adapter: document.lm2:47540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47540) · [H5Gpublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-382) · [LMX adapter: document.lm2:47540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47540)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8caf8fb6364d513f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44969)
+- [`document\hdf5\H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43731)
 
-  **Call shape [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44969):**
+  **Call shape [`H5Gget_info_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43731):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
@@ -559,19 +559,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-823)
 
-  Source: [H5Gpublic.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-394) · [LMX adapter: document.lm2:44942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44942) · [H5Gpublic.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-503) · [LMX adapter: document.lm2:44942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44942)
+  Source: [H5Gpublic.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-394) · [LMX adapter: document.lm2:43704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43704) · [H5Gpublic.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-503) · [LMX adapter: document.lm2:43704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d0a946e3b76f25e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50889)
+- [`document\hdf5\H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49651)
 
   ------------------------------------------------------------------------- H5Gget_info_by_name() retrieves information about the group `name` at location specified by `loc_id.` The information is returned in the `ginfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L50889):**
+  **Call shape [`H5Gget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49651):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
@@ -596,15 +596,15 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-690)
 
-  Source: [H5Gpublic.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-290) · [LMX adapter: document.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50873) · [H5Gpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-320) · [LMX adapter: document.lm2:50873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50873)
+  Source: [H5Gpublic.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-290) · [LMX adapter: document.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49635) · [H5Gpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-320) · [LMX adapter: document.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6f8ac064e12f01f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45599)
+- [`document\hdf5\H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44361)
 
-  **Call shape [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45599):**
+  **Call shape [`H5Gget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44361):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
@@ -612,19 +612,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-714)
 
-  Source: [H5Gpublic.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-331) · [LMX adapter: document.lm2:45578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45578) · [H5Gpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-502) · [LMX adapter: document.lm2:45578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45578)
+  Source: [H5Gpublic.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-331) · [LMX adapter: document.lm2:44340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44340) · [H5Gpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-502) · [LMX adapter: document.lm2:44340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44340)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22a0137a7fe8cf11).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L51543)
+- [`document\hdf5\H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50305)
 
   ------------------------------------------------------------------------- H5Gget_linkval() returns up to size characters of the name of the object that the symbolic link name points to.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L51543):**
+  **Call shape [`H5Gget_linkval`](../../docs/core_catalog/bindings/document.lm2#L50305):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
@@ -659,19 +659,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-645)
 
-  Source: [H5Gpublic.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-851) · [LMX adapter: document.lm2:51529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51529) · [H5Gpublic.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-890) · [LMX adapter: document.lm2:51529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51529)
+  Source: [H5Gpublic.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-851) · [LMX adapter: document.lm2:50291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50291) · [H5Gpublic.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-890) · [LMX adapter: document.lm2:50291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50291)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ba06defebc688141).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L54709)
+- [`document\hdf5\H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53471)
 
   ------------------------------------------------------------------------- H5Gget_num_objs() returns number of objects in a group. Group is specified by its identifier `loc_id.` If a file identifier is passed in, then the number of objects in the root group is returned.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L54709):**
+  **Call shape [`H5Gget_num_objs`](../../docs/core_catalog/bindings/document.lm2#L53471):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
@@ -683,8 +683,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Gget_num_objs`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
-  int: failed := status < 0
+  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+  failed :int (status < 0)
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -702,13 +702,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-901)
 
-  Source: [H5Gpublic.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1044) · [LMX adapter: document.lm2:54698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54698) · [H5Gpublic.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1066) · [LMX adapter: document.lm2:54698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54698)
+  Source: [H5Gpublic.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1044) · [LMX adapter: document.lm2:53460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53460) · [H5Gpublic.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1066) · [LMX adapter: document.lm2:53460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f147a8cc077a493b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L50835)
+- [`document\hdf5\H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L49597)
 
   ------------------------------------------------------------------------- H5Gget_objinfo() returns information about the specified object through the `statbuf` argument.
 
@@ -721,7 +721,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
            H5Gget_objinfo (obj_id .     ...)
   ```
 
-  **Call shape [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L50835):**
+  **Call shape [`H5Gget_objinfo`](../../docs/core_catalog/bindings/document.lm2#L49597):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
@@ -771,13 +771,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-951)
 
-  Source: [H5Gpublic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1067) · [LMX adapter: document.lm2:50820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50820) · [H5Gpublic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1125) · [LMX adapter: document.lm2:50820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50820)
+  Source: [H5Gpublic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1067) · [LMX adapter: document.lm2:49582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49582) · [H5Gpublic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1125) · [LMX adapter: document.lm2:49582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_62d60893cf89d534).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L52708)
+- [`document\hdf5\H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51470)
 
   ------------------------------------------------------------------------- H5Gget_objname_by_idx() returns the name of the object specified by the index `idx` in the group `loc_id.`
 
@@ -785,7 +785,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   associated with the group identifier. Otherwise returns a negative
   value.
 
-  **Call shape [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L52708):**
+  **Call shape [`H5Gget_objname_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51470):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
@@ -826,13 +826,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-1189)
 
-  Source: [H5Gpublic.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1126) · [LMX adapter: document.lm2:52693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52693) · [H5Gpublic.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1172) · [LMX adapter: document.lm2:52693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52693)
+  Source: [H5Gpublic.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1126) · [LMX adapter: document.lm2:51455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51455) · [H5Gpublic.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1172) · [LMX adapter: document.lm2:51455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51455)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_254da4d712dd8857).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L52484)
+- [`document\hdf5\H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51246)
 
   ------------------------------------------------------------------------- H5Gget_objtype_by_idx() returns the type of the object specified by the index `idx` in the group `loc_id.`
 
@@ -844,7 +844,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L52484):**
+  **Call shape [`H5Gget_objtype_by_idx`](../../docs/core_catalog/bindings/document.lm2#L51246):**
 
   ```lm2
   document\hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
@@ -886,13 +886,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-1251)
 
-  Source: [H5Gdeprec.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-1238) · [H5Gpublic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1173) · [LMX adapter: document.lm2:52472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52472)
+  Source: [H5Gdeprec.c:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-1238) · [H5Gpublic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-1173) · [LMX adapter: document.lm2:51234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51234)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d64dfa0509057260).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L51271)
+- [`document\hdf5\H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50033)
 
   ------------------------------------------------------------------------- H5Giterate() iterates over the members of name in the file or group specified with `loc_id.` For each object in the group, the \p op_data and some additional information, specified below, are passed to the operator function.
 
@@ -908,7 +908,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L51271):**
+  **Call shape [`H5Giterate`](../../docs/core_catalog/bindings/document.lm2#L50033):**
 
   ```lm2
   document\hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
@@ -979,19 +979,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-839)
 
-  Source: [H5Gdeprec.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-814) · [H5Gpublic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-975) · [LMX adapter: document.lm2:51250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51250)
+  Source: [H5Gdeprec.c:814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-814) · [H5Gpublic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-975) · [LMX adapter: document.lm2:50012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50012)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0666dddd4499cee7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L47118)
+- [`document\hdf5\H5Glink`](../../docs/core_catalog/bindings/document.lm2#L45880)
 
   ------------------------------------------------------------------------- H5Glink() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L47118):**
+  **Call shape [`H5Glink`](../../docs/core_catalog/bindings/document.lm2#L45880):**
 
   ```lm2
   document\hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
@@ -1030,19 +1030,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-296)
 
-  Source: [H5Gdeprec.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-287) · [H5Gpublic.h:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-669) · [LMX adapter: document.lm2:47105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47105)
+  Source: [H5Gdeprec.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-287) · [H5Gpublic.h:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-669) · [LMX adapter: document.lm2:45867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45867)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3314fbbfce62dfc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L48442)
+- [`document\hdf5\H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47204)
 
   ------------------------------------------------------------------------- H5Glink2() creates a new name for an object that has some current name, possibly one of many names it currently has.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L48442):**
+  **Call shape [`H5Glink2`](../../docs/core_catalog/bindings/document.lm2#L47204):**
 
   ```lm2
   document\hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
@@ -1081,19 +1081,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-383)
 
-  Source: [H5Gdeprec.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-374) · [H5Gpublic.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-706) · [LMX adapter: document.lm2:48426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48426)
+  Source: [H5Gdeprec.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-374) · [H5Gpublic.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-706) · [LMX adapter: document.lm2:47188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3c58649aa1468300).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L49243)
+- [`document\hdf5\H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48005)
 
   ------------------------------------------------------------------------- H5Gmove() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation. Both names are interpreted relative to `loc_id`, which is either a file or a group identifier.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L49243):**
+  **Call shape [`H5Gmove`](../../docs/core_catalog/bindings/document.lm2#L48005):**
 
   ```lm2
   document\hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
@@ -1123,19 +1123,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-477)
 
-  Source: [H5Gdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-469) · [H5Gpublic.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-745) · [LMX adapter: document.lm2:49230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49230)
+  Source: [H5Gdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-469) · [H5Gpublic.h:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-745) · [LMX adapter: document.lm2:47992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47992)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ff7677a556ddc9b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L50242)
+- [`document\hdf5\H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49004)
 
   ------------------------------------------------------------------------- H5Gmove2() renames an object within an HDF5 file. The original name, src_name, is unlinked from the group graph and the new name, \p dst_name, is inserted as an atomic operation.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L50242):**
+  **Call shape [`H5Gmove2`](../../docs/core_catalog/bindings/document.lm2#L49004):**
 
   ```lm2
   document\hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
@@ -1169,13 +1169,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-521)
 
-  Source: [H5Gdeprec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-513) · [H5Gpublic.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-775) · [LMX adapter: document.lm2:50227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50227)
+  Source: [H5Gdeprec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-513) · [H5Gpublic.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-775) · [LMX adapter: document.lm2:48989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48989)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f0b156dbfbeba172).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L48213)
+- [`document\hdf5\H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L46975)
 
   ------------------------------------------------------------------------- H5Gopen1() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -1187,7 +1187,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L48213):**
+  **Call shape [`H5Gopen1`](../../docs/core_catalog/bindings/document.lm2#L46975):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen1(input_loc_id input_name)
@@ -1219,13 +1219,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-248)
 
-  Source: [H5Gdeprec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-233) · [H5Gpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-642) · [LMX adapter: document.lm2:48177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48177)
+  Source: [H5Gdeprec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-233) · [H5Gpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-642) · [LMX adapter: document.lm2:46939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_12eb516bfe67fca8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L50084)
+- [`document\hdf5\H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L48846)
 
   ------------------------------------------------------------------------- H5Gopen2() opens an existing group, `name`, at the location specified by `loc_id.`
 
@@ -1237,7 +1237,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L50084):**
+  **Call shape [`H5Gopen2`](../../docs/core_catalog/bindings/document.lm2#L48846):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
@@ -1271,13 +1271,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-430)
 
-  Source: [H5G.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-414) · [H5Gpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-183) · [LMX adapter: document.lm2:50070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50070)
+  Source: [H5G.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-414) · [H5Gpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-183) · [LMX adapter: document.lm2:48832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_65899c92f536216c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L45418)
+- [`document\hdf5\H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44180)
 
   ------------------------------------------------------------------------- Function: H5Gopen_async
 
@@ -1286,7 +1286,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L45418):**
+  **Call shape [`H5Gopen_async`](../../docs/core_catalog/bindings/document.lm2#L44180):**
 
   ```lm2
   document\hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
@@ -1301,13 +1301,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-455)
 
-  Source: [H5G.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-444) · [H5Gpublic.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-222) · [LMX adapter: document.lm2:45396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45396)
+  Source: [H5G.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-444) · [H5Gpublic.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-222) · [LMX adapter: document.lm2:44158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44158)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5cd1fe9f7a9d38c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L43172)
+- [`document\hdf5\H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L41970)
 
   ------------------------------------------------------------------------- Function: H5Grefresh
 
@@ -1315,7 +1315,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L43172):**
+  **Call shape [`H5Grefresh`](../../docs/core_catalog/bindings/document.lm2#L41970):**
 
   ```lm2
   document\hdf5\hdf5\H5Grefresh(input_group_id)
@@ -1330,13 +1330,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5G.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-994)
 
-  Source: [H5G.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-984) · [H5Gpublic.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-451) · [LMX adapter: document.lm2:43148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43148)
+  Source: [H5G.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-984) · [H5Gpublic.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-451) · [LMX adapter: document.lm2:41946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fc71a9a6dad0490d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L49193)
+- [`document\hdf5\H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L47955)
 
   ------------------------------------------------------------------------- H5Gset_comment() sets the comment for the object specified by \p loc_id and name to comment. Any previously existing comment is overwritten.
 
@@ -1346,7 +1346,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L49193):**
+  **Call shape [`H5Gset_comment`](../../docs/core_catalog/bindings/document.lm2#L47955):**
 
   ```lm2
   document\hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
@@ -1391,19 +1391,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-701)
 
-  Source: [H5Gdeprec.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-686) · [H5Gpublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-891) · [LMX adapter: document.lm2:49179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49179)
+  Source: [H5Gdeprec.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-686) · [H5Gpublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-891) · [LMX adapter: document.lm2:47941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47941)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fcec398c1fe8999e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L48272)
+- [`document\hdf5\H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47034)
 
   ------------------------------------------------------------------------- H5Gunlink() removes the object specified by `name` from the group graph and decrements the link count for the object to which `name` points. This action eliminates any association between name and the object to which name pointed.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L48272):**
+  **Call shape [`H5Gunlink`](../../docs/core_catalog/bindings/document.lm2#L47034):**
 
   ```lm2
   document\hdf5\hdf5\H5Gunlink(input_loc_id input_name)
@@ -1448,13 +1448,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Gdeprec.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-598)
 
-  Source: [H5Gdeprec.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-590) · [H5Gpublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-808) · [LMX adapter: document.lm2:48252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48252)
+  Source: [H5Gdeprec.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gdeprec.c&lang=en#line-590) · [H5Gpublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Gpublic.h&lang=en#line-808) · [LMX adapter: document.lm2:47014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47014)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4d48a7b6d8d5a70).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L59487)
+- [`document\hdf5\H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58249)
 
   ------------------------------------------------------------------------- Function: H5garbage_collect
 
@@ -1464,7 +1464,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L59487):**
+  **Call shape [`H5garbage_collect`](../../docs/core_catalog/bindings/document.lm2#L58249):**
 
   ```lm2
   document\hdf5\hdf5\H5garbage_collect()
@@ -1485,19 +1485,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-561)
 
-  Source: [H5.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-543) · [H5public.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-604) · [LMX adapter: document.lm2:59455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59455)
+  Source: [H5.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-543) · [H5public.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-604) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e9b650a1847a6a6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L59762)
+- [`document\hdf5\H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L58524)
 
   H5get_free_list_sizes() obtains the current size of the different kinds of free lists that the library uses to manage memory. The free list sizes can be set with H5set_free_list_limits() and garbage collected with H5garbage_collect(). These lists are global for the entire library.
 
   **Result:** \herr_t
 
-  **Call shape [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L59762):**
+  **Call shape [`H5get_free_list_sizes`](../../docs/core_catalog/bindings/document.lm2#L58524):**
 
   ```lm2
   document\hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
@@ -1512,19 +1512,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-639)
 
-  Source: [H5public.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-681) · [LMX adapter: document.lm2:59750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59750) · [H5public.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-699) · [LMX adapter: document.lm2:59750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59750)
+  Source: [H5public.h:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-681) · [LMX adapter: document.lm2:58512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58512) · [H5public.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-699) · [LMX adapter: document.lm2:58512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dd07cd05d21507bc).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L59801)
+- [`document\hdf5\H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L58563)
 
   H5get_libversion() retrieves the major, minor, and release numbers of the version of the HDF5 library which is linked to the application.
 
   **Result:** \herr_t
 
-  **Call shape [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L59801):**
+  **Call shape [`H5get_libversion`](../../docs/core_catalog/bindings/document.lm2#L58563):**
 
   ```lm2
   document\hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
@@ -1539,7 +1539,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-799)
 
-  Source: [H5public.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-700) · [LMX adapter: document.lm2:59791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59791) · [H5public.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-716) · [LMX adapter: document.lm2:59791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59791)
+  Source: [H5public.h:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-700) · [LMX adapter: document.lm2:58553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58553) · [H5public.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-716) · [LMX adapter: document.lm2:58553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58553)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_74a0dee6520a9bcf).
 
@@ -1555,7 +1555,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data`, `udata` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `idx`, `linfo`, `buf`, `size`, `fields` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L54644)
+- [`document\hdf5\H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53406)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves the current dimension sizes for the dataset `did` through the parameter `cur_dims.` It will return failure if `cur_dims` is NULL.
 
@@ -1566,7 +1566,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L54644):**
+  **Call shape [`H5LDget_dset_dims`](../../docs/core_catalog/bindings/document.lm2#L53406):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
@@ -1595,13 +1595,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LD.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-572)
 
-  Source: [H5LD.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-561) · [H5LDpublic.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-20) · [LMX adapter: document.lm2:54632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54632)
+  Source: [H5LD.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-561) · [H5LDpublic.h:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-20) · [LMX adapter: document.lm2:53394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1b3455e97ff3e1b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L54464)
+- [`document\hdf5\H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53226)
 
   ------------------------------------------------------------------------- H5LDget_dset_dims() retrieves selected data of the dataset did and stores the data in the parameter `buf.` The difference between the parameters `prev_dims` and cur_dims indicates the dimension sizes of the data to be selected from the dataset. Note that `cur_dims` must have at least one dimension whose size is greater than the corresponding dimension in `prev_dims.` Users can determine the size of buf by multiplying the datatype size of the dataset by the number of selected elements.
 
@@ -1612,7 +1612,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L54464):**
+  **Call shape [`H5LDget_dset_elmts`](../../docs/core_catalog/bindings/document.lm2#L53226):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
@@ -1677,13 +1677,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LD.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-604)
 
-  Source: [H5LD.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-593) · [H5LDpublic.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-86) · [LMX adapter: document.lm2:54447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54447)
+  Source: [H5LD.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-593) · [H5LDpublic.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-86) · [LMX adapter: document.lm2:53209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff10f95b601b2042).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L48094)
+- [`document\hdf5\H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L46856)
 
   ------------------------------------------------------------------------- H5LDget_dset_type_size() allows the user to find out the datatype size for the dataset associated with `did.` If the parameter `fields` is NULL, this routine just returns the size of the dataset's datatype.
 
@@ -1695,7 +1695,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L48094):**
+  **Call shape [`H5LDget_dset_type_size`](../../docs/core_catalog/bindings/document.lm2#L46856):**
 
   ```lm2
   document\hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
@@ -1708,8 +1708,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ```lm2
   ReadH5LDgetDsetTypeSize:
-      document\hdf5\hdf5\hid_t: did
-      const: @char: fields
+      did :document\hdf5\hdf5\hid_t
+      const: fields :@char
       return: document\hdf5\hdf5\H5HL_DLL_size_t
       run:
           return: document\hdf5\hdf5\H5LDget_dset_type_size(did fields)
@@ -1742,13 +1742,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LD.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-588)
 
-  Source: [H5LD.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-577) · [H5LDpublic.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-49) · [LMX adapter: document.lm2:48080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48080)
+  Source: [H5LD.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LD.c&lang=en#line-577) · [H5LDpublic.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LDpublic.h&lang=en#line-49) · [LMX adapter: document.lm2:46842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46842)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ba184745102a31f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L50334)
+- [`document\hdf5\H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49096)
 
   H5Lcopy() copies the link specified by `src_name` from the location specified by `src_loc_id` to the location specified by dst_loc_id. The new copy of the link is created with the name dst_name.
 
@@ -1758,7 +1758,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L50334):**
+  **Call shape [`H5Lcopy`](../../docs/core_catalog/bindings/document.lm2#L49096):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -1815,13 +1815,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-193)
 
-  Source: [H5L.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-181) · [H5Lpublic.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-169) · [LMX adapter: document.lm2:50314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50314)
+  Source: [H5L.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-181) · [H5Lpublic.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-169) · [LMX adapter: document.lm2:49076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05a2c139ab695a5c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L44710)
+- [`document\hdf5\H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43472)
 
   H5Lcreate_external() creates a new external link. An external link is a soft link to an object in a different HDF5 file from the location of the link, i.e., to an external object.
 
@@ -1831,7 +1831,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L44710):**
+  **Call shape [`H5Lcreate_external`](../../docs/core_catalog/bindings/document.lm2#L43472):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
@@ -1970,13 +1970,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-609)
 
-  Source: [H5L.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-591) · [H5Lpublic.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1287) · [LMX adapter: document.lm2:44692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44692)
+  Source: [H5L.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-591) · [H5Lpublic.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1287) · [LMX adapter: document.lm2:43454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac6afb9bbdba60c8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L50288)
+- [`document\hdf5\H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49050)
 
   H5Lcreate_hard() creates a new hard link to a pre-existing object in an HDF5 file.
 
@@ -1986,7 +1986,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L50288):**
+  **Call shape [`H5Lcreate_hard`](../../docs/core_catalog/bindings/document.lm2#L49050):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -2040,13 +2040,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-527)
 
-  Source: [H5L.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-513) · [H5Lpublic.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-229) · [LMX adapter: document.lm2:50269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50269)
+  Source: [H5L.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-513) · [H5Lpublic.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-229) · [LMX adapter: document.lm2:49031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49031)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c20cd0e80899eac0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L45336)
+- [`document\hdf5\H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44098)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_hard_async
 
@@ -2054,7 +2054,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L45336):**
+  **Call shape [`H5Lcreate_hard_async`](../../docs/core_catalog/bindings/document.lm2#L44098):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
@@ -2074,13 +2074,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-558)
 
-  Source: [H5L.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-543) · [H5Lpublic.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-287) · [LMX adapter: document.lm2:45313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45313)
+  Source: [H5L.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-543) · [H5Lpublic.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-287) · [LMX adapter: document.lm2:44075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9922a81279980a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L46447)
+- [`document\hdf5\H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45209)
 
   H5Lcreate_soft() creates a new soft link to an object in an HDF5 file.
 
@@ -2090,7 +2090,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L46447):**
+  **Call shape [`H5Lcreate_soft`](../../docs/core_catalog/bindings/document.lm2#L45209):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
@@ -2160,13 +2160,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-361)
 
-  Source: [H5L.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-345) · [H5Lpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-294) · [LMX adapter: document.lm2:46431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46431)
+  Source: [H5L.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-345) · [H5Lpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-294) · [LMX adapter: document.lm2:45193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_88011dab14873498).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L44765)
+- [`document\hdf5\H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43527)
 
   ------------------------------------------------------------------------- Function: H5Lcreate_soft_async
 
@@ -2174,7 +2174,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L44765):**
+  **Call shape [`H5Lcreate_soft_async`](../../docs/core_catalog/bindings/document.lm2#L43527):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
@@ -2189,13 +2189,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-386)
 
-  Source: [H5L.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-376) · [H5Lpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-366) · [LMX adapter: document.lm2:44740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44740)
+  Source: [H5L.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-376) · [H5Lpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-366) · [LMX adapter: document.lm2:43502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_07306dd8e533ae74).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L48467)
+- [`document\hdf5\H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47229)
 
   H5Lcreate_ud() creates a link of user-defined type `link_type` named `link_name` at the location specified in `link_loc_id` with user-specified data `udata.`
 
@@ -2205,7 +2205,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L48467):**
+  **Call shape [`H5Lcreate_ud`](../../docs/core_catalog/bindings/document.lm2#L47229):**
 
   ```lm2
   document\hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
@@ -2260,13 +2260,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-712)
 
-  Source: [H5L.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-690) · [H5Lpublic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1173) · [LMX adapter: document.lm2:48447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48447)
+  Source: [H5L.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-690) · [H5Lpublic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1173) · [LMX adapter: document.lm2:47209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47209)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a0885579b89c095).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L50119)
+- [`document\hdf5\H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L48881)
 
   H5Ldelete() removes the link specified by `name` from the location loc_id.
 
@@ -2276,7 +2276,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L50119):**
+  **Call shape [`H5Ldelete`](../../docs/core_catalog/bindings/document.lm2#L48881):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
@@ -2320,13 +2320,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-821)
 
-  Source: [H5L.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-806) · [H5Lpublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-373) · [LMX adapter: document.lm2:50106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50106)
+  Source: [H5L.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-806) · [H5Lpublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-373) · [LMX adapter: document.lm2:48868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48868)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_69ae61df8f3941d4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L45444)
+- [`document\hdf5\H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44206)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_async
 
@@ -2334,7 +2334,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L45444):**
+  **Call shape [`H5Ldelete_async`](../../docs/core_catalog/bindings/document.lm2#L44206):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
@@ -2349,13 +2349,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-845)
 
-  Source: [H5L.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-835) · [H5Lpublic.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-416) · [LMX adapter: document.lm2:45422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45422)
+  Source: [H5L.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-835) · [H5Lpublic.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-416) · [LMX adapter: document.lm2:44184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44184)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99a79fc249956b7f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48701)
+- [`document\hdf5\H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47463)
 
   H5Ldelete_by_idx() removes the \Emph{n}-th link in a group according to the specified order, `order`, in the specified index, index.
 
@@ -2365,7 +2365,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48701):**
+  **Call shape [`H5Ldelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47463):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
@@ -2397,13 +2397,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-940)
 
-  Source: [H5L.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-923) · [H5Lpublic.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-421) · [LMX adapter: document.lm2:48681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48681)
+  Source: [H5L.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-923) · [H5Lpublic.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-421) · [LMX adapter: document.lm2:47443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47443)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_253bec5f064a7e8a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44905)
+- [`document\hdf5\H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43667)
 
   ------------------------------------------------------------------------- Function: H5Ldelete_by_idx_async
 
@@ -2411,7 +2411,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44905):**
+  **Call shape [`H5Ldelete_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43667):**
 
   ```lm2
   document\hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
@@ -2426,13 +2426,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-965)
 
-  Source: [H5L.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-955) · [H5Lpublic.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-455) · [LMX adapter: document.lm2:44877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44877)
+  Source: [H5L.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-955) · [H5Lpublic.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-455) · [LMX adapter: document.lm2:43639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7e1bcd82fcdcad57).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L50137)
+- [`document\hdf5\H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L48899)
 
   H5Lexists() allows an application to determine whether the link \p name exists in the location specified by `loc_id.` The link may be of any type; only the presence of a link with that name is checked.
 
@@ -2442,7 +2442,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L50137):**
+  **Call shape [`H5Lexists`](../../docs/core_catalog/bindings/document.lm2#L48899):**
 
   ```lm2
   document\hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
@@ -2530,13 +2530,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1173)
 
-  Source: [H5L.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1163) · [H5Lpublic.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-574) · [LMX adapter: document.lm2:50123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50123)
+  Source: [H5L.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1163) · [H5Lpublic.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-574) · [LMX adapter: document.lm2:48885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48885)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1c2b9b326d383d50).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L45651)
+- [`document\hdf5\H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44413)
 
   -------------------------------------------------------------------------- Function: H5Lexists_async
 
@@ -2544,7 +2544,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   --------------------------------------------------------------------------
 
-  **Call shape [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L45651):**
+  **Call shape [`H5Lexists_async`](../../docs/core_catalog/bindings/document.lm2#L44413):**
 
   ```lm2
   document\hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
@@ -2559,19 +2559,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1201)
 
-  Source: [H5L.c:1192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1192) · [H5Lpublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-666) · [LMX adapter: document.lm2:45632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45632)
+  Source: [H5L.c:1192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1192) · [H5Lpublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-666) · [LMX adapter: document.lm2:44394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44394)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ce345af8508bb865).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L50908)
+- [`document\hdf5\H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L49670)
 
   H5Lget_info1() returns information about the specified link through the `linfo` argument.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L50908):**
+  **Call shape [`H5Lget_info1`](../../docs/core_catalog/bindings/document.lm2#L49670):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
@@ -2645,19 +2645,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-304)
 
-  Source: [H5Lpublic.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1476) · [LMX adapter: document.lm2:50894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50894) · [H5Lpublic.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1553) · [LMX adapter: document.lm2:50894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50894)
+  Source: [H5Lpublic.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1476) · [LMX adapter: document.lm2:49656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49656) · [H5Lpublic.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1553) · [LMX adapter: document.lm2:49656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_64fc051e3205664f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L50927)
+- [`document\hdf5\H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L49689)
 
   H5Lget_info2() returns information about the specified link through the `linfo` argument.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L50927):**
+  **Call shape [`H5Lget_info2`](../../docs/core_catalog/bindings/document.lm2#L49689):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
@@ -2722,19 +2722,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1242)
 
-  Source: [H5Lpublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-671) · [LMX adapter: document.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50913) · [H5Lpublic.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-739) · [LMX adapter: document.lm2:50913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50913)
+  Source: [H5Lpublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-671) · [LMX adapter: document.lm2:49675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49675) · [H5Lpublic.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-739) · [LMX adapter: document.lm2:49675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49675)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3e2bb04fe89a573).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48824)
+- [`document\hdf5\H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47586)
 
   H5Lget_info_by_idx1() returns the metadata for a link in a group according to a specified field or index and a specified order.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48824):**
+  **Call shape [`H5Lget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47586):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
@@ -2785,19 +2785,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-388)
 
-  Source: [H5Lpublic.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1554) · [LMX adapter: document.lm2:48804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48804) · [H5Lpublic.h:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1612) · [LMX adapter: document.lm2:48804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48804)
+  Source: [H5Lpublic.h:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1554) · [LMX adapter: document.lm2:47566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47566) · [H5Lpublic.h:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1612) · [LMX adapter: document.lm2:47566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e123d6e081e81cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48850)
+- [`document\hdf5\H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47612)
 
   H5Lget_info_by_idx2() returns the metadata for a link in a group according to a specified field or index and a specified order. The link for which information is to be returned is specified by \p idx_type, `order`, and `n` as follows:
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48850):**
+  **Call shape [`H5Lget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47612):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
@@ -2839,20 +2839,20 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1294)
 
-  Source: [H5Lpublic.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-740) · [LMX adapter: document.lm2:48829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48829) · [H5Lpublic.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-791) · [LMX adapter: document.lm2:48829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48829)
+  Source: [H5Lpublic.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-740) · [LMX adapter: document.lm2:47591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47591) · [H5Lpublic.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-791) · [LMX adapter: document.lm2:47591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47591)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8c748d0faaa290de).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L49011)
+- [`document\hdf5\H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47773)
 
   H5Lget_name_by_idx() retrieves the name of the \Emph{n}-th link in a group, according to the specified order, `order`, within a specified field or index, `idx_type.`
 
   **Result:** Returns the size of the link name if successful; otherwise returns a
   negative value.
 
-  **Call shape [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L49011):**
+  **Call shape [`H5Lget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47773):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -2888,19 +2888,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1480)
 
-  Source: [H5Lpublic.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-793) · [LMX adapter: document.lm2:48989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48989) · [H5Lpublic.h:841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-841) · [LMX adapter: document.lm2:48989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48989)
+  Source: [H5Lpublic.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-793) · [LMX adapter: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47751) · [H5Lpublic.h:841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-841) · [LMX adapter: document.lm2:47751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9ce6a36ad0305f85).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L51058)
+- [`document\hdf5\H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L49820)
 
   H5Lget_val() returns the value of link `name.` For symbolic links, this is the path to which the link points, including the null terminator. For external and user-defined links, it is the link buffer.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L51058):**
+  **Call shape [`H5Lget_val`](../../docs/core_catalog/bindings/document.lm2#L49820):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
@@ -2947,19 +2947,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1014)
 
-  Source: [H5Lpublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-462) · [LMX adapter: document.lm2:51041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51041) · [H5Lpublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-515) · [LMX adapter: document.lm2:51041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51041)
+  Source: [H5Lpublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-462) · [LMX adapter: document.lm2:49803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49803) · [H5Lpublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-515) · [LMX adapter: document.lm2:49803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_10a142a85c9fcb6b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48984)
+- [`document\hdf5\H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47746)
 
   H5Lget_val_by_idx() retrieves the value of the \Emph{n}-th link in a group, according to the specified order, `order`, within an index, `index.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48984):**
+  **Call shape [`H5Lget_val_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47746):**
 
   ```lm2
   document\hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
@@ -3006,13 +3006,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1071)
 
-  Source: [H5Lpublic.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-516) · [LMX adapter: document.lm2:48961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48961) · [H5Lpublic.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-571) · [LMX adapter: document.lm2:48961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48961)
+  Source: [H5Lpublic.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-516) · [LMX adapter: document.lm2:47723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47723) · [H5Lpublic.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-571) · [LMX adapter: document.lm2:47723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9bf18b32bad06ab3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41456)
+- [`document\hdf5\H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41202)
 
   H5Lis_registered() tests whether a user-defined link class is currently registered, either by the HDF5 library or by the user through the use of H5Lregister().
 
@@ -3024,7 +3024,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41456):**
+  **Call shape [`H5Lis_registered`](../../docs/core_catalog/bindings/document.lm2#L41202):**
 
   ```lm2
   document\hdf5\hdf5\H5Lis_registered(input_id)
@@ -3048,13 +3048,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1443)
 
-  Source: [H5L.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1430) · [H5Lpublic.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1220) · [LMX adapter: document.lm2:41447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41447)
+  Source: [H5L.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1430) · [H5Lpublic.h:1220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1220) · [LMX adapter: document.lm2:41193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_db7806935c35e4b2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L47971)
+- [`document\hdf5\H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L46733)
 
   \op_data H5Literate1() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate1() does not recursively follow links into subgroups of the specified group.
 
@@ -3074,7 +3074,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L47971):**
+  **Call shape [`H5Literate1`](../../docs/core_catalog/bindings/document.lm2#L46733):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
@@ -3142,13 +3142,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-140)
 
-  Source: [H5Ldeprec.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-119) · [H5Lpublic.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1615) · [LMX adapter: document.lm2:47947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47947)
+  Source: [H5Ldeprec.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-119) · [H5Lpublic.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1615) · [LMX adapter: document.lm2:46709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46709)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5399d02eef560e70).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L48000)
+- [`document\hdf5\H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L46762)
 
   \op_data H5Literate2() iterates through the links in a file or group, `group_id`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate2() does not recursively follow links into subgroups of the specified group.
 
@@ -3168,7 +3168,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L48000):**
+  **Call shape [`H5Literate2`](../../docs/core_catalog/bindings/document.lm2#L46762):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
@@ -3230,13 +3230,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1614)
 
-  Source: [H5L.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1595) · [H5Lpublic.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-844) · [LMX adapter: document.lm2:47976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47976)
+  Source: [H5L.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1595) · [H5Lpublic.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-844) · [LMX adapter: document.lm2:46738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b01970fa83e27a47).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L44872)
+- [`document\hdf5\H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43634)
 
   ------------------------------------------------------------------------- Function: H5Literate_async
 
@@ -3250,7 +3250,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L44872):**
+  **Call shape [`H5Literate_async`](../../docs/core_catalog/bindings/document.lm2#L43634):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
@@ -3265,13 +3265,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1646)
 
-  Source: [H5L.c:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1629) · [H5Lpublic.h:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-926) · [LMX adapter: document.lm2:44845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44845)
+  Source: [H5L.c:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1629) · [H5Lpublic.h:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-926) · [LMX adapter: document.lm2:43607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_511a62db952c38f4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49135)
+- [`document\hdf5\H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47897)
 
   \op_data \lapl_id
 
@@ -3291,7 +3291,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49135):**
+  **Call shape [`H5Literate_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47897):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -3362,13 +3362,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-223)
 
-  Source: [H5Ldeprec.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-202) · [H5Lpublic.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1689) · [LMX adapter: document.lm2:49108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49108)
+  Source: [H5Ldeprec.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-202) · [H5Lpublic.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1689) · [LMX adapter: document.lm2:47870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_24e159476e92df86).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49072)
+- [`document\hdf5\H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47834)
 
   \op_data \lapl_id H5Literate_by_name2() iterates through the links in a group specified by `loc_id` and `group_name`, in the order of the specified index, `idx_type`, using a user-defined callback routine op. H5Literate_by_name2() does not recursively follow links into subgroups of the specified group.
 
@@ -3388,7 +3388,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49072):**
+  **Call shape [`H5Literate_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47834):**
 
   ```lm2
   document\hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -3445,13 +3445,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1698)
 
-  Source: [H5L.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1678) · [H5Lpublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-933) · [LMX adapter: document.lm2:49043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49043)
+  Source: [H5L.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1678) · [H5Lpublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-933) · [LMX adapter: document.lm2:47805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47805)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_68877df5c3ebe8aa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L50350)
+- [`document\hdf5\H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49112)
 
   H5Lmove() moves a link within an HDF5 file. The original link, src_name, is removed from `src_loc` and the new link, dst_name, is inserted at dst_loc. This change is accomplished as an atomic operation.
 
@@ -3461,7 +3461,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L50350):**
+  **Call shape [`H5Lmove`](../../docs/core_catalog/bindings/document.lm2#L49112):**
 
   ```lm2
   document\hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
@@ -3521,13 +3521,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-90)
 
-  Source: [H5L.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-75) · [H5Lpublic.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-111) · [LMX adapter: document.lm2:50314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50314)
+  Source: [H5L.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-75) · [H5Lpublic.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-111) · [LMX adapter: document.lm2:49076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_623d52c2e35f12c8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L59664)
+- [`document\hdf5\H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58426)
 
   H5Lregister() registers a class of user-defined links, or changes the behavior of an existing class.
 
@@ -3543,7 +3543,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
            H5L_TYPE_COMPLEX_A = 73
   ```
 
-  **Call shape [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L59664):**
+  **Call shape [`H5Lregister`](../../docs/core_catalog/bindings/document.lm2#L58426):**
 
   ```lm2
   document\hdf5\hdf5\H5Lregister(input_cls)
@@ -3704,13 +3704,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1359)
 
-  Source: [H5L.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1342) · [H5Ldevelop.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldevelop.h&lang=en#line-118) · [LMX adapter: document.lm2:59655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59655)
+  Source: [H5L.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1342) · [H5Ldevelop.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldevelop.h&lang=en#line-118) · [LMX adapter: document.lm2:58417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84071a3991ca5ddb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L46696)
+- [`document\hdf5\H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45458)
 
   H5Lunpack_elink_val() decodes the external link information returned by H5Lget_val() in the `ext_linkval` buffer.
 
@@ -3720,7 +3720,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L46696):**
+  **Call shape [`H5Lunpack_elink_val`](../../docs/core_catalog/bindings/document.lm2#L45458):**
 
   ```lm2
   document\hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
@@ -3773,13 +3773,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1930)
 
-  Source: [H5L.c:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1909) · [H5Lpublic.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1242) · [LMX adapter: document.lm2:46678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46678)
+  Source: [H5L.c:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1909) · [H5Lpublic.h:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1242) · [LMX adapter: document.lm2:45440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_944358771bd84cf9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41443)
+- [`document\hdf5\H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41189)
 
   H5Lunregister() unregisters a class of user-defined links, preventing them from being traversed, queried, moved, etc.
 
@@ -3789,7 +3789,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41443):**
+  **Call shape [`H5Lunregister`](../../docs/core_catalog/bindings/document.lm2#L41189):**
 
   ```lm2
   document\hdf5\hdf5\H5Lunregister(input_id)
@@ -3814,13 +3814,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1412)
 
-  Source: [H5L.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1399) · [H5Ldevelop.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldevelop.h&lang=en#line-273) · [LMX adapter: document.lm2:41434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41434)
+  Source: [H5L.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1399) · [H5Ldevelop.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldevelop.h&lang=en#line-273) · [LMX adapter: document.lm2:41180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41180)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca89e88663c4c2fe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L47804)
+- [`document\hdf5\H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46566)
 
   \op_data
 
@@ -3840,7 +3840,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L47804):**
+  **Call shape [`H5Lvisit1`](../../docs/core_catalog/bindings/document.lm2#L46566):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
@@ -3938,13 +3938,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-494)
 
-  Source: [H5Ldeprec.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-466) · [H5Lpublic.h:1765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1765) · [LMX adapter: document.lm2:47784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47784)
+  Source: [H5Ldeprec.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-466) · [H5Lpublic.h:1765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1765) · [LMX adapter: document.lm2:46546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_be13dfbe4d30ffb4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L47831)
+- [`document\hdf5\H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46593)
 
   \op_data H5Lvisit2() is a recursive iteration function to visit all links in and below a group in an HDF5 file, thus providing a mechanism for an application to perform a common set of operations across all of those links or a dynamically selected subset. For non-recursive iteration across the members of a group, see H5Literate2().
 
@@ -3964,7 +3964,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L47831):**
+  **Call shape [`H5Lvisit2`](../../docs/core_catalog/bindings/document.lm2#L46593):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
@@ -4050,13 +4050,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1779)
 
-  Source: [H5L.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1753) · [H5Lpublic.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1002) · [LMX adapter: document.lm2:47809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47809)
+  Source: [H5L.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1753) · [H5Lpublic.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1002) · [LMX adapter: document.lm2:46571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7cefee2c8796f81e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48526)
+- [`document\hdf5\H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47288)
 
   \op_data \lapl_id
 
@@ -4076,7 +4076,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48526):**
+  **Call shape [`H5Lvisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47288):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -4177,13 +4177,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Ldeprec.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-583)
 
-  Source: [H5Ldeprec.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-555) · [H5Lpublic.h:1855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1855) · [LMX adapter: document.lm2:48502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48502)
+  Source: [H5Ldeprec.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ldeprec.c&lang=en#line-555) · [H5Lpublic.h:1855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1855) · [LMX adapter: document.lm2:47264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5126d8ade20a5436).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48553)
+- [`document\hdf5\H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47315)
 
   \op_data \lapl_id
 
@@ -4199,7 +4199,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48553):**
+  **Call shape [`H5Lvisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47315):**
 
   ```lm2
   document\hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -4292,7 +4292,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5L.c:1853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1853)
 
-  Source: [H5L.c:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1827) · [H5Lpublic.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1087) · [LMX adapter: document.lm2:48531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48531)
+  Source: [H5L.c:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5L.c&lang=en#line-1827) · [H5Lpublic.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Lpublic.h&lang=en#line-1087) · [LMX adapter: document.lm2:47293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_18ef63573bac9a4a).
 
@@ -4308,7 +4308,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `op_data` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `fields`, `oinfo`, `idx_type`, `order`, `n`, `bufsize` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L55020)
+- [`document\hdf5\H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L53782)
 
   ------------------------------------------------------------------------- H5Oare_mdc_flushes_disabled() determines if an HDF5 object (dataset, group, committed datatype) has had flushes of metadata entries disabled.
 
@@ -4321,7 +4321,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L55020):**
+  **Call shape [`H5Oare_mdc_flushes_disabled`](../../docs/core_catalog/bindings/document.lm2#L53782):**
 
   ```lm2
   document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
@@ -4358,13 +4358,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2167)
 
-  Source: [H5O.c:2152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2152) · [H5Opublic.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1540) · [LMX adapter: document.lm2:55007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55007)
+  Source: [H5O.c:2152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2152) · [H5Opublic.h:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1540) · [LMX adapter: document.lm2:53769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08462fdad1a7b0ec).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L43456)
+- [`document\hdf5\H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42254)
 
   ------------------------------------------------------------------------- Function: H5Oclose
 
@@ -4372,7 +4372,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L43456):**
+  **Call shape [`H5Oclose`](../../docs/core_catalog/bindings/document.lm2#L42254):**
 
   ```lm2
   document\hdf5\hdf5\H5Oclose(input_object_id)
@@ -4392,13 +4392,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1910)
 
-  Source: [H5O.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1895) · [H5Opublic.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1360) · [LMX adapter: document.lm2:43449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43449)
+  Source: [H5O.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1895) · [H5Opublic.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1360) · [LMX adapter: document.lm2:42247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fbfd165df4c4c5b8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L45885)
+- [`document\hdf5\H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44647)
 
   ------------------------------------------------------------------------- Function: H5Oclose_async
 
@@ -4406,7 +4406,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L45885):**
+  **Call shape [`H5Oclose_async`](../../docs/core_catalog/bindings/document.lm2#L44647):**
 
   ```lm2
   document\hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
@@ -4421,13 +4421,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1937)
 
-  Source: [H5O.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1927) · [H5Opublic.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1367) · [LMX adapter: document.lm2:45869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45869)
+  Source: [H5O.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1927) · [H5Opublic.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1367) · [LMX adapter: document.lm2:44631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fd2614a95850358).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L50310)
+- [`document\hdf5\H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49072)
 
   ------------------------------------------------------------------------- H5Ocopy() copies the group, dataset or committed datatype specified by `src_name` from the file or group specified by src_loc_id to the destination location `dst_loc_id.`
 
@@ -4437,7 +4437,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L50310):**
+  **Call shape [`H5Ocopy`](../../docs/core_catalog/bindings/document.lm2#L49072):**
 
   ```lm2
   document\hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
@@ -4591,13 +4591,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-527)
 
-  Source: [H5O.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-452) · [H5Opublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-853) · [LMX adapter: document.lm2:50292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50292)
+  Source: [H5O.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-452) · [H5Opublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-853) · [LMX adapter: document.lm2:49054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49054)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef43d33d729d0710).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L45365)
+- [`document\hdf5\H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44127)
 
   ------------------------------------------------------------------------- Function: H5Ocopy_async
 
@@ -4605,7 +4605,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L45365):**
+  **Call shape [`H5Ocopy_async`](../../docs/core_catalog/bindings/document.lm2#L44127):**
 
   ```lm2
   document\hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
@@ -4620,13 +4620,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-552)
 
-  Source: [H5O.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-542) · [H5Opublic.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-950) · [LMX adapter: document.lm2:45340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45340)
+  Source: [H5O.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-542) · [H5Opublic.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-950) · [LMX adapter: document.lm2:44102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44102)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1232e2e5aeb30201).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L43465)
+- [`document\hdf5\H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42263)
 
   ------------------------------------------------------------------------- Function: H5Odecr_refcount
 
@@ -4635,7 +4635,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L43465):**
+  **Call shape [`H5Odecr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42263):**
 
   ```lm2
   document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
@@ -4647,8 +4647,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5Odecr_refcount`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Odecr_refcount(object_id)
-  int: failed := status < 0
+  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Odecr_refcount(object_id)
+  failed :int (status < 0)
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -4669,13 +4669,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-954)
 
-  Source: [H5O.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-936) · [H5Opublic.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-851) · [LMX adapter: document.lm2:43449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43449)
+  Source: [H5O.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-936) · [H5Opublic.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-851) · [LMX adapter: document.lm2:42247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cac2dd5d7b073388).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L43476)
+- [`document\hdf5\H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42274)
 
   ------------------------------------------------------------------------- H5Odisable_mdc_flushes(), H5Oenable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -4686,7 +4686,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L43476):**
+  **Call shape [`H5Odisable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42274):**
 
   ```lm2
   document\hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
@@ -4729,13 +4729,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2022)
 
-  Source: [H5O.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2010) · [H5Opublic.h:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1456) · [LMX adapter: document.lm2:43449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43449)
+  Source: [H5O.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2010) · [H5Opublic.h:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1456) · [LMX adapter: document.lm2:42247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7c3bfe7818211158).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L43487)
+- [`document\hdf5\H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42285)
 
   ------------------------------------------------------------------------- H5Oenable_mdc_flushes(), H5Odisable_mdc_flushes() and associated flush functions can be used to control the flushing of entries from a file's metadata cache.
 
@@ -4746,7 +4746,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L43487):**
+  **Call shape [`H5Oenable_mdc_flushes`](../../docs/core_catalog/bindings/document.lm2#L42285):**
 
   ```lm2
   document\hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
@@ -4787,13 +4787,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2092)
 
-  Source: [H5O.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2080) · [H5Opublic.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1499) · [LMX adapter: document.lm2:43449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43449)
+  Source: [H5O.c:2080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2080) · [H5Opublic.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1499) · [LMX adapter: document.lm2:42247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_edc88602ee9883b8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L50153)
+- [`document\hdf5\H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48915)
 
   ------------------------------------------------------------------------- H5Oexists_by_name() allows an application to determine whether the link `name` in the group or file specified with `loc_id` resolves to an HDF5 object to open or if the link dangles. The link may be of any type, but hard links will always resolve to objects and do not need to be verified.
 
@@ -4808,7 +4808,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L50153):**
+  **Call shape [`H5Oexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48915):**
 
   ```lm2
   document\hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
@@ -4893,13 +4893,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-999)
 
-  Source: [H5O.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-988) · [H5Opublic.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-379) · [LMX adapter: document.lm2:50123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50123)
+  Source: [H5O.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-988) · [H5Opublic.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-379) · [LMX adapter: document.lm2:48885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48885)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3b340ab16c5b472).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L43433)
+- [`document\hdf5\H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42231)
 
   ------------------------------------------------------------------------- Function: H5Oflush
 
@@ -4907,7 +4907,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L43433):**
+  **Call shape [`H5Oflush`](../../docs/core_catalog/bindings/document.lm2#L42231):**
 
   ```lm2
   document\hdf5\hdf5\H5Oflush(input_obj_id)
@@ -4922,13 +4922,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-632)
 
-  Source: [H5O.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-622) · [H5Opublic.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1407) · [LMX adapter: document.lm2:43424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43424)
+  Source: [H5O.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-622) · [H5Opublic.h:1407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1407) · [LMX adapter: document.lm2:42222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42222)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_83f00433a10bca4a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L45865)
+- [`document\hdf5\H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44627)
 
   ------------------------------------------------------------------------- Function: H5Oflush_async
 
@@ -4936,7 +4936,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L45865):**
+  **Call shape [`H5Oflush_async`](../../docs/core_catalog/bindings/document.lm2#L44627):**
 
   ```lm2
   document\hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
@@ -4951,13 +4951,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-656)
 
-  Source: [H5O.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-646) · [H5Opublic.h:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1414) · [LMX adapter: document.lm2:45848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45848)
+  Source: [H5O.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-646) · [H5Opublic.h:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1414) · [LMX adapter: document.lm2:44610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44610)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a9d2d789b418c14).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L54249)
+- [`document\hdf5\H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53011)
 
   ------------------------------------------------------------------------- H5Oget_comment() retrieves the comment for the specified object in the buffer `comment.`
 
@@ -4966,7 +4966,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   the object has no comment. The value returned may be larger
   than `bufsize.` Otherwise returns a negative value.
 
-  **Call shape [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L54249):**
+  **Call shape [`H5Oget_comment`](../../docs/core_catalog/bindings/document.lm2#L53011):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
@@ -4998,13 +4998,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1574)
 
-  Source: [H5Opublic.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1043) · [LMX adapter: document.lm2:54234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54234) · [H5Opublic.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1081) · [LMX adapter: document.lm2:54234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54234)
+  Source: [H5Opublic.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1043) · [LMX adapter: document.lm2:52996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52996) · [H5Opublic.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1081) · [LMX adapter: document.lm2:52996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0815762e743e7333).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L51119)
+- [`document\hdf5\H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49881)
 
   ------------------------------------------------------------------------- H5Oget_comment_by_name() retrieves the comment for an object in the buffer `comment.`
 
@@ -5013,7 +5013,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   has no comment. The value returned may be larger than `bufsize.`
   Otherwise returns a negative value.
 
-  **Call shape [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L51119):**
+  **Call shape [`H5Oget_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49881):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
@@ -5055,19 +5055,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1627)
 
-  Source: [H5Opublic.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1083) · [LMX adapter: document.lm2:51100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51100) · [H5Opublic.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1133) · [LMX adapter: document.lm2:51100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51100)
+  Source: [H5Opublic.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1083) · [LMX adapter: document.lm2:49862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49862) · [H5Opublic.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1133) · [LMX adapter: document.lm2:49862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49862)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_12861e848a603282).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L53813)
+- [`document\hdf5\H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L52575)
 
   ------------------------------------------------------------------------- H5Oget_info1() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L53813):**
+  **Call shape [`H5Oget_info1`](../../docs/core_catalog/bindings/document.lm2#L52575):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
@@ -5109,19 +5109,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-418)
 
-  Source: [H5Opublic.h:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1825) · [LMX adapter: document.lm2:53802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53802) · [H5Opublic.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1869) · [LMX adapter: document.lm2:53802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53802)
+  Source: [H5Opublic.h:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1825) · [LMX adapter: document.lm2:52564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52564) · [H5Opublic.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1869) · [LMX adapter: document.lm2:52564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c9a13f51b0d192b4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L53832)
+- [`document\hdf5\H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L52594)
 
   ------------------------------------------------------------------------- H5Oget_info2() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo` , an H5O_info1_t `struct.` This `struct` type is described in H5Oget_info1().
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L53832):**
+  **Call shape [`H5Oget_info2`](../../docs/core_catalog/bindings/document.lm2#L52594):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
@@ -5157,19 +5157,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-595)
 
-  Source: [H5Opublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1955) · [LMX adapter: document.lm2:53818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53818) · [H5Opublic.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1995) · [LMX adapter: document.lm2:53818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53818)
+  Source: [H5Opublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1955) · [LMX adapter: document.lm2:52580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52580) · [H5Opublic.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1995) · [LMX adapter: document.lm2:52580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52580)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b5988cd436d6e301).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L53850)
+- [`document\hdf5\H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L52612)
 
   ------------------------------------------------------------------------- H5Oget_info3() specifies an object by its identifier, `loc_id` , and retrieves the metadata describing that object in `oinfo.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L53850):**
+  **Call shape [`H5Oget_info3`](../../docs/core_catalog/bindings/document.lm2#L52612):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
@@ -5207,19 +5207,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1056)
 
-  Source: [H5Opublic.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-472) · [LMX adapter: document.lm2:53837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53837) · [H5Opublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-513) · [LMX adapter: document.lm2:53837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53837)
+  Source: [H5Opublic.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-472) · [LMX adapter: document.lm2:52599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52599) · [H5Opublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-513) · [LMX adapter: document.lm2:52599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52599)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3d94c463d9bbb77c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48875)
+- [`document\hdf5\H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47637)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L48875):**
+  **Call shape [`H5Oget_info_by_idx1`](../../docs/core_catalog/bindings/document.lm2#L47637):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
@@ -5256,19 +5256,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-529)
 
-  Source: [H5Opublic.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1910) · [LMX adapter: document.lm2:48855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48855) · [H5Opublic.h:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1952) · [LMX adapter: document.lm2:48855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48855)
+  Source: [H5Opublic.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1910) · [LMX adapter: document.lm2:47617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47617) · [H5Opublic.h:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1952) · [LMX adapter: document.lm2:47617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47617)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9b6e86efbae1a570).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48902)
+- [`document\hdf5\H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47664)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L48902):**
+  **Call shape [`H5Oget_info_by_idx2`](../../docs/core_catalog/bindings/document.lm2#L47664):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -5308,19 +5308,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-710)
 
-  Source: [H5Opublic.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2037) · [LMX adapter: document.lm2:48880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48880) · [H5Opublic.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2083) · [LMX adapter: document.lm2:48880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48880)
+  Source: [H5Opublic.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2037) · [LMX adapter: document.lm2:47642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47642) · [H5Opublic.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2083) · [LMX adapter: document.lm2:47642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_125c821ecda578eb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L48929)
+- [`document\hdf5\H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L47691)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L48929):**
+  **Call shape [`H5Oget_info_by_idx3`](../../docs/core_catalog/bindings/document.lm2#L47691):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -5357,19 +5357,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1218)
 
-  Source: [H5Opublic.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-566) · [LMX adapter: document.lm2:48907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48907) · [H5Opublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-609) · [LMX adapter: document.lm2:48907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48907)
+  Source: [H5Opublic.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-566) · [LMX adapter: document.lm2:47669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47669) · [H5Opublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-609) · [LMX adapter: document.lm2:47669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47669)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cf8a053a0b36357c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L50948)
+- [`document\hdf5\H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49710)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name1() specifies an object's location and name, `loc_id` and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L50948):**
+  **Call shape [`H5Oget_info_by_name1`](../../docs/core_catalog/bindings/document.lm2#L49710):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
@@ -5400,19 +5400,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-468)
 
-  Source: [H5Opublic.h:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1871) · [LMX adapter: document.lm2:50932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50932) · [H5Opublic.h:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1908) · [LMX adapter: document.lm2:50932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50932)
+  Source: [H5Opublic.h:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1871) · [LMX adapter: document.lm2:49694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49694) · [H5Opublic.h:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1908) · [LMX adapter: document.lm2:49694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49694)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1847d993ceb21a99).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L50971)
+- [`document\hdf5\H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49733)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name2() specifies an object's location and name, `loc_id` and name, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info1_t `struct.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L50971):**
+  **Call shape [`H5Oget_info_by_name2`](../../docs/core_catalog/bindings/document.lm2#L49733):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -5442,19 +5442,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-646)
 
-  Source: [H5Opublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1997) · [LMX adapter: document.lm2:50953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50953) · [H5Opublic.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2034) · [LMX adapter: document.lm2:50953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50953)
+  Source: [H5Opublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1997) · [LMX adapter: document.lm2:49715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49715) · [H5Opublic.h:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2034) · [LMX adapter: document.lm2:49715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49715)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe8e5af23855db88).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L50994)
+- [`document\hdf5\H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L49756)
 
   ------------------------------------------------------------------------- H5Oget_info_by_name3() specifies an object's location and name, loc_id and `name`, respectively, and retrieves the metadata describing that object in `oinfo`, an H5O_info2_t struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L50994):**
+  **Call shape [`H5Oget_info_by_name3`](../../docs/core_catalog/bindings/document.lm2#L49756):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -5482,15 +5482,15 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1150)
 
-  Source: [H5Opublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-515) · [LMX adapter: document.lm2:50976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50976) · [H5Opublic.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-550) · [LMX adapter: document.lm2:50976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50976)
+  Source: [H5Opublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-515) · [LMX adapter: document.lm2:49738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49738) · [H5Opublic.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-550) · [LMX adapter: document.lm2:49738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f52c6e782c20e662).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45627)
+- [`document\hdf5\H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44389)
 
-  **Call shape [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45627):**
+  **Call shape [`H5Oget_info_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L44389):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
@@ -5498,19 +5498,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1175)
 
-  Source: [H5Opublic.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-558) · [LMX adapter: document.lm2:45604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45604) · [H5Opublic.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1676) · [LMX adapter: document.lm2:45604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45604)
+  Source: [H5Opublic.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-558) · [LMX adapter: document.lm2:44366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44366) · [H5Opublic.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1676) · [LMX adapter: document.lm2:44366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44366)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bacc3378e0e24800).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L53885)
+- [`document\hdf5\H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L52647)
 
   ------------------------------------------------------------------------- H5Oget_native_info() retrieves the native file format information for an object specified by `loc_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L53885):**
+  **Call shape [`H5Oget_native_info`](../../docs/core_catalog/bindings/document.lm2#L52647):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
@@ -5535,19 +5535,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1281)
 
-  Source: [H5Opublic.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-613) · [LMX adapter: document.lm2:53872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53872) · [H5Opublic.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-641) · [LMX adapter: document.lm2:53872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53872)
+  Source: [H5Opublic.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-613) · [LMX adapter: document.lm2:52634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52634) · [H5Opublic.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-641) · [LMX adapter: document.lm2:52634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_457fc4ac49df69fe).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48956)
+- [`document\hdf5\H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47718)
 
   -------------------------------------------------------------------------
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48956):**
+  **Call shape [`H5Oget_native_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47718):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
@@ -5575,19 +5575,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1394)
 
-  Source: [H5Opublic.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-676) · [LMX adapter: document.lm2:48934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48934) · [H5Opublic.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-710) · [LMX adapter: document.lm2:48934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48934)
+  Source: [H5Opublic.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-676) · [LMX adapter: document.lm2:47696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47696) · [H5Opublic.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-710) · [LMX adapter: document.lm2:47696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47696)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a52864e69c845ef2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L51016)
+- [`document\hdf5\H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49778)
 
   ------------------------------------------------------------------------- H5Oget_native_info_by_name() retrieves the native file format information for an object specified by `loc_id` and the name \p name.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L51016):**
+  **Call shape [`H5Oget_native_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49778):**
 
   ```lm2
   document\hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
@@ -5611,13 +5611,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1331)
 
-  Source: [H5Opublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-643) · [LMX adapter: document.lm2:50999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50999) · [H5Opublic.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-673) · [LMX adapter: document.lm2:50999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50999)
+  Source: [H5Opublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-643) · [LMX adapter: document.lm2:49761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49761) · [H5Opublic.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-673) · [LMX adapter: document.lm2:49761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49761)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e25029acc1a6d278).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L43496)
+- [`document\hdf5\H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42294)
 
   ------------------------------------------------------------------------- Function: H5Oincr_refcount
 
@@ -5626,7 +5626,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L43496):**
+  **Call shape [`H5Oincr_refcount`](../../docs/core_catalog/bindings/document.lm2#L42294):**
 
   ```lm2
   document\hdf5\hdf5\H5Oincr_refcount(input_object_id)
@@ -5648,13 +5648,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-902)
 
-  Source: [H5O.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-884) · [H5Opublic.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-816) · [LMX adapter: document.lm2:43449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43449)
+  Source: [H5O.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-884) · [H5Opublic.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-816) · [LMX adapter: document.lm2:42247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42247)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b1ce120d7ea4f8e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L51791)
+- [`document\hdf5\H5Olink`](../../docs/core_catalog/bindings/document.lm2#L50553)
 
   ------------------------------------------------------------------------- H5Olink() creates a new hard link to an object in an HDF5 file. new_loc_id and \p `new_link_name` specify the location and name of the new link, while `object_id` identifies the object that the link points to.
 
@@ -5682,7 +5682,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ```
 
-  **Call shape [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L51791):**
+  **Call shape [`H5Olink`](../../docs/core_catalog/bindings/document.lm2#L50553):**
 
   ```lm2
   document\hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
@@ -5738,13 +5738,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-805)
 
-  Source: [H5O.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-786) · [H5Opublic.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-714) · [LMX adapter: document.lm2:51774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51774)
+  Source: [H5O.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-786) · [H5Opublic.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-714) · [LMX adapter: document.lm2:50536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89b3bdb19e326fab).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L50102)
+- [`document\hdf5\H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L48864)
 
   ------------------------------------------------------------------------- H5Oopen() opens a group, dataset, or committed (named) datatype specified by a location, `loc_id`, and a path name, `name`, in an HDF5 file.
 
@@ -5756,7 +5756,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L50102):**
+  **Call shape [`H5Oopen`](../../docs/core_catalog/bindings/document.lm2#L48864):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
@@ -5809,13 +5809,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-150)
 
-  Source: [H5O.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-129) · [H5Opublic.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-234) · [LMX adapter: document.lm2:50088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50088)
+  Source: [H5O.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-129) · [H5Opublic.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-234) · [LMX adapter: document.lm2:48850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b49676ff35e602c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L45470)
+- [`document\hdf5\H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44232)
 
   ------------------------------------------------------------------------- Function: H5Oopen_async
 
@@ -5824,7 +5824,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L45470):**
+  **Call shape [`H5Oopen_async`](../../docs/core_catalog/bindings/document.lm2#L44232):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
@@ -5839,13 +5839,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-175)
 
-  Source: [H5O.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-164) · [H5Opublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-283) · [LMX adapter: document.lm2:45448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45448)
+  Source: [H5O.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-164) · [H5Opublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-283) · [LMX adapter: document.lm2:44210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4476a9829db0f5c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L51672)
+- [`document\hdf5\H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50434)
 
   ------------------------------------------------------------------------- H5Oopen_by_addr() opens a group, dataset, or committed (named) datatype using its address within an HDF5 file, `addr.` The resulting opened object is identical to an object opened with H5Oopen() and should be closed with H5Oclose() or an object-type-specific closing function (such as H5Gclose()) when no longer needed.
 
@@ -5856,7 +5856,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L51672):**
+  **Call shape [`H5Oopen_by_addr`](../../docs/core_catalog/bindings/document.lm2#L50434):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
@@ -5928,13 +5928,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-349)
 
-  Source: [H5Odeprec.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-316) · [H5Opublic.h:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1774) · [LMX adapter: document.lm2:51658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51658)
+  Source: [H5Odeprec.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-316) · [H5Opublic.h:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1774) · [LMX adapter: document.lm2:50420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b1bf348a5dee933).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48677)
+- [`document\hdf5\H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47439)
 
   -------------------------------------------------------------------------
 
@@ -5945,7 +5945,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48677):**
+  **Call shape [`H5Oopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47439):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
@@ -6008,13 +6008,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-273)
 
-  Source: [H5O.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-252) · [H5Opublic.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-308) · [LMX adapter: document.lm2:48658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48658)
+  Source: [H5O.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-252) · [H5Opublic.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-308) · [LMX adapter: document.lm2:47420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47420)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_af2b16373e91b905).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44937)
+- [`document\hdf5\H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43699)
 
   ------------------------------------------------------------------------- Function: H5Oopen_by_idx_async
 
@@ -6023,7 +6023,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L44937):**
+  **Call shape [`H5Oopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43699):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
@@ -6038,13 +6038,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-300)
 
-  Source: [H5O.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-289) · [H5Opublic.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-371) · [LMX adapter: document.lm2:44909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44909)
+  Source: [H5O.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-289) · [H5Opublic.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-371) · [LMX adapter: document.lm2:43671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43671)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_91617250828870a8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L47225)
+- [`document\hdf5\H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L45987)
 
   ------------------------------------------------------------------------- H5Oopen_by_token() opens an object specified by the object identifier, `loc_id` and object token, `token.`
 
@@ -6055,7 +6055,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L47225):**
+  **Call shape [`H5Oopen_by_token`](../../docs/core_catalog/bindings/document.lm2#L45987):**
 
   ```lm2
   document\hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
@@ -6075,13 +6075,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-346)
 
-  Source: [H5O.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-335) · [H5Opublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-289) · [LMX adapter: document.lm2:47213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47213)
+  Source: [H5O.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-335) · [H5Opublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-289) · [LMX adapter: document.lm2:45975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_88d47aa921d34aee).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L43509)
+- [`document\hdf5\H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42307)
 
   ------------------------------------------------------------------------- Function: H5Orefresh
 
@@ -6089,7 +6089,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L43509):**
+  **Call shape [`H5Orefresh`](../../docs/core_catalog/bindings/document.lm2#L42307):**
 
   ```lm2
   document\hdf5\hdf5\H5Orefresh(input_oid)
@@ -6104,13 +6104,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-733)
 
-  Source: [H5O.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-723) · [H5Opublic.h:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1443) · [LMX adapter: document.lm2:43500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43500)
+  Source: [H5O.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-723) · [H5Opublic.h:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1443) · [LMX adapter: document.lm2:42298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8c7dfc68ec594289).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L45906)
+- [`document\hdf5\H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44668)
 
   ------------------------------------------------------------------------- Function: H5Orefresh_async
 
@@ -6118,7 +6118,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L45906):**
+  **Call shape [`H5Orefresh_async`](../../docs/core_catalog/bindings/document.lm2#L44668):**
 
   ```lm2
   document\hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
@@ -6133,13 +6133,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-757)
 
-  Source: [H5O.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-747) · [H5Opublic.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1450) · [LMX adapter: document.lm2:45889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45889)
+  Source: [H5O.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-747) · [H5Opublic.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1450) · [LMX adapter: document.lm2:44651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_801f3410be3e948d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L48302)
+- [`document\hdf5\H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47064)
 
   ------------------------------------------------------------------------- H5Oset_comment() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -6149,7 +6149,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L48302):**
+  **Call shape [`H5Oset_comment`](../../docs/core_catalog/bindings/document.lm2#L47064):**
 
   ```lm2
   document\hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
@@ -6190,13 +6190,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1465)
 
-  Source: [H5O.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1450) · [H5Opublic.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-958) · [LMX adapter: document.lm2:48291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48291)
+  Source: [H5O.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1450) · [H5Opublic.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-958) · [LMX adapter: document.lm2:47053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1aa524728fdec25b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49575)
+- [`document\hdf5\H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48337)
 
   ------------------------------------------------------------------------- H5Oset_comment_by_name() sets the comment for the specified object to the contents of `comment.` Any previously existing comment is overwritten.
 
@@ -6206,7 +6206,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L49575):**
+  **Call shape [`H5Oset_comment_by_name`](../../docs/core_catalog/bindings/document.lm2#L48337):**
 
   ```lm2
   document\hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
@@ -6258,13 +6258,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1517)
 
-  Source: [H5O.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1502) · [H5Opublic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-994) · [LMX adapter: document.lm2:49561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49561)
+  Source: [H5O.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1502) · [H5Opublic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-994) · [LMX adapter: document.lm2:48323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9c318b6b1739e58).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L54406)
+- [`document\hdf5\H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53168)
 
   ------------------------------------------------------------------------- H5Otoken_cmp() compares two VOL connector object tokens, `token1` and `token2` for the file or group identifier specified by `loc_id.` Both object tokens must be from the same VOL connector class.
 
@@ -6278,7 +6278,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L54406):**
+  **Call shape [`H5Otoken_cmp`](../../docs/core_catalog/bindings/document.lm2#L53168):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
@@ -6329,13 +6329,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2224)
 
-  Source: [H5O.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2208) · [H5Opublic.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1575) · [LMX adapter: document.lm2:54389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54389)
+  Source: [H5O.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2208) · [H5Opublic.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1575) · [LMX adapter: document.lm2:53151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_aafac30717fbe8f2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51036)
+- [`document\hdf5\H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L49798)
 
   ------------------------------------------------------------------------- H5Otoken_from_str() deserializes a string, `token_str`, into a connector object token, `token`, for the object specified by the location identifier, `loc_id.`
 
@@ -6346,7 +6346,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L51036):**
+  **Call shape [`H5Otoken_from_str`](../../docs/core_catalog/bindings/document.lm2#L49798):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
@@ -6366,13 +6366,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2295)
 
-  Source: [H5O.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2284) · [H5Opublic.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1648) · [LMX adapter: document.lm2:51021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51021)
+  Source: [H5O.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2284) · [H5Opublic.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1648) · [LMX adapter: document.lm2:49783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49783)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84f0eb3c5c55c54d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L54426)
+- [`document\hdf5\H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53188)
 
   ------------------------------------------------------------------------- H5Otoken_to_str() serializes a connector's object token specified by token and the location identifier for the object, `loc_id`, into a string, `token_str.`
 
@@ -6383,7 +6383,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ---------------------------------------------------------------------------
 
-  **Call shape [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L54426):**
+  **Call shape [`H5Otoken_to_str`](../../docs/core_catalog/bindings/document.lm2#L53188):**
 
   ```lm2
   document\hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
@@ -6403,13 +6403,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2256)
 
-  Source: [H5O.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2245) · [H5Opublic.h:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1627) · [LMX adapter: document.lm2:54411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54411)
+  Source: [H5O.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-2245) · [H5Opublic.h:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1627) · [LMX adapter: document.lm2:53173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53173)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d988d4ee553955de).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L47858)
+- [`document\hdf5\H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46620)
 
   -------------------------------------------------------------------------
 
@@ -6431,7 +6431,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L47858):**
+  **Call shape [`H5Ovisit1`](../../docs/core_catalog/bindings/document.lm2#L46620):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
@@ -6522,13 +6522,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-794)
 
-  Source: [H5Odeprec.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-764) · [H5Opublic.h:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2087) · [LMX adapter: document.lm2:47836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47836)
+  Source: [H5Odeprec.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-764) · [H5Opublic.h:2087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2087) · [LMX adapter: document.lm2:46598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_22f8ea0d7cf02773).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L47887)
+- [`document\hdf5\H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L46649)
 
   -------------------------------------------------------------------------
 
@@ -6550,7 +6550,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L47887):**
+  **Call shape [`H5Ovisit2`](../../docs/core_catalog/bindings/document.lm2#L46649):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
@@ -6645,13 +6645,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-986)
 
-  Source: [H5Odeprec.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-953) · [H5Opublic.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2282) · [LMX adapter: document.lm2:47863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47863)
+  Source: [H5Odeprec.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-953) · [H5Opublic.h:2282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2282) · [LMX adapter: document.lm2:46625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46625)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43aa59222ebe92b2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L47916)
+- [`document\hdf5\H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L46678)
 
   -------------------------------------------------------------------------
 
@@ -6673,7 +6673,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L47916):**
+  **Call shape [`H5Ovisit3`](../../docs/core_catalog/bindings/document.lm2#L46678):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
@@ -6774,13 +6774,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1709)
 
-  Source: [H5O.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1676) · [H5Opublic.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1136) · [LMX adapter: document.lm2:47892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47892)
+  Source: [H5O.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1676) · [H5Opublic.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1136) · [LMX adapter: document.lm2:46654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46654)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_655d5d3ed8e9ee48).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48585)
+- [`document\hdf5\H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47347)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -6802,7 +6802,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L48585):**
+  **Call shape [`H5Ovisit_by_name1`](../../docs/core_catalog/bindings/document.lm2#L47347):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
@@ -6915,13 +6915,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-883)
 
-  Source: [H5Odeprec.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-853) · [H5Opublic.h:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2172) · [LMX adapter: document.lm2:48558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48558)
+  Source: [H5Odeprec.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-853) · [H5Opublic.h:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2172) · [LMX adapter: document.lm2:47320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47320)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1913ce2a42f0d512).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48619)
+- [`document\hdf5\H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47381)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -6943,7 +6943,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L48619):**
+  **Call shape [`H5Ovisit_by_name2`](../../docs/core_catalog/bindings/document.lm2#L47381):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
@@ -7058,13 +7058,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Odeprec.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-1080)
 
-  Source: [H5Odeprec.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-1047) · [H5Opublic.h:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2370) · [LMX adapter: document.lm2:48590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48590)
+  Source: [H5Odeprec.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Odeprec.c&lang=en#line-1047) · [H5Opublic.h:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-2370) · [LMX adapter: document.lm2:47352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7506c65d8b7907f9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L48653)
+- [`document\hdf5\H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47415)
 
   ------------------------------------------------------------------------- loc_id, that will serve as root of the iteration \idx_type
 
@@ -7086,7 +7086,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L48653):**
+  **Call shape [`H5Ovisit_by_name3`](../../docs/core_catalog/bindings/document.lm2#L47415):**
 
   ```lm2
   document\hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
@@ -7195,13 +7195,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5O.c:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1788)
 
-  Source: [H5O.c:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1755) · [H5Opublic.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1230) · [LMX adapter: document.lm2:48624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48624)
+  Source: [H5O.c:1755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1755) · [H5Opublic.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Opublic.h&lang=en#line-1230) · [LMX adapter: document.lm2:47386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b9a9549fa5cba494).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L59495)
+- [`document\hdf5\H5open`](../../docs/core_catalog/bindings/document.lm2#L58257)
 
   ------------------------------------------------------------------------- Function: H5open
 
@@ -7209,7 +7209,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5open`](../../docs/core_catalog/bindings/document.lm2#L59495):**
+  **Call shape [`H5open`](../../docs/core_catalog/bindings/document.lm2#L58257):**
 
   ```lm2
   document\hdf5\hdf5\H5open()
@@ -7227,7 +7227,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1060)
 
-  Source: [H5.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1047) · [H5public.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-521) · [LMX adapter: document.lm2:59455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59455)
+  Source: [H5.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1047) · [H5public.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-521) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0cf92d0ab7df8823).
 
@@ -7244,7 +7244,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `data`, `buffer`, `attr_data`, `type_size`, `type_class` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L48239)
+- [`document\hdf5\H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47001)
 
   ------------------------------------------------------------------------- H5LTfind_attribute() determines whether an attribute named name exists attached to the object specified by `loc_id.`
 
@@ -7256,7 +7256,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Error:          Negative
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L48239):**
+  **Call shape [`H5LTfind_attribute`](../../docs/core_catalog/bindings/document.lm2#L47001):**
 
   ```lm2
   document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
@@ -7268,8 +7268,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Check the HDF5 status after `H5LTfind_attribute`.
 
   ```lm2
-  document\hdf5\hdf5\H5HL_DLL_herr_t: status := document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
-  int: failed := status < 0
+  status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+  failed :int (status < 0)
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -7296,13 +7296,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1719)
 
-  Source: [H5LT.c:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1701) · [H5LTpublic.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1477) · [LMX adapter: document.lm2:48228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48228)
+  Source: [H5LT.c:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1701) · [H5LTpublic.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1477) · [LMX adapter: document.lm2:46990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_49844accc28ae356).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L49673)
+- [`document\hdf5\H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48435)
 
   ------------------------------------------------------------------------- H5LTget_attribute() reads an attribute named attr_name with the memory type `mem_type_id.`
 
@@ -7314,7 +7314,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L49673):**
+  **Call shape [`H5LTget_attribute`](../../docs/core_catalog/bindings/document.lm2#L48435):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
@@ -7332,13 +7332,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3213)
 
-  Source: [H5LT.c:3200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3200) · [H5LTpublic.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1002) · [LMX adapter: document.lm2:49657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49657)
+  Source: [H5LT.c:3200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3200) · [H5LTpublic.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1002) · [LMX adapter: document.lm2:48419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a9db66a5540eb44b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L49738)
+- [`document\hdf5\H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48500)
 
   ------------------------------------------------------------------------- H5LTget_attribute_char() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -7350,7 +7350,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L49738):**
+  **Call shape [`H5LTget_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48500):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
@@ -7368,13 +7368,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2958)
 
-  Source: [H5LT.c:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2946) · [H5LTpublic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1054) · [LMX adapter: document.lm2:49723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49723)
+  Source: [H5LT.c:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2946) · [H5LTpublic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1054) · [LMX adapter: document.lm2:48485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d301b7ee27059bd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L49771)
+- [`document\hdf5\H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48533)
 
   ------------------------------------------------------------------------- H5LTget_attribute_double() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -7386,7 +7386,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L49771):**
+  **Call shape [`H5LTget_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48533):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
@@ -7404,13 +7404,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3191)
 
-  Source: [H5LT.c:3178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3178) · [H5LTpublic.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1312) · [LMX adapter: document.lm2:49756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49756)
+  Source: [H5LT.c:3178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3178) · [H5LTpublic.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1312) · [LMX adapter: document.lm2:48518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_00c8ba705d509402).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L49791)
+- [`document\hdf5\H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48553)
 
   ------------------------------------------------------------------------- H5LTget_attribute_float() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -7422,7 +7422,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L49791):**
+  **Call shape [`H5LTget_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48553):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
@@ -7440,13 +7440,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3169)
 
-  Source: [H5LT.c:3156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3156) · [H5LTpublic.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1288) · [LMX adapter: document.lm2:49776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49776)
+  Source: [H5LT.c:3156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3156) · [H5LTpublic.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1288) · [LMX adapter: document.lm2:48538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48538)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3e86e52d91d5025).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L49815)
+- [`document\hdf5\H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48577)
 
   ------------------------------------------------------------------------- H5LTget_attribute_info() gets information about an attribute named `attr_name` attached to the object specified by the name `obj_name.`
 
@@ -7456,7 +7456,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L49815):**
+  **Call shape [`H5LTget_attribute_info`](../../docs/core_catalog/bindings/document.lm2#L48577):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
@@ -7477,13 +7477,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1796)
 
-  Source: [H5LT.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1785) · [H5LTpublic.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1365) · [LMX adapter: document.lm2:49796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49796)
+  Source: [H5LT.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1785) · [H5LTpublic.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1365) · [LMX adapter: document.lm2:48558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_30c19df4bb348ee7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49835)
+- [`document\hdf5\H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48597)
 
   ------------------------------------------------------------------------- H5LTget_attribute_int() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -7495,7 +7495,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49835):**
+  **Call shape [`H5LTget_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48597):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
@@ -7513,13 +7513,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3042)
 
-  Source: [H5LT.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3030) · [H5LTpublic.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1149) · [LMX adapter: document.lm2:49820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49820)
+  Source: [H5LT.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3030) · [H5LTpublic.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1149) · [LMX adapter: document.lm2:48582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48582)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0e12a23197838e81).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49874)
+- [`document\hdf5\H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48636)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -7531,7 +7531,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49874):**
+  **Call shape [`H5LTget_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48636):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
@@ -7549,13 +7549,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3084)
 
-  Source: [H5LT.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3072) · [H5LTpublic.h:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1196) · [LMX adapter: document.lm2:49859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49859)
+  Source: [H5LT.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3072) · [H5LTpublic.h:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1196) · [LMX adapter: document.lm2:48621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8652be12e5178c6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49893)
+- [`document\hdf5\H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48655)
 
   ------------------------------------------------------------------------- H5LTget_attribute_long_long() reads the attribute specified by `loc_id` and `obj_name.`
 
@@ -7567,7 +7567,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49893):**
+  **Call shape [`H5LTget_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48655):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
@@ -7585,13 +7585,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3105)
 
-  Source: [H5LT.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3093) · [H5LTpublic.h:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1219) · [LMX adapter: document.lm2:49879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49879)
+  Source: [H5LT.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3093) · [H5LTpublic.h:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1219) · [LMX adapter: document.lm2:48641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48641)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2eb4769470dac858).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L49854)
+- [`document\hdf5\H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L48616)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ndims() gets the dimensionality of an attribute named `attr_name` that is attached to the object specified by the name `obj_name.`
 
@@ -7601,7 +7601,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L49854):**
+  **Call shape [`H5LTget_attribute_ndims`](../../docs/core_catalog/bindings/document.lm2#L48616):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
@@ -7619,13 +7619,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1735)
 
-  Source: [H5LT.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1724) · [H5LTpublic.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1343) · [LMX adapter: document.lm2:49839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49839)
+  Source: [H5LT.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1724) · [H5LTpublic.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1343) · [LMX adapter: document.lm2:48601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f80d89350f3ba01b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49913)
+- [`document\hdf5\H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48675)
 
   ------------------------------------------------------------------------- H5LTget_attribute_short() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT
 
@@ -7637,7 +7637,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49913):**
+  **Call shape [`H5LTget_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48675):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
@@ -7655,13 +7655,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3000)
 
-  Source: [H5LT.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2988) · [H5LTpublic.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1101) · [LMX adapter: document.lm2:49898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49898)
+  Source: [H5LT.c:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2988) · [H5LTpublic.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1101) · [LMX adapter: document.lm2:48660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48660)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d5692f652873efb0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L49751)
+- [`document\hdf5\H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48513)
 
   ------------------------------------------------------------------------- H5LTget_attribute_string() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The datatype is a string.
 
@@ -7673,7 +7673,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L49751):**
+  **Call shape [`H5LTget_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48513):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
@@ -7697,13 +7697,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2918)
 
-  Source: [H5LT.c:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2905) · [H5LTpublic.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1025) · [LMX adapter: document.lm2:49723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49723)
+  Source: [H5LT.c:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2905) · [H5LTpublic.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1025) · [LMX adapter: document.lm2:48485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_358af2c73d634372).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49933)
+- [`document\hdf5\H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48695)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uchar() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR
 
@@ -7715,7 +7715,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49933):**
+  **Call shape [`H5LTget_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48695):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
@@ -7733,13 +7733,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2979)
 
-  Source: [H5LT.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2967) · [H5LTpublic.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1077) · [LMX adapter: document.lm2:49918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49918)
+  Source: [H5LT.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2967) · [H5LTpublic.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1077) · [LMX adapter: document.lm2:48680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_78d863ae25dcc299).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49953)
+- [`document\hdf5\H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48715)
 
   ------------------------------------------------------------------------- H5LTget_attribute_uint() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -7751,7 +7751,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49953):**
+  **Call shape [`H5LTget_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48715):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
@@ -7769,13 +7769,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3063)
 
-  Source: [H5LT.c:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3051) · [H5LTpublic.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1172) · [LMX adapter: document.lm2:49938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49938)
+  Source: [H5LT.c:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3051) · [H5LTpublic.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1172) · [LMX adapter: document.lm2:48700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48700)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_17fef9c184677078).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49993)
+- [`document\hdf5\H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48755)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ullong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULLONG.
 
@@ -7787,7 +7787,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49993):**
+  **Call shape [`H5LTget_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48755):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
@@ -7805,13 +7805,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3147)
 
-  Source: [H5LT.c:3135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3135) · [H5LTpublic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1264) · [LMX adapter: document.lm2:49978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49978)
+  Source: [H5LT.c:3135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3135) · [H5LTpublic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1264) · [LMX adapter: document.lm2:48740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_25607b0246e7b4a0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49973)
+- [`document\hdf5\H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48735)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ulong() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -7823,7 +7823,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49973):**
+  **Call shape [`H5LTget_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48735):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
@@ -7841,13 +7841,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3126)
 
-  Source: [H5LT.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3114) · [H5LTpublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1240) · [LMX adapter: document.lm2:49958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49958)
+  Source: [H5LT.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3114) · [H5LTpublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1240) · [LMX adapter: document.lm2:48720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ffd77b2375352322).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L50013)
+- [`document\hdf5\H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48775)
 
   ------------------------------------------------------------------------- H5LTget_attribute_ushort() reads an attribute named attr_name that is attached to the object specified by the name `obj_name.` The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -7859,7 +7859,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L50013):**
+  **Call shape [`H5LTget_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48775):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
@@ -7877,13 +7877,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3021)
 
-  Source: [H5LT.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3009) · [H5LTpublic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1125) · [LMX adapter: document.lm2:49998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49998)
+  Source: [H5LT.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3009) · [H5LTpublic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1125) · [LMX adapter: document.lm2:48760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48760)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fad2765401dc32bb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L49305)
+- [`document\hdf5\H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48067)
 
   ------------------------------------------------------------------------- H5LTset_attribute_char() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_CHAR.
 
@@ -7895,7 +7895,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L49305):**
+  **Call shape [`H5LTset_attribute_char`](../../docs/core_catalog/bindings/document.lm2#L48067):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -7913,13 +7913,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1441)
 
-  Source: [H5LT.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1428) · [H5LTpublic.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-678) · [LMX adapter: document.lm2:49288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49288)
+  Source: [H5LT.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1428) · [H5LTpublic.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-678) · [LMX adapter: document.lm2:48050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a4553cc69046b51).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L49328)
+- [`document\hdf5\H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48090)
 
   ------------------------------------------------------------------------- H5LTset_attribute_double() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_DOUBLE.
 
@@ -7931,7 +7931,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L49328):**
+  **Call shape [`H5LTset_attribute_double`](../../docs/core_catalog/bindings/document.lm2#L48090):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -7949,13 +7949,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1691)
 
-  Source: [H5LT.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1678) · [H5LTpublic.h:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-968) · [LMX adapter: document.lm2:49310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49310)
+  Source: [H5LT.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1678) · [H5LTpublic.h:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-968) · [LMX adapter: document.lm2:48072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_43b17b62d58dec84).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L49352)
+- [`document\hdf5\H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48114)
 
   ------------------------------------------------------------------------- H5LTset_attribute_float() creates and writes a numerical floating point attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_FLOAT.
 
@@ -7967,7 +7967,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L49352):**
+  **Call shape [`H5LTset_attribute_float`](../../docs/core_catalog/bindings/document.lm2#L48114):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -7985,13 +7985,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1668)
 
-  Source: [H5LT.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1655) · [H5LTpublic.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-941) · [LMX adapter: document.lm2:49333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49333)
+  Source: [H5LT.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1655) · [H5LTpublic.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-941) · [LMX adapter: document.lm2:48095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48095)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c31cfcb19c140482).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49375)
+- [`document\hdf5\H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48137)
 
   ------------------------------------------------------------------------- H5LTset_attribute_int() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_INT.
 
@@ -8003,7 +8003,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L49375):**
+  **Call shape [`H5LTset_attribute_int`](../../docs/core_catalog/bindings/document.lm2#L48137):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8021,13 +8021,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1533)
 
-  Source: [H5LT.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1520) · [H5LTpublic.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-782) · [LMX adapter: document.lm2:49357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49357)
+  Source: [H5LT.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1520) · [H5LTpublic.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-782) · [LMX adapter: document.lm2:48119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_04d0369a77f20e2d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49398)
+- [`document\hdf5\H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48160)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_LONG.
 
@@ -8039,7 +8039,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L49398):**
+  **Call shape [`H5LTset_attribute_long`](../../docs/core_catalog/bindings/document.lm2#L48160):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8057,13 +8057,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1578)
 
-  Source: [H5LT.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1565) · [H5LTpublic.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-835) · [LMX adapter: document.lm2:49380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49380)
+  Source: [H5LT.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1565) · [H5LTpublic.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-835) · [LMX adapter: document.lm2:48142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_385d4bc0f13193ba).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49420)
+- [`document\hdf5\H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48182)
 
   ------------------------------------------------------------------------- H5LTset_attribute_long_long() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -8075,7 +8075,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L49420):**
+  **Call shape [`H5LTset_attribute_long_long`](../../docs/core_catalog/bindings/document.lm2#L48182):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8096,13 +8096,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1600)
 
-  Source: [H5LT.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1587) · [H5LTpublic.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-862) · [LMX adapter: document.lm2:49403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49403)
+  Source: [H5LT.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1587) · [H5LTpublic.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-862) · [LMX adapter: document.lm2:48165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f21180f7bdc0339).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49443)
+- [`document\hdf5\H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48205)
 
   ------------------------------------------------------------------------- H5LTset_attribute_short() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_SHORT.
 
@@ -8114,7 +8114,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L49443):**
+  **Call shape [`H5LTset_attribute_short`](../../docs/core_catalog/bindings/document.lm2#L48205):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8132,13 +8132,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1487)
 
-  Source: [H5LT.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1474) · [H5LTpublic.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-730) · [LMX adapter: document.lm2:49425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49425)
+  Source: [H5LT.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1474) · [H5LTpublic.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-730) · [LMX adapter: document.lm2:48187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2e6e8f2ed5f6dd0d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L49262)
+- [`document\hdf5\H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48024)
 
   ------------------------------------------------------------------------- H5LTset_attribute_string() creates and writes a string attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` If the attribute already exists, it is overwritten.
 
@@ -8150,7 +8150,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L49262):**
+  **Call shape [`H5LTset_attribute_string`](../../docs/core_catalog/bindings/document.lm2#L48024):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
@@ -8169,13 +8169,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1287)
 
-  Source: [H5LT.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1274) · [H5LTpublic.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-655) · [LMX adapter: document.lm2:49248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49248)
+  Source: [H5LT.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1274) · [H5LTpublic.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-655) · [LMX adapter: document.lm2:48010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d0855886ff5c1c42).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49466)
+- [`document\hdf5\H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48228)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uchar() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UCHAR.
 
@@ -8187,7 +8187,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L49466):**
+  **Call shape [`H5LTset_attribute_uchar`](../../docs/core_catalog/bindings/document.lm2#L48228):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8205,13 +8205,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1464)
 
-  Source: [H5LT.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1451) · [H5LTpublic.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-704) · [LMX adapter: document.lm2:49448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49448)
+  Source: [H5LT.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1451) · [H5LTpublic.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-704) · [LMX adapter: document.lm2:48210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48210)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ec740e4a4a024f4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49489)
+- [`document\hdf5\H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48251)
 
   ------------------------------------------------------------------------- H5LTset_attribute_uint() creates and writes a numerical integer attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_UINT.
 
@@ -8223,7 +8223,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L49489):**
+  **Call shape [`H5LTset_attribute_uint`](../../docs/core_catalog/bindings/document.lm2#L48251):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8241,13 +8241,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1555)
 
-  Source: [H5LT.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1542) · [H5LTpublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-809) · [LMX adapter: document.lm2:49471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49471)
+  Source: [H5LT.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1542) · [H5LTpublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-809) · [LMX adapter: document.lm2:48233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48233)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_08440ccf5aea15ba).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49533)
+- [`document\hdf5\H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48295)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ullong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.`
 
@@ -8259,7 +8259,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L49533):**
+  **Call shape [`H5LTset_attribute_ullong`](../../docs/core_catalog/bindings/document.lm2#L48295):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8280,13 +8280,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1645)
 
-  Source: [H5LT.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1633) · [H5LTpublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-915) · [LMX adapter: document.lm2:49517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49517)
+  Source: [H5LT.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1633) · [H5LTpublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-915) · [LMX adapter: document.lm2:48279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e26f285dddd21ee).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49512)
+- [`document\hdf5\H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48274)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ulong() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_ULONG.
 
@@ -8298,7 +8298,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L49512):**
+  **Call shape [`H5LTset_attribute_ulong`](../../docs/core_catalog/bindings/document.lm2#L48274):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8316,13 +8316,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1623)
 
-  Source: [H5LT.c:1610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1610) · [H5LTpublic.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-888) · [LMX adapter: document.lm2:49494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49494)
+  Source: [H5LT.c:1610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1610) · [H5LTpublic.h:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-888) · [LMX adapter: document.lm2:48256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48256)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5c873a38ad47bf80).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L49556)
+- [`document\hdf5\H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48318)
 
   ------------------------------------------------------------------------- H5LTset_attribute_ushort() creates and writes a numerical attribute named `attr_name` and attaches it to the object specified by the name `obj_name.` The attribute has a dimensionality of 1. The HDF5 datatype of the attribute is #H5T_NATIVE_USHORT.
 
@@ -8334,7 +8334,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L49556):**
+  **Call shape [`H5LTset_attribute_ushort`](../../docs/core_catalog/bindings/document.lm2#L48318):**
 
   ```lm2
   document\hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
@@ -8352,7 +8352,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1510)
 
-  Source: [H5LT.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1497) · [H5LTpublic.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-756) · [LMX adapter: document.lm2:49538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49538)
+  Source: [H5LT.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1497) · [H5LTpublic.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-756) · [LMX adapter: document.lm2:48300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e7710ac339adc921).
 
@@ -8369,7 +8369,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `ref_ptr`, `oapl_id`, `rapl_id`, `ref`, `ref_type`, `src_ref_ptr`, `dst_ref_ptr`, `ref1_ptr` | An HDF5 reference to an object, attribute or region. Ref_type sets the reference kind; src/dst is used for copying, two refs for comparison, and access lists for opening the target. |
 
-- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L59162)
+- [`document\hdf5\H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L57924)
 
   -------------------------------------------------------------------------- H5Rcopy() creates a copy of an existing reference. src_ref_ptr points to the reference to copy, and `dst_ref_ptr` is the pointer to the destination reference.
 
@@ -8379,7 +8379,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L59162):**
+  **Call shape [`H5Rcopy`](../../docs/core_catalog/bindings/document.lm2#L57924):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
@@ -8403,13 +8403,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-459)
 
-  Source: [H5R.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-449) · [H5Rpublic.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-308) · [LMX adapter: document.lm2:59150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59150)
+  Source: [H5R.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-449) · [H5Rpublic.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-308) · [LMX adapter: document.lm2:57912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57912)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6412a7822293f74f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L58125)
+- [`document\hdf5\H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L56887)
 
   -------------------------------------------------------------------------- H5Rcreate() creates the reference, `ref`, of the type specified in ref_type, pointing to the object `name` located at `loc_id.`
 
@@ -8419,7 +8419,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L58125):**
+  **Call shape [`H5Rcreate`](../../docs/core_catalog/bindings/document.lm2#L56887):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
@@ -8456,13 +8456,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-393)
 
-  Source: [H5Rdeprec.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-380) · [H5Rpublic.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-738) · [LMX adapter: document.lm2:58107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58107)
+  Source: [H5Rdeprec.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-380) · [H5Rpublic.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-738) · [LMX adapter: document.lm2:56869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc854e55f93d7a87).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L49696)
+- [`document\hdf5\H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48458)
 
   -------------------------------------------------------------------------- H5Rcreate_attr() creates the reference, `ref_ptr`, pointing to the attribute named `attr_name` and attached to the object named `name` located at `loc_id.`
 
@@ -8472,7 +8472,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L49696):**
+  **Call shape [`H5Rcreate_attr`](../../docs/core_catalog/bindings/document.lm2#L48458):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
@@ -8509,13 +8509,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-273)
 
-  Source: [H5R.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-262) · [H5Rpublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-192) · [LMX adapter: document.lm2:49678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49678)
+  Source: [H5R.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-262) · [H5Rpublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-192) · [LMX adapter: document.lm2:48440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4bfd163260c03c5a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L50637)
+- [`document\hdf5\H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49399)
 
   -------------------------------------------------------------------------- H5Rcreate_object() creates a reference pointing to the object named `name` located at `loc_id.` The parameters \p loc_id and `name` are used to locate the object.
 
@@ -8525,7 +8525,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L50637):**
+  **Call shape [`H5Rcreate_object`](../../docs/core_catalog/bindings/document.lm2#L49399):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
@@ -8558,13 +8558,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-78)
 
-  Source: [H5R.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-67) · [H5Rpublic.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-118) · [LMX adapter: document.lm2:50620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50620)
+  Source: [H5R.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-67) · [H5Rpublic.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-118) · [LMX adapter: document.lm2:49382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49382)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a7566a7d5c6d5edb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L50550)
+- [`document\hdf5\H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49312)
 
   -------------------------------------------------------------------------- H5Rcreate_region() creates the reference, `ref_ptr`, pointing to the region represented by `space_id` within the object named name located at `loc_id.`
 
@@ -8574,7 +8574,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L50550):**
+  **Call shape [`H5Rcreate_region`](../../docs/core_catalog/bindings/document.lm2#L49312):**
 
   ```lm2
   document\hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
@@ -8612,13 +8612,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-173)
 
-  Source: [H5R.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-161) · [H5Rpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-152) · [LMX adapter: document.lm2:50532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50532)
+  Source: [H5R.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-161) · [H5Rpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-152) · [LMX adapter: document.lm2:49294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49294)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8291f651bb445c63).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L47296)
+- [`document\hdf5\H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46058)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference1() opens that object and returns an identifier.
 
@@ -8630,7 +8630,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L47296):**
+  **Call shape [`H5Rdereference1`](../../docs/core_catalog/bindings/document.lm2#L46058):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
@@ -8673,13 +8673,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-318)
 
-  Source: [H5Rdeprec.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-306) · [H5Rpublic.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-694) · [LMX adapter: document.lm2:47283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47283)
+  Source: [H5Rdeprec.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-306) · [H5Rpublic.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-694) · [LMX adapter: document.lm2:46045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bfcb930f0f3a3811).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L51728)
+- [`document\hdf5\H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50490)
 
   -------------------------------------------------------------------------- Given a reference, `ref`, to an object or a region in an object, H5Rdereference2() opens that object and returns an identifier.
 
@@ -8691,7 +8691,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L51728):**
+  **Call shape [`H5Rdereference2`](../../docs/core_catalog/bindings/document.lm2#L50490):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
@@ -8736,13 +8736,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-585)
 
-  Source: [H5Rdeprec.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-573) · [H5Rpublic.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-832) · [LMX adapter: document.lm2:51714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51714)
+  Source: [H5Rdeprec.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-573) · [H5Rpublic.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-832) · [LMX adapter: document.lm2:50476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50476)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b081152554744744).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L59620)
+- [`document\hdf5\H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58382)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, region or attribute attached to an object, H5Rdestroy() releases allocated resources from a previous create call.
 
@@ -8752,7 +8752,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L59620):**
+  **Call shape [`H5Rdestroy`](../../docs/core_catalog/bindings/document.lm2#L58382):**
 
   ```lm2
   document\hdf5\hdf5\H5Rdestroy(input_ref_ptr)
@@ -8776,13 +8776,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-370)
 
-  Source: [H5R.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-359) · [H5Rpublic.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-232) · [LMX adapter: document.lm2:59610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59610)
+  Source: [H5R.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-359) · [H5Rpublic.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-232) · [LMX adapter: document.lm2:58372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58372)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0fd38889d2bf4573).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L59680)
+- [`document\hdf5\H5Requal`](../../docs/core_catalog/bindings/document.lm2#L58442)
 
   -------------------------------------------------------------------------- H5Requal() determines whether two references point to the same object, region or attribute.
 
@@ -8794,7 +8794,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L59680):**
+  **Call shape [`H5Requal`](../../docs/core_catalog/bindings/document.lm2#L58442):**
 
   ```lm2
   document\hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
@@ -8817,19 +8817,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-431)
 
-  Source: [H5R.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-421) · [H5Rpublic.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-284) · [LMX adapter: document.lm2:59669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59669)
+  Source: [H5R.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-421) · [H5Rpublic.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-284) · [LMX adapter: document.lm2:58431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58431)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d20f3ce33258087).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L59179)
+- [`document\hdf5\H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L57941)
 
   -------------------------------------------------------------------------- H5Rget_attr_name() retrieves the attribute name for the attribute reference pointed to by `ref_ptr.`
 
   **Result:** Returns the length of the name if successful, otherwise, a negative value.
 
-  **Call shape [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L59179):**
+  **Call shape [`H5Rget_attr_name`](../../docs/core_catalog/bindings/document.lm2#L57941):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
@@ -8846,19 +8846,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-1204)
 
-  Source: [H5Rpublic.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-577) · [LMX adapter: document.lm2:59167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59167) · [H5Rpublic.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-597) · [LMX adapter: document.lm2:59167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59167)
+  Source: [H5Rpublic.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-577) · [LMX adapter: document.lm2:57929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57929) · [H5Rpublic.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-597) · [LMX adapter: document.lm2:57929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ae3cd88f7b0bf04).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L59190)
+- [`document\hdf5\H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L57952)
 
   -------------------------------------------------------------------------- H5Rget_file_name() retrieves the file name for the object, region or attribute reference pointed to by `ref_ptr.`
 
   **Result:** Returns the length of the name if successful, otherwise, a negative value.
 
-  **Call shape [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L59190):**
+  **Call shape [`H5Rget_file_name`](../../docs/core_catalog/bindings/document.lm2#L57952):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
@@ -8875,13 +8875,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-1038)
 
-  Source: [H5Rpublic.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-514) · [LMX adapter: document.lm2:59167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59167) · [H5Rpublic.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-535) · [LMX adapter: document.lm2:59167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59167)
+  Source: [H5Rpublic.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-514) · [LMX adapter: document.lm2:57929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57929) · [H5Rpublic.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-535) · [LMX adapter: document.lm2:57929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bdb2731ef5017844).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L47340)
+- [`document\hdf5\H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46102)
 
   -------------------------------------------------------------------------- H5Rget_name() retrieves a name for the object identified by `ref.`\n loc_id is used to identify the file containing the reference. It can be the file identifier for the file containing the reference or an identifier for any object in that file.
 
@@ -8889,7 +8889,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   no name is associated with the identifier. Otherwise returns a
   negative value.
 
-  **Call shape [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L47340):**
+  **Call shape [`H5Rget_name`](../../docs/core_catalog/bindings/document.lm2#L46102):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
@@ -8924,13 +8924,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-764)
 
-  Source: [H5Rpublic.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-911) · [LMX adapter: document.lm2:47320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47320) · [H5Rpublic.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-958) · [LMX adapter: document.lm2:47320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47320)
+  Source: [H5Rpublic.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-911) · [LMX adapter: document.lm2:46082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46082) · [H5Rpublic.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-958) · [LMX adapter: document.lm2:46082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dc5f83ecef2bd77b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L57896)
+- [`document\hdf5\H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L56658)
 
   -------------------------------------------------------------------------- H5Rget_obj_name() retrieves the object name for the object, region or attribute reference pointed to by `ref_ptr.`
 
@@ -8938,7 +8938,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   0 (zero) if no name is associated with the identifier. Otherwise
   returns a negative value.
 
-  **Call shape [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L57896):**
+  **Call shape [`H5Rget_obj_name`](../../docs/core_catalog/bindings/document.lm2#L56658):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
@@ -8969,13 +8969,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-1117)
 
-  Source: [H5Rpublic.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-537) · [LMX adapter: document.lm2:57880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57880) · [H5Rpublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-575) · [LMX adapter: document.lm2:57880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57880)
+  Source: [H5Rpublic.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-537) · [LMX adapter: document.lm2:56642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56642) · [H5Rpublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-575) · [LMX adapter: document.lm2:56642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5294e94946740633).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L47279)
+- [`document\hdf5\H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46041)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type1() returns the type of the referenced object.
 
@@ -8987,7 +8987,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L47279):**
+  **Call shape [`H5Rget_obj_type1`](../../docs/core_catalog/bindings/document.lm2#L46041):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
@@ -9049,19 +9049,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-244)
 
-  Source: [H5Rdeprec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-233) · [H5Rpublic.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-630) · [LMX adapter: document.lm2:47265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47265)
+  Source: [H5Rdeprec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-233) · [H5Rpublic.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-630) · [LMX adapter: document.lm2:46027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f839787971986d15).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L47315)
+- [`document\hdf5\H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46077)
 
   -------------------------------------------------------------------------- Given an object reference, `ref`, H5Rget_obj_type2() returns the type of the referenced object in `obj_type.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L47315):**
+  **Call shape [`H5Rget_obj_type2`](../../docs/core_catalog/bindings/document.lm2#L46077):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
@@ -9111,19 +9111,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-515)
 
-  Source: [H5Rpublic.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-775) · [LMX adapter: document.lm2:47301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47301) · [H5Rpublic.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-830) · [LMX adapter: document.lm2:47301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47301)
+  Source: [H5Rpublic.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-775) · [LMX adapter: document.lm2:46063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46063) · [H5Rpublic.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-830) · [LMX adapter: document.lm2:46063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_201a048f199d1443).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L57875)
+- [`document\hdf5\H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L56637)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_obj_type3() retrieves the type of the referenced object in `obj_type.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L57875):**
+  **Call shape [`H5Rget_obj_type3`](../../docs/core_catalog/bindings/document.lm2#L56637):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
@@ -9148,13 +9148,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-960)
 
-  Source: [H5Rpublic.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-482) · [LMX adapter: document.lm2:57863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57863) · [H5Rpublic.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-510) · [LMX adapter: document.lm2:57863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57863)
+  Source: [H5Rpublic.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-482) · [LMX adapter: document.lm2:56625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56625) · [H5Rpublic.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-510) · [LMX adapter: document.lm2:56625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56625)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2b3c2f66cc3db421).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L47261)
+- [`document\hdf5\H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46023)
 
   -------------------------------------------------------------------------- H5Rget_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref`, and defines a selection matching the selection pointed to by ref within the dataspace copy.
 
@@ -9166,7 +9166,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L47261):**
+  **Call shape [`H5Rget_region`](../../docs/core_catalog/bindings/document.lm2#L46023):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
@@ -9198,13 +9198,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5Rdeprec.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-664)
 
-  Source: [H5Rdeprec.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-651) · [H5Rpublic.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-878) · [LMX adapter: document.lm2:47246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47246)
+  Source: [H5Rdeprec.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rdeprec.c&lang=en#line-651) · [H5Rpublic.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-878) · [LMX adapter: document.lm2:46008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46008)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8137866d34dcd668).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L59693)
+- [`document\hdf5\H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L58455)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, H5Rget_type() returns the type of the reference.
 
@@ -9214,7 +9214,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L59693):**
+  **Call shape [`H5Rget_type`](../../docs/core_catalog/bindings/document.lm2#L58455):**
 
   ```lm2
   document\hdf5\hdf5\H5Rget_type(input_ref_ptr)
@@ -9245,13 +9245,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-402)
 
-  Source: [H5R.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-391) · [H5Rpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-256) · [LMX adapter: document.lm2:59684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59684)
+  Source: [H5R.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-391) · [H5Rpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-256) · [LMX adapter: document.lm2:58446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_65f24dde11a8fc54).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L57829)
+- [`document\hdf5\H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L56591)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an attribute attached to an object, H5Ropen_attr() opens the attribute attached to that object and returns an identifier.
 
@@ -9261,7 +9261,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L57829):**
+  **Call shape [`H5Ropen_attr`](../../docs/core_catalog/bindings/document.lm2#L56591):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
@@ -9293,13 +9293,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-891)
 
-  Source: [H5R.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-880) · [H5Rpublic.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-434) · [LMX adapter: document.lm2:57816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57816)
+  Source: [H5R.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-880) · [H5Rpublic.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-434) · [LMX adapter: document.lm2:56578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_39f9bce49d23b9ea).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L46257)
+- [`document\hdf5\H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45019)
 
   -------------------------------------------------------------------------- Function: H5Ropen_attr_async
 
@@ -9307,7 +9307,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L46257):**
+  **Call shape [`H5Ropen_attr_async`](../../docs/core_catalog/bindings/document.lm2#L45019):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
@@ -9322,13 +9322,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-915)
 
-  Source: [H5R.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-905) · [H5Rpublic.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-474) · [LMX adapter: document.lm2:46237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46237)
+  Source: [H5R.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-905) · [H5Rpublic.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-474) · [LMX adapter: document.lm2:44999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44999)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4cf496cbe6a4e76).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L57846)
+- [`document\hdf5\H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L56608)
 
   -------------------------------------------------------------------------- Given a reference, `ref_ptr`, to an object, a region in an object, or an attribute attached to an object, H5Ropen_object() opens that object and returns an identifier.
 
@@ -9338,7 +9338,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L57846):**
+  **Call shape [`H5Ropen_object`](../../docs/core_catalog/bindings/document.lm2#L56608):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
@@ -9372,13 +9372,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-556)
 
-  Source: [H5R.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-545) · [H5Rpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-334) · [LMX adapter: document.lm2:57833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57833)
+  Source: [H5R.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-545) · [H5Rpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-334) · [LMX adapter: document.lm2:56595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_47749eeedef0073e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L46281)
+- [`document\hdf5\H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45043)
 
   ------------------------------------------------------------------------- Function: H5Ropen_object_async
 
@@ -9386,7 +9386,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L46281):**
+  **Call shape [`H5Ropen_object_async`](../../docs/core_catalog/bindings/document.lm2#L45043):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
@@ -9401,13 +9401,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-580)
 
-  Source: [H5R.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-570) · [H5Rpublic.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-377) · [LMX adapter: document.lm2:46261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46261)
+  Source: [H5R.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-570) · [H5Rpublic.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-377) · [LMX adapter: document.lm2:45023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_070c439cde390186).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L57858)
+- [`document\hdf5\H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L56620)
 
   -------------------------------------------------------------------------- H5Ropen_region() creates a copy of the dataspace of the dataset pointed to by a region reference, `ref_ptr`, and defines a selection matching the selection pointed to by `ref_ptr` within the dataspace copy.
 
@@ -9417,7 +9417,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L57858):**
+  **Call shape [`H5Ropen_region`](../../docs/core_catalog/bindings/document.lm2#L56620):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
@@ -9452,13 +9452,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-722)
 
-  Source: [H5R.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-710) · [H5Rpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-384) · [LMX adapter: document.lm2:57833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57833)
+  Source: [H5R.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-710) · [H5Rpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-384) · [LMX adapter: document.lm2:56595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8bcb422f308af5f1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L46298)
+- [`document\hdf5\H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45060)
 
   ------------------------------------------------------------------------- Function: H5Ropen_region_async
 
@@ -9466,7 +9466,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L46298):**
+  **Call shape [`H5Ropen_region_async`](../../docs/core_catalog/bindings/document.lm2#L45060):**
 
   ```lm2
   document\hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
@@ -9481,13 +9481,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5R.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-746)
 
-  Source: [H5R.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-736) · [H5Rpublic.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-428) · [LMX adapter: document.lm2:46261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46261)
+  Source: [H5R.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5R.c&lang=en#line-736) · [H5Rpublic.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Rpublic.h&lang=en#line-428) · [LMX adapter: document.lm2:45023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45023)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_60c00ea7607d48b2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L59113)
+- [`document\hdf5\H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L57875)
 
   H5resize_memory() takes a pointer to an existing buffer and resizes the buffer to match the value in `size.` If necessary, the buffer is reallocated. If `size` is 0, the buffer is released.
 
@@ -9501,7 +9501,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L59113):**
+  **Call shape [`H5resize_memory`](../../docs/core_catalog/bindings/document.lm2#L57875):**
 
   ```lm2
   document\hdf5\hdf5\H5resize_memory(input_mem input_size)
@@ -9513,8 +9513,8 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Save the address returned by `H5resize_memory` and check it before accessing the data.
 
   ```lm2
-  @: address := document\hdf5\hdf5\H5resize_memory(mem size)
-  int: hasAddress := address != 0
+  address :@ document\hdf5\hdf5\H5resize_memory(mem size)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -9605,7 +9605,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1209)
 
-  Source: [H5.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1181) · [H5public.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-901) · [LMX adapter: document.lm2:59101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59101)
+  Source: [H5.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1181) · [H5public.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-901) · [LMX adapter: document.lm2:57863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c6bb82898f4ec092).
 
@@ -9622,7 +9622,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 | `buf` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 | `buffer`, `buf`, `lang_type`, `type_size`, `type_class`, `str`, `len`, `text` | Attribute/dataset data or a datatype’s textual description. A get/read buffer receives values; set/make takes source values. Type_size/type_class reports element information. |
 
-- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L54119)
+- [`document\hdf5\H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L52881)
 
   ------------------------------------------------------------------------- Given an HDF5 datatype identifier, this function creates a description of this datatype in `lang_type` language format. A preliminary H5LTdtype_to_text() call can be made to determine the size of the buffer needed with a NULL passed in for `str.` This value is returned as `len.` That value can then be assigned to len for a second H5Ttype_to_text() call, which will retrieve the actual text description for the datatype.
 
@@ -9634,7 +9634,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L54119):**
+  **Call shape [`H5LTdtype_to_text`](../../docs/core_catalog/bindings/document.lm2#L52881):**
 
   ```lm2
   document\hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
@@ -9664,19 +9664,19 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2170)
 
-  Source: [H5LT.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2158) · [H5LTpublic.h:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1433) · [LMX adapter: document.lm2:54101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54101)
+  Source: [H5LT.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-2158) · [H5LTpublic.h:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1433) · [LMX adapter: document.lm2:52863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_76e76a58f8573b0f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L48248)
+- [`document\hdf5\H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47010)
 
   ------------------------------------------------------------------------- H5LTfind_dataset() determines whether a dataset named name exists in the group specified by `loc_id.`
 
   **Result:** \htri_t
 
-  **Call shape [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L48248):**
+  **Call shape [`H5LTfind_dataset`](../../docs/core_catalog/bindings/document.lm2#L47010):**
 
   ```lm2
   document\hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
@@ -9697,13 +9697,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1261)
 
-  Source: [H5LT.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1254) · [H5LTpublic.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-628) · [LMX adapter: document.lm2:48228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48228)
+  Source: [H5LT.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1254) · [H5LTpublic.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-628) · [LMX adapter: document.lm2:46990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced92ca3a309c0dc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L51209)
+- [`document\hdf5\H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L49971)
 
   ------------------------------------------------------------------------- H5LTget_dataset_info() retrieves information about a dataset named `dset_name` attached to the object `loc_id.`
 
@@ -9712,7 +9712,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
   Success: 0, Failure: -1
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L51209):**
+  **Call shape [`H5LTget_dataset_info`](../../docs/core_catalog/bindings/document.lm2#L49971):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
@@ -9730,13 +9730,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1139)
 
-  Source: [H5LT.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1129) · [H5LTpublic.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-604) · [LMX adapter: document.lm2:51191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51191)
+  Source: [H5LT.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1129) · [H5LTpublic.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-604) · [LMX adapter: document.lm2:49953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49953)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_05ab50527db9faa1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L51245)
+- [`document\hdf5\H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50007)
 
   ------------------------------------------------------------------------- H5LTget_dataset_ndims() gets the dimensionality of a dataset named `dset_name` exists attached to the object `loc_id.`
 
@@ -9746,7 +9746,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L51245):**
+  **Call shape [`H5LTget_dataset_ndims`](../../docs/core_catalog/bindings/document.lm2#L50007):**
 
   ```lm2
   document\hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
@@ -9764,13 +9764,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1088)
 
-  Source: [H5LT.c:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1077) · [H5LTpublic.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-585) · [LMX adapter: document.lm2:51232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51232)
+  Source: [H5LT.c:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1077) · [H5LTpublic.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-585) · [LMX adapter: document.lm2:49994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49994)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80dc1dcb031e24da).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L50793)
+- [`document\hdf5\H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L49555)
 
   ------------------------------------------------------------------------- H5LTmake_dataset() creates and writes a dataset named dset_name attached to the object specified by the identifier `loc_id.`
 
@@ -9782,7 +9782,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L50793):**
+  **Call shape [`H5LTmake_dataset`](../../docs/core_catalog/bindings/document.lm2#L49555):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
@@ -9808,13 +9808,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-568)
 
-  Source: [H5LT.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-555) · [H5LTpublic.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-196) · [LMX adapter: document.lm2:50774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50774)
+  Source: [H5LT.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-555) · [H5LTpublic.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-196) · [LMX adapter: document.lm2:49536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6eda2c5be4da28c2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L50659)
+- [`document\hdf5\H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49421)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_char() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -9826,7 +9826,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L50659):**
+  **Call shape [`H5LTmake_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49421):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -9846,13 +9846,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-587)
 
-  Source: [H5LT.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-574) · [H5LTpublic.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-227) · [LMX adapter: document.lm2:50642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50642)
+  Source: [H5LT.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-574) · [H5LTpublic.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-227) · [LMX adapter: document.lm2:49404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49404)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fa8d161b7159f7fc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L50681)
+- [`document\hdf5\H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49443)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_double() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -9864,7 +9864,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L50681):**
+  **Call shape [`H5LTmake_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49443):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -9888,13 +9888,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-677)
 
-  Source: [H5LT.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-664) · [H5LTpublic.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-357) · [LMX adapter: document.lm2:50664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50664)
+  Source: [H5LT.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-664) · [H5LTpublic.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-357) · [LMX adapter: document.lm2:49426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49426)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_848dfc13a3d020fa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L50703)
+- [`document\hdf5\H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49465)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_float() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -9906,7 +9906,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L50703):**
+  **Call shape [`H5LTmake_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49465):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -9930,13 +9930,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-659)
 
-  Source: [H5LT.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-646) · [H5LTpublic.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-329) · [LMX adapter: document.lm2:50686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50686)
+  Source: [H5LT.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-646) · [H5LTpublic.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-329) · [LMX adapter: document.lm2:49448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49448)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5fa14e7bd95198f3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L50725)
+- [`document\hdf5\H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49487)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_int() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -9948,7 +9948,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L50725):**
+  **Call shape [`H5LTmake_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49487):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -9972,13 +9972,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-623)
 
-  Source: [H5LT.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-610) · [H5LTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-276) · [LMX adapter: document.lm2:50708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50708)
+  Source: [H5LT.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-610) · [H5LTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-276) · [LMX adapter: document.lm2:49470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1527de2a930f5f4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50747)
+- [`document\hdf5\H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49509)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_long() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -9990,7 +9990,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50747):**
+  **Call shape [`H5LTmake_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L49509):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -10011,13 +10011,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-641)
 
-  Source: [H5LT.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-628) · [H5LTpublic.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-304) · [LMX adapter: document.lm2:50730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50730)
+  Source: [H5LT.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-628) · [H5LTpublic.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-304) · [LMX adapter: document.lm2:49492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49492)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_68943f2e03b7ca89).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50769)
+- [`document\hdf5\H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49531)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_short() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10029,7 +10029,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50769):**
+  **Call shape [`H5LTmake_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L49531):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
@@ -10050,13 +10050,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-605)
 
-  Source: [H5LT.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-592) · [H5LTpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-251) · [LMX adapter: document.lm2:50752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50752)
+  Source: [H5LT.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-592) · [H5LTpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-251) · [LMX adapter: document.lm2:49514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b49e2cd8bef478f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49175)
+- [`document\hdf5\H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L47937)
 
   ------------------------------------------------------------------------- H5LTmake_dataset_string() creates and writes a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10068,7 +10068,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49175):**
+  **Call shape [`H5LTmake_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L47937):**
 
   ```lm2
   document\hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
@@ -10088,13 +10088,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-696)
 
-  Source: [H5LT.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-683) · [H5LTpublic.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-385) · [LMX adapter: document.lm2:49163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49163)
+  Source: [H5LT.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-683) · [H5LTpublic.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-385) · [LMX adapter: document.lm2:47925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47925)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d3c935d2809ba84e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L59133)
+- [`document\hdf5\H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L57895)
 
   ------------------------------------------------------------------------- H5LTopen_file_image() opens the HDF5 file image that is located in system memory at the address indicated by buf_ptr of size `buf_size.` H5LTopen_file_image() opens a file image with the Core driver, #H5FD_CORE.
 
@@ -10105,7 +10105,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L59133):**
+  **Call shape [`H5LTopen_file_image`](../../docs/core_catalog/bindings/document.lm2#L57895):**
 
   ```lm2
   document\hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
@@ -10174,13 +10174,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-763)
 
-  Source: [H5LT.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-753) · [H5LTpublic.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1595) · [LMX adapter: document.lm2:59118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59118)
+  Source: [H5LT.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-753) · [H5LTpublic.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1595) · [LMX adapter: document.lm2:57880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a5cef3082d4434b9).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L50815)
+- [`document\hdf5\H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L49577)
 
   ------------------------------------------------------------------------- H5LTpath_valid() checks the validity of `path` relative to the identifier of an object, `loc_id.` Optionally, check_object_valid can be set to determine whether the final component of `path` resolves to an HDF5 object; if not, the final component is a dangling link.
 
@@ -10195,7 +10195,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   Upon error, returns a negative value.
 
-  **Call shape [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L50815):**
+  **Call shape [`H5LTpath_valid`](../../docs/core_catalog/bindings/document.lm2#L49577):**
 
   ```lm2
   document\hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
@@ -10208,9 +10208,9 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   ```lm2
   ReadH5LTpathValid:
-      document\hdf5\hdf5\hid_t: loc_id
-      const: @char: path
-      native_bool: check_object_valid
+      loc_id :document\hdf5\hdf5\hid_t
+      const: path :@char
+      check_object_valid :native_bool
       return: document\hdf5\hdf5\H5HL_DLL_htri_t
       run:
           return: document\hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)
@@ -10280,13 +10280,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:3403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-3403)
 
-  Source: [H5LTpublic.h:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1500) · [LMX adapter: document.lm2:50798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50798) · [H5LTpublic.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1586) · [LMX adapter: document.lm2:50798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50798)
+  Source: [H5LTpublic.h:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1500) · [LMX adapter: document.lm2:49560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49560) · [H5LTpublic.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1586) · [LMX adapter: document.lm2:49560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49560)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc10a94b9eb508c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L50615)
+- [`document\hdf5\H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49377)
 
   ------------------------------------------------------------------------- H5LTread_dataset() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.`
 
@@ -10296,7 +10296,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L50615):**
+  **Call shape [`H5LTread_dataset`](../../docs/core_catalog/bindings/document.lm2#L49377):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
@@ -10319,13 +10319,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-927)
 
-  Source: [H5LT.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-916) · [H5LTpublic.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-413) · [LMX adapter: document.lm2:50600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50600)
+  Source: [H5LT.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-916) · [H5LTpublic.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-413) · [LMX adapter: document.lm2:49362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49362)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d57659bc48ceda35).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L51095)
+- [`document\hdf5\H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49857)
 
   ------------------------------------------------------------------------- H5LTread_dataset_char() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_CHAR.
 
@@ -10335,7 +10335,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L51095):**
+  **Call shape [`H5LTread_dataset_char`](../../docs/core_catalog/bindings/document.lm2#L49857):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
@@ -10353,13 +10353,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-943)
 
-  Source: [H5LT.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-932) · [H5LTpublic.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-438) · [LMX adapter: document.lm2:51081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51081)
+  Source: [H5LT.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-932) · [H5LTpublic.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-438) · [LMX adapter: document.lm2:49843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bba673e5a4e2b9ad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L51138)
+- [`document\hdf5\H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49900)
 
   ------------------------------------------------------------------------- H5LTread_dataset_double() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_DOUBLE.
 
@@ -10369,7 +10369,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L51138):**
+  **Call shape [`H5LTread_dataset_double`](../../docs/core_catalog/bindings/document.lm2#L49900):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
@@ -10390,13 +10390,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1023)
 
-  Source: [H5LT.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1012) · [H5LTpublic.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-538) · [LMX adapter: document.lm2:51124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51124)
+  Source: [H5LT.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1012) · [H5LTpublic.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-538) · [LMX adapter: document.lm2:49886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49886)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_abff021d2f55fd41).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L51157)
+- [`document\hdf5\H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49919)
 
   ------------------------------------------------------------------------- H5LTread_dataset_float() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_FLOAT.
 
@@ -10406,7 +10406,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L51157):**
+  **Call shape [`H5LTread_dataset_float`](../../docs/core_catalog/bindings/document.lm2#L49919):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
@@ -10427,13 +10427,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1007)
 
-  Source: [H5LT.c:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-996) · [H5LTpublic.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-517) · [LMX adapter: document.lm2:51143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51143)
+  Source: [H5LT.c:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-996) · [H5LTpublic.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-517) · [LMX adapter: document.lm2:49905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49905)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_592ac9f53696884a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L51228)
+- [`document\hdf5\H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49990)
 
   ------------------------------------------------------------------------- H5LTread_dataset_int() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_INT.
 
@@ -10443,7 +10443,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L51228):**
+  **Call shape [`H5LTread_dataset_int`](../../docs/core_catalog/bindings/document.lm2#L49990):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
@@ -10464,13 +10464,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-975)
 
-  Source: [H5LT.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-964) · [H5LTpublic.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-476) · [LMX adapter: document.lm2:51214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51214)
+  Source: [H5LT.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-964) · [H5LTpublic.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-476) · [LMX adapter: document.lm2:49976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b9981bbd1536d56).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L51290)
+- [`document\hdf5\H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50052)
 
   ------------------------------------------------------------------------- H5LTread_dataset_long() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_LONG.
 
@@ -10480,7 +10480,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L51290):**
+  **Call shape [`H5LTread_dataset_long`](../../docs/core_catalog/bindings/document.lm2#L50052):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
@@ -10498,13 +10498,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-991)
 
-  Source: [H5LT.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-980) · [H5LTpublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-498) · [LMX adapter: document.lm2:51276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51276)
+  Source: [H5LT.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-980) · [H5LTpublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-498) · [LMX adapter: document.lm2:50038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ee4c7fd88887449e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L51309)
+- [`document\hdf5\H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50071)
 
   ------------------------------------------------------------------------- H5LTread_dataset_short() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_NATIVE_SHORT.
 
@@ -10514,7 +10514,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L51309):**
+  **Call shape [`H5LTread_dataset_short`](../../docs/core_catalog/bindings/document.lm2#L50071):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
@@ -10532,13 +10532,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-959)
 
-  Source: [H5LT.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-948) · [H5LTpublic.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-457) · [LMX adapter: document.lm2:51295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51295)
+  Source: [H5LT.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-948) · [H5LTpublic.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-457) · [LMX adapter: document.lm2:50057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50057)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f3d16f9eb41757bd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L51077)
+- [`document\hdf5\H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49839)
 
   ------------------------------------------------------------------------- H5LTread_dataset_string() reads a dataset named `dset_name` attached to the object specified by the identifier `loc_id.` The HDF5 datatype is #H5T_C_S1.
 
@@ -10548,7 +10548,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L51077):**
+  **Call shape [`H5LTread_dataset_string`](../../docs/core_catalog/bindings/document.lm2#L49839):**
 
   ```lm2
   document\hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
@@ -10566,13 +10566,13 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1039)
 
-  Source: [H5LT.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1028) · [H5LTpublic.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-559) · [LMX adapter: document.lm2:51063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51063)
+  Source: [H5LT.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1028) · [H5LTpublic.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-559) · [LMX adapter: document.lm2:49825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49825)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c45d6cd9120afc6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L44687)
+- [`document\hdf5\H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43449)
 
   ------------------------------------------------------------------------- Given a text description of a datatype, this function creates an HDF5 datatype and returns the datatype identifier. The text description of the datatype has to comply with the lang_type definition of HDF5 datatypes. Currently, only the DDL(#H5LT_DDL) is supported. The complete DDL definition of HDF5 datatypes can be found in the `SPEC` chapter of the HDF5 User's Guide</a>.
 
@@ -10585,7 +10585,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L44687):**
+  **Call shape [`H5LTtext_to_dtype`](../../docs/core_catalog/bindings/document.lm2#L43449):**
 
   ```lm2
   document\hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
@@ -10607,7 +10607,7 @@ Groups form a hierarchy of names. A link connects a name to an object or externa
 
   **C implementation:** [H5LT.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1874)
 
-  Source: [H5LT.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1862) · [H5LTpublic.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1402) · [LMX adapter: document.lm2:44673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44673)
+  Source: [H5LT.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LT.c&lang=en#line-1862) · [H5LTpublic.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5LTpublic.h&lang=en#line-1402) · [LMX adapter: document.lm2:43435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8ef6f99b43fffd97).
 

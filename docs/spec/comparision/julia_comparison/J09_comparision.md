@@ -31,8 +31,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 149 | 301 | 13 |
-| LMX функциональный | 229 | 341 | 14 |
+| LMX процедурный | 149 | 300 | 13 |
+| LMX функциональный | 237 | 348 | 14 |
 | Julia | <span style="color:#176233"><u>121</u></span> | 146 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -48,7 +48,7 @@ Example:
             total := 0
             i := 0
         while: i < length(left) && i < length(right)
-            int: gap := left[i] - right[i]
+            gap :int (left[i] - right[i])
             if: gap > 0
                 total += gap
             i += 1
@@ -64,7 +64,7 @@ Shortage:
     int: required available
     return: int
     value:
-        int: gap := required - available
+        gap :int (required - available)
         if: gap > 0
             return: gap
         return: 0
@@ -73,11 +73,11 @@ Example:
     []int: left right
     return: int
     run:
-        throws: copy(@zipWith\throws) copy(@sum\throws)
-        return: \sum(zipWith(left, right, @Shortage\value))
+        throws: copy(@(zipWith\throws)) copy(@(sum\throws))
+        return: (sum(zipWith(left, right, @(Shortage\value))))@
 ```
 
-[Полный исходник](source/lmx/J09.lm3). 229 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J09.lm3). 237 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

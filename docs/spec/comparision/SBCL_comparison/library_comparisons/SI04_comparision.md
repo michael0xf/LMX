@@ -14,22 +14,22 @@ Reference не выдаётся за реализацию CL:replace: станд
 
 ```lmx
 FxSeqReplaceRange:
-    @: target
+    target :@
     int: begin end
-    @: values
+    values :@
     return: @
     replaceRange:
-        throws: copy(@FxThrows\mutation)
-        @: info := FxSeqInfo\get(target)
+        throws: copy(@(FxThrows\mutation))
+        info :@ FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int:
             removed := FxSeqBounds\count(target begin end)
             oldSize := length(target)
             added := length(values)
             retained := oldSize - removed
-            newSize := FxSeqSize\sum(retained added info\int\maxLength)
-        @: stage := FxSeqAllocate\make(info\lmx\arrayType added)
-        int: i := 0
+            newSize := FxSeqSize\sum(retained added info\maxLength)
+        stage :@ FxSeqAllocate\make(info\arrayType added)
+        i :int 0
         # This conservative overlap-safe path buffers only the inserted range.
         # Dense preparation keeps dense T storage; []@ keeps direct references.
         # No hidden user converter or initializer is called by arrayAdmit.
@@ -45,33 +45,33 @@ FxSeqReplaceRange:
         # target write. Dynamic reserve retains the same descriptor.
         # Resource failure is ordinary; this is not a general transaction.
         if: newSize != oldSize
-            sys\reserve(target newSize)
+            sys.reserve(target newSize)
         if: newSize > oldSize
-            int: shift := newSize - oldSize
-            sys\resize(target newSize)
+            shift :int (newSize - oldSize)
+            sys.resize(target newSize)
             i := oldSize
             # Move the tail backwards before inserting, like a typed memmove.
             while: i > end
                 i -= 1
-                @: value := FxSeqRead\read(target i)
+                value :@ FxSeqRead\read(target i)
                 FxKernel\arrayWrite(target := target, index := i + shift, value := value)
         ---
         else:
-            int: destination := begin + added
+            destination :int (begin + added)
             i := end
             # For shrink/equal length the forward order does not overwrite a
             # source tail element that has not yet been read.
             while: i < oldSize
-                @: value := FxSeqRead\read(target i)
+                value :@ FxSeqRead\read(target i)
                 FxKernel\arrayWrite(target := target, index := destination, value := value)
                 destination += 1
                 i += 1
             if: newSize < oldSize
-                sys\resize(target newSize)
+                sys.resize(target newSize)
         ---
         i := 0
         while: i < added
-            @: value := FxSeqRead\read(stage i)
+            value :@ FxSeqRead\read(stage i)
             FxKernel\arrayWrite(target := target, index := begin + i, value := value)
             i += 1
         return: target
@@ -125,7 +125,7 @@ FxSeqReplaceRange:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1723 | 62 | 2667 |
+| LMX | 1705 | 62 | 2641 |
 | Common Lisp | 1262 | 38 | 1732 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -136,7 +136,7 @@ FxSeqReplaceRange:
 
 ## Происхождение LMX
 
-- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `0778870fb8bfb2d8eaa44c58d9ae55f0f9ccb8621bd309512b5fba6f68388429`.
+- `FxSeqReplaceRange` — [patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx](../../../patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx), SHA-256 `5a671c18120e901db4e69e45adba26a0a832ff14e712358b0c1f8650a3beedeb`.
 
 ## Первичные источники Common Lisp
 

@@ -9,7 +9,7 @@
 
 ```lm2
 EdgeLength:
-    const: @image\barcode\libdmtx\DmtxVector2: edge
+    const: edge :@image\barcode\libdmtx\DmtxVector2
     return: double
     run:
         return: image\barcode\libdmtx\dmtxVector2Mag(edge)
@@ -59,7 +59,7 @@ extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
 
 **Нативный результат:** `DmtxByteList`.
 
-**Форма вызова [`dmtxByteListBuild`](../image.lm2#L519):**
+**Форма вызова [`dmtxByteListBuild`](../image.lm2#L492):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
@@ -67,9 +67,9 @@ image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
 
 **Реализация C:** [dmtxbytelist.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-21)
 
-Источник: [dmtx.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-647) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511)
+Источник: [dmtx.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-647) · [Адаптер LMX: image.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484) · [dmtx.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:648 (libdmtx: dmtxByteListBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:648 (libdmtx: dmtxByteListBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-648) · [Адаптер LMX: image.lm2:484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-484)
 
 
 <a id="method-capi_3e15c70ff2d76e68"></a>
@@ -87,7 +87,7 @@ extern void dmtxByteListClear ( DmtxByteList * list )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dmtxByteListClear`](../image.lm2#L1114):**
+**Форма вызова [`dmtxByteListClear`](../image.lm2#L1087):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListClear(input_list)
@@ -95,9 +95,9 @@ image\barcode\libdmtx\dmtxByteListClear(input_list)
 
 **Реализация C:** [dmtxbytelist.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-56)
 
-Источник: [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1110) · [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1110)
+Источник: [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1083) · [dmtx.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1083)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:650 (libdmtx: dmtxByteListClear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1110)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:650 (libdmtx: dmtxByteListClear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-650) · [Адаптер LMX: image.lm2:1083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1083)
 
 
 <a id="method-capi_1ed4ffd5c707fce5"></a>
@@ -117,7 +117,7 @@ extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , D
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dmtxByteListCopy`](../image.lm2#L506):**
+**Форма вызова [`dmtxByteListCopy`](../image.lm2#L479):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
@@ -125,9 +125,9 @@ image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
 
 **Реализация C:** [dmtxbytelist.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-77)
 
-Источник: [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-498) · [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-498)
+Источник: [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-471) · [dmtx.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-471)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:652 (libdmtx: dmtxByteListCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-498)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:652 (libdmtx: dmtxByteListCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-652) · [Адаптер LMX: image.lm2:471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-471)
 
 
 <a id="method-capi_be0ed761f58da80f"></a>
@@ -147,7 +147,7 @@ extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
 
 **Нативный результат:** `DmtxBoolean`.
 
-**Форма вызова [`dmtxByteListHasCapacity`](../image.lm2#L1106):**
+**Форма вызова [`dmtxByteListHasCapacity`](../image.lm2#L1079):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
@@ -160,7 +160,7 @@ image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
 
 ```lm2
 ReadDmtxByteListHasCapacity:
-    @image\barcode\libdmtx\DmtxByteList: list
+    list :@image\barcode\libdmtx\DmtxByteList
     return: image\barcode\libdmtx\DmtxBoolean
     run:
         return: image\barcode\libdmtx\dmtxByteListHasCapacity(list)
@@ -170,9 +170,9 @@ ReadDmtxByteListHasCapacity:
 
 **Реализация C:** [dmtxbytelist.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-67)
 
-Источник: [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1101) · [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1101)
+Источник: [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1074) · [dmtx.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1074)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:651 (libdmtx: dmtxByteListHasCapacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1101)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:651 (libdmtx: dmtxByteListHasCapacity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-651) · [Адаптер LMX: image.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1074)
 
 
 <a id="method-capi_3e7ebe8bdf05fd6e"></a>
@@ -193,7 +193,7 @@ extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dmtxByteListInit`](../image.lm2#L470):**
+**Форма вызова [`dmtxByteListInit`](../image.lm2#L443):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
@@ -201,9 +201,9 @@ image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input
 
 **Реализация C:** [dmtxbytelist.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-37)
 
-Источник: [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460) · [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460)
+Источник: [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-433) · [dmtx.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-433)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:649 (libdmtx: dmtxByteListInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:649 (libdmtx: dmtxByteListInit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-649) · [Адаптер LMX: image.lm2:433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-433)
 
 
 <a id="method-capi_a6566c49f31763b6"></a>
@@ -224,7 +224,7 @@ extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail 
 
 **Нативный результат:** `DmtxByte`.
 
-**Форма вызова [`dmtxByteListPop`](../image.lm2#L482):**
+**Форма вызова [`dmtxByteListPop`](../image.lm2#L455):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
@@ -232,9 +232,9 @@ image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
 
 **Реализация C:** [dmtxbytelist.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-119)
 
-Источник: [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-475) · [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-475)
+Источник: [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-448) · [dmtx.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-448)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:654 (libdmtx: dmtxByteListPop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-475)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:654 (libdmtx: dmtxByteListPop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-654) · [Адаптер LMX: image.lm2:448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-448)
 
 
 <a id="method-capi_ae9ccc1d5c893b30"></a>
@@ -253,7 +253,7 @@ extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dmtxByteListPrint`](../image.lm2#L493):**
+**Форма вызова [`dmtxByteListPrint`](../image.lm2#L466):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
@@ -261,9 +261,9 @@ image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
 
 **Реализация C:** [dmtxbytelist.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-131)
 
-Источник: [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-487) · [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-487)
+Источник: [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460) · [dmtx.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:655 (libdmtx: dmtxByteListPrint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-487)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:655 (libdmtx: dmtxByteListPrint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-655) · [Адаптер LMX: image.lm2:460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-460)
 
 
 <a id="method-capi_92b20e13cda773b7"></a>
@@ -283,7 +283,7 @@ extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFa
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`dmtxByteListPush`](../image.lm2#L455):**
+**Форма вызова [`dmtxByteListPush`](../image.lm2#L428):**
 
 ```lm2
 image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
@@ -291,9 +291,9 @@ image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 
 **Реализация C:** [dmtxbytelist.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-101)
 
-Источник: [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-447) · [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-447)
+Источник: [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-420) · [dmtx.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-420)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:653 (libdmtx: dmtxByteListPush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-447)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:653 (libdmtx: dmtxByteListPush)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-653) · [Адаптер LMX: image.lm2:420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-420)
 
 
 <a id="method-capi_a7225e271e8875c8"></a>
@@ -316,7 +316,7 @@ extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
 
 **Результат:** Инициализированная структура DmtxDecode
 
-**Форма вызова [`dmtxDecodeCreate`](../image.lm2#L798):**
+**Форма вызова [`dmtxDecodeCreate`](../image.lm2#L771):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
@@ -331,9 +331,9 @@ image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
 
 **Реализация C:** [dmtxdecode.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-28)
 
-Источник: [dmtxdecode.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-19) · [dmtx.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-789) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-789) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-789)
+Источник: [dmtxdecode.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-19) · [dmtx.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-762) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-762) · [dmtx.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-762)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:571 (libdmtx: dmtxDecodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-789)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:571 (libdmtx: dmtxDecodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-571) · [Адаптер LMX: image.lm2:762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-762)
 
 
 <a id="method-capi_237c9a7a3cd8cfe4"></a>
@@ -356,7 +356,7 @@ extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * tot
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`dmtxDecodeCreateDiagnostic`](../image.lm2#L695):**
+**Форма вызова [`dmtxDecodeCreateDiagnostic`](../image.lm2#L668):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
@@ -364,9 +364,9 @@ image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes inpu
 
 **Реализация C:** [dmtxdecode.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-492)
 
-Источник: [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-684) · [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-684)
+Источник: [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-657) · [dmtx.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-657)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:580 (libdmtx: dmtxDecodeCreateDiagnostic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-684)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:580 (libdmtx: dmtxDecodeCreateDiagnostic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-580) · [Адаптер LMX: image.lm2:657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-657)
 
 
 <a id="method-capi_d1c1dbd849b3b6ff"></a>
@@ -388,7 +388,7 @@ extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
 
 **Результат:** void
 
-**Форма вызова [`dmtxDecodeDestroy`](../image.lm2#L1174):**
+**Форма вызова [`dmtxDecodeDestroy`](../image.lm2#L1147):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
@@ -396,9 +396,9 @@ image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 
 **Реализация C:** [dmtxdecode.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-73)
 
-Источник: [dmtxdecode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-67) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1167) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1167)
+Источник: [dmtxdecode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-67) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1140) · [dmtx.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1140)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:572 (libdmtx: dmtxDecodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1167)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:572 (libdmtx: dmtxDecodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:1140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1140)
 
 
 <a id="method-capi_34ad71dea0863802"></a>
@@ -422,7 +422,7 @@ extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
 
 **Результат:** Масштабированное offset пикселей
 
-**Форма вызова [`dmtxDecodeGetCache`](../image.lm2#L576):**
+**Форма вызова [`dmtxDecodeGetCache`](../image.lm2#L549):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
@@ -430,9 +430,9 @@ image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
 
 **Реализация C:** [dmtxdecode.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-205)
 
-Источник: [dmtxdecode.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-197) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-566) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-566)
+Источник: [dmtxdecode.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-197) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-539) · [dmtx.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-539)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:575 (libdmtx: dmtxDecodeGetCache)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-566)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:575 (libdmtx: dmtxDecodeGetCache)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-539)
 
 
 <a id="method-capi_68c8e11bf2195c81"></a>
@@ -456,7 +456,7 @@ extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y ,
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxDecodeGetPixelValue`](../image.lm2#L592):**
+**Форма вызова [`dmtxDecodeGetPixelValue`](../image.lm2#L565):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
@@ -464,9 +464,9 @@ image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_ch
 
 **Реализация C:** [dmtxdecode.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-228)
 
-Источник: [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-581) · [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-581)
+Источник: [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-554) · [dmtx.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-554)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:576 (libdmtx: dmtxDecodeGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-581)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:576 (libdmtx: dmtxDecodeGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-554)
 
 
 <a id="method-capi_13f85e5700306751"></a>
@@ -489,7 +489,7 @@ extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
 
 **Результат:** ценность
 
-**Форма вызова [`dmtxDecodeGetProp`](../image.lm2#L533):**
+**Форма вызова [`dmtxDecodeGetProp`](../image.lm2#L506):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
@@ -510,9 +510,9 @@ int:
 
 **Реализация C:** [dmtxdecode.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-159)
 
-Источник: [dmtxdecode.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-152) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-524) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-524)
+Источник: [dmtxdecode.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-152) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-497) · [dmtx.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-497)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:574 (libdmtx: dmtxDecodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-524)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:574 (libdmtx: dmtxDecodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-574) · [Адаптер LMX: image.lm2:497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-497)
 
 
 <a id="method-capi_eda68b000bd64755"></a>
@@ -536,7 +536,7 @@ extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * re
 
 **Результат:** Раскодированное сообщение
 
-**Форма вызова [`dmtxDecodeMatrixRegion`](../image.lm2#L638):**
+**Форма вызова [`dmtxDecodeMatrixRegion`](../image.lm2#L611):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
@@ -544,9 +544,9 @@ image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 
 **Реализация C:** [dmtxdecode.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-331)
 
-Источник: [dmtxdecode.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-323) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
+Источник: [dmtxdecode.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-323) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599) · [dmtx.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:577 (libdmtx: dmtxDecodeMatrixRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:577 (libdmtx: dmtxDecodeMatrixRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
 
 
 <a id="method-capi_1773d0f0bb1828b5"></a>
@@ -570,7 +570,7 @@ extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * re
 
 **Результат:** Раскодированное сообщение
 
-**Форма вызова [`dmtxDecodeMosaicRegion`](../image.lm2#L648):**
+**Форма вызова [`dmtxDecodeMosaicRegion`](../image.lm2#L621):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
@@ -578,9 +578,9 @@ image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 
 **Реализация C:** [dmtxdecode.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-428)
 
-Источник: [dmtxdecode.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-420) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
+Источник: [dmtxdecode.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-420) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599) · [dmtx.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:579 (libdmtx: dmtxDecodeMosaicRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:579 (libdmtx: dmtxDecodeMosaicRegion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-599)
 
 
 <a id="method-capi_50075891edf00b90"></a>
@@ -604,7 +604,7 @@ extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg 
 
 **Результат:** Декодированное сообщение (pointer msg) или NULL в случае сбоя.
 
-**Форма вызова [`dmtxDecodePopulatedArray`](../image.lm2#L442):**
+**Форма вызова [`dmtxDecodePopulatedArray`](../image.lm2#L415):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
@@ -620,9 +620,9 @@ image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix
 
 **Реализация C:** [dmtxdecode.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-382)
 
-Источник: [dmtxdecode.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-371) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-430) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-430)
+Источник: [dmtxdecode.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-371) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-403) · [dmtx.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-403)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:578 (libdmtx: dmtxDecodePopulatedArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-430)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:578 (libdmtx: dmtxDecodePopulatedArray)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-578) · [Адаптер LMX: image.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-403)
 
 
 <a id="method-capi_4f66f7892ad1395e"></a>
@@ -646,7 +646,7 @@ extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value 
 
 **Результат:** DmtxPass | DmtxFail
 
-**Форма вызова [`dmtxDecodeSetProp`](../image.lm2#L548):**
+**Форма вызова [`dmtxDecodeSetProp`](../image.lm2#L521):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
@@ -654,9 +654,9 @@ image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
 
 **Реализация C:** [dmtxdecode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-96)
 
-Источник: [dmtxdecode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-88) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-538) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-538)
+Источник: [dmtxdecode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-88) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511) · [dmtx.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:573 (libdmtx: dmtxDecodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-538)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:573 (libdmtx: dmtxDecodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-573) · [Адаптер LMX: image.lm2:511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-511)
 
 
 <a id="method-capi_61cb6c7fffd4bddf"></a>
@@ -677,7 +677,7 @@ extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxDistanceAlongRay2`](../image.lm2#L1034):**
+**Форма вызова [`dmtxDistanceAlongRay2`](../image.lm2#L1007):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
@@ -685,9 +685,9 @@ image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
 
 **Реализация C:** [dmtxvector2.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-161)
 
-Источник: [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027) · [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027)
+Источник: [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000) · [dmtx.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:620 (libdmtx: dmtxDistanceAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:620 (libdmtx: dmtxDistanceAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-620) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
 
 
 <a id="method-capi_9bf6be919f125d2d"></a>
@@ -708,7 +708,7 @@ extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q 
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxDistanceFromRay2`](../image.lm2#L1040):**
+**Форма вызова [`dmtxDistanceFromRay2`](../image.lm2#L1013):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
@@ -729,9 +729,9 @@ double:
 
 **Реализация C:** [dmtxvector2.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-146)
 
-Источник: [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027) · [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027)
+Источник: [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000) · [dmtx.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:619 (libdmtx: dmtxDistanceFromRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1027)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:619 (libdmtx: dmtxDistanceFromRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:1000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1000)
 
 
 <a id="method-capi_45263ec6cfa2e18e"></a>
@@ -751,7 +751,7 @@ extern DmtxEncode * dmtxEncodeCreate ( void )
 
 **Результат:** Инициализированная структура DmtxEncode
 
-**Форма вызова [`dmtxEncodeCreate`](../image.lm2#L1084):**
+**Форма вызова [`dmtxEncodeCreate`](../image.lm2#L1057):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
@@ -766,9 +766,9 @@ image\barcode\libdmtx\dmtxEncodeCreate()
 
 **Реализация C:** [dmtxencode.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-29)
 
-Источник: [dmtxencode.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-24) · [dmtx.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-558) · [Адаптер LMX: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1077) · [dmtx.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1077)
+Источник: [dmtxencode.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-24) · [dmtx.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-558) · [Адаптер LMX: image.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1050) · [dmtx.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1050)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:559 (libdmtx: dmtxEncodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1077)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:559 (libdmtx: dmtxEncodeCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1050)
 
 
 <a id="method-capi_15a8f4fbedf8fb5c"></a>
@@ -791,15 +791,15 @@ extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned c
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxEncodeDataMatrix`](../image.lm2#L756):**
+**Форма вызова [`dmtxEncodeDataMatrix`](../image.lm2#L729):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
 ```
 
-Источник: [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-745) · [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-745)
+Источник: [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718) · [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:564 (libdmtx: dmtxEncodeDataMatrix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-745)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:564 (libdmtx: dmtxEncodeDataMatrix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718)
 
 <a id="scenario-more_data_dmtx_roundtrip"></a>
 **Восстановить данные из штрихкода Data Matrix**
@@ -814,16 +814,16 @@ include: "../bindings/extensions/knowledge_extra_libdmtx.lm2"
 DmtxRoundtrip:
     return: int
     run:
-        []char: input := "box-42\0"
-        @image\barcode\libdmtx\DmtxEncode: encoder := image\barcode\dmtxEncodeCreate()
+        input :[]char "box-42\0"
+        encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
         Standard\assert(encoder != 0)
         Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-        @image\barcode\libdmtx\DmtxDecode: decoder := image\barcode\dmtxDecodeCreate(encoder\image, 1)
+        decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
         Standard\assert(decoder != 0)
-        image\barcode\libdmtx\DmtxTime: limit := image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-        @image\barcode\libdmtx\DmtxRegion: region := image\barcode\dmtxRegionFindNext(decoder, @limit)
+        limit :image\barcode\libdmtx\DmtxTime image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
+        region :@image\barcode\libdmtx\DmtxRegion image\barcode\dmtxRegionFindNext(decoder, @limit)
         Standard\assert(region != 0)
-        @image\barcode\libdmtx\DmtxMessage: message := image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+        message :@image\barcode\libdmtx\DmtxMessage image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
         Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
         Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
         Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
@@ -859,7 +859,7 @@ extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned c
 
 **Результат:** DmtxPass | DmtxFail
 
-**Форма вызова [`dmtxEncodeDataMosaic`](../image.lm2#L740):**
+**Форма вызова [`dmtxEncodeDataMosaic`](../image.lm2#L713):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
@@ -876,9 +876,9 @@ image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 
 **Реализация C:** [dmtxencode.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-282)
 
-Источник: [dmtxencode.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-263) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-729) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-729)
+Источник: [dmtxencode.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-263) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-702) · [dmtx.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-702)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:568 (libdmtx: dmtxEncodeDataMosaic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-729)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:568 (libdmtx: dmtxEncodeDataMosaic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-568) · [Адаптер LMX: image.lm2:702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-702)
 
 
 <a id="method-capi_4aa440bacc989740"></a>
@@ -900,7 +900,7 @@ extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
 
 **Результат:** void
 
-**Форма вызова [`dmtxEncodeDestroy`](../image.lm2#L1186):**
+**Форма вызова [`dmtxEncodeDestroy`](../image.lm2#L1159):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
@@ -908,9 +908,9 @@ image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 
 **Реализация C:** [dmtxencode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-67)
 
-Источник: [dmtxencode.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-61) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1179) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1179)
+Источник: [dmtxencode.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-61) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1152) · [dmtx.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1152)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:560 (libdmtx: dmtxEncodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1179)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:560 (libdmtx: dmtxEncodeDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1152)
 
 
 <a id="method-capi_95e595b61076b3d5"></a>
@@ -933,7 +933,7 @@ extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
 
 **Результат:** ценность
 
-**Форма вызова [`dmtxEncodeGetProp`](../image.lm2#L709):**
+**Форма вызова [`dmtxEncodeGetProp`](../image.lm2#L682):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
@@ -954,9 +954,9 @@ int:
 
 **Реализация C:** [dmtxencode.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-144)
 
-Источник: [dmtxencode.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-137) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-700) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-700)
+Источник: [dmtxencode.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-137) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-673) · [dmtx.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-673)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:562 (libdmtx: dmtxEncodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-700)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:562 (libdmtx: dmtxEncodeGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-673)
 
 
 <a id="method-capi_488b76f6bd9ac52d"></a>
@@ -980,7 +980,7 @@ extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value 
 
 **Результат:** DmtxPass | DmtxFail
 
-**Форма вызова [`dmtxEncodeSetProp`](../image.lm2#L724):**
+**Форма вызова [`dmtxEncodeSetProp`](../image.lm2#L697):**
 
 ```lm2
 image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
@@ -988,9 +988,9 @@ image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 
 **Реализация C:** [dmtxencode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-96)
 
-Источник: [dmtxencode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-88) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-714) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-714)
+Источник: [dmtxencode.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-88) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-687) · [dmtx.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-687)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:561 (libdmtx: dmtxEncodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-714)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:561 (libdmtx: dmtxEncodeSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-687)
 
 
 <a id="method-capi_1ae0e69ff7a5d2c0"></a>
@@ -1013,7 +1013,7 @@ extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 
 **Результат:** Значение атрибута
 
-**Форма вызова [`dmtxGetBlockDataSize`](../image.lm2#L296):**
+**Форма вызова [`dmtxGetBlockDataSize`](../image.lm2#L269):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
@@ -1034,9 +1034,9 @@ int:
 
 **Реализация C:** [dmtxsymbol.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-148)
 
-Источник: [dmtxsymbol.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-141) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-288) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-288)
+Источник: [dmtxsymbol.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-141) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-261) · [dmtx.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-261)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:644 (libdmtx: dmtxGetBlockDataSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-288)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:644 (libdmtx: dmtxGetBlockDataSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-644) · [Адаптер LMX: image.lm2:261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-261)
 
 
 <a id="method-capi_331e3a548b20198f"></a>
@@ -1059,7 +1059,7 @@ extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 
 **Результат:** Значение атрибута
 
-**Форма вызова [`dmtxGetSymbolAttribute`](../image.lm2#L272):**
+**Форма вызова [`dmtxGetSymbolAttribute`](../image.lm2#L245):**
 
 ```lm2
 image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
@@ -1067,9 +1067,9 @@ image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
 
 **Реализация C:** [dmtxsymbol.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-47)
 
-Источник: [dmtxsymbol.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-40) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-264) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-264)
+Источник: [dmtxsymbol.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-40) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-237) · [dmtx.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-237)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:643 (libdmtx: dmtxGetSymbolAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-264)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:643 (libdmtx: dmtxGetSymbolAttribute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-643) · [Адаптер LMX: image.lm2:237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-237)
 
 
 <a id="method-capi_42365e4ea50f203a"></a>
@@ -1087,7 +1087,7 @@ extern DmtxBoolean dmtxHasReaderProgramming ( void )
 
 **Нативный результат:** `DmtxBoolean`.
 
-**Форма вызова [`dmtxHasReaderProgramming`](../image.lm2#L1065):**
+**Форма вызова [`dmtxHasReaderProgramming`](../image.lm2#L1038):**
 
 ```lm2
 image\barcode\libdmtx\dmtxHasReaderProgramming()
@@ -1095,9 +1095,9 @@ image\barcode\libdmtx\dmtxHasReaderProgramming()
 
 **Реализация C:** [dmtx.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-95)
 
-Источник: [dmtx.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [Адаптер LMX: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1060)
+Источник: [dmtx.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [Адаптер LMX: image.lm2:1033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1033)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:658 (libdmtx: dmtxHasReaderProgramming)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [Адаптер LMX: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1060)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:658 (libdmtx: dmtxHasReaderProgramming)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-658) · [Адаптер LMX: image.lm2:1033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1033)
 
 
 <a id="method-capi_c4f56e7c95ae3a32"></a>
@@ -1121,7 +1121,7 @@ extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double 
 
 **Результат:** DmtxTrue | DmtxFalse
 
-**Форма вызова [`dmtxImageContainsFloat`](../image.lm2#L771):**
+**Форма вызова [`dmtxImageContainsFloat`](../image.lm2#L744):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
@@ -1129,9 +1129,9 @@ image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 
 **Реализация C:** [dmtximage.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-387)
 
-Источник: [dmtximage.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-379) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-761) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-761)
+Источник: [dmtximage.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-379) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-734) · [dmtx.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-734)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:606 (libdmtx: dmtxImageContainsFloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-761)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:606 (libdmtx: dmtxImageContainsFloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-606) · [Адаптер LMX: image.lm2:734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-734)
 
 
 <a id="method-capi_d4821525b82c4228"></a>
@@ -1156,7 +1156,7 @@ extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x ,
 
 **Результат:** DmtxTrue | DmtxFalse
 
-**Форма вызова [`dmtxImageContainsInt`](../image.lm2#L855):**
+**Форма вызова [`dmtxImageContainsInt`](../image.lm2#L828):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
@@ -1164,9 +1164,9 @@ image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_
 
 **Реализация C:** [dmtximage.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-368)
 
-Источник: [dmtximage.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-359) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-844) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-844)
+Источник: [dmtximage.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-359) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-817) · [dmtx.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-817)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:605 (libdmtx: dmtxImageContainsInt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-844)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:605 (libdmtx: dmtxImageContainsInt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-605) · [Адаптер LMX: image.lm2:817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-817)
 
 
 <a id="method-capi_947bfe090bc035c0"></a>
@@ -1191,7 +1191,7 @@ extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int heigh
 
 **Результат:** XXX
 
-**Форма вызова [`dmtxImageCreate`](../image.lm2#L1056):**
+**Форма вызова [`dmtxImageCreate`](../image.lm2#L1029):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
@@ -1206,9 +1206,9 @@ XXX
 
 **Реализация C:** [dmtximage.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-63)
 
-Источник: [dmtximage.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-57) · [dmtx.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-596) · [Адаптер LMX: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1045) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1045) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1045)
+Источник: [dmtximage.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-57) · [dmtx.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-596) · [Адаптер LMX: image.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1018) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1018) · [dmtx.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1018)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:597 (libdmtx: dmtxImageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1045)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:597 (libdmtx: dmtxImageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-597) · [Адаптер LMX: image.lm2:1018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1018)
 
 
 <a id="method-capi_b4b66f24e900201d"></a>
@@ -1230,7 +1230,7 @@ extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
 
 **Результат:** DmtxFail | DmtxPass
 
-**Форма вызова [`dmtxImageDestroy`](../image.lm2#L1198):**
+**Форма вызова [`dmtxImageDestroy`](../image.lm2#L1171):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageDestroy(input_img)
@@ -1238,9 +1238,9 @@ image\barcode\libdmtx\dmtxImageDestroy(input_img)
 
 **Реализация C:** [dmtximage.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-151)
 
-Источник: [dmtximage.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-145) · [dmtx.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1191)
+Источник: [dmtximage.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-145) · [dmtx.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1164)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:598 (libdmtx: dmtxImageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:1191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1191)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:598 (libdmtx: dmtxImageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1164)
 
 
 <a id="method-capi_a5d2a99909236144"></a>
@@ -1264,7 +1264,7 @@ extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
 
 **Результат:** offset пикселей в byte
 
-**Форма вызова [`dmtxImageGetByteOffset`](../image.lm2#L839):**
+**Форма вызова [`dmtxImageGetByteOffset`](../image.lm2#L812):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
@@ -1272,9 +1272,9 @@ image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
 
 **Реализация C:** [dmtximage.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-255)
 
-Источник: [dmtximage.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-247) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-829) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-829)
+Источник: [dmtximage.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-247) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-802) · [dmtx.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-802)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:602 (libdmtx: dmtxImageGetByteOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-829)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:602 (libdmtx: dmtxImageGetByteOffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-802)
 
 
 <a id="method-capi_d9b8083b7747732c"></a>
@@ -1298,7 +1298,7 @@ extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxImageGetPixelValue`](../image.lm2#L886):**
+**Форма вызова [`dmtxImageGetPixelValue`](../image.lm2#L859):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1306,9 +1306,9 @@ image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_cha
 
 **Реализация C:** [dmtximage.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-274)
 
-Источник: [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-875) · [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-875)
+Источник: [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-848) · [dmtx.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-848)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:603 (libdmtx: dmtxImageGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-875)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:603 (libdmtx: dmtxImageGetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-603) · [Адаптер LMX: image.lm2:848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-848)
 
 
 <a id="method-capi_dbf5a3fce9eee00e"></a>
@@ -1331,7 +1331,7 @@ extern int dmtxImageGetProp ( DmtxImage * img , int prop )
 
 **Результат:** ширина изображения
 
-**Форма вызова [`dmtxImageGetProp`](../image.lm2#L785):**
+**Форма вызова [`dmtxImageGetProp`](../image.lm2#L758):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
@@ -1352,9 +1352,9 @@ int:
 
 **Реализация C:** [dmtximage.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-216)
 
-Источник: [dmtximage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-210) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776)
+Источник: [dmtximage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-210) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-749) · [dmtx.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-749)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:601 (libdmtx: dmtxImageGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:601 (libdmtx: dmtxImageGetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-749)
 
 
 <a id="method-capi_9bc446ebcad97666"></a>
@@ -1376,7 +1376,7 @@ extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , i
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxImageSetChannel`](../image.lm2#L811):**
+**Форма вызова [`dmtxImageSetChannel`](../image.lm2#L784):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
@@ -1384,9 +1384,9 @@ image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bit
 
 **Реализация C:** [dmtximage.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-168)
 
-Источник: [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-803) · [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-803)
+Источник: [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776) · [dmtx.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:599 (libdmtx: dmtxImageSetChannel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-803)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:599 (libdmtx: dmtxImageSetChannel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-776)
 
 
 <a id="method-capi_f573d7f515c0e254"></a>
@@ -1410,7 +1410,7 @@ extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , i
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxImageSetPixelValue`](../image.lm2#L870):**
+**Форма вызова [`dmtxImageSetPixelValue`](../image.lm2#L843):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
@@ -1418,9 +1418,9 @@ image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_cha
 
 **Реализация C:** [dmtximage.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-319)
 
-Источник: [dmtx.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-860) · [dmtx.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-860)
+Источник: [dmtx.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-833) · [dmtx.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-833)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:604 (libdmtx: dmtxImageSetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-860)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:604 (libdmtx: dmtxImageSetPixelValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-604) · [Адаптер LMX: image.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-833)
 
 
 <a id="method-capi_4ca0dafc5897e3fe"></a>
@@ -1444,7 +1444,7 @@ extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
 
 **Результат:** ширина изображения
 
-**Форма вызова [`dmtxImageSetProp`](../image.lm2#L825):**
+**Форма вызова [`dmtxImageSetProp`](../image.lm2#L798):**
 
 ```lm2
 image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
@@ -1452,9 +1452,9 @@ image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 
 **Реализация C:** [dmtximage.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-190)
 
-Источник: [dmtximage.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-184) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-815) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-815)
+Источник: [dmtximage.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-184) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-788) · [dmtx.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-788)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:600 (libdmtx: dmtxImageSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-815)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:600 (libdmtx: dmtxImageSetProp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-600) · [Адаптер LMX: image.lm2:788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-788)
 
 
 <a id="method-capi_c03cec2705390606"></a>
@@ -1475,7 +1475,7 @@ extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3Copy`](../image.lm2#L125):**
+**Форма вызова [`dmtxMatrix3Copy`](../image.lm2#L182):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
@@ -1490,9 +1490,9 @@ image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 
 **Реализация C:** [dmtxmatrix3.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-24)
 
-Источник: [dmtxmatrix3.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-17) · [dmtx.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118) · [dmtx.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-625) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118)
+Источник: [dmtxmatrix3.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-17) · [dmtx.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175) · [dmtx.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-625) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:625 (libdmtx: dmtxMatrix3Copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-625) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:625 (libdmtx: dmtxMatrix3Copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-625) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
 
 
 <a id="method-capi_63649bda649e8012"></a>
@@ -1522,7 +1522,7 @@ Transform "m" (ничего не меняет)
 |    |     |     / |    |
 +----* +--+ / +----* (0,0)     (1,0)      |/     (0,0)     (1,0)
 
-**Форма вызова [`dmtxMatrix3Identity`](../image.lm2#L156):**
+**Форма вызова [`dmtxMatrix3Identity`](../image.lm2#L213):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
@@ -1530,9 +1530,9 @@ image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
 
 **Реализация C:** [dmtxmatrix3.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-49)
 
-Источник: [dmtxmatrix3.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-29) · [dmtx.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [Адаптер LMX: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-149)
+Источник: [dmtxmatrix3.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-29) · [dmtx.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [Адаптер LMX: image.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:626 (libdmtx: dmtxMatrix3Identity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [Адаптер LMX: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-149)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:626 (libdmtx: dmtxMatrix3Identity)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-626) · [Адаптер LMX: image.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
 
 
 <a id="method-capi_15ca52e08d9342b7"></a>
@@ -1555,7 +1555,7 @@ extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , do
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3LineSkewSide`](../image.lm2#L379):**
+**Форма вызова [`dmtxMatrix3LineSkewSide`](../image.lm2#L352):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
@@ -1563,9 +1563,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz
 
 **Реализация C:** [dmtxmatrix3.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-232)
 
-Источник: [dmtxmatrix3.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-223) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+Источник: [dmtxmatrix3.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-223) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342) · [dmtx.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:633 (libdmtx: dmtxMatrix3LineSkewSide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:633 (libdmtx: dmtxMatrix3LineSkewSide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-633) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
 
 <a id="method-capi_f0facdc64d9636b2"></a>
@@ -1588,7 +1588,7 @@ extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 ,
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L389):**
+**Форма вызова [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L362):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
@@ -1596,9 +1596,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input
 
 **Реализация C:** [dmtxmatrix3.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-251)
 
-Источник: [dmtxmatrix3.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-242) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+Источник: [dmtxmatrix3.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-242) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342) · [dmtx.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:634 (libdmtx: dmtxMatrix3LineSkewSideInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:634 (libdmtx: dmtxMatrix3LineSkewSideInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-634) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
 
 <a id="method-capi_d513c255d4a820c9"></a>
@@ -1635,7 +1635,7 @@ extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , dou
 |    |         \/ |    |
 +----+ +----+ (0,0)    (sz,0)                (0,0)    (sz,0)
 
-**Форма вызова [`dmtxMatrix3LineSkewTop`](../image.lm2#L401):**
+**Форма вызова [`dmtxMatrix3LineSkewTop`](../image.lm2#L374):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
@@ -1643,9 +1643,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 
 **Реализация C:** [dmtxmatrix3.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-194)
 
-Источник: [dmtxmatrix3.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-167) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+Источник: [dmtxmatrix3.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-167) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342) · [dmtx.h:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:631 (libdmtx: dmtxMatrix3LineSkewTop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:631 (libdmtx: dmtxMatrix3LineSkewTop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-631) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
 
 <a id="method-capi_dfe68026b2ed4295"></a>
@@ -1668,7 +1668,7 @@ extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , 
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L411):**
+**Форма вызова [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L384):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
@@ -1676,9 +1676,9 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_
 
 **Реализация C:** [dmtxmatrix3.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-213)
 
-Источник: [dmtxmatrix3.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-204) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+Источник: [dmtxmatrix3.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-204) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342) · [dmtx.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:632 (libdmtx: dmtxMatrix3LineSkewTopInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-369)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:632 (libdmtx: dmtxMatrix3LineSkewTopInv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-632) · [Адаптер LMX: image.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-342)
 
 
 <a id="method-capi_3af9503dcb229e93"></a>
@@ -1700,7 +1700,7 @@ extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3Multiply`](../image.lm2#L145):**
+**Форма вызова [`dmtxMatrix3Multiply`](../image.lm2#L202):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
@@ -1708,9 +1708,9 @@ image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 
 **Реализация C:** [dmtxmatrix3.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-269)
 
-Источник: [dmtxmatrix3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-261) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-137) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-137)
+Источник: [dmtxmatrix3.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-261) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-194) · [dmtx.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-194)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:635 (libdmtx: dmtxMatrix3Multiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-137)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:635 (libdmtx: dmtxMatrix3Multiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-635) · [Адаптер LMX: image.lm2:194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-194)
 
 
 <a id="method-capi_ee11bca1f4f5cc1b"></a>
@@ -1731,7 +1731,7 @@ extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3MultiplyBy`](../image.lm2#L133):**
+**Форма вызова [`dmtxMatrix3MultiplyBy`](../image.lm2#L190):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
@@ -1739,9 +1739,9 @@ image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 
 **Реализация C:** [dmtxmatrix3.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-292)
 
-Источник: [dmtxmatrix3.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-285) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118)
+Источник: [dmtxmatrix3.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-285) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175) · [dmtx.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:636 (libdmtx: dmtxMatrix3MultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-118)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:636 (libdmtx: dmtxMatrix3MultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-636) · [Адаптер LMX: image.lm2:175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-175)
 
 
 <a id="method-capi_a127f70923637aac"></a>
@@ -1761,7 +1761,7 @@ extern void dmtxMatrix3Print ( DmtxMatrix3 m )
 
 **Результат:** void
 
-**Форма вызова [`dmtxMatrix3Print`](../image.lm2#L163):**
+**Форма вызова [`dmtxMatrix3Print`](../image.lm2#L220):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Print(input_m)
@@ -1782,9 +1782,9 @@ if: hasItem
 
 **Реализация C:** [dmtxmatrix3.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-349)
 
-Источник: [dmtxmatrix3.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-343) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-149) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-149)
+Источник: [dmtxmatrix3.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-343) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206) · [dmtx.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:639 (libdmtx: dmtxMatrix3Print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-149)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:639 (libdmtx: dmtxMatrix3Print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-639) · [Адаптер LMX: image.lm2:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-206)
 
 
 <a id="method-capi_75bcf077e25771d9"></a>
@@ -1812,7 +1812,7 @@ o Преобразование "m" / ` ___ / ` (0,1)  x----o |/ \ x * (cos(a),si
 |    |      '-- |       ` /
 |    |        ___/ ` / a +----* `+ - - - - - - (0,0)     (1,0)                     (0,0)
 
-**Форма вызова [`dmtxMatrix3Rotate`](../image.lm2#L322):**
+**Форма вызова [`dmtxMatrix3Rotate`](../image.lm2#L295):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
@@ -1820,9 +1820,9 @@ image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 
 **Реализация C:** [dmtxmatrix3.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-105)
 
-Источник: [dmtxmatrix3.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-85) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313)
+Источник: [dmtxmatrix3.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-85) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-286) · [dmtx.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-286)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:628 (libdmtx: dmtxMatrix3Rotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:628 (libdmtx: dmtxMatrix3Rotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-628) · [Адаптер LMX: image.lm2:286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-286)
 
 
 <a id="method-capi_43c2b81dd4cc312e"></a>
@@ -1855,7 +1855,7 @@ _____     (0,sy) x-------o (sx,sy) \ |             |       |
 |    |      \ / |    |  |
 +----* ` +----+--* (0,0)     (1,0)                (0,0)            (sx,0)
 
-**Форма вызова [`dmtxMatrix3Scale`](../image.lm2#L350):**
+**Форма вызова [`dmtxMatrix3Scale`](../image.lm2#L323):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
@@ -1863,9 +1863,9 @@ image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 
 **Реализация C:** [dmtxmatrix3.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-141)
 
-Источник: [dmtxmatrix3.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-119) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-340) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-340)
+Источник: [dmtxmatrix3.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-119) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313) · [dmtx.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:629 (libdmtx: dmtxMatrix3Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-340)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:629 (libdmtx: dmtxMatrix3Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-629) · [Адаптер LMX: image.lm2:313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-313)
 
 
 <a id="method-capi_68ed74521f21ea13"></a>
@@ -1891,7 +1891,7 @@ extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
 м = | шх 0    0 |
 | 0    0    1 |
 
-**Форма вызова [`dmtxMatrix3Shear`](../image.lm2#L336):**
+**Форма вызова [`dmtxMatrix3Shear`](../image.lm2#L309):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
@@ -1899,9 +1899,9 @@ image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 
 **Реализация C:** [dmtxmatrix3.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-160)
 
-Источник: [dmtxmatrix3.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-148) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327)
+Источник: [dmtxmatrix3.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-148) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300) · [dmtx.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:630 (libdmtx: dmtxMatrix3Shear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:630 (libdmtx: dmtxMatrix3Shear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-630) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300)
 
 
 <a id="method-capi_36d1c3c63166b090"></a>
@@ -1934,7 +1934,7 @@ _____    (tx,1+ty) x----o (1+tx,1+ty) \ |               |    |
 |    |      \ / |    |
 +----* ` +----+ (0,0)     (1,0)                (0,0)     (1,0)
 
-**Форма вызова [`dmtxMatrix3Translate`](../image.lm2#L364):**
+**Форма вызова [`dmtxMatrix3Translate`](../image.lm2#L337):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
@@ -1942,9 +1942,9 @@ image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 
 **Реализация C:** [dmtxmatrix3.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-78)
 
-Источник: [dmtxmatrix3.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-57) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-354) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-354)
+Источник: [dmtxmatrix3.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-57) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327) · [dmtx.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:627 (libdmtx: dmtxMatrix3Translate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-354)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:627 (libdmtx: dmtxMatrix3Translate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-627) · [Адаптер LMX: image.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-327)
 
 
 <a id="method-capi_74bde690f89d3b5b"></a>
@@ -1968,7 +1968,7 @@ extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxM
 
 **Результат:** DmtxPass | DmtxFail
 
-**Форма вызова [`dmtxMatrix3VMultiply`](../image.lm2#L942):**
+**Форма вызова [`dmtxMatrix3VMultiply`](../image.lm2#L915):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
@@ -1976,9 +1976,9 @@ image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 
 **Реализация C:** [dmtxmatrix3.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-308)
 
-Источник: [dmtxmatrix3.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-300) · [dmtx.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [Адаптер LMX: image.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-932)
+Источник: [dmtxmatrix3.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-300) · [dmtx.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [Адаптер LMX: image.lm2:905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-905)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:637 (libdmtx: dmtxMatrix3VMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [Адаптер LMX: image.lm2:932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-932)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:637 (libdmtx: dmtxMatrix3VMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-637) · [Адаптер LMX: image.lm2:905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-905)
 
 
 <a id="method-capi_f8603487c9610a5b"></a>
@@ -2001,7 +2001,7 @@ extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
 
 **Результат:** DmtxPass | DmtxFail
 
-**Форма вызова [`dmtxMatrix3VMultiplyBy`](../image.lm2#L915):**
+**Форма вызова [`dmtxMatrix3VMultiplyBy`](../image.lm2#L888):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
@@ -2009,9 +2009,9 @@ image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 
 **Реализация C:** [dmtxmatrix3.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-332)
 
-Источник: [dmtxmatrix3.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-325) · [dmtx.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [Адаптер LMX: image.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-906)
+Источник: [dmtxmatrix3.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-325) · [dmtx.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [Адаптер LMX: image.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-879)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:638 (libdmtx: dmtxMatrix3VMultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [Адаптер LMX: image.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-906)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:638 (libdmtx: dmtxMatrix3VMultiplyBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-638) · [Адаптер LMX: image.lm2:879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-879)
 
 
 <a id="method-capi_c93e7f2e99869a44"></a>
@@ -2034,7 +2034,7 @@ extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 
 **Результат:** Адрес выделенной memory
 
-**Форма вызова [`dmtxMessageCreate`](../image.lm2#L308):**
+**Форма вызова [`dmtxMessageCreate`](../image.lm2#L281):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
@@ -2049,9 +2049,9 @@ image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 
 **Реализация C:** [dmtxmessage.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-24)
 
-Источник: [dmtxmessage.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-17) · [dmtx.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-592) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300)
+Источник: [dmtxmessage.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-17) · [dmtx.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-592) · [Адаптер LMX: image.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-273) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-273) · [dmtx.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-273)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:593 (libdmtx: dmtxMessageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-300)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:593 (libdmtx: dmtxMessageCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-273)
 
 
 <a id="method-capi_927a26ee470651e3"></a>
@@ -2073,7 +2073,7 @@ extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
 
 **Результат:** void
 
-**Форма вызова [`dmtxMessageDestroy`](../image.lm2#L1210):**
+**Форма вызова [`dmtxMessageDestroy`](../image.lm2#L1183):**
 
 ```lm2
 image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
@@ -2081,9 +2081,9 @@ image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
 
 **Реализация C:** [dmtxmessage.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-81)
 
-Источник: [dmtxmessage.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-75) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1203) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1203)
+Источник: [dmtxmessage.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-75) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1176) · [dmtx.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1176)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:594 (libdmtx: dmtxMessageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1203)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:594 (libdmtx: dmtxMessageDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:1176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1176)
 
 
 <a id="method-capi_9606d7e6aba6cb83"></a>
@@ -2105,7 +2105,7 @@ extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * 
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxPointAlongRay2`](../image.lm2#L956):**
+**Форма вызова [`dmtxPointAlongRay2`](../image.lm2#L929):**
 
 ```lm2
 image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
@@ -2113,9 +2113,9 @@ image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
 
 **Реализация C:** [dmtxvector2.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-200)
 
-Источник: [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
+Источник: [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920) · [dmtx.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:622 (libdmtx: dmtxPointAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:622 (libdmtx: dmtxPointAlongRay2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-622) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920)
 
 
 <a id="method-capi_d4a228293a0a310b"></a>
@@ -2137,7 +2137,7 @@ extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxRay2Intersect`](../image.lm2#L969):**
+**Форма вызова [`dmtxRay2Intersect`](../image.lm2#L942):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
@@ -2145,9 +2145,9 @@ image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 
 **Реализация C:** [dmtxvector2.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-180)
 
-Источник: [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-961) · [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-961)
+Источник: [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-934) · [dmtx.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-934)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:621 (libdmtx: dmtxRay2Intersect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-961)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:621 (libdmtx: dmtxRay2Intersect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-621) · [Адаптер LMX: image.lm2:934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-934)
 
 
 <a id="method-capi_d4855e518f2adc86"></a>
@@ -2169,7 +2169,7 @@ extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
 
 **Результат:** Инициализированная структура DmtxRegion
 
-**Форма вызова [`dmtxRegionCreate`](../image.lm2#L1126):**
+**Форма вызова [`dmtxRegionCreate`](../image.lm2#L1099):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionCreate(input_reg)
@@ -2184,9 +2184,9 @@ image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 
 **Реализация C:** [dmtxregion.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-26)
 
-Источник: [dmtxregion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-20) · [dmtx.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-582) · [Адаптер LMX: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1119) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1119) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1119)
+Источник: [dmtxregion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-20) · [dmtx.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-582) · [Адаптер LMX: image.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1092) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1092) · [dmtx.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1092)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:583 (libdmtx: dmtxRegionCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1119)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:583 (libdmtx: dmtxRegionCreate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1092)
 
 
 <a id="method-capi_447baded7695bb22"></a>
@@ -2208,7 +2208,7 @@ extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
 
 **Результат:** void
 
-**Форма вызова [`dmtxRegionDestroy`](../image.lm2#L1222):**
+**Форма вызова [`dmtxRegionDestroy`](../image.lm2#L1195):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
@@ -2221,7 +2221,7 @@ image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
 
 ```lm2
 ReadDmtxRegionDestroy:
-    @@image\barcode\libdmtx\DmtxRegion: reg
+    reg :@@image\barcode\libdmtx\DmtxRegion
     return: image\barcode\libdmtx\DmtxPassFail
     run:
         return: image\barcode\libdmtx\dmtxRegionDestroy(reg)
@@ -2231,9 +2231,9 @@ ReadDmtxRegionDestroy:
 
 **Реализация C:** [dmtxregion.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-45)
 
-Источник: [dmtxregion.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-39) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1215) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1215)
+Источник: [dmtxregion.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-39) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1188) · [dmtx.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1188)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:584 (libdmtx: dmtxRegionDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1215)
+**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:584 (libdmtx: dmtxRegionDestroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:1188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1188)
 
 
 <a id="method-capi_ef01c140b85f1eb8"></a>
@@ -2256,7 +2256,7 @@ extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
 
 **Результат:** Обнаруженный регион (если найден)
 
-**Форма вызова [`dmtxRegionFindNext`](../image.lm2#L679):**
+**Форма вызова [`dmtxRegionFindNext`](../image.lm2#L652):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
@@ -2264,9 +2264,9 @@ image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 
 **Реализация C:** [dmtxregion.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-64)
 
-Источник: [dmtxregion.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-57) · [dmtx.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [Адаптер LMX: image.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-670)
+Источник: [dmtxregion.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-57) · [dmtx.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [Адаптер LMX: image.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-643)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:585 (libdmtx: dmtxRegionFindNext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [Адаптер LMX: image.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-670)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:585 (libdmtx: dmtxRegionFindNext)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-585) · [Адаптер LMX: image.lm2:643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-643)
 
 
 <a id="method-capi_259cd10453e5291b"></a>
@@ -2289,7 +2289,7 @@ extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxSca
 
 **Результат:** Обнаруженный регион (если найден)
 
-**Форма вызова [`dmtxRegionFindNextDeterministic`](../image.lm2#L665):**
+**Форма вызова [`dmtxRegionFindNextDeterministic`](../image.lm2#L638):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
@@ -2297,9 +2297,9 @@ image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint
 
 **Реализация C:** [dmtxregion.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-94)
 
-Источник: [dmtxregion.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-81) · [dmtx.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [Адаптер LMX: image.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-653)
+Источник: [dmtxregion.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-81) · [dmtx.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:586 (libdmtx: dmtxRegionFindNextDeterministic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [Адаптер LMX: image.lm2:653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-653)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:586 (libdmtx: dmtxRegionFindNextDeterministic)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-586) · [Адаптер LMX: image.lm2:626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-626)
 
 
 <a id="method-capi_a9b465d6566b0973"></a>
@@ -2323,7 +2323,7 @@ extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
 
 **Результат:** Обнаруженный регион (если есть)
 
-**Форма вызова [`dmtxRegionScanPixel`](../image.lm2#L562):**
+**Форма вызова [`dmtxRegionScanPixel`](../image.lm2#L535):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
@@ -2331,9 +2331,9 @@ image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
 
 **Реализация C:** [dmtxregion.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-147)
 
-Источник: [dmtxregion.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-140) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-552) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-552)
+Источник: [dmtxregion.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-140) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-525) · [dmtx.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-525)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:587 (libdmtx: dmtxRegionScanPixel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-552)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:587 (libdmtx: dmtxRegionScanPixel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-525)
 
 
 <a id="method-capi_a703e3047da0d579"></a>
@@ -2358,7 +2358,7 @@ extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * re
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxRegionUpdateCorners`](../image.lm2#L621):**
+**Форма вызова [`dmtxRegionUpdateCorners`](../image.lm2#L594):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
@@ -2366,9 +2366,9 @@ image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 inpu
 
 **Реализация C:** [dmtxregion.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-427)
 
-Источник: [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-609) · [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-609)
+Источник: [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-582) · [dmtx.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-582)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:588 (libdmtx: dmtxRegionUpdateCorners)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-609)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:588 (libdmtx: dmtxRegionUpdateCorners)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-582)
 
 
 <a id="method-capi_e00a28cafb3bb6ef"></a>
@@ -2389,7 +2389,7 @@ extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg 
 
 **Нативный результат:** `DmtxPassFail`.
 
-**Форма вызова [`dmtxRegionUpdateXfrms`](../image.lm2#L604):**
+**Форма вызова [`dmtxRegionUpdateXfrms`](../image.lm2#L577):**
 
 ```lm2
 image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
@@ -2397,9 +2397,9 @@ image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 
 **Реализация C:** [dmtxregion.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-530)
 
-Источник: [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-597) · [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-597)
+Источник: [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-570) · [dmtx.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-570)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:590 (libdmtx: dmtxRegionUpdateXfrms)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-597)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:590 (libdmtx: dmtxRegionUpdateXfrms)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-590) · [Адаптер LMX: image.lm2:570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-570)
 
 
 <a id="method-capi_c04bec1efa55465d"></a>
@@ -2424,7 +2424,7 @@ extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int ro
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`dmtxSymbolModuleStatus`](../image.lm2#L901):**
+**Форма вызова [`dmtxSymbolModuleStatus`](../image.lm2#L874):**
 
 ```lm2
 image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
@@ -2439,9 +2439,9 @@ image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_r
 
 **Реализация C:** [dmtxplacemod.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-26)
 
-Источник: [dmtxplacemod.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-17) · [dmtx.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-641) · [Адаптер LMX: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-891) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-891) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-891)
+Источник: [dmtxplacemod.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-17) · [dmtx.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-641) · [Адаптер LMX: image.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-864) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-864) · [dmtx.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-864)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:642 (libdmtx: dmtxSymbolModuleStatus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-891)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:642 (libdmtx: dmtxSymbolModuleStatus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-642) · [Адаптер LMX: image.lm2:864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-864)
 
 
 <a id="method-capi_47222952ff8675e3"></a>
@@ -2464,7 +2464,7 @@ extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
 
 **Результат:** Скорректированное время
 
-**Форма вызова [`dmtxTimeAdd`](../image.lm2#L425):**
+**Форма вызова [`dmtxTimeAdd`](../image.lm2#L398):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
@@ -2472,9 +2472,9 @@ image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 
 **Реализация C:** [dmtxtime.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-109)
 
-Источник: [dmtxtime.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-102) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-416) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-416)
+Источник: [dmtxtime.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-102) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-389) · [dmtx.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-389)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:555 (libdmtx: dmtxTimeAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-416)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:555 (libdmtx: dmtxTimeAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-555) · [Адаптер LMX: image.lm2:389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-389)
 
 
 <a id="method-capi_349fde8f40c73756"></a>
@@ -2496,7 +2496,7 @@ extern int dmtxTimeExceeded ( DmtxTime timeout )
 
 **Результат:** 1 (правда) | 0 (ложь)
 
-**Форма вызова [`dmtxTimeExceeded`](../image.lm2#L247):**
+**Форма вызова [`dmtxTimeExceeded`](../image.lm2#L232):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
@@ -2517,9 +2517,9 @@ int:
 
 **Реализация C:** [dmtxtime.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-138)
 
-Источник: [dmtxtime.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-132) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-240) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-240)
+Источник: [dmtxtime.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-132) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-225) · [dmtx.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-225)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:556 (libdmtx: dmtxTimeExceeded)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-240)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:556 (libdmtx: dmtxTimeExceeded)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-225)
 
 
 <a id="method-capi_df5e28a86cfddacc"></a>
@@ -2539,7 +2539,7 @@ extern DmtxTime dmtxTimeNow ( void )
 
 **Нативный результат:** `DmtxTime`.
 
-**Форма вызова [`dmtxTimeNow`](../image.lm2#L1074):**
+**Форма вызова [`dmtxTimeNow`](../image.lm2#L1047):**
 
 ```lm2
 image\barcode\libdmtx\dmtxTimeNow()
@@ -2547,9 +2547,9 @@ image\barcode\libdmtx\dmtxTimeNow()
 
 **Реализация C — варианты исходников:** [dmtxtime.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-30) · [dmtxtime.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-56) · [dmtxtime.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-85)
 
-Источник: [dmtx.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-553) · [Адаптер LMX: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1068) · [dmtx.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1068)
+Источник: [dmtx.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-553) · [Адаптер LMX: image.lm2:1041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1041) · [dmtx.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:1041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1041)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:554 (libdmtx: dmtxTimeNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:1068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1068)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:554 (libdmtx: dmtxTimeNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:1041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1041)
 
 
 <a id="method-capi_452f2bfc5acdc409"></a>
@@ -2571,7 +2571,7 @@ extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2Add`](../image.lm2#L1015):**
+**Форма вызова [`dmtxVector2Add`](../image.lm2#L988):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
@@ -2579,9 +2579,9 @@ image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-35)
 
-Источник: [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007) · [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007)
+Источник: [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980) · [dmtx.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:610 (libdmtx: dmtxVector2Add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:610 (libdmtx: dmtxVector2Add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-610) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
 
 
 <a id="method-capi_91c7ef2a7ef6cfcf"></a>
@@ -2604,7 +2604,7 @@ extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2AddTo`](../image.lm2#L982):**
+**Форма вызова [`dmtxVector2AddTo`](../image.lm2#L955):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
@@ -2612,9 +2612,9 @@ image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-22)
 
-Источник: [dmtx.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-608) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974)
+Источник: [dmtx.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-608) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:609 (libdmtx: dmtxVector2AddTo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:609 (libdmtx: dmtxVector2AddTo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-609) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
 
 
 <a id="method-capi_c7c79190f6c24956"></a>
@@ -2635,7 +2635,7 @@ extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxVector2Cross`](../image.lm2#L1147):**
+**Форма вызова [`dmtxVector2Cross`](../image.lm2#L1120):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
@@ -2643,9 +2643,9 @@ image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-97)
 
-Источник: [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141) · [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141)
+Источник: [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114) · [dmtx.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:615 (libdmtx: dmtxVector2Cross)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:615 (libdmtx: dmtxVector2Cross)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-615) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
 
 
 <a id="method-capi_0bf5c967c78049b2"></a>
@@ -2666,7 +2666,7 @@ extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxVector2Dot`](../image.lm2#L1153):**
+**Форма вызова [`dmtxVector2Dot`](../image.lm2#L1126):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
@@ -2674,9 +2674,9 @@ image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-126)
 
-Источник: [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141) · [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141)
+Источник: [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114) · [dmtx.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:617 (libdmtx: dmtxVector2Dot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1141)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:617 (libdmtx: dmtxVector2Dot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-617) · [Адаптер LMX: image.lm2:1114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1114)
 
 
 <a id="method-capi_8ce0865f63ab68ef"></a>
@@ -2696,7 +2696,7 @@ extern double dmtxVector2Mag ( const DmtxVector2 * v )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxVector2Mag`](../image.lm2#L1162):**
+**Форма вызова [`dmtxVector2Mag`](../image.lm2#L1135):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Mag(input_v)
@@ -2704,9 +2704,9 @@ image\barcode\libdmtx\dmtxVector2Mag(input_v)
 
 **Реализация C:** [dmtxvector2.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-136)
 
-Источник: [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1157) · [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1157)
+Источник: [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1130) · [dmtx.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1130)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:618 (libdmtx: dmtxVector2Mag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1157)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:618 (libdmtx: dmtxVector2Mag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-618) · [Адаптер LMX: image.lm2:1130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1130)
 
 
 <a id="method-capi_9dba7c51be2d0216"></a>
@@ -2726,7 +2726,7 @@ extern double dmtxVector2Norm ( DmtxVector2 * v )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`dmtxVector2Norm`](../image.lm2#L1136):**
+**Форма вызова [`dmtxVector2Norm`](../image.lm2#L1109):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Norm(input_v)
@@ -2738,17 +2738,17 @@ image\barcode\libdmtx\dmtxVector2Norm(input_v)
 Вектор edge идёт вдоль стороны штрихкода и имеет координаты 3 и 4. Приведём его длину к единице.
 
 ```lm2
-double: original := image\barcode\libdmtx\dmtxVector2Norm(edge)
-int: usable := original > 0.0
+original :double image\barcode\libdmtx\dmtxVector2Norm(edge)
+usable :int (original > 0.0)
 ```
 
 Функция вернёт прежнюю длину 5. В самом векторе останутся координаты 0,6 и 0,8.
 
 **Реализация C:** [dmtxvector2.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-107)
 
-Источник: [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1131) · [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1131)
+Источник: [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1104) · [dmtx.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1104)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:616 (libdmtx: dmtxVector2Norm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1131)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:616 (libdmtx: dmtxVector2Norm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-616) · [Адаптер LMX: image.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1104)
 
 
 <a id="method-capi_665ebd17ac428e67"></a>
@@ -2770,7 +2770,7 @@ extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 *
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2Scale`](../image.lm2#L1002):**
+**Форма вызова [`dmtxVector2Scale`](../image.lm2#L975):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
@@ -2778,9 +2778,9 @@ image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
 
 **Реализация C:** [dmtxvector2.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-85)
 
-Источник: [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-993) · [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-993)
+Источник: [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-966) · [dmtx.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-966)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:614 (libdmtx: dmtxVector2Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-993)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:614 (libdmtx: dmtxVector2Scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-614) · [Адаптер LMX: image.lm2:966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-966)
 
 
 <a id="method-capi_11042d47fc00b341"></a>
@@ -2801,7 +2801,7 @@ extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2ScaleBy`](../image.lm2#L927):**
+**Форма вызова [`dmtxVector2ScaleBy`](../image.lm2#L900):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
@@ -2809,9 +2809,9 @@ image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
 
 **Реализация C:** [dmtxvector2.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-72)
 
-Источник: [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920) · [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920)
+Источник: [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-893) · [dmtx.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-893)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:613 (libdmtx: dmtxVector2ScaleBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-920)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:613 (libdmtx: dmtxVector2ScaleBy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-893)
 
 
 <a id="method-capi_695b6186a4d543bb"></a>
@@ -2833,7 +2833,7 @@ extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2Sub`](../image.lm2#L1022):**
+**Форма вызова [`dmtxVector2Sub`](../image.lm2#L995):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
@@ -2841,9 +2841,9 @@ image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-60)
 
-Источник: [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007) · [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007)
+Источник: [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980) · [dmtx.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:612 (libdmtx: dmtxVector2Sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:1007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1007)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:612 (libdmtx: dmtxVector2Sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-612) · [Адаптер LMX: image.lm2:980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-980)
 
 
 <a id="method-capi_f50f96545e23eaa0"></a>
@@ -2864,7 +2864,7 @@ extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 *
 
 **Нативный результат:** `DmtxVector2 *`.
 
-**Форма вызова [`dmtxVector2SubFrom`](../image.lm2#L988):**
+**Форма вызова [`dmtxVector2SubFrom`](../image.lm2#L961):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
@@ -2872,9 +2872,9 @@ image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 
 **Реализация C:** [dmtxvector2.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-47)
 
-Источник: [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974) · [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974)
+Источник: [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947) · [dmtx.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:611 (libdmtx: dmtxVector2SubFrom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-974)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:611 (libdmtx: dmtxVector2SubFrom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-611) · [Адаптер LMX: image.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-947)
 
 
 <a id="method-capi_55b1ffb777e83f32"></a>
@@ -2894,7 +2894,7 @@ extern char * dmtxVersion ( void )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`dmtxVersion`](../image.lm2#L1096):**
+**Форма вызова [`dmtxVersion`](../image.lm2#L1069):**
 
 ```lm2
 image\barcode\libdmtx\dmtxVersion()
@@ -2906,17 +2906,17 @@ image\barcode\libdmtx\dmtxVersion()
 Сохраним адрес, возвращённый `dmtxVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-@char: address := image\barcode\libdmtx\dmtxVersion()
-int: hasAddress := address != 0
+address :@char image\barcode\libdmtx\dmtxVersion()
+hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [dmtx.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-89)
 
-Источник: [dmtx.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-55) · [dmtx.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [Адаптер LMX: image.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1087)
+Источник: [dmtx.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-55) · [dmtx.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [Адаптер LMX: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1060)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:657 (libdmtx: dmtxVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [Адаптер LMX: image.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1087)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:657 (libdmtx: dmtxVersion)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-657) · [Адаптер LMX: image.lm2:1060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1060)
 
 
 <a id="method-capi_b51ca44463021d88"></a>
@@ -2939,7 +2939,7 @@ extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 
 **Результат:** Значение sizeIdx
 
-**Форма вызова [`getSizeIdxFromSymbolDimension`](../image.lm2#L284):**
+**Форма вызова [`getSizeIdxFromSymbolDimension`](../image.lm2#L257):**
 
 ```lm2
 image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
@@ -2947,6 +2947,6 @@ image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
 
 **Реализация C:** [dmtxsymbol.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-26)
 
-Источник: [dmtxsymbol.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-19) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-276) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-276)
+Источник: [dmtxsymbol.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-19) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-249) · [dmtx.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-249)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:645 (libdmtx: getSizeIdxFromSymbolDimension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-276)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Data Matrix](https://ru.wikipedia.org/wiki/Data_Matrix) · [Исходник C: dmtx.h:645 (libdmtx: getSizeIdxFromSymbolDimension)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-645) · [Адаптер LMX: image.lm2:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-249)

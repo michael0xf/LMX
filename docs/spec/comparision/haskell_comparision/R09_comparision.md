@@ -12,22 +12,22 @@
 
 ```lmx
 UninitializedGraph:
-    int: number
-    @: reference
+    number :int
+    reference :@
     return: int
     localWrite:
         number := 5
         return: number
     graphWrite:
-        UninitializedGraph\int\number := 5
-        return: UninitializedGraph\int\number
+        UninitializedGraph\number := 5
+        return: UninitializedGraph\number
 
 ReadyValues:
-    int: number := 0
-    @: reference := 0
+    number :int 0
+    reference :@ 0
 ```
 
-[Общий исходник](source/lmx/R09.lm3). Обе формы используют этот текст. 201 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/R09.lm3). Обе формы используют этот текст. 189 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -81,6 +81,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 201 | 13 |
-| LMX — функциональный | 201 | 13 |
+| LMX — процедурный | 189 | 13 |
+| LMX — функциональный | 189 | 13 |
 | Haskell | 454 | 17 |

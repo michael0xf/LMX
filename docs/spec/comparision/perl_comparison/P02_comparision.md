@@ -37,8 +37,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 241 | 419 | 15 |
-| LMX функциональный | 146 | 208 | 7 |
+| LMX процедурный | 245 | 421 | 15 |
+| LMX функциональный | 168 | 237 | 8 |
 | Perl | <span style="color:#176233"><u>145</u></span> | 191 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,37 +47,38 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []int: out := []
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]int []
         int:
             total := 0
             i := 0
         while: i < length(items)
             if: items[i] >= 0 && items[i] % 2 = 0
-                FxSeqPush\append(out, (items[i] record))
+                FxSeqPush\append(out, (record(items[i])))
                 total += items[i]
             i += 1
         return: (out; total)
 ```
 
-[Полный исходник](source/lmx/procedural/P02.lm3). 241 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P02.lm3). 245 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@compress\throws)
-        @: accepted := compress(items, (items >= 0) * (items % 2 = 0))
-        return: (accepted; (+ 0 copy(accepted)))
+        throws: copy(@(sum\throws))
+        throws: copy(@(compress\throws))
+        accepted :@ compress(items, (items >= 0) * (items % 2 = 0))
+        return: (accepted; sum(accepted)@)
 ```
 
-[Полный исходник](source/lmx/P02.lm3). 146 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P02.lm3). 168 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

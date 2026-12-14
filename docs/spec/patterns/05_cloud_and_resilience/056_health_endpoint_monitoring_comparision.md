@@ -14,7 +14,7 @@
 
 ```lmx
 HealthMessage:
-    @: database
+    database :@
     return: int
     live:
         return: 200

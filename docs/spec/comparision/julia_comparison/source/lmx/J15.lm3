@@ -5,9 +5,9 @@ Above:
         return: value > limit
 
 Example:
-    []int: xs
-    int: limit
+    xs :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@index\throws)
-        return: index(xs, partial(@Above\accepts, (limit)))
+        throws: copy(@(partial\throws)) copy(@(index\throws))
+        return: index(xs, partial(@(Above\accepts), (limit)))

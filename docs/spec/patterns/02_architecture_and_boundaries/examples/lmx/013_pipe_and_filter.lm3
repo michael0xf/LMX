@@ -1,5 +1,5 @@
 Filters:
-    int: value
+    value :int
     return: int
     normalize:
         if: value < 0
@@ -10,8 +10,8 @@ Filters:
     offset:
         return: value + 1
     pipeline:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: value pipe (@normalize @double @offset)
     demo:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: pipeline(-3)

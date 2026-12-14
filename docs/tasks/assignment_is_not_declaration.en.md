@@ -1,5 +1,7 @@
 # Assignment is not declaration
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Historical notes · 27 November 2026.** The numeric `uninit:T` code is historical. The record now stores a TypeRef with no value payload. [Current references](README.md#standalone-status)
 
 **Status:** applied documentation requirement, reconciled with the accepted rules through 2026-12-01.

@@ -11,7 +11,7 @@ Validate IPv4 mask `255.255.255.255`. All 32 bits are set.
 SingleAddressMask:
     return: net\lwip\u8_t
     run:
-        net\lwip\u32_t: mask := 0xFFFFFFFF
+        mask :net\lwip\u32_t 0xFFFFFFFF
         return: net\lwip\ip4_addr_netmask_valid(mask)
 ```
 
@@ -64,7 +64,7 @@ err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_
 
 **Native result:** `err_t`.
 
-**Call shape [`acd_add`](../net.lm2#L21943):**
+**Call shape [`acd_add`](../net.lm2#L21000):**
 
 ```lm2
 net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
@@ -72,7 +72,7 @@ net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 
 **C implementation:** [acd.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-118)
 
-Source: [acd.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-107) · [acd.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-92) · [LMX adapter: net.lm2:21934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21934)
+Source: [acd.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-107) · [acd.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-92) · [LMX adapter: net.lm2:20991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -95,7 +95,7 @@ void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 
 **Native result:** `void`.
 
-**Call shape [`acd_arp_reply`](../net.lm2#L22002):**
+**Call shape [`acd_arp_reply`](../net.lm2#L21059):**
 
 ```lm2
 net\lwip\acd_arp_reply(input_netif input_hdr)
@@ -103,7 +103,7 @@ net\lwip\acd_arp_reply(input_netif input_hdr)
 
 **C implementation:** [acd.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-376)
 
-Source: [acd.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-369) · [acd.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-97) · [LMX adapter: net.lm2:21995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21995)
+Source: [acd.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-369) · [acd.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-97) · [LMX adapter: net.lm2:21052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21052)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -125,7 +125,7 @@ void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_ad
 
 **Native result:** `void`.
 
-**Call shape [`acd_netif_ip_addr_changed`](../net.lm2#L21900):**
+**Call shape [`acd_netif_ip_addr_changed`](../net.lm2#L20957):**
 
 ```lm2
 net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
@@ -133,7 +133,7 @@ net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
 
 **C implementation:** [acd.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-525)
 
-Source: [acd.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-516) · [acd.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-100) · [LMX adapter: net.lm2:21893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21893)
+Source: [acd.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-516) · [acd.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-100) · [LMX adapter: net.lm2:20950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20950)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -153,7 +153,7 @@ void acd_network_changed_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`acd_network_changed_link_down`](../net.lm2#L24927):**
+**Call shape [`acd_network_changed_link_down`](../net.lm2#L23816):**
 
 ```lm2
 net\lwip\acd_network_changed_link_down(input_netif)
@@ -161,7 +161,7 @@ net\lwip\acd_network_changed_link_down(input_netif)
 
 **C implementation:** [acd.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-227)
 
-Source: [acd.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-220) · [acd.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-99) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [acd.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-220) · [acd.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-99) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -182,7 +182,7 @@ void acd_remove ( struct netif * netif , struct acd * acd )
 
 **Native result:** `void`.
 
-**Call shape [`acd_remove`](../net.lm2#L21929):**
+**Call shape [`acd_remove`](../net.lm2#L20986):**
 
 ```lm2
 net\lwip\acd_remove(input_netif input_acd)
@@ -190,7 +190,7 @@ net\lwip\acd_remove(input_netif input_acd)
 
 **C implementation:** [acd.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-152)
 
-Source: [acd.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-144) · [acd.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-94) · [LMX adapter: net.lm2:21923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21923)
+Source: [acd.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-144) · [acd.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-94) · [LMX adapter: net.lm2:20980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20980)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -214,7 +214,7 @@ err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
 
 **Native result:** `err_t`.
 
-**Call shape [`acd_start`](../net.lm2#L21957):**
+**Call shape [`acd_start`](../net.lm2#L21014):**
 
 ```lm2
 net\lwip\acd_start(input_netif input_acd input_ipaddr)
@@ -222,7 +222,7 @@ net\lwip\acd_start(input_netif input_acd input_ipaddr)
 
 **C implementation:** [acd.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-182)
 
-Source: [acd.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-173) · [acd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-95) · [LMX adapter: net.lm2:21948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21948)
+Source: [acd.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-173) · [acd.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-95) · [LMX adapter: net.lm2:21005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21005)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -244,7 +244,7 @@ err_t acd_stop ( struct acd * acd )
 
 **Native result:** `err_t`.
 
-**Call shape [`acd_stop`](../net.lm2#L24655):**
+**Call shape [`acd_stop`](../net.lm2#L23544):**
 
 ```lm2
 net\lwip\acd_stop(input_acd)
@@ -252,7 +252,7 @@ net\lwip\acd_stop(input_acd)
 
 **C implementation:** [acd.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-210)
 
-Source: [acd.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-203) · [acd.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-96) · [LMX adapter: net.lm2:24650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24650)
+Source: [acd.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-203) · [acd.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-96) · [LMX adapter: net.lm2:23539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23539)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -272,7 +272,7 @@ void acd_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`acd_tmr`](../net.lm2#L24195):**
+**Call shape [`acd_tmr`](../net.lm2#L23120):**
 
 ```lm2
 net\lwip\acd_tmr()
@@ -280,7 +280,7 @@ net\lwip\acd_tmr()
 
 **C implementation:** [acd.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-240)
 
-Source: [acd.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-236) · [acd.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-98) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [acd.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-236) · [acd.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Facd.h&lang=en#line-98) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -300,7 +300,7 @@ void altcp_abort ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_abort`](../net.lm2#L24733):**
+**Call shape [`altcp_abort`](../net.lm2#L23622):**
 
 ```lm2
 net\lwip\altcp_abort(input_conn)
@@ -308,9 +308,9 @@ net\lwip\altcp_abort(input_conn)
 
 **C implementation:** [altcp.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-342)
 
-Source: [altcp.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-110) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729) · [altcp.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-113) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+Source: [altcp.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-110) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618) · [altcp.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-113) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:113 (lwip: altcp_abort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-113) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:113 (lwip: altcp_abort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-113) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
 
 <a id="method-capi_4f020501eaabe05d"></a>
@@ -329,7 +329,7 @@ void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_accept`](../net.lm2#L20934):**
+**Call shape [`altcp_accept`](../net.lm2#L19991):**
 
 ```lm2
 net\lwip\altcp_accept(input_conn input_accept)
@@ -337,9 +337,9 @@ net\lwip\altcp_accept(input_conn input_accept)
 
 **C implementation:** [altcp.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-225)
 
-Source: [altcp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-97) · [LMX adapter: net.lm2:20928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20928)
+Source: [altcp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-97) · [LMX adapter: net.lm2:19985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19985)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:97 (lwip: altcp_accept)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-97) · [LMX adapter: net.lm2:20928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20928)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:97 (lwip: altcp_accept)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-97) · [LMX adapter: net.lm2:19985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19985)
 
 
 <a id="method-capi_0f97c9adcfdb664f"></a>
@@ -358,7 +358,7 @@ void altcp_arg ( struct altcp_pcb * conn , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_arg`](../net.lm2#L21060):**
+**Call shape [`altcp_arg`](../net.lm2#L20117):**
 
 ```lm2
 net\lwip\altcp_arg(input_conn input_arg)
@@ -366,9 +366,9 @@ net\lwip\altcp_arg(input_conn input_arg)
 
 **C implementation:** [altcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-213)
 
-Source: [altcp.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-96) · [LMX adapter: net.lm2:21054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21054)
+Source: [altcp.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-96) · [LMX adapter: net.lm2:20111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20111)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:96 (lwip: altcp_arg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-96) · [LMX adapter: net.lm2:21054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21054)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:96 (lwip: altcp_arg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-96) · [LMX adapter: net.lm2:20111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20111)
 
 
 <a id="method-capi_fdadd654df4e5d43"></a>
@@ -390,7 +390,7 @@ err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t po
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_bind`](../net.lm2#L21074):**
+**Call shape [`altcp_bind`](../net.lm2#L20131):**
 
 ```lm2
 net\lwip\altcp_bind(input_conn input_ipaddr input_port)
@@ -398,9 +398,9 @@ net\lwip\altcp_bind(input_conn input_ipaddr input_port)
 
 **C implementation:** [altcp.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-303)
 
-Source: [altcp.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-104) · [LMX adapter: net.lm2:21065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21065)
+Source: [altcp.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-104) · [LMX adapter: net.lm2:20122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20122)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:104 (lwip: altcp_bind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-104) · [LMX adapter: net.lm2:21065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21065)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:104 (lwip: altcp_bind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-104) · [LMX adapter: net.lm2:20122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20122)
 
 
 <a id="method-capi_2dcb09b6ef6eac08"></a>
@@ -420,7 +420,7 @@ err_t altcp_close ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_close`](../net.lm2#L24683):**
+**Call shape [`altcp_close`](../net.lm2#L23572):**
 
 ```lm2
 net\lwip\altcp_close(input_conn)
@@ -428,9 +428,9 @@ net\lwip\altcp_close(input_conn)
 
 **C implementation:** [altcp.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-354)
 
-Source: [altcp.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-114) · [LMX adapter: net.lm2:24678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24678)
+Source: [altcp.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-114) · [LMX adapter: net.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:114 (lwip: altcp_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-114) · [LMX adapter: net.lm2:24678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24678)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:114 (lwip: altcp_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-114) · [LMX adapter: net.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
 
 
 <a id="method-capi_51a31c8238bd0213"></a>
@@ -453,7 +453,7 @@ err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_connect`](../net.lm2#L21090):**
+**Call shape [`altcp_connect`](../net.lm2#L20147):**
 
 ```lm2
 net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
@@ -461,9 +461,9 @@ net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
 
 **C implementation:** [altcp.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-316)
 
-Source: [altcp.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-105) · [LMX adapter: net.lm2:21079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21079)
+Source: [altcp.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-105) · [LMX adapter: net.lm2:20136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20136)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:105 (lwip: altcp_connect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-105) · [LMX adapter: net.lm2:21079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21079)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:105 (lwip: altcp_connect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-105) · [LMX adapter: net.lm2:20136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20136)
 
 
 <a id="method-capi_04a861666ad9b0a6"></a>
@@ -483,7 +483,7 @@ enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
 
 **Native result:** `enum tcp_state`.
 
-**Call shape [`altcp_dbg_get_tcp_state`](../net.lm2#L24674):**
+**Call shape [`altcp_dbg_get_tcp_state`](../net.lm2#L23563):**
 
 ```lm2
 net\lwip\altcp_dbg_get_tcp_state(input_conn)
@@ -491,9 +491,9 @@ net\lwip\altcp_dbg_get_tcp_state(input_conn)
 
 **C implementation:** [altcp.c:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-524)
 
-Source: [altcp.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-139) · [LMX adapter: net.lm2:24669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24669)
+Source: [altcp.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-139) · [LMX adapter: net.lm2:23558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23558)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:139 (lwip: altcp_dbg_get_tcp_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-139) · [LMX adapter: net.lm2:24669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24669)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:139 (lwip: altcp_dbg_get_tcp_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-139) · [LMX adapter: net.lm2:23558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23558)
 
 
 <a id="method-capi_f16ba25514e1c52c"></a>
@@ -512,7 +512,7 @@ void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_err`](../net.lm2#L20945):**
+**Call shape [`altcp_err`](../net.lm2#L20002):**
 
 ```lm2
 net\lwip\altcp_err(input_conn input_err)
@@ -520,9 +520,9 @@ net\lwip\altcp_err(input_conn input_err)
 
 **C implementation:** [altcp.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-277)
 
-Source: [altcp.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-101) · [LMX adapter: net.lm2:20939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20939)
+Source: [altcp.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-101) · [LMX adapter: net.lm2:19996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19996)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:101 (lwip: altcp_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-101) · [LMX adapter: net.lm2:20939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20939)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:101 (lwip: altcp_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-101) · [LMX adapter: net.lm2:19996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19996)
 
 
 <a id="method-capi_7c2db486cf08a3d6"></a>
@@ -543,7 +543,7 @@ ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
 
 **Native result:** `ip_addr_t *`.
 
-**Call shape [`altcp_get_ip`](../net.lm2#L21009):**
+**Call shape [`altcp_get_ip`](../net.lm2#L20066):**
 
 ```lm2
 net\lwip\altcp_get_ip(input_conn input_local)
@@ -551,9 +551,9 @@ net\lwip\altcp_get_ip(input_conn input_local)
 
 **C implementation:** [altcp.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-487)
 
-Source: [altcp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-130) · [LMX adapter: net.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21002)
+Source: [altcp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-130) · [LMX adapter: net.lm2:20059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20059)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:130 (lwip: altcp_get_ip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-130) · [LMX adapter: net.lm2:21002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21002)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:130 (lwip: altcp_get_ip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-130) · [LMX adapter: net.lm2:20059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20059)
 
 
 <a id="method-capi_8942f3793bee5799"></a>
@@ -574,7 +574,7 @@ u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
 
 **Native result:** `u16_t`.
 
-**Call shape [`altcp_get_port`](../net.lm2#L21020):**
+**Call shape [`altcp_get_port`](../net.lm2#L20077):**
 
 ```lm2
 net\lwip\altcp_get_port(input_conn input_local)
@@ -582,9 +582,9 @@ net\lwip\altcp_get_port(input_conn input_local)
 
 **C implementation:** [altcp.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-496)
 
-Source: [altcp.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-131) · [LMX adapter: net.lm2:21013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21013)
+Source: [altcp.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-131) · [LMX adapter: net.lm2:20070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20070)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:131 (lwip: altcp_get_port)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-131) · [LMX adapter: net.lm2:21013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21013)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:131 (lwip: altcp_get_port)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-131) · [LMX adapter: net.lm2:20070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20070)
 
 
 <a id="method-capi_2020d0728e621c37"></a>
@@ -607,7 +607,7 @@ err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_get_tcp_addrinfo`](../net.lm2#L21049):**
+**Call shape [`altcp_get_tcp_addrinfo`](../net.lm2#L20106):**
 
 ```lm2
 net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
@@ -615,9 +615,9 @@ net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
 
 **C implementation:** [altcp.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-478)
 
-Source: [altcp.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-129) · [LMX adapter: net.lm2:21038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21038)
+Source: [altcp.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-129) · [LMX adapter: net.lm2:20095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20095)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:129 (lwip: altcp_get_tcp_addrinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-129) · [LMX adapter: net.lm2:21038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21038)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:129 (lwip: altcp_get_tcp_addrinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-129) · [LMX adapter: net.lm2:20095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20095)
 
 
 <a id="method-capi_1ba2dc85393650ee"></a>
@@ -635,7 +635,7 @@ void altcp_keepalive_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_keepalive_disable`](../net.lm2#L24738):**
+**Call shape [`altcp_keepalive_disable`](../net.lm2#L23627):**
 
 ```lm2
 net\lwip\altcp_keepalive_disable(input_conn)
@@ -643,9 +643,9 @@ net\lwip\altcp_keepalive_disable(input_conn)
 
 **C implementation:** [altcp.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-506)
 
-Source: [altcp.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-134) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+Source: [altcp.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-134) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:134 (lwip: altcp_keepalive_disable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-134) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:134 (lwip: altcp_keepalive_disable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-134) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
 
 <a id="method-capi_79dea38efad403ff"></a>
@@ -666,7 +666,7 @@ void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl
 
 **Native result:** `void`.
 
-**Call shape [`altcp_keepalive_enable`](../net.lm2#L21138):**
+**Call shape [`altcp_keepalive_enable`](../net.lm2#L20195):**
 
 ```lm2
 net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
@@ -674,9 +674,9 @@ net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 
 **C implementation:** [altcp.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-514)
 
-Source: [altcp.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-135) · [LMX adapter: net.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21130)
+Source: [altcp.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-135) · [LMX adapter: net.lm2:20187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20187)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:135 (lwip: altcp_keepalive_enable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-135) · [LMX adapter: net.lm2:21130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21130)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:135 (lwip: altcp_keepalive_enable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-135) · [LMX adapter: net.lm2:20187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20187)
 
 
 <a id="method-capi_1680056830f5a33b"></a>
@@ -700,7 +700,7 @@ struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn ,
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_listen_with_backlog_and_err`](../net.lm2#L21164):**
+**Call shape [`altcp_listen_with_backlog_and_err`](../net.lm2#L20221):**
 
 ```lm2
 net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
@@ -708,9 +708,9 @@ net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 
 **C implementation:** [altcp.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-329)
 
-Source: [altcp.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-107) · [LMX adapter: net.lm2:21154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21154) · [altcp.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-108) · [LMX adapter: net.lm2:21154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21154) · [altcp.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-107) · [LMX adapter: net.lm2:21154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21154)
+Source: [altcp.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-107) · [LMX adapter: net.lm2:20211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20211) · [altcp.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-108) · [LMX adapter: net.lm2:20211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20211) · [altcp.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-107) · [LMX adapter: net.lm2:20211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:108 (lwip: altcp_listen_with_backlog_and_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-108) · [LMX adapter: net.lm2:21154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21154)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:108 (lwip: altcp_listen_with_backlog_and_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-108) · [LMX adapter: net.lm2:20211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20211)
 
 
 <a id="method-capi_5a1247b9785f4a26"></a>
@@ -730,7 +730,7 @@ u16_t altcp_mss ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape [`altcp_mss`](../net.lm2#L24715):**
+**Call shape [`altcp_mss`](../net.lm2#L23604):**
 
 ```lm2
 net\lwip\altcp_mss(input_conn)
@@ -738,9 +738,9 @@ net\lwip\altcp_mss(input_conn)
 
 **C implementation:** [altcp.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-406)
 
-Source: [altcp.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-120) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+Source: [altcp.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-120) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:120 (lwip: altcp_mss)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-120) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:120 (lwip: altcp_mss)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-120) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
 
 <a id="method-capi_5d8102c8048c13c5"></a>
@@ -758,7 +758,7 @@ void altcp_nagle_disable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_nagle_disable`](../net.lm2#L24743):**
+**Call shape [`altcp_nagle_disable`](../net.lm2#L23632):**
 
 ```lm2
 net\lwip\altcp_nagle_disable(input_conn)
@@ -766,9 +766,9 @@ net\lwip\altcp_nagle_disable(input_conn)
 
 **C implementation:** [altcp.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-441)
 
-Source: [altcp.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-123) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+Source: [altcp.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-123) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:123 (lwip: altcp_nagle_disable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-123) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:123 (lwip: altcp_nagle_disable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-123) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
 
 <a id="method-capi_46f0d3c5cfa264c9"></a>
@@ -788,7 +788,7 @@ int altcp_nagle_disabled ( struct altcp_pcb * conn )
 
 **Native result:** `int`.
 
-**Call shape [`altcp_nagle_disabled`](../net.lm2#L24697):**
+**Call shape [`altcp_nagle_disabled`](../net.lm2#L23586):**
 
 ```lm2
 net\lwip\altcp_nagle_disabled(input_conn)
@@ -796,9 +796,9 @@ net\lwip\altcp_nagle_disabled(input_conn)
 
 **C implementation:** [altcp.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-457)
 
-Source: [altcp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-125) · [LMX adapter: net.lm2:24692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24692)
+Source: [altcp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-125) · [LMX adapter: net.lm2:23581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23581)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:125 (lwip: altcp_nagle_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-125) · [LMX adapter: net.lm2:24692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24692)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:125 (lwip: altcp_nagle_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-125) · [LMX adapter: net.lm2:23581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23581)
 
 
 <a id="method-capi_c2bc8e6992499cee"></a>
@@ -816,7 +816,7 @@ void altcp_nagle_enable ( struct altcp_pcb * conn )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_nagle_enable`](../net.lm2#L24748):**
+**Call shape [`altcp_nagle_enable`](../net.lm2#L23637):**
 
 ```lm2
 net\lwip\altcp_nagle_enable(input_conn)
@@ -824,9 +824,9 @@ net\lwip\altcp_nagle_enable(input_conn)
 
 **C implementation:** [altcp.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-449)
 
-Source: [altcp.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-124) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+Source: [altcp.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-124) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:124 (lwip: altcp_nagle_enable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-124) · [LMX adapter: net.lm2:24729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24729)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:124 (lwip: altcp_nagle_enable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-124) · [LMX adapter: net.lm2:23618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23618)
 
 
 <a id="method-capi_b5bb4ba2351bcba2"></a>
@@ -846,7 +846,7 @@ struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_new`](../net.lm2#L24450):**
+**Call shape [`altcp_new`](../net.lm2#L23339):**
 
 ```lm2
 net\lwip\altcp_new(input_allocator)
@@ -854,9 +854,9 @@ net\lwip\altcp_new(input_allocator)
 
 **C implementation:** [altcp.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-174)
 
-Source: [altcp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-92) · [LMX adapter: net.lm2:24445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24445)
+Source: [altcp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-92) · [LMX adapter: net.lm2:23334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:92 (lwip: altcp_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-92) · [LMX adapter: net.lm2:24445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24445)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:92 (lwip: altcp_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-92) · [LMX adapter: net.lm2:23334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
 
 
 <a id="method-capi_ced041dcf99e7942"></a>
@@ -876,7 +876,7 @@ struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_new_ip6`](../net.lm2#L24455):**
+**Call shape [`altcp_new_ip6`](../net.lm2#L23344):**
 
 ```lm2
 net\lwip\altcp_new_ip6(input_allocator)
@@ -884,9 +884,9 @@ net\lwip\altcp_new_ip6(input_allocator)
 
 **C implementation:** [altcp.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-164)
 
-Source: [altcp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-93) · [LMX adapter: net.lm2:24445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24445)
+Source: [altcp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-93) · [LMX adapter: net.lm2:23334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:93 (lwip: altcp_new_ip6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-93) · [LMX adapter: net.lm2:24445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24445)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:93 (lwip: altcp_new_ip6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-93) · [LMX adapter: net.lm2:23334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23334)
 
 
 <a id="method-capi_96829722bed9bbcf"></a>
@@ -907,7 +907,7 @@ struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_t
 
 **Result:** a new altcp_pcb or NULL on error
 
-**Call shape [`altcp_new_ip_type`](../net.lm2#L20609):**
+**Call shape [`altcp_new_ip_type`](../net.lm2#L19666):**
 
 ```lm2
 net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
@@ -915,9 +915,9 @@ net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
 
 **C implementation:** [altcp.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-189)
 
-Source: [altcp.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-179) · [altcp.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-94) · [LMX adapter: net.lm2:20601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20601)
+Source: [altcp.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-179) · [altcp.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-94) · [LMX adapter: net.lm2:19658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19658)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:94 (lwip: altcp_new_ip_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-94) · [LMX adapter: net.lm2:20601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20601)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:94 (lwip: altcp_new_ip_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-94) · [LMX adapter: net.lm2:19658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19658)
 
 
 <a id="method-capi_b346c0c084de2565"></a>
@@ -937,7 +937,7 @@ err_t altcp_output ( struct altcp_pcb * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_output`](../net.lm2#L24688):**
+**Call shape [`altcp_output`](../net.lm2#L23577):**
 
 ```lm2
 net\lwip\altcp_output(input_conn)
@@ -945,9 +945,9 @@ net\lwip\altcp_output(input_conn)
 
 **C implementation:** [altcp.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-393)
 
-Source: [altcp.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-118) · [LMX adapter: net.lm2:24678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24678)
+Source: [altcp.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-118) · [LMX adapter: net.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:118 (lwip: altcp_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-118) · [LMX adapter: net.lm2:24678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24678)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:118 (lwip: altcp_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-118) · [LMX adapter: net.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23567)
 
 
 <a id="method-capi_63952b9367d7a40f"></a>
@@ -967,7 +967,7 @@ void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_poll`](../net.lm2#L20958):**
+**Call shape [`altcp_poll`](../net.lm2#L20015):**
 
 ```lm2
 net\lwip\altcp_poll(input_conn input_poll input_interval)
@@ -975,9 +975,9 @@ net\lwip\altcp_poll(input_conn input_poll input_interval)
 
 **C implementation:** [altcp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-261)
 
-Source: [altcp.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-100) · [LMX adapter: net.lm2:20950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20950)
+Source: [altcp.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-100) · [LMX adapter: net.lm2:20007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20007)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:100 (lwip: altcp_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-100) · [LMX adapter: net.lm2:20950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20950)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:100 (lwip: altcp_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-100) · [LMX adapter: net.lm2:20007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20007)
 
 
 <a id="method-capi_e316a7508634b75e"></a>
@@ -996,7 +996,7 @@ void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_recv`](../net.lm2#L20969):**
+**Call shape [`altcp_recv`](../net.lm2#L20026):**
 
 ```lm2
 net\lwip\altcp_recv(input_conn input_recv)
@@ -1004,9 +1004,9 @@ net\lwip\altcp_recv(input_conn input_recv)
 
 **C implementation:** [altcp.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-237)
 
-Source: [altcp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-98) · [LMX adapter: net.lm2:20963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20963)
+Source: [altcp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-98) · [LMX adapter: net.lm2:20020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20020)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:98 (lwip: altcp_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-98) · [LMX adapter: net.lm2:20963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20963)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:98 (lwip: altcp_recv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-98) · [LMX adapter: net.lm2:20020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20020)
 
 
 <a id="method-capi_b3f201bac1556e16"></a>
@@ -1025,7 +1025,7 @@ void altcp_recved ( struct altcp_pcb * conn , u16_t len )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_recved`](../net.lm2#L21125):**
+**Call shape [`altcp_recved`](../net.lm2#L20182):**
 
 ```lm2
 net\lwip\altcp_recved(input_conn input_len)
@@ -1033,9 +1033,9 @@ net\lwip\altcp_recved(input_conn input_len)
 
 **C implementation:** [altcp.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-291)
 
-Source: [altcp.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-103) · [LMX adapter: net.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21119)
+Source: [altcp.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-103) · [LMX adapter: net.lm2:20176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20176)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:103 (lwip: altcp_recved)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-103) · [LMX adapter: net.lm2:21119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21119)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:103 (lwip: altcp_recved)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-103) · [LMX adapter: net.lm2:20176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20176)
 
 
 <a id="method-capi_dadb840479cc1027"></a>
@@ -1054,7 +1054,7 @@ void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_sent`](../net.lm2#L20980):**
+**Call shape [`altcp_sent`](../net.lm2#L20037):**
 
 ```lm2
 net\lwip\altcp_sent(input_conn input_sent)
@@ -1062,9 +1062,9 @@ net\lwip\altcp_sent(input_conn input_sent)
 
 **C implementation:** [altcp.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-249)
 
-Source: [altcp.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-99) · [LMX adapter: net.lm2:20974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20974)
+Source: [altcp.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-99) · [LMX adapter: net.lm2:20031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20031)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:99 (lwip: altcp_sent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-99) · [LMX adapter: net.lm2:20974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20974)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:99 (lwip: altcp_sent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-99) · [LMX adapter: net.lm2:20031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20031)
 
 
 <a id="method-capi_9bfef7abf43a54bc"></a>
@@ -1083,7 +1083,7 @@ void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_setprio`](../net.lm2#L21149):**
+**Call shape [`altcp_setprio`](../net.lm2#L20206):**
 
 ```lm2
 net\lwip\altcp_setprio(input_conn input_prio)
@@ -1091,9 +1091,9 @@ net\lwip\altcp_setprio(input_conn input_prio)
 
 **C implementation:** [altcp.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-470)
 
-Source: [altcp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-127) · [LMX adapter: net.lm2:21143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21143)
+Source: [altcp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-127) · [LMX adapter: net.lm2:20200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20200)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:127 (lwip: altcp_setprio)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-127) · [LMX adapter: net.lm2:21143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21143)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:127 (lwip: altcp_setprio)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-127) · [LMX adapter: net.lm2:20200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20200)
 
 
 <a id="method-capi_cfb052e9019c2c0a"></a>
@@ -1115,7 +1115,7 @@ err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_shutdown`](../net.lm2#L21033):**
+**Call shape [`altcp_shutdown`](../net.lm2#L20090):**
 
 ```lm2
 net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
@@ -1123,9 +1123,9 @@ net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
 
 **C implementation:** [altcp.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-367)
 
-Source: [altcp.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-115) · [LMX adapter: net.lm2:21025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21025)
+Source: [altcp.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-115) · [LMX adapter: net.lm2:20082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20082)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:115 (lwip: altcp_shutdown)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-115) · [LMX adapter: net.lm2:21025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21025)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:115 (lwip: altcp_shutdown)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-115) · [LMX adapter: net.lm2:20082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20082)
 
 
 <a id="method-capi_1f656585165371d2"></a>
@@ -1145,7 +1145,7 @@ u16_t altcp_sndbuf ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape [`altcp_sndbuf`](../net.lm2#L24720):**
+**Call shape [`altcp_sndbuf`](../net.lm2#L23609):**
 
 ```lm2
 net\lwip\altcp_sndbuf(input_conn)
@@ -1153,9 +1153,9 @@ net\lwip\altcp_sndbuf(input_conn)
 
 **C implementation:** [altcp.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-419)
 
-Source: [altcp.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-121) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+Source: [altcp.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-121) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:121 (lwip: altcp_sndbuf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-121) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:121 (lwip: altcp_sndbuf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-121) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
 
 <a id="method-capi_bad06242905a6e43"></a>
@@ -1175,7 +1175,7 @@ u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
 
 **Native result:** `u16_t`.
 
-**Call shape [`altcp_sndqueuelen`](../net.lm2#L24725):**
+**Call shape [`altcp_sndqueuelen`](../net.lm2#L23614):**
 
 ```lm2
 net\lwip\altcp_sndqueuelen(input_conn)
@@ -1188,7 +1188,7 @@ Collect the inputs of `altcp_sndqueuelen` in one method description.
 
 ```lm2
 ReadAltcpSndqueuelen:
-    @net\lwip\struct_altcp_pcb: conn
+    conn :@net\lwip\struct_altcp_pcb
     return: net\lwip\u16_t
     run:
         return: net\lwip\altcp_sndqueuelen(conn)
@@ -1198,9 +1198,9 @@ Calling `run` yields a `u16_t` value that another method of the same input type 
 
 **C implementation:** [altcp.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-432)
 
-Source: [altcp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-122) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+Source: [altcp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-122) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:122 (lwip: altcp_sndqueuelen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-122) · [LMX adapter: net.lm2:24710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24710)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:122 (lwip: altcp_sndqueuelen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-122) · [LMX adapter: net.lm2:23599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23599)
 
 
 <a id="method-capi_a0d65f43bbf912e9"></a>
@@ -1223,7 +1223,7 @@ struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tcp_alloc`](../net.lm2#L20589):**
+**Call shape [`altcp_tcp_alloc`](../net.lm2#L19646):**
 
 ```lm2
 net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
@@ -1238,7 +1238,7 @@ arg pointer is not used for TCP.
 
 **C implementation:** [altcp_tcp.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-218)
 
-Source: [altcp_tcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-213) · [altcp_tcp.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-61) · [LMX adapter: net.lm2:20581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20581) · [altcp_tcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-213)
+Source: [altcp_tcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-213) · [altcp_tcp.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-61) · [LMX adapter: net.lm2:19638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19638) · [altcp_tcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-213)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1260,7 +1260,7 @@ struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tcp_new_ip_type`](../net.lm2#L26180):**
+**Call shape [`altcp_tcp_new_ip_type`](../net.lm2#L24397):**
 
 ```lm2
 net\lwip\altcp_tcp_new_ip_type(input_ip_type)
@@ -1268,7 +1268,7 @@ net\lwip\altcp_tcp_new_ip_type(input_ip_type)
 
 **C implementation:** [altcp_tcp.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-195)
 
-Source: [altcp_tcp.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-56) · [LMX adapter: net.lm2:26175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26175)
+Source: [altcp_tcp.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-56) · [LMX adapter: net.lm2:24392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24392)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1290,7 +1290,7 @@ struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tcp_wrap`](../net.lm2#L25238):**
+**Call shape [`altcp_tcp_wrap`](../net.lm2#L24127):**
 
 ```lm2
 net\lwip\altcp_tcp_wrap(input_tpcb)
@@ -1298,7 +1298,7 @@ net\lwip\altcp_tcp_wrap(input_tpcb)
 
 **C implementation:** [altcp_tcp.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-225)
 
-Source: [altcp_tcp.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-64) · [LMX adapter: net.lm2:25233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25233)
+Source: [altcp_tcp.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tcp.h&lang=en#line-64) · [LMX adapter: net.lm2:24122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24122)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1323,7 +1323,7 @@ struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tls_alloc`](../net.lm2#L20596):**
+**Call shape [`altcp_tls_alloc`](../net.lm2#L19653):**
 
 ```lm2
 net\lwip\altcp_tls_alloc(input_arg input_ip_type)
@@ -1339,7 +1339,7 @@ TLS over TCP
 
 **C implementation:** [altcp_alloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-80)
 
-Source: [altcp_alloc.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-77) · [altcp_tls.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-139) · [LMX adapter: net.lm2:20581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20581) · [altcp_tls.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-145) · [LMX adapter: net.lm2:20581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20581) · [altcp_alloc.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-77) · [altcp_tls.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-139) · [LMX adapter: net.lm2:20581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20581)
+Source: [altcp_alloc.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-77) · [altcp_tls.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-139) · [LMX adapter: net.lm2:19638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19638) · [altcp_tls.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-145) · [LMX adapter: net.lm2:19638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19638) · [altcp_alloc.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-77) · [altcp_tls.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-139) · [LMX adapter: net.lm2:19638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19638)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1367,13 +1367,13 @@ err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * confi
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L21201):**
+**Call shape [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L20258):**
 
 ```lm2
 net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
-Source: [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21182) · [altcp_tls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-78) · [LMX adapter: net.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21182) · [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:21182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21182)
+Source: [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239) · [altcp_tls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-78) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239) · [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1396,13 +1396,13 @@ int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const 
 
 **Native result:** `int`.
 
-**Call shape [`altcp_tls_configure_alpn_protocols`](../net.lm2#L21177):**
+**Call shape [`altcp_tls_configure_alpn_protocols`](../net.lm2#L20234):**
 
 ```lm2
 net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 ```
 
-Source: [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21169) · [altcp_tls.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-111) · [LMX adapter: net.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21169) · [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:21169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21169)
+Source: [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226) · [altcp_tls.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-111) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226) · [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1424,13 +1424,13 @@ void * altcp_tls_context ( struct altcp_pcb * conn )
 
 **Native result:** `void *`.
 
-**Call shape [`altcp_tls_context`](../net.lm2#L24706):**
+**Call shape [`altcp_tls_context`](../net.lm2#L23595):**
 
 ```lm2
 net\lwip\altcp_tls_context(input_conn)
 ```
 
-Source: [altcp_tls.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-147) · [LMX adapter: net.lm2:24701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24701) · [altcp_tls.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-151) · [LMX adapter: net.lm2:24701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24701)
+Source: [altcp_tls.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-147) · [LMX adapter: net.lm2:23590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590) · [altcp_tls.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-151) · [LMX adapter: net.lm2:23590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1453,13 +1453,13 @@ struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , s
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape [`altcp_tls_create_config_client`](../net.lm2#L20864):**
+**Call shape [`altcp_tls_create_config_client`](../net.lm2#L19921):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 ```
 
-Source: [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:20856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20856) · [altcp_tls.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-95) · [LMX adapter: net.lm2:20856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20856) · [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:20856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20856)
+Source: [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913) · [altcp_tls.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-95) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913) · [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1488,13 +1488,13 @@ struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t *
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L20890):**
+**Call shape [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L19947):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
-Source: [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:20869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20869) · [altcp_tls.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-100) · [LMX adapter: net.lm2:20869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20869) · [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:20869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20869)
+Source: [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926) · [altcp_tls.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-100) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926) · [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1516,13 +1516,13 @@ struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape [`altcp_tls_create_config_server`](../net.lm2#L26151):**
+**Call shape [`altcp_tls_create_config_server`](../net.lm2#L24368):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_server(input_cert_count)
 ```
 
-Source: [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:26146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26146) · [altcp_tls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-73) · [LMX adapter: net.lm2:26146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26146) · [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:26146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26146)
+Source: [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363) · [altcp_tls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-73) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363) · [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1551,13 +1551,13 @@ struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8
 
 **Native result:** `struct altcp_tls_config *`.
 
-**Call shape [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L20912):**
+**Call shape [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L19969):**
 
 ```lm2
 net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
-Source: [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:20895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20895) · [altcp_tls.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-88) · [LMX adapter: net.lm2:20895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20895) · [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:20895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20895)
+Source: [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952) · [altcp_tls.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-88) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952) · [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1577,13 +1577,13 @@ void altcp_tls_free_config ( struct altcp_tls_config * conf )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_tls_free_config`](../net.lm2#L24758):**
+**Call shape [`altcp_tls_free_config`](../net.lm2#L23647):**
 
 ```lm2
 net\lwip\altcp_tls_free_config(input_conf)
 ```
 
-Source: [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:24753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24753) · [altcp_tls.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-116) · [LMX adapter: net.lm2:24753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24753) · [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:24753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24753)
+Source: [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642) · [altcp_tls.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-116) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642) · [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1601,13 +1601,13 @@ void altcp_tls_free_entropy ( void )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_tls_free_entropy`](../net.lm2#L24200):**
+**Call shape [`altcp_tls_free_entropy`](../net.lm2#L23125):**
 
 ```lm2
 net\lwip\altcp_tls_free_entropy()
 ```
 
-Source: [altcp_tls.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-118) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [altcp_tls.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-127) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [altcp_tls.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-118) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [altcp_tls.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-127) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1627,13 +1627,13 @@ void altcp_tls_free_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_tls_free_session`](../net.lm2#L24768):**
+**Call shape [`altcp_tls_free_session`](../net.lm2#L23657):**
 
 ```lm2
 net\lwip\altcp_tls_free_session(input_dest)
 ```
 
-Source: [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763) · [altcp_tls.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-188) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763) · [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763)
+Source: [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-188) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1656,13 +1656,13 @@ err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_tls_get_session`](../net.lm2#L21103):**
+**Call shape [`altcp_tls_get_session`](../net.lm2#L20160):**
 
 ```lm2
 net\lwip\altcp_tls_get_session(input_conn input_dest)
 ```
 
-Source: [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21095) · [altcp_tls.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-175) · [LMX adapter: net.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21095) · [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:21095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21095)
+Source: [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152) · [altcp_tls.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-175) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152) · [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1682,13 +1682,13 @@ void altcp_tls_init_session ( struct altcp_tls_session * dest )
 
 **Native result:** `void`.
 
-**Call shape [`altcp_tls_init_session`](../net.lm2#L24774):**
+**Call shape [`altcp_tls_init_session`](../net.lm2#L23663):**
 
 ```lm2
 net\lwip\altcp_tls_init_session(input_dest)
 ```
 
-Source: [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763) · [altcp_tls.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-168) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763) · [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:24763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24763)
+Source: [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-168) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1713,7 +1713,7 @@ struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_ty
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tls_new`](../net.lm2#L21229):**
+**Call shape [`altcp_tls_new`](../net.lm2#L20286):**
 
 ```lm2
 net\lwip\altcp_tls_new(input_config input_ip_type)
@@ -1721,7 +1721,7 @@ net\lwip\altcp_tls_new(input_config input_ip_type)
 
 **C implementation:** [altcp_alloc.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-61)
 
-Source: [altcp_alloc.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-58) · [altcp_tls.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-134) · [LMX adapter: net.lm2:21220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21220) · [altcp_tls.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-137) · [LMX adapter: net.lm2:21220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21220) · [altcp_alloc.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-58) · [altcp_tls.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-134) · [LMX adapter: net.lm2:21220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21220)
+Source: [altcp_alloc.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-58) · [altcp_tls.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-134) · [LMX adapter: net.lm2:20277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20277) · [altcp_tls.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-137) · [LMX adapter: net.lm2:20277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20277) · [altcp_alloc.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-58) · [altcp_tls.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-134) · [LMX adapter: net.lm2:20277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20277)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1744,13 +1744,13 @@ err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_tls_set_session`](../net.lm2#L21114):**
+**Call shape [`altcp_tls_set_session`](../net.lm2#L20171):**
 
 ```lm2
 net\lwip\altcp_tls_set_session(input_conn input_from)
 ```
 
-Source: [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:21107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21107) · [altcp_tls.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-182) · [LMX adapter: net.lm2:21107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21107) · [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:21107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21107)
+Source: [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164) · [altcp_tls.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-182) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164) · [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1773,13 +1773,13 @@ struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct al
 
 **Native result:** `struct altcp_pcb *`.
 
-**Call shape [`altcp_tls_wrap`](../net.lm2#L21215):**
+**Call shape [`altcp_tls_wrap`](../net.lm2#L20272):**
 
 ```lm2
 net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
 ```
 
-Source: [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:21206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21206) · [altcp_tls.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-132) · [LMX adapter: net.lm2:21206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21206) · [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:21206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21206)
+Source: [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263) · [altcp_tls.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-132) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263) · [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1804,7 +1804,7 @@ err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len ,
 
 **Native result:** `err_t`.
 
-**Call shape [`altcp_write`](../net.lm2#L20997):**
+**Call shape [`altcp_write`](../net.lm2#L20054):**
 
 ```lm2
 net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
@@ -1812,9 +1812,9 @@ net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 
 **C implementation:** [altcp.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-380)
 
-Source: [altcp.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-117) · [LMX adapter: net.lm2:20985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20985)
+Source: [altcp.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-117) · [LMX adapter: net.lm2:20042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20042)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:117 (lwip: altcp_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-117) · [LMX adapter: net.lm2:20985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20985)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: altcp.h:117 (lwip: altcp_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp.h&lang=en#line-117) · [LMX adapter: net.lm2:20042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20042)
 
 
 <a id="method-capi_f1e41b6874cf469f"></a>
@@ -1837,7 +1837,7 @@ u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 
 **Native result:** `u8_t`.
 
-**Call shape [`autoip_accept_packet`](../net.lm2#L21631):**
+**Call shape [`autoip_accept_packet`](../net.lm2#L20688):**
 
 ```lm2
 net\lwip\autoip_accept_packet(input_netif input_addr)
@@ -1845,7 +1845,7 @@ net\lwip\autoip_accept_packet(input_netif input_addr)
 
 **C implementation:** [autoip.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-372)
 
-Source: [autoip.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-79) · [LMX adapter: net.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21623) · [autoip.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-80) · [LMX adapter: net.lm2:21623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21623)
+Source: [autoip.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-79) · [LMX adapter: net.lm2:20680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20680) · [autoip.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-80) · [LMX adapter: net.lm2:20680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20680)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1867,7 +1867,7 @@ void autoip_network_changed_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`autoip_network_changed_link_down`](../net.lm2#L24933):**
+**Call shape [`autoip_network_changed_link_down`](../net.lm2#L23822):**
 
 ```lm2
 net\lwip\autoip_network_changed_link_down(input_netif)
@@ -1884,7 +1884,7 @@ the autoip module to start again. DHCP will initiate autoip when needed.
 
 **C implementation:** [autoip.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-323)
 
-Source: [autoip.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-315) · [autoip.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-76) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [autoip.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-315) · [autoip.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-76) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1906,7 +1906,7 @@ void autoip_network_changed_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`autoip_network_changed_link_up`](../net.lm2#L24939):**
+**Call shape [`autoip_network_changed_link_up`](../net.lm2#L23828):**
 
 ```lm2
 net\lwip\autoip_network_changed_link_up(input_netif)
@@ -1922,7 +1922,7 @@ with DHCP, start probing for previous address.
 
 **C implementation:** [autoip.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-302)
 
-Source: [autoip.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-295) · [autoip.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-75) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [autoip.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-295) · [autoip.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-75) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1942,7 +1942,7 @@ void autoip_remove_struct ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`autoip_remove_struct`](../net.lm2#L24944):**
+**Call shape [`autoip_remove_struct`](../net.lm2#L23833):**
 
 ```lm2
 net\lwip\autoip_remove_struct(input_netif)
@@ -1950,7 +1950,7 @@ net\lwip\autoip_remove_struct(input_netif)
 
 **C implementation:** [autoip.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-119)
 
-Source: [autoip.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-112) · [autoip.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-72) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [autoip.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-112) · [autoip.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-72) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -1971,7 +1971,7 @@ void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
 
 **Native result:** `void`.
 
-**Call shape [`autoip_set_struct`](../net.lm2#L21968):**
+**Call shape [`autoip_set_struct`](../net.lm2#L21025):**
 
 ```lm2
 net\lwip\autoip_set_struct(input_netif input_autoip)
@@ -1979,7 +1979,7 @@ net\lwip\autoip_set_struct(input_netif input_autoip)
 
 **C implementation:** [autoip.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-98)
 
-Source: [autoip.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-89) · [autoip.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-71) · [LMX adapter: net.lm2:21962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21962)
+Source: [autoip.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-89) · [autoip.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-71) · [LMX adapter: net.lm2:21019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21019)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2001,7 +2001,7 @@ err_t autoip_start ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`autoip_start`](../net.lm2#L24859):**
+**Call shape [`autoip_start`](../net.lm2#L23748):**
 
 ```lm2
 net\lwip\autoip_start(input_netif)
@@ -2009,7 +2009,7 @@ net\lwip\autoip_start(input_netif)
 
 **C implementation:** [autoip.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-244)
 
-Source: [autoip.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-237) · [autoip.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-73) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [autoip.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-237) · [autoip.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-73) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2031,7 +2031,7 @@ err_t autoip_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`autoip_stop`](../net.lm2#L24864):**
+**Call shape [`autoip_stop`](../net.lm2#L23753):**
 
 ```lm2
 net\lwip\autoip_stop(input_netif)
@@ -2039,7 +2039,7 @@ net\lwip\autoip_stop(input_netif)
 
 **C implementation:** [autoip.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-341)
 
-Source: [autoip.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-334) · [autoip.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-74) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [autoip.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-334) · [autoip.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-74) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2064,7 +2064,7 @@ u8_t autoip_supplied_address ( struct netif * netif )
 **Result:** 1 if AutoIP supplied netif->ip_addr (state BOUND),
 0 otherwise
 
-**Call shape [`autoip_supplied_address`](../net.lm2#L24919):**
+**Call shape [`autoip_supplied_address`](../net.lm2#L23808):**
 
 ```lm2
 net\lwip\autoip_supplied_address(input_netif)
@@ -2072,7 +2072,7 @@ net\lwip\autoip_supplied_address(input_netif)
 
 **C implementation:** [autoip.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-363)
 
-Source: [autoip.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-356) · [autoip.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-77) · [LMX adapter: net.lm2:24912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24912)
+Source: [autoip.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-356) · [autoip.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fautoip.h&lang=en#line-77) · [LMX adapter: net.lm2:23801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23801)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2094,7 +2094,7 @@ void dhcp6_cleanup ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_cleanup`](../net.lm2#L24950):**
+**Call shape [`dhcp6_cleanup`](../net.lm2#L23839):**
 
 ```lm2
 net\lwip\dhcp6_cleanup(input_netif)
@@ -2102,7 +2102,7 @@ net\lwip\dhcp6_cleanup(input_netif)
 
 **C implementation:** [dhcp6.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-206)
 
-Source: [dhcp6.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-197) · [dhcp6.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-77) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923) · [dhcp6.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-79) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp6.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-197) · [dhcp6.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-77) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812) · [dhcp6.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-79) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2122,7 +2122,7 @@ void dhcp6_disable ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_disable`](../net.lm2#L24955):**
+**Call shape [`dhcp6_disable`](../net.lm2#L23844):**
 
 ```lm2
 net\lwip\dhcp6_disable(input_netif)
@@ -2130,7 +2130,7 @@ net\lwip\dhcp6_disable(input_netif)
 
 **C implementation:** [dhcp6.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-346)
 
-Source: [dhcp6.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-83) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp6.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-83) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2152,7 +2152,7 @@ err_t dhcp6_enable_stateful ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`dhcp6_enable_stateful`](../net.lm2#L24869):**
+**Call shape [`dhcp6_enable_stateful`](../net.lm2#L23758):**
 
 ```lm2
 net\lwip\dhcp6_enable_stateful(input_netif)
@@ -2160,7 +2160,7 @@ net\lwip\dhcp6_enable_stateful(input_netif)
 
 **C implementation:** [dhcp6.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-299)
 
-Source: [dhcp6.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-287) · [dhcp6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-81) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [dhcp6.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-287) · [dhcp6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-81) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2182,7 +2182,7 @@ err_t dhcp6_enable_stateless ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`dhcp6_enable_stateless`](../net.lm2#L24874):**
+**Call shape [`dhcp6_enable_stateless`](../net.lm2#L23763):**
 
 ```lm2
 net\lwip\dhcp6_enable_stateless(input_netif)
@@ -2190,7 +2190,7 @@ net\lwip\dhcp6_enable_stateless(input_netif)
 
 **C implementation:** [dhcp6.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-316)
 
-Source: [dhcp6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-82) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [dhcp6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-82) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2214,7 +2214,7 @@ void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_nd6_ra_trigger`](../net.lm2#L22155):**
+**Call shape [`dhcp6_nd6_ra_trigger`](../net.lm2#L21212):**
 
 ```lm2
 net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
@@ -2222,7 +2222,7 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 
 **C implementation:** [dhcp6.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-586)
 
-Source: [dhcp6.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-582) · [dhcp6.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-87) · [LMX adapter: net.lm2:22145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22145) · [dhcp6.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-582)
+Source: [dhcp6.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-582) · [dhcp6.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-87) · [LMX adapter: net.lm2:21202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21202) · [dhcp6.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-582)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2245,13 +2245,13 @@ extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_set_ntp_servers`](../net.lm2#L23908):**
+**Call shape [`dhcp6_set_ntp_servers`](../net.lm2#L22965):**
 
 ```lm2
 net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
-Source: [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:23900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23900) · [dhcp6.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-93) · [LMX adapter: net.lm2:23900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23900) · [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:23900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23900)
+Source: [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957) · [dhcp6.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-93) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957) · [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2272,7 +2272,7 @@ void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_set_struct`](../net.lm2#L21990):**
+**Call shape [`dhcp6_set_struct`](../net.lm2#L21047):**
 
 ```lm2
 net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
@@ -2280,7 +2280,7 @@ net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
 
 **C implementation:** [dhcp6.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-185)
 
-Source: [dhcp6.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-176) · [dhcp6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-76) · [LMX adapter: net.lm2:21984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21984)
+Source: [dhcp6.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-176) · [dhcp6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-76) · [LMX adapter: net.lm2:21041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21041)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2300,7 +2300,7 @@ void dhcp6_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp6_tmr`](../net.lm2#L24206):**
+**Call shape [`dhcp6_tmr`](../net.lm2#L23131):**
 
 ```lm2
 net\lwip\dhcp6_tmr()
@@ -2316,7 +2316,7 @@ This timer checks whether an outstanding DHCPv6 request is timed out.
 
 **C implementation:** [dhcp6.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-799)
 
-Source: [dhcp6.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-791) · [dhcp6.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-85) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [dhcp6.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-791) · [dhcp6.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-85) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2338,7 +2338,7 @@ void dhcp_cleanup ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_cleanup`](../net.lm2#L24961):**
+**Call shape [`dhcp_cleanup`](../net.lm2#L23850):**
 
 ```lm2
 net\lwip\dhcp_cleanup(input_netif)
@@ -2346,7 +2346,7 @@ net\lwip\dhcp_cleanup(input_netif)
 
 **C implementation:** [dhcp.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-778)
 
-Source: [dhcp.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-772) · [dhcp.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-123) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923) · [dhcp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-125) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-772) · [dhcp.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-123) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812) · [dhcp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-125) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2366,7 +2366,7 @@ void dhcp_coarse_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_coarse_tmr`](../net.lm2#L24212):**
+**Call shape [`dhcp_coarse_tmr`](../net.lm2#L23137):**
 
 ```lm2
 net\lwip\dhcp_coarse_tmr()
@@ -2382,7 +2382,7 @@ Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
 
 **C implementation:** [dhcp.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-510)
 
-Source: [dhcp.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-505) · [dhcp.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-135) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [dhcp.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-136) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [dhcp.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-505) · [dhcp.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-135) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [dhcp.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-136) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2402,7 +2402,7 @@ void dhcp_fine_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_fine_tmr`](../net.lm2#L24218):**
+**Call shape [`dhcp_fine_tmr`](../net.lm2#L23143):**
 
 ```lm2
 net\lwip\dhcp_fine_tmr()
@@ -2421,7 +2421,7 @@ This timer checks whether an outstanding DHCP request is timed out.
 
 **C implementation:** [dhcp.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-548)
 
-Source: [dhcp.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-540) · [dhcp.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-137) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [dhcp.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-138) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [dhcp.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-540) · [dhcp.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-137) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [dhcp.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-138) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2441,7 +2441,7 @@ void dhcp_inform ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_inform`](../net.lm2#L24966):**
+**Call shape [`dhcp_inform`](../net.lm2#L23855):**
 
 ```lm2
 net\lwip\dhcp_inform(input_netif)
@@ -2449,7 +2449,7 @@ net\lwip\dhcp_inform(input_netif)
 
 **C implementation:** [dhcp.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-895)
 
-Source: [dhcp.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-884) · [dhcp.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-131) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-884) · [dhcp.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-131) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2471,7 +2471,7 @@ void dhcp_network_changed_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_network_changed_link_up`](../net.lm2#L24972):**
+**Call shape [`dhcp_network_changed_link_up`](../net.lm2#L23861):**
 
 ```lm2
 net\lwip\dhcp_network_changed_link_up(input_netif)
@@ -2487,7 +2487,7 @@ address is still valid.
 
 **C implementation:** [dhcp.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-939)
 
-Source: [dhcp.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-933) · [dhcp.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-132) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-933) · [dhcp.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-132) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2509,7 +2509,7 @@ err_t dhcp_release ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`dhcp_release`](../net.lm2#L24879):**
+**Call shape [`dhcp_release`](../net.lm2#L23768):**
 
 ```lm2
 net\lwip\dhcp_release(input_netif)
@@ -2517,7 +2517,7 @@ net\lwip\dhcp_release(input_netif)
 
 **C implementation:** [dhcp.c:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1401)
 
-Source: [dhcp.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-128) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [dhcp.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-128) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2537,7 +2537,7 @@ void dhcp_release_and_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_release_and_stop`](../net.lm2#L24977):**
+**Call shape [`dhcp_release_and_stop`](../net.lm2#L23866):**
 
 ```lm2
 net\lwip\dhcp_release_and_stop(input_netif)
@@ -2545,7 +2545,7 @@ net\lwip\dhcp_release_and_stop(input_netif)
 
 **C implementation:** [dhcp.c:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1326)
 
-Source: [dhcp.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1319) · [dhcp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-130) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [dhcp.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1319) · [dhcp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-130) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2567,7 +2567,7 @@ err_t dhcp_renew ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`dhcp_renew`](../net.lm2#L24884):**
+**Call shape [`dhcp_renew`](../net.lm2#L23773):**
 
 ```lm2
 net\lwip\dhcp_renew(input_netif)
@@ -2575,7 +2575,7 @@ net\lwip\dhcp_renew(input_netif)
 
 **C implementation:** [dhcp.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1158)
 
-Source: [dhcp.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1151) · [dhcp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-127) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [dhcp.c:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1151) · [dhcp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-127) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2598,13 +2598,13 @@ extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_set_ntp_servers`](../net.lm2#L23895):**
+**Call shape [`dhcp_set_ntp_servers`](../net.lm2#L22952):**
 
 ```lm2
 net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
-Source: [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:23887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23887) · [dhcp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-144) · [LMX adapter: net.lm2:23887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23887) · [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:23887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23887)
+Source: [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944) · [dhcp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-144) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944) · [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2625,7 +2625,7 @@ void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_set_struct`](../net.lm2#L21979):**
+**Call shape [`dhcp_set_struct`](../net.lm2#L21036):**
 
 ```lm2
 net\lwip\dhcp_set_struct(input_netif input_dhcp)
@@ -2633,7 +2633,7 @@ net\lwip\dhcp_set_struct(input_netif input_dhcp)
 
 **C implementation:** [dhcp.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-757)
 
-Source: [dhcp.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-748) · [dhcp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-122) · [LMX adapter: net.lm2:21973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21973)
+Source: [dhcp.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-748) · [dhcp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-122) · [LMX adapter: net.lm2:21030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21030)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2657,7 +2657,7 @@ err_t dhcp_start ( struct netif * netif )
 - ERR_OK - No error
 - ERR_MEM - Out of memory
 
-**Call shape [`dhcp_start`](../net.lm2#L24890):**
+**Call shape [`dhcp_start`](../net.lm2#L23779):**
 
 ```lm2
 net\lwip\dhcp_start(input_netif)
@@ -2669,15 +2669,15 @@ net\lwip\dhcp_start(input_netif)
 Call `dhcp_start` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed := net\lwip\dhcp_start(netif)
-int: matched := observed = expectedStatus
+observed :net\lwip\err_t net\lwip\dhcp_start(netif)
+matched :int (observed = expectedStatus)
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
 **C implementation:** [dhcp.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-807)
 
-Source: [dhcp.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-793) · [dhcp.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-126) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [dhcp.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-793) · [dhcp.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-126) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2697,7 +2697,7 @@ void dhcp_stop ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`dhcp_stop`](../net.lm2#L24982):**
+**Call shape [`dhcp_stop`](../net.lm2#L23871):**
 
 ```lm2
 net\lwip\dhcp_stop(input_netif)
@@ -2705,7 +2705,7 @@ net\lwip\dhcp_stop(input_netif)
 
 **C implementation:** [dhcp.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1413)
 
-Source: [dhcp.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-129) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923) · [dhcp.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1413) · [dhcp.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1319)
+Source: [dhcp.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-129) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812) · [dhcp.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1413) · [dhcp.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1319)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2730,7 +2730,7 @@ u8_t dhcp_supplied_address ( const struct netif * netif )
 **Result:** 1 if DHCP supplied netif->ip_addr (states BOUND or RENEWING),
 0 otherwise
 
-**Call shape [`dhcp_supplied_address`](../net.lm2#L24624):**
+**Call shape [`dhcp_supplied_address`](../net.lm2#L23513):**
 
 ```lm2
 net\lwip\dhcp_supplied_address(input_netif)
@@ -2738,7 +2738,7 @@ net\lwip\dhcp_supplied_address(input_netif)
 
 **C implementation:** [dhcp.c:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-2000)
 
-Source: [dhcp.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1993) · [dhcp.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-134) · [LMX adapter: net.lm2:24617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24617)
+Source: [dhcp.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1993) · [dhcp.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-134) · [LMX adapter: net.lm2:23506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23506)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2763,7 +2763,7 @@ err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_c
 
 **Result:** a err_t return code.
 
-**Call shape [`dns_gethostbyname`](../net.lm2#L19972):**
+**Call shape [`dns_gethostbyname`](../net.lm2#L19029):**
 
 ```lm2
 net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
@@ -2771,7 +2771,7 @@ net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_
 
 **C implementation:** [dns.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1549)
 
-Source: [dns.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1528) · [dns.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-109) · [LMX adapter: net.lm2:19958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19958)
+Source: [dns.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1528) · [dns.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-109) · [LMX adapter: net.lm2:19015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19015)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2797,7 +2797,7 @@ err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dn
 
 **Native result:** `err_t`.
 
-**Call shape [`dns_gethostbyname_addrtype`](../net.lm2#L19994):**
+**Call shape [`dns_gethostbyname_addrtype`](../net.lm2#L19051):**
 
 ```lm2
 net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
@@ -2805,7 +2805,7 @@ net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_
 
 **C implementation:** [dns.c:1570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1570)
 
-Source: [dns.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1555) · [dns.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-111) · [LMX adapter: net.lm2:19977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19977)
+Source: [dns.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1555) · [dns.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-111) · [LMX adapter: net.lm2:19034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19034)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2828,7 +2828,7 @@ const ip_addr_t * dns_getserver ( u8_t numdns )
 **Result:** IP address of the indexed DNS server or "ip_addr_any" if the DNS
 server has not been configured.
 
-**Call shape [`dns_getserver`](../net.lm2#L26190):**
+**Call shape [`dns_getserver`](../net.lm2#L24407):**
 
 ```lm2
 net\lwip\dns_getserver(input_numdns)
@@ -2840,15 +2840,15 @@ net\lwip\dns_getserver(input_numdns)
 Save the address returned by `dns_getserver` and check it before accessing the data.
 
 ```lm2
-const: @net\lwip\ip_addr_t: address := net\lwip\dns_getserver(numdns)
-int: hasAddress := address != 0
+const: address :@net\lwip\ip_addr_t net\lwip\dns_getserver(numdns)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [dns.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-381)
 
-Source: [dns.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-372) · [dns.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-108) · [LMX adapter: net.lm2:26184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26184)
+Source: [dns.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-372) · [dns.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-108) · [LMX adapter: net.lm2:24401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24401)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2868,7 +2868,7 @@ void dns_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dns_init`](../net.lm2#L24224):**
+**Call shape [`dns_init`](../net.lm2#L23149):**
 
 ```lm2
 net\lwip\dns_init()
@@ -2876,7 +2876,7 @@ net\lwip\dns_init()
 
 **C implementation:** [dns.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-315)
 
-Source: [dns.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-310) · [dns.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-105) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [dns.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-310) · [dns.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-105) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2899,7 +2899,7 @@ err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
 
 **Result:** ERR_OK if succeeded or ERR_MEM on memory error
 
-**Call shape [`dns_local_addhost`](../net.lm2#L19886):**
+**Call shape [`dns_local_addhost`](../net.lm2#L18943):**
 
 ```lm2
 net\lwip\dns_local_addhost(input_hostname input_addr)
@@ -2907,7 +2907,7 @@ net\lwip\dns_local_addhost(input_hostname input_addr)
 
 **C implementation:** [dns.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-577)
 
-Source: [dns.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-567) · [dns.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-121) · [LMX adapter: net.lm2:19878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19878)
+Source: [dns.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-567) · [dns.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-121) · [LMX adapter: net.lm2:18935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18935)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2930,7 +2930,7 @@ size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg 
 
 **Result:** the number of entries in the local host-list
 
-**Call shape [`dns_local_iterate`](../net.lm2#L20099):**
+**Call shape [`dns_local_iterate`](../net.lm2#L19156):**
 
 ```lm2
 net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
@@ -2938,7 +2938,7 @@ net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
 
 **C implementation:** [dns.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-440)
 
-Source: [dns.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-431) · [dns.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-117) · [LMX adapter: net.lm2:20091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20091)
+Source: [dns.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-431) · [dns.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-117) · [LMX adapter: net.lm2:19148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19148)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2962,7 +2962,7 @@ err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_add
 
 **Result:** ERR_OK if found, ERR_ARG if not found
 
-**Call shape [`dns_local_lookup`](../net.lm2#L20011):**
+**Call shape [`dns_local_lookup`](../net.lm2#L19068):**
 
 ```lm2
 net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
@@ -2970,7 +2970,7 @@ net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
 
 **C implementation:** [dns.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-477)
 
-Source: [dns.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-463) · [dns.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-118) · [LMX adapter: net.lm2:19999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19999)
+Source: [dns.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-463) · [dns.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-118) · [LMX adapter: net.lm2:19056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19056)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -2993,7 +2993,7 @@ int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
 
 **Result:** the number of removed entries
 
-**Call shape [`dns_local_removehost`](../net.lm2#L19898):**
+**Call shape [`dns_local_removehost`](../net.lm2#L18955):**
 
 ```lm2
 net\lwip\dns_local_removehost(input_hostname input_addr)
@@ -3001,7 +3001,7 @@ net\lwip\dns_local_removehost(input_hostname input_addr)
 
 **C implementation:** [dns.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-541)
 
-Source: [dns.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-530) · [dns.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-120) · [LMX adapter: net.lm2:19890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19890)
+Source: [dns.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-530) · [dns.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-120) · [LMX adapter: net.lm2:18947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18947)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3022,7 +3022,7 @@ void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
 
 **Native result:** `void`.
 
-**Call shape [`dns_setserver`](../net.lm2#L23918):**
+**Call shape [`dns_setserver`](../net.lm2#L22975):**
 
 ```lm2
 net\lwip\dns_setserver(input_numdns input_dnsserver)
@@ -3030,7 +3030,7 @@ net\lwip\dns_setserver(input_numdns input_dnsserver)
 
 **C implementation:** [dns.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-361)
 
-Source: [dns.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-353) · [dns.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-107) · [LMX adapter: net.lm2:23912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23912)
+Source: [dns.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-353) · [dns.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-107) · [LMX adapter: net.lm2:22969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22969)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3050,7 +3050,7 @@ void dns_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`dns_tmr`](../net.lm2#L24231):**
+**Call shape [`dns_tmr`](../net.lm2#L23156):**
 
 ```lm2
 net\lwip\dns_tmr()
@@ -3058,7 +3058,7 @@ net\lwip\dns_tmr()
 
 **C implementation:** [dns.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-395)
 
-Source: [dns.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-390) · [dns.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-106) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [dns.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-390) · [dns.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdns.h&lang=en#line-106) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3080,13 +3080,13 @@ int err_to_errno ( err_t err )
 
 **Native result:** `int`.
 
-**Call shape [`err_to_errno`](../net.lm2#L19636):**
+**Call shape [`err_to_errno`](../net.lm2#L18777):**
 
 ```lm2
 net\lwip\err_to_errno(input_err)
 ```
 
-Source: [err.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-110) · [LMX adapter: net.lm2:19631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19631)
+Source: [err.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-110) · [LMX adapter: net.lm2:18772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18772)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3113,7 +3113,7 @@ err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape [`etharp_acd_announce`](../net.lm2#L21674):**
+**Call shape [`etharp_acd_announce`](../net.lm2#L20731):**
 
 ```lm2
 net\lwip\etharp_acd_announce(input_netif input_ipaddr)
@@ -3121,7 +3121,7 @@ net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 
 **C implementation:** [etharp.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1243)
 
-Source: [etharp.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1232) · [etharp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-93) · [LMX adapter: net.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21664)
+Source: [etharp.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1232) · [etharp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-93) · [LMX adapter: net.lm2:20721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20721)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3148,7 +3148,7 @@ err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape [`etharp_acd_probe`](../net.lm2#L21683):**
+**Call shape [`etharp_acd_probe`](../net.lm2#L20740):**
 
 ```lm2
 net\lwip\etharp_acd_probe(input_netif input_ipaddr)
@@ -3156,7 +3156,7 @@ net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 
 **C implementation:** [etharp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1225)
 
-Source: [etharp.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1214) · [etharp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-92) · [LMX adapter: net.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21664)
+Source: [etharp.c:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1214) · [etharp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-92) · [LMX adapter: net.lm2:20721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20721)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3181,7 +3181,7 @@ err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * et
 
 **Result:** See return values of etharp_add_static_entry
 
-**Call shape [`etharp_add_static_entry`](../net.lm2#L20666):**
+**Call shape [`etharp_add_static_entry`](../net.lm2#L19723):**
 
 ```lm2
 net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
@@ -3189,7 +3189,7 @@ net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 
 **C implementation:** [etharp.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-504)
 
-Source: [etharp.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-495) · [etharp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-97) · [LMX adapter: net.lm2:20656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20656)
+Source: [etharp.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-495) · [etharp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-97) · [LMX adapter: net.lm2:19713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19713)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3211,7 +3211,7 @@ void etharp_cleanup_netif ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`etharp_cleanup_netif`](../net.lm2#L24990):**
+**Call shape [`etharp_cleanup_netif`](../net.lm2#L23879):**
 
 ```lm2
 net\lwip\etharp_cleanup_netif(input_netif)
@@ -3226,7 +3226,7 @@ Remove all ARP table entries of the specified netif.
 
 **C implementation:** [etharp.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-560)
 
-Source: [etharp.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-554) · [etharp.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-84) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923) · [etharp.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-89) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [etharp.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-554) · [etharp.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-84) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812) · [etharp.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-89) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3253,7 +3253,7 @@ ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , st
 
 **Result:** table index if found, -1 otherwise
 
-**Call shape [`etharp_find_addr`](../net.lm2#L21795):**
+**Call shape [`etharp_find_addr`](../net.lm2#L20852):**
 
 ```lm2
 net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
@@ -3268,7 +3268,7 @@ note: the addresses in the ARP table are in network order!
 
 **C implementation:** [etharp.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-584)
 
-Source: [etharp.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-572) · [etharp.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-78) · [LMX adapter: net.lm2:21782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21782)
+Source: [etharp.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-572) · [etharp.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-78) · [LMX adapter: net.lm2:20839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20839)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3295,7 +3295,7 @@ int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif
 
 **Result:** 1 on valid index, 0 otherwise
 
-**Call shape [`etharp_get_entry`](../net.lm2#L23734):**
+**Call shape [`etharp_get_entry`](../net.lm2#L22791):**
 
 ```lm2
 net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
@@ -3303,7 +3303,7 @@ net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 
 **C implementation:** [etharp.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-613)
 
-Source: [etharp.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-603) · [etharp.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-80) · [LMX adapter: net.lm2:23721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23721)
+Source: [etharp.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-603) · [etharp.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-80) · [LMX adapter: net.lm2:22778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22778)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3326,7 +3326,7 @@ void etharp_input ( struct pbuf * p , struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`etharp_input`](../net.lm2#L22635):**
+**Call shape [`etharp_input`](../net.lm2#L21692):**
 
 ```lm2
 net\lwip\etharp_input(input_p input_netif)
@@ -3344,7 +3344,7 @@ see: pbuf_free()
 
 **C implementation:** [etharp.c:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-642)
 
-Source: [etharp.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-629) · [etharp.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-101) · [LMX adapter: net.lm2:22627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22627)
+Source: [etharp.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-629) · [etharp.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-101) · [LMX adapter: net.lm2:21684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21684)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3371,7 +3371,7 @@ err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t 
 **Result:** - ERR_RTE No route to destination (no gateway to external networks),
 or the return type of either etharp_query() or ethernet_output().
 
-**Call shape [`etharp_output`](../net.lm2#L22032):**
+**Call shape [`etharp_output`](../net.lm2#L21089):**
 
 ```lm2
 net\lwip\etharp_output(input_netif input_q input_ipaddr)
@@ -3391,7 +3391,7 @@ the gateway is used.
 
 **C implementation:** [etharp.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-792)
 
-Source: [etharp.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-773) · [etharp.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-81) · [LMX adapter: net.lm2:22020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22020)
+Source: [etharp.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-773) · [etharp.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-81) · [LMX adapter: net.lm2:21077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21077)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3422,7 +3422,7 @@ to query for address or queue the packet.
 - ERR_RTE No route to destination (no gateway to external networks).
 - ERR_ARG Non-unicast address given, those will not appear in ARP cache.
 
-**Call shape [`etharp_query`](../net.lm2#L21815):**
+**Call shape [`etharp_query`](../net.lm2#L20872):**
 
 ```lm2
 net\lwip\etharp_query(input_netif input_ipaddr input_q)
@@ -3450,7 +3450,7 @@ note: q must only be ONE packet, not a packet queue!
 
 **C implementation:** [etharp.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-934)
 
-Source: [etharp.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-900) · [etharp.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-82) · [LMX adapter: net.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21800)
+Source: [etharp.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-900) · [etharp.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-82) · [LMX adapter: net.lm2:20857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20857)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3476,7 +3476,7 @@ err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
 ERR_MEM: entry wasn't found
 ERR_ARG: entry wasn't a static entry but a dynamic one
 
-**Call shape [`etharp_remove_static_entry`](../net.lm2#L24509):**
+**Call shape [`etharp_remove_static_entry`](../net.lm2#L23398):**
 
 ```lm2
 net\lwip\etharp_remove_static_entry(input_ipaddr)
@@ -3484,7 +3484,7 @@ net\lwip\etharp_remove_static_entry(input_ipaddr)
 
 **C implementation:** [etharp.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-530)
 
-Source: [etharp.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-521) · [etharp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-98) · [LMX adapter: net.lm2:24502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24502)
+Source: [etharp.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-521) · [etharp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-98) · [LMX adapter: net.lm2:23391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23391)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3511,7 +3511,7 @@ err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
 ERR_MEM if the ARP packet couldn't be allocated
 any other err_t on failure
 
-**Call shape [`etharp_request`](../net.lm2#L21692):**
+**Call shape [`etharp_request`](../net.lm2#L20749):**
 
 ```lm2
 net\lwip\etharp_request(input_netif input_ipaddr)
@@ -3519,7 +3519,7 @@ net\lwip\etharp_request(input_netif input_ipaddr)
 
 **C implementation:** [etharp.c:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1207)
 
-Source: [etharp.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1197) · [etharp.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-83) · [LMX adapter: net.lm2:21664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21664)
+Source: [etharp.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1197) · [etharp.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-83) · [LMX adapter: net.lm2:20721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20721)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3539,7 +3539,7 @@ void etharp_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`etharp_tmr`](../net.lm2#L24237):**
+**Call shape [`etharp_tmr`](../net.lm2#L23162):**
 
 ```lm2
 net\lwip\etharp_tmr()
@@ -3555,7 +3555,7 @@ in order to expire entries in the ARP table.
 
 **C implementation:** [etharp.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-198)
 
-Source: [etharp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-191) · [etharp.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-77) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [etharp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-191) · [etharp.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fetharp.h&lang=en#line-77) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3581,7 +3581,7 @@ err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t 
 
 **Result:** - ERR_OK or the return value of `nd6_get_next_hop_addr_or_queue`.
 
-**Call shape [`ethip6_output`](../net.lm2#L22048):**
+**Call shape [`ethip6_output`](../net.lm2#L21105):**
 
 ```lm2
 net\lwip\ethip6_output(input_netif input_q input_ip6addr)
@@ -3603,7 +3603,7 @@ anycast addresses
 
 **C implementation:** [ethip6.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=en#line-79)
 
-Source: [ethip6.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=en#line-59) · [ethip6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fethip6.h&lang=en#line-60) · [LMX adapter: net.lm2:22037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22037)
+Source: [ethip6.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=en#line-59) · [ethip6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fethip6.h&lang=en#line-60) · [LMX adapter: net.lm2:21094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21094)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3633,7 +3633,7 @@ int fcntl ( int s , int cmd , ... )
 
 **Call form `fcntl`:** variadic arguments require a finite typed specialization
 
-Source: [sockets.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-552) · [LMX description: control_extra_lwip.lmx:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-555) · [sockets.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-588) · [LMX description: control_extra_lwip.lmx:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-555) · [sockets.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-552) · [LMX description: control_extra_lwip.lmx:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-555)
+Source: [sockets.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-552) · [sockets.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-588) · [sockets.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-552)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3656,7 +3656,7 @@ void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_dest_unreach`](../net.lm2#L22199):**
+**Call shape [`icmp6_dest_unreach`](../net.lm2#L21256):**
 
 ```lm2
 net\lwip\icmp6_dest_unreach(input_p input_c)
@@ -3672,7 +3672,7 @@ received right now. Otherwise, address zones would be lost.
 
 **C implementation:** [icmp6.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-220)
 
-Source: [icmp6.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-209) · [icmp6.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-57) · [LMX adapter: net.lm2:22191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22191)
+Source: [icmp6.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-209) · [icmp6.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-57) · [LMX adapter: net.lm2:21248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21248)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3695,7 +3695,7 @@ void icmp6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_input`](../net.lm2#L22595):**
+**Call shape [`icmp6_input`](../net.lm2#L21652):**
 
 ```lm2
 net\lwip\icmp6_input(input_p input_inp)
@@ -3711,7 +3711,7 @@ to nd6_input, or mld6_input.
 
 **C implementation:** [icmp6.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-83)
 
-Source: [icmp6.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-73) · [icmp6.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-56) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588)
+Source: [icmp6.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-73) · [icmp6.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-56) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3734,7 +3734,7 @@ void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_packet_too_big`](../net.lm2#L22848):**
+**Call shape [`icmp6_packet_too_big`](../net.lm2#L21905):**
 
 ```lm2
 net\lwip\icmp6_packet_too_big(input_p input_mtu)
@@ -3750,7 +3750,7 @@ received right now. Otherwise, address zones would be lost.
 
 **C implementation:** [icmp6.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-236)
 
-Source: [icmp6.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-225) · [icmp6.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-58) · [LMX adapter: net.lm2:22840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22840)
+Source: [icmp6.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-225) · [icmp6.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-58) · [LMX adapter: net.lm2:21897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21897)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3774,7 +3774,7 @@ void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void *
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_param_problem`](../net.lm2#L22214):**
+**Call shape [`icmp6_param_problem`](../net.lm2#L21271):**
 
 ```lm2
 net\lwip\icmp6_param_problem(input_p input_c input_pointer)
@@ -3791,7 +3791,7 @@ offset would be wrong (calculated against ip6_current_header()).
 
 **C implementation:** [icmp6.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-292)
 
-Source: [icmp6.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-279) · [icmp6.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-62) · [LMX adapter: net.lm2:22204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22204)
+Source: [icmp6.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-279) · [icmp6.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-62) · [LMX adapter: net.lm2:21261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21261)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3814,7 +3814,7 @@ void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_time_exceeded`](../net.lm2#L22227):**
+**Call shape [`icmp6_time_exceeded`](../net.lm2#L21284):**
 
 ```lm2
 net\lwip\icmp6_time_exceeded(input_p input_c)
@@ -3830,7 +3830,7 @@ received right now. Otherwise, address zones would be lost.
 
 **C implementation:** [icmp6.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-252)
 
-Source: [icmp6.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-241) · [icmp6.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-59) · [LMX adapter: net.lm2:22219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22219)
+Source: [icmp6.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-241) · [icmp6.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-59) · [LMX adapter: net.lm2:21276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21276)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3855,7 +3855,7 @@ void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , c
 
 **Native result:** `void`.
 
-**Call shape [`icmp6_time_exceeded_with_addrs`](../net.lm2#L22243):**
+**Call shape [`icmp6_time_exceeded_with_addrs`](../net.lm2#L21300):**
 
 ```lm2
 net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
@@ -3872,7 +3872,7 @@ addresses are used primarily to retain their zone information.
 
 **C implementation:** [icmp6.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-273)
 
-Source: [icmp6.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-257) · [icmp6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-60) · [LMX adapter: net.lm2:22232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22232)
+Source: [icmp6.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-257) · [icmp6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp6.h&lang=en#line-60) · [LMX adapter: net.lm2:21289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21289)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3895,7 +3895,7 @@ void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 
 **Native result:** `void`.
 
-**Call shape [`icmp_dest_unreach`](../net.lm2#L22257):**
+**Call shape [`icmp_dest_unreach`](../net.lm2#L21314):**
 
 ```lm2
 net\lwip\icmp_dest_unreach(input_p input_t)
@@ -3903,7 +3903,7 @@ net\lwip\icmp_dest_unreach(input_p input_t)
 
 **C implementation:** [icmp.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-309)
 
-Source: [icmp.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-299) · [icmp.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-81) · [LMX adapter: net.lm2:22248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22248)
+Source: [icmp.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-299) · [icmp.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-81) · [LMX adapter: net.lm2:21305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21305)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3926,7 +3926,7 @@ void icmp_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Call shape [`icmp_input`](../net.lm2#L22602):**
+**Call shape [`icmp_input`](../net.lm2#L21659):**
 
 ```lm2
 net\lwip\icmp_input(input_p input_inp)
@@ -3942,7 +3942,7 @@ out the echo response.
 
 **C implementation:** [icmp.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-80)
 
-Source: [icmp.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-70) · [icmp.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-80) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588)
+Source: [icmp.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-70) · [icmp.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-80) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3965,7 +3965,7 @@ void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 
 **Native result:** `void`.
 
-**Call shape [`icmp_time_exceeded`](../net.lm2#L22270):**
+**Call shape [`icmp_time_exceeded`](../net.lm2#L21327):**
 
 ```lm2
 net\lwip\icmp_time_exceeded(input_p input_t)
@@ -3973,7 +3973,7 @@ net\lwip\icmp_time_exceeded(input_p input_t)
 
 **C implementation:** [icmp.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-324)
 
-Source: [icmp.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-316) · [icmp.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-82) · [LMX adapter: net.lm2:22262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22262)
+Source: [icmp.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-316) · [icmp.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ficmp.h&lang=en#line-82) · [LMX adapter: net.lm2:21319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21319)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -3993,7 +3993,7 @@ void igmp_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`igmp_init`](../net.lm2#L24243):**
+**Call shape [`igmp_init`](../net.lm2#L23168):**
 
 ```lm2
 net\lwip\igmp_init()
@@ -4008,7 +4008,7 @@ Initialize the IGMP module
 
 **C implementation:** [igmp.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-114)
 
-Source: [igmp.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-110) · [igmp.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-89) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [igmp.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-90) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [igmp.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-110) · [igmp.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-89) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [igmp.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-90) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4032,7 +4032,7 @@ void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest
 
 **Native result:** `void`.
 
-**Call shape [`igmp_input`](../net.lm2#L22663):**
+**Call shape [`igmp_input`](../net.lm2#L21720):**
 
 ```lm2
 net\lwip\igmp_input(input_p input_inp input_dest)
@@ -4040,7 +4040,7 @@ net\lwip\igmp_input(input_p input_inp input_dest)
 
 **C implementation:** [igmp.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-323)
 
-Source: [igmp.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-315) · [igmp.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-95) · [LMX adapter: net.lm2:22654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22654)
+Source: [igmp.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-315) · [igmp.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-95) · [LMX adapter: net.lm2:21711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21711)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4063,7 +4063,7 @@ err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr 
 
 **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-**Call shape [`igmp_joingroup`](../net.lm2#L24491):**
+**Call shape [`igmp_joingroup`](../net.lm2#L23380):**
 
 ```lm2
 net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
@@ -4071,7 +4071,7 @@ net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
 
 **C implementation:** [igmp.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-449)
 
-Source: [igmp.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-440) · [igmp.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-96) · [LMX adapter: net.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24484)
+Source: [igmp.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-440) · [igmp.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-96) · [LMX adapter: net.lm2:23373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23373)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4094,7 +4094,7 @@ err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-**Call shape [`igmp_joingroup_netif`](../net.lm2#L21643):**
+**Call shape [`igmp_joingroup_netif`](../net.lm2#L20700):**
 
 ```lm2
 net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
@@ -4102,7 +4102,7 @@ net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
 
 **C implementation:** [igmp.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-485)
 
-Source: [igmp.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-476) · [igmp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-97) · [LMX adapter: net.lm2:21635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21635)
+Source: [igmp.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-476) · [igmp.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-97) · [LMX adapter: net.lm2:20692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20692)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4125,7 +4125,7 @@ err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr
 
 **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-**Call shape [`igmp_leavegroup`](../net.lm2#L24498):**
+**Call shape [`igmp_leavegroup`](../net.lm2#L23387):**
 
 ```lm2
 net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
@@ -4133,7 +4133,7 @@ net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
 
 **C implementation:** [igmp.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-546)
 
-Source: [igmp.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-537) · [igmp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-98) · [LMX adapter: net.lm2:24484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24484)
+Source: [igmp.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-537) · [igmp.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-98) · [LMX adapter: net.lm2:23373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23373)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4156,7 +4156,7 @@ err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-**Call shape [`igmp_leavegroup_netif`](../net.lm2#L21650):**
+**Call shape [`igmp_leavegroup_netif`](../net.lm2#L20707):**
 
 ```lm2
 net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
@@ -4164,7 +4164,7 @@ net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 
 **C implementation:** [igmp.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-581)
 
-Source: [igmp.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-572) · [igmp.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-99) · [LMX adapter: net.lm2:21635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21635)
+Source: [igmp.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-572) · [igmp.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-99) · [LMX adapter: net.lm2:20692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20692)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4190,7 +4190,7 @@ struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t *
 **Result:** a struct igmp_group* if the group has been found,
 NULL if the group wasn't found.
 
-**Call shape [`igmp_lookfor_group`](../net.lm2#L21619):**
+**Call shape [`igmp_lookfor_group`](../net.lm2#L20676):**
 
 ```lm2
 net\lwip\igmp_lookfor_group(input_ifp input_addr)
@@ -4202,15 +4202,15 @@ net\lwip\igmp_lookfor_group(input_ifp input_addr)
 Save the address returned by `igmp_lookfor_group` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_igmp_group: address := net\lwip\igmp_lookfor_group(ifp addr)
-int: hasAddress := address != 0
+address :@net\lwip\struct_igmp_group net\lwip\igmp_lookfor_group(ifp addr)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [igmp.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-218)
 
-Source: [igmp.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-209) · [igmp.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-94) · [LMX adapter: net.lm2:21610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21610)
+Source: [igmp.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-209) · [igmp.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-94) · [LMX adapter: net.lm2:20667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20667)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4232,7 +4232,7 @@ void igmp_report_groups ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`igmp_report_groups`](../net.lm2#L24996):**
+**Call shape [`igmp_report_groups`](../net.lm2#L23885):**
 
 ```lm2
 net\lwip\igmp_report_groups(input_netif)
@@ -4240,7 +4240,7 @@ net\lwip\igmp_report_groups(input_netif)
 
 **C implementation:** [igmp.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-192)
 
-Source: [igmp.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-186) · [igmp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-93) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [igmp.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-186) · [igmp.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-93) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4264,7 +4264,7 @@ err_t igmp_start ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`igmp_start`](../net.lm2#L24896):**
+**Call shape [`igmp_start`](../net.lm2#L23785):**
 
 ```lm2
 net\lwip\igmp_start(input_netif)
@@ -4272,7 +4272,7 @@ net\lwip\igmp_start(input_netif)
 
 **C implementation:** [igmp.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-128)
 
-Source: [igmp.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-122) · [igmp.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-91) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [igmp.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-122) · [igmp.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-91) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4296,7 +4296,7 @@ err_t igmp_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`igmp_stop`](../net.lm2#L24902):**
+**Call shape [`igmp_stop`](../net.lm2#L23791):**
 
 ```lm2
 net\lwip\igmp_stop(input_netif)
@@ -4304,7 +4304,7 @@ net\lwip\igmp_stop(input_netif)
 
 **C implementation:** [igmp.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-160)
 
-Source: [igmp.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-154) · [igmp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-92) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [igmp.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-154) · [igmp.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-92) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4324,7 +4324,7 @@ void igmp_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`igmp_tmr`](../net.lm2#L24250):**
+**Call shape [`igmp_tmr`](../net.lm2#L23175):**
 
 ```lm2
 net\lwip\igmp_tmr()
@@ -4332,7 +4332,7 @@ net\lwip\igmp_tmr()
 
 **C implementation:** [igmp.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-641)
 
-Source: [igmp.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-636) · [igmp.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-100) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [igmp.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-636) · [igmp.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Figmp.h&lang=en#line-100) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4357,7 +4357,7 @@ u16_t inet_chksum ( const void * dataptr , u16_t len )
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`inet_chksum`](../net.lm2#L20086):**
+**Call shape [`inet_chksum`](../net.lm2#L19143):**
 
 ```lm2
 net\lwip\inet_chksum(input_dataptr input_len)
@@ -4373,7 +4373,7 @@ and ICMP.
 
 **C implementation:** [inet_chksum.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-555)
 
-Source: [inet_chksum.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-544) · [inet_chksum.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-74) · [LMX adapter: net.lm2:20077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20077)
+Source: [inet_chksum.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-544) · [inet_chksum.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-74) · [LMX adapter: net.lm2:19134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19134)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4397,7 +4397,7 @@ u16_t inet_chksum_pbuf ( struct pbuf * p )
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`inet_chksum_pbuf`](../net.lm2#L25139):**
+**Call shape [`inet_chksum_pbuf`](../net.lm2#L24028):**
 
 ```lm2
 net\lwip\inet_chksum_pbuf(input_p)
@@ -4405,7 +4405,7 @@ net\lwip\inet_chksum_pbuf(input_p)
 
 **C implementation:** [inet_chksum.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-568)
 
-Source: [inet_chksum.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-560) · [inet_chksum.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-75) · [LMX adapter: net.lm2:25132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25132)
+Source: [inet_chksum.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-560) · [inet_chksum.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-75) · [LMX adapter: net.lm2:24021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24021)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4433,7 +4433,7 @@ u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , cons
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`inet_chksum_pseudo`](../net.lm2#L22867):**
+**Call shape [`inet_chksum_pseudo`](../net.lm2#L21924):**
 
 ```lm2
 net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -4449,7 +4449,7 @@ IP addresses are expected to be in network byte order.
 
 **C implementation:** [inet_chksum.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-310)
 
-Source: [inet_chksum.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-297) · [inet_chksum.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-81) · [LMX adapter: net.lm2:22853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22853)
+Source: [inet_chksum.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-297) · [inet_chksum.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-81) · [LMX adapter: net.lm2:21910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21910)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4478,7 +4478,7 @@ u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_le
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`inet_chksum_pseudo_partial`](../net.lm2#L22926):**
+**Call shape [`inet_chksum_pseudo_partial`](../net.lm2#L21983):**
 
 ```lm2
 net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -4494,7 +4494,7 @@ IP addresses are expected to be in network byte order.
 
 **C implementation:** [inet_chksum.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-456)
 
-Source: [inet_chksum.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-443) · [inet_chksum.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-83) · [LMX adapter: net.lm2:22911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22911) · [inet_chksum.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-443)
+Source: [inet_chksum.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-443) · [inet_chksum.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-83) · [LMX adapter: net.lm2:21968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21968) · [inet_chksum.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-443)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4519,7 +4519,7 @@ u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 
 **Result:** returns non-zero if the address is a broadcast address
 
-**Call shape [`ip4_addr_isbroadcast_u32`](../net.lm2#L23818):**
+**Call shape [`ip4_addr_isbroadcast_u32`](../net.lm2#L22875):**
 
 ```lm2
 net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
@@ -4534,7 +4534,7 @@ deprecated: Renamed to ip4_addr_eq
 
 **C implementation:** [ip4_addr.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-58)
 
-Source: [ip4_addr.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-50) · [ip4_addr.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-150) · [LMX adapter: net.lm2:23809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23809) · [ip4_addr.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-160) · [LMX adapter: net.lm2:23809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23809)
+Source: [ip4_addr.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-50) · [ip4_addr.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-150) · [LMX adapter: net.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22866) · [ip4_addr.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-160) · [LMX adapter: net.lm2:22866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22866)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4558,7 +4558,7 @@ u8_t ip4_addr_netmask_valid ( u32_t netmask )
 
 **Result:** 1 if the netmask is valid, 0 if it is not
 
-**Call shape [`ip4_addr_netmask_valid`](../net.lm2#L26118):**
+**Call shape [`ip4_addr_netmask_valid`](../net.lm2#L24347):**
 
 ```lm2
 net\lwip\ip4_addr_netmask_valid(input_netmask)
@@ -4566,7 +4566,7 @@ net\lwip\ip4_addr_netmask_valid(input_netmask)
 
 **C implementation:** [ip4_addr.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-93)
 
-Source: [ip4_addr.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-87) · [ip4_addr.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-163) · [LMX adapter: net.lm2:26111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26111)
+Source: [ip4_addr.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-87) · [ip4_addr.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-163) · [LMX adapter: net.lm2:24340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24340)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4588,7 +4588,7 @@ void ip4_debug_print ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`ip4_debug_print`](../net.lm2#L25159):**
+**Call shape [`ip4_debug_print`](../net.lm2#L24048):**
 
 ```lm2
 net\lwip\ip4_debug_print(input_p)
@@ -4596,7 +4596,7 @@ net\lwip\ip4_debug_print(input_p)
 
 **C implementation:** [ip4.c:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1137)
 
-Source: [ip4.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1133) · [ip4.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-98) · [LMX adapter: net.lm2:25154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25154)
+Source: [ip4.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1133) · [ip4.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-98) · [LMX adapter: net.lm2:24043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24043)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4622,7 +4622,7 @@ err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * des
 
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
-**Call shape [`ip4_frag`](../net.lm2#L22678):**
+**Call shape [`ip4_frag`](../net.lm2#L21735):**
 
 ```lm2
 net\lwip\ip4_frag(input_p input_netif input_dest)
@@ -4638,7 +4638,7 @@ by pointing PBUF_REFs into p.
 
 **C implementation:** [ip4_frag.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-742)
 
-Source: [ip4_frag.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-729) · [ip4_frag.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-91) · [LMX adapter: net.lm2:22667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22667)
+Source: [ip4_frag.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-729) · [ip4_frag.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-91) · [LMX adapter: net.lm2:21724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21724)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4664,7 +4664,7 @@ err_t ip4_input ( struct pbuf * p , struct netif * inp )
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
-**Call shape [`ip4_input`](../net.lm2#L22555):**
+**Call shape [`ip4_input`](../net.lm2#L21612):**
 
 ```lm2
 net\lwip\ip4_input(input_p input_inp)
@@ -4679,7 +4679,7 @@ Finally, the packet is sent to the upper layer protocol input function.
 
 **C implementation:** [ip4.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-460)
 
-Source: [ip4.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-445) · [ip4.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-71) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+Source: [ip4.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-445) · [ip4.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-71) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4709,7 +4709,7 @@ err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t *
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape [`ip4_output`](../net.lm2#L22406):**
+**Call shape [`ip4_output`](../net.lm2#L21463):**
 
 ```lm2
 net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
@@ -4717,7 +4717,7 @@ net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto
 
 **C implementation:** [ip4.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1072)
 
-Source: [ip4.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1054) · [ip4.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-72) · [LMX adapter: net.lm2:22389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22389)
+Source: [ip4.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1054) · [ip4.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-72) · [LMX adapter: net.lm2:21446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21446)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4748,7 +4748,7 @@ err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape [`ip4_output_hinted`](../net.lm2#L22384):**
+**Call shape [`ip4_output_hinted`](../net.lm2#L21441):**
 
 ```lm2
 net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
@@ -4756,7 +4756,7 @@ net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos inpu
 
 **C implementation:** [ip4.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1109)
 
-Source: [ip4.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1090) · [ip4.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-79) · [LMX adapter: net.lm2:22365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22365)
+Source: [ip4.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1090) · [ip4.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-79) · [LMX adapter: net.lm2:21422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21422)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4788,7 +4788,7 @@ err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_
 ERR_BUF if p doesn't have enough space for IP/LINK headers
 returns errors returned by netif->output
 
-**Call shape [`ip4_output_if`](../net.lm2#L22310):**
+**Call shape [`ip4_output_if`](../net.lm2#L21367):**
 
 ```lm2
 net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -4804,7 +4804,7 @@ unique identifiers independent of destination"
 
 **C implementation:** [ip4.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-821)
 
-Source: [ip4.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-795) · [ip4.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-74) · [LMX adapter: net.lm2:22288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22288)
+Source: [ip4.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-795) · [ip4.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-74) · [LMX adapter: net.lm2:21345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21345)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4836,7 +4836,7 @@ err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Native result:** `err_t`.
 
-**Call shape [`ip4_output_if_opt`](../net.lm2#L22346):**
+**Call shape [`ip4_output_if_opt`](../net.lm2#L21403):**
 
 ```lm2
 net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -4852,7 +4852,7 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 
 **C implementation:** [ip4.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-836)
 
-Source: [ip4.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-829) · [ip4.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-83) · [LMX adapter: net.lm2:22327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22327) · [ip4.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-829)
+Source: [ip4.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-829) · [ip4.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-83) · [LMX adapter: net.lm2:21384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21384) · [ip4.c:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-829)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4884,7 +4884,7 @@ err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const i
 
 **Native result:** `err_t`.
 
-**Call shape [`ip4_output_if_opt_src`](../net.lm2#L22360):**
+**Call shape [`ip4_output_if_opt_src`](../net.lm2#L21417):**
 
 ```lm2
 net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
@@ -4892,7 +4892,7 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 
 **C implementation:** [ip4.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-874)
 
-Source: [ip4.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-869) · [ip4.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-86) · [LMX adapter: net.lm2:22327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22327) · [ip4.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-869)
+Source: [ip4.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-869) · [ip4.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-86) · [LMX adapter: net.lm2:21384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21384) · [ip4.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-869)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4922,7 +4922,7 @@ err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 
 **Native result:** `err_t`.
 
-**Call shape [`ip4_output_if_src`](../net.lm2#L22322):**
+**Call shape [`ip4_output_if_src`](../net.lm2#L21379):**
 
 ```lm2
 net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
@@ -4930,7 +4930,7 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 
 **C implementation:** [ip4.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-861)
 
-Source: [ip4.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-856) · [ip4.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-76) · [LMX adapter: net.lm2:22288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22288) · [ip4.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-856)
+Source: [ip4.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-856) · [ip4.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-76) · [LMX adapter: net.lm2:21345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21345) · [ip4.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-856)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4954,7 +4954,7 @@ struct pbuf * ip4_reass ( struct pbuf * p )
 
 **Result:** NULL if reassembly is incomplete, ? otherwise
 
-**Call shape [`ip4_reass`](../net.lm2#L25104):**
+**Call shape [`ip4_reass`](../net.lm2#L23993):**
 
 ```lm2
 net\lwip\ip4_reass(input_p)
@@ -4966,15 +4966,15 @@ net\lwip\ip4_reass(input_p)
 Save the address returned by `ip4_reass` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_pbuf: address := net\lwip\ip4_reass(p)
-int: hasAddress := address != 0
+address :@net\lwip\struct_pbuf net\lwip\ip4_reass(p)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [ip4_frag.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-505)
 
-Source: [ip4_frag.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-498) · [ip4_frag.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-72) · [LMX adapter: net.lm2:25097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25097)
+Source: [ip4_frag.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-498) · [ip4_frag.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-72) · [LMX adapter: net.lm2:23986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23986)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -4998,7 +4998,7 @@ struct netif * ip4_route ( const ip4_addr_t * dest )
 
 **Result:** the netif on which to send to reach dest
 
-**Call shape [`ip4_route`](../net.lm2#L24480):**
+**Call shape [`ip4_route`](../net.lm2#L23369):**
 
 ```lm2
 net\lwip\ip4_route(input_dest)
@@ -5010,15 +5010,15 @@ net\lwip\ip4_route(input_dest)
 Save the address returned by `ip4_route` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_netif: address := net\lwip\ip4_route(dest)
-int: hasAddress := address != 0
+address :@net\lwip\struct_netif net\lwip\ip4_route(dest)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [ip4.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-152)
 
-Source: [ip4.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-142) · [ip4.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-65) · [LMX adapter: net.lm2:24471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24471)
+Source: [ip4.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-142) · [ip4.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-65) · [LMX adapter: net.lm2:23360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23360)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5043,7 +5043,7 @@ struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest 
 
 **Native result:** `struct netif *`.
 
-**Call shape [`ip4_route_src`](../net.lm2#L24521):**
+**Call shape [`ip4_route_src`](../net.lm2#L23410):**
 
 ```lm2
 net\lwip\ip4_route_src(input_src input_dest)
@@ -5051,7 +5051,7 @@ net\lwip\ip4_route_src(input_src input_dest)
 
 **C implementation:** [ip4.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-129)
 
-Source: [ip4.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-124) · [ip4.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-67) · [LMX adapter: net.lm2:24513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24513)
+Source: [ip4.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-124) · [ip4.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-67) · [LMX adapter: net.lm2:23402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23402)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5071,7 +5071,7 @@ void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
 
 **Native result:** `void`.
 
-**Call shape [`ip4_set_default_multicast_netif`](../net.lm2#L24850):**
+**Call shape [`ip4_set_default_multicast_netif`](../net.lm2#L23739):**
 
 ```lm2
 net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
@@ -5079,7 +5079,7 @@ net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 
 **C implementation:** [ip4.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-117)
 
-Source: [ip4.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-92) · [LMX adapter: net.lm2:24846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24846)
+Source: [ip4.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4.h&lang=en#line-92) · [LMX adapter: net.lm2:23735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23735)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5104,7 +5104,7 @@ int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
-**Call shape [`ip4addr_aton`](../net.lm2#L19914):**
+**Call shape [`ip4addr_aton`](../net.lm2#L18971):**
 
 ```lm2
 net\lwip\ip4addr_aton(input_cp input_addr)
@@ -5112,7 +5112,7 @@ net\lwip\ip4addr_aton(input_cp input_addr)
 
 **C implementation:** [ip4_addr.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-145)
 
-Source: [ip4_addr.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-133) · [ip4_addr.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-214) · [LMX adapter: net.lm2:19903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19903)
+Source: [ip4_addr.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-133) · [ip4_addr.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-214) · [LMX adapter: net.lm2:18960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18960)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5129,7 +5129,7 @@ MoreSystemsLwipIpv4Text:
     return: int
     run:
         net\lwip\ip4_addr_t: address mask
-        [16]char: text
+        text :[16]char
         Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
         Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
         Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
@@ -5165,7 +5165,7 @@ char * ip4addr_ntoa ( const ip4_addr_t * addr )
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape [`ip4addr_ntoa`](../net.lm2#L24467):**
+**Call shape [`ip4addr_ntoa`](../net.lm2#L23356):**
 
 ```lm2
 net\lwip\ip4addr_ntoa(input_addr)
@@ -5177,8 +5177,8 @@ net\lwip\ip4addr_ntoa(input_addr)
 Save the address returned by `ip4addr_ntoa` and check it before accessing the data.
 
 ```lm2
-@char: address := net\lwip\ip4addr_ntoa(addr)
-int: hasAddress := address != 0
+address :@char net\lwip\ip4addr_ntoa(addr)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5193,7 +5193,7 @@ returns ptr to static buffer; not reentrant!
 
 **C implementation:** [ip4_addr.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-269)
 
-Source: [ip4_addr.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-260) · [ip4_addr.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-215) · [LMX adapter: net.lm2:24460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24460) · [ip4_addr.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-216) · [LMX adapter: net.lm2:24460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24460)
+Source: [ip4_addr.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-260) · [ip4_addr.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-215) · [LMX adapter: net.lm2:23349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23349) · [ip4_addr.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-216) · [LMX adapter: net.lm2:23349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23349)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5220,7 +5220,7 @@ char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape [`ip4addr_ntoa_r`](../net.lm2#L20651):**
+**Call shape [`ip4addr_ntoa_r`](../net.lm2#L19708):**
 
 ```lm2
 net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
@@ -5228,7 +5228,7 @@ net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 
 **C implementation:** [ip4_addr.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-285)
 
-Source: [ip4_addr.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-275) · [ip4_addr.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-217) · [LMX adapter: net.lm2:20640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20640)
+Source: [ip4_addr.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-275) · [ip4_addr.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-217) · [LMX adapter: net.lm2:19697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19697)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5256,7 +5256,7 @@ u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`ip6_chksum_pseudo`](../net.lm2#L22887):**
+**Call shape [`ip6_chksum_pseudo`](../net.lm2#L21944):**
 
 ```lm2
 net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -5264,7 +5264,7 @@ net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_d
 
 **C implementation:** [inet_chksum.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-343)
 
-Source: [inet_chksum.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-331) · [inet_chksum.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-88) · [LMX adapter: net.lm2:22872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22872)
+Source: [inet_chksum.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-331) · [inet_chksum.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-88) · [LMX adapter: net.lm2:21929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21929)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5293,7 +5293,7 @@ u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`ip6_chksum_pseudo_partial`](../net.lm2#L22947):**
+**Call shape [`ip6_chksum_pseudo_partial`](../net.lm2#L22004):**
 
 ```lm2
 net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -5301,7 +5301,7 @@ net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chk
 
 **C implementation:** [inet_chksum.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-491)
 
-Source: [inet_chksum.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-477) · [inet_chksum.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-90) · [LMX adapter: net.lm2:22931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22931)
+Source: [inet_chksum.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-477) · [inet_chksum.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-90) · [LMX adapter: net.lm2:21988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21988)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5323,7 +5323,7 @@ void ip6_debug_print ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`ip6_debug_print`](../net.lm2#L25165):**
+**Call shape [`ip6_debug_print`](../net.lm2#L24054):**
 
 ```lm2
 net\lwip\ip6_debug_print(input_p)
@@ -5331,7 +5331,7 @@ net\lwip\ip6_debug_print(input_p)
 
 **C implementation:** [ip6.c:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1454)
 
-Source: [ip6.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1450) · [ip6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-81) · [LMX adapter: net.lm2:25154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25154)
+Source: [ip6.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1450) · [ip6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-81) · [LMX adapter: net.lm2:24043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24043)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5357,7 +5357,7 @@ err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * des
 
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
-**Call shape [`ip6_frag`](../net.lm2#L22694):**
+**Call shape [`ip6_frag`](../net.lm2#L21751):**
 
 ```lm2
 net\lwip\ip6_frag(input_p input_netif input_dest)
@@ -5373,7 +5373,7 @@ by pointing PBUF_REFs into p
 
 **C implementation:** [ip6_frag.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-736)
 
-Source: [ip6_frag.c:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-723) · [ip6_frag.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-145) · [LMX adapter: net.lm2:22683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22683)
+Source: [ip6_frag.c:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-723) · [ip6_frag.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-145) · [LMX adapter: net.lm2:21740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21740)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5399,7 +5399,7 @@ err_t ip6_input ( struct pbuf * p , struct netif * inp )
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
-**Call shape [`ip6_input`](../net.lm2#L22566):**
+**Call shape [`ip6_input`](../net.lm2#L21623):**
 
 ```lm2
 net\lwip\ip6_input(input_p input_inp)
@@ -5414,7 +5414,7 @@ Finally, the packet is sent to the upper layer protocol input function.
 
 **C implementation:** [ip6.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-509)
 
-Source: [ip6.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-494) · [ip6.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-62) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+Source: [ip6.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-494) · [ip6.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-62) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5440,7 +5440,7 @@ err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 
 **Result:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
 
-**Call shape [`ip6_options_add_hbh_ra`](../net.lm2#L22982):**
+**Call shape [`ip6_options_add_hbh_ra`](../net.lm2#L22039):**
 
 ```lm2
 net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
@@ -5455,7 +5455,7 @@ Used by MLD when sending a Multicast listener report/done message.
 
 **C implementation:** [ip6.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1406)
 
-Source: [ip6.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1395) · [ip6.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-74) · [LMX adapter: net.lm2:22972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22972)
+Source: [ip6.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1395) · [ip6.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-74) · [LMX adapter: net.lm2:22029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22029)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5485,7 +5485,7 @@ err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t *
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape [`ip6_output`](../net.lm2#L22492):**
+**Call shape [`ip6_output`](../net.lm2#L21549):**
 
 ```lm2
 net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
@@ -5493,7 +5493,7 @@ net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 
 **C implementation:** [ip6.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1292)
 
-Source: [ip6.c:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1273) · [ip6.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-63) · [LMX adapter: net.lm2:22475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22475)
+Source: [ip6.c:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1273) · [ip6.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-63) · [LMX adapter: net.lm2:21532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21532)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5524,7 +5524,7 @@ err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
 
-**Call shape [`ip6_output_hinted`](../net.lm2#L22430):**
+**Call shape [`ip6_output_hinted`](../net.lm2#L21487):**
 
 ```lm2
 net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
@@ -5532,7 +5532,7 @@ net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_
 
 **C implementation:** [ip6.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1351)
 
-Source: [ip6.c:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1331) · [ip6.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-70) · [LMX adapter: net.lm2:22411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22411)
+Source: [ip6.c:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1331) · [ip6.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-70) · [LMX adapter: net.lm2:21468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21468)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5564,7 +5564,7 @@ err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_
 ERR_BUF if p doesn't have enough space for IPv6/LINK headers
 returns errors returned by netif->output_ip6
 
-**Call shape [`ip6_output_if`](../net.lm2#L22458):**
+**Call shape [`ip6_output_if`](../net.lm2#L21515):**
 
 ```lm2
 net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -5572,7 +5572,7 @@ net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_next
 
 **C implementation:** [ip6.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1150)
 
-Source: [ip6.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1123) · [ip6.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-65) · [LMX adapter: net.lm2:22435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22435)
+Source: [ip6.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1123) · [ip6.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-65) · [LMX adapter: net.lm2:21492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21492)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5602,7 +5602,7 @@ err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 
 **Native result:** `err_t`.
 
-**Call shape [`ip6_output_if_src`](../net.lm2#L22470):**
+**Call shape [`ip6_output_if_src`](../net.lm2#L21527):**
 
 ```lm2
 net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
@@ -5610,7 +5610,7 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 
 **C implementation:** [ip6.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1174)
 
-Source: [ip6.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1169) · [ip6.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-67) · [LMX adapter: net.lm2:22435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22435) · [ip6.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1169)
+Source: [ip6.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1169) · [ip6.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-67) · [LMX adapter: net.lm2:21492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21492) · [ip6.c:1169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1169)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5635,7 +5635,7 @@ struct pbuf * ip6_reass ( struct pbuf * p )
 **Result:** NULL if reassembly is incomplete, pbuf pointing to
 IPv6 Header if reassembly is complete
 
-**Call shape [`ip6_reass`](../net.lm2#L25111):**
+**Call shape [`ip6_reass`](../net.lm2#L24000):**
 
 ```lm2
 net\lwip\ip6_reass(input_p)
@@ -5643,7 +5643,7 @@ net\lwip\ip6_reass(input_p)
 
 **C implementation:** [ip6_frag.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-274)
 
-Source: [ip6_frag.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-266) · [ip6_frag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-126) · [LMX adapter: net.lm2:25097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25097)
+Source: [ip6_frag.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-266) · [ip6_frag.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-126) · [LMX adapter: net.lm2:23986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23986)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5661,7 +5661,7 @@ void ip6_reass_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ip6_reass_tmr`](../net.lm2#L24255):**
+**Call shape [`ip6_reass_tmr`](../net.lm2#L23180):**
 
 ```lm2
 net\lwip\ip6_reass_tmr()
@@ -5669,7 +5669,7 @@ net\lwip\ip6_reass_tmr()
 
 **C implementation:** [ip6_frag.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-113)
 
-Source: [ip6_frag.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-125) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [ip6_frag.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_frag.h&lang=en#line-125) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5694,7 +5694,7 @@ struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 
 **Result:** the netif on which to send to reach dest
 
-**Call shape [`ip6_route`](../net.lm2#L24571):**
+**Call shape [`ip6_route`](../net.lm2#L23460):**
 
 ```lm2
 net\lwip\ip6_route(input_src input_dest)
@@ -5709,7 +5709,7 @@ Note that each of the two given addresses may or may not be properly zoned.
 
 **C implementation:** [ip6.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-86)
 
-Source: [ip6.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-67) · [ip6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-60) · [LMX adapter: net.lm2:24560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24560)
+Source: [ip6.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-67) · [ip6.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-60) · [LMX adapter: net.lm2:23449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23449)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5733,7 +5733,7 @@ const ip_addr_t * ip6_select_source_address ( struct netif * netif , const ip6_a
 **Result:** the most suitable source address to use, or NULL if no suitable
 source address is found
 
-**Call shape [`ip6_select_source_address`](../net.lm2#L21841):**
+**Call shape [`ip6_select_source_address`](../net.lm2#L20898):**
 
 ```lm2
 net\lwip\ip6_select_source_address(input_netif input_dest)
@@ -5741,7 +5741,7 @@ net\lwip\ip6_select_source_address(input_netif input_dest)
 
 **C implementation:** [ip6.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-283)
 
-Source: [ip6.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-257) · [ip6.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-61) · [LMX adapter: net.lm2:21833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21833)
+Source: [ip6.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-257) · [ip6.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6.h&lang=en#line-61) · [LMX adapter: net.lm2:20890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20890)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5766,7 +5766,7 @@ int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
-**Call shape [`ip6addr_aton`](../net.lm2#L19929):**
+**Call shape [`ip6addr_aton`](../net.lm2#L18986):**
 
 ```lm2
 net\lwip\ip6addr_aton(input_cp input_addr)
@@ -5774,7 +5774,7 @@ net\lwip\ip6addr_aton(input_cp input_addr)
 
 **C implementation:** [ip6_addr.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-72)
 
-Source: [ip6_addr.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-62) · [ip6_addr.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-359) · [LMX adapter: net.lm2:19919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19919)
+Source: [ip6_addr.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-62) · [ip6_addr.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-359) · [LMX adapter: net.lm2:18976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18976)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5799,7 +5799,7 @@ char * ip6addr_ntoa ( const ip6_addr_t * addr )
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape [`ip6addr_ntoa`](../net.lm2#L24533):**
+**Call shape [`ip6addr_ntoa`](../net.lm2#L23422):**
 
 ```lm2
 net\lwip\ip6addr_ntoa(input_addr)
@@ -5811,8 +5811,8 @@ net\lwip\ip6addr_ntoa(input_addr)
 Save the address returned by `ip6addr_ntoa` and check it before accessing the data.
 
 ```lm2
-@char: address := net\lwip\ip6addr_ntoa(addr)
-int: hasAddress := address != 0
+address :@char net\lwip\ip6addr_ntoa(addr)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -5827,7 +5827,7 @@ returns ptr to static buffer; not reentrant!
 
 **C implementation:** [ip6_addr.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-218)
 
-Source: [ip6_addr.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-209) · [ip6_addr.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-360) · [LMX adapter: net.lm2:24526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24526) · [ip6_addr.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-361) · [LMX adapter: net.lm2:24526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24526)
+Source: [ip6_addr.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-209) · [ip6_addr.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-360) · [LMX adapter: net.lm2:23415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23415) · [ip6_addr.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-361) · [LMX adapter: net.lm2:23415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23415)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5854,7 +5854,7 @@ char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape [`ip6addr_ntoa_r`](../net.lm2#L20696):**
+**Call shape [`ip6addr_ntoa_r`](../net.lm2#L19753):**
 
 ```lm2
 net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
@@ -5862,7 +5862,7 @@ net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 
 **C implementation:** [ip6_addr.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-234)
 
-Source: [ip6_addr.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-224) · [ip6_addr.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-362) · [LMX adapter: net.lm2:20685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20685)
+Source: [ip6_addr.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-224) · [ip6_addr.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip6_addr.h&lang=en#line-362) · [LMX adapter: net.lm2:19742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19742)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5890,7 +5890,7 @@ u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const 
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`ip_chksum_pseudo`](../net.lm2#L22906):**
+**Call shape [`ip_chksum_pseudo`](../net.lm2#L21963):**
 
 ```lm2
 net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
@@ -5906,7 +5906,7 @@ IP addresses are expected to be in network byte order.
 
 **C implementation:** [inet_chksum.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-379)
 
-Source: [inet_chksum.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-366) · [inet_chksum.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-95) · [LMX adapter: net.lm2:22892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22892)
+Source: [inet_chksum.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-366) · [inet_chksum.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-95) · [LMX adapter: net.lm2:21949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21949)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5935,7 +5935,7 @@ u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len 
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
-**Call shape [`ip_chksum_pseudo_partial`](../net.lm2#L22967):**
+**Call shape [`ip_chksum_pseudo_partial`](../net.lm2#L22024):**
 
 ```lm2
 net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
@@ -5950,7 +5950,7 @@ Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a p
 
 **C implementation:** [inet_chksum.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-526)
 
-Source: [inet_chksum.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-514) · [inet_chksum.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-97) · [LMX adapter: net.lm2:22952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22952) · [inet_chksum.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-514)
+Source: [inet_chksum.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-514) · [inet_chksum.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-97) · [LMX adapter: net.lm2:22009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22009) · [inet_chksum.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5973,7 +5973,7 @@ err_t ip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape [`ip_input`](../net.lm2#L22572):**
+**Call shape [`ip_input`](../net.lm2#L21629):**
 
 ```lm2
 net\lwip\ip_input(input_p input_inp)
@@ -5981,7 +5981,7 @@ net\lwip\ip_input(input_p input_inp)
 
 **C implementation:** [ip.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-154)
 
-Source: [ip.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip.h&lang=en#line-286) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+Source: [ip.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip.h&lang=en#line-286) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -5999,13 +5999,13 @@ void ip_reass_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ip_reass_init`](../net.lm2#L24260):**
+**Call shape [`ip_reass_init`](../net.lm2#L23185):**
 
 ```lm2
 net\lwip\ip_reass_init()
 ```
 
-Source: [ip4_frag.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-70) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [ip4_frag.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-70) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6025,7 +6025,7 @@ void ip_reass_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`ip_reass_tmr`](../net.lm2#L24266):**
+**Call shape [`ip_reass_tmr`](../net.lm2#L23191):**
 
 ```lm2
 net\lwip\ip_reass_tmr()
@@ -6040,7 +6040,7 @@ Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
 
 **C implementation:** [ip4_frag.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-128)
 
-Source: [ip4_frag.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-121) · [ip4_frag.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-71) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [ip4_frag.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-121) · [ip4_frag.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-71) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6064,7 +6064,7 @@ u32_t ipaddr_addr ( const char * cp )
 
 **Result:** ip address in network order
 
-**Call shape [`ipaddr_addr`](../net.lm2#L19412):**
+**Call shape [`ipaddr_addr`](../net.lm2#L18697):**
 
 ```lm2
 net\lwip\ipaddr_addr(input_cp)
@@ -6080,7 +6080,7 @@ The value returned is in network order.
 
 **C implementation:** [ip4_addr.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-123)
 
-Source: [ip4_addr.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-115) · [ip4_addr.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-210) · [LMX adapter: net.lm2:19405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19405) · [ip4_addr.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-213) · [LMX adapter: net.lm2:19405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19405)
+Source: [ip4_addr.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-115) · [ip4_addr.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-210) · [LMX adapter: net.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18690) · [ip4_addr.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_addr.h&lang=en#line-213) · [LMX adapter: net.lm2:18690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18690)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6103,7 +6103,7 @@ int ipaddr_aton ( const char * cp , ip_addr_t * addr )
 
 **Result:** 1 on success, 0 on error
 
-**Call shape [`ipaddr_aton`](../net.lm2#L19942):**
+**Call shape [`ipaddr_aton`](../net.lm2#L18999):**
 
 ```lm2
 net\lwip\ipaddr_aton(input_cp input_addr)
@@ -6111,7 +6111,7 @@ net\lwip\ipaddr_aton(input_cp input_addr)
 
 **C implementation:** [ip.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-123)
 
-Source: [ip.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-113) · [ip_addr.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-265) · [LMX adapter: net.lm2:19934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19934)
+Source: [ip.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-113) · [ip_addr.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-265) · [LMX adapter: net.lm2:18991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18991)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6134,7 +6134,7 @@ char * ipaddr_ntoa ( const ip_addr_t * addr )
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
 
-**Call shape [`ipaddr_ntoa`](../net.lm2#L24602):**
+**Call shape [`ipaddr_ntoa`](../net.lm2#L23491):**
 
 ```lm2
 net\lwip\ipaddr_ntoa(input_addr)
@@ -6142,7 +6142,7 @@ net\lwip\ipaddr_ntoa(input_addr)
 
 **C implementation:** [ip.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-79)
 
-Source: [ip.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-70) · [ip_addr.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-263) · [LMX adapter: net.lm2:24596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24596)
+Source: [ip.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-70) · [ip_addr.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-263) · [LMX adapter: net.lm2:23485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23485)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6167,7 +6167,7 @@ char * ipaddr_ntoa_r ( const ip_addr_t * addr , char * buf , int buflen )
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
 
-**Call shape [`ipaddr_ntoa_r`](../net.lm2#L20725):**
+**Call shape [`ipaddr_ntoa_r`](../net.lm2#L19782):**
 
 ```lm2
 net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
@@ -6175,7 +6175,7 @@ net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 
 **C implementation:** [ip.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-101)
 
-Source: [ip.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-91) · [ip_addr.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-264) · [LMX adapter: net.lm2:20715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20715)
+Source: [ip.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-91) · [ip_addr.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip_addr.h&lang=en#line-264) · [LMX adapter: net.lm2:19772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19772)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6199,13 +6199,13 @@ int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_accept`](../net.lm2#L20400):**
+**Call shape [`lwip_accept`](../net.lm2#L19457):**
 
 ```lm2
 net\lwip\lwip_accept(input_s input_addr input_addrlen)
 ```
 
-Source: [sockets.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-595) · [LMX adapter: net.lm2:20391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20391)
+Source: [sockets.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-595) · [LMX adapter: net.lm2:19448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19448)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6229,13 +6229,13 @@ int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_bind`](../net.lm2#L20347):**
+**Call shape [`lwip_bind`](../net.lm2#L19404):**
 
 ```lm2
 net\lwip\lwip_bind(input_s input_name input_namelen)
 ```
 
-Source: [sockets.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-596) · [LMX adapter: net.lm2:20338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20338)
+Source: [sockets.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-596) · [LMX adapter: net.lm2:19395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6261,7 +6261,7 @@ u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 
 **Native result:** `u16_t`.
 
-**Call shape [`lwip_chksum_copy`](../net.lm2#L20525):**
+**Call shape [`lwip_chksum_copy`](../net.lm2#L19582):**
 
 ```lm2
 net\lwip\lwip_chksum_copy(input_dst input_src input_len)
@@ -6269,7 +6269,7 @@ net\lwip\lwip_chksum_copy(input_dst input_src input_len)
 
 **C implementation:** [inet_chksum.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-603)
 
-Source: [inet_chksum.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-598) · [inet_chksum.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-77) · [LMX adapter: net.lm2:20514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20514) · [inet_chksum.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-598)
+Source: [inet_chksum.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-598) · [inet_chksum.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finet_chksum.h&lang=en#line-77) · [LMX adapter: net.lm2:19571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19571) · [inet_chksum.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-598)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6291,13 +6291,13 @@ int lwip_close ( int s )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_close`](../net.lm2#L19669):**
+**Call shape [`lwip_close`](../net.lm2#L18798):**
 
 ```lm2
 net\lwip\lwip_close(input_s)
 ```
 
-Source: [sockets.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-602) · [LMX adapter: net.lm2:19664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19664)
+Source: [sockets.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-602) · [LMX adapter: net.lm2:18793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18793)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6321,13 +6321,13 @@ int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_connect`](../net.lm2#L20354):**
+**Call shape [`lwip_connect`](../net.lm2#L19411):**
 
 ```lm2
 net\lwip\lwip_connect(input_s input_name input_namelen)
 ```
 
-Source: [sockets.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-603) · [LMX adapter: net.lm2:20338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20338)
+Source: [sockets.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-603) · [LMX adapter: net.lm2:19395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6349,7 +6349,7 @@ void lwip_cyclic_timer ( void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_cyclic_timer`](../net.lm2#L24423):**
+**Call shape [`lwip_cyclic_timer`](../net.lm2#L23312):**
 
 ```lm2
 net\lwip\lwip_cyclic_timer(input_arg)
@@ -6357,7 +6357,7 @@ net\lwip\lwip_cyclic_timer(input_arg)
 
 **C implementation:** [timeouts.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-232)
 
-Source: [timeouts.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-223) · [timeouts.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-119) · [LMX adapter: net.lm2:24418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24418)
+Source: [timeouts.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-223) · [timeouts.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-119) · [LMX adapter: net.lm2:23307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23307)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6381,13 +6381,13 @@ int lwip_fcntl ( int s , int cmd , int val )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_fcntl`](../net.lm2#L19690):**
+**Call shape [`lwip_fcntl`](../net.lm2#L18819):**
 
 ```lm2
 net\lwip\lwip_fcntl(input_s input_cmd input_val)
 ```
 
-Source: [sockets.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-626) · [LMX adapter: net.lm2:19683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19683)
+Source: [sockets.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-626) · [LMX adapter: net.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6407,13 +6407,13 @@ void lwip_freeaddrinfo ( struct addrinfo * ai )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_freeaddrinfo`](../net.lm2#L24664):**
+**Call shape [`lwip_freeaddrinfo`](../net.lm2#L23553):**
 
 ```lm2
 net\lwip\lwip_freeaddrinfo(input_ai)
 ```
 
-Source: [netdb.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-125) · [LMX adapter: net.lm2:24660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24660)
+Source: [netdb.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-125) · [LMX adapter: net.lm2:23549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23549)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6435,13 +6435,13 @@ u32_t lwip_fuzz_rand ( void )
 
 **Native result:** `u32_t`.
 
-**Call shape [`lwip_fuzz_rand`](../net.lm2#L24162):**
+**Call shape [`lwip_fuzz_rand`](../net.lm2#L23087):**
 
 ```lm2
 net\lwip\lwip_fuzz_rand()
 ```
 
-Source: [arch.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-385) · [LMX adapter: net.lm2:24156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24156) · [arch.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-390) · [LMX adapter: net.lm2:24156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24156)
+Source: [arch.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-385) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081) · [arch.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-390) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6466,13 +6466,13 @@ int lwip_getaddrinfo ( const char * nodename , const char * servname , const str
 
 **Native result:** `int`.
 
-**Call shape [`lwip_getaddrinfo`](../net.lm2#L19821):**
+**Call shape [`lwip_getaddrinfo`](../net.lm2#L18878):**
 
 ```lm2
 net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 ```
 
-Source: [netdb.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-126) · [LMX adapter: net.lm2:19810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19810)
+Source: [netdb.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-126) · [LMX adapter: net.lm2:18867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18867)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6494,13 +6494,13 @@ struct hostent * lwip_gethostbyname ( const char * name )
 
 **Native result:** `struct hostent *`.
 
-**Call shape [`lwip_gethostbyname`](../net.lm2#L19430):**
+**Call shape [`lwip_gethostbyname`](../net.lm2#L18715):**
 
 ```lm2
 net\lwip\lwip_gethostbyname(input_name)
 ```
 
-Source: [netdb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-122) · [LMX adapter: net.lm2:19425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19425)
+Source: [netdb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-122) · [LMX adapter: net.lm2:18710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18710)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6527,13 +6527,13 @@ int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf
 
 **Native result:** `int`.
 
-**Call shape [`lwip_gethostbyname_r`](../net.lm2#L20044):**
+**Call shape [`lwip_gethostbyname_r`](../net.lm2#L19101):**
 
 ```lm2
 net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
 ```
 
-Source: [netdb.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-123) · [LMX adapter: net.lm2:20029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20029)
+Source: [netdb.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-123) · [LMX adapter: net.lm2:19086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19086)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6557,13 +6557,13 @@ int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_getpeername`](../net.lm2#L20413):**
+**Call shape [`lwip_getpeername`](../net.lm2#L19470):**
 
 ```lm2
 net\lwip\lwip_getpeername(input_s input_name input_namelen)
 ```
 
-Source: [sockets.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-598) · [LMX adapter: net.lm2:20404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20404)
+Source: [sockets.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-598) · [LMX adapter: net.lm2:19461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6587,13 +6587,13 @@ int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_getsockname`](../net.lm2#L20420):**
+**Call shape [`lwip_getsockname`](../net.lm2#L19477):**
 
 ```lm2
 net\lwip\lwip_getsockname(input_s input_name input_namelen)
 ```
 
-Source: [sockets.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-599) · [LMX adapter: net.lm2:20404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20404)
+Source: [sockets.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-599) · [LMX adapter: net.lm2:19461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6619,13 +6619,13 @@ int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_
 
 **Native result:** `int`.
 
-**Call shape [`lwip_getsockopt`](../net.lm2#L20227):**
+**Call shape [`lwip_getsockopt`](../net.lm2#L19284):**
 
 ```lm2
 net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
-Source: [sockets.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-600) · [LMX adapter: net.lm2:20216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20216)
+Source: [sockets.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-600) · [LMX adapter: net.lm2:19273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19273)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6649,7 +6649,7 @@ u32_t lwip_htonl ( u32_t x )
 
 **Result:** n in network byte order
 
-**Call shape [`lwip_htonl`](../net.lm2#L26129):**
+**Call shape [`lwip_htonl`](../net.lm2#L24358):**
 
 ```lm2
 net\lwip\lwip_htonl(input_x)
@@ -6662,7 +6662,7 @@ Collect the inputs of `lwip_htonl` in one method description.
 
 ```lm2
 ReadLwipHtonl:
-    net\lwip\u32_t: x
+    x :net\lwip\u32_t
     return: net\lwip\u32_t
     run:
         return: net\lwip\lwip_htonl(x)
@@ -6672,7 +6672,7 @@ Calling `run` yields a `u32_t` value that another method of the same input type 
 
 **C implementation:** [def.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-90)
 
-Source: [def.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-83) · [def.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-101) · [LMX adapter: net.lm2:26122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26122)
+Source: [def.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-83) · [def.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-101) · [LMX adapter: net.lm2:24351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24351)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6696,7 +6696,7 @@ u16_t lwip_htons ( u16_t x )
 
 **Result:** n in network byte order
 
-**Call shape [`lwip_htons`](../net.lm2#L26085):**
+**Call shape [`lwip_htons`](../net.lm2#L24326):**
 
 ```lm2
 net\lwip\lwip_htons(input_x)
@@ -6704,7 +6704,7 @@ net\lwip\lwip_htons(input_x)
 
 **C implementation:** [def.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-76)
 
-Source: [def.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-69) · [def.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-96) · [LMX adapter: net.lm2:26078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26078)
+Source: [def.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-69) · [def.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-96) · [LMX adapter: net.lm2:24319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24319)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6727,13 +6727,13 @@ char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
 
 **Native result:** `char *`.
 
-**Call shape [`lwip_if_indextoname`](../net.lm2#L23959):**
+**Call shape [`lwip_if_indextoname`](../net.lm2#L23016):**
 
 ```lm2
 net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
 ```
 
-Source: [if_api.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-56) · [LMX adapter: net.lm2:23952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23952)
+Source: [if_api.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-56) · [LMX adapter: net.lm2:23009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23009)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6755,13 +6755,13 @@ unsigned int lwip_if_nametoindex ( const char * ifname )
 
 **Native result:** `unsigned int`.
 
-**Call shape [`lwip_if_nametoindex`](../net.lm2#L19421):**
+**Call shape [`lwip_if_nametoindex`](../net.lm2#L18706):**
 
 ```lm2
 net\lwip\lwip_if_nametoindex(input_ifname)
 ```
 
-Source: [if_api.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-57) · [LMX adapter: net.lm2:19416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19416)
+Source: [if_api.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-57) · [LMX adapter: net.lm2:18701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18701)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6786,13 +6786,13 @@ const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t
 
 **Native result:** `const char *`.
 
-**Call shape [`lwip_inet_ntop`](../net.lm2#L20143):**
+**Call shape [`lwip_inet_ntop`](../net.lm2#L19200):**
 
 ```lm2
 net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 ```
 
-Source: [sockets.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-627) · [LMX adapter: net.lm2:20132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20132)
+Source: [sockets.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-627) · [LMX adapter: net.lm2:19189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19189)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6816,13 +6816,13 @@ int lwip_inet_pton ( int af , const char * src , void * dst )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_inet_pton`](../net.lm2#L20127):**
+**Call shape [`lwip_inet_pton`](../net.lm2#L19184):**
 
 ```lm2
 net\lwip\lwip_inet_pton(input_af input_src input_dst)
 ```
 
-Source: [sockets.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-628) · [LMX adapter: net.lm2:20118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20118)
+Source: [sockets.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-628) · [LMX adapter: net.lm2:19175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19175)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6842,7 +6842,7 @@ void lwip_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_init`](../net.lm2#L24272):**
+**Call shape [`lwip_init`](../net.lm2#L23197):**
 
 ```lm2
 net\lwip\lwip_init()
@@ -6850,7 +6850,7 @@ net\lwip\lwip_init()
 
 **C implementation:** [init.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finit.c&lang=en#line-342)
 
-Source: [init.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finit.h&lang=en#line-93) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [init.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finit.h&lang=en#line-94) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [init.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finit.h&lang=en#line-93) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [init.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Finit.h&lang=en#line-94) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6874,13 +6874,13 @@ int lwip_ioctl ( int s , long cmd , void * argp )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_ioctl`](../net.lm2#L20241):**
+**Call shape [`lwip_ioctl`](../net.lm2#L19298):**
 
 ```lm2
 net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 ```
 
-Source: [sockets.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-625) · [LMX adapter: net.lm2:20232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20232)
+Source: [sockets.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-625) · [LMX adapter: net.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19289)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6904,7 +6904,7 @@ void lwip_itoa ( char * result , size_t bufsize , int number )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_itoa`](../net.lm2#L20623):**
+**Call shape [`lwip_itoa`](../net.lm2#L19680):**
 
 ```lm2
 net\lwip\lwip_itoa(input_result input_bufsize input_number)
@@ -6912,7 +6912,7 @@ net\lwip\lwip_itoa(input_result input_bufsize input_number)
 
 **C implementation:** [def.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-222)
 
-Source: [def.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-132) · [LMX adapter: net.lm2:20614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20614) · [def.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-133) · [LMX adapter: net.lm2:20614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20614) · [def.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-132) · [LMX adapter: net.lm2:20614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20614)
+Source: [def.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-132) · [LMX adapter: net.lm2:19671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19671) · [def.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-133) · [LMX adapter: net.lm2:19671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19671) · [def.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-132) · [LMX adapter: net.lm2:19671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19671)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6935,13 +6935,13 @@ int lwip_listen ( int s , int backlog )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_listen`](../net.lm2#L19679):**
+**Call shape [`lwip_listen`](../net.lm2#L18808):**
 
 ```lm2
 net\lwip\lwip_listen(input_s input_backlog)
 ```
 
-Source: [sockets.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-604) · [LMX adapter: net.lm2:19673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19673)
+Source: [sockets.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-604) · [LMX adapter: net.lm2:18802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18802)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6967,7 +6967,7 @@ int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_memcmp_consttime`](../net.lm2#L20072):**
+**Call shape [`lwip_memcmp_consttime`](../net.lm2#L19129):**
 
 ```lm2
 net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
@@ -6975,7 +6975,7 @@ net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 
 **C implementation:** [def.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-274)
 
-Source: [def.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-152) · [LMX adapter: net.lm2:20061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20061) · [def.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-159) · [LMX adapter: net.lm2:20061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20061) · [def.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-152) · [LMX adapter: net.lm2:20061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20061)
+Source: [def.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-152) · [LMX adapter: net.lm2:19118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19118) · [def.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-159) · [LMX adapter: net.lm2:19118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19118) · [def.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-152) · [LMX adapter: net.lm2:19118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19118)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -6999,13 +6999,13 @@ int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_poll`](../net.lm2#L22996):**
+**Call shape [`lwip_poll`](../net.lm2#L22053):**
 
 ```lm2
 net\lwip\lwip_poll(input_fds input_nfds input_timeout)
 ```
 
-Source: [sockets.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-623) · [LMX adapter: net.lm2:22987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22987)
+Source: [sockets.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-623) · [LMX adapter: net.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22044)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7029,13 +7029,13 @@ ssize_t lwip_read ( int s , void * mem , size_t len )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_read`](../net.lm2#L20256):**
+**Call shape [`lwip_read`](../net.lm2#L19313):**
 
 ```lm2
 net\lwip\lwip_read(input_s input_mem input_len)
 ```
 
-Source: [sockets.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-606) · [LMX adapter: net.lm2:20246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20246)
+Source: [sockets.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-606) · [LMX adapter: net.lm2:19303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19303)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7059,13 +7059,13 @@ ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_readv`](../net.lm2#L20310):**
+**Call shape [`lwip_readv`](../net.lm2#L19367):**
 
 ```lm2
 net\lwip\lwip_readv(input_s input_iov input_iovcnt)
 ```
 
-Source: [sockets.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-607) · [LMX adapter: net.lm2:20301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20301)
+Source: [sockets.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-607) · [LMX adapter: net.lm2:19358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7090,13 +7090,13 @@ ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_recv`](../net.lm2#L20274):**
+**Call shape [`lwip_recv`](../net.lm2#L19331):**
 
 ```lm2
 net\lwip\lwip_recv(input_s input_mem input_len input_flags)
 ```
 
-Source: [sockets.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-605) · [LMX adapter: net.lm2:20261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20261)
+Source: [sockets.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-605) · [LMX adapter: net.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19318)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7123,13 +7123,13 @@ ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct soc
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_recvfrom`](../net.lm2#L20296):**
+**Call shape [`lwip_recvfrom`](../net.lm2#L19353):**
 
 ```lm2
 net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
 ```
 
-Source: [sockets.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-608) · [LMX adapter: net.lm2:20279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20279)
+Source: [sockets.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-608) · [LMX adapter: net.lm2:19336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19336)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7153,13 +7153,13 @@ ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_recvmsg`](../net.lm2#L20386):**
+**Call shape [`lwip_recvmsg`](../net.lm2#L19443):**
 
 ```lm2
 net\lwip\lwip_recvmsg(input_s input_message input_flags)
 ```
 
-Source: [sockets.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-610) · [LMX adapter: net.lm2:20375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20375)
+Source: [sockets.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-610) · [LMX adapter: net.lm2:19432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19432)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7185,13 +7185,13 @@ int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * 
 
 **Native result:** `int`.
 
-**Call shape [`lwip_select`](../net.lm2#L20370):**
+**Call shape [`lwip_select`](../net.lm2#L19427):**
 
 ```lm2
 net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
 ```
 
-Source: [sockets.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-619) · [LMX adapter: net.lm2:20359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20359)
+Source: [sockets.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-619) · [LMX adapter: net.lm2:19416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19416)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7216,13 +7216,13 @@ ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_send`](../net.lm2#L20174):**
+**Call shape [`lwip_send`](../net.lm2#L19231):**
 
 ```lm2
 net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
 ```
 
-Source: [sockets.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-611) · [LMX adapter: net.lm2:20162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20162)
+Source: [sockets.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-611) · [LMX adapter: net.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19219)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7246,13 +7246,13 @@ ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_sendmsg`](../net.lm2#L20333):**
+**Call shape [`lwip_sendmsg`](../net.lm2#L19390):**
 
 ```lm2
 net\lwip\lwip_sendmsg(input_s input_message input_flags)
 ```
 
-Source: [sockets.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-612) · [LMX adapter: net.lm2:20322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20322)
+Source: [sockets.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-612) · [LMX adapter: net.lm2:19379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19379)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7279,13 +7279,13 @@ ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , c
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_sendto`](../net.lm2#L20195):**
+**Call shape [`lwip_sendto`](../net.lm2#L19252):**
 
 ```lm2
 net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
 ```
 
-Source: [sockets.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-613) · [LMX adapter: net.lm2:20179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20179)
+Source: [sockets.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-613) · [LMX adapter: net.lm2:19236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19236)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7311,13 +7311,13 @@ int lwip_setsockopt ( int s , int level , int optname , const void * optval , so
 
 **Native result:** `int`.
 
-**Call shape [`lwip_setsockopt`](../net.lm2#L20211):**
+**Call shape [`lwip_setsockopt`](../net.lm2#L19268):**
 
 ```lm2
 net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
-Source: [sockets.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-601) · [LMX adapter: net.lm2:20200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20200)
+Source: [sockets.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-601) · [LMX adapter: net.lm2:19257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19257)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7340,13 +7340,13 @@ int lwip_shutdown ( int s , int how )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_shutdown`](../net.lm2#L19700):**
+**Call shape [`lwip_shutdown`](../net.lm2#L18829):**
 
 ```lm2
 net\lwip\lwip_shutdown(input_s input_how)
 ```
 
-Source: [sockets.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-597) · [LMX adapter: net.lm2:19694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19694)
+Source: [sockets.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-597) · [LMX adapter: net.lm2:18823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18823)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7370,13 +7370,13 @@ int lwip_socket ( int domain , int type , int protocol )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_socket`](../net.lm2#L19660):**
+**Call shape [`lwip_socket`](../net.lm2#L18789):**
 
 ```lm2
 net\lwip\lwip_socket(input_domain input_type input_protocol)
 ```
 
-Source: [sockets.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-615) · [LMX adapter: net.lm2:19653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19653)
+Source: [sockets.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-615) · [LMX adapter: net.lm2:18782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18782)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7396,13 +7396,13 @@ void lwip_socket_thread_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_socket_thread_cleanup`](../net.lm2#L24278):**
+**Call shape [`lwip_socket_thread_cleanup`](../net.lm2#L23203):**
 
 ```lm2
 net\lwip\lwip_socket_thread_cleanup()
 ```
 
-Source: [sockets.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-549) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [sockets.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-549) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7422,13 +7422,13 @@ void lwip_socket_thread_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`lwip_socket_thread_init`](../net.lm2#L24284):**
+**Call shape [`lwip_socket_thread_init`](../net.lm2#L23209):**
 
 ```lm2
 net\lwip\lwip_socket_thread_init()
 ```
 
-Source: [sockets.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-548) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [sockets.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-548) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Network socket](https://en.wikipedia.org/wiki/Network_socket) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7450,13 +7450,13 @@ extern const char * lwip_strerr ( err_t err )
 
 **Native result:** `const char *`.
 
-**Call shape [`lwip_strerr`](../net.lm2#L19627):**
+**Call shape [`lwip_strerr`](../net.lm2#L18768):**
 
 ```lm2
 net\lwip\lwip_strerr(input_err)
 ```
 
-Source: [err.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-104) · [LMX adapter: net.lm2:19622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19622)
+Source: [err.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-104) · [LMX adapter: net.lm2:18763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18763)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7481,7 +7481,7 @@ int lwip_stricmp ( const char * str1 , const char * str2 )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_stricmp`](../net.lm2#L19462):**
+**Call shape [`lwip_stricmp`](../net.lm2#L18747):**
 
 ```lm2
 net\lwip\lwip_stricmp(input_str1 input_str2)
@@ -7500,7 +7500,7 @@ Both names identify the same host.
 
 **C implementation:** [def.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-151)
 
-Source: [def.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-140) · [LMX adapter: net.lm2:19455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19455) · [def.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-141) · [LMX adapter: net.lm2:19455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19455) · [def.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-140) · [LMX adapter: net.lm2:19455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19455)
+Source: [def.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-140) · [LMX adapter: net.lm2:18740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18740) · [def.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-141) · [LMX adapter: net.lm2:18740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18740) · [def.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-140) · [LMX adapter: net.lm2:18740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18740)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7526,7 +7526,7 @@ int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 
 **Native result:** `int`.
 
-**Call shape [`lwip_strnicmp`](../net.lm2#L19856):**
+**Call shape [`lwip_strnicmp`](../net.lm2#L18913):**
 
 ```lm2
 net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
@@ -7534,7 +7534,7 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 
 **C implementation:** [def.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-186)
 
-Source: [def.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-136) · [LMX adapter: net.lm2:19847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19847) · [def.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-137) · [LMX adapter: net.lm2:19847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19847) · [def.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-136) · [LMX adapter: net.lm2:19847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19847)
+Source: [def.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-136) · [LMX adapter: net.lm2:18904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18904) · [def.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-137) · [LMX adapter: net.lm2:18904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18904) · [def.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-136) · [LMX adapter: net.lm2:18904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18904)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7560,7 +7560,7 @@ char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lwip_strnistr`](../net.lm2#L19835):**
+**Call shape [`lwip_strnistr`](../net.lm2#L18892):**
 
 ```lm2
 net\lwip\lwip_strnistr(input_buffer input_token input_n)
@@ -7568,7 +7568,7 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 
 **C implementation:** [def.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-128)
 
-Source: [def.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-148) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826) · [def.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-149) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826) · [def.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-148) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826)
+Source: [def.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-148) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883) · [def.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-149) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883) · [def.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-148) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7594,7 +7594,7 @@ char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 
 **Native result:** `char *`.
 
-**Call shape [`lwip_strnstr`](../net.lm2#L19843):**
+**Call shape [`lwip_strnstr`](../net.lm2#L18900):**
 
 ```lm2
 net\lwip\lwip_strnstr(input_buffer input_token input_n)
@@ -7602,7 +7602,7 @@ net\lwip\lwip_strnstr(input_buffer input_token input_n)
 
 **C implementation:** [def.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-105)
 
-Source: [def.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-144) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826) · [def.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-145) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826) · [def.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-144) · [LMX adapter: net.lm2:19826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19826)
+Source: [def.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-144) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883) · [def.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-145) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883) · [def.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdef.h&lang=en#line-144) · [LMX adapter: net.lm2:18883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18883)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7629,13 +7629,13 @@ err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , str
 
 **Native result:** `err_t`.
 
-**Call shape [`lwip_tcp_event`](../net.lm2#L20557):**
+**Call shape [`lwip_tcp_event`](../net.lm2#L19614):**
 
 ```lm2
 net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
 ```
 
-Source: [tcp.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-402) · [LMX adapter: net.lm2:20542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20542)
+Source: [tcp.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-402) · [LMX adapter: net.lm2:19599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7659,13 +7659,13 @@ ssize_t lwip_write ( int s , const void * dataptr , size_t size )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_write`](../net.lm2#L20157):**
+**Call shape [`lwip_write`](../net.lm2#L19214):**
 
 ```lm2
 net\lwip\lwip_write(input_s input_dataptr input_size)
 ```
 
-Source: [sockets.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-616) · [LMX adapter: net.lm2:20148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20148)
+Source: [sockets.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-616) · [LMX adapter: net.lm2:19205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19205)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7689,13 +7689,13 @@ ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
 
 **Native result:** `ssize_t`.
 
-**Call shape [`lwip_writev`](../net.lm2#L20317):**
+**Call shape [`lwip_writev`](../net.lm2#L19374):**
 
 ```lm2
 net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 ```
 
-Source: [sockets.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-617) · [LMX adapter: net.lm2:20301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20301)
+Source: [sockets.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-617) · [LMX adapter: net.lm2:19358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7720,7 +7720,7 @@ void * mem_calloc ( mem_size_t count , mem_size_t size )
 
 **Result:** pointer to allocated memory / NULL pointer if there is an error
 
-**Call shape [`mem_calloc`](../net.lm2#L19774):**
+**Call shape [`mem_calloc`](../net.lm2#L18843):**
 
 ```lm2
 net\lwip\mem_calloc(input_count input_size)
@@ -7732,8 +7732,8 @@ net\lwip\mem_calloc(input_count input_size)
 Save the address returned by `mem_calloc` and check it before accessing the data.
 
 ```lm2
-@: address := net\lwip\mem_calloc(count size)
-int: hasAddress := address != 0
+address :@ net\lwip\mem_calloc(count size)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -7747,7 +7747,7 @@ The allocated memory is filled with bytes of value zero.
 
 **C implementation — source variants:** [mem.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-969) · [mem.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-986)
 
-Source: [mem.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-975) · [mem.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-75) · [LMX adapter: net.lm2:19765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19765)
+Source: [mem.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-975) · [mem.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-75) · [LMX adapter: net.lm2:18834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18834)
 
 **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7767,7 +7767,7 @@ void mem_free ( void * mem )
 
 **Native result:** `void`.
 
-**Call shape [`mem_free`](../net.lm2#L24440):**
+**Call shape [`mem_free`](../net.lm2#L23329):**
 
 ```lm2
 net\lwip\mem_free(input_mem)
@@ -7775,7 +7775,7 @@ net\lwip\mem_free(input_mem)
 
 **C implementation — source variants:** [mem.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-215) · [mem.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-295) · [mem.c:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-604)
 
-Source: [mem.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-76) · [LMX adapter: net.lm2:24436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24436) · [mem.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-212)
+Source: [mem.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-76) · [LMX adapter: net.lm2:23325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23325) · [mem.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-212)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7797,13 +7797,13 @@ err_t mem_free_callback ( void * m )
 
 **Native result:** `err_t`.
 
-**Call shape [`mem_free_callback`](../net.lm2#L24432):**
+**Call shape [`mem_free_callback`](../net.lm2#L23321):**
 
 ```lm2
 net\lwip\mem_free_callback(input_m)
 ```
 
-Source: [tcpip.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-97) · [LMX adapter: net.lm2:24427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24427)
+Source: [tcpip.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-97) · [LMX adapter: net.lm2:23316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23316)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7821,7 +7821,7 @@ void mem_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`mem_init`](../net.lm2#L24289):**
+**Call shape [`mem_init`](../net.lm2#L23214):**
 
 ```lm2
 net\lwip\mem_init()
@@ -7829,7 +7829,7 @@ net\lwip\mem_init()
 
 **C implementation — source variants:** [mem.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-161) · [mem.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-503)
 
-Source: [mem.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-72) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [mem.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-72) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7851,7 +7851,7 @@ void * mem_malloc ( mem_size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`mem_malloc`](../net.lm2#L19783):**
+**Call shape [`mem_malloc`](../net.lm2#L18852):**
 
 ```lm2
 net\lwip\mem_malloc(input_size)
@@ -7859,7 +7859,7 @@ net\lwip\mem_malloc(input_size)
 
 **C implementation — source variants:** [mem.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-194) · [mem.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-238) · [mem.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-818)
 
-Source: [mem.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-74) · [LMX adapter: net.lm2:19778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19778) · [mem.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-188)
+Source: [mem.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-74) · [LMX adapter: net.lm2:18847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18847) · [mem.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-188)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7882,7 +7882,7 @@ void * mem_trim ( void * mem , mem_size_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`mem_trim`](../net.lm2#L20537):**
+**Call shape [`mem_trim`](../net.lm2#L19594):**
 
 ```lm2
 net\lwip\mem_trim(input_mem input_size)
@@ -7890,7 +7890,7 @@ net\lwip\mem_trim(input_mem input_size)
 
 **C implementation — source variants:** [mem.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-170) · [mem.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-686)
 
-Source: [mem.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-73) · [LMX adapter: net.lm2:20530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20530) · [mem.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-678) · [mem.c:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-679)
+Source: [mem.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmem.h&lang=en#line-73) · [LMX adapter: net.lm2:19587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19587) · [mem.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-678) · [mem.c:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-679)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7913,7 +7913,7 @@ void memp_free ( memp_t type , void * mem )
 
 **Native result:** `void`.
 
-**Call shape [`memp_free`](../net.lm2#L20446):**
+**Call shape [`memp_free`](../net.lm2#L19503):**
 
 ```lm2
 net\lwip\memp_free(input_type input_mem)
@@ -7921,7 +7921,7 @@ net\lwip\memp_free(input_type input_mem)
 
 **C implementation:** [memp.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-420)
 
-Source: [memp.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-413) · [memp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-149) · [LMX adapter: net.lm2:20439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20439)
+Source: [memp.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-413) · [memp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-149) · [LMX adapter: net.lm2:19496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19496)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7941,7 +7941,7 @@ void memp_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`memp_init`](../net.lm2#L24295):**
+**Call shape [`memp_init`](../net.lm2#L23220):**
 
 ```lm2
 net\lwip\memp_init()
@@ -7956,7 +7956,7 @@ Carves out memp_memory into linked lists for each pool-type.
 
 **C implementation:** [memp.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-224)
 
-Source: [memp.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-217) · [memp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-141) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [memp.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-217) · [memp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-141) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -7978,13 +7978,13 @@ void * memp_malloc ( memp_t type )
 
 **Native result:** `void *`.
 
-**Call shape [`memp_malloc`](../net.lm2#L19805):**
+**Call shape [`memp_malloc`](../net.lm2#L18862):**
 
 ```lm2
 net\lwip\memp_malloc(input_type)
 ```
 
-Source: [memp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-147) · [LMX adapter: net.lm2:19800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19800)
+Source: [memp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-147) · [LMX adapter: net.lm2:18857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18857)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8008,7 +8008,7 @@ void * memp_malloc_fn ( memp_t type , const char * file , const int line )
 
 **Native result:** `void *`.
 
-**Call shape [`memp_malloc_fn`](../net.lm2#L20434):**
+**Call shape [`memp_malloc_fn`](../net.lm2#L19491):**
 
 ```lm2
 net\lwip\memp_malloc_fn(input_type input_file input_line)
@@ -8016,7 +8016,7 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 
 **C implementation:** [memp.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-339)
 
-Source: [memp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-144) · [LMX adapter: net.lm2:20425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20425)
+Source: [memp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-144) · [LMX adapter: net.lm2:19482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19482)
 
 **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8039,13 +8039,13 @@ void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_add_arp_entry`](../net.lm2#L21912):**
+**Call shape [`mib2_add_arp_entry`](../net.lm2#L20969):**
 
 ```lm2
 net\lwip\mib2_add_arp_entry(input_ni input_ip)
 ```
 
-Source: [snmp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-150) · [LMX adapter: net.lm2:21905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21905) · [snmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-151) · [LMX adapter: net.lm2:21905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21905)
+Source: [snmp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-150) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962) · [snmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-151) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8067,13 +8067,13 @@ void mib2_add_ip4 ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_add_ip4`](../net.lm2#L25061):**
+**Call shape [`mib2_add_ip4`](../net.lm2#L23950):**
 
 ```lm2
 net\lwip\mib2_add_ip4(input_ni)
 ```
 
-Source: [snmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-158) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056) · [snmp.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-160) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056)
+Source: [snmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-158) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-160) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8094,13 +8094,13 @@ void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_add_route_ip4`](../net.lm2#L23929):**
+**Call shape [`mib2_add_route_ip4`](../net.lm2#L22986):**
 
 ```lm2
 net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 ```
 
-Source: [snmp.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-162) · [LMX adapter: net.lm2:23923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23923)
+Source: [snmp.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-162) · [LMX adapter: net.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8122,13 +8122,13 @@ void mib2_netif_added ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_netif_added`](../net.lm2#L25067):**
+**Call shape [`mib2_netif_added`](../net.lm2#L23956):**
 
 ```lm2
 net\lwip\mib2_netif_added(input_ni)
 ```
 
-Source: [snmp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-145) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056) · [snmp.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-146) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056)
+Source: [snmp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-145) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-146) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8148,13 +8148,13 @@ void mib2_netif_removed ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_netif_removed`](../net.lm2#L25072):**
+**Call shape [`mib2_netif_removed`](../net.lm2#L23961):**
 
 ```lm2
 net\lwip\mib2_netif_removed(input_ni)
 ```
 
-Source: [snmp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-147) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056)
+Source: [snmp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-147) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8175,13 +8175,13 @@ void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_remove_arp_entry`](../net.lm2#L21918):**
+**Call shape [`mib2_remove_arp_entry`](../net.lm2#L20975):**
 
 ```lm2
 net\lwip\mib2_remove_arp_entry(input_ni input_ip)
 ```
 
-Source: [snmp.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-152) · [LMX adapter: net.lm2:21905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21905)
+Source: [snmp.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-152) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8201,13 +8201,13 @@ void mib2_remove_ip4 ( struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_remove_ip4`](../net.lm2#L25077):**
+**Call shape [`mib2_remove_ip4`](../net.lm2#L23966):**
 
 ```lm2
 net\lwip\mib2_remove_ip4(input_ni)
 ```
 
-Source: [snmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-161) · [LMX adapter: net.lm2:25056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25056)
+Source: [snmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-161) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8228,13 +8228,13 @@ void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_remove_route_ip4`](../net.lm2#L23935):**
+**Call shape [`mib2_remove_route_ip4`](../net.lm2#L22992):**
 
 ```lm2
 net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 ```
 
-Source: [snmp.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-163) · [LMX adapter: net.lm2:23923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23923)
+Source: [snmp.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-163) · [LMX adapter: net.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8256,13 +8256,13 @@ void mib2_udp_bind ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_udp_bind`](../net.lm2#L25284):**
+**Call shape [`mib2_udp_bind`](../net.lm2#L24173):**
 
 ```lm2
 net\lwip\mib2_udp_bind(input_pcb)
 ```
 
-Source: [snmp.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-166) · [LMX adapter: net.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25279) · [snmp.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-168) · [LMX adapter: net.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25279)
+Source: [snmp.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-166) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168) · [snmp.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-168) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8282,13 +8282,13 @@ void mib2_udp_unbind ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`mib2_udp_unbind`](../net.lm2#L25289):**
+**Call shape [`mib2_udp_unbind`](../net.lm2#L24178):**
 
 ```lm2
 net\lwip\mib2_udp_unbind(input_pcb)
 ```
 
-Source: [snmp.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-169) · [LMX adapter: net.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25279)
+Source: [snmp.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-169) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8311,7 +8311,7 @@ void mld6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Call shape [`mld6_input`](../net.lm2#L22609):**
+**Call shape [`mld6_input`](../net.lm2#L21666):**
 
 ```lm2
 net\lwip\mld6_input(input_p input_inp)
@@ -8319,7 +8319,7 @@ net\lwip\mld6_input(input_p input_inp)
 
 **C implementation:** [mld6.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-227)
 
-Source: [mld6.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-220) · [mld6.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-79) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588)
+Source: [mld6.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-220) · [mld6.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-79) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8342,7 +8342,7 @@ err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif(s), an err_t otherwise
 
-**Call shape [`mld6_joingroup`](../net.lm2#L24583):**
+**Call shape [`mld6_joingroup`](../net.lm2#L23472):**
 
 ```lm2
 net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
@@ -8350,7 +8350,7 @@ net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
 
 **C implementation:** [mld6.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-315)
 
-Source: [mld6.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-299) · [mld6.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-80) · [LMX adapter: net.lm2:24575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24575)
+Source: [mld6.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-299) · [mld6.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-80) · [LMX adapter: net.lm2:23464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23464)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8373,7 +8373,7 @@ err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr
 
 **Result:** ERR_OK if group was joined on the netif, an err_t otherwise
 
-**Call shape [`mld6_joingroup_netif`](../net.lm2#L21853):**
+**Call shape [`mld6_joingroup_netif`](../net.lm2#L20910):**
 
 ```lm2
 net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
@@ -8381,7 +8381,7 @@ net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
 
 **C implementation:** [mld6.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-347)
 
-Source: [mld6.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-337) · [mld6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-81) · [LMX adapter: net.lm2:21845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21845)
+Source: [mld6.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-337) · [mld6.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-81) · [LMX adapter: net.lm2:20902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20902)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8404,7 +8404,7 @@ err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif(s), an err_t otherwise
 
-**Call shape [`mld6_leavegroup`](../net.lm2#L24591):**
+**Call shape [`mld6_leavegroup`](../net.lm2#L23480):**
 
 ```lm2
 net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
@@ -8412,7 +8412,7 @@ net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
 
 **C implementation:** [mld6.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-404)
 
-Source: [mld6.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-391) · [mld6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-82) · [LMX adapter: net.lm2:24575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24575)
+Source: [mld6.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-391) · [mld6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-82) · [LMX adapter: net.lm2:23464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23464)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8435,7 +8435,7 @@ err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupadd
 
 **Result:** ERR_OK if group was left on the netif, an err_t otherwise
 
-**Call shape [`mld6_leavegroup_netif`](../net.lm2#L21860):**
+**Call shape [`mld6_leavegroup_netif`](../net.lm2#L20917):**
 
 ```lm2
 net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
@@ -8443,7 +8443,7 @@ net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 
 **C implementation:** [mld6.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-437)
 
-Source: [mld6.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-427) · [mld6.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-83) · [LMX adapter: net.lm2:21845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21845)
+Source: [mld6.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-427) · [mld6.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-83) · [LMX adapter: net.lm2:20902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20902)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8469,7 +8469,7 @@ struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * 
 **Result:** a struct mld_group* if the group has been found,
 NULL if the group wasn't found.
 
-**Call shape [`mld6_lookfor_group`](../net.lm2#L21829):**
+**Call shape [`mld6_lookfor_group`](../net.lm2#L20886):**
 
 ```lm2
 net\lwip\mld6_lookfor_group(input_ifp input_addr)
@@ -8477,7 +8477,7 @@ net\lwip\mld6_lookfor_group(input_ifp input_addr)
 
 **C implementation:** [mld6.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-144)
 
-Source: [mld6.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-135) · [mld6.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-78) · [LMX adapter: net.lm2:21820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21820)
+Source: [mld6.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-135) · [mld6.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-78) · [LMX adapter: net.lm2:20877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20877)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8499,7 +8499,7 @@ void mld6_report_groups ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`mld6_report_groups`](../net.lm2#L25002):**
+**Call shape [`mld6_report_groups`](../net.lm2#L23891):**
 
 ```lm2
 net\lwip\mld6_report_groups(input_netif)
@@ -8507,7 +8507,7 @@ net\lwip\mld6_report_groups(input_netif)
 
 **C implementation:** [mld6.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-125)
 
-Source: [mld6.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-119) · [mld6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-76) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [mld6.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-119) · [mld6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-76) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8531,7 +8531,7 @@ err_t mld6_stop ( struct netif * netif )
 
 **Native result:** `err_t`.
 
-**Call shape [`mld6_stop`](../net.lm2#L24908):**
+**Call shape [`mld6_stop`](../net.lm2#L23797):**
 
 ```lm2
 net\lwip\mld6_stop(input_netif)
@@ -8539,7 +8539,7 @@ net\lwip\mld6_stop(input_netif)
 
 **C implementation:** [mld6.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-96)
 
-Source: [mld6.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-90) · [mld6.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-75) · [LMX adapter: net.lm2:24854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24854)
+Source: [mld6.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-90) · [mld6.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-75) · [LMX adapter: net.lm2:23743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23743)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8559,7 +8559,7 @@ void mld6_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`mld6_tmr`](../net.lm2#L24301):**
+**Call shape [`mld6_tmr`](../net.lm2#L23226):**
 
 ```lm2
 net\lwip\mld6_tmr()
@@ -8574,7 +8574,7 @@ When a delaying member expires, a membership report is sent.
 
 **C implementation:** [mld6.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-496)
 
-Source: [mld6.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-489) · [mld6.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-77) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [mld6.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-489) · [mld6.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmld6.h&lang=en#line-77) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8598,7 +8598,7 @@ void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new
 
 **Native result:** `void`.
 
-**Call shape [`nd6_adjust_mld_membership`](../net.lm2#L22116):**
+**Call shape [`nd6_adjust_mld_membership`](../net.lm2#L21173):**
 
 ```lm2
 net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
@@ -8606,7 +8606,7 @@ net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 
 **C implementation:** [nd6.c:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2455)
 
-Source: [nd6.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2446) · [nd6.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-80) · [LMX adapter: net.lm2:22106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22106)
+Source: [nd6.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2446) · [nd6.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-80) · [LMX adapter: net.lm2:21163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21163)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8628,7 +8628,7 @@ void nd6_cleanup_netif ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_cleanup_netif`](../net.lm2#L25008):**
+**Call shape [`nd6_cleanup_netif`](../net.lm2#L23897):**
 
 ```lm2
 net\lwip\nd6_cleanup_netif(input_netif)
@@ -8636,7 +8636,7 @@ net\lwip\nd6_cleanup_netif(input_netif)
 
 **C implementation:** [nd6.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2418)
 
-Source: [nd6.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2412) · [nd6.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-78) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [nd6.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2412) · [nd6.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-78) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8656,7 +8656,7 @@ void nd6_clear_destination_cache ( void )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_clear_destination_cache`](../net.lm2#L24307):**
+**Call shape [`nd6_clear_destination_cache`](../net.lm2#L23232):**
 
 ```lm2
 net\lwip\nd6_clear_destination_cache()
@@ -8672,7 +8672,7 @@ local addresses and/or use of the gateway hook.
 
 **C implementation:** [nd6.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1654)
 
-Source: [nd6.c:1647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1647) · [nd6.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-71) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [nd6.c:1647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1647) · [nd6.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-71) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8696,7 +8696,7 @@ struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 
 **Result:** the netif to use for the destination, or NULL if none found
 
-**Call shape [`nd6_find_route`](../net.lm2#L24545):**
+**Call shape [`nd6_find_route`](../net.lm2#L23434):**
 
 ```lm2
 net\lwip\nd6_find_route(input_ip6addr)
@@ -8708,8 +8708,8 @@ net\lwip\nd6_find_route(input_ip6addr)
 Save the address returned by `nd6_find_route` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_netif: address := net\lwip\nd6_find_route(ip6addr)
-int: hasAddress := address != 0
+address :@net\lwip\struct_netif net\lwip\nd6_find_route(ip6addr)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -8724,7 +8724,7 @@ suitable state (up, link up) to be used for packet transmission.
 
 **C implementation:** [nd6.c:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1783)
 
-Source: [nd6.c:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1772) · [nd6.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-72) · [LMX adapter: net.lm2:24537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24537)
+Source: [nd6.c:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1772) · [nd6.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-72) · [LMX adapter: net.lm2:23426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23426)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8749,7 +8749,7 @@ u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * neti
 
 **Result:** the Path MTU, if known, or the netif default MTU
 
-**Call shape [`nd6_get_destination_mtu`](../net.lm2#L20710):**
+**Call shape [`nd6_get_destination_mtu`](../net.lm2#L19767):**
 
 ```lm2
 net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
@@ -8757,7 +8757,7 @@ net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 
 **C implementation:** [nd6.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2340)
 
-Source: [nd6.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2332) · [nd6.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-74) · [LMX adapter: net.lm2:20701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20701)
+Source: [nd6.c:2332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2332) · [nd6.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-74) · [LMX adapter: net.lm2:19758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19758)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8785,7 +8785,7 @@ err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , 
 **Result:** - ERR_OK on success, ERR_RTE if no route was found for the packet,
 or ERR_MEM if low memory conditions prohibit sending the packet at all.
 
-**Call shape [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L22071):**
+**Call shape [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L21128):**
 
 ```lm2
 net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
@@ -8804,7 +8804,7 @@ As such, this function returns one of three different possible results:
 
 **C implementation:** [nd6.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2299)
 
-Source: [nd6.c:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2276) · [nd6.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-73) · [LMX adapter: net.lm2:22053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22053)
+Source: [nd6.c:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2276) · [nd6.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-73) · [LMX adapter: net.lm2:21110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21110)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8827,7 +8827,7 @@ void nd6_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_input`](../net.lm2#L22616):**
+**Call shape [`nd6_input`](../net.lm2#L21673):**
 
 ```lm2
 net\lwip\nd6_input(input_p input_inp)
@@ -8835,7 +8835,7 @@ net\lwip\nd6_input(input_p input_inp)
 
 **C implementation:** [nd6.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-342)
 
-Source: [nd6.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-335) · [nd6.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-70) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588)
+Source: [nd6.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-335) · [nd6.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-70) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8857,7 +8857,7 @@ void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_reachability_hint`](../net.lm2#L24556):**
+**Call shape [`nd6_reachability_hint`](../net.lm2#L23445):**
 
 ```lm2
 net\lwip\nd6_reachability_hint(input_ip6addr)
@@ -8865,7 +8865,7 @@ net\lwip\nd6_reachability_hint(input_ip6addr)
 
 **C implementation:** [nd6.c:2372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2372)
 
-Source: [nd6.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2362) · [nd6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-76) · [LMX adapter: net.lm2:24549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24549)
+Source: [nd6.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2362) · [nd6.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-76) · [LMX adapter: net.lm2:23438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23438)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8887,7 +8887,7 @@ void nd6_restart_netif ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_restart_netif`](../net.lm2#L25014):**
+**Call shape [`nd6_restart_netif`](../net.lm2#L23903):**
 
 ```lm2
 net\lwip\nd6_restart_netif(input_netif)
@@ -8895,7 +8895,7 @@ net\lwip\nd6_restart_netif(input_netif)
 
 **C implementation:** [nd6.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2482)
 
-Source: [nd6.c:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2480) · [nd6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-82) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [nd6.c:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2480) · [nd6.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-82) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8915,7 +8915,7 @@ void nd6_tmr ( void )
 
 **Native result:** `void`.
 
-**Call shape [`nd6_tmr`](../net.lm2#L24313):**
+**Call shape [`nd6_tmr`](../net.lm2#L23238):**
 
 ```lm2
 net\lwip\nd6_tmr()
@@ -8935,7 +8935,7 @@ net\lwip\nd6_tmr()
 
 **C implementation:** [nd6.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-988)
 
-Source: [nd6.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-977) · [nd6.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-69) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [nd6.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-977) · [nd6.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnd6.h&lang=en#line-69) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8958,13 +8958,13 @@ void * netbuf_alloc ( struct netbuf * buf , u16_t size )
 
 **Native result:** `void *`.
 
-**Call shape [`netbuf_alloc`](../net.lm2#L21269):**
+**Call shape [`netbuf_alloc`](../net.lm2#L20326):**
 
 ```lm2
 net\lwip\netbuf_alloc(input_buf input_size)
 ```
 
-Source: [netbuf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-76) · [LMX adapter: net.lm2:21262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21262)
+Source: [netbuf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-76) · [LMX adapter: net.lm2:20319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20319)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -8985,13 +8985,13 @@ void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
 
 **Native result:** `void`.
 
-**Call shape [`netbuf_chain`](../net.lm2#L24811):**
+**Call shape [`netbuf_chain`](../net.lm2#L23700):**
 
 ```lm2
 net\lwip\netbuf_chain(input_head input_tail)
 ```
 
-Source: [netbuf.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-80) · [LMX adapter: net.lm2:24806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24806)
+Source: [netbuf.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-80) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9015,13 +9015,13 @@ err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
 
 **Native result:** `err_t`.
 
-**Call shape [`netbuf_data`](../net.lm2#L21257):**
+**Call shape [`netbuf_data`](../net.lm2#L20314):**
 
 ```lm2
 net\lwip\netbuf_data(input_buf input_dataptr input_len)
 ```
 
-Source: [netbuf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-82) · [LMX adapter: net.lm2:21248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21248)
+Source: [netbuf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-82) · [LMX adapter: net.lm2:20305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20305)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9041,13 +9041,13 @@ void netbuf_delete ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape [`netbuf_delete`](../net.lm2#L24792):**
+**Call shape [`netbuf_delete`](../net.lm2#L23681):**
 
 ```lm2
 net\lwip\netbuf_delete(input_buf)
 ```
 
-Source: [netbuf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-75) · [LMX adapter: net.lm2:24788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24788)
+Source: [netbuf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-75) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9067,13 +9067,13 @@ void netbuf_first ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape [`netbuf_first`](../net.lm2#L24797):**
+**Call shape [`netbuf_first`](../net.lm2#L23686):**
 
 ```lm2
 net\lwip\netbuf_first(input_buf)
 ```
 
-Source: [netbuf.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-85) · [LMX adapter: net.lm2:24788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24788)
+Source: [netbuf.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-85) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9093,13 +9093,13 @@ void netbuf_free ( struct netbuf * buf )
 
 **Native result:** `void`.
 
-**Call shape [`netbuf_free`](../net.lm2#L24802):**
+**Call shape [`netbuf_free`](../net.lm2#L23691):**
 
 ```lm2
 net\lwip\netbuf_free(input_buf)
 ```
 
-Source: [netbuf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-77) · [LMX adapter: net.lm2:24788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24788)
+Source: [netbuf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-77) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9121,13 +9121,13 @@ struct netbuf * netbuf_new ( void )
 
 **Native result:** `struct netbuf *`.
 
-**Call shape [`netbuf_new`](../net.lm2#L24117):**
+**Call shape [`netbuf_new`](../net.lm2#L23042):**
 
 ```lm2
 net\lwip\netbuf_new()
 ```
 
-Source: [netbuf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-73) · [LMX adapter: net.lm2:24111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24111) · [netbuf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-74) · [LMX adapter: net.lm2:24111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24111)
+Source: [netbuf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-73) · [LMX adapter: net.lm2:23036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036) · [netbuf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-74) · [LMX adapter: net.lm2:23036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9149,13 +9149,13 @@ s8_t netbuf_next ( struct netbuf * buf )
 
 **Native result:** `s8_t`.
 
-**Call shape [`netbuf_next`](../net.lm2#L24784):**
+**Call shape [`netbuf_next`](../net.lm2#L23673):**
 
 ```lm2
 net\lwip\netbuf_next(input_buf)
 ```
 
-Source: [netbuf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-84) · [LMX adapter: net.lm2:24779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24779)
+Source: [netbuf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-84) · [LMX adapter: net.lm2:23668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23668)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9179,13 +9179,13 @@ err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
 
 **Native result:** `err_t`.
 
-**Call shape [`netbuf_ref`](../net.lm2#L21243):**
+**Call shape [`netbuf_ref`](../net.lm2#L20300):**
 
 ```lm2
 net\lwip\netbuf_ref(input_buf input_dataptr input_size)
 ```
 
-Source: [netbuf.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-78) · [LMX adapter: net.lm2:21234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21234)
+Source: [netbuf.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-78) · [LMX adapter: net.lm2:20291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20291)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9208,13 +9208,13 @@ err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_accept`](../net.lm2#L21402):**
+**Call shape [`netconn_accept`](../net.lm2#L20459):**
 
 ```lm2
 net\lwip\netconn_accept(input_conn input_new_conn)
 ```
 
-Source: [api.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-331) · [LMX adapter: net.lm2:21395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21395) · [api.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-333) · [LMX adapter: net.lm2:21395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21395)
+Source: [api.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-331) · [LMX adapter: net.lm2:20452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452) · [api.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-333) · [LMX adapter: net.lm2:20452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9238,13 +9238,13 @@ err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_bind`](../net.lm2#L21317):**
+**Call shape [`netconn_bind`](../net.lm2#L20374):**
 
 ```lm2
 net\lwip\netconn_bind(input_conn input_addr input_port)
 ```
 
-Source: [api.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-323) · [LMX adapter: net.lm2:21308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21308) · [api.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-326) · [LMX adapter: net.lm2:21308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21308)
+Source: [api.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-323) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365) · [api.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-326) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9267,13 +9267,13 @@ err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_bind_if`](../net.lm2#L21511):**
+**Call shape [`netconn_bind_if`](../net.lm2#L20568):**
 
 ```lm2
 net\lwip\netconn_bind_if(input_conn input_if_idx)
 ```
 
-Source: [api.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-327) · [LMX adapter: net.lm2:21504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21504)
+Source: [api.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-327) · [LMX adapter: net.lm2:20561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20561)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9295,13 +9295,13 @@ err_t netconn_close ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_close`](../net.lm2#L24821):**
+**Call shape [`netconn_close`](../net.lm2#L23710):**
 
 ```lm2
 net\lwip\netconn_close(input_conn)
 ```
 
-Source: [api.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-350) · [LMX adapter: net.lm2:24816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24816)
+Source: [api.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-350) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9325,13 +9325,13 @@ err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t p
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_connect`](../net.lm2#L21324):**
+**Call shape [`netconn_connect`](../net.lm2#L20381):**
 
 ```lm2
 net\lwip\netconn_connect(input_conn input_addr input_port)
 ```
 
-Source: [api.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-328) · [LMX adapter: net.lm2:21308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21308)
+Source: [api.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-328) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9353,13 +9353,13 @@ err_t netconn_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_delete`](../net.lm2#L24826):**
+**Call shape [`netconn_delete`](../net.lm2#L23715):**
 
 ```lm2
 net\lwip\netconn_delete(input_conn)
 ```
 
-Source: [api.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-315) · [LMX adapter: net.lm2:24816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24816)
+Source: [api.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-315) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9381,13 +9381,13 @@ err_t netconn_disconnect ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_disconnect`](../net.lm2#L24831):**
+**Call shape [`netconn_disconnect`](../net.lm2#L23720):**
 
 ```lm2
 net\lwip\netconn_disconnect(input_conn)
 ```
 
-Source: [api.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-329) · [LMX adapter: net.lm2:24816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24816)
+Source: [api.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-329) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9409,13 +9409,13 @@ err_t netconn_err ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_err`](../net.lm2#L24836):**
+**Call shape [`netconn_err`](../net.lm2#L23725):**
 
 ```lm2
 net\lwip\netconn_err(input_conn)
 ```
 
-Source: [api.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-369) · [LMX adapter: net.lm2:24816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24816)
+Source: [api.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-369) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9442,13 +9442,13 @@ err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port 
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_getaddr`](../net.lm2#L21357):**
+**Call shape [`netconn_getaddr`](../net.lm2#L20414):**
 
 ```lm2
 net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 ```
 
-Source: [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:21345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21345) · [api.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-319) · [LMX adapter: net.lm2:21345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21345) · [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:21345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21345)
+Source: [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402) · [api.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-319) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402) · [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9471,13 +9471,13 @@ err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_gethostbyname`](../net.lm2#L19953):**
+**Call shape [`netconn_gethostbyname`](../net.lm2#L19010):**
 
 ```lm2
 net\lwip\netconn_gethostbyname(input_name input_addr)
 ```
 
-Source: [api.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-364) · [LMX adapter: net.lm2:19946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19946)
+Source: [api.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-364) · [LMX adapter: net.lm2:19003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19003)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9501,13 +9501,13 @@ err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_gethostbyname_addrtype`](../net.lm2#L20024):**
+**Call shape [`netconn_gethostbyname_addrtype`](../net.lm2#L19081):**
 
 ```lm2
 net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
 ```
 
-Source: [api.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-361) · [LMX adapter: net.lm2:20015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20015)
+Source: [api.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-361) · [LMX adapter: net.lm2:19072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19072)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9532,13 +9532,13 @@ err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multi
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_join_leave_group`](../net.lm2#L21303):**
+**Call shape [`netconn_join_leave_group`](../net.lm2#L20360):**
 
 ```lm2
 net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
 ```
 
-Source: [api.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-354) · [LMX adapter: net.lm2:21293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21293)
+Source: [api.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-354) · [LMX adapter: net.lm2:20350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20350)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9563,13 +9563,13 @@ err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t *
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_join_leave_group_netif`](../net.lm2#L21340):**
+**Call shape [`netconn_join_leave_group_netif`](../net.lm2#L20397):**
 
 ```lm2
 net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
 ```
 
-Source: [api.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-356) · [LMX adapter: net.lm2:21329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21329)
+Source: [api.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-356) · [LMX adapter: net.lm2:20386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20386)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9592,13 +9592,13 @@ err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_listen_with_backlog`](../net.lm2#L21500):**
+**Call shape [`netconn_listen_with_backlog`](../net.lm2#L20557):**
 
 ```lm2
 net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
 ```
 
-Source: [api.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-330) · [LMX adapter: net.lm2:21493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21493)
+Source: [api.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-330) · [LMX adapter: net.lm2:20550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20550)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9622,13 +9622,13 @@ struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_
 
 **Native result:** `struct netconn *`.
 
-**Call shape [`netconn_new_with_proto_and_callback`](../net.lm2#L20113):**
+**Call shape [`netconn_new_with_proto_and_callback`](../net.lm2#L19170):**
 
 ```lm2
 net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 ```
 
-Source: [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20104) · [api.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-312) · [LMX adapter: net.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20104) · [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:20104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20104)
+Source: [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161) · [api.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-312) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161) · [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9650,13 +9650,13 @@ err_t netconn_prepare_delete ( struct netconn * conn )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_prepare_delete`](../net.lm2#L24841):**
+**Call shape [`netconn_prepare_delete`](../net.lm2#L23730):**
 
 ```lm2
 net\lwip\netconn_prepare_delete(input_conn)
 ```
 
-Source: [api.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-314) · [LMX adapter: net.lm2:24816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24816)
+Source: [api.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-314) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9679,13 +9679,13 @@ err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_recv`](../net.lm2#L21369):**
+**Call shape [`netconn_recv`](../net.lm2#L20426):**
 
 ```lm2
 net\lwip\netconn_recv(input_conn input_new_buf)
 ```
 
-Source: [api.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-334) · [LMX adapter: net.lm2:21362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21362)
+Source: [api.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-334) · [LMX adapter: net.lm2:20419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9708,13 +9708,13 @@ err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_recv_tcp_pbuf`](../net.lm2#L21414):**
+**Call shape [`netconn_recv_tcp_pbuf`](../net.lm2#L20471):**
 
 ```lm2
 net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 ```
 
-Source: [api.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-337) · [LMX adapter: net.lm2:21407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21407)
+Source: [api.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-337) · [LMX adapter: net.lm2:20464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20464)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9738,13 +9738,13 @@ err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L21429):**
+**Call shape [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L20486):**
 
 ```lm2
 net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
-Source: [api.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-338) · [LMX adapter: net.lm2:21419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21419)
+Source: [api.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-338) · [LMX adapter: net.lm2:20476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20476)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9767,13 +9767,13 @@ err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * ne
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_recv_udp_raw_netbuf`](../net.lm2#L21375):**
+**Call shape [`netconn_recv_udp_raw_netbuf`](../net.lm2#L20432):**
 
 ```lm2
 net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 ```
 
-Source: [api.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-335) · [LMX adapter: net.lm2:21362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21362)
+Source: [api.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-335) · [LMX adapter: net.lm2:20419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9797,13 +9797,13 @@ err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf 
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L21390):**
+**Call shape [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L20447):**
 
 ```lm2
 net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
-Source: [api.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-336) · [LMX adapter: net.lm2:21380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21380)
+Source: [api.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-336) · [LMX adapter: net.lm2:20437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20437)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9826,13 +9826,13 @@ err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_send`](../net.lm2#L21441):**
+**Call shape [`netconn_send`](../net.lm2#L20498):**
 
 ```lm2
 net\lwip\netconn_send(input_conn input_buf)
 ```
 
-Source: [api.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-342) · [LMX adapter: net.lm2:21434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21434)
+Source: [api.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-342) · [LMX adapter: net.lm2:20491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20491)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9857,13 +9857,13 @@ err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_ad
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_sendto`](../net.lm2#L21457):**
+**Call shape [`netconn_sendto`](../net.lm2#L20514):**
 
 ```lm2
 net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 ```
 
-Source: [api.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-340) · [LMX adapter: net.lm2:21446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21446)
+Source: [api.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-340) · [LMX adapter: net.lm2:20503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20503)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9887,13 +9887,13 @@ err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_shutdown`](../net.lm2#L21524):**
+**Call shape [`netconn_shutdown`](../net.lm2#L20581):**
 
 ```lm2
 net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
-Source: [api.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-351) · [LMX adapter: net.lm2:21516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21516)
+Source: [api.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-351) · [LMX adapter: net.lm2:20573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20573)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9916,13 +9916,13 @@ err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_tcp_recvd`](../net.lm2#L21488):**
+**Call shape [`netconn_tcp_recvd`](../net.lm2#L20545):**
 
 ```lm2
 net\lwip\netconn_tcp_recvd(input_conn input_len)
 ```
 
-Source: [api.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-339) · [LMX adapter: net.lm2:21481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21481)
+Source: [api.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-339) · [LMX adapter: net.lm2:20538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20538)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9940,13 +9940,13 @@ void netconn_thread_cleanup ( void )
 
 **Native result:** `void`.
 
-**Call shape [`netconn_thread_cleanup`](../net.lm2#L24318):**
+**Call shape [`netconn_thread_cleanup`](../net.lm2#L23243):**
 
 ```lm2
 net\lwip\netconn_thread_cleanup()
 ```
 
-Source: [api.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-422) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [api.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-422) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9964,13 +9964,13 @@ void netconn_thread_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`netconn_thread_init`](../net.lm2#L24323):**
+**Call shape [`netconn_thread_init`](../net.lm2#L23248):**
 
 ```lm2
 net\lwip\netconn_thread_init()
 ```
 
-Source: [api.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-421) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [api.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-421) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -9996,13 +9996,13 @@ err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_write_partly`](../net.lm2#L21288):**
+**Call shape [`netconn_write_partly`](../net.lm2#L20345):**
 
 ```lm2
 net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
 ```
 
-Source: [api.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-343) · [LMX adapter: net.lm2:21274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21274)
+Source: [api.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-343) · [LMX adapter: net.lm2:20331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20331)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -10028,13 +10028,13 @@ err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * 
 
 **Native result:** `err_t`.
 
-**Call shape [`netconn_write_vectors_partly`](../net.lm2#L21476):**
+**Call shape [`netconn_write_vectors_partly`](../net.lm2#L20533):**
 
 ```lm2
 net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
 ```
 
-Source: [api.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-345) · [LMX adapter: net.lm2:21462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21462)
+Source: [api.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-345) · [LMX adapter: net.lm2:20519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20519)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -10062,7 +10062,7 @@ struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `struct netif *`.
 
-**Call shape [`netif_add`](../net.lm2#L21732):**
+**Call shape [`netif_add`](../net.lm2#L20789):**
 
 ```lm2
 net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
@@ -10070,9 +10070,9 @@ net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state i
 
 **C implementation:** [netif.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-287)
 
-Source: [netif.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-434) · [LMX adapter: net.lm2:21717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21717)
+Source: [netif.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-434) · [LMX adapter: net.lm2:20774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20774)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:434 (lwip: netif_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-434) · [LMX adapter: net.lm2:21717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21717)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:434 (lwip: netif_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-434) · [LMX adapter: net.lm2:20774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20774)
 
 
 <a id="method-capi_a204c6682593bc24"></a>
@@ -10091,7 +10091,7 @@ void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callba
 
 **Native result:** `void`.
 
-**Call shape [`netif_add_ext_callback`](../net.lm2#L20923):**
+**Call shape [`netif_add_ext_callback`](../net.lm2#L19980):**
 
 ```lm2
 net\lwip\netif_add_ext_callback(input_callback input_fn)
@@ -10099,9 +10099,9 @@ net\lwip\netif_add_ext_callback(input_callback input_fn)
 
 **C implementation:** [netif.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1797)
 
-Source: [netif.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1790) · [netif.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-679) · [LMX adapter: net.lm2:20917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20917)
+Source: [netif.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1790) · [netif.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-679) · [LMX adapter: net.lm2:19974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19974)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:679 (lwip: netif_add_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-679) · [LMX adapter: net.lm2:20917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20917)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:679 (lwip: netif_add_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-679) · [LMX adapter: net.lm2:19974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19974)
 
 
 <a id="method-capi_158dcf23e8be74fe"></a>
@@ -10123,7 +10123,7 @@ err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr 
 
 **Native result:** `err_t`.
 
-**Call shape [`netif_add_ip6_address`](../net.lm2#L21888):**
+**Call shape [`netif_add_ip6_address`](../net.lm2#L20945):**
 
 ```lm2
 net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
@@ -10131,9 +10131,9 @@ net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 
 **C implementation:** [netif.c:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1621)
 
-Source: [netif.c:1610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1610) · [netif.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-542) · [LMX adapter: net.lm2:21879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21879)
+Source: [netif.c:1610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1610) · [netif.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-542) · [LMX adapter: net.lm2:20936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20936)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:542 (lwip: netif_add_ip6_address)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-542) · [LMX adapter: net.lm2:21879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21879)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:542 (lwip: netif_add_ip6_address)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-542) · [LMX adapter: net.lm2:20936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20936)
 
 
 <a id="method-capi_8f38614b7a99fd66"></a>
@@ -10156,7 +10156,7 @@ struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_in
 
 **Native result:** `struct netif *`.
 
-**Call shape [`netif_add_noaddr`](../net.lm2#L21605):**
+**Call shape [`netif_add_noaddr`](../net.lm2#L20662):**
 
 ```lm2
 net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
@@ -10164,9 +10164,9 @@ net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
 
 **C implementation:** [netif.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-250)
 
-Source: [netif.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-431) · [LMX adapter: net.lm2:21594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21594)
+Source: [netif.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-431) · [LMX adapter: net.lm2:20651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20651)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:431 (lwip: netif_add_noaddr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-431) · [LMX adapter: net.lm2:21594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21594)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:431 (lwip: netif_add_noaddr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-431) · [LMX adapter: net.lm2:20651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20651)
 
 
 <a id="method-capi_03593eb47009e65d"></a>
@@ -10184,7 +10184,7 @@ u8_t netif_alloc_client_data_id ( void )
 
 **Native result:** `u8_t`.
 
-**Call shape [`netif_alloc_client_data_id`](../net.lm2#L24181):**
+**Call shape [`netif_alloc_client_data_id`](../net.lm2#L23106):**
 
 ```lm2
 net\lwip\netif_alloc_client_data_id()
@@ -10192,9 +10192,9 @@ net\lwip\netif_alloc_client_data_id()
 
 **C implementation:** [netif.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1343)
 
-Source: [netif.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-231) · [LMX adapter: net.lm2:24176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24176)
+Source: [netif.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-231) · [LMX adapter: net.lm2:23101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:231 (lwip: netif_alloc_client_data_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-231) · [LMX adapter: net.lm2:24176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24176)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:231 (lwip: netif_alloc_client_data_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-231) · [LMX adapter: net.lm2:23101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101)
 
 
 <a id="method-capi_9d7272d93c0cf265"></a>
@@ -10213,7 +10213,7 @@ void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_4
 
 **Native result:** `void`.
 
-**Call shape [`netif_create_ip6_linklocal_address`](../net.lm2#L22140):**
+**Call shape [`netif_create_ip6_linklocal_address`](../net.lm2#L21197):**
 
 ```lm2
 net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
@@ -10221,9 +10221,9 @@ net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 
 **C implementation:** [netif.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1553)
 
-Source: [netif.c:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1544) · [netif.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-541) · [LMX adapter: net.lm2:22133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22133)
+Source: [netif.c:1544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1544) · [netif.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-541) · [LMX adapter: net.lm2:21190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21190)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:541 (lwip: netif_create_ip6_linklocal_address)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-541) · [LMX adapter: net.lm2:22133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22133)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:541 (lwip: netif_create_ip6_linklocal_address)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-541) · [LMX adapter: net.lm2:21190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21190)
 
 
 <a id="method-capi_f4b723c11549279b"></a>
@@ -10245,7 +10245,7 @@ struct netif * netif_find ( const char * name )
 
 **Native result:** `struct netif *`.
 
-**Call shape [`netif_find`](../net.lm2#L19442):**
+**Call shape [`netif_find`](../net.lm2#L18727):**
 
 ```lm2
 net\lwip\netif_find(input_name)
@@ -10253,9 +10253,9 @@ net\lwip\netif_find(input_name)
 
 **C implementation:** [netif.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1757)
 
-Source: [netif.c:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1749) · [netif.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-444) · [LMX adapter: net.lm2:19434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19434) · [netif.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-448) · [LMX adapter: net.lm2:19434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19434)
+Source: [netif.c:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1749) · [netif.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-444) · [LMX adapter: net.lm2:18719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18719) · [netif.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-448) · [LMX adapter: net.lm2:18719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18719)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:448 (lwip: netif_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-448) · [LMX adapter: net.lm2:19434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19434)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:448 (lwip: netif_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-448) · [LMX adapter: net.lm2:18719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18719)
 
 
 <a id="method-capi_a0295b7154379415"></a>
@@ -10275,7 +10275,7 @@ struct netif * netif_get_by_index ( u8_t idx )
 
 **Native result:** `struct netif *`.
 
-**Call shape [`netif_get_by_index`](../net.lm2#L26171):**
+**Call shape [`netif_get_by_index`](../net.lm2#L24388):**
 
 ```lm2
 net\lwip\netif_get_by_index(input_idx)
@@ -10283,9 +10283,9 @@ net\lwip\netif_get_by_index(input_idx)
 
 **C implementation:** [netif.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1732)
 
-Source: [netif.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1725) · [netif.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-575) · [LMX adapter: net.lm2:26166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26166)
+Source: [netif.c:1725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1725) · [netif.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-575) · [LMX adapter: net.lm2:24383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24383)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:575 (lwip: netif_get_by_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-575) · [LMX adapter: net.lm2:26166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26166)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:575 (lwip: netif_get_by_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-575) · [LMX adapter: net.lm2:24383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24383)
 
 
 <a id="method-capi_7b60527f0073ecca"></a>
@@ -10309,7 +10309,7 @@ s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6add
 **Result:** >= 0: address found, this is its index
 -1: address not found on this netif
 
-**Call shape [`netif_get_ip6_addr_match`](../net.lm2#L21874):**
+**Call shape [`netif_get_ip6_addr_match`](../net.lm2#L20931):**
 
 ```lm2
 net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
@@ -10326,9 +10326,9 @@ for the given netif, or no match will be found.
 
 **C implementation:** [netif.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1520)
 
-Source: [netif.c:1505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1505) · [netif.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-540) · [LMX adapter: net.lm2:21864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21864)
+Source: [netif.c:1505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1505) · [netif.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-540) · [LMX adapter: net.lm2:20921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:540 (lwip: netif_get_ip6_addr_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-540) · [LMX adapter: net.lm2:21864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21864)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:540 (lwip: netif_get_ip6_addr_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-540) · [LMX adapter: net.lm2:20921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20921)
 
 
 <a id="method-capi_feefafc097b56ff4"></a>
@@ -10346,7 +10346,7 @@ struct netif * netif_get_loopif ( void )
 
 **Native result:** `struct netif *`.
 
-**Call shape [`netif_get_loopif`](../net.lm2#L24125):**
+**Call shape [`netif_get_loopif`](../net.lm2#L23050):**
 
 ```lm2
 net\lwip\netif_get_loopif()
@@ -10354,9 +10354,9 @@ net\lwip\netif_get_loopif()
 
 **C implementation:** [netif.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-147)
 
-Source: [netif.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-690) · [LMX adapter: net.lm2:24120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24120)
+Source: [netif.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-690) · [LMX adapter: net.lm2:23045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:690 (lwip: netif_get_loopif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-690) · [LMX adapter: net.lm2:24120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24120)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:690 (lwip: netif_get_loopif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-690) · [LMX adapter: net.lm2:23045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23045)
 
 
 <a id="method-capi_4c979b25e57cf4bb"></a>
@@ -10377,7 +10377,7 @@ char * netif_index_to_name ( u8_t idx , char * name )
 
 **Native result:** `char *`.
 
-**Call shape [`netif_index_to_name`](../net.lm2#L23871):**
+**Call shape [`netif_index_to_name`](../net.lm2#L22928):**
 
 ```lm2
 net\lwip\netif_index_to_name(input_idx input_name)
@@ -10385,9 +10385,9 @@ net\lwip\netif_index_to_name(input_idx input_name)
 
 **C implementation:** [netif.c:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1712)
 
-Source: [netif.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1703) · [netif.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-574) · [LMX adapter: net.lm2:23864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23864)
+Source: [netif.c:1703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1703) · [netif.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-574) · [LMX adapter: net.lm2:22921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:574 (lwip: netif_index_to_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-574) · [LMX adapter: net.lm2:23864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23864)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:574 (lwip: netif_index_to_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-574) · [LMX adapter: net.lm2:22921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22921)
 
 
 <a id="method-capi_5d18722e49727f89"></a>
@@ -10403,7 +10403,7 @@ void netif_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`netif_init`](../net.lm2#L24328):**
+**Call shape [`netif_init`](../net.lm2#L23253):**
 
 ```lm2
 net\lwip\netif_init()
@@ -10411,9 +10411,9 @@ net\lwip\netif_init()
 
 **C implementation:** [netif.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-188)
 
-Source: [netif.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-429) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [netif.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-429) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:429 (lwip: netif_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-429) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:429 (lwip: netif_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-429) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 
 <a id="method-capi_abd89e473fe62380"></a>
@@ -10434,7 +10434,7 @@ err_t netif_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape [`netif_input`](../net.lm2#L22578):**
+**Call shape [`netif_input`](../net.lm2#L21635):**
 
 ```lm2
 net\lwip\netif_input(input_p input_inp)
@@ -10442,9 +10442,9 @@ net\lwip\netif_input(input_p input_inp)
 
 **C implementation:** [netif.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-228)
 
-Source: [netif.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-529) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+Source: [netif.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-529) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:529 (lwip: netif_input)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-529) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:529 (lwip: netif_input)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-529) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
 
 <a id="method-capi_c8642f30d3661118"></a>
@@ -10466,7 +10466,7 @@ void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reaso
 
 **Native result:** `void`.
 
-**Call shape [`netif_invoke_ext_callback`](../net.lm2#L21538):**
+**Call shape [`netif_invoke_ext_callback`](../net.lm2#L20595):**
 
 ```lm2
 net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
@@ -10474,9 +10474,9 @@ net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
 
 **C implementation:** [netif.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1847)
 
-Source: [netif.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1840) · [netif.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-681) · [LMX adapter: net.lm2:21529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21529)
+Source: [netif.c:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1840) · [netif.h:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-681) · [LMX adapter: net.lm2:20586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20586)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:681 (lwip: netif_invoke_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-681) · [LMX adapter: net.lm2:21529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21529)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:681 (lwip: netif_invoke_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-681) · [LMX adapter: net.lm2:20586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20586)
 
 
 <a id="method-capi_83bfd2befb82d702"></a>
@@ -10496,7 +10496,7 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 
 **Native result:** `void`.
 
-**Call shape [`netif_ip6_addr_set`](../net.lm2#L22084):**
+**Call shape [`netif_ip6_addr_set`](../net.lm2#L21141):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
@@ -10511,9 +10511,9 @@ note: call netif_ip6_addr_set_state() to set the address valid/temptative
 
 **C implementation:** [netif.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1370)
 
-Source: [netif.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1359) · [netif.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-534) · [LMX adapter: net.lm2:22076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22076) · [netif.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-536) · [LMX adapter: net.lm2:22076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22076)
+Source: [netif.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1359) · [netif.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-534) · [LMX adapter: net.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21133) · [netif.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-536) · [LMX adapter: net.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21133)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:536 (lwip: netif_ip6_addr_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-536) · [LMX adapter: net.lm2:22076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22076)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:536 (lwip: netif_ip6_addr_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-536) · [LMX adapter: net.lm2:21133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21133)
 
 
 <a id="method-capi_f165209ce296f021"></a>
@@ -10538,7 +10538,7 @@ void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 
 
 **Native result:** `void`.
 
-**Call shape [`netif_ip6_addr_set_parts`](../net.lm2#L22101):**
+**Call shape [`netif_ip6_addr_set_parts`](../net.lm2#L21158):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
@@ -10546,9 +10546,9 @@ net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 i
 
 **C implementation:** [netif.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1392)
 
-Source: [netif.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1381) · [netif.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-537) · [LMX adapter: net.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22089)
+Source: [netif.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1381) · [netif.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-537) · [LMX adapter: net.lm2:21146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21146)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:537 (lwip: netif_ip6_addr_set_parts)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-537) · [LMX adapter: net.lm2:22089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22089)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:537 (lwip: netif_ip6_addr_set_parts)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-537) · [LMX adapter: net.lm2:21146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21146)
 
 
 <a id="method-capi_8a800cd23640b783"></a>
@@ -10568,7 +10568,7 @@ void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t stat
 
 **Native result:** `void`.
 
-**Call shape [`netif_ip6_addr_set_state`](../net.lm2#L22128):**
+**Call shape [`netif_ip6_addr_set_state`](../net.lm2#L21185):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
@@ -10576,9 +10576,9 @@ net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
 
 **C implementation:** [netif.c:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1449)
 
-Source: [netif.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1438) · [netif.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-539) · [LMX adapter: net.lm2:22120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22120)
+Source: [netif.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1438) · [netif.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-539) · [LMX adapter: net.lm2:21177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21177)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:539 (lwip: netif_ip6_addr_set_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-539) · [LMX adapter: net.lm2:22120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22120)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:539 (lwip: netif_ip6_addr_set_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-539) · [LMX adapter: net.lm2:21177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21177)
 
 
 <a id="method-capi_ffc15dab90e065ea"></a>
@@ -10600,7 +10600,7 @@ err_t netif_loop_output ( struct netif * netif , struct pbuf * p )
 **Result:** ERR_OK if the packet has been sent
 ERR_MEM if the pbuf used to copy the packet couldn't be allocated
 
-**Call shape [`netif_loop_output`](../net.lm2#L22015):**
+**Call shape [`netif_loop_output`](../net.lm2#L21072):**
 
 ```lm2
 net\lwip\netif_loop_output(input_netif input_p)
@@ -10608,9 +10608,9 @@ net\lwip\netif_loop_output(input_netif input_p)
 
 **C implementation:** [netif.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1123)
 
-Source: [netif.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1107) · [netif.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-522) · [LMX adapter: net.lm2:22007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22007)
+Source: [netif.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1107) · [netif.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-522) · [LMX adapter: net.lm2:21064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21064)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:522 (lwip: netif_loop_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-522) · [LMX adapter: net.lm2:22007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22007)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:522 (lwip: netif_loop_output)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-522) · [LMX adapter: net.lm2:21064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21064)
 
 
 <a id="method-capi_1d0923af3de69e40"></a>
@@ -10630,7 +10630,7 @@ u8_t netif_name_to_index ( const char * name )
 
 **Native result:** `u8_t`.
 
-**Call shape [`netif_name_to_index`](../net.lm2#L19451):**
+**Call shape [`netif_name_to_index`](../net.lm2#L18736):**
 
 ```lm2
 net\lwip\netif_name_to_index(input_name)
@@ -10638,9 +10638,9 @@ net\lwip\netif_name_to_index(input_name)
 
 **C implementation:** [netif.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1693)
 
-Source: [netif.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1685) · [netif.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-573) · [LMX adapter: net.lm2:19446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19446)
+Source: [netif.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1685) · [netif.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-573) · [LMX adapter: net.lm2:18731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18731)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:573 (lwip: netif_name_to_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-573) · [LMX adapter: net.lm2:19446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19446)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:573 (lwip: netif_name_to_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-573) · [LMX adapter: net.lm2:18731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18731)
 
 
 <a id="method-capi_f575f96bfec1aa93"></a>
@@ -10660,7 +10660,7 @@ void netif_poll ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_poll`](../net.lm2#L25022):**
+**Call shape [`netif_poll`](../net.lm2#L23911):**
 
 ```lm2
 net\lwip\netif_poll(input_netif)
@@ -10668,9 +10668,9 @@ net\lwip\netif_poll(input_netif)
 
 **C implementation:** [netif.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1254)
 
-Source: [netif.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1247) · [netif.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-523) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1247) · [netif.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-523) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:523 (lwip: netif_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-523) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:523 (lwip: netif_poll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-523) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_522e0a31b7c9120b"></a>
@@ -10688,7 +10688,7 @@ void netif_poll_all ( void )
 
 **Native result:** `void`.
 
-**Call shape [`netif_poll_all`](../net.lm2#L24334):**
+**Call shape [`netif_poll_all`](../net.lm2#L23259):**
 
 ```lm2
 net\lwip\netif_poll_all()
@@ -10696,9 +10696,9 @@ net\lwip\netif_poll_all()
 
 **C implementation:** [netif.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1324)
 
-Source: [netif.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1320) · [netif.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-525) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [netif.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1320) · [netif.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-525) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:525 (lwip: netif_poll_all)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-525) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:525 (lwip: netif_poll_all)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-525) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 
 <a id="method-capi_04871a337bcf44d4"></a>
@@ -10716,7 +10716,7 @@ void netif_remove ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_remove`](../net.lm2#L25027):**
+**Call shape [`netif_remove`](../net.lm2#L23916):**
 
 ```lm2
 net\lwip\netif_remove(input_netif)
@@ -10724,9 +10724,9 @@ net\lwip\netif_remove(input_netif)
 
 **C implementation:** [netif.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-766)
 
-Source: [netif.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-759) · [netif.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-442) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-759) · [netif.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-442) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:442 (lwip: netif_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-442) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:442 (lwip: netif_remove)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-442) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_e8d72d0d47d1d530"></a>
@@ -10744,7 +10744,7 @@ void netif_remove_ext_callback ( netif_ext_callback_t * callback )
 
 **Native result:** `void`.
 
-**Call shape [`netif_remove_ext_callback`](../net.lm2#L24645):**
+**Call shape [`netif_remove_ext_callback`](../net.lm2#L23534):**
 
 ```lm2
 net\lwip\netif_remove_ext_callback(input_callback)
@@ -10752,9 +10752,9 @@ net\lwip\netif_remove_ext_callback(input_callback)
 
 **C implementation:** [netif.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1814)
 
-Source: [netif.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1808) · [netif.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-680) · [LMX adapter: net.lm2:24641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24641)
+Source: [netif.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1808) · [netif.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-680) · [LMX adapter: net.lm2:23530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23530)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:680 (lwip: netif_remove_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-680) · [LMX adapter: net.lm2:24641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24641)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:680 (lwip: netif_remove_ext_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-680) · [LMX adapter: net.lm2:23530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23530)
 
 
 <a id="method-capi_f65d1973a0cb9b82"></a>
@@ -10775,7 +10775,7 @@ void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const i
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_addr`](../net.lm2#L21777):**
+**Call shape [`netif_set_addr`](../net.lm2#L20834):**
 
 ```lm2
 net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
@@ -10783,9 +10783,9 @@ net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 
 **C implementation:** [netif.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-681)
 
-Source: [netif.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-670) · [netif.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-437) · [LMX adapter: net.lm2:21769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21769)
+Source: [netif.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-670) · [netif.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-437) · [LMX adapter: net.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20826)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:437 (lwip: netif_set_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-437) · [LMX adapter: net.lm2:21769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21769)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:437 (lwip: netif_set_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-437) · [LMX adapter: net.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20826)
 
 
 <a id="method-capi_b269b28cb5e4ff12"></a>
@@ -10803,7 +10803,7 @@ void netif_set_default ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_default`](../net.lm2#L25032):**
+**Call shape [`netif_set_default`](../net.lm2#L23921):**
 
 ```lm2
 net\lwip\netif_set_default(input_netif)
@@ -10811,9 +10811,9 @@ net\lwip\netif_set_default(input_netif)
 
 **C implementation:** [netif.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-851)
 
-Source: [netif.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-843) · [netif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-450) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-843) · [netif.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-450) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:450 (lwip: netif_set_default)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-450) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:450 (lwip: netif_set_default)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-450) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_16635fd59f351bde"></a>
@@ -10831,7 +10831,7 @@ void netif_set_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_down`](../net.lm2#L25037):**
+**Call shape [`netif_set_down`](../net.lm2#L23926):**
 
 ```lm2
 net\lwip\netif_set_down(input_netif)
@@ -10839,9 +10839,9 @@ net\lwip\netif_set_down(input_netif)
 
 **C implementation:** [netif.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-951)
 
-Source: [netif.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-475) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-475) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:475 (lwip: netif_set_down)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-475) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:475 (lwip: netif_set_down)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-475) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_0cebaa745abd6dc5"></a>
@@ -10860,7 +10860,7 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_gw`](../net.lm2#L21660):**
+**Call shape [`netif_set_gw`](../net.lm2#L20717):**
 
 ```lm2
 net\lwip\netif_set_gw(input_netif input_gw)
@@ -10875,9 +10875,9 @@ note: call netif_set_addr() if you also want to change ip address and netmask
 
 **C implementation:** [netif.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-644)
 
-Source: [netif.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-634) · [netif.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-455) · [LMX adapter: net.lm2:21654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21654)
+Source: [netif.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-634) · [netif.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-455) · [LMX adapter: net.lm2:20711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20711)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:455 (lwip: netif_set_gw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-455) · [LMX adapter: net.lm2:21654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21654)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:455 (lwip: netif_set_gw)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-455) · [LMX adapter: net.lm2:20711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20711)
 
 
 <a id="method-capi_9269998fdd5a4e05"></a>
@@ -10896,7 +10896,7 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_ipaddr`](../net.lm2#L21702):**
+**Call shape [`netif_set_ipaddr`](../net.lm2#L20759):**
 
 ```lm2
 net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
@@ -10912,9 +10912,9 @@ default gateway
 
 **C implementation:** [netif.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-523)
 
-Source: [netif.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-512) · [netif.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-453) · [LMX adapter: net.lm2:21696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21696)
+Source: [netif.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-512) · [netif.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-453) · [LMX adapter: net.lm2:20753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20753)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:453 (lwip: netif_set_ipaddr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-453) · [LMX adapter: net.lm2:21696](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21696)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:453 (lwip: netif_set_ipaddr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-453) · [LMX adapter: net.lm2:20753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20753)
 
 
 <a id="method-capi_fe218f40c8657c6c"></a>
@@ -10935,7 +10935,7 @@ void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn l
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_link_callback`](../net.lm2#L21551):**
+**Call shape [`netif_set_link_callback`](../net.lm2#L20608):**
 
 ```lm2
 net\lwip\netif_set_link_callback(input_netif input_link_callback)
@@ -10943,9 +10943,9 @@ net\lwip\netif_set_link_callback(input_netif input_link_callback)
 
 **C implementation:** [netif.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1096)
 
-Source: [netif.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-490) · [LMX adapter: net.lm2:21543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21543) · [netif.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-494) · [LMX adapter: net.lm2:21543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21543) · [netif.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-490) · [LMX adapter: net.lm2:21543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21543)
+Source: [netif.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-490) · [LMX adapter: net.lm2:20600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20600) · [netif.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-494) · [LMX adapter: net.lm2:20600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20600) · [netif.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-490) · [LMX adapter: net.lm2:20600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20600)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:494 (lwip: netif_set_link_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-494) · [LMX adapter: net.lm2:21543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21543)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:494 (lwip: netif_set_link_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-494) · [LMX adapter: net.lm2:20600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20600)
 
 
 <a id="method-capi_4a43a6c6f8c6acc2"></a>
@@ -10963,7 +10963,7 @@ void netif_set_link_down ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_link_down`](../net.lm2#L25042):**
+**Call shape [`netif_set_link_down`](../net.lm2#L23931):**
 
 ```lm2
 net\lwip\netif_set_link_down(input_netif)
@@ -10971,9 +10971,9 @@ net\lwip\netif_set_link_down(input_netif)
 
 **C implementation:** [netif.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1058)
 
-Source: [netif.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-489) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-489) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:489 (lwip: netif_set_link_down)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-489) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:489 (lwip: netif_set_link_down)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-489) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_00d2eb4c22c1f45a"></a>
@@ -10991,7 +10991,7 @@ void netif_set_link_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_link_up`](../net.lm2#L25047):**
+**Call shape [`netif_set_link_up`](../net.lm2#L23936):**
 
 ```lm2
 net\lwip\netif_set_link_up(input_netif)
@@ -10999,9 +10999,9 @@ net\lwip\netif_set_link_up(input_netif)
 
 **C implementation:** [netif.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1020)
 
-Source: [netif.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-488) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-488) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:488 (lwip: netif_set_link_up)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-488) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:488 (lwip: netif_set_link_up)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-488) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_44ce142747b79a91"></a>
@@ -11020,7 +11020,7 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_netmask`](../net.lm2#L21712):**
+**Call shape [`netif_set_netmask`](../net.lm2#L20769):**
 
 ```lm2
 net\lwip\netif_set_netmask(input_netif input_netmask)
@@ -11036,9 +11036,9 @@ default gateway
 
 **C implementation:** [netif.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-583)
 
-Source: [netif.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-572) · [netif.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-454) · [LMX adapter: net.lm2:21706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21706)
+Source: [netif.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-572) · [netif.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-454) · [LMX adapter: net.lm2:20763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20763)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:454 (lwip: netif_set_netmask)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-454) · [LMX adapter: net.lm2:21706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21706)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:454 (lwip: netif_set_netmask)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-454) · [LMX adapter: net.lm2:20763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20763)
 
 
 <a id="method-capi_7673b90c0527cf01"></a>
@@ -11057,7 +11057,7 @@ void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_remove_callback`](../net.lm2#L21562):**
+**Call shape [`netif_set_remove_callback`](../net.lm2#L20619):**
 
 ```lm2
 net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
@@ -11065,9 +11065,9 @@ net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
 
 **C implementation:** [netif.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1005)
 
-Source: [netif.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-485) · [LMX adapter: net.lm2:21555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21555)
+Source: [netif.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-485) · [LMX adapter: net.lm2:20612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20612)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:485 (lwip: netif_set_remove_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-485) · [LMX adapter: net.lm2:21555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21555)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:485 (lwip: netif_set_remove_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-485) · [LMX adapter: net.lm2:20612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20612)
 
 
 <a id="method-capi_83f5b2991594798d"></a>
@@ -11086,7 +11086,7 @@ void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_status_callback`](../net.lm2#L21573):**
+**Call shape [`netif_set_status_callback`](../net.lm2#L20630):**
 
 ```lm2
 net\lwip\netif_set_status_callback(input_netif input_status_callback)
@@ -11094,9 +11094,9 @@ net\lwip\netif_set_status_callback(input_netif input_status_callback)
 
 **C implementation:** [netif.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-989)
 
-Source: [netif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-476) · [LMX adapter: net.lm2:21566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21566) · [netif.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-482) · [LMX adapter: net.lm2:21566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21566) · [netif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-476) · [LMX adapter: net.lm2:21566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21566)
+Source: [netif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-476) · [LMX adapter: net.lm2:20623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20623) · [netif.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-482) · [LMX adapter: net.lm2:20623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20623) · [netif.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-476) · [LMX adapter: net.lm2:20623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:482 (lwip: netif_set_status_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-482) · [LMX adapter: net.lm2:21566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21566)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:482 (lwip: netif_set_status_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-482) · [LMX adapter: net.lm2:20623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20623)
 
 
 <a id="method-capi_21727c4f53e30489"></a>
@@ -11114,7 +11114,7 @@ void netif_set_up ( struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`netif_set_up`](../net.lm2#L25052):**
+**Call shape [`netif_set_up`](../net.lm2#L23941):**
 
 ```lm2
 net\lwip\netif_set_up(input_netif)
@@ -11122,9 +11122,9 @@ net\lwip\netif_set_up(input_netif)
 
 **C implementation:** [netif.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-873)
 
-Source: [netif.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-474) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+Source: [netif.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-474) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:474 (lwip: netif_set_up)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-474) · [LMX adapter: net.lm2:24923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24923)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:474 (lwip: netif_set_up)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-474) · [LMX adapter: net.lm2:23812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
 
 
 <a id="method-capi_df342eb4b91db5a3"></a>
@@ -11146,13 +11146,13 @@ err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr ,
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_arp_add`](../net.lm2#L20680):**
+**Call shape [`netifapi_arp_add`](../net.lm2#L19737):**
 
 ```lm2
 net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 ```
 
-Source: [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:20671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20671) · [netifapi.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-66) · [LMX adapter: net.lm2:20671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20671) · [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:20671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20671)
+Source: [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728) · [netifapi.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-66) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728) · [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11175,13 +11175,13 @@ err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry 
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_arp_remove`](../net.lm2#L20635):**
+**Call shape [`netifapi_arp_remove`](../net.lm2#L19692):**
 
 ```lm2
 net\lwip\netifapi_arp_remove(input_ipaddr input_type)
 ```
 
-Source: [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:20628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20628) · [netifapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-68) · [LMX adapter: net.lm2:20628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20628) · [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:20628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20628)
+Source: [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685) · [netifapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-68) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685) · [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11209,13 +11209,13 @@ err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_netif_add`](../net.lm2#L21751):**
+**Call shape [`netifapi_netif_add`](../net.lm2#L20808):**
 
 ```lm2
 net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
-Source: [netifapi.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-71) · [LMX adapter: net.lm2:21736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21736)
+Source: [netifapi.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-71) · [LMX adapter: net.lm2:20793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20793)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11239,13 +11239,13 @@ err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc ,
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_netif_common`](../net.lm2#L21589):**
+**Call shape [`netifapi_netif_common`](../net.lm2#L20646):**
 
 ```lm2
 net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 ```
 
-Source: [netifapi.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-82) · [LMX adapter: net.lm2:21578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21578)
+Source: [netifapi.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-82) · [LMX adapter: net.lm2:20635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20635)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11268,13 +11268,13 @@ err_t netifapi_netif_index_to_name ( u8_t index , char * name )
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_netif_index_to_name`](../net.lm2#L23882):**
+**Call shape [`netifapi_netif_index_to_name`](../net.lm2#L22939):**
 
 ```lm2
 net\lwip\netifapi_netif_index_to_name(input_index input_name)
 ```
 
-Source: [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:23875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23875) · [netifapi.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-88) · [LMX adapter: net.lm2:23875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23875) · [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:23875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23875)
+Source: [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932) · [netifapi.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-88) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932) · [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11297,13 +11297,13 @@ err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_netif_name_to_index`](../net.lm2#L20056):**
+**Call shape [`netifapi_netif_name_to_index`](../net.lm2#L19113):**
 
 ```lm2
 net\lwip\netifapi_netif_name_to_index(input_name input_index)
 ```
 
-Source: [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:20049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20049) · [netifapi.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-86) · [LMX adapter: net.lm2:20049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20049) · [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:20049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20049)
+Source: [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106) · [netifapi.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-86) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106) · [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11328,13 +11328,13 @@ err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr
 
 **Native result:** `err_t`.
 
-**Call shape [`netifapi_netif_set_addr`](../net.lm2#L21765):**
+**Call shape [`netifapi_netif_set_addr`](../net.lm2#L20822):**
 
 ```lm2
 net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
-Source: [netifapi.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-78) · [LMX adapter: net.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21756)
+Source: [netifapi.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-78) · [LMX adapter: net.lm2:20813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20813)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11359,7 +11359,7 @@ u8_t pbuf_add_header ( struct pbuf * p , size_t header_size_increment )
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape [`pbuf_add_header`](../net.lm2#L22738):**
+**Call shape [`pbuf_add_header`](../net.lm2#L21795):**
 
 ```lm2
 net\lwip\pbuf_add_header(input_p input_header_size_increment)
@@ -11377,9 +11377,9 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **C implementation:** [pbuf.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-556)
 
-Source: [pbuf.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-535) · [pbuf.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
+Source: [pbuf.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-535) · [pbuf.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:21783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21783)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:288 (lwip: pbuf_add_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:22726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:288 (lwip: pbuf_add_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-288) · [LMX adapter: net.lm2:21783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21783)
 
 
 <a id="method-capi_f8a1dfc1fd2cd4bb"></a>
@@ -11402,7 +11402,7 @@ u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 
 **Native result:** `u8_t`.
 
-**Call shape [`pbuf_add_header_force`](../net.lm2#L22746):**
+**Call shape [`pbuf_add_header_force`](../net.lm2#L21803):**
 
 ```lm2
 net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
@@ -11410,9 +11410,9 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 
 **C implementation:** [pbuf.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-566)
 
-Source: [pbuf.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561) · [pbuf.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726) · [pbuf.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561)
+Source: [pbuf.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561) · [pbuf.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:21783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21783) · [pbuf.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-561)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:289 (lwip: pbuf_add_header_force)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:22726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22726)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:289 (lwip: pbuf_add_header_force)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-289) · [LMX adapter: net.lm2:21783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21783)
 
 
 <a id="method-capi_d27c9a6134b27af4"></a>
@@ -11437,7 +11437,7 @@ struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
 **Result:** the allocated pbuf. If multiple pbufs where allocated, this
 is the first pbuf of a pbuf chain.
 
-**Call shape [`pbuf_alloc`](../net.lm2#L20485):**
+**Call shape [`pbuf_alloc`](../net.lm2#L19542):**
 
 ```lm2
 net\lwip\pbuf_alloc(input_l input_length input_type)
@@ -11445,9 +11445,9 @@ net\lwip\pbuf_alloc(input_l input_length input_type)
 
 **C implementation:** [pbuf.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-226)
 
-Source: [pbuf.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-193) · [pbuf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-272) · [LMX adapter: net.lm2:20466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20466) · [pbuf.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-275) · [LMX adapter: net.lm2:20466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20466)
+Source: [pbuf.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-193) · [pbuf.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-272) · [LMX adapter: net.lm2:19523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19523) · [pbuf.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-275) · [LMX adapter: net.lm2:19523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19523)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:275 (lwip: pbuf_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-275) · [LMX adapter: net.lm2:20466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20466)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:275 (lwip: pbuf_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-275) · [LMX adapter: net.lm2:19523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19523)
 
 
 <a id="method-capi_f608665e3e9667c2"></a>
@@ -11469,7 +11469,7 @@ struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type t
 
 **Result:** the allocated pbuf.
 
-**Call shape [`pbuf_alloc_reference`](../net.lm2#L20576):**
+**Call shape [`pbuf_alloc_reference`](../net.lm2#L19633):**
 
 ```lm2
 net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
@@ -11477,9 +11477,9 @@ net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
 
 **C implementation:** [pbuf.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-329)
 
-Source: [pbuf.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-304) · [pbuf.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-276) · [LMX adapter: net.lm2:20562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20562)
+Source: [pbuf.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-304) · [pbuf.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-276) · [LMX adapter: net.lm2:19619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19619)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:276 (lwip: pbuf_alloc_reference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-276) · [LMX adapter: net.lm2:20562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20562)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:276 (lwip: pbuf_alloc_reference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-276) · [LMX adapter: net.lm2:19619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19619)
 
 
 <a id="method-capi_57e08556a47fae8e"></a>
@@ -11504,7 +11504,7 @@ struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type
 
 **Native result:** `struct pbuf *`.
 
-**Call shape [`pbuf_alloced_custom`](../net.lm2#L20509):**
+**Call shape [`pbuf_alloced_custom`](../net.lm2#L19566):**
 
 ```lm2
 net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
@@ -11512,9 +11512,9 @@ net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_paylo
 
 **C implementation:** [pbuf.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-365)
 
-Source: [pbuf.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-347) · [pbuf.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-278) · [LMX adapter: net.lm2:20490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20490)
+Source: [pbuf.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-347) · [pbuf.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-278) · [LMX adapter: net.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19547)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:278 (lwip: pbuf_alloced_custom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-278) · [LMX adapter: net.lm2:20490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20490)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:278 (lwip: pbuf_alloced_custom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-278) · [LMX adapter: net.lm2:19547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19547)
 
 
 <a id="method-capi_9a0600b62305ce72"></a>
@@ -11533,7 +11533,7 @@ void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_cat`](../net.lm2#L25087):**
+**Call shape [`pbuf_cat`](../net.lm2#L23976):**
 
 ```lm2
 net\lwip\pbuf_cat(input_head input_tail)
@@ -11541,9 +11541,9 @@ net\lwip\pbuf_cat(input_head input_tail)
 
 **C implementation:** [pbuf.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-857)
 
-Source: [pbuf.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-295) · [LMX adapter: net.lm2:25082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25082)
+Source: [pbuf.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-295) · [LMX adapter: net.lm2:23971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23971)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:295 (lwip: pbuf_cat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-295) · [LMX adapter: net.lm2:25082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25082)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:295 (lwip: pbuf_cat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-295) · [LMX adapter: net.lm2:23971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23971)
 
 
 <a id="method-capi_c6538354f7bb674f"></a>
@@ -11562,7 +11562,7 @@ void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_chain`](../net.lm2#L25093):**
+**Call shape [`pbuf_chain`](../net.lm2#L23982):**
 
 ```lm2
 net\lwip\pbuf_chain(input_head input_tail)
@@ -11582,9 +11582,9 @@ The ->ref field of the first pbuf of the tail chain is adjusted.
 
 **C implementation:** [pbuf.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-900)
 
-Source: [pbuf.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-882) · [pbuf.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-296) · [LMX adapter: net.lm2:25082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25082)
+Source: [pbuf.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-882) · [pbuf.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-296) · [LMX adapter: net.lm2:23971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23971)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:296 (lwip: pbuf_chain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-296) · [LMX adapter: net.lm2:25082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25082)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:296 (lwip: pbuf_chain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-296) · [LMX adapter: net.lm2:23971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23971)
 
 
 <a id="method-capi_5e9b6def63c2017b"></a>
@@ -11606,7 +11606,7 @@ u16_t pbuf_clen ( const struct pbuf * p )
 
 **Result:** the number of pbufs in a chain
 
-**Call shape [`pbuf_clen`](../net.lm2#L24636):**
+**Call shape [`pbuf_clen`](../net.lm2#L23525):**
 
 ```lm2
 net\lwip\pbuf_clen(input_p)
@@ -11614,9 +11614,9 @@ net\lwip\pbuf_clen(input_p)
 
 **C implementation:** [pbuf.c:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-813)
 
-Source: [pbuf.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-806) · [pbuf.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-294) · [LMX adapter: net.lm2:24629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24629)
+Source: [pbuf.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-806) · [pbuf.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-294) · [LMX adapter: net.lm2:23518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:294 (lwip: pbuf_clen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-294) · [LMX adapter: net.lm2:24629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24629)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:294 (lwip: pbuf_clen)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-294) · [LMX adapter: net.lm2:23518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23518)
 
 
 <a id="method-capi_f5eb6af44d0edd77"></a>
@@ -11638,7 +11638,7 @@ struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
 
 **Result:** a new pbuf or NULL if allocation fails
 
-**Call shape [`pbuf_clone`](../net.lm2#L20461):**
+**Call shape [`pbuf_clone`](../net.lm2#L19518):**
 
 ```lm2
 net\lwip\pbuf_clone(input_l input_type input_p)
@@ -11646,9 +11646,9 @@ net\lwip\pbuf_clone(input_l input_type input_p)
 
 **C implementation:** [pbuf.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1346)
 
-Source: [pbuf.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1333) · [pbuf.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-306) · [LMX adapter: net.lm2:20451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20451)
+Source: [pbuf.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1333) · [pbuf.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-306) · [LMX adapter: net.lm2:19508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19508)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:306 (lwip: pbuf_clone)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-306) · [LMX adapter: net.lm2:20451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20451)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:306 (lwip: pbuf_clone)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-306) · [LMX adapter: net.lm2:19508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19508)
 
 
 <a id="method-capi_2a5185e81d1af10d"></a>
@@ -11670,7 +11670,7 @@ struct pbuf * pbuf_coalesce ( struct pbuf * p , pbuf_layer layer )
 **Result:** a new, single pbuf (p->next is NULL)
 or the old pbuf if allocation fails
 
-**Call shape [`pbuf_coalesce`](../net.lm2#L22283):**
+**Call shape [`pbuf_coalesce`](../net.lm2#L21340):**
 
 ```lm2
 net\lwip\pbuf_coalesce(input_p input_layer)
@@ -11678,9 +11678,9 @@ net\lwip\pbuf_coalesce(input_p input_layer)
 
 **C implementation:** [pbuf.c:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1318)
 
-Source: [pbuf.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1304) · [pbuf.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-305) · [LMX adapter: net.lm2:22275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22275)
+Source: [pbuf.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1304) · [pbuf.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-305) · [LMX adapter: net.lm2:21332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21332)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:305 (lwip: pbuf_coalesce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-305) · [LMX adapter: net.lm2:22275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22275)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:305 (lwip: pbuf_coalesce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-305) · [LMX adapter: net.lm2:21332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21332)
 
 
 <a id="method-capi_5a8e5eaaa2b90886"></a>
@@ -11704,7 +11704,7 @@ ERR_ARG if one of the pbufs is NULL or p_to is not big
 enough to hold p_from
 ERR_VAL if any of the pbufs are part of a queue
 
-**Call shape [`pbuf_copy`](../net.lm2#L22506):**
+**Call shape [`pbuf_copy`](../net.lm2#L21563):**
 
 ```lm2
 net\lwip\pbuf_copy(input_p_to input_p_from)
@@ -11712,9 +11712,9 @@ net\lwip\pbuf_copy(input_p_to input_p_from)
 
 **C implementation:** [pbuf.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-962)
 
-Source: [pbuf.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-947) · [pbuf.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-298) · [LMX adapter: net.lm2:22497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22497)
+Source: [pbuf.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-947) · [pbuf.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-298) · [LMX adapter: net.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21554)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:298 (lwip: pbuf_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-298) · [LMX adapter: net.lm2:22497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22497)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:298 (lwip: pbuf_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-298) · [LMX adapter: net.lm2:21554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21554)
 
 
 <a id="method-capi_fc3d521819fc1b48"></a>
@@ -11737,7 +11737,7 @@ u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u
 
 **Result:** the number of bytes copied, or 0 on failure
 
-**Call shape [`pbuf_copy_partial`](../net.lm2#L20796):**
+**Call shape [`pbuf_copy_partial`](../net.lm2#L19853):**
 
 ```lm2
 net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
@@ -11745,9 +11745,9 @@ net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
 
 **C implementation:** [pbuf.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1061)
 
-Source: [pbuf.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1048) · [pbuf.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-300) · [LMX adapter: net.lm2:20784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20784)
+Source: [pbuf.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1048) · [pbuf.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-300) · [LMX adapter: net.lm2:19841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19841)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:300 (lwip: pbuf_copy_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-300) · [LMX adapter: net.lm2:20784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20784)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:300 (lwip: pbuf_copy_partial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-300) · [LMX adapter: net.lm2:19841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19841)
 
 
 <a id="method-capi_853cd65c1eacffcb"></a>
@@ -11773,7 +11773,7 @@ ERR_ARG if one of the pbufs is NULL or p_from is shorter than copy_len
 or p_to is not big enough to hold copy_len at offset
 ERR_VAL if any of the pbufs are part of a queue
 
-**Call shape [`pbuf_copy_partial_pbuf`](../net.lm2#L22523):**
+**Call shape [`pbuf_copy_partial_pbuf`](../net.lm2#L21580):**
 
 ```lm2
 net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
@@ -11781,9 +11781,9 @@ net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_off
 
 **C implementation:** [pbuf.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-989)
 
-Source: [pbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-971) · [pbuf.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-299) · [LMX adapter: net.lm2:22511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22511)
+Source: [pbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-971) · [pbuf.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-299) · [LMX adapter: net.lm2:21568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21568)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:299 (lwip: pbuf_copy_partial_pbuf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-299) · [LMX adapter: net.lm2:22511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22511)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:299 (lwip: pbuf_copy_partial_pbuf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-299) · [LMX adapter: net.lm2:21568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21568)
 
 
 <a id="method-capi_38cb854d2ed0a991"></a>
@@ -11805,7 +11805,7 @@ struct pbuf * pbuf_dechain ( struct pbuf * p )
 
 **Result:** remainder of the pbuf chain, or NULL if it was de-allocated.
 
-**Call shape [`pbuf_dechain`](../net.lm2#L25118):**
+**Call shape [`pbuf_dechain`](../net.lm2#L24007):**
 
 ```lm2
 net\lwip\pbuf_dechain(input_p)
@@ -11822,9 +11822,9 @@ note: May not be called on a packet queue.
 
 **C implementation:** [pbuf.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-917)
 
-Source: [pbuf.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-908) · [pbuf.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-297) · [LMX adapter: net.lm2:25097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25097)
+Source: [pbuf.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-908) · [pbuf.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-297) · [LMX adapter: net.lm2:23986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23986)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:297 (lwip: pbuf_dechain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-297) · [LMX adapter: net.lm2:25097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25097)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:297 (lwip: pbuf_dechain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-297) · [LMX adapter: net.lm2:23986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23986)
 
 
 <a id="method-capi_175eba5d46b20ad3"></a>
@@ -11851,7 +11851,7 @@ err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dat
 **Result:** ERR_OK if successful, another error if the data does not fit
 within the (first) pbuf (no pbuf queues!)
 
-**Call shape [`pbuf_fill_chksum`](../net.lm2#L22807):**
+**Call shape [`pbuf_fill_chksum`](../net.lm2#L21864):**
 
 ```lm2
 net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
@@ -11859,9 +11859,9 @@ net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len inp
 
 **C implementation:** [pbuf.c:1374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1374)
 
-Source: [pbuf.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1361) · [pbuf.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-308) · [LMX adapter: net.lm2:22792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22792)
+Source: [pbuf.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1361) · [pbuf.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-308) · [LMX adapter: net.lm2:21849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21849)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:308 (lwip: pbuf_fill_chksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-308) · [LMX adapter: net.lm2:22792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22792)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:308 (lwip: pbuf_fill_chksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-308) · [LMX adapter: net.lm2:21849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21849)
 
 
 <a id="method-capi_79485116dcb034a4"></a>
@@ -11884,7 +11884,7 @@ u8_t pbuf_free ( struct pbuf * p )
 **Result:** the number of pbufs that were de-allocated
 from the head of the chain.
 
-**Call shape [`pbuf_free`](../net.lm2#L25150):**
+**Call shape [`pbuf_free`](../net.lm2#L24039):**
 
 ```lm2
 net\lwip\pbuf_free(input_p)
@@ -11909,9 +11909,9 @@ that refer to the pbuf (or into the pbuf).
 
 **C implementation:** [pbuf.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-729)
 
-Source: [pbuf.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-695) · [pbuf.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-293) · [LMX adapter: net.lm2:25143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25143)
+Source: [pbuf.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-695) · [pbuf.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-293) · [LMX adapter: net.lm2:24032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24032)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:293 (lwip: pbuf_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-293) · [LMX adapter: net.lm2:25143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25143)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:293 (lwip: pbuf_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-293) · [LMX adapter: net.lm2:24032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24032)
 
 
 <a id="method-capi_4b79651837d41363"></a>
@@ -11933,13 +11933,13 @@ err_t pbuf_free_callback ( struct pbuf * p )
 
 **Native result:** `err_t`.
 
-**Call shape [`pbuf_free_callback`](../net.lm2#L25128):**
+**Call shape [`pbuf_free_callback`](../net.lm2#L24017):**
 
 ```lm2
 net\lwip\pbuf_free_callback(input_p)
 ```
 
-Source: [tcpip.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-95) · [LMX adapter: net.lm2:25122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25122) · [tcpip.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-96) · [LMX adapter: net.lm2:25122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25122)
+Source: [tcpip.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-95) · [LMX adapter: net.lm2:24011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011) · [tcpip.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-96) · [LMX adapter: net.lm2:24011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -11964,7 +11964,7 @@ struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 
 **Result:** the new head pbuf
 
-**Call shape [`pbuf_free_header`](../net.lm2#L22787):**
+**Call shape [`pbuf_free_header`](../net.lm2#L21844):**
 
 ```lm2
 net\lwip\pbuf_free_header(input_q input_size)
@@ -11972,9 +11972,9 @@ net\lwip\pbuf_free_header(input_q input_size)
 
 **C implementation:** [pbuf.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-676)
 
-Source: [pbuf.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-666) · [pbuf.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22777)
+Source: [pbuf.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-666) · [pbuf.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:21834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21834)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:291 (lwip: pbuf_free_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:22777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22777)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:291 (lwip: pbuf_free_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-291) · [LMX adapter: net.lm2:21834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21834)
 
 
 <a id="method-capi_74e0b0da2544998e"></a>
@@ -11992,7 +11992,7 @@ void pbuf_free_ooseq ( void )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_free_ooseq`](../net.lm2#L24341):**
+**Call shape [`pbuf_free_ooseq`](../net.lm2#L23266):**
 
 ```lm2
 net\lwip\pbuf_free_ooseq()
@@ -12008,9 +12008,9 @@ can only be used with NO_SYS=0 and through tcpip_callback.
 
 **C implementation:** [pbuf.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-128)
 
-Source: [pbuf.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-116) · [pbuf.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-259) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [pbuf.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-116) · [pbuf.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-259) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:259 (lwip: pbuf_free_ooseq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-259) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:259 (lwip: pbuf_free_ooseq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-259) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 
 <a id="method-capi_f63d56856f0c5228"></a>
@@ -12031,7 +12031,7 @@ u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
 
 **Result:** byte at an offset into p OR ZERO IF 'offset' >= p->tot_len
 
-**Call shape [`pbuf_get_at`](../net.lm2#L20821):**
+**Call shape [`pbuf_get_at`](../net.lm2#L19878):**
 
 ```lm2
 net\lwip\pbuf_get_at(input_p input_offset)
@@ -12039,9 +12039,9 @@ net\lwip\pbuf_get_at(input_p input_offset)
 
 **C implementation:** [pbuf.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1411)
 
-Source: [pbuf.c:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1401) · [pbuf.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-315) · [LMX adapter: net.lm2:20813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20813)
+Source: [pbuf.c:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1401) · [pbuf.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-315) · [LMX adapter: net.lm2:19870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19870)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:315 (lwip: pbuf_get_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-315) · [LMX adapter: net.lm2:20813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20813)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:315 (lwip: pbuf_get_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-315) · [LMX adapter: net.lm2:19870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19870)
 
 
 <a id="method-capi_7e6686b96054e8a3"></a>
@@ -12067,7 +12067,7 @@ void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufs
 - pointer to 'buffer' if data was not contiguous and had to be copied
 - NULL on error
 
-**Call shape [`pbuf_get_contiguous`](../net.lm2#L20779):**
+**Call shape [`pbuf_get_contiguous`](../net.lm2#L19836):**
 
 ```lm2
 net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
@@ -12075,9 +12075,9 @@ net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_
 
 **C implementation:** [pbuf.c:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1111)
 
-Source: [pbuf.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1093) · [pbuf.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-301) · [LMX adapter: net.lm2:20763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20763)
+Source: [pbuf.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1093) · [pbuf.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-301) · [LMX adapter: net.lm2:19820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19820)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:301 (lwip: pbuf_get_contiguous)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-301) · [LMX adapter: net.lm2:20763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20763)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:301 (lwip: pbuf_get_contiguous)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-301) · [LMX adapter: net.lm2:19820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19820)
 
 
 <a id="method-capi_893076b6f59346b4"></a>
@@ -12100,7 +12100,7 @@ u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape [`pbuf_header`](../net.lm2#L22712):**
+**Call shape [`pbuf_header`](../net.lm2#L21769):**
 
 ```lm2
 net\lwip\pbuf_header(input_p input_header_size)
@@ -12118,9 +12118,9 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **C implementation:** [pbuf.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-651)
 
-Source: [pbuf.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-630) · [pbuf.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
+Source: [pbuf.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-630) · [pbuf.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21756)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:286 (lwip: pbuf_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:22699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:286 (lwip: pbuf_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-286) · [LMX adapter: net.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21756)
 
 
 <a id="method-capi_5c1d7fd536950af0"></a>
@@ -12143,7 +12143,7 @@ u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 
 **Native result:** `u8_t`.
 
-**Call shape [`pbuf_header_force`](../net.lm2#L22721):**
+**Call shape [`pbuf_header_force`](../net.lm2#L21778):**
 
 ```lm2
 net\lwip\pbuf_header_force(input_p input_header_size)
@@ -12151,9 +12151,9 @@ net\lwip\pbuf_header_force(input_p input_header_size)
 
 **C implementation:** [pbuf.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-661)
 
-Source: [pbuf.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656) · [pbuf.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699) · [pbuf.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656)
+Source: [pbuf.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656) · [pbuf.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21756) · [pbuf.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-656)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:287 (lwip: pbuf_header_force)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:22699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22699)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:287 (lwip: pbuf_header_force)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-287) · [LMX adapter: net.lm2:21756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21756)
 
 
 <a id="method-capi_1b399559c72437f7"></a>
@@ -12177,7 +12177,7 @@ u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16
 **Result:** zero if equal, nonzero otherwise
 (0xffff if p is too short, diffoffset+1 otherwise)
 
-**Call shape [`pbuf_memcmp`](../net.lm2#L20838):**
+**Call shape [`pbuf_memcmp`](../net.lm2#L19895):**
 
 ```lm2
 net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
@@ -12185,9 +12185,9 @@ net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
 
 **C implementation:** [pbuf.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1474)
 
-Source: [pbuf.c:1462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1462) · [pbuf.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-318) · [LMX adapter: net.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20826)
+Source: [pbuf.c:1462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1462) · [pbuf.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-318) · [LMX adapter: net.lm2:19883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19883)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:318 (lwip: pbuf_memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-318) · [LMX adapter: net.lm2:20826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20826)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:318 (lwip: pbuf_memcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-318) · [LMX adapter: net.lm2:19883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19883)
 
 
 <a id="method-capi_8966f2ef2ab887fb"></a>
@@ -12210,7 +12210,7 @@ u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , 
 
 **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-**Call shape [`pbuf_memfind`](../net.lm2#L20758):**
+**Call shape [`pbuf_memfind`](../net.lm2#L19815):**
 
 ```lm2
 net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
@@ -12218,9 +12218,9 @@ net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
 
 **C implementation:** [pbuf.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1516)
 
-Source: [pbuf.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1503) · [pbuf.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-319) · [LMX adapter: net.lm2:20746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20746)
+Source: [pbuf.c:1503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1503) · [pbuf.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-319) · [LMX adapter: net.lm2:19803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19803)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:319 (lwip: pbuf_memfind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-319) · [LMX adapter: net.lm2:20746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20746)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:319 (lwip: pbuf_memfind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-319) · [LMX adapter: net.lm2:19803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19803)
 
 
 <a id="method-capi_25cc017e790a1539"></a>
@@ -12240,7 +12240,7 @@ void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_put_at`](../net.lm2#L22835):**
+**Call shape [`pbuf_put_at`](../net.lm2#L21892):**
 
 ```lm2
 net\lwip\pbuf_put_at(input_p input_offset input_data)
@@ -12248,9 +12248,9 @@ net\lwip\pbuf_put_at(input_p input_offset input_data)
 
 **C implementation:** [pbuf.c:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1451)
 
-Source: [pbuf.c:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1441) · [pbuf.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-317) · [LMX adapter: net.lm2:22827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22827)
+Source: [pbuf.c:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1441) · [pbuf.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-317) · [LMX adapter: net.lm2:21884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21884)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:317 (lwip: pbuf_put_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-317) · [LMX adapter: net.lm2:22827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22827)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:317 (lwip: pbuf_put_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-317) · [LMX adapter: net.lm2:21884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21884)
 
 
 <a id="method-capi_302077756eac27ea"></a>
@@ -12269,7 +12269,7 @@ void pbuf_realloc ( struct pbuf * p , u16_t size )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_realloc`](../net.lm2#L22773):**
+**Call shape [`pbuf_realloc`](../net.lm2#L21830):**
 
 ```lm2
 net\lwip\pbuf_realloc(input_p input_size)
@@ -12287,9 +12287,9 @@ note: Despite its name, pbuf_realloc cannot grow the size of a pbuf (chain).
 
 **C implementation:** [pbuf.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-404)
 
-Source: [pbuf.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-387) · [pbuf.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-282) · [LMX adapter: net.lm2:22765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22765)
+Source: [pbuf.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-387) · [pbuf.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-282) · [LMX adapter: net.lm2:21822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21822)
 
-**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:282 (lwip: pbuf_realloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-282) · [LMX adapter: net.lm2:22765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22765)
+**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:282 (lwip: pbuf_realloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-282) · [LMX adapter: net.lm2:21822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21822)
 
 
 <a id="method-capi_478c20fa9a67a479"></a>
@@ -12307,7 +12307,7 @@ void pbuf_ref ( struct pbuf * p )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_ref`](../net.lm2#L25170):**
+**Call shape [`pbuf_ref`](../net.lm2#L24059):**
 
 ```lm2
 net\lwip\pbuf_ref(input_p)
@@ -12315,9 +12315,9 @@ net\lwip\pbuf_ref(input_p)
 
 **C implementation:** [pbuf.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-833)
 
-Source: [pbuf.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-825) · [pbuf.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-292) · [LMX adapter: net.lm2:25154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25154)
+Source: [pbuf.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-825) · [pbuf.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-292) · [LMX adapter: net.lm2:24043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24043)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:292 (lwip: pbuf_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-292) · [LMX adapter: net.lm2:25154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25154)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:292 (lwip: pbuf_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-292) · [LMX adapter: net.lm2:24043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24043)
 
 
 <a id="method-capi_3ad1a9c7b5b5781c"></a>
@@ -12340,7 +12340,7 @@ u8_t pbuf_remove_header ( struct pbuf * p , size_t header_size )
 
 **Result:** non-zero on failure, zero on success.
 
-**Call shape [`pbuf_remove_header`](../net.lm2#L22760):**
+**Call shape [`pbuf_remove_header`](../net.lm2#L21817):**
 
 ```lm2
 net\lwip\pbuf_remove_header(input_p input_header_size)
@@ -12358,9 +12358,9 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 
 **C implementation:** [pbuf.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-587)
 
-Source: [pbuf.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-571) · [pbuf.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22750)
+Source: [pbuf.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-571) · [pbuf.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:21807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21807)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:290 (lwip: pbuf_remove_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:22750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22750)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:290 (lwip: pbuf_remove_header)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-290) · [LMX adapter: net.lm2:21807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21807)
 
 
 <a id="method-capi_79a5301de8ad5e33"></a>
@@ -12382,7 +12382,7 @@ struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offse
 
 **Result:** the pbuf in the queue where the offset is or NULL when the offset is too high
 
-**Call shape [`pbuf_skip`](../net.lm2#L22822):**
+**Call shape [`pbuf_skip`](../net.lm2#L21879):**
 
 ```lm2
 net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
@@ -12390,9 +12390,9 @@ net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 
 **C implementation:** [pbuf.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1218)
 
-Source: [pbuf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1208) · [pbuf.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-304) · [LMX adapter: net.lm2:22812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22812)
+Source: [pbuf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1208) · [pbuf.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-304) · [LMX adapter: net.lm2:21869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:304 (lwip: pbuf_skip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-304) · [LMX adapter: net.lm2:22812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22812)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:304 (lwip: pbuf_skip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-304) · [LMX adapter: net.lm2:21869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21869)
 
 
 <a id="method-capi_6b24b62f7330f10c"></a>
@@ -12413,7 +12413,7 @@ void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 
 **Native result:** `void`.
 
-**Call shape [`pbuf_split_64k`](../net.lm2#L22538):**
+**Call shape [`pbuf_split_64k`](../net.lm2#L21595):**
 
 ```lm2
 net\lwip\pbuf_split_64k(input_p input_rest)
@@ -12421,9 +12421,9 @@ net\lwip\pbuf_split_64k(input_p input_rest)
 
 **C implementation:** [pbuf.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1153)
 
-Source: [pbuf.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1141) · [pbuf.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-312) · [LMX adapter: net.lm2:22528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22528)
+Source: [pbuf.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1141) · [pbuf.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-312) · [LMX adapter: net.lm2:21585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21585)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:312 (lwip: pbuf_split_64k)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-312) · [LMX adapter: net.lm2:22528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22528)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:312 (lwip: pbuf_split_64k)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-312) · [LMX adapter: net.lm2:21585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21585)
 
 
 <a id="method-capi_7f93c6095a920279"></a>
@@ -12446,7 +12446,7 @@ u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 
 **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
-**Call shape [`pbuf_strstr`](../net.lm2#L20741):**
+**Call shape [`pbuf_strstr`](../net.lm2#L19798):**
 
 ```lm2
 net\lwip\pbuf_strstr(input_p input_substr)
@@ -12454,9 +12454,9 @@ net\lwip\pbuf_strstr(input_p input_substr)
 
 **C implementation:** [pbuf.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1543)
 
-Source: [pbuf.c:1531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1531) · [pbuf.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-320) · [LMX adapter: net.lm2:20730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20730)
+Source: [pbuf.c:1531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1531) · [pbuf.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-320) · [LMX adapter: net.lm2:19787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19787)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:320 (lwip: pbuf_strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-320) · [LMX adapter: net.lm2:20730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20730)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:320 (lwip: pbuf_strstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-320) · [LMX adapter: net.lm2:19787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19787)
 
 
 <a id="method-capi_050ea0600c0429ae"></a>
@@ -12478,7 +12478,7 @@ err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
 
 **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-**Call shape [`pbuf_take`](../net.lm2#L22170):**
+**Call shape [`pbuf_take`](../net.lm2#L21227):**
 
 ```lm2
 net\lwip\pbuf_take(input_buf input_dataptr input_len)
@@ -12486,9 +12486,9 @@ net\lwip\pbuf_take(input_buf input_dataptr input_len)
 
 **C implementation:** [pbuf.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1236)
 
-Source: [pbuf.c:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1224) · [pbuf.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-302) · [LMX adapter: net.lm2:22160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22160)
+Source: [pbuf.c:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1224) · [pbuf.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-302) · [LMX adapter: net.lm2:21217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21217)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:302 (lwip: pbuf_take)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-302) · [LMX adapter: net.lm2:22160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22160)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:302 (lwip: pbuf_take)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-302) · [LMX adapter: net.lm2:21217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21217)
 
 
 <a id="method-capi_a1c04e49e5046863"></a>
@@ -12511,7 +12511,7 @@ err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_
 
 **Result:** ERR_OK if successful, ERR_MEM if the pbuf is not big enough
 
-**Call shape [`pbuf_take_at`](../net.lm2#L22186):**
+**Call shape [`pbuf_take_at`](../net.lm2#L21243):**
 
 ```lm2
 net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
@@ -12519,9 +12519,9 @@ net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
 
 **C implementation:** [pbuf.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1280)
 
-Source: [pbuf.c:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1268) · [pbuf.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-303) · [LMX adapter: net.lm2:22175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22175)
+Source: [pbuf.c:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1268) · [pbuf.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-303) · [LMX adapter: net.lm2:21232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21232)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:303 (lwip: pbuf_take_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-303) · [LMX adapter: net.lm2:22175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22175)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:303 (lwip: pbuf_take_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-303) · [LMX adapter: net.lm2:21232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21232)
 
 
 <a id="method-capi_a245512420a255a9"></a>
@@ -12542,7 +12542,7 @@ int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
 
 **Result:** byte at an offset into p [0..0xFF] OR negative if 'offset' >= p->tot_len
 
-**Call shape [`pbuf_try_get_at`](../net.lm2#L20809):**
+**Call shape [`pbuf_try_get_at`](../net.lm2#L19866):**
 
 ```lm2
 net\lwip\pbuf_try_get_at(input_p input_offset)
@@ -12550,9 +12550,9 @@ net\lwip\pbuf_try_get_at(input_p input_offset)
 
 **C implementation:** [pbuf.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1429)
 
-Source: [pbuf.c:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1420) · [pbuf.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-316) · [LMX adapter: net.lm2:20801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20801)
+Source: [pbuf.c:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1420) · [pbuf.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-316) · [LMX adapter: net.lm2:19858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19858)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:316 (lwip: pbuf_try_get_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-316) · [LMX adapter: net.lm2:20801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20801)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: pbuf.h:316 (lwip: pbuf_try_get_at)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fpbuf.h&lang=en#line-316) · [LMX adapter: net.lm2:19858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19858)
 
 
 <a id="method-capi_333f6362f10f1892"></a>
@@ -12576,7 +12576,7 @@ err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 - ERR_USE. The specified IP address is already bound to by
 another RAW PCB.
 
-**Call shape [`raw_bind`](../net.lm2#L23023):**
+**Call shape [`raw_bind`](../net.lm2#L22080):**
 
 ```lm2
 net\lwip\raw_bind(input_pcb input_ipaddr)
@@ -12591,7 +12591,7 @@ see: raw_disconnect()
 
 **C implementation:** [raw.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-221)
 
-Source: [raw.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-205) · [raw.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-107) · [LMX adapter: net.lm2:23014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23014)
+Source: [raw.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-205) · [raw.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-107) · [LMX adapter: net.lm2:22071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22071)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12612,7 +12612,7 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`raw_bind_netif`](../net.lm2#L23041):**
+**Call shape [`raw_bind_netif`](../net.lm2#L22098):**
 
 ```lm2
 net\lwip\raw_bind_netif(input_pcb input_netif)
@@ -12627,7 +12627,7 @@ see: raw_disconnect()
 
 **C implementation:** [raw.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-253)
 
-Source: [raw.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-240) · [raw.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-108) · [LMX adapter: net.lm2:23035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23035)
+Source: [raw.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-240) · [raw.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-108) · [LMX adapter: net.lm2:22092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22092)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12650,7 +12650,7 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 **Result:** lwIP error code
 
-**Call shape [`raw_connect`](../net.lm2#L23030):**
+**Call shape [`raw_connect`](../net.lm2#L22087):**
 
 ```lm2
 net\lwip\raw_connect(input_pcb input_ipaddr)
@@ -12665,7 +12665,7 @@ see: raw_disconnect() and raw_sendto()
 
 **C implementation:** [raw.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-278)
 
-Source: [raw.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-263) · [raw.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-109) · [LMX adapter: net.lm2:23014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23014)
+Source: [raw.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-263) · [raw.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-109) · [LMX adapter: net.lm2:22071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22071)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12685,7 +12685,7 @@ void raw_disconnect ( struct raw_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`raw_disconnect`](../net.lm2#L25179):**
+**Call shape [`raw_disconnect`](../net.lm2#L24068):**
 
 ```lm2
 net\lwip\raw_disconnect(input_pcb)
@@ -12693,7 +12693,7 @@ net\lwip\raw_disconnect(input_pcb)
 
 **C implementation:** [raw.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-304)
 
-Source: [raw.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-297) · [raw.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-110) · [LMX adapter: net.lm2:25175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25175)
+Source: [raw.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-297) · [raw.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-110) · [LMX adapter: net.lm2:24064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24064)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12717,7 +12717,7 @@ struct raw_pcb * raw_new ( u8_t proto )
 
 **Native result:** `struct raw_pcb *`.
 
-**Call shape [`raw_new`](../net.lm2#L26200):**
+**Call shape [`raw_new`](../net.lm2#L24417):**
 
 ```lm2
 net\lwip\raw_new(input_proto)
@@ -12732,7 +12732,7 @@ see: raw_remove()
 
 **C implementation:** [raw.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-596)
 
-Source: [raw.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-584) · [raw.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-102) · [LMX adapter: net.lm2:26194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26194) · [raw.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-104) · [LMX adapter: net.lm2:26194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26194)
+Source: [raw.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-584) · [raw.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-102) · [LMX adapter: net.lm2:24411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24411) · [raw.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-104) · [LMX adapter: net.lm2:24411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24411)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12755,7 +12755,7 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 
 **Native result:** `struct raw_pcb *`.
 
-**Call shape [`raw_new_ip_type`](../net.lm2#L26211):**
+**Call shape [`raw_new_ip_type`](../net.lm2#L24428):**
 
 ```lm2
 net\lwip\raw_new_ip_type(input_type input_proto)
@@ -12770,7 +12770,7 @@ see: raw_remove()
 
 **C implementation:** [raw.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-636)
 
-Source: [raw.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-620) · [raw.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-105) · [LMX adapter: net.lm2:26204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26204)
+Source: [raw.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-620) · [raw.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-105) · [LMX adapter: net.lm2:24421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24421)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12792,7 +12792,7 @@ void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Call shape [`raw_recv`](../net.lm2#L23009):**
+**Call shape [`raw_recv`](../net.lm2#L22066):**
 
 ```lm2
 net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
@@ -12800,7 +12800,7 @@ net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
 
 **C implementation:** [raw.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-334)
 
-Source: [raw.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-116) · [LMX adapter: net.lm2:23001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23001)
+Source: [raw.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-116) · [LMX adapter: net.lm2:22058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22058)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12820,7 +12820,7 @@ void raw_remove ( struct raw_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`raw_remove`](../net.lm2#L25185):**
+**Call shape [`raw_remove`](../net.lm2#L24074):**
 
 ```lm2
 net\lwip\raw_remove(input_pcb)
@@ -12835,7 +12835,7 @@ see: raw_new()
 
 **C implementation:** [raw.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-562)
 
-Source: [raw.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-552) · [raw.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-106) · [LMX adapter: net.lm2:25175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25175)
+Source: [raw.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-552) · [raw.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-106) · [LMX adapter: net.lm2:24064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24064)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12858,7 +12858,7 @@ err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
 
 **Native result:** `err_t`.
 
-**Call shape [`raw_send`](../net.lm2#L23053):**
+**Call shape [`raw_send`](../net.lm2#L22110):**
 
 ```lm2
 net\lwip\raw_send(input_pcb input_p)
@@ -12866,7 +12866,7 @@ net\lwip\raw_send(input_pcb input_p)
 
 **C implementation:** [raw.c:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-547)
 
-Source: [raw.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-538) · [raw.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-114) · [LMX adapter: net.lm2:23046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23046)
+Source: [raw.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-538) · [raw.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-114) · [LMX adapter: net.lm2:22103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22103)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12890,7 +12890,7 @@ err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ip
 
 **Native result:** `err_t`.
 
-**Call shape [`raw_sendto`](../net.lm2#L23067):**
+**Call shape [`raw_sendto`](../net.lm2#L22124):**
 
 ```lm2
 net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
@@ -12898,7 +12898,7 @@ net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
 
 **C implementation:** [raw.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-354)
 
-Source: [raw.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-342) · [raw.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-112) · [LMX adapter: net.lm2:23058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23058)
+Source: [raw.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-342) · [raw.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-112) · [LMX adapter: net.lm2:22115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12924,7 +12924,7 @@ err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape [`raw_sendto_if_src`](../net.lm2#L23085):**
+**Call shape [`raw_sendto_if_src`](../net.lm2#L22142):**
 
 ```lm2
 net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
@@ -12932,7 +12932,7 @@ net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_
 
 **C implementation:** [raw.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-421)
 
-Source: [raw.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-407) · [raw.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-113) · [LMX adapter: net.lm2:23072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23072)
+Source: [raw.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-407) · [raw.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fraw.h&lang=en#line-113) · [LMX adapter: net.lm2:22129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22129)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -12956,7 +12956,7 @@ sio_fd_t sio_open ( u8_t devnum )
 
 **Result:** handle to serial device if successful, NULL otherwise
 
-**Call shape [`sio_open`](../net.lm2#L26162):**
+**Call shape [`sio_open`](../net.lm2#L24379):**
 
 ```lm2
 net\lwip\sio_open(input_devnum)
@@ -12969,7 +12969,7 @@ Collect the inputs of `sio_open` in one method description.
 
 ```lm2
 ReadSioOpen:
-    net\lwip\u8_t: devnum
+    devnum :net\lwip\u8_t
     return: net\lwip\sio_fd_t
     run:
         return: net\lwip\sio_open(devnum)
@@ -12979,7 +12979,7 @@ Calling `run` yields a `sio_fd_t` value that another method of the same input ty
 
 **C implementation — source variants:** [netif/sio.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-327) · [win32/sio.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-145)
 
-Source: [sio.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-55) · [LMX adapter: net.lm2:26155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26155) · [sio.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-61) · [LMX adapter: net.lm2:26155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26155)
+Source: [sio.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-55) · [LMX adapter: net.lm2:24372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24372) · [sio.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-61) · [LMX adapter: net.lm2:24372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24372)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13005,7 +13005,7 @@ u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 
 **Result:** number of bytes actually received - may be 0 if aborted by sio_read_abort
 
-**Call shape [`sio_read`](../net.lm2#L23706):**
+**Call shape [`sio_read`](../net.lm2#L22763):**
 
 ```lm2
 net\lwip\sio_read(input_fd input_data input_len)
@@ -13021,7 +13021,7 @@ can be cancelled by calling sio_read_abort().
 
 **C implementation — source variants:** [netif/sio.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-314) · [win32/sio.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-239)
 
-Source: [sio.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-88) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695) · [sio.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-99) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695)
+Source: [sio.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-88) · [LMX adapter: net.lm2:22752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22752) · [sio.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-99) · [LMX adapter: net.lm2:22752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22752)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13043,7 +13043,7 @@ void sio_read_abort ( sio_fd_t fd )
 
 **Native result:** `void`.
 
-**Call shape [`sio_read_abort`](../net.lm2#L25451):**
+**Call shape [`sio_read_abort`](../net.lm2#L24304):**
 
 ```lm2
 net\lwip\sio_read_abort(input_fd)
@@ -13051,7 +13051,7 @@ net\lwip\sio_read_abort(input_fd)
 
 **C implementation — source variants:** [netif/sio.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-320) · [win32/sio.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-298)
 
-Source: [sio.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-130) · [LMX adapter: net.lm2:25446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25446) · [sio.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-135) · [LMX adapter: net.lm2:25446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25446)
+Source: [sio.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-130) · [LMX adapter: net.lm2:24299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24299) · [sio.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-135) · [LMX adapter: net.lm2:24299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24299)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13075,7 +13075,7 @@ u8_t sio_recv ( sio_fd_t fd )
 
 **Native result:** `u8_t`.
 
-**Call shape [`sio_recv`](../net.lm2#L25442):**
+**Call shape [`sio_recv`](../net.lm2#L24295):**
 
 ```lm2
 net\lwip\sio_recv(input_fd)
@@ -13088,7 +13088,7 @@ Collect the inputs of `sio_recv` in one method description.
 
 ```lm2
 ReadSioRecv:
-    net\lwip\sio_fd_t: fd
+    fd :net\lwip\sio_fd_t
     return: net\lwip\u8_t
     run:
         return: net\lwip\sio_recv(fd)
@@ -13105,7 +13105,7 @@ note: This function will block until a character is received.
 
 **C implementation — source variants:** [netif/sio.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-265) · [win32/sio.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-218)
 
-Source: [sio.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-77) · [LMX adapter: net.lm2:25436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25436) · [sio.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-84) · [LMX adapter: net.lm2:25436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25436)
+Source: [sio.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-77) · [LMX adapter: net.lm2:24289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24289) · [sio.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-84) · [LMX adapter: net.lm2:24289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24289)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13128,7 +13128,7 @@ void sio_send ( u8_t c , sio_fd_t fd )
 
 **Native result:** `void`.
 
-**Call shape [`sio_send`](../net.lm2#L23947):**
+**Call shape [`sio_send`](../net.lm2#L23004):**
 
 ```lm2
 net\lwip\sio_send(input_c input_fd)
@@ -13143,7 +13143,7 @@ note: This function will block until the character can be sent.
 
 **C implementation — source variants:** [netif/sio.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-232) · [win32/sio.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-203)
 
-Source: [sio.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-65) · [LMX adapter: net.lm2:23940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23940) · [sio.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-73) · [LMX adapter: net.lm2:23940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23940)
+Source: [sio.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-65) · [LMX adapter: net.lm2:22997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22997) · [sio.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-73) · [LMX adapter: net.lm2:22997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22997)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13169,7 +13169,7 @@ u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 
 **Result:** number of bytes actually received
 
-**Call shape [`sio_tryread`](../net.lm2#L23716):**
+**Call shape [`sio_tryread`](../net.lm2#L22773):**
 
 ```lm2
 net\lwip\sio_tryread(input_fd input_data input_len)
@@ -13177,7 +13177,7 @@ net\lwip\sio_tryread(input_fd input_data input_len)
 
 **C implementation:** [sio.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-259)
 
-Source: [sio.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-103) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695) · [sio.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-112) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695)
+Source: [sio.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-103) · [LMX adapter: net.lm2:22752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22752) · [sio.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-112) · [LMX adapter: net.lm2:22752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22752)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13203,7 +13203,7 @@ u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 
 **Result:** number of bytes actually sent
 
-**Call shape [`sio_write`](../net.lm2#L23690):**
+**Call shape [`sio_write`](../net.lm2#L22747):**
 
 ```lm2
 net\lwip\sio_write(input_fd input_data input_len)
@@ -13218,7 +13218,7 @@ note: This function will block until all data can be sent.
 
 **C implementation — source variants:** [netif/sio.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-308) · [win32/sio.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-281)
 
-Source: [sio.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-116) · [LMX adapter: net.lm2:23679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23679) · [sio.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-126) · [LMX adapter: net.lm2:23679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23679)
+Source: [sio.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-116) · [LMX adapter: net.lm2:22736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22736) · [sio.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsio.h&lang=en#line-126) · [LMX adapter: net.lm2:22736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22736)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13238,7 +13238,7 @@ void stats_display ( void )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display`](../net.lm2#L24347):**
+**Call shape [`stats_display`](../net.lm2#L23272):**
 
 ```lm2
 net\lwip\stats_display()
@@ -13246,7 +13246,7 @@ net\lwip\stats_display()
 
 **C implementation:** [stats.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-147)
 
-Source: [stats.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-473) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [stats.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-475) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [stats.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-473) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [stats.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-475) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13267,7 +13267,7 @@ void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display_igmp`](../net.lm2#L23096):**
+**Call shape [`stats_display_igmp`](../net.lm2#L22153):**
 
 ```lm2
 net\lwip\stats_display_igmp(input_igmp input_name)
@@ -13275,7 +13275,7 @@ net\lwip\stats_display_igmp(input_igmp input_name)
 
 **C implementation:** [stats.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-83)
 
-Source: [stats.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-477) · [LMX adapter: net.lm2:23090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23090)
+Source: [stats.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-477) · [LMX adapter: net.lm2:22147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22147)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13296,7 +13296,7 @@ void stats_display_mem ( struct stats_mem * mem , const char * name )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display_mem`](../net.lm2#L23107):**
+**Call shape [`stats_display_mem`](../net.lm2#L22164):**
 
 ```lm2
 net\lwip\stats_display_mem(input_mem input_name)
@@ -13304,7 +13304,7 @@ net\lwip\stats_display_mem(input_mem input_name)
 
 **C implementation:** [stats.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-105)
 
-Source: [stats.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-478) · [LMX adapter: net.lm2:23101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101)
+Source: [stats.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-478) · [LMX adapter: net.lm2:22158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22158)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13325,7 +13325,7 @@ void stats_display_memp ( struct stats_mem * mem , int index )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display_memp`](../net.lm2#L23118):**
+**Call shape [`stats_display_memp`](../net.lm2#L22175):**
 
 ```lm2
 net\lwip\stats_display_memp(input_mem input_index)
@@ -13333,7 +13333,7 @@ net\lwip\stats_display_memp(input_mem input_index)
 
 **C implementation:** [stats.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-116)
 
-Source: [stats.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-479) · [LMX adapter: net.lm2:23112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23112)
+Source: [stats.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-479) · [LMX adapter: net.lm2:22169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22169)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13354,7 +13354,7 @@ void stats_display_proto ( struct stats_proto * proto , const char * name )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display_proto`](../net.lm2#L23129):**
+**Call shape [`stats_display_proto`](../net.lm2#L22186):**
 
 ```lm2
 net\lwip\stats_display_proto(input_proto input_name)
@@ -13362,7 +13362,7 @@ net\lwip\stats_display_proto(input_proto input_name)
 
 **C implementation:** [stats.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-64)
 
-Source: [stats.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-476) · [LMX adapter: net.lm2:23123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23123)
+Source: [stats.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-476) · [LMX adapter: net.lm2:22180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22180)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13382,7 +13382,7 @@ void stats_display_sys ( struct stats_sys * sys )
 
 **Native result:** `void`.
 
-**Call shape [`stats_display_sys`](../net.lm2#L25194):**
+**Call shape [`stats_display_sys`](../net.lm2#L24083):**
 
 ```lm2
 net\lwip\stats_display_sys(input_sys)
@@ -13390,7 +13390,7 @@ net\lwip\stats_display_sys(input_sys)
 
 **C implementation:** [stats.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-131)
 
-Source: [stats.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-480) · [LMX adapter: net.lm2:25190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25190)
+Source: [stats.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-480) · [LMX adapter: net.lm2:24079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24079)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13410,7 +13410,7 @@ void stats_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`stats_init`](../net.lm2#L24353):**
+**Call shape [`stats_init`](../net.lm2#L23278):**
 
 ```lm2
 net\lwip\stats_init()
@@ -13418,7 +13418,7 @@ net\lwip\stats_init()
 
 **C implementation:** [stats.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-53)
 
-Source: [stats.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-309) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [stats.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-310) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [stats.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-309) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [stats.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fstats.h&lang=en#line-310) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13442,7 +13442,7 @@ u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
 
 **Result:** SYS_ARCH_TIMEOUT on timeout, any other value if a message has been received
 
-**Call shape [`sys_arch_mbox_fetch`](../net.lm2#L23647):**
+**Call shape [`sys_arch_mbox_fetch`](../net.lm2#L22704):**
 
 ```lm2
 net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
@@ -13450,7 +13450,7 @@ net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
 
 **C implementation — source variants:** [freertos/sys_arch.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-385) · [port/sys_arch.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-415) · [win32/sys_arch.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-632)
 
-Source: [sys.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-315) · [LMX adapter: net.lm2:23637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23637) · [sys.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-336) · [LMX adapter: net.lm2:23637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23637)
+Source: [sys.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-315) · [LMX adapter: net.lm2:22694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22694) · [sys.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-336) · [LMX adapter: net.lm2:22694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22694)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13474,7 +13474,7 @@ u32_t sys_arch_mbox_tryfetch ( sys_mbox_t * mbox , void * * msg )
 **Result:** 0 (milliseconds) if a message has been received
 or SYS_MBOX_EMPTY if the mailbox is empty
 
-**Call shape [`sys_arch_mbox_tryfetch`](../net.lm2#L23632):**
+**Call shape [`sys_arch_mbox_tryfetch`](../net.lm2#L22689):**
 
 ```lm2
 net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
@@ -13482,7 +13482,7 @@ net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 
 **C implementation — source variants:** [freertos/sys_arch.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-418) · [port/sys_arch.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-382) · [win32/sys_arch.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-672)
 
-Source: [sys.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-339) · [LMX adapter: net.lm2:23624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23624) · [sys.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-355) · [LMX adapter: net.lm2:23624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23624)
+Source: [sys.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-339) · [LMX adapter: net.lm2:22681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22681) · [sys.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-355) · [LMX adapter: net.lm2:22681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22681)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13504,7 +13504,7 @@ sys_prot_t sys_arch_protect ( void )
 
 **Native result:** `sys_prot_t`.
 
-**Call shape [`sys_arch_protect`](../net.lm2#L24153):**
+**Call shape [`sys_arch_protect`](../net.lm2#L23078):**
 
 ```lm2
 net\lwip\sys_arch_protect()
@@ -13529,7 +13529,7 @@ system.
 
 **C implementation — source variants:** [freertos/sys_arch.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-140) · [port/sys_arch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-787) · [win32/sys_arch.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-164)
 
-Source: [sys_arch.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-772) · [sys.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-496) · [LMX adapter: net.lm2:24147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24147) · [sys.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-507) · [LMX adapter: net.lm2:24147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24147)
+Source: [sys_arch.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-772) · [sys.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-496) · [LMX adapter: net.lm2:23072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23072) · [sys.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-507) · [LMX adapter: net.lm2:23072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23072)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13554,7 +13554,7 @@ u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
 
 **Result:** SYS_ARCH_TIMEOUT on timeout, any other value on success
 
-**Call shape [`sys_arch_sem_wait`](../net.lm2#L23661):**
+**Call shape [`sys_arch_sem_wait`](../net.lm2#L22718):**
 
 ```lm2
 net\lwip\sys_arch_sem_wait(input_sem input_timeout)
@@ -13562,7 +13562,7 @@ net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 
 **C implementation — source variants:** [freertos/sys_arch.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-283) · [port/sys_arch.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-554) · [win32/sys_arch.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-288)
 
-Source: [sys_arch.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Ftest%2Funit%2Farch%2Fsys_arch.c&lang=en#line-96) · [sys.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-202) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [sys.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-219) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
+Source: [sys_arch.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Ftest%2Funit%2Farch%2Fsys_arch.c&lang=en#line-96) · [sys.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-202) · [LMX adapter: net.lm2:22709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22709) · [sys.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-219) · [LMX adapter: net.lm2:22709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22709)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13584,7 +13584,7 @@ void sys_arch_unprotect ( sys_prot_t pval )
 
 **Native result:** `void`.
 
-**Call shape [`sys_arch_unprotect`](../net.lm2#L25929):**
+**Call shape [`sys_arch_unprotect`](../net.lm2#L24314):**
 
 ```lm2
 net\lwip\sys_arch_unprotect(input_pval)
@@ -13602,7 +13602,7 @@ an operating system.
 
 **C implementation — source variants:** [freertos/sys_arch.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-165) · [port/sys_arch.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-814) · [win32/sys_arch.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-183)
 
-Source: [sys_arch.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-806) · [sys.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-508) · [LMX adapter: net.lm2:25924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25924) · [sys_arch.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-806)
+Source: [sys_arch.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-806) · [sys.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-508) · [LMX adapter: net.lm2:24309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24309) · [sys_arch.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-806)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13622,7 +13622,7 @@ u32_t sys_check_timeouts ( void )
 
 **Native result:** `u32_t`.
 
-**Call shape [`sys_check_timeouts`](../net.lm2#L24167):**
+**Call shape [`sys_check_timeouts`](../net.lm2#L23092):**
 
 ```lm2
 net\lwip\sys_check_timeouts()
@@ -13630,7 +13630,7 @@ net\lwip\sys_check_timeouts()
 
 **C implementation:** [timeouts.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-355)
 
-Source: [timeouts.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-114) · [LMX adapter: net.lm2:24156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24156)
+Source: [timeouts.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-114) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13648,7 +13648,7 @@ void sys_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sys_init`](../net.lm2#L24358):**
+**Call shape [`sys_init`](../net.lm2#L23283):**
 
 ```lm2
 net\lwip\sys_init()
@@ -13656,7 +13656,7 @@ net\lwip\sys_init()
 
 **C implementation — source variants:** [freertos/sys_arch.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-109) · [port/sys_arch.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-762) · [win32/sys_arch.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-223)
 
-Source: [sys.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-434) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190) · [sys.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-439) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [sys.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-434) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [sys.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-439) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13682,7 +13682,7 @@ u32_t sys_jiffies ( void )
 
 **C implementation — source variants:** [freertos/sys_arch.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-132) · [port/sys_arch.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-750) · [win32/sys_arch.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-137)
 
-Source: [sys.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-442) · [LMX description: control_extra_lwip.lmx:1262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-1262) · [sys.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-445) · [LMX description: control_extra_lwip.lmx:1262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-1262)
+Source: [sys.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-442) · [sys.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-445)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13702,7 +13702,7 @@ void sys_mbox_free ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mbox_free`](../net.lm2#L25318):**
+**Call shape [`sys_mbox_free`](../net.lm2#L24207):**
 
 ```lm2
 net\lwip\sys_mbox_free(input_mbox)
@@ -13710,7 +13710,7 @@ net\lwip\sys_mbox_free(input_mbox)
 
 **C implementation — source variants:** [freertos/sys_arch.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-440) · [port/sys_arch.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-285) · [win32/sys_arch.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-548)
 
-Source: [sys.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-361) · [LMX adapter: net.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25314) · [sys.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-369) · [LMX adapter: net.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25314)
+Source: [sys.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-361) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-369) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13733,7 +13733,7 @@ err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape [`sys_mbox_new`](../net.lm2#L23591):**
+**Call shape [`sys_mbox_new`](../net.lm2#L22648):**
 
 ```lm2
 net\lwip\sys_mbox_new(input_mbox input_size)
@@ -13741,7 +13741,7 @@ net\lwip\sys_mbox_new(input_mbox input_size)
 
 **C implementation — source variants:** [freertos/sys_arch.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-321) · [port/sys_arch.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-264) · [win32/sys_arch.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-526)
 
-Source: [sys.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-271) · [LMX adapter: net.lm2:23583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23583) · [sys.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-285) · [LMX adapter: net.lm2:23583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23583)
+Source: [sys.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-271) · [LMX adapter: net.lm2:22640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22640) · [sys.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-285) · [LMX adapter: net.lm2:22640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22640)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13762,7 +13762,7 @@ void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mbox_post`](../net.lm2#L23619):**
+**Call shape [`sys_mbox_post`](../net.lm2#L22676):**
 
 ```lm2
 net\lwip\sys_mbox_post(input_mbox input_msg)
@@ -13770,7 +13770,7 @@ net\lwip\sys_mbox_post(input_mbox input_msg)
 
 **C implementation — source variants:** [freertos/sys_arch.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-336) · [port/sys_arch.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-345) · [win32/sys_arch.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-565)
 
-Source: [sys.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-286) · [LMX adapter: net.lm2:23613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23613) · [sys.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-294) · [LMX adapter: net.lm2:23613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23613)
+Source: [sys.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-286) · [LMX adapter: net.lm2:22670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22670) · [sys.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-294) · [LMX adapter: net.lm2:22670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22670)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13790,13 +13790,13 @@ void sys_mbox_set_invalid ( sys_mbox_t * mbox )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mbox_set_invalid`](../net.lm2#L25323):**
+**Call shape [`sys_mbox_set_invalid`](../net.lm2#L24212):**
 
 ```lm2
 net\lwip\sys_mbox_set_invalid(input_mbox)
 ```
 
-Source: [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25314) · [sys.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-389) · [LMX adapter: net.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25314) · [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:25314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25314)
+Source: [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-389) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13819,7 +13819,7 @@ err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Call shape [`sys_mbox_trypost`](../net.lm2#L23603):**
+**Call shape [`sys_mbox_trypost`](../net.lm2#L22660):**
 
 ```lm2
 net\lwip\sys_mbox_trypost(input_mbox input_msg)
@@ -13827,7 +13827,7 @@ net\lwip\sys_mbox_trypost(input_mbox input_msg)
 
 **C implementation — source variants:** [freertos/sys_arch.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-347) · [port/sys_arch.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-302) · [win32/sys_arch.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-591)
 
-Source: [sys.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-295) · [LMX adapter: net.lm2:23596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23596) · [sys.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-304) · [LMX adapter: net.lm2:23596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23596)
+Source: [sys.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-295) · [LMX adapter: net.lm2:22653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22653) · [sys.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-304) · [LMX adapter: net.lm2:22653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22653)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13850,7 +13850,7 @@ err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
 
 **Native result:** `err_t`.
 
-**Call shape [`sys_mbox_trypost_fromisr`](../net.lm2#L23609):**
+**Call shape [`sys_mbox_trypost_fromisr`](../net.lm2#L22666):**
 
 ```lm2
 net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
@@ -13858,7 +13858,7 @@ net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 
 **C implementation — source variants:** [freertos/sys_arch.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-364) · [port/sys_arch.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-339) · [win32/sys_arch.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-626)
 
-Source: [sys.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-305) · [LMX adapter: net.lm2:23596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23596) · [sys.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-314) · [LMX adapter: net.lm2:23596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23596)
+Source: [sys.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-305) · [LMX adapter: net.lm2:22653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22653) · [sys.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-314) · [LMX adapter: net.lm2:22653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22653)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13880,7 +13880,7 @@ int sys_mbox_valid ( sys_mbox_t * mbox )
 
 **Native result:** `int`.
 
-**Call shape [`sys_mbox_valid`](../net.lm2#L25310):**
+**Call shape [`sys_mbox_valid`](../net.lm2#L24199):**
 
 ```lm2
 net\lwip\sys_mbox_valid(input_mbox)
@@ -13897,7 +13897,7 @@ int: observed := net\lwip\sys_mbox_valid(mbox), matches := observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
-Source: [sys.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-372) · [LMX adapter: net.lm2:25305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25305) · [sys.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-379) · [LMX adapter: net.lm2:25305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25305) · [sys.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-372) · [LMX adapter: net.lm2:25305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25305)
+Source: [sys.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-372) · [LMX adapter: net.lm2:24194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24194) · [sys.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-379) · [LMX adapter: net.lm2:24194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24194) · [sys.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-372) · [LMX adapter: net.lm2:24194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24194)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13919,7 +13919,7 @@ void sys_msleep ( u32_t ms )
 
 **Native result:** `void`.
 
-**Call shape [`sys_msleep`](../net.lm2#L26107):**
+**Call shape [`sys_msleep`](../net.lm2#L24336):**
 
 ```lm2
 net\lwip\sys_msleep(input_ms)
@@ -13927,7 +13927,7 @@ net\lwip\sys_msleep(input_ms)
 
 **C implementation:** [sys.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fsys.c&lang=en#line-135)
 
-Source: [sys.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fsys.c&lang=en#line-129) · [sys.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-262) · [LMX adapter: net.lm2:26102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26102) · [sys.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-266) · [LMX adapter: net.lm2:26102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26102)
+Source: [sys.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fsys.c&lang=en#line-129) · [sys.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-262) · [LMX adapter: net.lm2:24331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24331) · [sys.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-266) · [LMX adapter: net.lm2:24331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24331)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13947,7 +13947,7 @@ void sys_mutex_free ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mutex_free`](../net.lm2#L25352):**
+**Call shape [`sys_mutex_free`](../net.lm2#L24241):**
 
 ```lm2
 net\lwip\sys_mutex_free(input_mutex)
@@ -13955,7 +13955,7 @@ net\lwip\sys_mutex_free(input_mutex)
 
 **C implementation — source variants:** [freertos/sys_arch.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-236) · [port/sys_arch.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-664) · [win32/sys_arch.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-356)
 
-Source: [sys.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-150) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348) · [sys.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-155) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348)
+Source: [sys.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-150) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-155) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -13975,7 +13975,7 @@ void sys_mutex_lock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mutex_lock`](../net.lm2#L25357):**
+**Call shape [`sys_mutex_lock`](../net.lm2#L24246):**
 
 ```lm2
 net\lwip\sys_mutex_lock(input_mutex)
@@ -13983,7 +13983,7 @@ net\lwip\sys_mutex_lock(input_mutex)
 
 **C implementation — source variants:** [freertos/sys_arch.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-214) · [port/sys_arch.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-648) · [win32/sys_arch.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-371)
 
-Source: [sys.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-138) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348) · [sys.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-143) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348)
+Source: [sys.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-138) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-143) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14007,7 +14007,7 @@ err_t sys_mutex_new ( sys_mutex_t * mutex )
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape [`sys_mutex_new`](../net.lm2#L25335):**
+**Call shape [`sys_mutex_new`](../net.lm2#L24224):**
 
 ```lm2
 net\lwip\sys_mutex_new(input_mutex)
@@ -14019,15 +14019,15 @@ net\lwip\sys_mutex_new(input_mutex)
 Call `sys_mutex_new` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed := net\lwip\sys_mutex_new(mutex)
-int: matched := observed = expectedStatus
+observed :net\lwip\err_t net\lwip\sys_mutex_new(mutex)
+matched :int (observed = expectedStatus)
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
 **C implementation — source variants:** [freertos/sys_arch.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-200) · [port/sys_arch.c:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-630) · [win32/sys_arch.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-332)
 
-Source: [sys_arch.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-198) · [sys.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-123) · [LMX adapter: net.lm2:25328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25328) · [sys.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-137) · [LMX adapter: net.lm2:25328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25328)
+Source: [sys_arch.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-198) · [sys.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-123) · [LMX adapter: net.lm2:24217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24217) · [sys.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-137) · [LMX adapter: net.lm2:24217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24217)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14047,13 +14047,13 @@ void sys_mutex_set_invalid ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mutex_set_invalid`](../net.lm2#L25362):**
+**Call shape [`sys_mutex_set_invalid`](../net.lm2#L24251):**
 
 ```lm2
 net\lwip\sys_mutex_set_invalid(input_mutex)
 ```
 
-Source: [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348) · [sys.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-174) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348) · [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348)
+Source: [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-174) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14073,7 +14073,7 @@ void sys_mutex_unlock ( sys_mutex_t * mutex )
 
 **Native result:** `void`.
 
-**Call shape [`sys_mutex_unlock`](../net.lm2#L25367):**
+**Call shape [`sys_mutex_unlock`](../net.lm2#L24256):**
 
 ```lm2
 net\lwip\sys_mutex_unlock(input_mutex)
@@ -14081,7 +14081,7 @@ net\lwip\sys_mutex_unlock(input_mutex)
 
 **C implementation — source variants:** [freertos/sys_arch.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-225) · [port/sys_arch.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-656) · [win32/sys_arch.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-384)
 
-Source: [sys.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-144) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348) · [sys.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-149) · [LMX adapter: net.lm2:25348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25348)
+Source: [sys.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-144) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-149) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14103,13 +14103,13 @@ int sys_mutex_valid ( sys_mutex_t * mutex )
 
 **Native result:** `int`.
 
-**Call shape [`sys_mutex_valid`](../net.lm2#L25344):**
+**Call shape [`sys_mutex_valid`](../net.lm2#L24233):**
 
 ```lm2
 net\lwip\sys_mutex_valid(input_mutex)
 ```
 
-Source: [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:25339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25339) · [sys.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-164) · [LMX adapter: net.lm2:25339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25339) · [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:25339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25339)
+Source: [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228) · [sys.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-164) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228) · [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14135,7 +14135,7 @@ u32_t sys_now ( void )
 
 **C implementation — source variants:** [freertos/sys_arch.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-125) · [port/sys_arch.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-736) · [win32/sys_arch.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-143)
 
-Source: [sys_arch.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-734) · [sys.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-453) · [LMX description: control_extra_lwip.lmx:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-1294) · [sys.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-461) · [LMX description: control_extra_lwip.lmx:1294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fcontrol_extra_lwip.lmx&lang=en#line-1294)
+Source: [sys_arch.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-734) · [sys.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-453) · [sys.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-461)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14155,7 +14155,7 @@ void sys_restart_timeouts ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sys_restart_timeouts`](../net.lm2#L24365):**
+**Call shape [`sys_restart_timeouts`](../net.lm2#L23290):**
 
 ```lm2
 net\lwip\sys_restart_timeouts()
@@ -14163,7 +14163,7 @@ net\lwip\sys_restart_timeouts()
 
 **C implementation:** [timeouts.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-409)
 
-Source: [timeouts.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-403) · [timeouts.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-113) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [timeouts.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-403) · [timeouts.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-113) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14183,7 +14183,7 @@ void sys_sem_free ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape [`sys_sem_free`](../net.lm2#L25385):**
+**Call shape [`sys_sem_free`](../net.lm2#L24274):**
 
 ```lm2
 net\lwip\sys_sem_free(input_sem)
@@ -14191,7 +14191,7 @@ net\lwip\sys_sem_free(input_sem)
 
 **C implementation — source variants:** [freertos/sys_arch.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-310) · [port/sys_arch.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-616) · [win32/sys_arch.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-272)
 
-Source: [sys.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-220) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381) · [sys.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-225) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381)
+Source: [sys.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-220) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-225) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14214,7 +14214,7 @@ err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
-**Call shape [`sys_sem_new`](../net.lm2#L23674):**
+**Call shape [`sys_sem_new`](../net.lm2#L22731):**
 
 ```lm2
 net\lwip\sys_sem_new(input_sem input_count)
@@ -14222,7 +14222,7 @@ net\lwip\sys_sem_new(input_sem input_count)
 
 **C implementation — source variants:** [freertos/sys_arch.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-249) · [port/sys_arch.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-484) · [win32/sys_arch.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-240)
 
-Source: [sys.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-180) · [LMX adapter: net.lm2:23666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23666) · [sys.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-195) · [LMX adapter: net.lm2:23666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23666)
+Source: [sys.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-180) · [LMX adapter: net.lm2:22723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22723) · [sys.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-195) · [LMX adapter: net.lm2:22723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22723)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14242,13 +14242,13 @@ void sys_sem_set_invalid ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape [`sys_sem_set_invalid`](../net.lm2#L25390):**
+**Call shape [`sys_sem_set_invalid`](../net.lm2#L24279):**
 
 ```lm2
 net\lwip\sys_sem_set_invalid(input_sem)
 ```
 
-Source: [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381) · [sys.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-246) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381) · [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381)
+Source: [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-246) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14268,7 +14268,7 @@ void sys_sem_signal ( sys_sem_t * sem )
 
 **Native result:** `void`.
 
-**Call shape [`sys_sem_signal`](../net.lm2#L25395):**
+**Call shape [`sys_sem_signal`](../net.lm2#L24284):**
 
 ```lm2
 net\lwip\sys_sem_signal(input_sem)
@@ -14276,7 +14276,7 @@ net\lwip\sys_sem_signal(input_sem)
 
 **C implementation — source variants:** [freertos/sys_arch.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-270) · [port/sys_arch.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-589) · [win32/sys_arch.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-319)
 
-Source: [sys.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-196) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381) · [sys.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-201) · [LMX adapter: net.lm2:25381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25381)
+Source: [sys.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-196) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-201) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14298,13 +14298,13 @@ int sys_sem_valid ( sys_sem_t * sem )
 
 **Native result:** `int`.
 
-**Call shape [`sys_sem_valid`](../net.lm2#L25377):**
+**Call shape [`sys_sem_valid`](../net.lm2#L24266):**
 
 ```lm2
 net\lwip\sys_sem_valid(input_sem)
 ```
 
-Source: [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:25372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25372) · [sys.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-236) · [LMX adapter: net.lm2:25372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25372) · [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:25372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25372)
+Source: [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261) · [sys.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-236) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261) · [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14330,7 +14330,7 @@ sys_thread_t sys_thread_new ( const char * name , lwip_thread_fn thread , void *
 
 **Native result:** `sys_thread_t`.
 
-**Call shape [`sys_thread_new`](../net.lm2#L19873):**
+**Call shape [`sys_thread_new`](../net.lm2#L18930):**
 
 ```lm2
 net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
@@ -14338,7 +14338,7 @@ net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_
 
 **C implementation — source variants:** [freertos/sys_arch.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-462) · [port/sys_arch.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-191) · [win32/sys_arch.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-448)
 
-Source: [sys.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-405) · [LMX adapter: net.lm2:19861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19861) · [sys.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-420) · [LMX adapter: net.lm2:19861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19861)
+Source: [sys.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-405) · [LMX adapter: net.lm2:18918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18918) · [sys.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-420) · [LMX adapter: net.lm2:18918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18918)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14360,7 +14360,7 @@ void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`sys_timeout`](../net.lm2#L23844):**
+**Call shape [`sys_timeout`](../net.lm2#L22901):**
 
 ```lm2
 net\lwip\sys_timeout(input_msecs input_handler input_arg)
@@ -14368,7 +14368,7 @@ net\lwip\sys_timeout(input_msecs input_handler input_arg)
 
 **C implementation:** [timeouts.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-290)
 
-Source: [timeouts.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-109) · [LMX adapter: net.lm2:23836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23836)
+Source: [timeouts.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-109) · [LMX adapter: net.lm2:22893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22893)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14391,13 +14391,13 @@ void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg 
 
 **Native result:** `void`.
 
-**Call shape [`sys_timeout_debug`](../net.lm2#L23859):**
+**Call shape [`sys_timeout_debug`](../net.lm2#L22916):**
 
 ```lm2
 net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
 ```
 
-Source: [timeouts.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-106) · [LMX adapter: net.lm2:23849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23849)
+Source: [timeouts.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-106) · [LMX adapter: net.lm2:22906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22906)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14417,7 +14417,7 @@ struct sys_timeo * * sys_timeouts_get_next_timeout ( void )
 
 **Native result:** `struct sys_timeo * *`.
 
-**Call shape [`sys_timeouts_get_next_timeout`](../net.lm2#L24108):**
+**Call shape [`sys_timeouts_get_next_timeout`](../net.lm2#L23033):**
 
 ```lm2
 net\lwip\sys_timeouts_get_next_timeout()
@@ -14425,7 +14425,7 @@ net\lwip\sys_timeouts_get_next_timeout()
 
 **C implementation:** [timeouts.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-128)
 
-Source: [timeouts.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-118) · [LMX adapter: net.lm2:24103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24103)
+Source: [timeouts.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-118) · [LMX adapter: net.lm2:23028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23028)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14445,7 +14445,7 @@ void sys_timeouts_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`sys_timeouts_init`](../net.lm2#L24371):**
+**Call shape [`sys_timeouts_init`](../net.lm2#L23296):**
 
 ```lm2
 net\lwip\sys_timeouts_init()
@@ -14453,7 +14453,7 @@ net\lwip\sys_timeouts_init()
 
 **C implementation:** [timeouts.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-264)
 
-Source: [timeouts.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-263) · [timeouts.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-103) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [timeouts.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-263) · [timeouts.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-103) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14475,7 +14475,7 @@ u32_t sys_timeouts_sleeptime ( void )
 
 **Native result:** `u32_t`.
 
-**Call shape [`sys_timeouts_sleeptime`](../net.lm2#L24173):**
+**Call shape [`sys_timeouts_sleeptime`](../net.lm2#L23098):**
 
 ```lm2
 net\lwip\sys_timeouts_sleeptime()
@@ -14483,7 +14483,7 @@ net\lwip\sys_timeouts_sleeptime()
 
 **C implementation:** [timeouts.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-431)
 
-Source: [timeouts.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-427) · [timeouts.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-115) · [LMX adapter: net.lm2:24156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24156)
+Source: [timeouts.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-427) · [timeouts.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-115) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14506,7 +14506,7 @@ void sys_untimeout ( sys_timeout_handler handler , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`sys_untimeout`](../net.lm2#L23758):**
+**Call shape [`sys_untimeout`](../net.lm2#L22815):**
 
 ```lm2
 net\lwip\sys_untimeout(input_handler input_arg)
@@ -14514,7 +14514,7 @@ net\lwip\sys_untimeout(input_handler input_arg)
 
 **C implementation:** [timeouts.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-317)
 
-Source: [timeouts.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-308) · [timeouts.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-112) · [LMX adapter: net.lm2:23750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23750)
+Source: [timeouts.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-308) · [timeouts.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-112) · [LMX adapter: net.lm2:22807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22807)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14534,7 +14534,7 @@ void tcp_abort ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_abort`](../net.lm2#L25219):**
+**Call shape [`tcp_abort`](../net.lm2#L24108):**
 
 ```lm2
 net\lwip\tcp_abort(input_pcb)
@@ -14542,7 +14542,7 @@ net\lwip\tcp_abort(input_pcb)
 
 **C implementation:** [tcp.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-638)
 
-Source: [tcp.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-626) · [tcp.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-466) · [LMX adapter: net.lm2:25215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25215) · [tcp.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-469) · [LMX adapter: net.lm2:25215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25215)
+Source: [tcp.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-626) · [tcp.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-466) · [LMX adapter: net.lm2:24104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24104) · [tcp.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-469) · [LMX adapter: net.lm2:24104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14563,7 +14563,7 @@ void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_accept`](../net.lm2#L23247):**
+**Call shape [`tcp_accept`](../net.lm2#L22304):**
 
 ```lm2
 net\lwip\tcp_accept(input_pcb input_accept)
@@ -14571,7 +14571,7 @@ net\lwip\tcp_accept(input_pcb input_accept)
 
 **C implementation:** [tcp.c:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2086)
 
-Source: [tcp.c:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2075) · [tcp.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-419) · [LMX adapter: net.lm2:23240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23240)
+Source: [tcp.c:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2075) · [tcp.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-419) · [LMX adapter: net.lm2:22297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22297)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14592,7 +14592,7 @@ void tcp_arg ( struct tcp_pcb * pcb , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_arg`](../net.lm2#L23189):**
+**Call shape [`tcp_arg`](../net.lm2#L22246):**
 
 ```lm2
 net\lwip\tcp_arg(input_pcb input_arg)
@@ -14600,7 +14600,7 @@ net\lwip\tcp_arg(input_pcb input_arg)
 
 **C implementation:** [tcp.c:1997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1997)
 
-Source: [tcp.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1986) · [tcp.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-414) · [LMX adapter: net.lm2:23183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23183)
+Source: [tcp.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1986) · [tcp.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-414) · [LMX adapter: net.lm2:22240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22240)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14620,7 +14620,7 @@ void tcp_backlog_accepted ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_backlog_accepted`](../net.lm2#L25224):**
+**Call shape [`tcp_backlog_accepted`](../net.lm2#L24113):**
 
 ```lm2
 net\lwip\tcp_backlog_accepted(input_pcb)
@@ -14628,7 +14628,7 @@ net\lwip\tcp_backlog_accepted(input_pcb)
 
 **C implementation:** [tcp.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-317)
 
-Source: [tcp.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-307) · [tcp.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-449) · [LMX adapter: net.lm2:25215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25215)
+Source: [tcp.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-307) · [tcp.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-449) · [LMX adapter: net.lm2:24104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14648,7 +14648,7 @@ void tcp_backlog_delayed ( struct tcp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_backlog_delayed`](../net.lm2#L25229):**
+**Call shape [`tcp_backlog_delayed`](../net.lm2#L24118):**
 
 ```lm2
 net\lwip\tcp_backlog_delayed(input_pcb)
@@ -14656,7 +14656,7 @@ net\lwip\tcp_backlog_delayed(input_pcb)
 
 **C implementation:** [tcp.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-294)
 
-Source: [tcp.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-283) · [tcp.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-448) · [LMX adapter: net.lm2:25215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25215)
+Source: [tcp.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-283) · [tcp.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-448) · [LMX adapter: net.lm2:24104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24104)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14682,7 +14682,7 @@ err_t tcp_bind ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 ERR_VAL if bind failed because the PCB is not in a valid state
 ERR_OK if bound
 
-**Call shape [`tcp_bind`](../net.lm2#L23205):**
+**Call shape [`tcp_bind`](../net.lm2#L22262):**
 
 ```lm2
 net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
@@ -14690,7 +14690,7 @@ net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
 
 **C implementation:** [tcp.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-662)
 
-Source: [tcp.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-643) · [tcp.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-458) · [LMX adapter: net.lm2:23194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23194)
+Source: [tcp.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-643) · [tcp.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-458) · [LMX adapter: net.lm2:22251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22251)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14711,7 +14711,7 @@ void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_bind_netif`](../net.lm2#L23235):**
+**Call shape [`tcp_bind_netif`](../net.lm2#L22292):**
 
 ```lm2
 net\lwip\tcp_bind_netif(input_pcb input_netif)
@@ -14719,7 +14719,7 @@ net\lwip\tcp_bind_netif(input_pcb input_netif)
 
 **C implementation:** [tcp.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-764)
 
-Source: [tcp.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-753) · [tcp.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-460) · [LMX adapter: net.lm2:23229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23229)
+Source: [tcp.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-753) · [tcp.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-460) · [LMX adapter: net.lm2:22286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22286)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14742,7 +14742,7 @@ err_t tcp_close ( struct tcp_pcb * pcb )
 **Result:** ERR_OK if connection has been closed
 another err_t if closing failed and pcb is not freed
 
-**Call shape [`tcp_close`](../net.lm2#L25205):**
+**Call shape [`tcp_close`](../net.lm2#L24094):**
 
 ```lm2
 net\lwip\tcp_close(input_pcb)
@@ -14750,7 +14750,7 @@ net\lwip\tcp_close(input_pcb)
 
 **C implementation:** [tcp.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-484)
 
-Source: [tcp.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-462) · [tcp.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-470) · [LMX adapter: net.lm2:25199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25199)
+Source: [tcp.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-462) · [tcp.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-470) · [LMX adapter: net.lm2:24088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24088)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14777,7 +14777,7 @@ err_t tcp_connect ( struct tcp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 ERR_OK if connect request has been sent
 other err_t values if connect request couldn't be sent
 
-**Call shape [`tcp_connect`](../net.lm2#L23224):**
+**Call shape [`tcp_connect`](../net.lm2#L22281):**
 
 ```lm2
 net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
@@ -14785,7 +14785,7 @@ net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 
 **C implementation:** [tcp.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1071)
 
-Source: [tcp.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1041) · [tcp.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-461) · [LMX adapter: net.lm2:23210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23210)
+Source: [tcp.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1041) · [tcp.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-461) · [LMX adapter: net.lm2:22267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22267)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14809,7 +14809,7 @@ const char * tcp_debug_state_str ( enum tcp_state s )
 
 **Native result:** `const char *`.
 
-**Call shape [`tcp_debug_state_str`](../net.lm2#L19605):**
+**Call shape [`tcp_debug_state_str`](../net.lm2#L18758):**
 
 ```lm2
 net\lwip\tcp_debug_state_str(input_s)
@@ -14817,7 +14817,7 @@ net\lwip\tcp_debug_state_str(input_s)
 
 **C implementation:** [tcp.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2364)
 
-Source: [tcpbase.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-72) · [LMX adapter: net.lm2:19599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599) · [tcpbase.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-80) · [LMX adapter: net.lm2:19599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599) · [tcpbase.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-72) · [LMX adapter: net.lm2:19599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599)
+Source: [tcpbase.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-72) · [LMX adapter: net.lm2:18752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18752) · [tcpbase.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-80) · [LMX adapter: net.lm2:18752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18752) · [tcpbase.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpbase.h&lang=en#line-72) · [LMX adapter: net.lm2:18752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18752)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14838,7 +14838,7 @@ void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_err`](../net.lm2#L23258):**
+**Call shape [`tcp_err`](../net.lm2#L22315):**
 
 ```lm2
 net\lwip\tcp_err(input_pcb input_err)
@@ -14846,7 +14846,7 @@ net\lwip\tcp_err(input_pcb input_err)
 
 **C implementation:** [tcp.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2066)
 
-Source: [tcp.c:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2049) · [tcp.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-418) · [LMX adapter: net.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23252)
+Source: [tcp.c:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2049) · [tcp.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-418) · [LMX adapter: net.lm2:22309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22309)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14868,7 +14868,7 @@ u8_t tcp_ext_arg_alloc_id ( void )
 
 **Native result:** `u8_t`.
 
-**Call shape [`tcp_ext_arg_alloc_id`](../net.lm2#L24187):**
+**Call shape [`tcp_ext_arg_alloc_id`](../net.lm2#L23112):**
 
 ```lm2
 net\lwip\tcp_ext_arg_alloc_id()
@@ -14876,7 +14876,7 @@ net\lwip\tcp_ext_arg_alloc_id()
 
 **C implementation:** [tcp.c:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2581)
 
-Source: [tcp.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-484) · [LMX adapter: net.lm2:24176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24176) · [tcp.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-488) · [LMX adapter: net.lm2:24176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24176)
+Source: [tcp.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-484) · [LMX adapter: net.lm2:23101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101) · [tcp.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-488) · [LMX adapter: net.lm2:23101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14899,7 +14899,7 @@ void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
 
 **Result:** data pointer at the given index
 
-**Call shape [`tcp_ext_arg_get`](../net.lm2#L20851):**
+**Call shape [`tcp_ext_arg_get`](../net.lm2#L19908):**
 
 ```lm2
 net\lwip\tcp_ext_arg_get(input_pcb input_id)
@@ -14907,7 +14907,7 @@ net\lwip\tcp_ext_arg_get(input_pcb input_id)
 
 **C implementation:** [tcp.c:2641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2641)
 
-Source: [tcp.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2633) · [tcp.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-491) · [LMX adapter: net.lm2:20843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20843)
+Source: [tcp.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2633) · [tcp.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-491) · [LMX adapter: net.lm2:19900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19900)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14929,7 +14929,7 @@ void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_ext_arg_set`](../net.lm2#L23354):**
+**Call shape [`tcp_ext_arg_set`](../net.lm2#L22411):**
 
 ```lm2
 net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
@@ -14937,7 +14937,7 @@ net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
 
 **C implementation:** [tcp.c:2623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2623)
 
-Source: [tcp.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2615) · [tcp.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-490) · [LMX adapter: net.lm2:23346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23346)
+Source: [tcp.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2615) · [tcp.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-490) · [LMX adapter: net.lm2:22403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22403)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14959,7 +14959,7 @@ void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct t
 
 **Native result:** `void`.
 
-**Call shape [`tcp_ext_arg_set_callbacks`](../net.lm2#L23341):**
+**Call shape [`tcp_ext_arg_set_callbacks`](../net.lm2#L22398):**
 
 ```lm2
 net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
@@ -14967,7 +14967,7 @@ net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
 
 **C implementation:** [tcp.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2604)
 
-Source: [tcp.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2595) · [tcp.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-489) · [LMX adapter: net.lm2:23332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23332)
+Source: [tcp.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2595) · [tcp.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-489) · [LMX adapter: net.lm2:22389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22389)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -14990,7 +14990,7 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 
 **Result:** tcp_pcb used for listening, consumes less memory.
 
-**Call shape [`tcp_listen_with_backlog`](../net.lm2#L23317):**
+**Call shape [`tcp_listen_with_backlog`](../net.lm2#L22374):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
@@ -15007,7 +15007,7 @@ tpcb = tcp_listen_with_backlog(tpcb, backlog);
 
 **C implementation:** [tcp.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-826)
 
-Source: [tcp.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-792) · [tcp.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-465) · [LMX adapter: net.lm2:23309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23309)
+Source: [tcp.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-792) · [tcp.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-465) · [LMX adapter: net.lm2:22366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22366)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15031,7 +15031,7 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 
 **Result:** tcp_pcb used for listening, consumes less memory.
 
-**Call shape [`tcp_listen_with_backlog_and_err`](../net.lm2#L23369):**
+**Call shape [`tcp_listen_with_backlog_and_err`](../net.lm2#L22426):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
@@ -15048,7 +15048,7 @@ tpcb = tcp_listen_with_backlog_and_err(tpcb, backlog, &err);
 
 **C implementation:** [tcp.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-849)
 
-Source: [tcp.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-832) · [tcp.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-464) · [LMX adapter: net.lm2:23359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23359)
+Source: [tcp.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-832) · [tcp.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-464) · [LMX adapter: net.lm2:22416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22416)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15070,7 +15070,7 @@ struct tcp_pcb * tcp_new ( void )
 
 **Result:** a new tcp_pcb that initially is in state CLOSED
 
-**Call shape [`tcp_new`](../net.lm2#L24135):**
+**Call shape [`tcp_new`](../net.lm2#L23060):**
 
 ```lm2
 net\lwip\tcp_new()
@@ -15082,15 +15082,15 @@ net\lwip\tcp_new()
 Save the address returned by `tcp_new` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_tcp_pcb: address := net\lwip\tcp_new()
-int: hasAddress := address != 0
+address :@net\lwip\struct_tcp_pcb net\lwip\tcp_new()
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [tcp.c:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1953)
 
-Source: [tcp.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1937) · [tcp.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-410) · [LMX adapter: net.lm2:24128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24128) · [tcp.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-411) · [LMX adapter: net.lm2:24128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24128)
+Source: [tcp.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1937) · [tcp.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-410) · [LMX adapter: net.lm2:23053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23053) · [tcp.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-411) · [LMX adapter: net.lm2:23053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23053)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15112,7 +15112,7 @@ struct tcp_pcb * tcp_new_ip_type ( u8_t type )
 
 **Result:** a new tcp_pcb that initially is in state CLOSED
 
-**Call shape [`tcp_new_ip_type`](../net.lm2#L26222):**
+**Call shape [`tcp_new_ip_type`](../net.lm2#L24439):**
 
 ```lm2
 net\lwip\tcp_new_ip_type(input_type)
@@ -15120,7 +15120,7 @@ net\lwip\tcp_new_ip_type(input_type)
 
 **C implementation:** [tcp.c:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1971)
 
-Source: [tcp.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1958) · [tcp.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-412) · [LMX adapter: net.lm2:26215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26215)
+Source: [tcp.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1958) · [tcp.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-412) · [LMX adapter: net.lm2:24432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24432)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15143,7 +15143,7 @@ err_t tcp_output ( struct tcp_pcb * pcb )
 **Result:** ERR_OK if data has been sent or nothing to send
 another err_t on error
 
-**Call shape [`tcp_output`](../net.lm2#L25211):**
+**Call shape [`tcp_output`](../net.lm2#L24100):**
 
 ```lm2
 net\lwip\tcp_output(input_pcb)
@@ -15155,15 +15155,15 @@ net\lwip\tcp_output(input_pcb)
 Call `tcp_output` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed := net\lwip\tcp_output(pcb)
-int: matched := observed = expectedStatus
+observed :net\lwip\err_t net\lwip\tcp_output(pcb)
+matched :int (observed = expectedStatus)
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
 **C implementation:** [tcp_out.c:1241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-1241)
 
-Source: [tcp_out.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-1232) · [tcp.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-478) · [LMX adapter: net.lm2:25199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25199)
+Source: [tcp_out.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-1232) · [tcp.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-478) · [LMX adapter: net.lm2:24088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24088)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15185,7 +15185,7 @@ void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_poll`](../net.lm2#L23271):**
+**Call shape [`tcp_poll`](../net.lm2#L22328):**
 
 ```lm2
 net\lwip\tcp_poll(input_pcb input_poll input_interval)
@@ -15193,7 +15193,7 @@ net\lwip\tcp_poll(input_pcb input_poll input_interval)
 
 **C implementation:** [tcp.c:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2115)
 
-Source: [tcp.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-421) · [LMX adapter: net.lm2:23263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23263)
+Source: [tcp.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-421) · [LMX adapter: net.lm2:22320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22320)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15214,7 +15214,7 @@ void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_recv`](../net.lm2#L23282):**
+**Call shape [`tcp_recv`](../net.lm2#L22339):**
 
 ```lm2
 net\lwip\tcp_recv(input_pcb input_recv)
@@ -15222,7 +15222,7 @@ net\lwip\tcp_recv(input_pcb input_recv)
 
 **C implementation:** [tcp.c:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2020)
 
-Source: [tcp.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2008) · [tcp.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-416) · [LMX adapter: net.lm2:23276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23276)
+Source: [tcp.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2008) · [tcp.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-416) · [LMX adapter: net.lm2:22333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22333)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15243,7 +15243,7 @@ void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_recved`](../net.lm2#L23304):**
+**Call shape [`tcp_recved`](../net.lm2#L22361):**
 
 ```lm2
 net\lwip\tcp_recved(input_pcb input_len)
@@ -15251,7 +15251,7 @@ net\lwip\tcp_recved(input_pcb input_len)
 
 **C implementation:** [tcp.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-972)
 
-Source: [tcp.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-962) · [tcp.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-457) · [LMX adapter: net.lm2:23298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23298)
+Source: [tcp.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-962) · [tcp.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-457) · [LMX adapter: net.lm2:22355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22355)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15272,7 +15272,7 @@ void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_sent`](../net.lm2#L23293):**
+**Call shape [`tcp_sent`](../net.lm2#L22350):**
 
 ```lm2
 net\lwip\tcp_sent(input_pcb input_sent)
@@ -15280,7 +15280,7 @@ net\lwip\tcp_sent(input_pcb input_sent)
 
 **C implementation:** [tcp.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2040)
 
-Source: [tcp.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2029) · [tcp.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-417) · [LMX adapter: net.lm2:23287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23287)
+Source: [tcp.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2029) · [tcp.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-417) · [LMX adapter: net.lm2:22344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22344)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15301,7 +15301,7 @@ void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
 
 **Native result:** `void`.
 
-**Call shape [`tcp_setprio`](../net.lm2#L23327):**
+**Call shape [`tcp_setprio`](../net.lm2#L22384):**
 
 ```lm2
 net\lwip\tcp_setprio(input_pcb input_prio)
@@ -15309,7 +15309,7 @@ net\lwip\tcp_setprio(input_pcb input_prio)
 
 **C implementation:** [tcp.c:1648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1648)
 
-Source: [tcp.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1640) · [tcp.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-476) · [LMX adapter: net.lm2:23321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23321)
+Source: [tcp.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1640) · [tcp.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-476) · [LMX adapter: net.lm2:22378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22378)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15334,7 +15334,7 @@ err_t tcp_shutdown ( struct tcp_pcb * pcb , int shut_rx , int shut_tx )
 **Result:** ERR_OK if shutdown succeeded (or the PCB has already been shut down)
 another err_t on error.
 
-**Call shape [`tcp_shutdown`](../net.lm2#L23162):**
+**Call shape [`tcp_shutdown`](../net.lm2#L22219):**
 
 ```lm2
 net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
@@ -15342,7 +15342,7 @@ net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 
 **C implementation:** [tcp.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-515)
 
-Source: [tcp.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-501) · [tcp.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-471) · [LMX adapter: net.lm2:23153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23153)
+Source: [tcp.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-501) · [tcp.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-471) · [LMX adapter: net.lm2:22210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22210)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15367,7 +15367,7 @@ err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * 
 
 **Native result:** `err_t`.
 
-**Call shape [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L23178):**
+**Call shape [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L22235):**
 
 ```lm2
 net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
@@ -15375,7 +15375,7 @@ net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
 
 **C implementation:** [tcp.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2370)
 
-Source: [tcp.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-480) · [LMX adapter: net.lm2:23167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23167)
+Source: [tcp.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-480) · [LMX adapter: net.lm2:22224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22224)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15400,7 +15400,7 @@ err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t
 
 **Result:** ERR_OK if enqueued, another err_t on error
 
-**Call shape [`tcp_write`](../net.lm2#L23148):**
+**Call shape [`tcp_write`](../net.lm2#L22205):**
 
 ```lm2
 net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
@@ -15408,7 +15408,7 @@ net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 
 **C implementation:** [tcp_out.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-393)
 
-Source: [tcp_out.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-353) · [tcp.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-473) · [LMX adapter: net.lm2:23134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23134)
+Source: [tcp_out.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-353) · [tcp.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-473) · [LMX adapter: net.lm2:22191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22191)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15431,13 +15431,13 @@ err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_callback`](../net.lm2#L23770):**
+**Call shape [`tcpip_callback`](../net.lm2#L22827):**
 
 ```lm2
 net\lwip\tcpip_callback(input_function input_ctx)
 ```
 
-Source: [tcpip.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-83) · [LMX adapter: net.lm2:23763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23763)
+Source: [tcpip.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-83) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15460,13 +15460,13 @@ err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_callback_wait`](../net.lm2#L23776):**
+**Call shape [`tcpip_callback_wait`](../net.lm2#L22833):**
 
 ```lm2
 net\lwip\tcpip_callback_wait(input_function input_ctx)
 ```
 
-Source: [tcpip.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-84) · [LMX adapter: net.lm2:23763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23763)
+Source: [tcpip.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-84) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15486,13 +15486,13 @@ void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
 
 **Native result:** `void`.
 
-**Call shape [`tcpip_callbackmsg_delete`](../net.lm2#L25264):**
+**Call shape [`tcpip_callbackmsg_delete`](../net.lm2#L24153):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_delete(input_msg)
 ```
 
-Source: [tcpip.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-91) · [LMX adapter: net.lm2:25259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25259)
+Source: [tcpip.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-91) · [LMX adapter: net.lm2:24148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24148)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15515,13 +15515,13 @@ struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function ,
 
 **Native result:** `struct tcpip_callback_msg *`.
 
-**Call shape [`tcpip_callbackmsg_new`](../net.lm2#L23793):**
+**Call shape [`tcpip_callbackmsg_new`](../net.lm2#L22850):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
 ```
 
-Source: [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:23786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23786) · [tcpip.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-90) · [LMX adapter: net.lm2:23786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23786) · [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:23786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23786)
+Source: [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843) · [tcpip.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-90) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843) · [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15543,7 +15543,7 @@ err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_callbackmsg_trycallback`](../net.lm2#L25249):**
+**Call shape [`tcpip_callbackmsg_trycallback`](../net.lm2#L24138):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_trycallback(input_msg)
@@ -15555,13 +15555,13 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 Call `tcpip_callbackmsg_trycallback` once and compare the status with the one expected for this case.
 
 ```lm2
-net\lwip\err_t: observed := net\lwip\tcpip_callbackmsg_trycallback(msg)
-int: matched := observed = expectedStatus
+observed :net\lwip\err_t net\lwip\tcpip_callbackmsg_trycallback(msg)
+matched :int (observed = expectedStatus)
 ```
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
-Source: [tcpip.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-92) · [LMX adapter: net.lm2:25243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25243)
+Source: [tcpip.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-92) · [LMX adapter: net.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15583,13 +15583,13 @@ err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L25255):**
+**Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L24144):**
 
 ```lm2
 net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 ```
 
-Source: [tcpip.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-93) · [LMX adapter: net.lm2:25243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25243)
+Source: [tcpip.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-93) · [LMX adapter: net.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24132)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15610,13 +15610,13 @@ void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
 
 **Native result:** `void`.
 
-**Call shape [`tcpip_init`](../net.lm2#L23804):**
+**Call shape [`tcpip_init`](../net.lm2#L22861):**
 
 ```lm2
 net\lwip\tcpip_init(input_tcpip_init_done input_arg)
 ```
 
-Source: [tcpip.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-77) · [LMX adapter: net.lm2:23798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23798)
+Source: [tcpip.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-77) · [LMX adapter: net.lm2:22855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22855)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15640,13 +15640,13 @@ err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_inpkt`](../net.lm2#L22649):**
+**Call shape [`tcpip_inpkt`](../net.lm2#L21706):**
 
 ```lm2
 net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
 ```
 
-Source: [tcpip.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-79) · [LMX adapter: net.lm2:22640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22640)
+Source: [tcpip.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-79) · [LMX adapter: net.lm2:21697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21697)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15669,13 +15669,13 @@ err_t tcpip_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_input`](../net.lm2#L22584):**
+**Call shape [`tcpip_input`](../net.lm2#L21641):**
 
 ```lm2
 net\lwip\tcpip_input(input_p input_inp)
 ```
 
-Source: [tcpip.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-80) · [LMX adapter: net.lm2:22543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22543)
+Source: [tcpip.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-80) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15695,13 +15695,13 @@ int tcpip_thread_poll_one ( void )
 
 **Native result:** `int`.
 
-**Call shape [`tcpip_thread_poll_one`](../net.lm2#L24100):**
+**Call shape [`tcpip_thread_poll_one`](../net.lm2#L23025):**
 
 ```lm2
 net\lwip\tcpip_thread_poll_one()
 ```
 
-Source: [tcpip.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-105) · [LMX adapter: net.lm2:24095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24095)
+Source: [tcpip.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-105) · [LMX adapter: net.lm2:23020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23020)
 
 **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15725,13 +15725,13 @@ err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_timeout`](../net.lm2#L23832):**
+**Call shape [`tcpip_timeout`](../net.lm2#L22889):**
 
 ```lm2
 net\lwip\tcpip_timeout(input_msecs input_h input_arg)
 ```
 
-Source: [tcpip.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-100) · [LMX adapter: net.lm2:23823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23823)
+Source: [tcpip.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-100) · [LMX adapter: net.lm2:22880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22880)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15754,13 +15754,13 @@ err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_try_callback`](../net.lm2#L23782):**
+**Call shape [`tcpip_try_callback`](../net.lm2#L22839):**
 
 ```lm2
 net\lwip\tcpip_try_callback(input_function input_ctx)
 ```
 
-Source: [tcpip.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-82) · [LMX adapter: net.lm2:23763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23763)
+Source: [tcpip.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-82) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15783,13 +15783,13 @@ err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
 
 **Native result:** `err_t`.
 
-**Call shape [`tcpip_untimeout`](../net.lm2#L23746):**
+**Call shape [`tcpip_untimeout`](../net.lm2#L22803):**
 
 ```lm2
 net\lwip\tcpip_untimeout(input_h input_arg)
 ```
 
-Source: [tcpip.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-101) · [LMX adapter: net.lm2:23739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23739)
+Source: [tcpip.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-101) · [LMX adapter: net.lm2:22796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22796)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15816,7 +15816,7 @@ err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 - ERR_USE. The specified ipaddr and port are already bound to by
 another UDP PCB.
 
-**Call shape [`udp_bind`](../net.lm2#L23387):**
+**Call shape [`udp_bind`](../net.lm2#L22444):**
 
 ```lm2
 net\lwip\udp_bind(input_pcb input_ipaddr input_port)
@@ -15831,7 +15831,7 @@ see: udp_disconnect()
 
 **C implementation:** [udp.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-935)
 
-Source: [udp.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-914) · [udp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-122) · [LMX adapter: net.lm2:23374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23374)
+Source: [udp.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-914) · [udp.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-122) · [LMX adapter: net.lm2:22431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22431)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15852,7 +15852,7 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-**Call shape [`udp_bind_netif`](../net.lm2#L23407):**
+**Call shape [`udp_bind_netif`](../net.lm2#L22464):**
 
 ```lm2
 net\lwip\udp_bind_netif(input_pcb input_netif)
@@ -15867,7 +15867,7 @@ see: udp_disconnect()
 
 **C implementation:** [udp.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1049)
 
-Source: [udp.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1036) · [udp.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-124) · [LMX adapter: net.lm2:23401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23401)
+Source: [udp.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1036) · [udp.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-124) · [LMX adapter: net.lm2:22458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22458)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15895,7 +15895,7 @@ ipaddr & port are expected to be in the same byte order as in the pcb.
 
 The udp pcb is bound to a random local port if not already bound.
 
-**Call shape [`udp_connect`](../net.lm2#L23396):**
+**Call shape [`udp_connect`](../net.lm2#L22453):**
 
 ```lm2
 net\lwip\udp_connect(input_pcb input_ipaddr input_port)
@@ -15910,7 +15910,7 @@ see: udp_disconnect()
 
 **C implementation:** [udp.c:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1078)
 
-Source: [udp.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1060) · [udp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-125) · [LMX adapter: net.lm2:23374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23374)
+Source: [udp.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1060) · [udp.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-125) · [LMX adapter: net.lm2:22431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22431)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15932,7 +15932,7 @@ void udp_debug_print ( struct udp_hdr * udphdr )
 
 **Native result:** `void`.
 
-**Call shape [`udp_debug_print`](../net.lm2#L25274):**
+**Call shape [`udp_debug_print`](../net.lm2#L24163):**
 
 ```lm2
 net\lwip\udp_debug_print(input_udphdr)
@@ -15953,7 +15953,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 **C implementation:** [udp.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1311)
 
-Source: [udp.c:1305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1305) · [udp.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-182) · [LMX adapter: net.lm2:25269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25269)
+Source: [udp.c:1305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1305) · [udp.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-182) · [LMX adapter: net.lm2:24158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24158)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -15973,7 +15973,7 @@ void udp_disconnect ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`udp_disconnect`](../net.lm2#L25294):**
+**Call shape [`udp_disconnect`](../net.lm2#L24183):**
 
 ```lm2
 net\lwip\udp_disconnect(input_pcb)
@@ -15981,7 +15981,7 @@ net\lwip\udp_disconnect(input_pcb)
 
 **C implementation:** [udp.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1133)
 
-Source: [udp.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1125) · [udp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-127) · [LMX adapter: net.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25279)
+Source: [udp.c:1125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1125) · [udp.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-127) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16001,7 +16001,7 @@ void udp_init ( void )
 
 **Native result:** `void`.
 
-**Call shape [`udp_init`](../net.lm2#L24377):**
+**Call shape [`udp_init`](../net.lm2#L23302):**
 
 ```lm2
 net\lwip\udp_init()
@@ -16009,7 +16009,7 @@ net\lwip\udp_init()
 
 **C implementation:** [udp.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-87)
 
-Source: [udp.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-83) · [udp.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-165) · [LMX adapter: net.lm2:24190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24190)
+Source: [udp.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-83) · [udp.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-165) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16032,7 +16032,7 @@ void udp_input ( struct pbuf * p , struct netif * inp )
 
 **Native result:** `void`.
 
-**Call shape [`udp_input`](../net.lm2#L22623):**
+**Call shape [`udp_input`](../net.lm2#L21680):**
 
 ```lm2
 net\lwip\udp_input(input_p input_inp)
@@ -16052,7 +16052,7 @@ pbuf is freed.
 
 **C implementation:** [udp.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-194)
 
-Source: [udp.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-181) · [udp.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-162) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588) · [udp.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-163) · [LMX adapter: net.lm2:22588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22588)
+Source: [udp.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-181) · [udp.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-162) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645) · [udp.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-163) · [LMX adapter: net.lm2:21645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21645)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16075,7 +16075,7 @@ void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * 
 
 **Native result:** `void`.
 
-**Call shape [`udp_netif_ip_addr_changed`](../net.lm2#L24612):**
+**Call shape [`udp_netif_ip_addr_changed`](../net.lm2#L23501):**
 
 ```lm2
 net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
@@ -16083,7 +16083,7 @@ net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 
 **C implementation:** [udp.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1288)
 
-Source: [udp.c:1283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1283) · [udp.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-187) · [LMX adapter: net.lm2:24606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24606)
+Source: [udp.c:1283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1283) · [udp.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-187) · [LMX adapter: net.lm2:23495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23495)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16105,7 +16105,7 @@ struct udp_pcb * udp_new ( void )
 
 **Native result:** `struct udp_pcb *`.
 
-**Call shape [`udp_new`](../net.lm2#L24144):**
+**Call shape [`udp_new`](../net.lm2#L23069):**
 
 ```lm2
 net\lwip\udp_new()
@@ -16117,15 +16117,15 @@ net\lwip\udp_new()
 Save the address returned by `udp_new` and check it before accessing the data.
 
 ```lm2
-@net\lwip\struct_udp_pcb: address := net\lwip\udp_new()
-int: hasAddress := address != 0
+address :@net\lwip\struct_udp_pcb net\lwip\udp_new()
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [udp.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1226)
 
-Source: [udp.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-117) · [LMX adapter: net.lm2:24138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24138) · [udp.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-119) · [LMX adapter: net.lm2:24138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24138)
+Source: [udp.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-117) · [LMX adapter: net.lm2:23063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23063) · [udp.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-119) · [LMX adapter: net.lm2:23063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23063)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16148,7 +16148,7 @@ struct udp_pcb * udp_new_ip_type ( u8_t type )
 **Result:** The UDP PCB which was created. NULL if the PCB data structure
 could not be allocated.
 
-**Call shape [`udp_new_ip_type`](../net.lm2#L26233):**
+**Call shape [`udp_new_ip_type`](../net.lm2#L24450):**
 
 ```lm2
 net\lwip\udp_new_ip_type(input_type)
@@ -16163,7 +16163,7 @@ see: udp_remove()
 
 **C implementation:** [udp.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1265)
 
-Source: [udp.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1249) · [udp.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-120) · [LMX adapter: net.lm2:26226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-26226)
+Source: [udp.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1249) · [udp.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-120) · [LMX adapter: net.lm2:24443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24443)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16185,7 +16185,7 @@ void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
 
 **Native result:** `void`.
 
-**Call shape [`udp_recv`](../net.lm2#L23578):**
+**Call shape [`udp_recv`](../net.lm2#L22635):**
 
 ```lm2
 net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
@@ -16193,7 +16193,7 @@ net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
 
 **C implementation:** [udp.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1165)
 
-Source: [udp.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1155) · [udp.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-128) · [LMX adapter: net.lm2:23570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23570)
+Source: [udp.c:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1155) · [udp.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-128) · [LMX adapter: net.lm2:22627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22627)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16213,7 +16213,7 @@ void udp_remove ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-**Call shape [`udp_remove`](../net.lm2#L25300):**
+**Call shape [`udp_remove`](../net.lm2#L24189):**
 
 ```lm2
 net\lwip\udp_remove(input_pcb)
@@ -16228,7 +16228,7 @@ see: udp_new()
 
 **C implementation:** [udp.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1186)
 
-Source: [udp.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1176) · [udp.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-121) · [LMX adapter: net.lm2:25279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-25279)
+Source: [udp.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1176) · [udp.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-121) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16256,7 +16256,7 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 - ERR_VAL. No PCB or PCB is dual-stack
 - More errors could be returned by lower protocol layers.
 
-**Call shape [`udp_send`](../net.lm2#L23423):**
+**Call shape [`udp_send`](../net.lm2#L22480):**
 
 ```lm2
 net\lwip\udp_send(input_pcb input_p)
@@ -16271,7 +16271,7 @@ see: udp_disconnect() udp_sendto()
 
 **C implementation:** [udp.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-470)
 
-Source: [udp.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-448) · [udp.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-138) · [LMX adapter: net.lm2:23412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23412)
+Source: [udp.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-448) · [udp.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-138) · [LMX adapter: net.lm2:22469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22469)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16296,7 +16296,7 @@ err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksu
 
 **Native result:** `err_t`.
 
-**Call shape [`udp_send_chksum`](../net.lm2#L23565):**
+**Call shape [`udp_send_chksum`](../net.lm2#L22622):**
 
 ```lm2
 net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
@@ -16304,7 +16304,7 @@ net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
 
 **C implementation:** [udp.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-488)
 
-Source: [udp.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-148) · [LMX adapter: net.lm2:23554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23554)
+Source: [udp.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-148) · [LMX adapter: net.lm2:22611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22611)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16329,7 +16329,7 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 **Result:** lwIP error code (@see udp_send for possible error codes)
 
-**Call shape [`udp_sendto`](../net.lm2#L23441):**
+**Call shape [`udp_sendto`](../net.lm2#L22498):**
 
 ```lm2
 net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
@@ -16344,7 +16344,7 @@ see: udp_disconnect() udp_send()
 
 **C implementation:** [udp.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-523)
 
-Source: [udp.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-504) · [udp.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-136) · [LMX adapter: net.lm2:23428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23428)
+Source: [udp.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-504) · [udp.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-136) · [LMX adapter: net.lm2:22485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22485)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16371,7 +16371,7 @@ err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape [`udp_sendto_chksum`](../net.lm2#L23549):**
+**Call shape [`udp_sendto_chksum`](../net.lm2#L22606):**
 
 ```lm2
 net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
@@ -16379,7 +16379,7 @@ net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_h
 
 **C implementation:** [udp.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-533)
 
-Source: [udp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-145) · [LMX adapter: net.lm2:23534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23534)
+Source: [udp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-145) · [LMX adapter: net.lm2:22591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22591)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16405,7 +16405,7 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 **Result:** lwIP error code (@see udp_send for possible error codes)
 
-**Call shape [`udp_sendto_if`](../net.lm2#L23529):**
+**Call shape [`udp_sendto_if`](../net.lm2#L22586):**
 
 ```lm2
 net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
@@ -16420,7 +16420,7 @@ see: udp_disconnect() udp_send()
 
 **C implementation:** [udp.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-627)
 
-Source: [udp.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-606) · [udp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-130) · [LMX adapter: net.lm2:23514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23514)
+Source: [udp.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-606) · [udp.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-130) · [LMX adapter: net.lm2:22571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22571)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16450,7 +16450,7 @@ err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_a
 
 **Native result:** `err_t`.
 
-**Call shape [`udp_sendto_if_chksum`](../net.lm2#L23464):**
+**Call shape [`udp_sendto_if_chksum`](../net.lm2#L22521):**
 
 ```lm2
 net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
@@ -16458,7 +16458,7 @@ net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port inpu
 
 **C implementation:** [udp.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-636)
 
-Source: [udp.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-634) · [udp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-141) · [LMX adapter: net.lm2:23446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23446) · [udp.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-634)
+Source: [udp.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-634) · [udp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-141) · [LMX adapter: net.lm2:22503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22503) · [udp.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-634)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16485,7 +16485,7 @@ err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 
 **Native result:** `err_t`.
 
-**Call shape [`udp_sendto_if_src`](../net.lm2#L23509):**
+**Call shape [`udp_sendto_if_src`](../net.lm2#L22566):**
 
 ```lm2
 net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
@@ -16493,7 +16493,7 @@ net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_n
 
 **C implementation:** [udp.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-702)
 
-Source: [udp.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-133) · [LMX adapter: net.lm2:23494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23494)
+Source: [udp.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-133) · [LMX adapter: net.lm2:22551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22551)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
 
@@ -16524,7 +16524,7 @@ err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const 
 
 **Native result:** `err_t`.
 
-**Call shape [`udp_sendto_if_src_chksum`](../net.lm2#L23489):**
+**Call shape [`udp_sendto_if_src_chksum`](../net.lm2#L22546):**
 
 ```lm2
 net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
@@ -16532,6 +16532,6 @@ net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port 
 
 **C implementation:** [udp.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-711)
 
-Source: [udp.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-709) · [udp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-150) · [LMX adapter: net.lm2:23469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23469) · [udp.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-709)
+Source: [udp.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-709) · [udp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fudp.h&lang=en#line-150) · [LMX adapter: net.lm2:22526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22526) · [udp.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-709)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)

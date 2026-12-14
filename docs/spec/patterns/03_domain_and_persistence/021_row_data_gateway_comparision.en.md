@@ -14,16 +14,15 @@ A separate finder and retrieval of the SQL result are not shown. A concurrent up
 
 ```lmx
 Row:
-    @: db
-    int:
-        id := 7
-        cents := 150
+    db :@
+    id :int 7
+    cents :int 150
     return: int
     update:
-        return: up.@\db\execute("UPDATE account SET cents = ? WHERE id = ?" up.int\cents up.int\id)
+        return: \db\execute("UPDATE account SET cents = ? WHERE id = ?" \cents \id)
 ```
 
-`up.` selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.
+`\` selects the gateway's stored id/cents. External code can change a field through explicit assignment before update.
 
 [Standalone listing](examples/lmx/021_row_data_gateway.lm3)
 
@@ -59,7 +58,7 @@ One instance per row distinguishes this variant from Table Data Gateway; the abs
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 129 | 8 |
+| LMX | 107 | 7 |
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 

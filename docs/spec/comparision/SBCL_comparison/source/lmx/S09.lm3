@@ -1,10 +1,10 @@
 Example:
-    []int: items
+    items :[]int
     int: start end
-    []int: replacement
+    replacement :[]int
     return: @
     run:
-        throws: copy(@replaceRange\throws) copy(@sum\throws)
-        []int: result := [copy(items)]
+        throws: copy(@(replaceRange\throws)) copy(@(sum\throws))
+        result :[]int [copy(items)]
         replaceRange(result start end replacement)
-        return: (result; \(sum (result != items)); \(sum (result - items)))
+        return: (result; (sum (result != items))@; (sum (result - items))@)

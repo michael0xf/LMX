@@ -6,7 +6,7 @@ manifest_matches:
     @char: root name wanted
     return: int
     run:
-        @char: path := os_path_join(root, name)
+        path :@char os_path_join(root, name)
         if: path = 0
             return: 0
         @c.FILE: input := 0
@@ -15,8 +15,8 @@ manifest_matches:
         c.free(path)
         if: input = 0
             return: 0
-        @char: digest := c.malloc(65U)
-        int: same := 0
+        digest :@char c.malloc(65U)
+        same :int 0
         if: digest != 0 && sha256_stream(input, 65536U, digest) = 0
             same := txt_eq(digest, wanted)
         c.free(digest)
@@ -26,16 +26,16 @@ end: manifest_matches
 
 manifest_note:
     @c.FILE: out
-    @size_t: mismatches
+    mismatches :@size_t
     @char: prefix name
     return: int
     run:
-        @char: display := txt_cat(prefix, name)
+        display :@char txt_cat(prefix, name)
         if: display = 0
             return: 1
         if: mismatches[0] != 0U
             c.fputs(", ", out)
-        int: rc := dj_write_string(out, display, c.strlen(display))
+        rc :int dj_write_string(out, display, c.strlen(display))
         c.free(display)
         mismatches[0] := mismatches[0] + 1U
         return: rc
@@ -43,7 +43,7 @@ end: manifest_note
 
 manifest_package_rows:
     @char: root data
-    size_t: bytes
+    bytes :size_t
     @c.FILE: out
     @size_t: rows errors
     return: int
@@ -55,13 +55,13 @@ manifest_package_rows:
         @size_t:
             starts := c.calloc(rows[0], c.sizeof(c.size_t))
             widths := c.calloc(rows[0], c.sizeof(c.size_t))
-        int: rc := 1
+        rc :int 1
         if: starts != 0 && widths != 0 && dt_lines(data, bytes, 0, starts, widths, rows[0], rows) = 0
             rc := 0
-            size_t: i := 0U
+            i :size_t 0U
             while: i < rows[0] && rc = 0
-                @char: row := data + starts[i]
-                size_t: sep := dt_find(row, widths[i], 0U, "  ", 2U)
+                row :@char (data + starts[i])
+                sep :size_t dt_find(row, widths[i], 0U, "  ", 2U)
                 if: sep = (cast: (size_t) -1)
                     rc := 1
                     break
@@ -87,16 +87,16 @@ manifest_package_rows:
 end: manifest_package_rows
 
 manifest_json_text:
-    @char: data
+    data :@char
     size_t: bytes row
-    @char: key
+    key :@char
     return: @char
     run:
         size_t:
             begin := 0U
             end_at := 0U
             decoded_bytes := 0U
-        @char: value := 0
+        value :@char 0
         if: dj_property(data, bytes, row, key, @begin, @end_at) != 1 || dj_string(data, bytes, begin, @value, @decoded_bytes, @end_at) != 0
             return: 0
         if: c.strlen(value) != decoded_bytes
@@ -107,9 +107,9 @@ end: manifest_json_text
 
 manifest_spec_rows:
     @char: root data
-    size_t: bytes
+    bytes :size_t
     @c.FILE: out
-    @size_t: errors
+    errors :@size_t
     return: int
     run:
         size_t:
@@ -120,14 +120,14 @@ manifest_spec_rows:
         if: dj_document(data, bytes, @object_at, @end_at) != 2 || dj_property(data, bytes, object_at, "files", @files_at, @files_after) != 1 || data[files_at] != '['
             return: 1
         ---
-        size_t: row := dj_ws(data, files_after, files_at + 1U)
+        row :size_t dj_ws(data, files_after, files_at + 1U)
         while: row < files_after && data[row] != ']'
             if: dj_span(data, files_after, row, @end_at) != 2
                 return: 1
             @char:
                 name := manifest_json_text\run(data, files_after, row, "path_relative_to_spec")
                 wanted := manifest_json_text\run(data, files_after, row, "sha256")
-            int: rc := 0
+            rc :int 0
             if: name = 0 || wanted = 0
                 rc := 1
             else:
@@ -161,7 +161,7 @@ manifest_verify:
             path := os_path_join(root, input_name)
             data := file_read(path, @bytes)
         c.free(path)
-        int: invalid := manifest_package_rows\run(root, data, bytes, mismatches, @rows, @errors)
+        invalid :int manifest_package_rows\run(root, data, bytes, mismatches, @rows, @errors)
         c.free(data)
         if: invalid = 0 && spec != 0
             input_name := "BASE_REFERENCES.json"
@@ -176,12 +176,12 @@ manifest_verify:
             c.fclose(mismatches)
             return: 2
         ---
-        @char: status := "PASS"
+        status :@char "PASS"
         if: errors != 0U
             status := "FAIL"
         c.printf("{\"status\": \"%s\", \"package_files\": %zu, \"mismatches\": [", status, rows)
         c.rewind(mismatches)
-        int: byte := c.fgetc(mismatches)
+        byte :int c.fgetc(mismatches)
         while: byte >= 0
             c.fputc(byte, c.stdout)
             byte := c.fgetc(mismatches)
@@ -192,13 +192,13 @@ manifest_verify:
 end: manifest_verify
 
 manifest_cli:
-    int: argc
-    @@char: argv
+    argc :int
+    argv :@@char
     return: int
     run:
-        @char: spec := 0
-        int: i := 1
-        @char: usage := "usage: verify_manifest [-h] [--spec-root SPEC_ROOT]\n"
+        spec :@char 0
+        i :int 1
+        usage :@char "usage: verify_manifest [-h] [--spec-root SPEC_ROOT]\n"
         while: i < argc
             if: txt_eq(argv[i], "-h") || txt_eq(argv[i], "--help")
                 c.fputs(usage, c.stdout)
@@ -215,8 +215,8 @@ manifest_cli:
             ---
             i := i + 1
         ---
-        @char: full := 0
-        size_t: full_bytes := 0U
+        full :@char 0
+        full_bytes :size_t 0U
         if: os_path_resolve_nonstrict(argv[0], c.strlen(argv[0]), @full, @full_bytes) != 0
             c.fputs("Cannot resolve the executable path.\n", c.stderr)
             return: 2
@@ -224,7 +224,7 @@ manifest_cli:
         @char:
             bin_dir := os_path_dirname(full)
             root := os_path_dirname(bin_dir)
-        int: rc := manifest_verify\run(root, spec)
+        rc :int manifest_verify\run(root, spec)
         c.free(root)
         c.free(bin_dir)
         c.free(full)
@@ -239,7 +239,7 @@ os:
             return: @char
             run:
                 @c.WCHAR: wide := (cast: (@c.WCHAR) pointer)
-                @char: text := 0
+                text :@char 0
                 if: fpw_from_counted(wide, c.wcslen(wide), @text) != 0
                     return: 0
                 return: text
@@ -247,39 +247,39 @@ os:
         os_cwd:
             return: @char
             run:
-                unsigned: count := c.GetCurrentDirectoryW(0U, 0)
+                count :unsigned c.GetCurrentDirectoryW(0U, 0)
                 if: count = 0U
                     return: 0
                 @c.WCHAR: wide := c.calloc((cast: (size_t) count), c.sizeof(c.WCHAR))
                 if: wide = 0
                     return: 0
-                unsigned: got := c.GetCurrentDirectoryW(count, wide)
-                @char: text := 0
+                got :unsigned c.GetCurrentDirectoryW(count, wide)
+                text :@char 0
                 if: got != 0U && got < count
                     text := os_from_native\run((cast: (@) wide))
                 c.free(wide)
                 return: text
         end: os_cwd
         main:
-            int: ansi_count
-            @@char: ansi_args
+            ansi_count :int
+            ansi_args :@@char
             return: int
             run:
-                int: argc := 0
+                argc :int 0
                 @@c.WCHAR: wide := c.CommandLineToArgvW(c.GetCommandLineW(), @argc)
                 if: wide = 0 || argc < 1
                     return: 2
-                @@char: argv := c.calloc((cast: (size_t) argc), sizeof(@char))
+                argv :@@char c.calloc((cast: (size_t) argc), sizeof(@char))
                 if: argv = 0
                     c.LocalFree(wide)
                     return: 2
-                int: i := 0
+                i :int 0
                 while: i < argc
                     if: fpw_from_counted(wide[i], c.wcslen(wide[i]), argv + i) != 0
                         break
                     i := i + 1
                 ---
-                int: rc := 2
+                rc :int 2
                 if: i = argc
                     rc := manifest_cli\run(argc, argv)
                 while: i > 0
@@ -297,8 +297,8 @@ os:
                 return: fp_posix_cwd()
         end: os_cwd
         main:
-            int: argc
-            @@char: argv
+            argc :int
+            argv :@@char
             return: int
             run:
                 return: manifest_cli\run(argc, argv)

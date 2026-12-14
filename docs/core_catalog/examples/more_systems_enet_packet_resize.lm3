@@ -5,8 +5,8 @@ include: "../bindings/extensions/systems_enet.lm2"
 MoreSystemsEnetPacketResize:
     return: int
     run:
-        []uchar: first := [1 2 3 4]
-        @net\enet\ENetPacket: packet := net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
+        first :[]uchar [1 2 3 4]
+        packet :@net\enet\ENetPacket net\enet\enet_packet_create(@first[0] 4 EnetNative\ENET_PACKET_FLAG_RELIABLE())
         Standard\assert(packet != 0 && packet\dataLength = 4)
         Standard\assert(net\enet\enet_packet_resize(packet 6) = 0)
         Standard\assert(packet\dataLength = 6 && Standard\memcmp(packet\data @first[0] 4) = 0)

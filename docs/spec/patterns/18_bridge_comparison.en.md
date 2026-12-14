@@ -12,8 +12,8 @@ The call `bridge\demo()` returns **45**.
 
 ```lmx
 bridge:
-    int: level
-    @: output
+    level :int
+    output :@
     return: int
     radio:
         return: level * 2
@@ -24,9 +24,9 @@ bridge:
     boost:
         return: output(level + 1)
     demo:
-        @: control := @basic
+        control :@ @basic
         output := @radio
-        int: total := control(4 output)
+        total :int control(4 output)
         output := @speaker
         total += control(4 output)
         control := @boost
@@ -300,14 +300,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 313 | 509 | 22 | 1.00× |
-| Python | 320 | 434 | 22 | 1.02× |
-| Java | 645 | 908 | 35 | 2.06× |
-| C++ | 399 | 538 | 29 | 1.27× |
-| C# | 487 | 732 | 31 | 1.56× |
-| TypeScript | 490 | 637 | 29 | 1.57× |
-| Go | 413 | 556 | 31 | 1.32× |
-| Rust | 425 | 579 | 29 | 1.36× |
+| LMX | 309 | 503 | 22 | 1.00× |
+| Python | 320 | 434 | 22 | 1.04× |
+| Java | 645 | 908 | 35 | 2.09× |
+| C++ | 399 | 538 | 29 | 1.29× |
+| C# | 487 | 732 | 31 | 1.58× |
+| TypeScript | 490 | 637 | 29 | 1.59× |
+| Go | 413 | 556 | 31 | 1.34× |
+| Rust | 425 | 579 | 29 | 1.38× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

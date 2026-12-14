@@ -1,7 +1,6 @@
 Rectangle:
-    int:
-        width := 0
-        height := 0
+    width :int 0
+    height :int 0
     return: int
     area:
         return: width * height
@@ -10,9 +9,9 @@ Example:
     int: width height newWidth
     return: @
     run:
-        @: rectangle := (merge(@Rectangle, ()))
-        rectangle := parent(@rectangle\area)
-        rectangle\int\width := width
-        rectangle\int\height := height
-        rectangle\int\width := newWidth
-        return: (rectangle\int\width; rectangle\int\height; rectangle\area())
+        rectangle :@ (merge(@Rectangle, ()))
+        rectangle := parent(@(rectangle\area))
+        rectangle\width := width
+        rectangle\height := height
+        rectangle\width := newWidth
+        return: (rectangle\width; rectangle\height; rectangle\area())

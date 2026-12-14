@@ -32,6 +32,7 @@ python3 tools/validate.py --skip-artifacts
 python3 tools/run_common_lisp.py --sbcl /path/to/sbcl
 python3 tools/run_implementation_tests.py --sbcl /path/to/sbcl
 ```
+
 Если `sbcl.core` лежит отдельно, оба runner принимают `--sbcl-home /path/to/sbcl/runtime`. Они запускают настоящий SBCL, сохраняют вывод и SHA-256 входных файлов. При отсутствии программы статус будет `NOT_RUN`; Python-имитация вычислений не используется.
 
 Инвентарь можно снова получить командой `sbcl --script tools/export_common_lisp_symbols.lisp > validation/common_lisp_symbols.json`, после чего повторить `build_cl_coverage.py`. Экспорт читает имена и свойства symbols и не вызывает перечисленные функции.

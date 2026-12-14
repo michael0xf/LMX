@@ -15,7 +15,7 @@ observer:
     int: last := 0, total := 0
     return: int
     events:
-        int: value
+        value :int
         @:
             first := @remember
             second := @accumulate

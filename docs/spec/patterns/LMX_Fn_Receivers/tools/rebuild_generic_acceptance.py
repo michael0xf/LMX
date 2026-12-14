@@ -64,9 +64,9 @@ def main():
         ('quoted exact names and unary places','Canonical name only; ++var/var++/--var/var-- preserve before/after result and one assignable place'),
         ('RAW/FORM/PLACE/TYPE/void/control forms','Translator routes original role, owner, lifetime, effects and result; no eager VALUE adapter for non-VALUE forms')]:add('GEN',scenario,expected)
     for scenario, expected in [
-        ('one operator template and original user arity', 'common type, present sides and optional final named depth. Depth belongs to this wrapper occurrence, not the ordinary source logical arguments'),
-        ('absent depth and an outer dynamic depth field', 'Absence keeps the ordinary method contract and does not read slot 1 or autofill from a same-named outer field'),
-        ('explicit depth zero', 'Supplied slot 1 is read once; zero selects maximum logical-axis traversal, never whole-argument invocation'),
+        ('registered ordinary DATA and original user arity', 'Actual registered sides and optional final named depth; no synthetic type input. Only an actual generic source contract receives an automatic type through its ordinary call. Depth belongs to this wrapper occurrence, not the source logical arguments'),
+        ('absent depth and an outer dynamic depth field', 'Absence keeps the ordinary method contract and does not demand its own depth slot (1 for unary, 2 for binary) or autofill from a same-named outer field'),
+        ('explicit depth zero', 'The supplied depth slot is read once; zero selects maximum logical-axis traversal, never whole-argument invocation'),
         ('op and .(expression)op', 'Only absent or explicit modifier; .op/repeated dots are removed; .( is never a decimal point'),
         ('effectful or skipped depth expression', 'Demand once in its original context; no evaluation during grouping or a skipped RAW branch'),
         ('non-int transport or negative standard Map depth', 'Non-int violates the shared int formal; negative is rejected by standard Map, not by generic transport; no truncation, synthetic exception or extra throws'),

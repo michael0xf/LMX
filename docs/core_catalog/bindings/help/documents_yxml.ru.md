@@ -9,8 +9,8 @@
 
 ```lm2
 RootNameLength:
-    @document\markup\yxml\yxml_t: parser
-    const: @char: elementName
+    parser :@document\markup\yxml\yxml_t
+    const: elementName :@char
     return: size_t
     run:
         return: document\markup\yxml\yxml_symlen(parser elementName)
@@ -51,7 +51,7 @@ yxml_ret_t yxml_eof ( yxml_t * )
 
 **Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_eof`](../document.lm2#L69626):**
+**Форма вызова [`yxml_eof`](../document.lm2#L68199):**
 
 ```lm2
 document\markup\yxml\yxml_eof(input_arg1)
@@ -59,7 +59,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 **Реализация C:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
-Источник: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:69616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69616) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:69616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69616) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
+Источник: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
@@ -81,7 +81,7 @@ void yxml_init ( yxml_t * , void * , size_t )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`yxml_init`](../document.lm2#L69611):**
+**Форма вызова [`yxml_init`](../document.lm2#L68184):**
 
 ```lm2
 document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
@@ -89,7 +89,7 @@ document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 **Реализация C:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
-Источник: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:69602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69602) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
+Источник: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:68175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68175) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
@@ -112,7 +112,7 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 
 **Нативный результат:** `yxml_ret_t`.
 
-**Форма вызова [`yxml_parse`](../document.lm2#L69597):**
+**Форма вызова [`yxml_parse`](../document.lm2#L68170):**
 
 ```lm2
 document\markup\yxml\yxml_parse(input_arg1 input_arg2)
@@ -120,7 +120,7 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 **Реализация C:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
-Источник: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:69589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69589) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
+Источник: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:68162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68162) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)
 
@@ -137,18 +137,18 @@ include: "../bindings/extensions/yxml.lm2"
 YxmlStream:
     return: int
     run:
-        []char: inputBytes := "<shelf><book/><book/></shelf>\0"
-        const: @char: input := @inputBytes[0]
-        []char: invalidBytes := "<a></b>\0"
-        const: @char: invalid := @invalidBytes[0]
-        @char: stack := Standard\malloc(512)
-        document\markup\yxml\yxml_t: parser
-        document\markup\yxml\yxml_ret_t: event
+        inputBytes :[]char "<shelf><book/><book/></shelf>\0"
+        const: input :@char @inputBytes[0]
+        invalidBytes :[]char "<a></b>\0"
+        const: invalid :@char @invalidBytes[0]
+        stack :@char Standard\malloc(512)
+        parser :document\markup\yxml\yxml_t
+        event :document\markup\yxml\yxml_ret_t
         int:
             starts := 0
             ends := 0
             rejected := 0
-        size_t: i := 0
+        i :size_t 0
         Standard\assert(stack != 0)
         document\markup\yxml_init(@parser, stack, 512)
         while: input[i] != 0
@@ -200,14 +200,14 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 
 **Нативный результат:** `size_t`.
 
-**Форма вызова [`yxml_symlen`](../document.lm2#L69584):**
+**Форма вызова [`yxml_symlen`](../document.lm2#L68157):**
 
 ```lm2
 document\markup\yxml\yxml_symlen(input_x input_s)
 ```
 
-**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:69574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69574)
+**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 
-Источник: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:69574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69574) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:69574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69574)
+Источник: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Репозиторий: yxml](https://g.blicky.net/yxml.git/)

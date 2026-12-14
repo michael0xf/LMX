@@ -14,58 +14,56 @@
 
 ```lmx
 FxMemoEntry:
-    @:
-        key := 0
-        value := 0
+    key :@ 0
+    value :@ 0
 
 FxMemoState:
-    @:
-        operation := 0
-        sameKey := 0
-        entries := 0
+    operation :@ 0
+    sameKey :@ 0
+    entries :@ 0
 
 FxMemoEngine:
     @: state frame
     return: @
     run:
-        throws: copy(@FxThrows\snapshot) FxPredicate
+        throws: copy(@(FxThrows\snapshot)) FxPredicate
         @:
             activeState := state
             activeFrame := frame
             key := FxFrameSnapshot\snapshot(activeFrame)
-        int: i := 0
-        while: i < length(activeState\@\entries)
-            @FxMemoEntry: entry := activeState\@\entries[i]
-            if: FxValueSame\test(entry\@\key key activeState\@\sameKey) != 0
-                return: entry\@\value
+        i :int 0
+        while: i < length(activeState\entries)
+            entry :@FxMemoEntry activeState\entries[i]
+            if: FxValueSame\test(entry\key key activeState\sameKey) != 0
+                return: entry\value
             i += 1
         @: value := FxFrameApply\apply(activeFrame), entry := (merge(@FxMemoEntry, ()))
-        entry\@\key := key
-        entry\@\value := value
-        int: count := length(activeState\@\entries)
-        sys\resize(activeState\@\entries, count + 1)
-        activeState\@\entries[count] := entry
+        entry\key := key
+        entry\value := value
+        count :int length(activeState\entries)
+        sys.resize(activeState\entries, count + 1)
+        activeState\entries[count] := entry
         return: value
 
 FxMemo:
     @: operation sameKey := 0
     return: @
     memo:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             info := FxKernel\signature(subject := operation)
             state := (merge(@FxMemoState, ()))
-        state\@\operation := operation
-        state\@\sameKey := sameKey
-        @: emptyEntries := ()
-        state\@\entries := emptyEntries
+        state\operation := operation
+        state\sameKey := sameKey
+        emptyEntries :@ ()
+        state\entries := emptyEntries
         @:
             contract := FxSignatures\make(info\inputTypes info\resultType)
             failures := info\throws
         if: sameKey != 0
-            @: equality := FxKernel\signature(subject := sameKey)
+            equality :@ FxKernel\signature(subject := sameKey)
             failures := FxFailures\union(failures equality\throws)
-        return: FxWrap\make(contract, @FxMemoEngine\run, state, failures, FxFullPolicy\make(operation))
+        return: FxWrap\make(contract, @(FxMemoEngine\run), state, failures, FxFullPolicy\make(operation))
 ```
 
 ## Common Lisp: отдельная реализация того же профиля
@@ -93,7 +91,7 @@ FxMemo:
 
 | Язык | Без пробельных | Непустые строки | Все Unicode-символы |
 | --- | ---: | ---: | ---: |
-| LMX | 1172 | 50 | 1718 |
+| LMX | 1138 | 48 | 1649 |
 | Common Lisp | 508 | 15 | 680 |
 
 Это размеры первичных тел, а не замер производительности. [Общие LMX определения](../source/implementations/lmx/shared_dependencies.lmx), [Common Lisp runtime](../source/implementations/common-lisp/runtime.lisp) и [реестр замыкания](../validation/implementation_dependencies.json) учитываются отдельно. Повторно прибавлять общие определения к каждой строке нельзя. Сигнатуры и admission LMX шире общего профиля SI05/SI06; их стоимость оставлена видимой.
@@ -104,10 +102,10 @@ FxMemo:
 
 ## Происхождение LMX
 
-- `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `a4122031e1884360dac81eb163ad003edc286bb00cd5884eff8318a471cdf3b8`.
-- `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `40bc6a91f8219721a46aed3d37d7d9c98a02a6b5a1b4493831f15061cee0e989`.
-- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `03fb1fa7a535023eeecea83965cf9be95f3b5066d65aeed8470515107d1e044c`.
-- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `33eb0edd129267d4b57014edb61fd7db4dcc59f007f748f5e18e9b7188791c96`.
+- `FxMemoEntry` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `e809d51d5d23b88ee0e0d06e06e37065ec36108069aeee2a12abe4daf26391b5`.
+- `FxMemoState` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `f6ed4f483cd8f611e20a474204c2e39eb3a7e84a58a67134d394339d56e7d7be`.
+- `FxMemoEngine` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `9f151c4d6b4a38e4b28334f09deea8213c1670154848a5aeead75ef1a3fa1918`.
+- `FxMemo` — [patterns/LMX_Fn_Receivers/src/generic_combinators.lmx](../../../patterns/LMX_Fn_Receivers/src/generic_combinators.lmx), SHA-256 `9c775b7c3e1dda2842dd6cc3d0ea5e4b1f569d7e61b78892c8d0dc7447b8365e`.
 
 ## Первичные источники Common Lisp
 

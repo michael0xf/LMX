@@ -14,26 +14,25 @@ ASCII ensures the same length in chars/UTF-16/bytes. Length is no substitute for
 
 ```lmx
 independent: TicketData:
-    int:
-        key := 0
-        size := 0
+    key :int 0
+    size :int 0
 
 SenderMessage:
     @: blobs transport
-    []char: payload
+    payload :[]char
     send:
-        int: key := blobs\put(payload)
-        @: ticket := (merge(@TicketData, ()))
-        ticket\int\key := key
-        ticket\int\size := length(payload)
+        key :int blobs\put(payload)
+        ticket :@ (merge(@TicketData, ()))
+        ticket\key := key
+        ticket\size := length(payload)
         transport\publish(ticket := ticket)
 
 ConsumerMessage:
     @: blobs consume ticket
     receivePayload:
         throws: Payload
-        @: payload := blobs\get(ticket\int\key)
-        if: length(payload) != ticket\int\size
+        payload :@ blobs\get(ticket\key)
+        if: length(payload) != ticket\size
             throw: Payload()
         consume(payload := payload)
 ```
@@ -91,7 +90,7 @@ In all variants, blob storage completes first and the ticket is then published. 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 409 | 21 |
+| LMX | 387 | 20 |
 | Java | 488 | 14 |
 | Go | 476 | 13 |
 

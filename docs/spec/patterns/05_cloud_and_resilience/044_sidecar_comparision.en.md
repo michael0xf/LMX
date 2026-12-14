@@ -14,16 +14,16 @@ Deployment and the IPC codec are specified by the profile contract and are not i
 
 ```lmx
 AppMessage:
-    int: record
-    @: sidecar
+    record :int
+    sidecar :@
     run:
         post:
             ask:
-                sidecar\append(record := record)
+                sidecar\append(record(record :=))
 
 LogSidecarMessage:
-    int: record
-    @: sink
+    record :int
+    sink :@
     append:
         sink\write(record)
 ```
@@ -69,7 +69,7 @@ The main code is small in every language; the defining part of Sidecar is deploy
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 132 | 12 |
+| LMX | 134 | 12 |
 | Go | 130 | 4 |
 | C# | 204 | 5 |
 

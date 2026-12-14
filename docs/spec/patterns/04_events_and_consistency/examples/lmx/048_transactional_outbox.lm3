@@ -1,5 +1,5 @@
 OutboxMessage:
-    @: db
+    db :@
     int: accountId cents eventId
     write:
         db\updateAccount(accountId cents)
@@ -8,12 +8,12 @@ OutboxMessage:
         db\atomic(@write)
 
 RelayMessage:
-    @: db transport
+    db :@, transport :@
     relay:
-        @: batch := up.@\db\pending()
-        int: i := 0
+        batch :@ \db\pending()
+        i :int 0
         while: i < length(batch)
-            @: event := batch[i]
-            up.@\transport\publish(event := event)
-            up.@\db\markSent(event\int\id)
+            event :@ batch[i]
+            \transport\publish(event := event)
+            \db\markSent(event\id)
             i += 1

@@ -9,7 +9,7 @@ After parsing a receiver message, the field `reading` holds integer 25 and scale
 
 ```lm2
 ReadDecimal:
-    const: @geo\minmea\struct_minmea_float: reading
+    const: reading :@geo\minmea\struct_minmea_float
     return: float
     run:
         return: geo\minmea\minmea_tofloat(reading)
@@ -55,7 +55,7 @@ bool minmea_check ( const char * sentence , bool strict )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_check`](../geo.lm2#L3832):**
+**Call shape [`minmea_check`](../geo.lm2#L3714):**
 
 ```lm2
 geo\minmea\minmea_check(input_sentence input_strict)
@@ -67,8 +67,8 @@ geo\minmea\minmea_check(input_sentence input_strict)
 Record the answer from `minmea_check` and count true results.
 
 ```lm2
-int: matches := 0
-native_bool: flag := geo\minmea\minmea_check(sentence strict)
+matches :int 0
+flag :native_bool geo\minmea\minmea_check(sentence strict)
 if: flag
     matches += 1
 ```
@@ -77,9 +77,9 @@ After this call the count is 1 for true and 0 for false.
 
 **C implementation:** [minmea.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-44)
 
-Source: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-204) · [LMX adapter: geo.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3822) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3822)
+Source: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-204) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3822)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
 
 
 <a id="method-capi_72612dea011e4473"></a>
@@ -101,7 +101,7 @@ uint8_t minmea_checksum ( const char * sentence )
 
 **Native result:** `uint8_t`.
 
-**Call shape [`minmea_checksum`](../geo.lm2#L3766):**
+**Call shape [`minmea_checksum`](../geo.lm2#L3660):**
 
 ```lm2
 geo\minmea\minmea_checksum(input_sentence)
@@ -109,9 +109,9 @@ geo\minmea\minmea_checksum(input_sentence)
 
 **C implementation:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-29)
 
-Source: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-199) · [LMX adapter: geo.lm2:3759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3759) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3759)
+Source: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-199) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3759)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
 
 
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
@@ -135,7 +135,7 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 
 **Native result:** `int`.
 
-**Call shape [`minmea_getdatetime`](../geo.lm2#L4003):**
+**Call shape [`minmea_getdatetime`](../geo.lm2#L3885):**
 
 ```lm2
 geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
@@ -143,9 +143,9 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 **C implementation:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-643)
 
-Source: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-253) · [LMX adapter: geo.lm2:3993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3993) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3993)
+Source: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-253) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3993)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
 
 
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
@@ -169,7 +169,7 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 
 **Native result:** `int`.
 
-**Call shape [`minmea_gettime`](../geo.lm2#L3988):**
+**Call shape [`minmea_gettime`](../geo.lm2#L3870):**
 
 ```lm2
 geo\minmea\minmea_gettime(input_ts input_date input_time_)
@@ -177,9 +177,9 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 **C implementation:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-665)
 
-Source: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-258) · [LMX adapter: geo.lm2:3978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3978) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3978)
+Source: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-258) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3978)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
 
 
 <a id="method-capi_a204273c8c74d68f"></a>
@@ -201,17 +201,17 @@ static inline bool minmea_isfield ( char c )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_isfield`](../geo.lm2#L3754):**
+**Call shape [`minmea_isfield`](../geo.lm2#L3648):**
 
 ```lm2
 geo\minmea\minmea_isfield(input_c)
 ```
 
-**Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
+**Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
 
-Source: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-306) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
+Source: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-306) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
 
 
 <a id="method-capi_b16e16f90adabc8f"></a>
@@ -234,7 +234,7 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gbs`](../geo.lm2#L3861):**
+**Call shape [`minmea_parse_gbs`](../geo.lm2#L3743):**
 
 ```lm2
 geo\minmea\minmea_parse_gbs(input_frame input_sentence)
@@ -242,9 +242,9 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 **C implementation:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-395)
 
-Source: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-240) · [LMX adapter: geo.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3851) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3851)
+Source: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-240) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3851)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
 
 
 <a id="method-capi_c3d5f3b2f957ecaa"></a>
@@ -285,7 +285,7 @@ case MINMEA_SENTENCE_GGA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gga`](../geo.lm2#L3875):**
+**Call shape [`minmea_parse_gga`](../geo.lm2#L3757):**
 
 ```lm2
 geo\minmea\minmea_parse_gga(input_frame input_sentence)
@@ -293,9 +293,9 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 **C implementation:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-445)
 
-Source: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3866) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-45)
+Source: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3866)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
 
 
 <a id="method-capi_c0a964df13f1aeac"></a>
@@ -316,7 +316,7 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gll`](../geo.lm2#L3889):**
+**Call shape [`minmea_parse_gll`](../geo.lm2#L3771):**
 
 ```lm2
 geo\minmea\minmea_parse_gll(input_frame input_sentence)
@@ -324,9 +324,9 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 **C implementation:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-502)
 
-Source: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3880)
+Source: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3880)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
 
 
 <a id="method-capi_7bfd3430e1f19f99"></a>
@@ -347,7 +347,7 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_parse_gsa`](../geo.lm2#L3903):**
+**Call shape [`minmea_parse_gsa`](../geo.lm2#L3785):**
 
 ```lm2
 geo\minmea\minmea_parse_gsa(input_frame input_sentence)
@@ -355,9 +355,9 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 **C implementation:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-472)
 
-Source: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3894)
+Source: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3894)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
 
 
 <a id="method-capi_7adef0d696e6d37a"></a>
@@ -398,7 +398,7 @@ case MINMEA_SENTENCE_GST: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gst`](../geo.lm2#L3917):**
+**Call shape [`minmea_parse_gst`](../geo.lm2#L3799):**
 
 ```lm2
 geo\minmea\minmea_parse_gst(input_frame input_sentence)
@@ -406,9 +406,9 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 **C implementation:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-525)
 
-Source: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3908) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-55)
+Source: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3908)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790)
 
 
 <a id="method-capi_57b96ee0349422e6"></a>
@@ -449,7 +449,7 @@ case MINMEA_SENTENCE_GSV: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_gsv`](../geo.lm2#L3931):**
+**Call shape [`minmea_parse_gsv`](../geo.lm2#L3813):**
 
 ```lm2
 geo\minmea\minmea_parse_gsv(input_frame input_sentence)
@@ -457,9 +457,9 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 **C implementation:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-545)
 
-Source: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3922) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-77)
+Source: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-77)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3922)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804)
 
 
 <a id="method-capi_22ea8328bbc6c294"></a>
@@ -500,7 +500,7 @@ while (fgets(line, sizeof(line), stdin) != NULL) {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_rmc`](../geo.lm2#L3945):**
+**Call shape [`minmea_parse_rmc`](../geo.lm2#L3827):**
 
 ```lm2
 geo\minmea\minmea_parse_rmc(input_frame input_sentence)
@@ -508,9 +508,9 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 **C implementation:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-416)
 
-Source: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3936) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-24)
+Source: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-24)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3936)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818)
 
 <a id="scenario-more_science_gps_position"></a>
 **Coordinates from a GPS message**
@@ -525,12 +525,12 @@ include: "../bindings/math.lm2"
 GpsPosition:
     return: int
     run:
-        const: @char: sentence := "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
-        geo\minmea\struct_minmea_sentence_rmc: fix
+        const: sentence :@char "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
+        fix :geo\minmea\struct_minmea_sentence_rmc
         Standard\assert(geo\minmea_check(sentence 1))
         Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-        Standard\assert(math.fabs(geo\minmea_tocoord(@fix\latitude) - 48.1173) < 1e-5)
-        Standard\assert(math.fabs(geo\minmea_tocoord(@fix\longitude) - 11.5166666667) < 1e-5)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+        Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
         Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
         Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
         return: 0
@@ -579,7 +579,7 @@ case MINMEA_SENTENCE_VTG: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_vtg`](../geo.lm2#L3959):**
+**Call shape [`minmea_parse_vtg`](../geo.lm2#L3841):**
 
 ```lm2
 geo\minmea\minmea_parse_vtg(input_frame input_sentence)
@@ -587,9 +587,9 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 **C implementation:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-583)
 
-Source: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3950) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-94)
+Source: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-94)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3950)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832)
 
 
 <a id="method-capi_18931d033ad88495"></a>
@@ -630,7 +630,7 @@ case MINMEA_SENTENCE_ZDA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_parse_zda`](../geo.lm2#L3973):**
+**Call shape [`minmea_parse_zda`](../geo.lm2#L3855):**
 
 ```lm2
 geo\minmea\minmea_parse_zda(input_frame input_sentence)
@@ -638,9 +638,9 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 **C implementation:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-619)
 
-Source: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3964) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-111)
+Source: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-111)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3964)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846)
 
 
 <a id="method-capi_2c74ad8341cd0418"></a>
@@ -683,17 +683,17 @@ static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_rescale`](../geo.lm2#L3846):**
+**Call shape [`minmea_rescale`](../geo.lm2#L3728):**
 
 ```lm2
 geo\minmea\minmea_rescale(input_f input_new_scale)
 ```
 
-**Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3837)
+**Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
 
-Source: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-263) · [LMX adapter: geo.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3837) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3837) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-30)
+Source: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-263) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-30)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3837)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
 
 
 <a id="method-capi_22cb006ea8444816"></a>
@@ -723,9 +723,9 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 **C implementation:** [minmea.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-88)
 
-Source: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-224) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
+Source: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-224) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238)
 
 
 <a id="method-capi_268fe564b358c56c"></a>
@@ -747,7 +747,7 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 
 **Native result:** `const char *`.
 
-**Call shape [`minmea_sentence`](../geo.lm2#L3789):**
+**Call shape [`minmea_sentence`](../geo.lm2#L3671):**
 
 ```lm2
 geo\minmea\minmea_sentence(input_id)
@@ -755,9 +755,9 @@ geo\minmea\minmea_sentence(input_id)
 
 **C implementation:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-370)
 
-Source: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-214) · [LMX adapter: geo.lm2:3783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3783) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3783)
+Source: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-214) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3783)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
 
 
 <a id="method-capi_a933f08abb88d77f"></a>
@@ -800,7 +800,7 @@ int main(void)
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_sentence_id`](../geo.lm2#L3818):**
+**Call shape [`minmea_sentence_id`](../geo.lm2#L3700):**
 
 ```lm2
 geo\minmea\minmea_sentence_id(input_sentence input_strict)
@@ -808,9 +808,9 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 **C implementation:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-377)
 
-Source: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-219) · [LMX adapter: geo.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3808) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3808) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-21)
+Source: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-219) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-21)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3808)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690)
 
 
 <a id="method-capi_567659d9bef60a12"></a>
@@ -833,7 +833,7 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 
 **Native result:** `bool`.
 
-**Call shape [`minmea_talker_id`](../geo.lm2#L3803):**
+**Call shape [`minmea_talker_id`](../geo.lm2#L3685):**
 
 ```lm2
 geo\minmea\minmea_talker_id(input_talker input_sentence)
@@ -841,9 +841,9 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 **C implementation:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-339)
 
-Source: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-209) · [LMX adapter: geo.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3794) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3794)
+Source: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-209) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3794)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
 
 
 <a id="method-capi_d7ad54cddeb8a504"></a>
@@ -885,17 +885,17 @@ static inline float minmea_tocoord ( const struct minmea_float * f )
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_tocoord`](../geo.lm2#L4015):**
+**Call shape [`minmea_tocoord`](../geo.lm2#L3897):**
 
 ```lm2
 geo\minmea\minmea_tocoord(input_f)
 ```
 
-**Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008)
+**Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
 
-Source: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-289) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-34)
+Source: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-289) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-34)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
 
 
 <a id="method-capi_5c12e8e371fabc52"></a>
@@ -937,14 +937,14 @@ case MINMEA_SENTENCE_GGA: {
 
 Supply NMEA text on standard input. No GPS receiver is needed. Example license — MIT.
 
-**Call shape [`minmea_tofloat`](../geo.lm2#L4021):**
+**Call shape [`minmea_tofloat`](../geo.lm2#L3903):**
 
 ```lm2
 geo\minmea\minmea_tofloat(input_f)
 ```
 
-**Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008)
+**Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
 
-Source: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-278) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-36)
+Source: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-278) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-36)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:4008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-4008)
+**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)

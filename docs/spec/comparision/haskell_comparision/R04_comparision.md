@@ -12,37 +12,37 @@
 
 ```lmx
 ReadSource:
-    int: calls := 0
+    calls :int 0
     return: int
     next:
-        node\int\calls += 1
-        return: 40 + node\int\calls
+        \calls += 1
+        return: 40 + \calls
 
 ComputedInput:
-    int: value := ReadSource\next()
+    value :int ReadSource\next()
     return: int
     changeLocal:
-        int: seen := value
+        seen :int value
         value := 99
         return: seen
 
 LocalProbe:
     return: int
     run:
-        ReadSource\int\calls := 0
+        ReadSource\calls := 0
         int:
             first := ComputedInput\changeLocal()
             second := ComputedInput\changeLocal()
         return: first * 100 + second
     explicitInitialization:
-        ReadSource\int\calls := 0
-        int: i
+        ReadSource\calls := 0
+        i :int
         i := ReadSource\next()
         i += 3
         return: i
 ```
 
-[Общий исходник](source/lmx/R04.lm3). Обе формы используют этот текст. 405 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/R04.lm3). Обе формы используют этот текст. 375 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -98,6 +98,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 405 | 27 |
-| LMX — функциональный | 405 | 27 |
+| LMX — процедурный | 375 | 27 |
+| LMX — функциональный | 375 | 27 |
 | Haskell | 514 | 21 |

@@ -1,18 +1,18 @@
 Source:
-    context: int: y := 5
+    context: y :int 5
     methods:
-        int: x
+        x :int
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner := parent()
-            return: x + owner\context\int\y
+            owner :@ parent()
+            return: x + owner\context\y
 
 BindingProbe:
     return: int
     run:
-        @: copied := (merge(@Source, ()))
-        Source\context\int\y := 8
-        int: y := 25
+        copied :@ (merge(@Source, ()))
+        Source\context\y := 8
+        y :int 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)

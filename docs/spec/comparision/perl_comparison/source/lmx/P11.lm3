@@ -1,18 +1,18 @@
 Key:
-    @: event
+    event :@
     return: int
     get:
-        return: event\int\kind
+        return: event\kind
 
 GroupRow:
-    @FxGroup: group
+    group :@FxGroup
     return: @
     row:
-        return: (\group\@\key; group\@\items)
+        return: ((group\key)@; group\items)
 
 Example:
-    @: items
+    items :@
     return: @
     run:
-        throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items, @Key\get), @GroupRow\row)
+        throws: copy(@(map\throws)) copy(@(groupBy\throws))
+        return: map(groupBy(items, @(Key\get)), @(GroupRow\row))

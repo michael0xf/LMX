@@ -1,7 +1,6 @@
 Pair:
-    int:
-        first := 2
-        second := 7
+    first :int 2
+    second :int 7
 
 StreamProbe:
     return: int
@@ -9,5 +8,5 @@ StreamProbe:
         int:
             a := 0
             b := 0
-        (a b) := (copy(@Pair\int))
+        (a b) := (copy(@Pair))
         return: a * 10 + b

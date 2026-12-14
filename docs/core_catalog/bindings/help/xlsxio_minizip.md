@@ -9,8 +9,8 @@ Supply C strings `Report.xml` and `report.XML`. Choose mode 2 for case-insensiti
 
 ```lm2
 SameEntryName:
-    const: @char: first
-    const: @char: second
+    const: first :@char
+    const: second :@char
     return: int
     run:
         int:
@@ -60,7 +60,7 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 
 **Native result:** `voidpf`.
 
-**Call shape [`call_zopen64`](../archive.lm2#L11189):**
+**Call shape [`call_zopen64`](../archive.lm2#L10836):**
 
 ```lm2
 archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
@@ -75,7 +75,7 @@ In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need 
 
 **C implementation:** [ioapi.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-31)
 
-Source: [ioapi.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-18) · [ioapi.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-165) · [LMX adapter: archive.lm2:11176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11176) · [ioapi.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-169) · [LMX adapter: archive.lm2:11176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11176)
+Source: [ioapi.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-18) · [ioapi.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-165) · [LMX adapter: archive.lm2:10823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10823) · [ioapi.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-169) · [LMX adapter: archive.lm2:10823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10823)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -100,7 +100,7 @@ long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream
 
 **Native result:** `long`.
 
-**Call shape [`call_zseek64`](../archive.lm2#L11219):**
+**Call shape [`call_zseek64`](../archive.lm2#L10866):**
 
 ```lm2
 archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
@@ -108,7 +108,7 @@ archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input
 
 **C implementation:** [ioapi.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-40)
 
-Source: [ioapi.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-170) · [LMX adapter: archive.lm2:11207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11207)
+Source: [ioapi.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-170) · [LMX adapter: archive.lm2:10854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10854)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -131,7 +131,7 @@ ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filest
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape [`call_ztell64`](../archive.lm2#L11202):**
+**Call shape [`call_ztell64`](../archive.lm2#L10849):**
 
 ```lm2
 archive\minizip\call_ztell64(input_pfilefunc input_filestream)
@@ -139,7 +139,7 @@ archive\minizip\call_ztell64(input_pfilefunc input_filestream)
 
 **C implementation:** [ioapi.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-53)
 
-Source: [ioapi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-171) · [LMX adapter: archive.lm2:11194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11194)
+Source: [ioapi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-171) · [LMX adapter: archive.lm2:10841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10841)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -159,7 +159,7 @@ void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 
 **Native result:** `void`.
 
-**Call shape [`fill_fopen64_filefunc`](../archive.lm2#L11852):**
+**Call shape [`fill_fopen64_filefunc`](../archive.lm2#L11499):**
 
 ```lm2
 archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
@@ -167,7 +167,7 @@ archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 
 **C implementation:** [ioapi.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-222)
 
-Source: [ioapi.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-149) · [LMX adapter: archive.lm2:11847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11847)
+Source: [ioapi.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-149) · [LMX adapter: archive.lm2:11494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11494)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -187,7 +187,7 @@ void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 
 **Native result:** `void`.
 
-**Call shape [`fill_fopen_filefunc`](../archive.lm2#L11862):**
+**Call shape [`fill_fopen_filefunc`](../archive.lm2#L11509):**
 
 ```lm2
 archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
@@ -195,7 +195,7 @@ archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 
 **C implementation:** [ioapi.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-211)
 
-Source: [ioapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-150) · [LMX adapter: archive.lm2:11857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11857)
+Source: [ioapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-150) · [LMX adapter: archive.lm2:11504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11504)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -216,7 +216,7 @@ void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_fi
 
 **Native result:** `void`.
 
-**Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L11231):**
+**Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10878):**
 
 ```lm2
 archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
@@ -224,7 +224,7 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 
 **C implementation:** [ioapi.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-66)
 
-Source: [ioapi.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-173) · [LMX adapter: archive.lm2:11224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11224)
+Source: [ioapi.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.h&lang=en#line-173) · [LMX adapter: archive.lm2:10871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10871)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -248,7 +248,7 @@ extern int ZEXPORT unzClose ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzClose`](../archive.lm2#L11943):**
+**Call shape [`unzClose`](../archive.lm2#L11542):**
 
 ```lm2
 archive\minizip\unzClose(input_file)
@@ -277,7 +277,7 @@ return UNZ_OK if there is no problem.
 
 **C implementation:** [unzip.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-668)
 
-Source: [unzip.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-663) · [unzip.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-194) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-199) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-663) · [unzip.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-194) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-199) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -301,7 +301,7 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzCloseCurrentFile`](../archive.lm2#L11951):**
+**Call shape [`unzCloseCurrentFile`](../archive.lm2#L11550):**
 
 ```lm2
 archive\minizip\unzCloseCurrentFile(input_file)
@@ -317,7 +317,7 @@ Return UNZ_CRCERROR if all the file was read but the CRC is not good
 
 **C implementation:** [unzip.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1867)
 
-Source: [unzip.c:1863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1863) · [unzip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.c:1863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1863) · [unzip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -346,7 +346,7 @@ extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_
 
 **Native result:** `int`.
 
-**Call shape [`unzGetCurrentFileInfo`](../archive.lm2#L11408):**
+**Call shape [`unzGetCurrentFileInfo`](../archive.lm2#L11055):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -354,7 +354,7 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 
 **C implementation:** [unzip.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1019)
 
-Source: [unzip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-298) · [LMX adapter: archive.lm2:11388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11388)
+Source: [unzip.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-298) · [LMX adapter: archive.lm2:11035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11035)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -385,7 +385,7 @@ extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pf
 
 **Native result:** `int`.
 
-**Call shape [`unzGetCurrentFileInfo64`](../archive.lm2#L11383):**
+**Call shape [`unzGetCurrentFileInfo64`](../archive.lm2#L11030):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
@@ -393,7 +393,7 @@ archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 
 **C implementation:** [unzip.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1008)
 
-Source: [unzip.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1003) · [unzip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:11361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11361)
+Source: [unzip.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1003) · [unzip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:11008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11008)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -417,7 +417,7 @@ extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11921):**
+**Call shape [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11520):**
 
 ```lm2
 archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
@@ -425,7 +425,7 @@ archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
 
 **C implementation:** [unzip.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1524)
 
-Source: [unzip.c:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1522) · [unzip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-325) · [LMX adapter: archive.lm2:11915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11915) · [unzip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-327) · [LMX adapter: archive.lm2:11915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11915)
+Source: [unzip.c:1522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1522) · [unzip.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-325) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11514) · [unzip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-327) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11514)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -448,7 +448,7 @@ extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Native result:** `int`.
 
-**Call shape [`unzGetFilePos`](../archive.lm2#L11421):**
+**Call shape [`unzGetFilePos`](../archive.lm2#L11068):**
 
 ```lm2
 archive\minizip\unzGetFilePos(input_file input_file_pos)
@@ -456,7 +456,7 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 
 **C implementation:** [unzip.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1201)
 
-Source: [unzip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-265) · [LMX adapter: archive.lm2:11413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11413)
+Source: [unzip.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-265) · [LMX adapter: archive.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11060)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -481,7 +481,7 @@ extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 
 **Native result:** `int`.
 
-**Call shape [`unzGetFilePos64`](../archive.lm2#L11356):**
+**Call shape [`unzGetFilePos64`](../archive.lm2#L11003):**
 
 ```lm2
 archive\minizip\unzGetFilePos64(input_file input_file_pos)
@@ -489,7 +489,7 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 
 **C implementation:** [unzip.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1186)
 
-Source: [unzip.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1178) · [unzip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-279) · [LMX adapter: archive.lm2:11346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11346)
+Source: [unzip.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1178) · [unzip.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-279) · [LMX adapter: archive.lm2:10993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10993)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -515,7 +515,7 @@ extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong
 
 **Native result:** `int`.
 
-**Call shape [`unzGetGlobalComment`](../archive.lm2#L11292):**
+**Call shape [`unzGetGlobalComment`](../archive.lm2#L10939):**
 
 ```lm2
 archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
@@ -532,7 +532,7 @@ return the number of byte copied or an error code <0
 
 **C implementation:** [unzip.c:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1913)
 
-Source: [unzip.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1908) · [unzip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11281) · [unzip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-217) · [LMX adapter: archive.lm2:11281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11281)
+Source: [unzip.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1908) · [unzip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:10928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10928) · [unzip.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-217) · [LMX adapter: archive.lm2:10928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10928)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -557,7 +557,7 @@ extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_i
 
 **Native result:** `int`.
 
-**Call shape [`unzGetGlobalInfo`](../archive.lm2#L11442):**
+**Call shape [`unzGetGlobalInfo`](../archive.lm2#L11089):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
@@ -565,7 +565,7 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 
 **C implementation:** [unzip.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-696)
 
-Source: [unzip.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-200) · [LMX adapter: archive.lm2:11432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11432) · [unzip.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-206) · [LMX adapter: archive.lm2:11432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11432)
+Source: [unzip.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-200) · [LMX adapter: archive.lm2:11079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11079) · [unzip.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-206) · [LMX adapter: archive.lm2:11079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11079)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -590,7 +590,7 @@ extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglob
 
 **Native result:** `int`.
 
-**Call shape [`unzGetGlobalInfo64`](../archive.lm2#L11456):**
+**Call shape [`unzGetGlobalInfo64`](../archive.lm2#L11103):**
 
 ```lm2
 archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
@@ -598,7 +598,7 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 
 **C implementation:** [unzip.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-687)
 
-Source: [unzip.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-683) · [unzip.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-209) · [LMX adapter: archive.lm2:11447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11447)
+Source: [unzip.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-683) · [unzip.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-209) · [LMX adapter: archive.lm2:11094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11094)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -624,7 +624,7 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 
 **Native result:** `int`.
 
-**Call shape [`unzGetLocalExtrafield`](../archive.lm2#L11483):**
+**Call shape [`unzGetLocalExtrafield`](../archive.lm2#L11130):**
 
 ```lm2
 archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
@@ -648,7 +648,7 @@ the error code
 
 **C implementation:** [unzip.c:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1820)
 
-Source: [unzip.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1808) · [unzip.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-407) · [LMX adapter: archive.lm2:11473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11473) · [unzip.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-411) · [LMX adapter: archive.lm2:11473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11473)
+Source: [unzip.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1808) · [unzip.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-407) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11120) · [unzip.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-411) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11120)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -670,7 +670,7 @@ extern uLong ZEXPORT unzGetOffset ( unzFile file )
 
 **Native result:** `uLong`.
 
-**Call shape [`unzGetOffset`](../archive.lm2#L11985):**
+**Call shape [`unzGetOffset`](../archive.lm2#L11584):**
 
 ```lm2
 archive\minizip\unzGetOffset(input_file)
@@ -678,7 +678,7 @@ archive\minizip\unzGetOffset(input_file)
 
 **C implementation:** [unzip.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1954)
 
-Source: [unzip.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-431) · [LMX adapter: archive.lm2:11980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11980)
+Source: [unzip.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-431) · [LMX adapter: archive.lm2:11579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11579)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -702,7 +702,7 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape [`unzGetOffset64`](../archive.lm2#L11927):**
+**Call shape [`unzGetOffset64`](../archive.lm2#L11526):**
 
 ```lm2
 archive\minizip\unzGetOffset64(input_file)
@@ -717,7 +717,7 @@ Additions by RX '2004
 
 **C implementation:** [unzip.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1940)
 
-Source: [unzip.c:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1939) · [unzip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-429) · [LMX adapter: archive.lm2:11915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11915) · [unzip.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-430) · [LMX adapter: archive.lm2:11915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11915)
+Source: [unzip.c:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1939) · [unzip.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-429) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11514) · [unzip.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-430) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -740,7 +740,7 @@ extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 
 **Native result:** `int`.
 
-**Call shape [`unzGoToFilePos`](../archive.lm2#L11427):**
+**Call shape [`unzGoToFilePos`](../archive.lm2#L11074):**
 
 ```lm2
 archive\minizip\unzGoToFilePos(input_file input_file_pos)
@@ -748,7 +748,7 @@ archive\minizip\unzGoToFilePos(input_file input_file_pos)
 
 **C implementation:** [unzip.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1233)
 
-Source: [unzip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-269) · [LMX adapter: archive.lm2:11413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11413)
+Source: [unzip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-269) · [LMX adapter: archive.lm2:11060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11060)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -771,7 +771,7 @@ extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file
 
 **Native result:** `int`.
 
-**Call shape [`unzGoToFilePos64`](../archive.lm2#L11304):**
+**Call shape [`unzGoToFilePos64`](../archive.lm2#L10951):**
 
 ```lm2
 archive\minizip\unzGoToFilePos64(input_file input_file_pos)
@@ -779,7 +779,7 @@ archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 
 **C implementation:** [unzip.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1212)
 
-Source: [unzip.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-283) · [LMX adapter: archive.lm2:11297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11297)
+Source: [unzip.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-283) · [LMX adapter: archive.lm2:10944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10944)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -803,7 +803,7 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzGoToFirstFile`](../archive.lm2#L11957):**
+**Call shape [`unzGoToFirstFile`](../archive.lm2#L11556):**
 
 ```lm2
 archive\minizip\unzGoToFirstFile(input_file)
@@ -819,7 +819,7 @@ return UNZ_OK if there is no problem
 
 **C implementation:** [unzip.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1060)
 
-Source: [unzip.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1056) · [unzip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-228) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-230) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1056) · [unzip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-228) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-230) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -843,7 +843,7 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzGoToNextFile`](../archive.lm2#L11963):**
+**Call shape [`unzGoToNextFile`](../archive.lm2#L11562):**
 
 ```lm2
 archive\minizip\unzGoToNextFile(input_file)
@@ -860,7 +860,7 @@ return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 
 **C implementation:** [unzip.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1080)
 
-Source: [unzip.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1075) · [unzip.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-231) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1075) · [unzip.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-231) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -887,7 +887,7 @@ extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int 
 **Result:** UNZ_OK if the file is found. It becomes the current file.
 UNZ_END_OF_LIST_OF_FILE if the file is not found
 
-**Call shape [`unzLocateFile`](../archive.lm2#L11276):**
+**Call shape [`unzLocateFile`](../archive.lm2#L10923):**
 
 ```lm2
 archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
@@ -903,7 +903,7 @@ For the iCaseSensitivity signification, see unzStringFileNameCompare
 
 **C implementation:** [unzip.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1112)
 
-Source: [unzip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1104) · [unzip.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-237) · [LMX adapter: archive.lm2:11262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11262) · [unzip.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-243) · [LMX adapter: archive.lm2:11262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11262)
+Source: [unzip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1104) · [unzip.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-237) · [LMX adapter: archive.lm2:10909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10909) · [unzip.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-243) · [LMX adapter: archive.lm2:10909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10909)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -927,7 +927,7 @@ extern unzFile ZEXPORT unzOpen ( const char * path )
 
 **Native result:** `unzFile`.
 
-**Call shape [`unzOpen`](../archive.lm2#L10994):**
+**Call shape [`unzOpen`](../archive.lm2#L10641):**
 
 ```lm2
 archive\minizip\unzOpen(input_path)
@@ -935,7 +935,7 @@ archive\minizip\unzOpen(input_path)
 
 **C implementation:** [unzip.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-655)
 
-Source: [unzip.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-157) · [LMX adapter: archive.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10986) · [unzip.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-167) · [LMX adapter: archive.lm2:10986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10986)
+Source: [unzip.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-157) · [LMX adapter: archive.lm2:10633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10633) · [unzip.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-167) · [LMX adapter: archive.lm2:10633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10633)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -960,7 +960,7 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 
 **Native result:** `unzFile`.
 
-**Call shape [`unzOpen2`](../archive.lm2#L11087):**
+**Call shape [`unzOpen2`](../archive.lm2#L10734):**
 
 ```lm2
 archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
@@ -975,7 +975,7 @@ Open a Zip file. path contain the full pathname (by example, on a Windows XP com
 
 **C implementation:** [unzip.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-628)
 
-Source: [unzip.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-169) · [LMX adapter: archive.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11077) · [unzip.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-185) · [LMX adapter: archive.lm2:11077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11077)
+Source: [unzip.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-169) · [LMX adapter: archive.lm2:10724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10724) · [unzip.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-185) · [LMX adapter: archive.lm2:10724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10724)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1000,7 +1000,7 @@ extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * p
 
 **Native result:** `unzFile`.
 
-**Call shape [`unzOpen2_64`](../archive.lm2#L11156):**
+**Call shape [`unzOpen2_64`](../archive.lm2#L10803):**
 
 ```lm2
 archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
@@ -1008,7 +1008,7 @@ archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 
 **C implementation:** [unzip.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-640)
 
-Source: [unzip.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-187) · [LMX adapter: archive.lm2:11146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11146) · [unzip.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-192) · [LMX adapter: archive.lm2:11146](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11146)
+Source: [unzip.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-187) · [LMX adapter: archive.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10793) · [unzip.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-192) · [LMX adapter: archive.lm2:10793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10793)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1030,7 +1030,7 @@ extern unzFile ZEXPORT unzOpen64 ( const void * path )
 
 **Native result:** `unzFile`.
 
-**Call shape [`unzOpen64`](../archive.lm2#L11005):**
+**Call shape [`unzOpen64`](../archive.lm2#L10652):**
 
 ```lm2
 archive\minizip\unzOpen64(input_path)
@@ -1038,7 +1038,7 @@ archive\minizip\unzOpen64(input_path)
 
 **C implementation:** [unzip.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-659)
 
-Source: [unzip.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-168) · [LMX adapter: archive.lm2:10999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10999)
+Source: [unzip.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-168) · [LMX adapter: archive.lm2:10646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10646)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1062,7 +1062,7 @@ extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzOpenCurrentFile`](../archive.lm2#L11970):**
+**Call shape [`unzOpenCurrentFile`](../archive.lm2#L11569):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile(input_file)
@@ -1070,7 +1070,7 @@ archive\minizip\unzOpenCurrentFile(input_file)
 
 **C implementation:** [unzip.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1510)
 
-Source: [unzip.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-333) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-337) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-333) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-337) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1097,7 +1097,7 @@ extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * lev
 
 **Native result:** `int`.
 
-**Call shape [`unzOpenCurrentFile2`](../archive.lm2#L11321):**
+**Call shape [`unzOpenCurrentFile2`](../archive.lm2#L10968):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
@@ -1105,7 +1105,7 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 
 **C implementation:** [unzip.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1518)
 
-Source: [unzip.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-345) · [LMX adapter: archive.lm2:11309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11309) · [unzip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:11309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11309)
+Source: [unzip.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-345) · [LMX adapter: archive.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10956) · [unzip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:10956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10956)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1133,7 +1133,7 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 
 **Native result:** `int`.
 
-**Call shape [`unzOpenCurrentFile3`](../archive.lm2#L11341):**
+**Call shape [`unzOpenCurrentFile3`](../archive.lm2#L10988):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
@@ -1149,7 +1149,7 @@ If there is no error and the file is opened, the return value is UNZ_OK.
 
 **C implementation:** [unzip.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1340)
 
-Source: [unzip.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1336) · [unzip.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-355) · [LMX adapter: archive.lm2:11326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11326) · [unzip.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-364) · [LMX adapter: archive.lm2:11326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11326)
+Source: [unzip.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1336) · [unzip.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-355) · [LMX adapter: archive.lm2:10973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10973) · [unzip.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-364) · [LMX adapter: archive.lm2:10973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10973)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1174,7 +1174,7 @@ extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * pass
 
 **Native result:** `int`.
 
-**Call shape [`unzOpenCurrentFilePassword`](../archive.lm2#L11257):**
+**Call shape [`unzOpenCurrentFilePassword`](../archive.lm2#L10904):**
 
 ```lm2
 archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
@@ -1182,7 +1182,7 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 
 **C implementation:** [unzip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1514)
 
-Source: [unzip.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-338) · [LMX adapter: archive.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11249) · [unzip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-343) · [LMX adapter: archive.lm2:11249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11249)
+Source: [unzip.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-338) · [LMX adapter: archive.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10896) · [unzip.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-343) · [LMX adapter: archive.lm2:10896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10896)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1208,7 +1208,7 @@ extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len 
 
 **Native result:** `int`.
 
-**Call shape [`unzReadCurrentFile`](../archive.lm2#L11492):**
+**Call shape [`unzReadCurrentFile`](../archive.lm2#L11139):**
 
 ```lm2
 archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
@@ -1230,7 +1230,7 @@ return <0 with error code if there is an error
 
 **C implementation:** [unzip.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1549)
 
-Source: [unzip.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1539) · [unzip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-380) · [LMX adapter: archive.lm2:11473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11473) · [unzip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-385) · [LMX adapter: archive.lm2:11473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11473)
+Source: [unzip.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1539) · [unzip.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-380) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11120) · [unzip.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-385) · [LMX adapter: archive.lm2:11120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11120)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1258,7 +1258,7 @@ extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const 
 
 **Native result:** `int`.
 
-**Call shape [`unzRepair`](../archive.lm2#L11021):**
+**Call shape [`unzRepair`](../archive.lm2#L10668):**
 
 ```lm2
 archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
@@ -1266,7 +1266,7 @@ archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecov
 
 **C implementation:** [mztools.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=en#line-33)
 
-Source: [mztools.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=en#line-20) · [LMX adapter: archive.lm2:11010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11010) · [mztools.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=en#line-25) · [LMX adapter: archive.lm2:11010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11010)
+Source: [mztools.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=en#line-20) · [LMX adapter: archive.lm2:10657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10657) · [mztools.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.h&lang=en#line-25) · [LMX adapter: archive.lm2:10657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10657)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1289,7 +1289,7 @@ extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 
 **Native result:** `int`.
 
-**Call shape [`unzSetOffset`](../archive.lm2#L11468):**
+**Call shape [`unzSetOffset`](../archive.lm2#L11115):**
 
 ```lm2
 archive\minizip\unzSetOffset(input_file input_pos)
@@ -1297,7 +1297,7 @@ archive\minizip\unzSetOffset(input_file input_pos)
 
 **C implementation:** [unzip.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1980)
 
-Source: [unzip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-435) · [LMX adapter: archive.lm2:11461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11461)
+Source: [unzip.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-435) · [LMX adapter: archive.lm2:11108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11108)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1322,7 +1322,7 @@ extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 
 **Native result:** `int`.
 
-**Call shape [`unzSetOffset64`](../archive.lm2#L11244):**
+**Call shape [`unzSetOffset64`](../archive.lm2#L10891):**
 
 ```lm2
 archive\minizip\unzSetOffset64(input_file input_pos)
@@ -1330,7 +1330,7 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 
 **C implementation:** [unzip.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1963)
 
-Source: [unzip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11236) · [unzip.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-434) · [LMX adapter: archive.lm2:11236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11236)
+Source: [unzip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:10883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10883) · [unzip.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-434) · [LMX adapter: archive.lm2:10883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10883)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1356,7 +1356,7 @@ extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const cha
 
 **Native result:** `int`.
 
-**Call shape [`unzStringFileNameCompare`](../archive.lm2#L11038):**
+**Call shape [`unzStringFileNameCompare`](../archive.lm2#L10685):**
 
 ```lm2
 archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
@@ -1364,7 +1364,7 @@ archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 
 **C implementation:** [unzip.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-301)
 
-Source: [unzip.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-292) · [unzip.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-154) · [LMX adapter: archive.lm2:11026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11026)
+Source: [unzip.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-292) · [unzip.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-154) · [LMX adapter: archive.lm2:10673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10673)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1388,7 +1388,7 @@ extern int ZEXPORT unzeof ( unzFile file )
 
 **Native result:** `int`.
 
-**Call shape [`unzeof`](../archive.lm2#L11976):**
+**Call shape [`unzeof`](../archive.lm2#L11575):**
 
 ```lm2
 archive\minizip\unzeof(input_file)
@@ -1403,7 +1403,7 @@ return 1 if the end of file was reached, 0 elsewhere
 
 **C implementation:** [unzip.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1789)
 
-Source: [unzip.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1786) · [unzip.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-402) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936) · [unzip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-406) · [LMX adapter: archive.lm2:11936](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11936)
+Source: [unzip.c:1786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1786) · [unzip.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-402) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535) · [unzip.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-406) · [LMX adapter: archive.lm2:11535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11535)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1427,7 +1427,7 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 
 **Native result:** `z_off_t`.
 
-**Call shape [`unztell`](../archive.lm2#L11996):**
+**Call shape [`unztell`](../archive.lm2#L11595):**
 
 ```lm2
 archive\minizip\unztell(input_file)
@@ -1447,7 +1447,7 @@ Give the current position in uncompressed data
 
 **C implementation:** [unzip.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1756)
 
-Source: [unzip.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1753) · [unzip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:11989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11989) · [unzip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-399) · [LMX adapter: archive.lm2:11989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11989)
+Source: [unzip.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1753) · [unzip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:11588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11588) · [unzip.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-399) · [LMX adapter: archive.lm2:11588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11588)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1469,7 +1469,7 @@ extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 
 **Native result:** `ZPOS64_T`.
 
-**Call shape [`unztell64`](../archive.lm2#L11932):**
+**Call shape [`unztell64`](../archive.lm2#L11531):**
 
 ```lm2
 archive\minizip\unztell64(input_file)
@@ -1477,7 +1477,7 @@ archive\minizip\unztell64(input_file)
 
 **C implementation:** [unzip.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1770)
 
-Source: [unzip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:11915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11915)
+Source: [unzip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:11514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11514)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1502,7 +1502,7 @@ extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 
 **Native result:** `int`.
 
-**Call shape [`zipAlreadyThere`](../archive.lm2#L11534):**
+**Call shape [`zipAlreadyThere`](../archive.lm2#L11181):**
 
 ```lm2
 archive\minizip\zipAlreadyThere(input_file input_name)
@@ -1510,7 +1510,7 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 
 **C implementation:** [zip.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-470)
 
-Source: [zip.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-467) · [zip.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-335) · [LMX adapter: archive.lm2:11525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11525)
+Source: [zip.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-467) · [zip.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-335) · [LMX adapter: archive.lm2:11172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11172)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1535,7 +1535,7 @@ extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 
 **Native result:** `int`.
 
-**Call shape [`zipClose`](../archive.lm2#L11521):**
+**Call shape [`zipClose`](../archive.lm2#L11168):**
 
 ```lm2
 archive\minizip\zipClose(input_file input_global_comment)
@@ -1543,7 +1543,7 @@ archive\minizip\zipClose(input_file input_global_comment)
 
 **C implementation:** [zip.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2107)
 
-Source: [zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-341) · [LMX adapter: archive.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11512) · [zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-347) · [LMX adapter: archive.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11512)
+Source: [zip.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-341) · [LMX adapter: archive.lm2:11159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11159) · [zip.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-347) · [LMX adapter: archive.lm2:11159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11159)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1567,7 +1567,7 @@ extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 
 **Native result:** `int`.
 
-**Call shape [`zipCloseFileInZip`](../archive.lm2#L12115):**
+**Call shape [`zipCloseFileInZip`](../archive.lm2#L11606):**
 
 ```lm2
 archive\minizip\zipCloseFileInZip(input_file)
@@ -1575,7 +1575,7 @@ archive\minizip\zipCloseFileInZip(input_file)
 
 **C implementation:** [zip.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1979)
 
-Source: [zip.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-318) · [LMX adapter: archive.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12109) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:12109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12109)
+Source: [zip.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-318) · [LMX adapter: archive.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11600) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:11600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11600)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1601,7 +1601,7 @@ extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size
 
 **Native result:** `int`.
 
-**Call shape [`zipCloseFileInZipRaw`](../archive.lm2#L11842):**
+**Call shape [`zipCloseFileInZipRaw`](../archive.lm2#L11489):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
@@ -1609,7 +1609,7 @@ archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_cr
 
 **C implementation:** [zip.c:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1729)
 
-Source: [zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-323) · [LMX adapter: archive.lm2:11833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11833) · [zip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-327) · [LMX adapter: archive.lm2:11833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11833)
+Source: [zip.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-323) · [LMX adapter: archive.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11480) · [zip.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-327) · [LMX adapter: archive.lm2:11480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11480)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1633,7 +1633,7 @@ extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed
 
 **Native result:** `int`.
 
-**Call shape [`zipCloseFileInZipRaw64`](../archive.lm2#L11507):**
+**Call shape [`zipCloseFileInZipRaw64`](../archive.lm2#L11154):**
 
 ```lm2
 archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
@@ -1641,7 +1641,7 @@ archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_
 
 **C implementation:** [zip.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1733)
 
-Source: [zip.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-331) · [LMX adapter: archive.lm2:11497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11497)
+Source: [zip.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-331) · [LMX adapter: archive.lm2:11144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11144)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1664,7 +1664,7 @@ extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 
 **Native result:** `zipFile`.
 
-**Call shape [`zipOpen`](../archive.lm2#L11051):**
+**Call shape [`zipOpen`](../archive.lm2#L10698):**
 
 ```lm2
 archive\minizip\zipOpen(input_pathname input_append)
@@ -1672,7 +1672,7 @@ archive\minizip\zipOpen(input_pathname input_append)
 
 **C implementation:** [zip.c:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1131)
 
-Source: [zip.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-117) · [LMX adapter: archive.lm2:11043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11043)
+Source: [zip.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-117) · [LMX adapter: archive.lm2:10690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10690)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1699,7 +1699,7 @@ extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc
 
 **Native result:** `zipFile`.
 
-**Call shape [`zipOpen2`](../archive.lm2#L11072):**
+**Call shape [`zipOpen2`](../archive.lm2#L10719):**
 
 ```lm2
 archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1707,7 +1707,7 @@ archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_p
 
 **C implementation:** [zip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1104)
 
-Source: [zip.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-133) · [LMX adapter: archive.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11056) · [zip.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-138) · [LMX adapter: archive.lm2:11056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11056)
+Source: [zip.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-133) · [LMX adapter: archive.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10703) · [zip.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-138) · [LMX adapter: archive.lm2:10703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10703)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1732,7 +1732,7 @@ extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcha
 
 **Native result:** `zipFile`.
 
-**Call shape [`zipOpen2_64`](../archive.lm2#L11141):**
+**Call shape [`zipOpen2_64`](../archive.lm2#L10788):**
 
 ```lm2
 archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
@@ -1740,7 +1740,7 @@ archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment inpu
 
 **C implementation:** [zip.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1115)
 
-Source: [zip.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-143) · [LMX adapter: archive.lm2:11126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11126)
+Source: [zip.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-143) · [LMX adapter: archive.lm2:10773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10773)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1765,7 +1765,7 @@ extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc
 
 **Native result:** `zipFile`.
 
-**Call shape [`zipOpen3`](../archive.lm2#L11121):**
+**Call shape [`zipOpen3`](../archive.lm2#L10768):**
 
 ```lm2
 archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
@@ -1773,7 +1773,7 @@ archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_p
 
 **C implementation:** [zip.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1030)
 
-Source: [zip.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-148) · [LMX adapter: archive.lm2:11106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11106)
+Source: [zip.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-148) · [LMX adapter: archive.lm2:10753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10753)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1796,7 +1796,7 @@ extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 
 **Native result:** `zipFile`.
 
-**Call shape [`zipOpen64`](../archive.lm2#L11101):**
+**Call shape [`zipOpen64`](../archive.lm2#L10748):**
 
 ```lm2
 archive\minizip\zipOpen64(input_pathname input_append)
@@ -1804,7 +1804,7 @@ archive\minizip\zipOpen64(input_pathname input_append)
 
 **C implementation:** [zip.c:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1135)
 
-Source: [zip.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-118) · [LMX adapter: archive.lm2:11092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11092)
+Source: [zip.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-118) · [LMX adapter: archive.lm2:10739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10739)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1835,7 +1835,7 @@ extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , 
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip`](../archive.lm2#L11772):**
+**Call shape [`zipOpenNewFileInZip`](../archive.lm2#L11419):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
@@ -1843,7 +1843,7 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 
 **C implementation:** [zip.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1578)
 
-Source: [zip.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-153) · [LMX adapter: archive.lm2:11750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11750)
+Source: [zip.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-153) · [LMX adapter: archive.lm2:11397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11397)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1860,14 +1860,14 @@ include: "../bindings/extensions/xlsxio_minizip.lm2"
 MinizipEntry:
     return: int
     run:
-        archive\minizip\zipFile: writer := archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
-        [3]char: text
+        writer :archive\minizip\zipFile archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+        text :[3]char
         Standard\memset(@text[0], 0, 3)
         Standard\assert(writer != 0)
         Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
         Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
         Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-        archive\minizip\unzFile: reader := archive\unzOpen("value.zip")
+        reader :archive\minizip\unzFile archive\unzOpen("value.zip")
         Standard\assert(reader != 0)
         Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
         Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
@@ -1912,7 +1912,7 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip2`](../archive.lm2#L11673):**
+**Call shape [`zipOpenNewFileInZip2`](../archive.lm2#L11320):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
@@ -1927,7 +1927,7 @@ Open a file in the ZIP for writing. zipfi contain supplemental information if ex
 
 **C implementation:** [zip.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1542)
 
-Source: [zip.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-176) · [LMX adapter: archive.lm2:11646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11646) · [zip.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-198) · [LMX adapter: archive.lm2:11646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11646)
+Source: [zip.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-176) · [LMX adapter: archive.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11293) · [zip.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-198) · [LMX adapter: archive.lm2:11293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11293)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -1960,7 +1960,7 @@ extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filenam
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip2_64`](../archive.lm2#L11641):**
+**Call shape [`zipOpenNewFileInZip2_64`](../archive.lm2#L11288):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
@@ -1968,7 +1968,7 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 
 **C implementation:** [zip.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1554)
 
-Source: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:11616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11616)
+Source: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:11263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11263)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2007,7 +2007,7 @@ extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename ,
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip3`](../archive.lm2#L11572):**
+**Call shape [`zipOpenNewFileInZip3`](../archive.lm2#L11219):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
@@ -2015,7 +2015,7 @@ archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input
 
 **C implementation:** [zip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1514)
 
-Source: [zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-223) · [LMX adapter: archive.lm2:11539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11539) · [zip.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-227) · [LMX adapter: archive.lm2:11539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11539)
+Source: [zip.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-223) · [LMX adapter: archive.lm2:11186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11186) · [zip.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-227) · [LMX adapter: archive.lm2:11186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11186)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2053,7 +2053,7 @@ extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filenam
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip3_64`](../archive.lm2#L11812):**
+**Call shape [`zipOpenNewFileInZip3_64`](../archive.lm2#L11459):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
@@ -2061,7 +2061,7 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 
 **C implementation:** [zip.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1528)
 
-Source: [zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-244) · [LMX adapter: archive.lm2:11777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11777)
+Source: [zip.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-244) · [LMX adapter: archive.lm2:11424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11424)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2102,7 +2102,7 @@ extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename ,
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip4`](../archive.lm2#L11611):**
+**Call shape [`zipOpenNewFileInZip4`](../archive.lm2#L11258):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
@@ -2110,7 +2110,7 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 
 **C implementation:** [zip.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1499)
 
-Source: [zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-262) · [LMX adapter: archive.lm2:11577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11577) · [zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-269) · [LMX adapter: archive.lm2:11577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11577)
+Source: [zip.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-262) · [LMX adapter: archive.lm2:11224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11224) · [zip.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-269) · [LMX adapter: archive.lm2:11224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11224)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2152,7 +2152,7 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip4_64`](../archive.lm2#L11745):**
+**Call shape [`zipOpenNewFileInZip4_64`](../archive.lm2#L11392):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
@@ -2168,7 +2168,7 @@ unnecessary allocations.
 
 **C implementation:** [zip.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1275)
 
-Source: [zip.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1267) · [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:11706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11706)
+Source: [zip.c:1267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1267) · [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:11353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11353)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2200,7 +2200,7 @@ extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename 
 
 **Native result:** `int`.
 
-**Call shape [`zipOpenNewFileInZip64`](../archive.lm2#L11701):**
+**Call shape [`zipOpenNewFileInZip64`](../archive.lm2#L11348):**
 
 ```lm2
 archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
@@ -2208,7 +2208,7 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 
 **C implementation:** [zip.c:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1566)
 
-Source: [zip.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-164) · [LMX adapter: archive.lm2:11677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11677)
+Source: [zip.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-164) · [LMX adapter: archive.lm2:11324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11324)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2234,7 +2234,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , shor
 
 **Native result:** `int`.
 
-**Call shape [`zipRemoveExtraInfoBlock`](../archive.lm2#L11171):**
+**Call shape [`zipRemoveExtraInfoBlock`](../archive.lm2#L10818):**
 
 ```lm2
 archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
@@ -2242,7 +2242,7 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 
 **C implementation:** [zip.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2177)
 
-Source: [zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-349) · [LMX adapter: archive.lm2:11161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11161) · [zip.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-354) · [LMX adapter: archive.lm2:11161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11161)
+Source: [zip.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-349) · [LMX adapter: archive.lm2:10808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10808) · [zip.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-354) · [LMX adapter: archive.lm2:10808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10808)
 
 **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
 
@@ -2268,7 +2268,7 @@ extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsig
 
 **Native result:** `int`.
 
-**Call shape [`zipWriteInFileInZip`](../archive.lm2#L11828):**
+**Call shape [`zipWriteInFileInZip`](../archive.lm2#L11475):**
 
 ```lm2
 archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
@@ -2276,6 +2276,6 @@ archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
 
 **C implementation:** [zip.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1628)
 
-Source: [zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-308) · [LMX adapter: archive.lm2:11817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11817) · [zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-315) · [LMX adapter: archive.lm2:11817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11817)
+Source: [zip.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-308) · [LMX adapter: archive.lm2:11464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11464) · [zip.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.h&lang=en#line-315) · [LMX adapter: archive.lm2:11464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-11464)
 
 **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)

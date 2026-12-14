@@ -19,6 +19,7 @@ from call_syntax import format_actuals
 from library_help_types import companion_header, observation_type
 from native_type_table import load_table
 from native_bindings import native_call_arguments
+from lmx_declarations import inspection_line
 
 STRINGS = re.compile(r'^\s*\[\]char: (\w+) := ("(?:[^"\\]|\\.)*")\s*$', re.M)
 
@@ -29,6 +30,7 @@ def normalized(value):
 
 def single_fields(line):
     """Read one generated DATA row, with a possible default on the final field."""
+    line = inspection_line(line)
     match = re.fullmatch(r'( *)((?:const: )?[^ :]+): ([A-Za-z_]\w*(?: [A-Za-z_]\w*)+)( := .+)?', line)
     if not match or match[2] in {'return', 'throws', 'required', 'if'}:
         return [line]

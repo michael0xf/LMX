@@ -1,5 +1,7 @@
 # Ordinary LMX calls over Message transport: `post` and reply waits
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied transport requirements, reconciled through 2026-11-21. The governing contract is [L3 §28](../spec/LMX_semantics.en.md#thread-message-api); migration of the old entry points has a [separate instruction](threadMessageAPI_migration.en.md). This document retains the detailed acceptance matrix. Its directory name does not create an alternative or optional Thread API, and no test success is asserted.

@@ -14,7 +14,7 @@ The ? syntax in the instructional driver is a positional placeholder; the adapte
 
 ```lmx
 Accounts:
-    @: db
+    db :@
     int: id cents
     return: int
     balance:

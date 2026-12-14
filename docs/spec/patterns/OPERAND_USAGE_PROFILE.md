@@ -9,17 +9,15 @@
 
 ```lmx
 operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
+    T :lmx
+    T: left right
     required: left right
     return: T
     add:
         return: left + right
 ```
 
-Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
+Дескриптор типа и явно заданный `depth` передаются по общим правилам обычного вызова. Пользовательская операторная запись требует регистрации унарной или двусторонней формы в `sys.operators`; её приоритет — высший. Унарная форма примыкает к операнду, двусторонняя отделяется пробелами. `required` проверяет обязательность входов.
 
 | Употребление | Подача при разрешённых пропусках |
 | --- | --- |
@@ -37,7 +35,7 @@ operands:
 их как значения, места или невычисленные выражения по собственному договору.
 Потребление значения вычисляет востребованный источник один раз для данного
 применения. Чтение этого результата ещё раз не повторяет эффект.
-`sys\eval` явно исполняет переданное исходное вхождение; два вызова `sys\eval`
+`sys.eval` явно исполняет переданное исходное вхождение; два вызова `sys.eval`
 могут намеренно выполнить его дважды. Невыбранная ветвь не вычисляется ради
 группировки или выяснения типа её будущего результата.
 
@@ -58,7 +56,7 @@ operands:
 Любая группа — структура и массив LMX; это относится и к безымянной группе.
 
 Для передачи структуры или метода целиком используйте явный указатель
-`@Struct` или `@Owner\method`. Для lmx-link форма `@link` даёт адрес целевой
+`@Struct` или `@(Owner\method)`. Для lmx-link форма `@link` даёт адрес целевой
 структуры: value тот же, что у bare link, а TYPE и обработка транслятором иные.
 Это не адрес link-ячейки и не второй уровень pointer. Обычное `@ptr` для
 переменной-указателя сохраняет прежний договор адреса её логической ячейки.
@@ -118,7 +116,7 @@ Message-протоколы сохраняют явные `post`, корреля�
 
 ## English note
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.
 
 An array retains its group boundary inside an expression, including when it is a computed result. Thus `10 * S`, where `S` contains `2 + 3`, groups as `10 * (2 + 3)`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` instead contains two expressions and produces `(6 9)`. Evaluation can remove redundant single-element groups; the stored graph retains the written structure.
 

@@ -20,7 +20,7 @@ Policy:
         return: income - expense >= 30
 
 Presenter:
-    int: decision
+    decision :int
     return: int
     render:
         if: decision != 0
@@ -29,12 +29,12 @@ Presenter:
 
 UseCase:
     int: income expense
-    @: output
+    output :@
     return: int
     execute:
         return: output(decision := Policy\eligible(income expense))
     demo:
-        return: execute(100, 60, @Presenter\render)
+        return: execute(100, 60, @(Presenter\render))
 ```
 
 Call `UseCase\demo()`. output(decision:int)→int is the external presentation port; the business rule does not read the HTTP profile or GUI. November 23 simplification: income/expense use ordinary autofill; the predicate still sees both actual values.
@@ -79,7 +79,7 @@ The dependency direction toward policy/use case matters. One file shows the rela
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 292 | 20 |
+| LMX | 294 | 20 |
 | Java | 341 | 9 |
 | Go | 268 | 7 |
 

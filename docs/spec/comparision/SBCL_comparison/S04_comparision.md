@@ -106,8 +106,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 347 | 568 | 19 |
-| LMX — функциональный | 224 | 299 | 8 |
+| LMX — процедурный | 345 | 563 | 19 |
+| LMX — функциональный | 224 | 297 | 8 |
 | Common Lisp / SBCL | 188 | 241 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -119,24 +119,24 @@ Example:
     []int: quantities prices
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        int: count := length(quantities)
+        throws: copy(@(sys.resize\throws))
+        count :int length(quantities)
         if: length(prices) < count
             count := length(prices)
-        []int: totals := []
-        sys\resize(totals count)
+        totals :[]int []
+        sys.resize(totals count)
         int:
             total := 0
             i := 0
         while: i < count
-            int: value := quantities[i] * prices[i]
+            value :int (quantities[i] * prices[i])
             totals[i] := value
             total += value
             i += 1
         return: (totals; total; length(quantities) - count; length(prices) - count)
 ```
 
-[Полный исходник](source/lmx/procedural/S04.lm3). 347 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S04.lm3). 345 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -145,10 +145,10 @@ Example:
     []int: quantities prices
     return: @
     run:
-        throws: copy(@zipWith\throws) copy(@sum\throws)
-        @: totals := (zipWith quantities prices `*`)
-        int: count := length(totals)
-        return: (totals; \(sum totals); length(quantities) - count; length(prices) - count)
+        throws: copy(@(zipWith\throws)) copy(@(sum\throws))
+        totals :@ (zipWith quantities prices `*`)
+        count :int length(totals)
+        return: (totals; (sum totals)@; length(quantities) - count; length(prices) - count)
 ```
 
 [Полный исходник](source/lmx/S04.lm3). 224 непробельных символов; 8 непустых строк. Все объявления и Throws включены.

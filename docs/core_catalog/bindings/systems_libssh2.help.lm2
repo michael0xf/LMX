@@ -1,110 +1,98 @@
 C99Help_systems_libssh2:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "systems:libssh2"
-        revision := "2026-12-06"
-        adapterFile := "net.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/systems_libssh2.lmx"
-        methodGuide := "help/systems_libssh2.md#method-capi_a6a231b558cfc21e"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:libssh2"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "net.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_libssh2.lmx"
+    methodGuide :[]char "help/systems_libssh2.md#method-capi_a6a231b558cfc21e"
     Brief:
-        []char:
-            title := "libssh2: nonblocking session mode"
-            summary := "SSH2 sessions expose an explicit blocking-mode setting; network handshakes and channels are separate operations."
-            operation := "Set a fresh session to nonblocking mode and read back the mode flag."
-            nativeSymbol := "libssh2_session_get_blocking"
-            cDeclaration := "LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "libssh2-1.11.1"
-            license := "BSD-3-Clause"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "libssh2: nonblocking session mode"
+        summary :[]char "SSH2 sessions expose an explicit blocking-mode setting; network handshakes and channels are separate operations."
+        operation :[]char "Set a fresh session to nonblocking mode and read back the mode flag."
+        nativeSymbol :[]char "libssh2_session_get_blocking"
+        cDeclaration :[]char "LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "libssh2-1.11.1"
+        license :[]char "BSD-3-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "libssh2 — неблокирующая сессия"
-                summary := "Сессии SSH2 имеют явную настройку блокирующего режима. Сетевое согласование и каналы обслуживаются отдельными операциями."
-                operation := "Переключение новой сессии в неблокирующий режим и чтение флага режима."
+            title :[]char "libssh2 — неблокирующая сессия"
+            summary :[]char "Сессии SSH2 имеют явную настройку блокирующего режима. Сетевое согласование и каналы обслуживаются отдельными операциями."
+            operation :[]char "Переключение новой сессии в неблокирующий режим и чтение флага режима."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "Initialize the library and allocate the session successfully. No socket, handshake or remote host is needed for this accessor."
-            condition01 := "The fixture owns the session and frees it through libssh2_session_free before ending the library lifecycle."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Initialize the library and allocate the session successfully. No socket, handshake or remote host is needed for this accessor."
+        condition01 :[]char "The fixture owns the session and frees it through libssh2_session_free before ending the library lifecycle."
     ---
     Fixture:
-        []char:
-            entry := "capi_a6a231b558cfc21e"
-            adapter := "net\\ssh\\session_get_blocking"
-            call := "net\\ssh\\session_get_blocking"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_a6a231b558cfc21e"
+        adapter :[]char "net\\ssh\\session_get_blocking"
+        call :[]char "net\\ssh\\session_get_blocking"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "session"
-                meaning := "A valid newly allocated LIBSSH2_SESSION after libssh2_session_set_blocking(session,0)."
+            name :[]char "session"
+            meaning :[]char "A valid newly allocated LIBSSH2_SESSION after libssh2_session_set_blocking(session,0)."
     ---
     Examples:
         usage:
-            @net\ssh\libssh2\LIBSSH2_SESSION: session
+            session :@net\ssh\libssh2\LIBSSH2_SESSION
             return: int
             run:
                 return: net\ssh\session_get_blocking(session)
     ---
     Tests:
-        []char:
-            file := "systems_libssh2.help.lm2"
-            entry := "C99Help_systems_libssh2\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_systems_libssh2\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Set a fresh session to nonblocking mode and read back the mode flag."
+        file :[]char "systems_libssh2.help.lm2"
+        entry :[]char "C99Help_systems_libssh2\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_libssh2\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Set a fresh session to nonblocking mode and read back the mode flag."
         behavior:
-            @net\ssh\libssh2\LIBSSH2_SESSION: session
+            session :@net\ssh\libssh2\LIBSSH2_SESSION
             return: int
             check:
-                @net\ssh\libssh2\LIBSSH2_SESSION: input00_00 := session
-                int: actual00 := C99Help_systems_libssh2\Examples\usage\run(input00_00)
+                input00_00 :@net\ssh\libssh2\LIBSSH2_SESSION session
+                actual00 :int C99Help_systems_libssh2\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
-            int: line := 990
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Pinned declaration for libssh2_session_get_blocking."
-                sha256 := "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h"
+            line :int 990
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for libssh2_session_get_blocking."
+            sha256 :[]char "86cc9fcfd0daa10ba25442e5ecea23db618027362bc85fdc591ec7f5d9d39a91"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
-            int: line := 1464
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "The setter changes the session's API blocking mode."
-                sha256 := "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
+            line :int 1464
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The setter changes the session's API blocking mode."
+            sha256 :[]char "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
         local002:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
-            int: line := 1474
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Returns api_block_mode, so a requested zero mode reads back as zero."
-                sha256 := "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
+            line :int 1474
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Returns api_block_mode, so a requested zero mode reads back as zero."
+            sha256 :[]char "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
         upstream000:
-            []char:
-                url := "https://github.com/libssh2/libssh2/releases/download/libssh2-1.11.1/libssh2-1.11.1.tar.xz"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/libssh2/libssh2/releases/download/libssh2-1.11.1/libssh2-1.11.1.tar.xz"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
-            int: line := 1474
-            []char:
-                kind := "c_source"
-                symbol := "libssh2_session_get_blocking"
-                sha256 := "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1474"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/libssh2/src/session.c"
+            line :int 1474
+            kind :[]char "c_source"
+            symbol :[]char "libssh2_session_get_blocking"
+            sha256 :[]char "9f9c0a55ee7ca5204f73f2eb6e6c37957d1fe3f160ea7a819248310e1a58d8aa"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1474"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474"

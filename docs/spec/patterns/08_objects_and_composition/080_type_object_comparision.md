@@ -14,21 +14,21 @@
 
 ```lmx
 TypeData:
-    int: damage := 2
+    damage :int 2
 
 First:
-    @: kind := @TypeData
+    kind :@ @TypeData
 Second:
-    @: kind := @TypeData
+    kind :@ @TypeData
 Operations:
-    @: item
+    item :@
     return: int
     damage:
-        return: item\@\kind\int\damage
+        return: item\kind\damage
     demo:
-        TypeData\int\damage := 2
-        int: before := damage(item := @First)
-        TypeData\int\damage := 3
+        TypeData\damage := 2
+        before :int damage(item := @First)
+        TypeData\damage := 3
         return: before * 10 + damage(item := @Second)
 ```
 
@@ -90,7 +90,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 251 | 16 |
+| LMX | 229 | 16 |
 | Java | 283 | 11 |
 | Python | 265 | 14 |
 

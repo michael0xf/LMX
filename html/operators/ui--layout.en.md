@@ -13,7 +13,7 @@ Layout divides available space into rows, columns and nested containers. Set siz
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
 | microui | [Help](../../docs/core_catalog/bindings/graphics_microui.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_microui.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Build immediate-mode UI command lists with explicit context and rectangle state. |
-| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nuklear.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L925) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
+| Nuklear | [Help](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Example](../../docs/core_catalog/bindings/help/graphics_nuklear.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L900) | Build immediate-mode interfaces with explicit contexts, input state and drawing commands; text helpers are also available. |
 
 <a id="purpose-layout"></a>
 ## Layout and sizing
@@ -33,9 +33,9 @@ Layout rules distribute available space among subsequent widgets.
 | `vec`, `pos`, `size` | The input vector for local/screen-coordinate conversion, or a named window’s new position/size. |
 | `arg1` (`b`), `arg2` (`r`) | Nk_push_scissor appends clipping rectangle r to command buffer b. |
 
-- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L130)
+- [`ui\mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131)
 
-  **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L130):**
+  **Call shape [`mu_begin_panel_ex`](../../docs/core_catalog/bindings/ui.lm2#L131):**
 
   ```lm2
   ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
@@ -43,15 +43,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-1191)
 
-  Source: [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-122) · [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-122)
+  Source: [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-123) · [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-123)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_ec41f61be4d8bbee).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:293 (microui: mu_begin_panel_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-122)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:293 (microui: mu_begin_panel_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-293) · [LMX adapter: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-123)
 
-- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L770)
+- [`ui\mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651)
 
-  **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L770):**
+  **Call shape [`mu_end_panel`](../../docs/core_catalog/bindings/ui.lm2#L651):**
 
   ```lm2
   ui\microui\mu_end_panel(input_ctx)
@@ -59,15 +59,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-1205)
 
-  Source: [microui.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-294) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  Source: [microui.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-294) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_534a833699627fa8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:294 (microui: mu_end_panel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-294) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:294 (microui: mu_end_panel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-294) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
-- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L795)
+- [`ui\mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676)
 
-  **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L795):**
+  **Call shape [`mu_layout_begin_column`](../../docs/core_catalog/bindings/ui.lm2#L676):**
 
   ```lm2
   ui\microui\mu_layout_begin_column(input_ctx)
@@ -75,15 +75,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-530)
 
-  Source: [microui.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-258) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  Source: [microui.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-258) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d64874a26056620f).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:258 (microui: mu_layout_begin_column)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-258) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:258 (microui: mu_layout_begin_column)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-258) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
-- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L800)
+- [`ui\mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681)
 
-  **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L800):**
+  **Call shape [`mu_layout_end_column`](../../docs/core_catalog/bindings/ui.lm2#L681):**
 
   ```lm2
   ui\microui\mu_layout_end_column(input_ctx)
@@ -91,15 +91,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-535)
 
-  Source: [microui.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-259) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  Source: [microui.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-259) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_69e944b2876d0f5c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:259 (microui: mu_layout_end_column)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-259) · [LMX adapter: ui.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-756)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:259 (microui: mu_layout_end_column)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-259) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-637)
 
-- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L228)
+- [`ui\mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229)
 
-  **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L228):**
+  **Call shape [`mu_layout_height`](../../docs/core_catalog/bindings/ui.lm2#L229):**
 
   ```lm2
   ui\microui\mu_layout_height(input_ctx input_height)
@@ -107,15 +107,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-566)
 
-  Source: [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-222) · [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-222)
+  Source: [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-223) · [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-223)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_fa663b6afbd37dc8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:257 (microui: mu_layout_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-222)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:257 (microui: mu_layout_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-257) · [LMX adapter: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-223)
 
-- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L743)
+- [`ui\mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624)
 
-  **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L743):**
+  **Call shape [`mu_layout_next`](../../docs/core_catalog/bindings/ui.lm2#L624):**
 
   ```lm2
   ui\microui\mu_layout_next(input_ctx)
@@ -123,15 +123,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-578)
 
-  Source: [microui.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-261) · [LMX adapter: ui.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-733)
+  Source: [microui.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-261) · [LMX adapter: ui.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_9de6aa3e7a91dd8d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:261 (microui: mu_layout_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-261) · [LMX adapter: ui.lm2:733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-733)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:261 (microui: mu_layout_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-261) · [LMX adapter: ui.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-614)
 
-- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L269)
+- [`ui\mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270)
 
-  **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L269):**
+  **Call shape [`mu_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L270):**
 
   ```lm2
   ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
@@ -139,15 +139,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-548)
 
-  Source: [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-259) · [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-259)
+  Source: [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-260) · [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_d0157644497f8dfb).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:255 (microui: mu_layout_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-259)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:255 (microui: mu_layout_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-255) · [LMX adapter: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-260)
 
-- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L453)
+- [`ui\mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454)
 
-  **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L453):**
+  **Call shape [`mu_layout_set_next`](../../docs/core_catalog/bindings/ui.lm2#L454):**
 
   ```lm2
   ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
@@ -155,15 +155,15 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-571)
 
-  Source: [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-445) · [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-445)
+  Source: [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-446) · [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-446)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_dcddca99f811ef86).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:260 (microui: mu_layout_set_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-445)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:260 (microui: mu_layout_set_next)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-260) · [LMX adapter: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-446)
 
-- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L254)
+- [`ui\mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255)
 
-  **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L254):**
+  **Call shape [`mu_layout_width`](../../docs/core_catalog/bindings/ui.lm2#L255):**
 
   ```lm2
   ui\microui\mu_layout_width(input_ctx input_width)
@@ -171,19 +171,19 @@ Layout rules distribute available space among subsequent widgets.
 
   **C implementation:** [microui.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-561)
 
-  Source: [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-248) · [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-248)
+  Source: [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-249) · [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_bbe8a353d1a86430).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:256 (microui: mu_layout_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-248)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:256 (microui: mu_layout_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-256) · [LMX adapter: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-249)
 
-- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1956)
+- [`ui\nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678)
 
   Utility functions to calculate window ratio from pixel size
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1956):**
+  **Call shape [`nk_layout_ratio_from_pixel`](../../docs/core_catalog/bindings/ui.lm2#L1678):**
 
   ```lm2
   ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
@@ -198,33 +198,33 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22385) · [LMX adapter: ui.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1946)
+  **Implementation in header:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22385) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1668)
 
-  Source: [nuklear.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2490) · [LMX adapter: ui.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1946) · [nuklear.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2503) · [LMX adapter: ui.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1946)
+  Source: [nuklear.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2490) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1668) · [nuklear.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2503) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c93a3845fd63d1c1).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2503 (nuklear: nk_layout_ratio_from_pixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2503) · [LMX adapter: ui.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1946)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2503 (nuklear: nk_layout_ratio_from_pixel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2503) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1668)
 
-- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8495)
+- [`ui\nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037)
 
   Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
 
-  **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8495):**
+  **Call shape [`nk_layout_reset_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L8037):**
 
   ```lm2
   ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22274) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22274) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2466) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2474) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2466) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2474) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_0dc5b9531e1e6563).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2474 (nuklear: nk_layout_reset_min_row_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2474) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2474 (nuklear: nk_layout_reset_min_row_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2474) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4916)
+- [`ui\nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638)
 
   Specifies row columns in array as either window ratio or size
 
@@ -248,7 +248,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4916):**
+  **Call shape [`nk_layout_row`](../../docs/core_catalog/bindings/ui.lm2#L4638):**
 
   ```lm2
   ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
@@ -263,15 +263,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22477) · [LMX adapter: ui.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4901)
+  **Implementation in header:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22477) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4623)
 
-  Source: [nuklear.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2578) · [LMX adapter: ui.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4901) · [nuklear.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2591) · [LMX adapter: ui.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4901)
+  Source: [nuklear.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2578) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4623) · [nuklear.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2591) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_8c322fbaed76900a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2591 (nuklear: nk_layout_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2591) · [LMX adapter: ui.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4901)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2591 (nuklear: nk_layout_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2591) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4623)
 
-- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4896)
+- [`ui\nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618)
 
   Starts a new dynamic or fixed row with given height and columns.
 
@@ -295,7 +295,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4896):**
+  **Call shape [`nk_layout_row_begin`](../../docs/core_catalog/bindings/ui.lm2#L4618):**
 
   ```lm2
   ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
@@ -310,15 +310,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22405) · [LMX adapter: ui.lm2:4884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4884)
+  **Implementation in header:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22405) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4606)
 
-  Source: [nuklear.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2538) · [LMX adapter: ui.lm2:4884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4884) · [nuklear.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2551) · [LMX adapter: ui.lm2:4884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4884)
+  Source: [nuklear.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2538) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4606) · [nuklear.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2551) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_64c50adda544caa5).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2551 (nuklear: nk_layout_row_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2551) · [LMX adapter: ui.lm2:4884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4884)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2551 (nuklear: nk_layout_row_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2551) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4606)
 
-- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5494)
+- [`ui\nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216)
 
   Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -342,7 +342,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5494):**
+  **Call shape [`nk_layout_row_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L5216):**
 
   ```lm2
   ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
@@ -357,15 +357,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22395) · [LMX adapter: ui.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5483)
+  **Implementation in header:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22395) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5205)
 
-  Source: [nuklear.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2505) · [LMX adapter: ui.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5483) · [nuklear.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2519) · [LMX adapter: ui.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5483)
+  Source: [nuklear.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2505) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5205) · [nuklear.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2519) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9ab58dae79083606).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2519 (nuklear: nk_layout_row_dynamic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2519) · [LMX adapter: ui.lm2:5483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5483)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2519 (nuklear: nk_layout_row_dynamic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2519) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5205)
 
-- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8502)
+- [`ui\nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044)
 
   Finished previously started row
 
@@ -389,7 +389,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8502):**
+  **Call shape [`nk_layout_row_end`](../../docs/core_catalog/bindings/ui.lm2#L8044):**
 
   ```lm2
   ui\nuklear\nk_layout_row_end(input_arg1)
@@ -404,15 +404,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22457) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22457) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2566) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2576) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2566) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2576) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_483b2ca832fbd497).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2576 (nuklear: nk_layout_row_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2576) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2576 (nuklear: nk_layout_row_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2576) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5406)
+- [`ui\nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128)
 
   Specifies either window ratio or width of a single column
 
@@ -436,7 +436,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5406):**
+  **Call shape [`nk_layout_row_push`](../../docs/core_catalog/bindings/ui.lm2#L5128):**
 
   ```lm2
   ui\nuklear\nk_layout_row_push(input_arg1 input_value)
@@ -451,15 +451,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22431) · [LMX adapter: ui.lm2:5397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5397)
+  **Implementation in header:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22431) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5119)
 
-  Source: [nuklear.h:2553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2553) · [LMX adapter: ui.lm2:5397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5397) · [nuklear.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2564) · [LMX adapter: ui.lm2:5397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5397)
+  Source: [nuklear.h:2553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2553) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5119) · [nuklear.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2564) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e924f453a39a8dcf).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2564 (nuklear: nk_layout_row_push)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2564) · [LMX adapter: ui.lm2:5397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5397)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2564 (nuklear: nk_layout_row_push)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2564) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5119)
 
-- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5511)
+- [`ui\nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233)
 
   Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
@@ -483,7 +483,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5511):**
+  **Call shape [`nk_layout_row_static`](../../docs/core_catalog/bindings/ui.lm2#L5233):**
 
   ```lm2
   ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
@@ -498,15 +498,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22400) · [LMX adapter: ui.lm2:5499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5499)
+  **Implementation in header:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22400) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5221)
 
-  Source: [nuklear.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2521) · [LMX adapter: ui.lm2:5499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5499) · [nuklear.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2536) · [LMX adapter: ui.lm2:5499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5499)
+  Source: [nuklear.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2521) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5221) · [nuklear.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2536) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5221)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_d61d31e1c212e3d2).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2536 (nuklear: nk_layout_row_static)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2536) · [LMX adapter: ui.lm2:5499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5499)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2536 (nuklear: nk_layout_row_static)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2536) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5221)
 
-- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5393)
+- [`ui\nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115)
 
   # # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
@@ -530,7 +530,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5393):**
+  **Call shape [`nk_layout_row_template_begin`](../../docs/core_catalog/bindings/ui.lm2#L5115):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
@@ -544,15 +544,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22516) · [LMX adapter: ui.lm2:5384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5384)
+  **Implementation in header:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22516) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5106)
 
-  Source: [nuklear.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2593) · [LMX adapter: ui.lm2:5384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5384) · [nuklear.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2605) · [LMX adapter: ui.lm2:5384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5384)
+  Source: [nuklear.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2593) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5106) · [nuklear.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2605) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_aedf8f97e4515b68).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2605 (nuklear: nk_layout_row_template_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2605) · [LMX adapter: ui.lm2:5384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5384)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2605 (nuklear: nk_layout_row_template_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2605) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5106)
 
-- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8510)
+- [`ui\nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052)
 
   # # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
 
@@ -576,7 +576,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8510):**
+  **Call shape [`nk_layout_row_template_end`](../../docs/core_catalog/bindings/ui.lm2#L8052):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_end(input_arg1)
@@ -590,15 +590,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22603) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22603) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2649) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2660) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2649) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2660) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f38025e5bebf887d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2660 (nuklear: nk_layout_row_template_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2660) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2660 (nuklear: nk_layout_row_template_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2660) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8518)
+- [`ui\nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060)
 
   # # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
 
@@ -622,7 +622,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8518):**
+  **Call shape [`nk_layout_row_template_push_dynamic`](../../docs/core_catalog/bindings/ui.lm2#L8060):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
@@ -636,15 +636,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22543) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22543) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2607) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2619) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2607) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2619) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_96d583d0b18f9b8a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2619 (nuklear: nk_layout_row_template_push_dynamic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2619) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2619 (nuklear: nk_layout_row_template_push_dynamic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2619) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5431)
+- [`ui\nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153)
 
   # # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
 
@@ -668,7 +668,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5431):**
+  **Call shape [`nk_layout_row_template_push_static`](../../docs/core_catalog/bindings/ui.lm2#L5153):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
@@ -682,15 +682,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22583) · [LMX adapter: ui.lm2:5422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5422)
+  **Implementation in header:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22583) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5144)
 
-  Source: [nuklear.h:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2635) · [LMX adapter: ui.lm2:5422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5422) · [nuklear.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2647) · [LMX adapter: ui.lm2:5422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5422)
+  Source: [nuklear.h:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2635) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5144) · [nuklear.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2647) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5e47731525dc6e69).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2647 (nuklear: nk_layout_row_template_push_static)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2647) · [LMX adapter: ui.lm2:5422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5422)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2647 (nuklear: nk_layout_row_template_push_static)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2647) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5144)
 
-- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5380)
+- [`ui\nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102)
 
   # # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
@@ -714,7 +714,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5380):**
+  **Call shape [`nk_layout_row_template_push_variable`](../../docs/core_catalog/bindings/ui.lm2#L5102):**
 
   ```lm2
   ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
@@ -728,19 +728,19 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22563) · [LMX adapter: ui.lm2:5371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5371)
+  **Implementation in header:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22563) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5093)
 
-  Source: [nuklear.h:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2621) · [LMX adapter: ui.lm2:5371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5371) · [nuklear.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2633) · [LMX adapter: ui.lm2:5371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5371)
+  Source: [nuklear.h:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2621) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5093) · [nuklear.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2633) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5093)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_4a052d8a50d0914a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2633 (nuklear: nk_layout_row_template_push_variable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2633) · [LMX adapter: ui.lm2:5371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5371)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2633 (nuklear: nk_layout_row_template_push_variable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2633) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5093)
 
-- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5367)
+- [`ui\nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089)
 
   Sets the currently used minimum row height.
 
-  **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5367):**
+  **Call shape [`nk_layout_set_min_row_height`](../../docs/core_catalog/bindings/ui.lm2#L5089):**
 
   ```lm2
   ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
@@ -758,15 +758,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22258) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
+  **Implementation in header:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22258) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5081)
 
-  Source: [nuklear.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2452) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359) · [nuklear.h:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2464) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
+  Source: [nuklear.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2452) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5081) · [nuklear.h:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2464) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5081)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_2b39f40fca9905e4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2464 (nuklear: nk_layout_set_min_row_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2464) · [LMX adapter: ui.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5359)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2464 (nuklear: nk_layout_set_min_row_height)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2464) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5081)
 
-- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4880)
+- [`ui\nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602)
 
   # # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
@@ -790,7 +790,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4880):**
+  **Call shape [`nk_layout_space_begin`](../../docs/core_catalog/bindings/ui.lm2#L4602):**
 
   ```lm2
   ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
@@ -804,15 +804,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22654) · [LMX adapter: ui.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4866)
+  **Implementation in header:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22654) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4588)
 
-  Source: [nuklear.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2662) · [LMX adapter: ui.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4866) · [nuklear.h:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2676) · [LMX adapter: ui.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4866)
+  Source: [nuklear.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2662) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4588) · [nuklear.h:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2676) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4588)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f3ec732a44bcf670).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2676 (nuklear: nk_layout_space_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2676) · [LMX adapter: ui.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4866)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2676 (nuklear: nk_layout_space_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2676) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4588)
 
-- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8185)
+- [`ui\nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727)
 
   # # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
@@ -838,7 +838,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8185):**
+  **Call shape [`nk_layout_space_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7727):**
 
   ```lm2
   ui\nuklear\nk_layout_space_bounds(input_ctx)
@@ -852,15 +852,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22714) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Implementation in header:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22714) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-  Source: [nuklear.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2705) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176) · [nuklear.h:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2718) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  Source: [nuklear.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2705) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718) · [nuklear.h:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2718) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e36226d25a3be3ff).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2718 (nuklear: nk_layout_space_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2718) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2718 (nuklear: nk_layout_space_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2718) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8525)
+- [`ui\nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067)
 
   # # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
 
@@ -884,7 +884,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8525):**
+  **Call shape [`nk_layout_space_end`](../../docs/core_catalog/bindings/ui.lm2#L8067):**
 
   ```lm2
   ui\nuklear\nk_layout_space_end(input_arg1)
@@ -898,15 +898,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22679) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22679) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2692) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2703) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2692) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2703) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_9371993d4c5c4296).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2703 (nuklear: nk_layout_space_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2703) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2703 (nuklear: nk_layout_space_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2703) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6764)
+- [`ui\nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486)
 
   # # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
 
@@ -930,7 +930,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6764):**
+  **Call shape [`nk_layout_space_push`](../../docs/core_catalog/bindings/ui.lm2#L6486):**
 
   ```lm2
   ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
@@ -944,21 +944,21 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22698) · [LMX adapter: ui.lm2:6755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6755)
+  **Implementation in header:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22698) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6477)
 
-  Source: [nuklear.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2678) · [LMX adapter: ui.lm2:6755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6755) · [nuklear.h:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2690) · [LMX adapter: ui.lm2:6755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6755)
+  Source: [nuklear.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2678) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6477) · [nuklear.h:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2690) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a9695fa654c36aa6).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2690 (nuklear: nk_layout_space_push)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2690) · [LMX adapter: ui.lm2:6755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6755)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2690 (nuklear: nk_layout_space_push)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2690) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6477)
 
-- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2095)
+- [`ui\nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817)
 
   # # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
   **Result:** transformed `nk_vec2` in layout space coordinates
 
-  **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L2095):**
+  **Call shape [`nk_layout_space_to_local`](../../docs/core_catalog/bindings/ui.lm2#L1817):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
@@ -972,15 +972,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22768) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  **Implementation in header:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22768) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
-  Source: [nuklear.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2736) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084) · [nuklear.h:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2750) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  Source: [nuklear.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2736) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806) · [nuklear.h:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2750) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_337d25efc26bb5b1).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2750 (nuklear: nk_layout_space_to_local)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2750) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2750 (nuklear: nk_layout_space_to_local)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2750) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
-- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2105)
+- [`ui\nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827)
 
   # # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
@@ -1006,7 +1006,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L2105):**
+  **Call shape [`nk_layout_space_to_screen`](../../docs/core_catalog/bindings/ui.lm2#L1827):**
 
   ```lm2
   ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
@@ -1020,21 +1020,21 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22752) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  **Implementation in header:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22752) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
-  Source: [nuklear.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2720) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084) · [nuklear.h:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2734) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  Source: [nuklear.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2720) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806) · [nuklear.h:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2734) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c5538d4193524ca5).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2734 (nuklear: nk_layout_space_to_screen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2734) · [LMX adapter: ui.lm2:2084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2084)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2734 (nuklear: nk_layout_space_to_screen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2734) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1806)
 
-- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8193)
+- [`ui\nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735)
 
   Returns the width of the next row allocate by one of the layouting functions
 
   **Result:** `nk_rect` with both position and size of the next row
 
-  **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8193):**
+  **Call shape [`nk_layout_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7735):**
 
   ```lm2
   ui\nuklear\nk_layout_widget_bounds(input_ctx)
@@ -1049,35 +1049,35 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22733) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Implementation in header:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22733) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-  Source: [nuklear.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2476) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176) · [nuklear.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2488) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  Source: [nuklear.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2476) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718) · [nuklear.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2488) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b92f234577a874cc).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2488 (nuklear: nk_layout_widget_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2488) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2488 (nuklear: nk_layout_widget_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2488) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2904)
+- [`ui\nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626)
 
-  **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2904):**
+  **Call shape [`nk_push_scissor`](../../docs/core_catalog/bindings/ui.lm2#L2626):**
 
   ```lm2
   ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
-  **Implementation in header:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9362) · [LMX adapter: ui.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2897)
+  **Implementation in header:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-9362) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619)
 
-  Source: [nuklear.h:4918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4918) · [LMX adapter: ui.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2897) · [nuklear.h:4888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4888) · [LMX adapter: ui.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2897)
+  Source: [nuklear.h:4918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4918) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619) · [nuklear.h:4888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4888) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f052dc2bc48cc29e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:4918 (nuklear: nk_push_scissor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4918) · [LMX adapter: ui.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2897)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:4918 (nuklear: nk_push_scissor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-4918) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2619)
 
-- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8623)
+- [`ui\nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165)
 
   # # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
 
-  **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8623):**
+  **Call shape [`nk_spacer`](../../docs/core_catalog/bindings/ui.lm2#L8165):**
 
   ```lm2
   ui\nuklear\nk_spacer(input_ctx)
@@ -1091,15 +1091,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23012) · [LMX adapter: ui.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8609)
+  **Implementation in header:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23012) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
 
-  Source: [nuklear.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2784) · [LMX adapter: ui.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8609) · [nuklear.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2796) · [LMX adapter: ui.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8609)
+  Source: [nuklear.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2784) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151) · [nuklear.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2796) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ef408c5dbef63637).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2796 (nuklear: nk_spacer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2796) · [LMX adapter: ui.lm2:8609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8609)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2796 (nuklear: nk_spacer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2796) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8151)
 
-- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5563)
+- [`ui\nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285)
 
   **Upstream usage excerpt:**
 
@@ -1121,21 +1121,21 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5563):**
+  **Call shape [`nk_spacing`](../../docs/core_catalog/bindings/ui.lm2#L5285):**
 
   ```lm2
   ui\nuklear\nk_spacing(input_arg1 input_cols)
   ```
 
-  **Implementation in header:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23896) · [LMX adapter: ui.lm2:5556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5556)
+  **Implementation in header:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23896) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5278)
 
-  Source: [nuklear.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3335) · [LMX adapter: ui.lm2:5556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5556) · [overview.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-607)
+  Source: [nuklear.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3335) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5278) · [overview.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_fe7314f11e816f4e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3335 (nuklear: nk_spacing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3335) · [LMX adapter: ui.lm2:5556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5556)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3335 (nuklear: nk_spacing)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3335) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5278)
 
-- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8075)
+- [`ui\nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617)
 
   **Upstream usage excerpt:**
 
@@ -1157,53 +1157,53 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8075):**
+  **Call shape [`nk_widget_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7617):**
 
   ```lm2
   ui\nuklear\nk_widget_bounds(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23718) · [LMX adapter: ui.lm2:8069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8069)
+  **Implementation in header:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23718) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7611)
 
-  Source: [nuklear.h:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3327) · [LMX adapter: ui.lm2:8069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8069) · [overview.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-810)
+  Source: [nuklear.h:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3327) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7611) · [overview.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-810)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f82a5e7873553b85).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3327 (nuklear: nk_widget_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3327) · [LMX adapter: ui.lm2:8069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8069)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3327 (nuklear: nk_widget_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3327) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7611)
 
-- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8085)
+- [`ui\nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627)
 
-  **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L8085):**
+  **Call shape [`nk_widget_position`](../../docs/core_catalog/bindings/ui.lm2#L7627):**
 
   ```lm2
   ui\nuklear\nk_widget_position(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23729) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  **Implementation in header:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23729) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
-  Source: [nuklear.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3328) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  Source: [nuklear.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3328) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_38b1d80646c68ca9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3328 (nuklear: nk_widget_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3328) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3328 (nuklear: nk_widget_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3328) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
-- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8091)
+- [`ui\nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633)
 
-  **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L8091):**
+  **Call shape [`nk_widget_size`](../../docs/core_catalog/bindings/ui.lm2#L7633):**
 
   ```lm2
   ui\nuklear\nk_widget_size(input_arg1)
   ```
 
-  **Implementation in header:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23741) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  **Implementation in header:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23741) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
-  Source: [nuklear.h:3329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3329) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  Source: [nuklear.h:3329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3329) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_5c324c5388a17c3c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3329 (nuklear: nk_widget_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3329) · [LMX adapter: ui.lm2:8079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8079)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3329 (nuklear: nk_widget_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3329) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7621)
 
-- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8201)
+- [`ui\nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743)
 
   # # nk_window_get_bounds
 
@@ -1231,7 +1231,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L8201):**
+  **Call shape [`nk_window_get_bounds`](../../docs/core_catalog/bindings/ui.lm2#L7743):**
 
   ```lm2
   ui\nuklear\nk_window_get_bounds(input_ctx)
@@ -1251,15 +1251,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21092) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Implementation in header:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21092) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-  Source: [nuklear.h:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1618) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176) · [nuklear.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1635) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  Source: [nuklear.h:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1618) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718) · [nuklear.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1635) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_e626cb3cee8535f9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1635 (nuklear: nk_window_get_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1635) · [LMX adapter: ui.lm2:8176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8176)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1635 (nuklear: nk_window_get_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1635) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7718)
 
-- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8241)
+- [`ui\nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783)
 
   # # nk_window_get_content_region_size
 
@@ -1268,7 +1268,7 @@ Layout rules distribute available space among subsequent widgets.
 
   `nk_vec2` struct with size the visible space inside the current window
 
-  **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L8241):**
+  **Call shape [`nk_window_get_content_region_size`](../../docs/core_catalog/bindings/ui.lm2#L7783):**
 
   ```lm2
   ui\nuklear\nk_window_get_content_region_size(input_ctx)
@@ -1288,15 +1288,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21159) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Implementation in header:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21159) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-  Source: [nuklear.h:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1796) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214) · [nuklear.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1814) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  Source: [nuklear.h:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1796) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756) · [nuklear.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1814) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_cf18c435182968e4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1814 (nuklear: nk_window_get_content_region_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1814) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1814 (nuklear: nk_window_get_content_region_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1814) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8172)
+- [`ui\nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714)
 
   # # nk_window_get_panel
 
@@ -1324,7 +1324,7 @@ Layout rules distribute available space among subsequent widgets.
 
   The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
 
-  **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L8172):**
+  **Call shape [`nk_window_get_panel`](../../docs/core_catalog/bindings/ui.lm2#L7714):**
 
   ```lm2
   ui\nuklear\nk_window_get_panel(input_ctx)
@@ -1346,15 +1346,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21177) · [LMX adapter: ui.lm2:8164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8164)
+  **Implementation in header:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21177) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7706)
 
-  Source: [nuklear.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1712) · [LMX adapter: ui.lm2:8164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8164) · [nuklear.h:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1731) · [LMX adapter: ui.lm2:8164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8164)
+  Source: [nuklear.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1712) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7706) · [nuklear.h:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1731) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_c526e77ab4497639).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1731 (nuklear: nk_window_get_panel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1731) · [LMX adapter: ui.lm2:8164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8164)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1731 (nuklear: nk_window_get_panel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1731) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7706)
 
-- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8248)
+- [`ui\nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790)
 
   # # nk_window_get_position
 
@@ -1362,7 +1362,7 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window upper left position
 
-  **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L8248):**
+  **Call shape [`nk_window_get_position`](../../docs/core_catalog/bindings/ui.lm2#L7790):**
 
   ```lm2
   ui\nuklear\nk_window_get_position(input_ctx)
@@ -1382,15 +1382,15 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21100) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Implementation in header:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21100) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-  Source: [nuklear.h:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1637) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214) · [nuklear.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1654) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  Source: [nuklear.h:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1637) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756) · [nuklear.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1654) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_7b960735a66dcc12).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1654 (nuklear: nk_window_get_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1654) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1654 (nuklear: nk_window_get_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1654) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8256)
+- [`ui\nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798)
 
   # # nk_window_get_size
 
@@ -1398,7 +1398,7 @@ Layout rules distribute available space among subsequent widgets.
 
   a `nk_vec2` struct with window width and height
 
-  **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L8256):**
+  **Call shape [`nk_window_get_size`](../../docs/core_catalog/bindings/ui.lm2#L7798):**
 
   ```lm2
   ui\nuklear\nk_window_get_size(input_ctx)
@@ -1411,7 +1411,7 @@ Layout rules distribute available space among subsequent widgets.
 
   ```lm2
   ReadNkWindowGetSize:
-      const: @ui\nuklear\struct_nk_context: ctx
+      const: ctx :@ui\nuklear\struct_nk_context
       return: ui\nuklear\struct_nk_vec2
       run:
           return: ui\nuklear\nk_window_get_size(ctx)
@@ -1433,19 +1433,19 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21108) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Implementation in header:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21108) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-  Source: [nuklear.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1656) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214) · [nuklear.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1673) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  Source: [nuklear.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1656) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756) · [nuklear.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1673) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_101be88a5c4fdcf0).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1673 (nuklear: nk_window_get_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1673) · [LMX adapter: ui.lm2:8214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8214)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1673 (nuklear: nk_window_get_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1673) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7756)
 
-- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4552)
+- [`ui\nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274)
 
   # # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
 
-  **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4552):**
+  **Call shape [`nk_window_set_bounds`](../../docs/core_catalog/bindings/ui.lm2#L4274):**
 
   ```lm2
   ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
@@ -1459,19 +1459,19 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21339) · [LMX adapter: ui.lm2:4542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4542)
+  **Implementation in header:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21339) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4264)
 
-  Source: [nuklear.h:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1990) · [LMX adapter: ui.lm2:4542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4542) · [nuklear.h:2004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2004) · [LMX adapter: ui.lm2:4542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4542)
+  Source: [nuklear.h:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1990) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4264) · [nuklear.h:2004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2004) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4264)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a3e72a3af5d11adc).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2004 (nuklear: nk_window_set_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2004) · [LMX adapter: ui.lm2:4542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4542)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2004 (nuklear: nk_window_set_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2004) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4264)
 
-- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4638)
+- [`ui\nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360)
 
   # # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
 
-  **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4638):**
+  **Call shape [`nk_window_set_position`](../../docs/core_catalog/bindings/ui.lm2#L4360):**
 
   ```lm2
   ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
@@ -1485,19 +1485,19 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21350) · [LMX adapter: ui.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4628)
+  **Implementation in header:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21350) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4350)
 
-  Source: [nuklear.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2006) · [LMX adapter: ui.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4628) · [nuklear.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2020) · [LMX adapter: ui.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4628)
+  Source: [nuklear.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2006) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4350) · [nuklear.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2020) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4350)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_ea9cbae9607ba08c).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2020 (nuklear: nk_window_set_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2020) · [LMX adapter: ui.lm2:4628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4628)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2020 (nuklear: nk_window_set_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2020) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4350)
 
-- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4652)
+- [`ui\nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374)
 
   # # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
 
-  **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4652):**
+  **Call shape [`nk_window_set_size`](../../docs/core_catalog/bindings/ui.lm2#L4374):**
 
   ```lm2
   ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
@@ -1511,13 +1511,13 @@ Layout rules distribute available space among subsequent widgets.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21359) · [LMX adapter: ui.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4642)
+  **Implementation in header:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21359) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4364)
 
-  Source: [nuklear.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2022) · [LMX adapter: ui.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4642) · [nuklear.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2036) · [LMX adapter: ui.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4642)
+  Source: [nuklear.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2022) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4364) · [nuklear.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2036) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4364)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_01ccb98dda8c1abc).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2036 (nuklear: nk_window_set_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2036) · [LMX adapter: ui.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4642)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2036 (nuklear: nk_window_set_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2036) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4364)
 
 ### Clipping and scrolling
 
@@ -1531,9 +1531,9 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 | `id`, `title`, `arg4` (`flags`), `flags` | Id/title identifies a group; flags sets its properties on begin. |
 | `x_offset`, `y_offset`, `off` (`scroll`), `offset_x`, `offset_y` | Get_* writes the current scroll through output pointers; set_* takes new values. Group_scrolled_begin/offset_begin reads and updates the supplied scroll state. |
 
-- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L413)
+- [`ui\mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414)
 
-  **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L413):**
+  **Call shape [`mu_check_clip`](../../docs/core_catalog/bindings/ui.lm2#L414):**
 
   ```lm2
   ui\microui\mu_check_clip(input_ctx input_r)
@@ -1541,15 +1541,15 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   **C implementation:** [microui.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-266)
 
-  Source: [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-406) · [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-406)
+  Source: [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-407) · [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-407)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:230 (microui: mu_check_clip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-406)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:230 (microui: mu_check_clip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-230) · [LMX adapter: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-407)
 
-- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L304)
+- [`ui\mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305)
 
-  **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L304):**
+  **Call shape [`mu_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L305):**
 
   ```lm2
   ui\microui\mu_input_scroll(input_ctx input_x input_y)
@@ -1557,15 +1557,15 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   **C implementation:** [microui.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-398)
 
-  Source: [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-288) · [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-288)
+  Source: [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-289) · [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_02fc9a66167c1c0b).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:242 (microui: mu_input_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-288)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:242 (microui: mu_input_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-242) · [LMX adapter: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-289)
 
-- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L440)
+- [`ui\mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441)
 
-  **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L440):**
+  **Call shape [`mu_set_clip`](../../docs/core_catalog/bindings/ui.lm2#L441):**
 
   ```lm2
   ui\microui\mu_set_clip(input_ctx input_rect)
@@ -1573,17 +1573,17 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   **C implementation:** [microui.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-459)
 
-  Source: [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-428) · [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-428)
+  Source: [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-429) · [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-429)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_237fcdcb8275707e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:249 (microui: mu_set_clip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-428)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: microui.h:249 (microui: mu_set_clip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=en#line-249) · [LMX adapter: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-429)
 
-- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4429)
+- [`ui\nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151)
 
   # # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
-  **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4429):**
+  **Call shape [`nk_group_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4151):**
 
   ```lm2
   ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1597,21 +1597,21 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23545) · [LMX adapter: ui.lm2:4417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4417)
+  **Implementation in header:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23545) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4139)
 
-  Source: [nuklear.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2985) · [LMX adapter: ui.lm2:4417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4417) · [nuklear.h:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2999) · [LMX adapter: ui.lm2:4417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4417)
+  Source: [nuklear.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2985) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4139) · [nuklear.h:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2999) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4139)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_eefeb4575f6b0fd7).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2999 (nuklear: nk_group_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2999) · [LMX adapter: ui.lm2:4417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4417)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2999 (nuklear: nk_group_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2999) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4139)
 
-- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6381)
+- [`ui\nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103)
 
   # # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6381):**
+  **Call shape [`nk_group_scrolled_begin`](../../docs/core_catalog/bindings/ui.lm2#L6103):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
@@ -1625,19 +1625,19 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23490) · [LMX adapter: ui.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6365)
+  **Implementation in header:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23490) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6087)
 
-  Source: [nuklear.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2953) · [LMX adapter: ui.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6365) · [nuklear.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2970) · [LMX adapter: ui.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6365)
+  Source: [nuklear.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2953) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6087) · [nuklear.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2970) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_81bce14f63f5e337).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2970 (nuklear: nk_group_scrolled_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2970) · [LMX adapter: ui.lm2:6365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6365)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2970 (nuklear: nk_group_scrolled_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2970) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6087)
 
-- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8472)
+- [`ui\nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014)
 
   # # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
 
-  **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8472):**
+  **Call shape [`nk_group_scrolled_end`](../../docs/core_catalog/bindings/ui.lm2#L8014):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_end(input_arg1)
@@ -1651,21 +1651,21 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23428) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Implementation in header:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23428) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-  Source: [nuklear.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2972) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410) · [nuklear.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2983) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  Source: [nuklear.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2972) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952) · [nuklear.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2983) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_45c6dd959d26dcf9).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2983 (nuklear: nk_group_scrolled_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2983) · [LMX adapter: ui.lm2:8410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8410)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2983 (nuklear: nk_group_scrolled_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2983) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
 
-- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6260)
+- [`ui\nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982)
 
   # # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
   **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
-  **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L6260):**
+  **Call shape [`nk_group_scrolled_offset_begin`](../../docs/core_catalog/bindings/ui.lm2#L5982):**
 
   ```lm2
   ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
@@ -1679,19 +1679,19 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23379) · [LMX adapter: ui.lm2:6243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6243)
+  **Implementation in header:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23379) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5965)
 
-  Source: [nuklear.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2933) · [LMX adapter: ui.lm2:6243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6243) · [nuklear.h:2951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2951) · [LMX adapter: ui.lm2:6243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6243)
+  Source: [nuklear.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2933) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5965) · [nuklear.h:2951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2951) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_f4373d9ab0a3625d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2951 (nuklear: nk_group_scrolled_offset_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2951) · [LMX adapter: ui.lm2:6243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6243)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2951 (nuklear: nk_group_scrolled_offset_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2951) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5965)
 
-- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4343)
+- [`ui\nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065)
 
   # # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
-  **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4343):**
+  **Call shape [`nk_group_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L4065):**
 
   ```lm2
   ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
@@ -1705,19 +1705,19 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23585) · [LMX adapter: ui.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4331)
+  **Implementation in header:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23585) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4053)
 
-  Source: [nuklear.h:3001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3001) · [LMX adapter: ui.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4331) · [nuklear.h:3015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3015) · [LMX adapter: ui.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4331)
+  Source: [nuklear.h:3001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3001) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4053) · [nuklear.h:3015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3015) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4053)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_441e904cfc04e35a).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3015 (nuklear: nk_group_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3015) · [LMX adapter: ui.lm2:4331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4331)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3015 (nuklear: nk_group_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3015) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4053)
 
-- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6776)
+- [`ui\nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498)
 
   Copies the last mouse scroll value to nuklear.
 
-  **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6776):**
+  **Call shape [`nk_input_scroll`](../../docs/core_catalog/bindings/ui.lm2#L6498):**
 
   ```lm2
   ui\nuklear\nk_input_scroll(input_arg1 input_val)
@@ -1748,51 +1748,51 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18379) · [LMX adapter: ui.lm2:6769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6769)
+  **Implementation in header:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18379) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6491)
 
-  Source: [nuklear.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-892) · [LMX adapter: ui.lm2:6769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6769) · [nuklear.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-906) · [LMX adapter: ui.lm2:6769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6769)
+  Source: [nuklear.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-892) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6491) · [nuklear.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-906) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_a5ea3929d14bdd72).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:906 (nuklear: nk_input_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-906) · [LMX adapter: ui.lm2:6769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6769)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:906 (nuklear: nk_input_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-906) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6491)
 
-- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1998)
+- [`ui\nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720)
 
-  **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1998):**
+  **Call shape [`nk_popup_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1720):**
 
   ```lm2
   ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
-  **Implementation in header:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21692) · [LMX adapter: ui.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1990)
+  **Implementation in header:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21692) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712)
 
-  Source: [nuklear.h:3783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3783) · [LMX adapter: ui.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1990) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1990)
+  Source: [nuklear.h:3783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3783) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_b7b46ecc70909937).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3783 (nuklear: nk_popup_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3783) · [LMX adapter: ui.lm2:1990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1990)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3783 (nuklear: nk_popup_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3783) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1712)
 
-- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5851)
+- [`ui\nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573)
 
-  **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5851):**
+  **Call shape [`nk_popup_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5573):**
 
   ```lm2
   ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
-  **Implementation in header:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21709) · [LMX adapter: ui.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5843)
+  **Implementation in header:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21709) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565)
 
-  Source: [nuklear.h:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3784) · [LMX adapter: ui.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5843) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5843)
+  Source: [nuklear.h:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3784) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_3a89a06565b455d3).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3784 (nuklear: nk_popup_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3784) · [LMX adapter: ui.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5843)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:3784 (nuklear: nk_popup_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3784) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5565)
 
-- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2010)
+- [`ui\nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732)
 
   # # nk_window_get_scroll Gets the scroll offset for the current window
 
-  **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L2010):**
+  **Call shape [`nk_window_get_scroll`](../../docs/core_catalog/bindings/ui.lm2#L1732):**
 
   ```lm2
   ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
@@ -1812,19 +1812,19 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21185) · [LMX adapter: ui.lm2:2002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2002)
+  **Implementation in header:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21185) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1724)
 
-  Source: [nuklear.h:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1835) · [LMX adapter: ui.lm2:2002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2002) · [nuklear.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1851) · [LMX adapter: ui.lm2:2002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2002)
+  Source: [nuklear.h:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1835) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1724) · [nuklear.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1851) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1724)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_bca3f8c9d8469224).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1851 (nuklear: nk_window_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1851) · [LMX adapter: ui.lm2:2002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2002)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:1851 (nuklear: nk_window_get_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-1851) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1724)
 
-- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5863)
+- [`ui\nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585)
 
   # # nk_window_set_scroll Sets the scroll offset for the current window
 
-  **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5863):**
+  **Call shape [`nk_window_set_scroll`](../../docs/core_catalog/bindings/ui.lm2#L5585):**
 
   ```lm2
   ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
@@ -1844,13 +1844,13 @@ Clipping bounds and scroll offsets determine the visible part of the content.
 
   </details>
 
-  **Implementation in header:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21368) · [LMX adapter: ui.lm2:5855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5855)
+  **Implementation in header:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21368) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5577)
 
-  Source: [nuklear.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2053) · [LMX adapter: ui.lm2:5855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5855) · [nuklear.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2069) · [LMX adapter: ui.lm2:5855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5855)
+  Source: [nuklear.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2053) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5577) · [nuklear.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2069) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_nuklear.md#method-capi_493d51c4b21bc0a8).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2069 (nuklear: nk_window_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2069) · [LMX adapter: ui.lm2:5855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5855)
+  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Immediate mode (computer graphics)](https://en.wikipedia.org/wiki/Immediate_mode_%28computer_graphics%29) · [Wikipedia: Graphical user interface](https://en.wikipedia.org/wiki/Graphical_user_interface) · [C source: nuklear.h:2069 (nuklear: nk_window_set_scroll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-2069) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5577)
 
 <a id="example-capi_05763b940ffc14fe"></a>
 #### LMX example · `mu_check_clip`
@@ -1859,17 +1859,17 @@ The clip region starts at (0, 0) and measures 10 × 10. A 2 × 2 rectangle start
 
 ```lm2
 SkipRectangle:
-    @ui\microui\mu_Context: context
-    ui\microui\mu_Rect: rectangle
+    context :@ui\microui\mu_Context
+    rectangle :ui\microui\mu_Rect
     return: int
     run:
-        int: clipping := ui\microui\mu_check_clip(context rectangle)
+        clipping :int ui\microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 
 Code 2 means the rectangle is fully clipped, so drawing can be skipped.
 
-[`mu_check_clip`](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe) · [Reference inputs](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L57) · [Call check](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L72)
+[`mu_check_clip`](../../docs/core_catalog/bindings/help/graphics_microui.md#method-capi_05763b940ffc14fe) · [Reference inputs](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L50) · [Call check](../../docs/core_catalog/bindings/graphics_microui.help.lm2#L64)
 
 **Practical examples**
 

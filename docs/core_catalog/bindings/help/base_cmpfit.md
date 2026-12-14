@@ -9,16 +9,16 @@ Fitting one parameter to one observation requires a function that computes the d
 
 ```lm2
 MissingResidualFunction:
-    math.fit\cmpfit\mp_func: residual
-    @double: parameters
-    @math.fit\cmpfit\mp_par: limits
-    @math.fit\cmpfit\mp_config: options
-    @: userData
-    @math.fit\cmpfit\mp_result: report
+    residual :math\fit\cmpfit\mp_func
+    parameters :@double
+    limits :@math\fit\cmpfit\mp_par
+    options :@math\fit\cmpfit\mp_config
+    userData :@
+    report :@math\fit\cmpfit\mp_result
     return: int
     run:
         int: samples := 1, parameterCount := 1
-        return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
 The code `MP_ERR_FUNC` (−17) identifies the missing callback before fitting starts.
@@ -63,10 +63,10 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 
 **Native result:** `int`.
 
-**Call shape [`mpfit`](../math.lm2#L2846):**
+**Call shape [`mpfit`](../math.lm2#L2784):**
 
 ```lm2
-math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
 
 <details>
@@ -284,7 +284,7 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 
 **C implementation:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 
-Source: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2823) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-172) · [LMX adapter: math.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2823)
+Source: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2761) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-172) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2761)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 
@@ -300,12 +300,12 @@ include: "../bindings/extensions/base_cmpfit.lm2"
 FitCalibrationLine:
     return: int
     run:
-        [2]double: parameters := [0, 0]
-        math.fit\cmpfit\mp_result: result
+        parameters :[2]double [0, 0]
+        result :math\fit\cmpfit\mp_result
         Standard\memset(@result 0 sizeof(result))
-        int: status := math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        status :int math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
         Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-        Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+        Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
         Standard\assert(result\bestnorm < 1e-18)
         Standard\puts("fitted calibration: y = 1 + 2*x")
         return: 0

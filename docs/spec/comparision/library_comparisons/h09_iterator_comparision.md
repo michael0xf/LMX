@@ -1,6 +1,6 @@
 # Iteration until Stop: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [H09](../haskell_comparision/source/lmx/H09.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h09).
+Edition: 2026-12-14. Client: [H09](../haskell_comparision/source/lmx/H09.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h09).
 
 ## Contract
 
@@ -39,16 +39,16 @@ Complete entry definitions, with no omitted branch:
 FxIterateUntilStop:
     @: iteration body
     iterateUntilStop:
-        throws: copy(@FxThrows\call)
+        throws: copy(@(FxThrows\call))
         @: heldIteration := iteration, heldBody := body
         while: 1
-            @: step := FxKernel\attemptAccepted(heldIteration)
+            step :@ FxKernel\attemptAccepted(heldIteration)
             if: step\ok = 0
                 if: FxEqualFields\equalFields(step\failure "Stop")
                     break
                 throw: FxCallFailure(step)
-            @: result := FxKernel\attemptAccepted(heldBody)
-            if: result\int\ok = 0
+            result :@ FxKernel\attemptAccepted(heldBody)
+            if: result\ok = 0
                 throw: FxCallFailure(result)
 ```
 
@@ -104,8 +104,8 @@ whileJust next body = iterateUntilStop (convert <$> next) body
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
 | Primary complete Cycles helper | 73 | 10 | 186 |
-| Optional adapter entry | 352 | 14 | 540 |
-| Optional adapter and all reachable LMX roots | 13357 | 683 | 20475 |
+| Optional adapter entry | 346 | 14 | 532 |
+| Optional adapter and all reachable LMX roots | 13168 | 679 | 20165 |
 | Complete Haskell comparison module | 644 | 19 | 830 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

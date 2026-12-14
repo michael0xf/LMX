@@ -14,32 +14,31 @@
 
 ```lmx
 SagaMessage:
-    int:
-        phase := 0
-        kind
-        ok
-    @: transport
+    phase :int 0
+    kind :int
+    ok :int
+    transport :@
     handle:
-        int: action := 0
-        if: kind = 0 && up.int\phase = 0
+        action :int 0
+        if: kind = 0 && \phase = 0
             action := 1
-        if: kind = 1 && up.int\phase = 1
+        if: kind = 1 && \phase = 1
             if: ok
                 action := 2
             else:
                 action := 4
         ---
-        if: kind = 2 && up.int\phase = 2
+        if: kind = 2 && \phase = 2
             if: ok
                 action := 5
             else:
                 action := 3
         ---
-        if: kind = 3 && up.int\phase = 3 && ok
+        if: kind = 3 && \phase = 3 && ok
             action := 4
         if: action != 0
-            up.int\phase := action
-            up.@\transport\publish(action)
+            \phase := action
+            \transport\publish(action)
 ```
 
 SagaMessage — отдельный владелец. kind=0 start,1 reserved,2 charged,3 released; ok=0/1. transport.publish(action) посылает обычный Message с saga-id и командой участнику. Номера действий описаны в общей фикстуре: 1 reserve,2 charge,3 release,4 failed,5 done.
@@ -100,7 +99,7 @@ func (s *Saga) Handle(kind int,ok bool) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 319 | 27 |
+| LMX | 277 | 26 |
 | Java | 452 | 18 |
 | Go | 359 | 14 |
 

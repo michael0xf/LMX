@@ -21,7 +21,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/f_reduce.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxMap:\n    @: items transform\n    return: @\n    map:\n        throws: copy(@FxThrows\\traversal)\n        @: columns := FxOne\\make(items), result := FxMapOutput\\make(columns)\n        if: length(result) = 0\n            return: result\n        return: FxMapRows\\fill(columns result transform)\n\nFxFilter:\n    @: items accepts\n    return: @\n    filter:\n        throws: copy(@FxThrows\\traversal)\n        @: sourceItems := items, info := FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: result := FxSeqAllocate\\make(info\\lmx\\arrayType count)\n        int: used := 0\n        if: count = 0\n            return: result\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                flagRecord := FxApply\\apply(callback, FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            int: flag := \\flagRecord\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result, index := used, value := item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n\nFxSeqCompress:\n    @: source mask\n    return: @\n    compress:\n        throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info := FxSeqInfo\\get(source)\n        FxSeqInfo\\get(mask)\n        int: count := length(source)\n        if: length(mask) != count\n            throw: FxShape()\n        @: flags := FxSeqAllocate\\make([]int, count)\n        int: accepted := 0, i := 0\n        # Validate every mask value before constructing the selected result.\n        while: i < count\n            @: value := FxSeqRead\\read(mask i)\n            int: flag := FxSeqInteger\\read(value)\n            flags[i] := flag\n            if: flag != 0\n                accepted += 1\n            i += 1\n        @: out := FxSeqAllocate\\make(info\\lmx\\arrayType accepted)\n        int: written := 0\n        i := 0\n        while: i < count\n            if: flags[i] != 0\n                @: value := FxSeqRead\\read(source i)\n                FxKernel\\arrayWrite(target := out, index := written, value := value)\n                written += 1\n            i += 1\n        return: out\n\nFxFold:\n    @: items seed step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        @: accumulator := seed\n        if: count = 0\n            return: accumulator\n        @: callback := step\n        int: i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            i += 1\n        return: accumulator\n\nFxZipWith:\n    @: first second combine\n    return: @\n    zipWith:\n        throws: copy(@FxThrows\\traversal)\n        @: columns := FxTwo\\make(first second), result := FxMapOutput\\make(columns)\n        if: length(result) = 0\n            return: result\n        return: FxMapRows\\fill(columns result combine)\n",
+      "lmx": "FxMap:\n    @: items transform\n    return: @\n    map:\n        throws: copy(@(FxThrows\\traversal))\n        @: columns := FxOne\\make(items), result := FxMapOutput\\make(columns)\n        if: length(result) = 0\n            return: result\n        return: FxMapRows\\fill(columns result transform)\n\nFxFilter:\n    @: items accepts\n    return: @\n    filter:\n        throws: copy(@(FxThrows\\traversal))\n        @: sourceItems := items, info := FxSeqInfo\\get(sourceItems)\n        count :int length(sourceItems)\n        result :@ FxSeqAllocate\\make(info\\arrayType count)\n        used :int 0\n        if: count = 0\n            return: result\n        callback :@ accepts\n        i :int 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                flagRecord := FxApply\\apply(callback, FxOne\\make(item))\n            # Keep filter's established ordinary int-result admission channel.\n            flag :int flagRecord@\n            if: flag != 0\n                FxKernel\\arrayWrite(target := result, index := used, value := item)\n                used += 1\n            i += 1\n        sys.resize(result used)\n        return: result\n\nFxSeqCompress:\n    @: source mask\n    return: @\n    compress:\n        throws: FxKernelFailure FxShape FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        info :@ FxSeqInfo\\get(source)\n        FxSeqInfo\\get(mask)\n        count :int length(source)\n        if: length(mask) != count\n            throw: FxShape()\n        flags :@ FxSeqAllocate\\make([]int, count)\n        int: accepted := 0, i := 0\n        # Validate every mask value before constructing the selected result.\n        while: i < count\n            value :@ FxSeqRead\\read(mask i)\n            flag :int FxSeqInteger\\read(value)\n            flags[i] := flag\n            if: flag != 0\n                accepted += 1\n            i += 1\n        out :@ FxSeqAllocate\\make(info\\arrayType accepted)\n        written :int 0\n        i := 0\n        while: i < count\n            if: flags[i] != 0\n                value :@ FxSeqRead\\read(source i)\n                FxKernel\\arrayWrite(target := out, index := written, value := value)\n                written += 1\n            i += 1\n        return: out\n\nFxFold:\n    @: items seed step\n    return: @\n    fold:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex\n        sourceItems :@ items\n        FxSeqInfo\\get(sourceItems)\n        count :int length(sourceItems)\n        accumulator :@ seed\n        if: count = 0\n            return: accumulator\n        callback :@ step\n        i :int 0\n        while: i < count\n            item :@ FxSeqRead\\read(sourceItems i)\n            accumulator := FxApply\\apply(callback, FxTwo\\make(accumulator item))\n            i += 1\n        return: accumulator\n\nFxZipWith:\n    @: first second combine\n    return: @\n    zipWith:\n        throws: copy(@(FxThrows\\traversal))\n        @: columns := FxTwo\\make(first second), result := FxMapOutput\\make(columns)\n        if: length(result) = 0\n            return: result\n        return: FxMapRows\\fill(columns result combine)\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun map-values (items transform)\n  (sequence-value items)\n  (function-value transform)\n  (let* ((source (coerce items 'vector))\n         (out (make-array (length source))))\n    (dotimes (i (length source) out)\n      (setf (aref out i) (funcall transform (aref source i))))))\n\n(defun filter-values (items accepts)\n  (sequence-value items)\n  (function-value accepts)\n  (let ((source (coerce items 'vector))\n        (out (make-array 0 :adjustable t :fill-pointer 0)))\n    (dotimes (i (length source))\n      (let ((value (aref source i)))\n        (when (integer-truth (funcall accepts value))\n          (vector-push-extend value out))))\n    (same-profile items out)))\n\n(defun fold-values (items seed step)\n  (sequence-value items)\n  (function-value step)\n  (let ((source (coerce items 'vector)) (accumulator seed))\n    (dotimes (i (length source) accumulator)\n      (setf accumulator (funcall step accumulator (aref source i))))))\n\n(defun compress-values (items mask)\n  (sequence-value items)\n  (sequence-value mask)\n  (unless (= (length items) (length mask))\n    (error \"Mask and source lengths differ\"))\n  (let* ((source (coerce items 'vector)) (flags (snapshot mask))\n         (accepted 0))\n    (dotimes (i (length flags))\n      (when (integer-truth (aref flags i)) (incf accepted)))\n    (let ((out (make-array accepted)) (written 0))\n      (dotimes (i (length source))\n        (unless (zerop (aref flags i))\n          (setf (aref out written) (aref source i))\n          (incf written)))\n      (same-profile items out))))\n\n(defun zip-with-values (first second combine)\n  (sequence-value first)\n  (sequence-value second)\n  (function-value combine)\n  (let* ((a (coerce first 'vector)) (b (coerce second 'vector))\n         (size (min (length a) (length b))) (out (make-array size)))\n    (dotimes (i size out)\n      (setf (aref out i) (funcall combine (aref a i) (aref b i))))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI01.lmx",
@@ -31,32 +31,32 @@
         {
           "name": "FxMap",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
-          "sha256": "84033c54753765cc4fcf6bdb35b4c4431c710c7554b619499a767a44ac244bd3"
+          "file_sha256": "24c4ac62439e7239a1972f6e7ea36eaf64a1aa068c8b911c85a7ec5bb14d42cf",
+          "sha256": "6394bb1bad4d685079f8dfb030413b0fbbddd718f232310c1505b94927f5084a"
         },
         {
           "name": "FxFilter",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
-          "sha256": "d2e498c4cc67e71cda5adb5a7381aa7e134f25814d25512ed0c8ece0f86b4eaf"
+          "file_sha256": "24c4ac62439e7239a1972f6e7ea36eaf64a1aa068c8b911c85a7ec5bb14d42cf",
+          "sha256": "ab68ecb173116a9f44e79e4778cbcccca59e6775196a177eac05a13f55eba3b0"
         },
         {
           "name": "FxSeqCompress",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "7829aacb6eeb0e8401b240887d3b114e838f9181a91106fc31c1c659e6bbc3b7",
-          "sha256": "4908f4395ccdf3f5657cb1b9da1e083a27b71784aa42368ceb5f672bda1b4435"
+          "file_sha256": "2ab751ba7c4c4097c098cacc8eb49eefb56768f3d31c6bdf339b37137ce42e7b",
+          "sha256": "e202d9542b3f035c624d74ed4dac9a1cf3eb21b891cac359a15f19db442339c3"
         },
         {
           "name": "FxFold",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
-          "sha256": "e1e723e23263aa02a72e1bf1c6347bc8174f329fe3f08e61b0f572a81601c7c1"
+          "file_sha256": "24c4ac62439e7239a1972f6e7ea36eaf64a1aa068c8b911c85a7ec5bb14d42cf",
+          "sha256": "e71a5f4f15e2a345444778326fe1715369bc1499bc36ceb88b00d1b3719f1b8e"
         },
         {
           "name": "FxZipWith",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/collections.lmx",
-          "file_sha256": "2b282114a38a7e566c9c9b1212ebf09a5ed992e413b1449a0ce06a14fa3cef44",
-          "sha256": "c3e02a6ca4921086993013b48b571a5965a2bcaed0fc5a7c3027632b901b4fea"
+          "file_sha256": "24c4ac62439e7239a1972f6e7ea36eaf64a1aa068c8b911c85a7ec5bb14d42cf",
+          "sha256": "192ba94bf2b28987165a7269ef5a509c431320b862668542ba850cc2d3695d1c"
         }
       ],
       "shared_lmx_definitions": [
@@ -85,10 +85,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 3146,
-          "characters_without_whitespace": 2047,
+          "characters_with_whitespace": 3084,
+          "characters_without_whitespace": 2005,
           "nonblank_lines": 91,
-          "utf8_bytes": 3146
+          "utf8_bytes": 3084
         },
         "Common Lisp": {
           "characters_with_whitespace": 1912,
@@ -116,7 +116,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/f_values.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxSeqAny:\n    @: items accepts\n    return: int\n    any:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 0\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items accepts\n    return: int\n    all:\n        throws: copy(@FxThrows\\predicate)\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: 1\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqIndex:\n    @: items accepts\n    return: @\n    index:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        @: sourceItems := items\n        FxSeqInfo\\get(sourceItems)\n        int: count := length(sourceItems)\n        if: count = 0\n            return: FxNone\\none()\n        @: callback := accepts\n        int: i := 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: FxSome\\some(value := (i FxRecordOperands\\record))\n            i += 1\n        return: FxNone\\none()\n\nFxRecordOperands:\n    lmx: T\n    @: left\n    operatorPriority: \"+\"\n    required: left\n    return: @\n    record:\n        return: left\n\nFxMaybe:\n    int: present := 0\n    @: value := 0\n\nFxSome:\n    @: value\n    return: @FxMaybe\n    some:\n        @: result := (merge(@FxMaybe, ()))\n        result\\int\\present := 1\n        result\\@\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n",
+      "lmx": "FxSeqAny:\n    @: items accepts\n    return: int\n    any:\n        throws: copy(@(FxThrows\\predicate))\n        sourceItems :@ items\n        FxSeqInfo\\get(sourceItems)\n        count :int length(sourceItems)\n        if: count = 0\n            return: 0\n        callback :@ accepts\n        i :int 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: 1\n            i += 1\n        return: 0\n\nFxSeqAll:\n    @: items accepts\n    return: int\n    all:\n        throws: copy(@(FxThrows\\predicate))\n        sourceItems :@ items\n        FxSeqInfo\\get(sourceItems)\n        count :int length(sourceItems)\n        if: count = 0\n            return: 1\n        callback :@ accepts\n        i :int 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) = 0\n                return: 0\n            i += 1\n        return: 1\n\nFxSeqIndex:\n    @: items accepts\n    return: @\n    index:\n        throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex\n        sourceItems :@ items\n        FxSeqInfo\\get(sourceItems)\n        count :int length(sourceItems)\n        if: count = 0\n            return: FxNone\\none()\n        callback :@ accepts\n        i :int 0\n        while: i < count\n            @:\n                item := FxSeqRead\\read(sourceItems i)\n                value := FxApply\\apply(callback, FxOne\\make(item))\n            if: FxSeqPredicate\\truth(value) != 0\n                return: FxSome\\some(value := (FxRecordOperands\\record(i)))\n            i += 1\n        return: FxNone\\none()\n\nFxRecordOperands:\n    left :@\n    required: left\n    return: @\n    record:\n        return: left\n\nFxMaybe:\n    present :int 0\n    value :@ 0\n\nFxSome:\n    value :@\n    return: @FxMaybe\n    some:\n        result :@ (merge(@FxMaybe, ()))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun record-value (value)\n  value)\n\n(defun any-value (items accepts)\n  (sequence-value items)\n  (function-value accepts)\n  (let ((source (coerce items 'vector)))\n    (dotimes (i (length source) 0)\n      (when (integer-truth (funcall accepts (aref source i)))\n        (return 1)))))\n\n(defun all-value (items accepts)\n  (sequence-value items)\n  (function-value accepts)\n  (let ((source (coerce items 'vector)))\n    (dotimes (i (length source) 1)\n      (unless (integer-truth (funcall accepts (aref source i)))\n        (return 0)))))\n\n(defun index-value (items accepts)\n  (sequence-value items)\n  (function-value accepts)\n  (let ((source (coerce items 'vector)))\n    (dotimes (i (length source) (values nil nil))\n      (when (integer-truth (funcall accepts (aref source i)))\n        (return (values i t))))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI02.lmx",
@@ -126,43 +126,43 @@
         {
           "name": "FxSeqAny",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "7829aacb6eeb0e8401b240887d3b114e838f9181a91106fc31c1c659e6bbc3b7",
-          "sha256": "72dd0dadba16143ef6beff56aa1bbff525ead16d8a86d90fd1e9134590167f85"
+          "file_sha256": "2ab751ba7c4c4097c098cacc8eb49eefb56768f3d31c6bdf339b37137ce42e7b",
+          "sha256": "f7e033cfd678a6cf738b4c9fe8800651494630b5443a9289468bfb3cb0361875"
         },
         {
           "name": "FxSeqAll",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "7829aacb6eeb0e8401b240887d3b114e838f9181a91106fc31c1c659e6bbc3b7",
-          "sha256": "00a103f233f2b6b50ac8342d6d21e3e127323fc9ed18ae31eac0eb86d13b2226"
+          "file_sha256": "2ab751ba7c4c4097c098cacc8eb49eefb56768f3d31c6bdf339b37137ce42e7b",
+          "sha256": "d8e9eb55f8b020173cf351a3a877502aec7b1c18178200e4a35b7dc81241c9ce"
         },
         {
           "name": "FxSeqIndex",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences.lmx",
-          "file_sha256": "7829aacb6eeb0e8401b240887d3b114e838f9181a91106fc31c1c659e6bbc3b7",
-          "sha256": "2660bc3d9404bfd5aa89a883b68a7b30100705831bfa20d102f3cfd088a6dd36"
+          "file_sha256": "2ab751ba7c4c4097c098cacc8eb49eefb56768f3d31c6bdf339b37137ce42e7b",
+          "sha256": "432e7e9138a876cc5626f723271274e764888019541dbaa0b8e0a97a356c4d81"
         },
         {
           "name": "FxRecordOperands",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
-          "sha256": "c65e34d1e7ed29fab05cd41cff288e97a9f15033a14b3aa957b5fe5c03b05a67"
+          "file_sha256": "84c36212f579e91301a7cb412b2ffbc53243cdbffe2ea2af7ffe8566410f21bb",
+          "sha256": "42efcf6bf421a31da2e04ea5e935c1d505f86d2c3fb825cbe0d32991bb5c01e7"
         },
         {
           "name": "FxMaybe",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "066258a9fadec7df892264c1e396778027ed9246f0c564bd7b98d641c3288d61",
-          "sha256": "f2f757a3754daa8ad865e68b0b9c847449f3077df0339375374deecfd50e0aec"
+          "file_sha256": "83a7d9b5b3f1189329ee1550aec3408aca6a23d08748348eb3bde5d98a3a037f",
+          "sha256": "a08a56bfade37898f9c5cdf669295e046a52de73d4f6af2b66232bdf5af2b401"
         },
         {
           "name": "FxSome",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "066258a9fadec7df892264c1e396778027ed9246f0c564bd7b98d641c3288d61",
-          "sha256": "0d965aad112c1a00cd5f9b5e2c766948acb6a0bc4cdb79389d06b5dee8f99cb3"
+          "file_sha256": "83a7d9b5b3f1189329ee1550aec3408aca6a23d08748348eb3bde5d98a3a037f",
+          "sha256": "e655fa4cda2fab0af9df54cfe72d55bb23a5c3f5542b78e8925123ca956273f4"
         },
         {
           "name": "FxNone",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/containers.lmx",
-          "file_sha256": "066258a9fadec7df892264c1e396778027ed9246f0c564bd7b98d641c3288d61",
+          "file_sha256": "83a7d9b5b3f1189329ee1550aec3408aca6a23d08748348eb3bde5d98a3a037f",
           "sha256": "7f07c1090e9e452af223ee8bc13f13c07201137b68c649a412ef5f9f42831407"
         }
       ],
@@ -188,10 +188,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 2301,
-          "characters_without_whitespace": 1430,
-          "nonblank_lines": 83,
-          "utf8_bytes": 2301
+          "characters_with_whitespace": 2218,
+          "characters_without_whitespace": 1375,
+          "nonblank_lines": 81,
+          "utf8_bytes": 2218
         },
         "Common Lisp": {
           "characters_with_whitespace": 843,
@@ -216,7 +216,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/f_rm_dup.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxSort:\n    @: items compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        @: info := FxSeqInfo\\get(items)\n        int: count := length(items)\n        @: current := FxSeqSlice\\slice(items 0 count)\n        if: count < 2\n            return: current\n        @: heldCompare := compare, scratch := FxSeqAllocate\\make(info\\lmx\\arrayType count)\n        int: width := 1\n        while: width < count\n            int: start := 0\n            while: start < count\n                int: middle := count\n                if: width < count - start\n                    middle := start + width\n                int: end := count\n                if: width < count - middle\n                    end := middle + width\n                int:\n                    left := start\n                    right := middle\n                    at := start\n                while: at < end\n                    int: takeLeft := 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @:\n                                a := FxSeqRead\\read(current left)\n                                b := FxSeqRead\\read(current right)\n                                answer := FxApply\\apply(heldCompare, FxTwo\\make(a b))\n                            int: order := FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    @: selected := 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current right)\n                        right += 1\n                    FxSeqStore\\write(scratch at selected)\n                    at += 1\n                start := end\n            @: previous := current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items same := 0\n    return: @\n    unique:\n        throws: copy(@FxThrows\\predicate) SequenceElement SequenceSize\n        @: heldItems := items, info := FxSeqInfo\\get(heldItems)\n        int: count := length(heldItems)\n        @: result := FxSeqAllocate\\make(info\\lmx\\arrayType count), heldSame := 0\n        if: count > 1\n            heldSame := same\n        int: used := 0, i := 0\n        while: i < count\n            @: item := FxSeqRead\\read(heldItems i)\n            int: duplicate := 0, j := 0\n            while: j < used\n                @: previous := FxSeqRead\\read(result j)\n                if: FxValueSame\\test(previous item heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result used item)\n                used += 1\n            i += 1\n        sys\\resize(result used)\n        return: result\n",
+      "lmx": "FxSort:\n    @: items compare\n    return: @\n    sort:\n        throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize\n        info :@ FxSeqInfo\\get(items)\n        count :int length(items)\n        current :@ FxSeqSlice\\slice(items 0 count)\n        if: count < 2\n            return: current\n        @: heldCompare := compare, scratch := FxSeqAllocate\\make(info\\arrayType count)\n        width :int 1\n        while: width < count\n            start :int 0\n            while: start < count\n                middle :int count\n                if: width < count - start\n                    middle := start + width\n                end :int count\n                if: width < count - middle\n                    end := middle + width\n                int:\n                    left := start\n                    right := middle\n                    at := start\n                while: at < end\n                    takeLeft :int 0\n                    if: right = end\n                        takeLeft := 1\n                    else:\n                        if: left < middle\n                            @:\n                                a := FxSeqRead\\read(current left)\n                                b := FxSeqRead\\read(current right)\n                                answer := FxApply\\apply(heldCompare, FxTwo\\make(a b))\n                            order :int FxSeqInteger\\read(answer)\n                            takeLeft := order <= 0\n                    ---\n                    selected :@ 0\n                    if: takeLeft != 0\n                        selected := FxSeqRead\\read(current left)\n                        left += 1\n                    else:\n                        selected := FxSeqRead\\read(current right)\n                        right += 1\n                    FxSeqStore\\write(scratch at selected)\n                    at += 1\n                start := end\n            previous :@ current\n            current := scratch\n            scratch := previous\n            # Guard before doubling: count bounds the array length and bytes.\n            if: width > count - width\n                width := count\n            else:\n                width += width\n        ---\n        return: current\n\nFxUnique:\n    @: items same := 0\n    return: @\n    unique:\n        throws: copy(@(FxThrows\\predicate)) SequenceElement SequenceSize\n        @: heldItems := items, info := FxSeqInfo\\get(heldItems)\n        count :int length(heldItems)\n        @: result := FxSeqAllocate\\make(info\\arrayType count), heldSame := 0\n        if: count > 1\n            heldSame := same\n        int: used := 0, i := 0\n        while: i < count\n            item :@ FxSeqRead\\read(heldItems i)\n            int: duplicate := 0, j := 0\n            while: j < used\n                previous :@ FxSeqRead\\read(result j)\n                if: FxValueSame\\test(previous item heldSame) != 0\n                    duplicate := 1\n                    break\n                j += 1\n            if: duplicate = 0\n                FxSeqStore\\write(result used item)\n                used += 1\n            i += 1\n        sys.resize(result used)\n        return: result\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun sort-values (items compare)\n  (sequence-value items)\n  (function-value compare)\n  (let* ((source (snapshot items)) (size (length source))\n         (target (make-array size)) (width 1))\n    (loop while (< width size) do\n      (loop for begin from 0 below size by (* 2 width) do\n        (let* ((middle (min size (+ begin width)))\n               (end (min size (+ middle width)))\n               (left begin) (right middle) (out begin))\n          (loop while (and (< left middle) (< right end)) do\n            (let ((order (funcall compare (aref source left)\n                                          (aref source right))))\n              (check-type order integer)\n              (if (<= order 0)\n                  (progn (setf (aref target out) (aref source left))\n                         (incf left))\n                  (progn (setf (aref target out) (aref source right))\n                         (incf right)))\n              (incf out)))\n          (loop while (< left middle) do\n            (setf (aref target out) (aref source left))\n            (incf left) (incf out))\n          (loop while (< right end) do\n            (setf (aref target out) (aref source right))\n            (incf right) (incf out))))\n      (rotatef source target)\n      (setf width (* 2 width)))\n    (same-profile items source)))\n\n(defun unique-values (items same)\n  (sequence-value items)\n  (function-value same)\n  (let ((source (coerce items 'vector))\n        (out (make-array 0 :adjustable t :fill-pointer 0)))\n    (dotimes (i (length source))\n      (let ((value (aref source i)) (found nil))\n        (dotimes (j (length out))\n          (when (integer-truth (funcall same (aref out j) value))\n            (setf found t)\n            (return)))\n        (unless found (vector-push-extend value out))))\n    (same-profile items out)))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI03.lmx",
@@ -226,14 +226,14 @@
         {
           "name": "FxSort",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "file_sha256": "8d431e6e9557e1351b5d007206e46f3835d4d6fc930894a3453a78cecbe42b2f",
-          "sha256": "c06b204dff6d507283230ef7e3f00889ebc58eea6b282fedacc743e85c7465cf"
+          "file_sha256": "6d7136ef242b53a10fe8592216f7a15df8c5f6b8691a2a6a51c0cf18088b6368",
+          "sha256": "f051b32d171f073fb893ee01ab8b7c263bd31b3e535b85e745b17d57035be8dc"
         },
         {
           "name": "FxUnique",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx",
-          "file_sha256": "8d431e6e9557e1351b5d007206e46f3835d4d6fc930894a3453a78cecbe42b2f",
-          "sha256": "15455a46adaf731f64c1f65b3eea040a479b26dee2691dc1ffc5f21521702d6d"
+          "file_sha256": "6d7136ef242b53a10fe8592216f7a15df8c5f6b8691a2a6a51c0cf18088b6368",
+          "sha256": "4946a0422d9962dd590c1d5687dbff1ad9a5336fe3fe668a7525a20b6a30d2ba"
         }
       ],
       "shared_lmx_definitions": [
@@ -268,10 +268,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 3185,
-          "characters_without_whitespace": 1648,
+          "characters_with_whitespace": 3137,
+          "characters_without_whitespace": 1614,
           "nonblank_lines": 84,
-          "utf8_bytes": 3185
+          "utf8_bytes": 3137
         },
         "Common Lisp": {
           "characters_with_whitespace": 1845,
@@ -296,7 +296,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/f_mk_ar.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxSeqReplaceRange:\n    @: target\n    int: begin end\n    @: values\n    return: @\n    replaceRange:\n        throws: copy(@FxThrows\\mutation)\n        @: info := FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int:\n            removed := FxSeqBounds\\count(target begin end)\n            oldSize := length(target)\n            added := length(values)\n            retained := oldSize - removed\n            newSize := FxSeqSize\\sum(retained added info\\int\\maxLength)\n        @: stage := FxSeqAllocate\\make(info\\lmx\\arrayType added)\n        int: i := 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @:\n                sourceValue := FxSeqRead\\read(values i)\n                ready := FxSeqAdmit\\admit(target sourceValue)\n            FxKernel\\arrayWrite(target := stage, index := i, value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys\\reserve(target newSize)\n        if: newSize > oldSize\n            int: shift := newSize - oldSize\n            sys\\resize(target newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                @: value := FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := i + shift, value := value)\n        ---\n        else:\n            int: destination := begin + added\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                @: value := FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := destination, value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys\\resize(target newSize)\n        ---\n        i := 0\n        while: i < added\n            @: value := FxSeqRead\\read(stage i)\n            FxKernel\\arrayWrite(target := target, index := begin + i, value := value)\n            i += 1\n        return: target\n",
+      "lmx": "FxSeqReplaceRange:\n    target :@\n    int: begin end\n    values :@\n    return: @\n    replaceRange:\n        throws: copy(@(FxThrows\\mutation))\n        info :@ FxSeqInfo\\get(target)\n        FxSeqInfo\\get(values)\n        int:\n            removed := FxSeqBounds\\count(target begin end)\n            oldSize := length(target)\n            added := length(values)\n            retained := oldSize - removed\n            newSize := FxSeqSize\\sum(retained added info\\maxLength)\n        stage :@ FxSeqAllocate\\make(info\\arrayType added)\n        i :int 0\n        # This conservative overlap-safe path buffers only the inserted range.\n        # Dense preparation keeps dense T storage; []@ keeps direct references.\n        # No hidden user converter or initializer is called by arrayAdmit.\n        # Full ordinary admission belongs here, never in the commit loop.\n        while: i < added\n            @:\n                sourceValue := FxSeqRead\\read(values i)\n                ready := FxSeqAdmit\\admit(target sourceValue)\n            FxKernel\\arrayWrite(target := stage, index := i, value := ready)\n            i += 1\n        # Equal-size replacement needs no capacity operation, including for a\n        # fixed Array. A size-changing fixed target rejects reserve before any\n        # target write. Dynamic reserve retains the same descriptor.\n        # Resource failure is ordinary; this is not a general transaction.\n        if: newSize != oldSize\n            sys.reserve(target newSize)\n        if: newSize > oldSize\n            shift :int (newSize - oldSize)\n            sys.resize(target newSize)\n            i := oldSize\n            # Move the tail backwards before inserting, like a typed memmove.\n            while: i > end\n                i -= 1\n                value :@ FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := i + shift, value := value)\n        ---\n        else:\n            destination :int (begin + added)\n            i := end\n            # For shrink/equal length the forward order does not overwrite a\n            # source tail element that has not yet been read.\n            while: i < oldSize\n                value :@ FxSeqRead\\read(target i)\n                FxKernel\\arrayWrite(target := target, index := destination, value := value)\n                destination += 1\n                i += 1\n            if: newSize < oldSize\n                sys.resize(target newSize)\n        ---\n        i := 0\n        while: i < added\n            value :@ FxSeqRead\\read(stage i)\n            FxKernel\\arrayWrite(target := target, index := begin + i, value := value)\n            i += 1\n        return: target\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun replace-range (target begin end values)\n  (check-type target vector)\n  (unless (and (adjustable-array-p target)\n               (array-has-fill-pointer-p target))\n    (error \"Target must be an adjustable vector with a fill pointer\"))\n  (when (array-displacement target)\n    (error \"Target must own its backing storage\"))\n  (sequence-value values)\n  (let* ((old-size (length target))\n         (removed (checked-bounds old-size begin end))\n         (added (length values))\n         (new-size (+ (- old-size removed) added))\n         (stage (make-array added :element-type (array-element-type target))))\n    (when (or (>= new-size array-dimension-limit)\n              (>= new-size array-total-size-limit))\n      (error \"Sequence size exceeds the implementation limit\"))\n    (dotimes (i added)\n      (let ((value (elt values i)))\n        (unless (typep value (array-element-type target))\n          (error 'type-error :datum value\n                            :expected-type (array-element-type target)))\n        (setf (aref stage i) value)))\n    (when (> new-size (array-total-size target))\n      (adjust-array target new-size))\n    (if (> new-size old-size)\n        (let ((shift (- new-size old-size)))\n          (setf (fill-pointer target) new-size)\n          (loop for i downfrom (1- old-size) to end do\n            (setf (aref target (+ i shift)) (aref target i))))\n        (progn\n          (loop for i from end below old-size\n                for destination from (+ begin added) do\n                  (setf (aref target destination) (aref target i)))\n          (setf (fill-pointer target) new-size)))\n    (dotimes (i added)\n      (setf (aref target (+ begin i)) (aref stage i)))\n    target))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI04.lmx",
@@ -306,8 +306,8 @@
         {
           "name": "FxSeqReplaceRange",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx",
-          "file_sha256": "13f58fa9446fa9d887e3d07e5c6134ba778cebfb2f45936e992cbd062d9e2239",
-          "sha256": "0778870fb8bfb2d8eaa44c58d9ae55f0f9ccb8621bd309512b5fba6f68388429"
+          "file_sha256": "5cac03d4eb54fba223ffde4959411aa94e84079ac2ae5a4ce9a69fe7da1481b2",
+          "sha256": "5a671c18120e901db4e69e45adba26a0a832ff14e712358b0c1f8650a3beedeb"
         }
       ],
       "shared_lmx_definitions": [
@@ -332,10 +332,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 2667,
-          "characters_without_whitespace": 1723,
+          "characters_with_whitespace": 2641,
+          "characters_without_whitespace": 1705,
           "nonblank_lines": 62,
-          "utf8_bytes": 2667
+          "utf8_bytes": 2641
         },
         "Common Lisp": {
           "characters_with_whitespace": 1732,
@@ -359,7 +359,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/s_fn.htm"
       ],
       "dependency_role": "selected_clients",
-      "lmx": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@FxThrows\\capture)\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @FxForwardEngine\\run, emptyPayload, info\\throws, policy)\n",
+      "lmx": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun partial-values (operation arity prefix)\n  (function-value operation)\n  (check-type arity (integer 0 *))\n  (sequence-value prefix)\n  (let* ((captured (coerce (snapshot prefix) 'list))\n         (remaining (- arity (length captured))))\n    (when (minusp remaining) (error \"Prefix exceeds positional arity\"))\n    (lambda (&rest actuals)\n      (unless (= (length actuals) remaining)\n        (error \"Expected ~D residual arguments, got ~D\"\n               remaining (length actuals)))\n      (apply operation (append captured actuals)))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI05.lmx",
@@ -369,8 +369,8 @@
         {
           "name": "FxPartial",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_functions.lmx",
-          "file_sha256": "72a00a11827c8a4680a6d8d0bd624442070195f4246e07121e202842b9047bbe",
-          "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
+          "file_sha256": "84c36212f579e91301a7cb412b2ffbc53243cdbffe2ea2af7ffe8566410f21bb",
+          "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
         }
       ],
       "shared_lmx_definitions": [
@@ -430,10 +430,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 693,
-          "characters_without_whitespace": 501,
+          "characters_with_whitespace": 697,
+          "characters_without_whitespace": 505,
           "nonblank_lines": 16,
-          "utf8_bytes": 693
+          "utf8_bytes": 697
         },
         "Common Lisp": {
           "characters_with_whitespace": 573,
@@ -458,7 +458,7 @@
         "https://www.lispworks.com/documentation/HyperSpec/Body/s_fn.htm"
       ],
       "dependency_role": "functional_clients",
-      "lmx": "FxMemoEntry:\n    @:\n        key := 0\n        value := 0\n\nFxMemoState:\n    @:\n        operation := 0\n        sameKey := 0\n        entries := 0\n\nFxMemoEngine:\n    @: state frame\n    return: @\n    run:\n        throws: copy(@FxThrows\\snapshot) FxPredicate\n        @:\n            activeState := state\n            activeFrame := frame\n            key := FxFrameSnapshot\\snapshot(activeFrame)\n        int: i := 0\n        while: i < length(activeState\\@\\entries)\n            @FxMemoEntry: entry := activeState\\@\\entries[i]\n            if: FxValueSame\\test(entry\\@\\key key activeState\\@\\sameKey) != 0\n                return: entry\\@\\value\n            i += 1\n        @: value := FxFrameApply\\apply(activeFrame), entry := (merge(@FxMemoEntry, ()))\n        entry\\@\\key := key\n        entry\\@\\value := value\n        int: count := length(activeState\\@\\entries)\n        sys\\resize(activeState\\@\\entries, count + 1)\n        activeState\\@\\entries[count] := entry\n        return: value\n\nFxMemo:\n    @: operation sameKey := 0\n    return: @\n    memo:\n        throws: copy(@FxThrows\\adapter)\n        @:\n            info := FxKernel\\signature(subject := operation)\n            state := (merge(@FxMemoState, ()))\n        state\\@\\operation := operation\n        state\\@\\sameKey := sameKey\n        @: emptyEntries := ()\n        state\\@\\entries := emptyEntries\n        @:\n            contract := FxSignatures\\make(info\\inputTypes info\\resultType)\n            failures := info\\throws\n        if: sameKey != 0\n            @: equality := FxKernel\\signature(subject := sameKey)\n            failures := FxFailures\\union(failures equality\\throws)\n        return: FxWrap\\make(contract, @FxMemoEngine\\run, state, failures, FxFullPolicy\\make(operation))\n",
+      "lmx": "FxMemoEntry:\n    key :@ 0\n    value :@ 0\n\nFxMemoState:\n    operation :@ 0\n    sameKey :@ 0\n    entries :@ 0\n\nFxMemoEngine:\n    @: state frame\n    return: @\n    run:\n        throws: copy(@(FxThrows\\snapshot)) FxPredicate\n        @:\n            activeState := state\n            activeFrame := frame\n            key := FxFrameSnapshot\\snapshot(activeFrame)\n        i :int 0\n        while: i < length(activeState\\entries)\n            entry :@FxMemoEntry activeState\\entries[i]\n            if: FxValueSame\\test(entry\\key key activeState\\sameKey) != 0\n                return: entry\\value\n            i += 1\n        @: value := FxFrameApply\\apply(activeFrame), entry := (merge(@FxMemoEntry, ()))\n        entry\\key := key\n        entry\\value := value\n        count :int length(activeState\\entries)\n        sys.resize(activeState\\entries, count + 1)\n        activeState\\entries[count] := entry\n        return: value\n\nFxMemo:\n    @: operation sameKey := 0\n    return: @\n    memo:\n        throws: copy(@(FxThrows\\adapter))\n        @:\n            info := FxKernel\\signature(subject := operation)\n            state := (merge(@FxMemoState, ()))\n        state\\operation := operation\n        state\\sameKey := sameKey\n        emptyEntries :@ ()\n        state\\entries := emptyEntries\n        @:\n            contract := FxSignatures\\make(info\\inputTypes info\\resultType)\n            failures := info\\throws\n        if: sameKey != 0\n            equality :@ FxKernel\\signature(subject := sameKey)\n            failures := FxFailures\\union(failures equality\\throws)\n        return: FxWrap\\make(contract, @(FxMemoEngine\\run), state, failures, FxFullPolicy\\make(operation))\n",
       "foreign": "(in-package #:lmx-sbcl-reference)\n\n(defun memoize-values (operation same-key)\n  (function-value operation)\n  (function-value same-key)\n  (let ((entries (make-array 0 :adjustable t :fill-pointer 0)))\n    (lambda (&rest actuals)\n      (let ((key (snapshot actuals)))\n        (block lookup\n          (dotimes (i (length entries))\n            (let ((entry (aref entries i)))\n              (when (integer-truth (funcall same-key (car entry) key))\n                (return-from lookup (values-list (cdr entry))))))\n          (let ((values (multiple-value-list (apply operation actuals))))\n            (vector-push-extend (cons key values) entries)\n            (values-list values)))))))\n",
       "source_files": {
         "lmx": "source/implementations/lmx/SI06.lmx",
@@ -468,26 +468,26 @@
         {
           "name": "FxMemoEntry",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
-          "sha256": "a4122031e1884360dac81eb163ad003edc286bb00cd5884eff8318a471cdf3b8"
+          "file_sha256": "a6c42b84aa23e1b1b79c9103ba0b9de6cc054c63c166b41f0f60f7d3fcf53e8c",
+          "sha256": "e809d51d5d23b88ee0e0d06e06e37065ec36108069aeee2a12abe4daf26391b5"
         },
         {
           "name": "FxMemoState",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
-          "sha256": "40bc6a91f8219721a46aed3d37d7d9c98a02a6b5a1b4493831f15061cee0e989"
+          "file_sha256": "a6c42b84aa23e1b1b79c9103ba0b9de6cc054c63c166b41f0f60f7d3fcf53e8c",
+          "sha256": "f6ed4f483cd8f611e20a474204c2e39eb3a7e84a58a67134d394339d56e7d7be"
         },
         {
           "name": "FxMemoEngine",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
-          "sha256": "03fb1fa7a535023eeecea83965cf9be95f3b5066d65aeed8470515107d1e044c"
+          "file_sha256": "a6c42b84aa23e1b1b79c9103ba0b9de6cc054c63c166b41f0f60f7d3fcf53e8c",
+          "sha256": "9f151c4d6b4a38e4b28334f09deea8213c1670154848a5aeead75ef1a3fa1918"
         },
         {
           "name": "FxMemo",
           "source_spec_relative": "patterns/LMX_Fn_Receivers/src/generic_combinators.lmx",
-          "file_sha256": "f32dc0ebc58f4aee1afad497865027460ca9189f545e00546c48163bad1eeb82",
-          "sha256": "33eb0edd129267d4b57014edb61fd7db4dcc59f007f748f5e18e9b7188791c96"
+          "file_sha256": "a6c42b84aa23e1b1b79c9103ba0b9de6cc054c63c166b41f0f60f7d3fcf53e8c",
+          "sha256": "9c775b7c3e1dda2842dd6cc3d0ea5e4b1f569d7e61b78892c8d0dc7447b8365e"
         }
       ],
       "shared_lmx_definitions": [
@@ -547,10 +547,10 @@
       },
       "metrics": {
         "LMX": {
-          "characters_with_whitespace": 1718,
-          "characters_without_whitespace": 1172,
-          "nonblank_lines": 50,
-          "utf8_bytes": 1718
+          "characters_with_whitespace": 1649,
+          "characters_without_whitespace": 1138,
+          "nonblank_lines": 48,
+          "utf8_bytes": 1649
         },
         "Common Lisp": {
           "characters_with_whitespace": 680,
@@ -579,10 +579,10 @@
   },
   "totals": {
     "LMX": {
-      "characters_with_whitespace": 13710,
-      "characters_without_whitespace": 8521,
-      "nonblank_lines": 386,
-      "utf8_bytes": 13710
+      "characters_with_whitespace": 13426,
+      "characters_without_whitespace": 8342,
+      "nonblank_lines": 382,
+      "utf8_bytes": 13426
     },
     "Common Lisp": {
       "characters_with_whitespace": 7585,

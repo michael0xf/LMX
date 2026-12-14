@@ -5,13 +5,13 @@ include: "../bindings/extensions/storage_extra_qcbor.lm2"
 QcborArray:
     return: int
     run:
-        [32]uint8_t: bytes
-        document\binary\qcbor\UsefulBuf: storage
+        bytes :[32]uint8_t
+        storage :document\binary\qcbor\UsefulBuf
         storage\ptr := @bytes[0]
         storage\len := 32
-        document\binary\qcbor\UsefulBufC: encoded
-        document\binary\qcbor\QCBOREncodeContext: encoder
-        document\binary\qcbor\QCBORDecodeContext: decoder
+        encoded :document\binary\qcbor\UsefulBufC
+        encoder :document\binary\qcbor\QCBOREncodeContext
+        decoder :document\binary\qcbor\QCBORDecodeContext
         int64_t:
             first := 0
             second := 0

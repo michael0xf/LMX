@@ -10,19 +10,19 @@ MatrixExpression:
     @: a b e
     return: @
     run:
-        throws: copy(@`[*]`\throws) copy(@`+`\throws)
+        throws: copy(@(`[*]`\throws)) copy(@(`+`\throws))
         return: a [*] b + e
 
 ElementwiseExpression:
     @: a b e
     return: @
     run:
-        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
+        throws: copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
         return: fuse(a * b + e)
 
 SameCoordinates:
     @: left right
     return: @
     run:
-        throws: copy(@`=`\throws)
+        throws: copy(@(`=`\throws))
         return: left = right

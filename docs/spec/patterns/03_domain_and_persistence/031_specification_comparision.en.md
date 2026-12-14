@@ -18,7 +18,7 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 
 ```lmx
 Predicates:
-    int: value
+    value :int
     return: int
     nonnegative:
         return: value >= 0
@@ -28,8 +28,8 @@ Predicates:
 SpecificationExample:
     return: @
     build:
-        throws: copy(@FxThrows\adapter)
-        return: allOf((@Predicates\nonnegative; @Predicates\below100))
+        throws: copy(@(FxThrows\adapter))
+        return: allOf((@(Predicates\nonnegative); @(Predicates\below100)))
 ```
 
 allOf builds a shared callable with the predicates' actual signature and short-circuit evaluation. Traversal, signature checking, and node construction reside in the core; there is no local both. The example uses two int predicates, but the builder accepts any finite number of compatible predicates. An empty set requires an explicitly supplied contract. build does not execute predicate bodies.
@@ -77,7 +77,7 @@ The first check rules out −1. Both checks accept 50. The second check rules ou
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 207 | 12 |
+| LMX | 213 | 12 |
 | Python | 140 | 4 |
 | C# | 274 | 10 |
 

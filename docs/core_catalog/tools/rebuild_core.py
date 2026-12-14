@@ -20,6 +20,7 @@ if TOOLS_DIR not in sys.path:
 from normalize_lmx_closers import normalize_text
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from selfbuild_signatures import read_signatures, write_signatures
+from lmx_declarations import single, inspection_line
 
 LIB = Path('docs/spec/patterns/LMX_Fn_Receivers')
 
@@ -114,13 +115,13 @@ def emit_records(path, owner, rows, field_order=None):
                         raise ValueError(f'Non-string field in the declared catalogue subset: {key}')
                     out.append('            '+quote(item))
             elif isinstance(value, bool):
-                out.append(f'        int: {key} := {int(value)}')
+                out.append('        ' + single(key, 'int', str(int(value))))
             elif isinstance(value, int):
-                out.append(f'        int: {key} := {value}')
+                out.append('        ' + single(key, 'int', str(value)))
             else:
                 if not isinstance(value, str):
                     value = json.dumps(value, ensure_ascii=False, separators=(',', ':'))
-                out.append(f'        []char: {key} := {quote(value)}')
+                out.append('        ' + single(key, '[]char', quote(value)))
         out.append('    ---')
     path.write_text(normalize_text('\n'.join(grouped_records(out)) + '\n')[0], encoding='utf-8', newline='\n')
 
@@ -130,6 +131,7 @@ def project_records(path):
     rows, current, list_field = [], None, None
     group = None
     for line in path.read_text().splitlines():
+        line = inspection_line(line)
         if not line.startswith('            '):
             group = None
         if line in ('        []char:', '        int:'):
@@ -334,8 +336,10 @@ def main():
             publication.append('        '+ident(name)+':')
             for variant in variants:
                 publication.append('            '+ident(variant['family'])+':')
-                publication.append('                @: call := @'+variant['target'])
-                publication.append('                @: operand := '+('' if variant['operandRoute']=='asOperand' else '@')+variant['operandTarget'])
+                publication.append('                '+single('call', '@', '@('+variant['target']+')'))
+                operand = (variant['operandTarget'] if variant['operandRoute']=='asOperand'
+                           else '@('+variant['operandTarget']+')')
+                publication.append('                '+single('operand', '@', operand))
                 publication.append('            ---')
             publication.append('        ---')
         publication.append('    ---')
@@ -369,8 +373,8 @@ def main():
     (out/'summary.json').write_text(json.dumps(stats,ensure_ascii=False,indent=2)+'\n')
     md=['# Каталог функций ядра', '', '**Редакция 2026-11-27:** [единый тензорный договор](../../spec/TENSOR_EXPRESSIONS.md) разделяет обычные поэлементные операции, матричные/индексные `[op …]`, `:=` и присваивание срезу с транслированием `.:`. Depth 0 означает максимум, положительное N — N внешних осей без повторного автоматического Map; rank остаётся числом осей Array. Каталог C-функций — источник будущих адаптеров, наличие записи не подтверждает их подключение. Production-интеграция новых профилей — **NOT_RUN**.', '',
         'Исходная опись — [inventory.lmx](inventory.lmx); [JSON-проекция](inventory.json) удобна для инструментария и не вводит JSON в runtime языка.', '',
-        '`declaredInputs` сохраняет объявления в порядке DATA. В `computedTypeInputs` входят объявления с вычисляемым типом. Например, у `identity(T arg)` первый вход `lmx: T` определяет тип второго входа `T: arg` и результата `return: T`. Вызов сразу возвращает `arg`. Формы `T: arg` и `type(sample): arg` сохраняют обычное лексическое связывание.', '',
-        'В `context: T: value` тип задаётся через `lmx: T`. Пометка `context` разрешает получить значение по имени у вызывающего. Для записи прямо во внешнее место нужны та же пометка у источника и обычные права записи. Собственный формал меняется в текущем кадре.', '',
+        '`declaredInputs` сохраняет объявления в порядке DATA. В `computedTypeInputs` входят объявления с вычисляемым типом. Например, вызов `identity(arg)` автоматически получает тип в `T :lmx`; вход `arg :T` и результат `return: T` используют этот тип. Вызов сразу возвращает `arg`. Формы `arg :T` и `arg :type(sample)` сохраняют обычное лексическое связывание.', '',
+        'В `context: value :T` тип задаётся через `T :lmx`. Пометка `context` разрешает получить значение по имени у вызывающего. Для записи прямо во внешнее место нужны та же пометка у источника и обычные права записи. Собственный формал меняется в текущем кадре.', '',
         f'В исходном каноническом каталоге **{len(original)} имён и {len(records)} семантических вариантов**. Предложенная группировка сохраняет все тела, роли аргументов, сигнатуры и declared failures. Самосборщик не использовался как замена действующей спецификации.', '',
         '| Пакет | Канонических имён в пакете |', '|---|---:|']
     md.extend(f'| `{k}` | {len(v)} |' for k,v in sorted(packages.items()))

@@ -14,13 +14,13 @@ There is no shared sender-clock ordering, exactly-once delivery, or automatic ro
 
 ```lmx
 CounterMessage:
-    int: delta total := 0
+    delta :int, total :int 0
     return: int
     add:
-        up.int\total += delta
+        \total += delta
         return: read()
     read:
-        return: up.int\total
+        return: \total
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -70,7 +70,7 @@ Message directly corresponds to the selected actor model: a single owner of a mu
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 106 | 8 |
+| LMX | 93 | 8 |
 | Go | 141 | 8 |
 | Erlang | 144 | 7 |
 

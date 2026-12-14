@@ -6,12 +6,12 @@
 
 | ID | Сценарий | LMX процедурный | LMX функциональный | Язык 1 | Символы | Язык 2 | Символы |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 100 | [Lower bound / двоичный поиск границы](100_lower_bound_comparision.md) | 512 | 809 | Python | <span style="color:#176233"><u>182</u></span> | C++ | 328 |
-| 101 | [Breadth-first search / поиск в ширину](101_breadth_first_search_comparision.md) | 723 | 1425 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
-| 102 | [Kahn topological sort / порядок зависимостей](102_topological_sort_comparision.md) | 791 | 1868 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
-| 103 | [Union–find / непересекающиеся множества](103_union_find_comparision.md) | 1761 | 1711 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
-| 104 | [Levenshtein distance / расстояние редактирования](104_edit_distance_comparision.md) | 714 | 1529 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
-| 105 | [Dijkstra / кратчайшие взвешенные пути](105_dijkstra_comparision.md) | 909 | 1737 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
+| 100 | [Lower bound / двоичный поиск границы](100_lower_bound_comparision.md) | 518 | 815 | Python | <span style="color:#176233"><u>182</u></span> | C++ | 328 |
+| 101 | [Breadth-first search / поиск в ширину](101_breadth_first_search_comparision.md) | 717 | 1387 | Python | <span style="color:#176233"><u>293</u></span> | Java | 447 |
+| 102 | [Kahn topological sort / порядок зависимостей](102_topological_sort_comparision.md) | 791 | 1826 | Python | <span style="color:#176233"><u>333</u></span> | Java | 423 |
+| 103 | [Union–find / непересекающиеся множества](103_union_find_comparision.md) | 1717 | 1683 | C++ | <span style="color:#176233"><u>578</u></span> | Java | 608 |
+| 104 | [Levenshtein distance / расстояние редактирования](104_edit_distance_comparision.md) | 708 | 1511 | Python | <span style="color:#176233"><u>296</u></span> | JavaScript | 388 |
+| 105 | [Dijkstra / кратчайшие взвешенные пути](105_dijkstra_comparision.md) | 901 | 1687 | Python | <span style="color:#176233"><u>443</u></span> | C++ | 753 |
 
 Языки выбираются по задаче: generic search и weighted graphs — Python/C++; обходы и зависимости — Python/Java; индексная union-find — C++/Java; обработка токенов — Python/JavaScript.
 

@@ -1,136 +1,121 @@
 C99Help_extras_tiny_regex_c:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "extras:tiny_regex_c"
-        revision := "2026-12-06"
-        adapterFile := "text.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/extras_tiny_regex_c.lmx"
-        methodGuide := "help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "extras:tiny_regex_c"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "text.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/extras_tiny_regex_c.lmx"
+    methodGuide :[]char "help/extras_tiny_regex_c.md#method-capi_25f09bf8f4ed9160"
     Brief:
-        []char:
-            title := "Small regular expressions"
-            summary := "Match a compact subset of regular expressions and report both the match position and length. Compilation uses shared static storage."
-            operation := "Match a+ in caaab: the match begins at offset 1 and spans 3 bytes."
-            nativeSymbol := "re_match"
-            cDeclaration := "int re_match ( const char * pattern , const char * text , int * matchlength )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "pinned upstream HEAD"
-            license := "Unlicense"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "Small regular expressions"
+        summary :[]char "Match a compact subset of regular expressions and report both the match position and length. Compilation uses shared static storage."
+        operation :[]char "Match a+ in caaab: the match begins at offset 1 and spans 3 bytes."
+        nativeSymbol :[]char "re_match"
+        cDeclaration :[]char "int re_match ( const char * pattern , const char * text , int * matchlength )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "pinned upstream HEAD"
+        license :[]char "Unlicense"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "Компактные регулярные выражения"
-                summary := "Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. Компиляция использует общее статическое хранилище."
-                operation := "Поиск a+ в caaab: смещение 1, длина 3 байта."
+            title :[]char "Компактные регулярные выражения"
+            summary :[]char "Сопоставление компактного подмножества регулярных выражений с возвратом позиции и длины совпадения. Компиляция использует общее статическое хранилище."
+            operation :[]char "Поиск a+ в caaab: смещение 1, длина 3 байта."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "Serialize overlapping uses of this implementation or use separate isolated instances; re_compile uses static storage."
-            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Serialize overlapping uses of this implementation or use separate isolated instances; re_compile uses static storage."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char:
-            entry := "capi_25f09bf8f4ed9160"
-            adapter := "text\\re_match"
-            call := "text\\re_match"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_25f09bf8f4ed9160"
+        adapter :[]char "text\\re_match"
+        call :[]char "text\\re_match"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "pattern"
-                meaning := "NUL-terminated ASCII regular expression \"a+\"."
+            name :[]char "pattern"
+            meaning :[]char "NUL-terminated ASCII regular expression \"a+\"."
         argument01:
-            []char:
-                name := "text"
-                meaning := "NUL-terminated ASCII text \"caaab\"."
+            name :[]char "text"
+            meaning :[]char "NUL-terminated ASCII text \"caaab\"."
         argument02:
-            []char:
-                name := "matchlength"
-                meaning := "Writable native int initialized to a sentinel before the call."
+            name :[]char "matchlength"
+            meaning :[]char "Writable native int initialized to a sentinel before the call."
     ---
     Contracts:
-        ObserveMatchLength :: (const: @char: input0 input1; @int: input2; int: nativeResult; return: int)
+        ObserveMatchLength :: (const: @char: input0 input1; input2 :@int; nativeResult :int; return: int)
     ---
     Examples:
         usage:
             const: @char: pattern text
-            @int: matchlength
+            matchlength :@int
             return: int
             run:
                 return: text\re_match(pattern text matchlength)
     ---
     Tests:
-        []char:
-            file := "extras_tiny_regex_c.help.lm2"
-            entry := "C99Help_extras_tiny_regex_c\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_extras_tiny_regex_c\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Match a+ in caaab: the match begins at offset 1 and spans 3 bytes."
+        file :[]char "extras_tiny_regex_c.help.lm2"
+        entry :[]char "C99Help_extras_tiny_regex_c\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_extras_tiny_regex_c\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Match a+ in caaab: the match begins at offset 1 and spans 3 bytes."
         observationMatchLength:
-            []char:
-                argument := "observeMatchLength"
-                meaning := "Observe the native int written through matchlength."
-                resultType := "int"
-                expected := "3"
+            argument :[]char "observeMatchLength"
+            meaning :[]char "Observe the native int written through matchlength."
+            resultType :[]char "int"
+            expected :[]char "3"
         behavior:
             const: @char: pattern text
-            @int: matchlength
-            @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: observeMatchLength
+            matchlength :@int
+            observeMatchLength :@C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength
             return: int
             check:
                 throws: copy(@observeMatchLength\throws)
-                @C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength: savedMatchLength := observeMatchLength
+                savedMatchLength :@C99Help_extras_tiny_regex_c\Contracts\ObserveMatchLength observeMatchLength
                 const: @char:
                     input00_00 := pattern
                     input00_01 := text
-                @int: input00_02 := matchlength
-                int: actual00 := C99Help_extras_tiny_regex_c\Examples\usage\run(input00_00 input00_01 input00_02)
+                input00_02 :@int matchlength
+                actual00 :int C99Help_extras_tiny_regex_c\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1)
                     return: 0
-                int: observed0MatchLength := savedMatchLength(input00_00 input00_01 input00_02 actual00)
+                observed0MatchLength :int savedMatchLength(input00_00 input00_01 input00_02 actual00)
                 if: observed0MatchLength != (3)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
-            int: line := 73
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "re_match compiles and calls re_matchp; successful unanchored matching returns the starting index."
-                sha256 := "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+            line :int 73
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "re_match compiles and calls re_matchp; successful unanchored matching returns the starting index."
+            sha256 :[]char "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
-            int: line := 133
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "The plus metacharacter is supported."
-                sha256 := "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+            line :int 133
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The plus metacharacter is supported."
+            sha256 :[]char "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
         upstream000:
-            []char:
-                url := "https://codeload.github.com/kokke/tiny-regex-c/tar.gz/f2632c6d9ed25272987471cdb8b70395c2460bdb"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/kokke/tiny-regex-c/tar.gz/f2632c6d9ed25272987471cdb8b70395c2460bdb"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://github.com/kokke/tiny-regex-c"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/kokke/tiny-regex-c"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
-            int: line := 73
-            []char:
-                kind := "c_source"
-                symbol := "re_match"
-                sha256 := "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tiny_regex_c/re.c"
+            line :int 73
+            kind :[]char "c_source"
+            symbol :[]char "re_match"
+            sha256 :[]char "846f87cd2527d7e1cdacddbcfed973cf953e50ba5d3ef50b69f592ed8622a34e"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73"

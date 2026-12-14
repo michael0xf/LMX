@@ -1,0 +1,533 @@
+{
+  "revision": "2026-12-14",
+  "status": "SOURCE_MD_SYNC_PASS",
+  "historical_reports": [
+    "validation/array_expression_examples_20261202_v5.json",
+    "validation/array_expression_examples_20261130.json"
+  ],
+  "scope": "Additive Array-expression examples; no production execution",
+  "examples": 8,
+  "places": 16,
+  "cases": [
+    {
+      "id": "array_expressions__001_matrix_and_elementwise",
+      "source": "spec/examples/array_expressions/matrix_and_elementwise.lm3",
+      "title": "Два способа умножить матрицы",
+      "negative": false,
+      "note": "Для `MatrixExpression` возьмём матрицу `a` формы 2 × 3 с элементами от 1 до 6 и матрицу `b` формы 3 × 2 с элементами от 7 до 12. К произведению прибавим матрицу `e` формы 2 × 2 с элементами от 1 до 4. В `ElementwiseExpression` все три матрицы имеют форму 2 × 2. В `SameCoordinates` сравниваются два вектора.",
+      "entries": [
+        {
+          "call": "MatrixExpression\\run(a b e)",
+          "expected": {
+            "shape": [
+              2,
+              2
+            ],
+            "flat": [
+              59,
+              66,
+              142,
+              158
+            ]
+          }
+        },
+        {
+          "call": "ElementwiseExpression\\run(a b e)",
+          "expected": "при shape(2,2), a=[1,2,3,4], b=[5,6,7,8], e=[1,1,1,1]: flat [6,13,22,33], один проход"
+        },
+        {
+          "call": "SameCoordinates\\run([1 2 3], [1 8 3])",
+          "expected": [
+            1,
+            0,
+            1
+          ]
+        }
+      ],
+      "sha256": "b2685208428784fe4636baaf301aab2505da28ffb580c7fbdf0d1f4a42257d27",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 1,
+      "line": 25,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__002_fused_update",
+      "source": "spec/examples/array_expressions/fused_update.lm3",
+      "title": "Объединение вычислений и присваивание",
+      "negative": false,
+      "note": "Параметры `scale` и `bias` имеют тип `int`. Они передаются явно. При значениях 2 и 1 выражение для каждого элемента `x` даёт `2 * x + 1`. Операция `fuse` создаёт новый массив, затем обычное присваивание проверяет и записывает результат целиком.",
+      "entries": [
+        {
+          "call": "FusedUpdate\\run([1 2 3], 2, 1)",
+          "expected": [
+            3,
+            5,
+            7
+          ]
+        },
+        {
+          "call": "ConditionalFusion\\run([1 2 3], 1, 2, 1)",
+          "expected": [
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "call": "ConditionalFusion\\run([1 2 3], 0, 2, 1)",
+          "expected": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "sha256": "d741adf8ff3bcdd7437d2e738e5c59cfa8de8c4c16378991f07c55c6329a36c7",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 2,
+      "line": 66,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__003_place_rotation",
+      "source": "spec/examples/array_expressions/place_rotation.lm3",
+      "title": "Как поменять значения местами",
+      "negative": false,
+      "note": "Перед первой записью вычисляются все значения справа. Поэтому новое значение одного поля не затирает старое значение, которое ещё нужно передать соседнему полю.",
+      "entries": [
+        {
+          "call": "Rotation\\run()",
+          "expected": [
+            2,
+            3,
+            1
+          ]
+        }
+      ],
+      "sha256": "bc3d262725b53cca81ceda23d86dcd51f65b2ccc937ef25afbc5ee42f0e04bb2",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 3,
+      "line": 97,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__004_flat_depth",
+      "source": "spec/examples/array_expressions/flat_depth.lm3",
+      "title": "Что меняет глубина обхода",
+      "negative": false,
+      "note": "При форме 2 × 2 операция `[*]` даёт матричное произведение, `.(1)[*]` даёт скалярные произведения соответствующих строк, а `*` попарно перемножает числа. Последний вариант можно объединить со следующей поэлементной операцией при помощи `fuse`.",
+      "entries": [
+        {
+          "call": "FlatDepth\\run()",
+          "expected": [
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                19,
+                22,
+                43,
+                50
+              ]
+            },
+            {
+              "shape": [
+                2
+              ],
+              "flat": [
+                17,
+                53
+              ]
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                5,
+                12,
+                21,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "call": "FlatDepthFusion\\run()",
+          "expected": {
+            "shape": [
+              2,
+              2
+            ],
+            "flat": [
+              6,
+              13,
+              22,
+              33
+            ],
+            "output_passes": 1,
+            "result_arrays": 1
+          }
+        }
+      ],
+      "sha256": "b44d038d114219e70a280b38391bf2192a8928ebffd40fb22464ee1b2a368ff0",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 4,
+      "line": 123,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__005_inline_array_chains",
+      "source": "spec/examples/array_expressions/inline_array_chains.lm3",
+      "title": "Порядок сложения",
+      "negative": false,
+      "note": "В `InlineChain` сначала вычисляется сумма чисел `a + b`. В `InlineMatrixChain` три матрицы формы 1 × 2 складываются операцией `[+]`, принимающей матрицы целиком. Последняя строится прямо в выражении. В обоих случаях сохраняется заданный порядок действий.",
+      "entries": [
+        {
+          "call": "InlineChain\\run()",
+          "expected": [
+            17,
+            27
+          ]
+        },
+        {
+          "call": "InlineMatrixChain\\run()",
+          "expected": {
+            "shape": [
+              1,
+              2
+            ],
+            "flat": [
+              111,
+              222
+            ]
+          }
+        }
+      ],
+      "sha256": "014e68c88c0ef3d806107ebe367895e7a098f06cafdfd3c2252656450e3c8a11",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 5,
+      "line": 148,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__006_inline_singleton_mismatch",
+      "source": "spec/examples/array_expressions/negative/inline_singleton_mismatch.lm3",
+      "title": "Массив из одного элемента",
+      "negative": true,
+      "note": "Первое сложение векторов даёт `[11 22]`. Следующее требует одинаковой длины массивов, но слева два элемента, а справа один. В `[arr2]` единственный элемент содержит ссылку на весь `arr2`. Автоматического повторения этого элемента не происходит.",
+      "entries": [
+        {
+          "call": "InlineSingletonMismatch\\run()",
+          "expected": {
+            "diagnostic": "translator if known, otherwise interpreter when reached",
+            "catchable_lmx_exception": false
+          }
+        }
+      ],
+      "sha256": "e93d538e810c6f89597fdd31250b44df154c1735c05150230bd935ae5f17805f",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 6,
+      "line": 175,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__007_integer_matrix_power",
+      "source": "spec/examples/array_expressions/integer_matrix_power.lm3",
+      "title": "Целая степень матрицы",
+      "negative": false,
+      "note": "[Метод возведения в степень](../../patterns/LMX_Fn_Receivers/src/array_expression_ops.lmx) проверяет, что матрица квадратная, а тип и показатель подходят. При степени 0 результатом служит единичная матрица, даже если исходная необратима. При степени 1 возвращается самостоятельное значение.\n\nДля отрицательной степени метод один раз решает уравнение `A X = I`, затем применяет то же возведение в степень последовательным делением показателя пополам. Операции `q / 2` и `q % 2` позволяют обработать и наименьшее целое, для которого смена знака вызвала бы переполнение. Его передают в `MinimumIntegerMatrixPower` с учётом разрядности типа `int`.",
+      "entries": [
+        {
+          "call": "MatrixPowerValues\\run()",
+          "expected": [
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                2,
+                1,
+                0,
+                3
+              ],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                4,
+                5,
+                0,
+                9
+              ],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                8,
+                19,
+                0,
+                27
+              ],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                32,
+                211,
+                0,
+                243
+              ],
+              "fresh_value": true
+            }
+          ]
+        },
+        {
+          "call": "NegativeMatrixPowers\\run()",
+          "expected": [
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                0.5,
+                0,
+                0,
+                0.25
+              ]
+            },
+            {
+              "shape": [
+                2,
+                2
+              ],
+              "flat": [
+                0.125,
+                0,
+                0,
+                0.015625
+              ]
+            }
+          ]
+        },
+        {
+          "call": "MinimumIntegerMatrixPower\\run(exponent)",
+          "expected": {
+            "input": "exponent is target machine int minimum",
+            "shape": [
+              2,
+              2
+            ],
+            "flat": [
+              1,
+              0,
+              0,
+              1
+            ],
+            "negates_exponent": false
+          }
+        },
+        {
+          "call": "EmptyMatrixPower\\run()",
+          "expected": [
+            {
+              "shape": [
+                0,
+                0
+              ],
+              "flat": [],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                0,
+                0
+              ],
+              "flat": [],
+              "fresh_value": true
+            },
+            {
+              "shape": [
+                0,
+                0
+              ],
+              "flat": [],
+              "fresh_value": true
+            }
+          ]
+        }
+      ],
+      "sha256": "487c04f3c16e86aae0e98f970a008ff5ab9663f3690c7155d3367b273e9c726b",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 7,
+      "line": 200,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "array_expressions__008_matrix_bridge_models",
+      "source": "spec/examples/array_expressions/matrix_bridge_models.lm3",
+      "title": "Как читать массив в обратном порядке",
+      "negative": false,
+      "note": "Модель создают через `merge(@Model, ())`, чтобы её поля можно было менять независимо от оригинала. Типы входят в пути графа. В `Tensor` оба поля лежат под одной головой `@`. Поле `view\\@\\array` получает адрес массива `@values`, а `view\\access` указывает способ доступа. Размеры берутся из типа массива. Нулевой `access` сохраняет исходный порядок. В `ReverseMatrixView` реализация `MatrixReverseAxisAccessAPI` обращает порядок вдоль оси 1. При возврате модели ссылки на локальный массив остаются действительными.",
+      "entries": [
+        {
+          "call": "ReverseMatrixView\\make(reverseAxisAccess := @ProvidedReverseAxis)",
+          "expected": {
+            "model": "BridgeData\\Tensor",
+            "source_type": "[2][3]double",
+            "declared_shape_source": "shared actual Array TYPE",
+            "tensor_fields": [
+              "array",
+              "access"
+            ],
+            "resolved_access": {
+              "shape": [
+                2,
+                3
+              ],
+              "strides": [
+                3,
+                -1
+              ],
+              "offset": 2,
+              "reachable_range": [
+                0,
+                5
+              ]
+            },
+            "logical_flat": [
+              3,
+              2,
+              1,
+              6,
+              5,
+              4
+            ],
+            "native_admission": "REQUIRE_IMPLEMENTATION"
+          },
+          "requires": [
+            {
+              "name": "ProvidedReverseAxis",
+              "type": "MatrixReverseAxisAccessAPI",
+              "role": "harness-provided admitted ordinary CODE; retain source; derive TYPE extents; map axis j to extent-1-j; return ordinary access-context pointer",
+              "implementation": "REQUIRE_IMPLEMENTATION"
+            }
+          ]
+        },
+        {
+          "call": "PlanarComplexVector\\make()",
+          "expected": {
+            "model": "BridgeData\\ComplexBuffer",
+            "layout": "planar",
+            "profile": "double",
+            "component_shape": [
+              2,
+              3
+            ],
+            "logical_shape": [
+              3
+            ],
+            "real": [
+              1,
+              2,
+              3
+            ],
+            "imaginary": [
+              10,
+              20,
+              30
+            ],
+            "component_shape_source": "shared [2][3]double Array TYPE; Tensor.access=0"
+          }
+        },
+        {
+          "call": "SparseMatrixData\\make()",
+          "expected": {
+            "model": "BridgeData\\SparseMatrix",
+            "format": "csr",
+            "shape": [
+              2,
+              3
+            ],
+            "nnz": 3,
+            "values": [
+              10,
+              20,
+              30
+            ],
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "pointers": [
+              0,
+              2,
+              3
+            ],
+            "dense_allocation": false
+          }
+        }
+      ],
+      "sha256": "11e4308c475dd8f50b1594693b99688795765e69696b9fdd3c4926e075599ac2",
+      "markdown": "spec/examples/array_expressions/README.md",
+      "block": 8,
+      "line": 248,
+      "source_markdown_sync": "PASS",
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    }
+  ]
+}

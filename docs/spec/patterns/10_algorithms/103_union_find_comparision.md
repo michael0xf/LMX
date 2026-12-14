@@ -37,72 +37,71 @@ C++ vector(n,value) и Java Arrays.fill задают исходные значе
 
 ```lmx
 DsuState:
-    int: n := 0
-    @:
-        pairs := 0
-        parent := 0
-        size := 0
-        labels := 0
+    n :int 0
+    pairs :@ 0
+    parent :@ 0
+    size :@ 0
+    labels :@ 0
 
 UnionFind:
-    int: n
+    n :int
     @: pairs traverse
     return: @
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws)
-        @: state := (merge(@DsuState, ()))
-        state\int\n := n
-        state\@\pairs := pairs
-        state\@\parent := FxSeqAllocate\make([]int, n)
-        state\@\size := AlgorithmArray\make([]int, n, (1 record))
-        state\@\labels := FxSeqAllocate\make([]int, n)
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxApply\apply\throws))
+        state :@ (merge(@DsuState, ()))
+        state\n := n
+        state\pairs := pairs
+        state\parent := FxSeqAllocate\make([]int, n)
+        state\size := AlgorithmArray\make([]int, n, (record(1)))
+        state\labels := FxSeqAllocate\make([]int, n)
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\@\labels
+        return: state\labels
 
 DsuInitialize:
-    @: state
-    int: vertex
+    state :@
+    vertex :int
     return: int
     run:
         throws: ReceiverIndex
-        state\@\parent[vertex] := vertex
+        state\parent[vertex] := vertex
         return: vertex
 
 DsuRoot:
-    @: state
-    int: vertex
+    state :@
+    vertex :int
     return: int
     run:
         throws: ReceiverIndex
-        while: state\@\parent[vertex] != vertex
-            state\@\parent[vertex] := state\@\parent[state\@\parent[vertex]]
-            vertex := state\@\parent[vertex]
+        while: state\parent[vertex] != vertex
+            state\parent[vertex] := state\parent[state\parent[vertex]]
+            vertex := state\parent[vertex]
         return: vertex
 
 DsuJoin:
-    @: state
-    int: count
-    @: pair
+    state :@
+    count :int
+    pair :@
     return: int
     run:
-        throws: copy(@DsuRoot\run\throws)
+        throws: copy(@(DsuRoot\run\throws))
         int: a := DsuRoot\run(state, pair[0]), b := DsuRoot\run(state, pair[1])
         if: a = b
             return: count
-        if: state\@\size[a] < state\@\size[b]
+        if: state\size[a] < state\size[b]
             (a b) := (b a)
-        state\@\parent[b] := a
-        state\@\size[a] += state\@\size[b]
+        state\parent[b] := a
+        state\size[a] += state\size[b]
         return: count - 1
 
 DsuEmit:
-    @: state
-    int: vertex
+    state :@
+    vertex :int
     return: int
     run:
-        throws: copy(@DsuRoot\run\throws)
-        state\@\labels[vertex] := DsuRoot\run(state vertex)
-        return: state\@\labels[vertex]
+        throws: copy(@(DsuRoot\run\throws))
+        state\labels[vertex] := DsuRoot\run(state vertex)
+        return: state\labels[vertex]
 ```
 
 ## LMX — процедурный
@@ -111,20 +110,20 @@ DsuEmit:
 
 ```lmx
 DsuProcedural:
-    @: state
+    state :@
     return: int
     run:
-        throws: copy(@DsuInitialize\run\throws) copy(@DsuJoin\run\throws) copy(@DsuEmit\run\throws)
-        int: vertex := 0
-        while: vertex < state\int\n
+        throws: copy(@(DsuInitialize\run\throws)) copy(@(DsuJoin\run\throws)) copy(@(DsuEmit\run\throws))
+        vertex :int 0
+        while: vertex < state\n
             DsuInitialize\run(state vertex)
             vertex += 1
-        int: count := state\int\n, i := 0
-        while: i < length(state\@\pairs)
-            count := DsuJoin\run(state, count, state\@\pairs[i])
+        int: count := state\n, i := 0
+        while: i < length(state\pairs)
+            count := DsuJoin\run(state, count, state\pairs[i])
             i += 1
         vertex := 0
-        while: vertex < state\int\n
+        while: vertex < state\n
             DsuEmit\run(state vertex)
             vertex += 1
         return: count
@@ -136,14 +135,14 @@ DsuProcedural:
 
 ```lmx
 DsuFunctional:
-    @: state
+    state :@
     return: int
     run:
-        throws: copy(@range\throws) copy(@map\throws) copy(@foldl\throws) copy(@partial\throws)
-        @: vertices := range(0 state\int\n)
-        map(vertices, partial(@DsuInitialize\run, (state)))
-        int: count := \foldl(state\@\pairs, (state\int\n record), partial(@DsuJoin\run, (state)))
-        map(vertices, partial(@DsuEmit\run, (state)))
+        throws: copy(@(range\throws)) copy(@(map\throws)) copy(@(foldl\throws)) copy(@(partial\throws))
+        vertices :@ range(0 state\n)
+        map(vertices, partial(@(DsuInitialize\run), (state)))
+        count :int (foldl(state\pairs, (record(state\n)), partial(@(DsuJoin\run), (state))))@
+        map(vertices, partial(@(DsuEmit\run), (state)))
         return: count
 ```
 
@@ -229,9 +228,9 @@ final class UnionFindExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 1761 | 89 |
-| LMX — функциональный | 1711 | 81 |
+| LMX — процедурный | 1717 | 88 |
+| LMX — функциональный | 1683 | 80 |
 | C++ | <span style="color:#176233"><u>578</u></span> | 23 |
 | Java | 608 | 28 |
 
-Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
+Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.

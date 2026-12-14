@@ -14,13 +14,13 @@
 
 ```lmx
 CounterMessage:
-    int: delta total := 0
+    delta :int, total :int 0
     return: int
     add:
-        up.int\total += delta
+        \total += delta
         return: read()
     read:
-        return: up.int\total
+        return: \total
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -66,7 +66,7 @@ Message непосредственно соответствует выбранн
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 106 | 8 |
+| LMX | 93 | 8 |
 | Go | 141 | 8 |
 | Erlang | 144 | 7 |
 

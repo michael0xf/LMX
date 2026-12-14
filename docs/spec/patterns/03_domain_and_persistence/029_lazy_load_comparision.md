@@ -14,19 +14,18 @@
 
 ```lmx
 Holder:
-    int:
-        loaded := 0
-        value := 0
-    @: load
+    loaded :int 0
+    value :int 0
+    load :@
     return: int
     get:
-        if: !up.int\loaded
-            up.int\value := up.@\load()
-            up.int\loaded := 1
-        return: up.int\value
+        if: !\loaded
+            \value := \load()
+            \loaded := 1
+        return: \value
 ```
 
-loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через `up.`.
+loaded отделён от value: ноль является корректным значением, а не отсутствием. Изменения хранимого holder проходят через node.
 
 [Отдельный листинг](examples/lmx/029_lazy_load.lm3)
 
@@ -73,7 +72,7 @@ public sealed class Holder(Func<int> load) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 135 | 11 |
+| LMX | 97 | 10 |
 | Python | 176 | 8 |
 | C# | 155 | 13 |
 

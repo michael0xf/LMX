@@ -21,12 +21,12 @@ Sources:
         return: 7
 
 Client:
-    @: read
+    read :@
     return: int
     execute:
         return: read() * 2
     demo:
-        return: execute(@Sources\first) + execute(@Sources\second)
+        return: execute(@(Sources\first)) + execute(@(Sources\second))
 ```
 
 `Client\demo()` passes the source address as the first argument of each `execute` call. The sources return 5 and 7.
@@ -76,7 +76,7 @@ LMX shows injection at the call site; Java/Python show it through an object cons
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 153 | 13 |
+| LMX | 157 | 13 |
 | Java | 246 | 9 |
 | Python | 154 | 7 |
 

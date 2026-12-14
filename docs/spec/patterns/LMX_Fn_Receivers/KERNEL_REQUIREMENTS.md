@@ -38,9 +38,9 @@ An array, including a computed result, retains its group boundary inside an expr
 
 Ordinary actual binding fills already established DATA places. Neither alternative actual readings nor a trial execution select another target. These are required production integration behaviours; the documentation host model is not a production runtime.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. Grouping selects occurrences without execution. Consumer roles determine whether to obtain a value, a place or an unevaluated source. [Grouping](../../EXPRESSION_GROUPING.md).
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs. Grouping selects occurrences without execution. Consumer roles determine whether to obtain a value, a place or an unevaluated source. [Grouping](../../EXPRESSION_GROUPING.md).
 
-All public receivers are part of the one current kernel namespace. `fun\const\@` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving `context` policy.
+All public receivers are part of the one current kernel namespace. `fun\const` is a physical source export group, not an optional package version or second registry. Service inputs are ordinary lexical declarations and are passed explicitly; source user inputs retain their receiving `context` policy.
 
 The current package has **20 integration bridges**: the eight original interfaces in §2 plus the read-only compatibility observation AR01, five ordinary call-phase hooks in §3, four common Array boundaries in §6, the accepted-form gate AE01, and the dependent operand-context gate PD01 below. These are internal boundaries, separate from the public callable/operand names and other exported symbols listed in the [catalog](CATALOG.md) and [value-symbol inventory](value_symbols.json). A declaration of a required provider does not claim its production implementation exists in this documentation archive.
 
@@ -167,7 +167,8 @@ Read the selected ordinary callable or signature description using the real anal
 
 | Field | Contract |
 | --- | --- |
-| `inputTypes` | Ordered full normalized requirements; the sequence stores canonical TypeRef references, not arbitrary physical DATA fields |
+| `inputTypes` | Ordered full normalized requirements of the actual input declarations, including automatically supplied and service slots; the sequence stores TypeRef references |
+| `explicitArity` | Number of ordinary explicit input roles, excluding automatic type and service depth; computed from call roles, never from the names `T` or `depth` |
 | `resultType` | Full result requirement, including explicit void |
 | `hasResult` | Result presence; never inferred from a zero pointer |
 | `names` | Public labels of the inspected signature/candidate in semantic position order |
@@ -176,22 +177,40 @@ Read the selected ordinary callable or signature description using the real anal
 
 Methods, const properties, free names and `return` are not promoted to formal inputs merely because they occur physically in DATA. Names/defaults/required/context/throws are not added to signature identity. Actual candidate policy remains distinct from a matching named template's policy. Existing call/type tables can serve this metadata without repeated full walks.
 
+`explicitArity` is an ordinary scalar in this query result. It does not remove
+entries from `inputTypes` or `declarations`, renumber `frameSlot`, or introduce
+a separate role/index table. The existing analyzer must supply the field from
+its ordinary call-role analysis; the published source and host checks do not
+claim that runtime integration has executed. `asOperand` uses this public
+arity. Its created DATA has only the registered operand sides and a final
+optional depth input. It has no unused `T :lmx`: neither registration nor a
+field named T turns an ordinary lmx input into an automatic type argument.
+A generic target still receives its own type argument through the ordinary
+call. Removing the old synthetic T changes only this wrapper's own slots;
+it does not renumber another method's `inputTypes` or `frameSlot` positions.
+
 ### normalizeType(token)
 
-Accept the existing TYPE forms and return a direct canonical TypeRef to the
-immutable system Structure describing the complete normalized requirement.
-A ready canonical type description is already that result. An uninitialized
-`T` declaration contributes its requirement without reading absent payload;
-explicit void retains the absence of a result. Full Structure, callable, Array,
-pointer and qualifier requirements remain intact. A plain initialized int is
-not a TYPE code and must not be reinterpreted as a descriptor address.
+Accept existing TYPE descriptions and return their TypeRef. Resolved primitive,
+pointer and array types use the process tables prepared by translation or
+interpretation. A user structure is its own type: its reference points to that
+structure, not to an additional shared structure-type descriptor. An initialized
+integer is a value, never a descriptor code to reinterpret as an address.
 
-Prefix `[]T`, `[N]T`, `@T` and dynamic rank/pointer forms produce TypeRef through
-the common canonicalizer. The complete normalized constructing description alone
-determines type identity: `[][]int` and `[](2)int` share a descriptor;
-initializer rows, actual length and reserve do not refine it. Every consumed
-Array TYPE, including the target of a pointer TYPE, creates or reuses this
-shared descriptor. A pointer-only type occurrence creates no target Array instance.
+A computed type keeps its original structural expression and lexical references.
+It is evaluated afresh in the current frame and uses a local ordinary descriptor;
+it is not interned into the process table by substituting synthetic names or
+folding distinct lexical bindings together. These ordinary descriptors also
+participate in `satisfies`. Modifiers use the arena's address sets of true marks,
+not a combinatorial family of type descriptors. Native L2 does not inspect their
+names or recheck the marks for each operation.
+
+An uninitialized declaration contributes its type requirement without reading an
+absent payload. Explicit void keeps the absence of a result. A pointer-only TYPE
+occurrence creates no target Array instance. Stable complete array descriptions
+retain their exact axes; initializer rows, actual length and reserve do not add
+new fields to that type.
+
 
 An Array declaration, including `[]: value` and `[]@: value`, immediately has an
 instance descriptor in `value`; there is no `uninit:Array`. All written axis
@@ -211,7 +230,7 @@ Build ordinary DATA declarations from normalized requirements. Labels match the 
 
 ### callable(contract; labels; bodyGraph; state; failures; policy)
 
-Build real owner → DATA → CODE. `up.state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `up.inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
+Build real owner → DATA → CODE. `\state` is the passed explicit state by reference. Generated CODE's actual parent is its own DATA. The policy is retained by reference in an ordinary `\inputPolicy` graph field; it is not a hidden native field or a factory-local address. State is not implicitly copied per invocation. Failure names are validated, interned and deduplicated before publication.
 
 `contract` supplies exact public inputs and R/void. `policy` supplies actual input behavior:
 
@@ -356,12 +375,21 @@ The same existing dispatcher serves both forms of every operation. P0 already pr
 <a id="pd01"></a>
 ## PD01 — operandDepthContext(frame; arguments)
 
-An operator accepting depth receives the common type first, then its supplied sides and finally an explicit named `depth` if present. The required provider is
+An operator accepting depth receives its ordinary inputs and an explicit named
+`depth` if present. Only an actual generic contract receives an automatic type
+argument; operator registration adds none. The required provider is
 `FxKernel\operandDepthContext`; its declaration is
 `FxKernelOperandDepthContextAPI :: (@: frame arguments; return: @)`.
 The kernel supplies this interface when a calculation needs to know its traversal depth.
 
-`policy\@\operandDepthSource` points to the ordinary callable. Slot zero holds the common type. A right-only adapter uses slots 1 and 2 for right and depth. A binary adapter uses 1, 2 and 3 for left, right and depth. Inspect the depth slot without demand so an absent modifier neither reads storage nor triggers autofill.
+`policy\operandDepthSource` points to the ordinary callable. The standard
+`asOperand` wrapper is not generic: a unary adapter uses slot 0 for its side and
+slot 1 for depth; a binary adapter uses slots 0, 1 and 2 for left, right and depth.
+Thus its depth slot equals its number of sides. The earlier unused `T :lmx`
+declaration and the corresponding extra offset were a leftover of the retired
+mandatory operator signature, not a recognized automatic-type role.
+Inspect the depth slot without demand so an absent modifier neither reads
+storage nor triggers autofill.
 Absence preserves the original method contract. Explicit depth, including zero,
 enters this provider. An ordinary source input also called depth remains a
 separate logical argument owned by that callable.

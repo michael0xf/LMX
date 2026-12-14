@@ -1,7 +1,7 @@
 Example:
-    @: xs
-    []int: mask
+    xs :@
+    mask :[]int
     return: @
     run:
-        throws: copy(@compress\throws)
+        throws: copy(@(compress\throws))
         return: compress(xs mask)

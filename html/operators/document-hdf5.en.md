@@ -10,7 +10,7 @@ Group: `document\hdf5`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L40337) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
+| HDF5 | [Help](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39488) | Reading and writing hierarchical datasets, multidimensional arrays and metadata. |
 
 ## Operations by purpose
 
@@ -43,7 +43,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 | `start`, `op`, `stride`, `count`, `block` | Start, stride, count and block give per-axis origin, spacing, block count and block size. Op selects replacement, union or intersection with the existing selection. |
 | `spaceid`, `buf`, `space1_id`, `space2_id`, `src_id`, `dst_id`, `nalloc`, `offset` | A dataspace or two spaces to compare/copy. Buf/nalloc is used to serialize the description; elmt_size specifies iterator element size in bytes. |
 
-- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L43793)
+- [`document\hdf5\H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591)
 
   1.4.0 Fortran subroutine introduced in this release.
 
@@ -51,7 +51,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L43793):**
+  **Call shape [`H5Sclose`](../../docs/core_catalog/bindings/document.lm2#L42591):**
 
   ```lm2
   document\hdf5\hdf5\H5Sclose(input_space_id)
@@ -71,19 +71,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-474)
 
-  Source: [H5S.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-464) · [H5Spublic.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-174) · [LMX adapter: document.lm2:43785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43785)
+  Source: [H5S.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-464) · [H5Spublic.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-174) · [LMX adapter: document.lm2:42583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_78d990f6eeb33c54).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L47362)
+- [`document\hdf5\H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124)
 
   H5Scombine_hyperslab() combines a hyperslab selection specified by `start`, `stride`, `count` and `block` with the current selection for the dataspace `space_id`, creating a new dataspace to return the generated selection. If the current selection is not a hyperslab, it is freed and the hyperslab parameters passed in are combined with the #H5S_SEL_ALL hyperslab (ie. a selection composing the entire current extent). If either `stride` or block is NULL, then it will be set to `1.`
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L47362):**
+  **Call shape [`H5Scombine_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46124):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -131,19 +131,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:10667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10667)
 
-  Source: [H5Shyper.c:10637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10637) · [H5Spublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-192) · [LMX adapter: document.lm2:47345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47345)
+  Source: [H5Shyper.c:10637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10637) · [H5Spublic.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-192) · [LMX adapter: document.lm2:46107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f7b275027135e0a8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L47399)
+- [`document\hdf5\H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161)
 
   H5Scombine_select() combines two hyperslab selections space1_id and `space2_id` with an operation, returning a new dataspace with the resulting selection. The dataspace extent from `space1_id` is copied for the dataspace extent of the newly created dataspace.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L47399):**
+  **Call shape [`H5Scombine_select`](../../docs/core_catalog/bindings/document.lm2#L46161):**
 
   ```lm2
   document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
@@ -183,13 +183,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:10787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10787)
 
-  Source: [H5Shyper.c:10764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10764) · [H5Spublic.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-223) · [LMX adapter: document.lm2:47386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47386)
+  Source: [H5Shyper.c:10764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10764) · [H5Spublic.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-223) · [LMX adapter: document.lm2:46148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d21b348928b9e05).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L43769)
+- [`document\hdf5\H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -199,7 +199,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L43769):**
+  **Call shape [`H5Scopy`](../../docs/core_catalog/bindings/document.lm2#L42567):**
 
   ```lm2
   document\hdf5\hdf5\H5Scopy(input_space_id)
@@ -219,19 +219,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-504)
 
-  Source: [H5S.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-492) · [H5Spublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-247) · [LMX adapter: document.lm2:43761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43761)
+  Source: [H5S.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-492) · [H5Spublic.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-247) · [LMX adapter: document.lm2:42559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80fd6c12dfd19803).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41793)
+- [`document\hdf5\H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215)
 
   H5Screate() creates a new dataspace of a particular type. Currently supported types are #H5S_SCALAR, #H5S_SIMPLE, and #H5S_NULL.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41793):**
+  **Call shape [`H5Screate`](../../docs/core_catalog/bindings/document.lm2#L41215):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate(input_type)
@@ -282,19 +282,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-371)
 
-  Source: [H5S.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-352) · [H5Spublic.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-266) · [LMX adapter: document.lm2:41785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41785)
+  Source: [H5S.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-352) · [H5Spublic.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-266) · [LMX adapter: document.lm2:41207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41207)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9472f5262db4092c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L57368)
+- [`document\hdf5\H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130)
 
   H5Screate_simple() creates a new simple dataspace and opens it for access, returning a dataspace identifier.
 
   **Result:** \hid_t{dataspace}
 
-  **Call shape [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L57368):**
+  **Call shape [`H5Screate_simple`](../../docs/core_catalog/bindings/document.lm2#L56130):**
 
   ```lm2
   document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
@@ -345,13 +345,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1335)
 
-  Source: [H5Spublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-298) · [LMX adapter: document.lm2:57358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57358) · [H5Spublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-350) · [LMX adapter: document.lm2:57358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57358)
+  Source: [H5Spublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-298) · [LMX adapter: document.lm2:56120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56120) · [H5Spublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-350) · [LMX adapter: document.lm2:56120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56120)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c2d5abe6aea0eeb0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L42549)
+- [`document\hdf5\H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383)
 
   Given an object description of a dataspace in binary in a buffer, H5Sdecode() reconstructs the HDF5 data type object and returns a new object handle for it. The binary description of the object is encoded by H5Sencode(). The user is responsible for passing in the right buffer. The types of dataspace addressed in this function are null, scalar, and simple space. For a simple dataspace, the selection information (for example, hyperslab selection) is also encoded and decoded. A complex dataspace has not been implemented in the library.
 
@@ -363,7 +363,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L42549):**
+  **Call shape [`H5Sdecode`](../../docs/core_catalog/bindings/document.lm2#L41383):**
 
   ```lm2
   document\hdf5\hdf5\H5Sdecode(input_buf)
@@ -384,13 +384,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1532)
 
-  Source: [H5S.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1519) · [H5Spublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-351) · [LMX adapter: document.lm2:42529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42529)
+  Source: [H5S.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1519) · [H5Spublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-351) · [LMX adapter: document.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41363)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a855b06ceb90d6bf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53991)
+- [`document\hdf5\H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753)
 
   Given the data space identifier `obj_id`, H5Sencode1() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed using H5Sdecode() to return a new object handle (`hid_t`) for this data space.
 
@@ -401,7 +401,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L53991):**
+  **Call shape [`H5Sencode1`](../../docs/core_catalog/bindings/document.lm2#L52753):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
@@ -442,13 +442,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sdeprec.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=en#line-82)
 
-  Source: [H5Sdeprec.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=en#line-70) · [H5Spublic.h:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1401) · [LMX adapter: document.lm2:53976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53976)
+  Source: [H5Sdeprec.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=en#line-70) · [H5Spublic.h:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1401) · [LMX adapter: document.lm2:52738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52738)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_03ed1e4ceab4a1f7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L54041)
+- [`document\hdf5\H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803)
 
   Given the data space identifier `obj_id`, H5Sencode2() converts a data space description into binary form in a buffer. Using this binary form in the buffer, a data space object can be reconstructed with H5Sdecode() to return a new object handle (#hid_t) for this data space.
 
@@ -459,7 +459,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L54041):**
+  **Call shape [`H5Sencode2`](../../docs/core_catalog/bindings/document.lm2#L52803):**
 
   ```lm2
   document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
@@ -510,13 +510,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1424)
 
-  Source: [H5S.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1410) · [H5Spublic.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-375) · [LMX adapter: document.lm2:54024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54024)
+  Source: [H5S.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1410) · [H5Spublic.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-375) · [LMX adapter: document.lm2:52786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52786)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d559aba8e881d2ae).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L42917)
+- [`document\hdf5\H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -524,7 +524,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L42917):**
+  **Call shape [`H5Sextent_copy`](../../docs/core_catalog/bindings/document.lm2#L41715):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
@@ -544,13 +544,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-542)
 
-  Source: [H5S.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-532) · [H5Spublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-427) · [LMX adapter: document.lm2:42908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42908)
+  Source: [H5S.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-532) · [H5Spublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-427) · [LMX adapter: document.lm2:41706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4b2f5a0fc0e9ce9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L43747)
+- [`document\hdf5\H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545)
 
   ------------------------------------------------------------------------- Function: H5Sextent_equal
 
@@ -560,7 +560,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L43747):**
+  **Call shape [`H5Sextent_equal`](../../docs/core_catalog/bindings/document.lm2#L42545):**
 
   ```lm2
   document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
@@ -575,19 +575,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1878)
 
-  Source: [H5S.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1866) · [H5Spublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-445) · [LMX adapter: document.lm2:43738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43738)
+  Source: [H5S.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1866) · [H5Spublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-445) · [LMX adapter: document.lm2:42536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_23ebf0dee9cd3045).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L52595)
+- [`document\hdf5\H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357)
 
   H5Sget_regular_hyperslab() takes the dataspace identifier, spaceid, and retrieves the values of `start`, `stride`, count, and `block` for the regular hyperslab selection.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L52595):**
+  **Call shape [`H5Sget_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L51357):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
@@ -616,19 +616,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:12473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12473)
 
-  Source: [H5Spublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-462) · [LMX adapter: document.lm2:52582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52582) · [H5Spublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-496) · [LMX adapter: document.lm2:52582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52582)
+  Source: [H5Spublic.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-462) · [LMX adapter: document.lm2:51344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51344) · [H5Spublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-496) · [LMX adapter: document.lm2:51344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51344)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a4639dfa3bf2c104).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L52577)
+- [`document\hdf5\H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339)
 
   H5Sget_select_bounds() retrieves the coordinates of the bounding box containing the current selection and places them into user-supplied buffers.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L52577):**
+  **Call shape [`H5Sget_select_bounds`](../../docs/core_catalog/bindings/document.lm2#L51339):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
@@ -660,17 +660,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-613)
 
-  Source: [H5Spublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-498) · [LMX adapter: document.lm2:52565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52565) · [H5Spublic.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-533) · [LMX adapter: document.lm2:52565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52565)
+  Source: [H5Spublic.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-498) · [LMX adapter: document.lm2:51327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51327) · [H5Spublic.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-533) · [LMX adapter: document.lm2:51327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51327)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8b682029da92001f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L43876)
+- [`document\hdf5\H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_elem_npoints PURPOSE Get the number of points in current element selection USAGE hssize_t H5Sget_select_elem_npoints(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of element points in selection on success, negative on failure DESCRIPTION Returns the number of element points in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L43876):**
+  **Call shape [`H5Sget_select_elem_npoints`](../../docs/core_catalog/bindings/document.lm2#L42674):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
@@ -678,19 +678,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Spoint.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1001)
 
-  Source: [H5Spoint.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-983) · [H5Spublic.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-534) · [LMX adapter: document.lm2:43867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43867)
+  Source: [H5Spoint.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-983) · [H5Spublic.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-534) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dfe8711702771f3c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L52688)
+- [`document\hdf5\H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450)
 
   H5Sget_select_elem_pointlist() returns the list of element points in the current dataspace selection `space_id.` Starting with the `startpoint` in the list of points, `numpoints` points are put into the user's buffer. If the user's buffer fills up before `numpoints` points are inserted, the buffer will contain only as many points as fit.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L52688):**
+  **Call shape [`H5Sget_select_elem_pointlist`](../../docs/core_catalog/bindings/document.lm2#L51450):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
@@ -716,19 +716,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Spoint.c:1649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1649)
 
-  Source: [H5Spublic.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-561) · [LMX adapter: document.lm2:52673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52673) · [H5Spublic.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-594) · [LMX adapter: document.lm2:52673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52673)
+  Source: [H5Spublic.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-561) · [LMX adapter: document.lm2:51435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51435) · [H5Spublic.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-594) · [LMX adapter: document.lm2:51435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51435)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_99f039b108968290).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L52669)
+- [`document\hdf5\H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431)
 
   H5Sget_select_hyper_blocklist() returns a list of the hyperslab blocks currently selected. Starting with the `startblock`-th block in the list of blocks, `numblocks` blocks are put into the user's buffer. If the user's buffer fills up before `numblocks` blocks are inserted, the buffer will contain only as many blocks as fit.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L52669):**
+  **Call shape [`H5Sget_select_hyper_blocklist`](../../docs/core_catalog/bindings/document.lm2#L51431):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
@@ -752,17 +752,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:4864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-4864)
 
-  Source: [H5Spublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-596) · [LMX adapter: document.lm2:52655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52655) · [H5Spublic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-627) · [LMX adapter: document.lm2:52655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52655)
+  Source: [H5Spublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-596) · [LMX adapter: document.lm2:51417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51417) · [H5Spublic.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-627) · [LMX adapter: document.lm2:51417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51417)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1b8a0befd3b4b76d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L43885)
+- [`document\hdf5\H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_hyper_nblocks PURPOSE Get the number of hyperslab blocks in current hyperslab selection USAGE hssize_t H5Sget_select_hyper_nblocks(dsid) hid_t dsid; IN: Dataspace ID of selection to query RETURNS The number of hyperslab blocks in selection on success, negative on failure DESCRIPTION Returns the number of hyperslab blocks in current selection for dataspace. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L43885):**
+  **Call shape [`H5Sget_select_hyper_nblocks`](../../docs/core_catalog/bindings/document.lm2#L42683):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
@@ -770,17 +770,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:3503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3503)
 
-  Source: [H5Shyper.c:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3485) · [H5Spublic.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-629) · [LMX adapter: document.lm2:43867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43867)
+  Source: [H5Shyper.c:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3485) · [H5Spublic.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-629) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_81516fe56d2ba413).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L43891)
+- [`document\hdf5\H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689)
 
   1.4.0 Fortran subroutine introduced in this release.
 
-  **Call shape [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L43891):**
+  **Call shape [`H5Sget_select_npoints`](../../docs/core_catalog/bindings/document.lm2#L42689):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
@@ -813,17 +813,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-374)
 
-  Source: [H5Sselect.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-356) · [H5Spublic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-646) · [LMX adapter: document.lm2:43867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43867)
+  Source: [H5Sselect.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-356) · [H5Spublic.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-646) · [LMX adapter: document.lm2:42665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a2c02a068cda5ba1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L43847)
+- [`document\hdf5\H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645)
 
   -------------------------------------------------------------------------- NAME H5Sget_select_type PURPOSE Retrieve the type of selection in a dataspace USAGE H5S_sel_type H5Sget_select_type(space_id) hid_t space_id; IN: Dataspace object to query RETURNS Non-negative on success/Negative on failure. Return value is from the set of values in the H5S_sel_type enumerated type. DESCRIPTION This function retrieves the type of selection currently defined for a dataspace. --------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L43847):**
+  **Call shape [`H5Sget_select_type`](../../docs/core_catalog/bindings/document.lm2#L42645):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
@@ -831,20 +831,20 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1547)
 
-  Source: [H5Sselect.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1531) · [H5Spublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-666) · [LMX adapter: document.lm2:43838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43838)
+  Source: [H5Sselect.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1531) · [H5Spublic.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-666) · [LMX adapter: document.lm2:42636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6a673b778525bc06).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L52561)
+- [`document\hdf5\H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323)
 
   H5Sget_simple_extent_dims() returns the size and maximum sizes of each dimension of a dataspace `space_id` through the `dims` and `maxdims` parameters.
 
   **Result:** Returns the number of dimensions in the dataspace if successful;
   otherwise returns a negative value.
 
-  **Call shape [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L52561):**
+  **Call shape [`H5Sget_simple_extent_dims`](../../docs/core_catalog/bindings/document.lm2#L51323):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
@@ -866,13 +866,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-918)
 
-  Source: [H5Spublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-705) · [LMX adapter: document.lm2:52550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52550) · [H5Spublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-731) · [LMX adapter: document.lm2:52550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52550)
+  Source: [H5Spublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-705) · [LMX adapter: document.lm2:51312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51312) · [H5Spublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-731) · [LMX adapter: document.lm2:51312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51312)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_64382d68f400784b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L43834)
+- [`document\hdf5\H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -881,7 +881,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L43834):**
+  **Call shape [`H5Sget_simple_extent_ndims`](../../docs/core_catalog/bindings/document.lm2#L42632):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
@@ -901,13 +901,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-844)
 
-  Source: [H5S.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-833) · [H5Spublic.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-732) · [LMX adapter: document.lm2:43826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43826)
+  Source: [H5S.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-833) · [H5Spublic.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-732) · [LMX adapter: document.lm2:42624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42624)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a56b9a8f246aec52).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L43812)
+- [`document\hdf5\H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610)
 
   1.4.0 Fortran subroutine introduced.
 
@@ -916,7 +916,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L43812):**
+  **Call shape [`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/document.lm2#L42610):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
@@ -936,13 +936,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755)
 
-  Source: [H5S.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-744) · [H5Spublic.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-750) · [LMX adapter: document.lm2:43804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43804)
+  Source: [H5S.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-744) · [H5Spublic.h:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-750) · [LMX adapter: document.lm2:42602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L43781)
+- [`document\hdf5\H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579)
 
   1.4.0 Fortran subroutine was introduced.
 
@@ -952,7 +952,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L43781):**
+  **Call shape [`H5Sget_simple_extent_type`](../../docs/core_catalog/bindings/document.lm2#L42579):**
 
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
@@ -965,7 +965,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   ```lm2
   ReadH5SgetSimpleExtentType:
-      document\hdf5\hdf5\hid_t: space_id
+      space_id :document\hdf5\hdf5\hid_t
       return: document\hdf5\hdf5\H5S_class_t
       run:
           return: document\hdf5\hdf5\H5Sget_simple_extent_type(space_id)
@@ -987,17 +987,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1699)
 
-  Source: [H5S.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1687) · [H5Spublic.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-769) · [LMX adapter: document.lm2:43773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43773)
+  Source: [H5S.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1687) · [H5Spublic.h:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-769) · [LMX adapter: document.lm2:42571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42571)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_27e0aa890a1b54c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L43901)
+- [`document\hdf5\H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699)
 
   spaceid, and queries the type of the hyperslab selection.
 
-  **Call shape [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L43901):**
+  **Call shape [`H5Sis_regular_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L42699):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
@@ -1039,17 +1039,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:12427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12427)
 
-  Source: [H5Shyper.c:12406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12406) · [H5Spublic.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-787) · [LMX adapter: document.lm2:43895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43895)
+  Source: [H5Shyper.c:12406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12406) · [H5Spublic.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-787) · [LMX adapter: document.lm2:42693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b39c64de88cc0829).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L43822)
+- [`document\hdf5\H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620)
 
   1.4.0 Fortran subroutine was introduced.
 
-  **Call shape [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L43822):**
+  **Call shape [`H5Sis_simple`](../../docs/core_catalog/bindings/document.lm2#L42620):**
 
   ```lm2
   document\hdf5\hdf5\H5Sis_simple(input_space_id)
@@ -1079,19 +1079,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1164)
 
-  Source: [H5S.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1149) · [H5Spublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-809) · [LMX adapter: document.lm2:43816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43816)
+  Source: [H5S.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1149) · [H5Spublic.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-809) · [LMX adapter: document.lm2:42614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42614)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_383814e7929d7e5c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L47416)
+- [`document\hdf5\H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178)
 
   H5Smodify_select() refines an existing hyperslab selection space1_id with an operation `op`, using a second hyperslab space2_id. The first selection is modified to contain the result of `space1_id` operated on by `space2_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L47416):**
+  **Call shape [`H5Smodify_select`](../../docs/core_catalog/bindings/document.lm2#L46178):**
 
   ```lm2
   document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
@@ -1132,19 +1132,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:10917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10917)
 
-  Source: [H5Shyper.c:10894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10894) · [H5Spublic.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-829) · [LMX adapter: document.lm2:47403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47403)
+  Source: [H5Shyper.c:10894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10894) · [H5Spublic.h:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-829) · [LMX adapter: document.lm2:46165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9331efddb8c28abc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L54520)
+- [`document\hdf5\H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282)
 
   H5Soffset_simple() sets the offset of a simple dataspace space_id. The offset array must be the same number of elements as the number of dimensions for the dataspace. If the offset array is set to NULL, the offset for the dataspace is reset to 0 in all dimensions.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L54520):**
+  **Call shape [`H5Soffset_simple`](../../docs/core_catalog/bindings/document.lm2#L53282):**
 
   ```lm2
   document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
@@ -1186,19 +1186,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-125)
 
-  Source: [H5Sselect.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-108) · [H5Spublic.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-852) · [LMX adapter: document.lm2:54509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54509)
+  Source: [H5Sselect.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-108) · [H5Spublic.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-852) · [LMX adapter: document.lm2:53271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53271)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5726f29806f151c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L43734)
+- [`document\hdf5\H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532)
 
   H5Ssel_iter_close() closes a dataspace selection iterator specified by `sel_iter_id`, releasing its state.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L43734):**
+  **Call shape [`H5Ssel_iter_close`](../../docs/core_catalog/bindings/document.lm2#L42532):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
@@ -1232,19 +1232,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3152)
 
-  Source: [H5Sselect.c:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3133) · [H5Spublic.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-881) · [LMX adapter: document.lm2:43727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43727)
+  Source: [H5Sselect.c:3133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3133) · [H5Spublic.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-881) · [LMX adapter: document.lm2:42525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3cc6e824f4c48df).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L56548)
+- [`document\hdf5\H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310)
 
   `H5S_SEL_ITER_GET_SEQ_LIST_SORTED` `H5S_SEL_ITER_SHARE_WITH_DATASPACE` H5Ssel_iter_create() creates a selection iterator and initializes it to start at the first element selected in the dataspace.
 
   **Result:** \hid_t{valid dataspace selection iterator}
 
-  **Call shape [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L56548):**
+  **Call shape [`H5Ssel_iter_create`](../../docs/core_catalog/bindings/document.lm2#L55310):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
@@ -1279,19 +1279,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2834)
 
-  Source: [H5Sselect.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2814) · [H5Spublic.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-897) · [LMX adapter: document.lm2:56536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56536)
+  Source: [H5Sselect.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2814) · [H5Spublic.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-897) · [LMX adapter: document.lm2:55298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7a701e47c73a9d0c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L56492)
+- [`document\hdf5\H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254)
 
   H5Ssel_iter_get_seq_list() retrieves a list of offset / length pairs (a list of "sequences") matching the selected elements for an iterator `sel_iter_id`, according to the iteration order for the iterator. The lengths returned are in bytes, not elements.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L56492):**
+  **Call shape [`H5Ssel_iter_get_seq_list`](../../docs/core_catalog/bindings/document.lm2#L55254):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
@@ -1328,19 +1328,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2916)
 
-  Source: [H5Spublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-915) · [LMX adapter: document.lm2:56473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56473) · [H5Spublic.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-961) · [LMX adapter: document.lm2:56473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56473)
+  Source: [H5Spublic.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-915) · [LMX adapter: document.lm2:55235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55235) · [H5Spublic.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-961) · [LMX adapter: document.lm2:55235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55235)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f185b22ff9e9a082).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L43723)
+- [`document\hdf5\H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521)
 
   H5Ssel_iter_reset() resets a dataspace selection iterator back to an initial state so that the iterator may be used for iteration once again.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L43723):**
+  **Call shape [`H5Ssel_iter_reset`](../../docs/core_catalog/bindings/document.lm2#L42521):**
 
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
@@ -1377,19 +1377,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3047)
 
-  Source: [H5Sselect.c:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3025) · [H5Spublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-963) · [LMX adapter: document.lm2:43714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43714)
+  Source: [H5Sselect.c:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3025) · [H5Spublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-963) · [LMX adapter: document.lm2:42512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42512)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_89753ec61e4e2262).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L54533)
+- [`document\hdf5\H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295)
 
   H5Sselect_adjust() shifts a dataspace selection by a specified logical offset within the dataspace extent.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L54533):**
+  **Call shape [`H5Sselect_adjust`](../../docs/core_catalog/bindings/document.lm2#L53295):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
@@ -1425,17 +1425,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1000)
 
-  Source: [H5Sselect.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-981) · [H5Spublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-983) · [LMX adapter: document.lm2:54524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54524)
+  Source: [H5Sselect.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-981) · [H5Spublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-983) · [LMX adapter: document.lm2:53286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53286)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8a6ed12b759487fc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L43857)
+- [`document\hdf5\H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655)
 
   dspace_id.
 
-  **Call shape [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L43857):**
+  **Call shape [`H5Sselect_all`](../../docs/core_catalog/bindings/document.lm2#L42655):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_all(input_spaceid)
@@ -1472,17 +1472,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sall.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=en#line-1159)
 
-  Source: [H5Sall.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=en#line-1141) · [H5Spublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1001) · [LMX adapter: document.lm2:43851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43851)
+  Source: [H5Sall.c:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=en#line-1141) · [H5Spublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1001) · [LMX adapter: document.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_470224b972a5ca75).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L42926)
+- [`document\hdf5\H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724)
 
   -------------------------------------------------------------------------- NAME H5Sselect_copy PURPOSE Copy a selection from one dataspace to another USAGE herr_t H5Sselect_copy(dst, src) hid_t dst; OUT: ID of the destination dataspace hid_t src; IN: ID of the source dataspace
 
-  **Call shape [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L42926):**
+  **Call shape [`H5Sselect_copy`](../../docs/core_catalog/bindings/document.lm2#L41724):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
@@ -1507,19 +1507,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-171)
 
-  Source: [H5Sselect.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-149) · [H5Spublic.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1021) · [LMX adapter: document.lm2:42908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42908)
+  Source: [H5Sselect.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-149) · [H5Spublic.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1021) · [LMX adapter: document.lm2:41706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cae7f2761d4761a9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L47437)
+- [`document\hdf5\H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199)
 
   H5Sselect_elements() selects array elements to be included in the selection for the `space_id` dataspace. This is referred to as a point selection.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L47437):**
+  **Call shape [`H5Sselect_elements`](../../docs/core_catalog/bindings/document.lm2#L46199):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
@@ -1646,19 +1646,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Spoint.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-2458)
 
-  Source: [H5Spoint.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-2427) · [H5Spublic.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1039) · [LMX adapter: document.lm2:47421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47421)
+  Source: [H5Spoint.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-2427) · [H5Spublic.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1039) · [LMX adapter: document.lm2:46183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46183)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe7457cb56a543ce).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L47381)
+- [`document\hdf5\H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143)
 
   H5Sselect_hyperslab() selects a hyperslab region to add to the current selected region for the dataspace specified by space_id.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L47381):**
+  **Call shape [`H5Sselect_hyperslab`](../../docs/core_catalog/bindings/document.lm2#L46143):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
@@ -1786,19 +1786,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Shyper.c:10344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10344)
 
-  Source: [H5Shyper.c:10317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10317) · [H5Spublic.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1138) · [LMX adapter: document.lm2:47366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47366)
+  Source: [H5Shyper.c:10317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10317) · [H5Spublic.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1138) · [LMX adapter: document.lm2:46128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_35fdb579fa434aac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L54442)
+- [`document\hdf5\H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204)
 
   H5Sselect_intersect_block() checks to see if the current selection `space_id` in the dataspace intersects with the block specified by `start` and `end.`
 
   **Result:** \htri_t
 
-  **Call shape [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L54442):**
+  **Call shape [`H5Sselect_intersect_block`](../../docs/core_catalog/bindings/document.lm2#L53204):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
@@ -1839,17 +1839,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2006)
 
-  Source: [H5Sselect.c:1983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1983) · [H5Spublic.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1247) · [LMX adapter: document.lm2:54431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54431)
+  Source: [H5Sselect.c:1983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1983) · [H5Spublic.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1247) · [LMX adapter: document.lm2:53193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53193)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c2d7946fb4256db).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L43863)
+- [`document\hdf5\H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661)
 
   space_id to include no elements.
 
-  **Call shape [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L43863):**
+  **Call shape [`H5Sselect_none`](../../docs/core_catalog/bindings/document.lm2#L42661):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_none(input_spaceid)
@@ -1882,17 +1882,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Snone.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=en#line-1060)
 
-  Source: [H5Snone.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=en#line-1042) · [H5Spublic.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1269) · [LMX adapter: document.lm2:43851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43851)
+  Source: [H5Snone.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=en#line-1042) · [H5Spublic.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1269) · [LMX adapter: document.lm2:42649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4b996cfc3a7b767f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L43935)
+- [`document\hdf5\H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733)
 
   src_intersect_space_id and `src_space_id` projected from src_space to `dst_space` on success, negative on failure.
 
-  **Call shape [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L43935):**
+  **Call shape [`H5Sselect_project_intersection`](../../docs/core_catalog/bindings/document.lm2#L42733):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
@@ -1945,17 +1945,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2683)
 
-  Source: [H5Sselect.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2650) · [H5Spublic.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1285) · [LMX adapter: document.lm2:43924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43924)
+  Source: [H5Sselect.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2650) · [H5Spublic.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1285) · [LMX adapter: document.lm2:42722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42722)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_80450fca1855570c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L43757)
+- [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555)
 
   -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape.
 
-  **Call shape [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L43757):**
+  **Call shape [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42555):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
@@ -1970,17 +1970,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1904)
 
-  Source: [H5Sselect.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1883) · [H5Spublic.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1309) · [LMX adapter: document.lm2:43738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43738)
+  Source: [H5Sselect.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1883) · [H5Spublic.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1309) · [LMX adapter: document.lm2:42536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0ea4eb14e5a5063f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L43907)
+- [`document\hdf5\H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705)
 
   space_id is within the extent of the dataspace if the current offset for the dataspace is used.
 
-  **Call shape [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L43907):**
+  **Call shape [`H5Sselect_valid`](../../docs/core_catalog/bindings/document.lm2#L42705):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
@@ -2018,17 +2018,17 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5Sselect.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-443)
 
-  Source: [H5Sselect.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-422) · [H5Spublic.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1329) · [LMX adapter: document.lm2:43895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43895)
+  Source: [H5Sselect.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-422) · [H5Spublic.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1329) · [LMX adapter: document.lm2:42693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_30314a405f30a16a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L43800)
+- [`document\hdf5\H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598)
 
   1.10.7, 1.12.1 The function behavior changed. The previous behavior was to set the class to #H5S_NO_CLASS. 1.4.0 Fortran subroutine was introduced.
 
-  **Call shape [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L43800):**
+  **Call shape [`H5Sset_extent_none`](../../docs/core_catalog/bindings/document.lm2#L42598):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
@@ -2058,19 +2058,19 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1731)
 
-  Source: [H5S.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1716) · [H5Spublic.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1347) · [LMX adapter: document.lm2:43785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43785)
+  Source: [H5S.c:1716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1716) · [H5Spublic.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1347) · [LMX adapter: document.lm2:42583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42583)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_432941369edf0c84).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52763)
+- [`document\hdf5\H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525)
 
   H5Sset_extent_simple() sets or resets the size of an existing dataspace.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L52763):**
+  **Call shape [`H5Sset_extent_simple`](../../docs/core_catalog/bindings/document.lm2#L51525):**
 
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
@@ -2095,13 +2095,13 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5S.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1208)
 
-  Source: [H5Spublic.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1366) · [LMX adapter: document.lm2:52751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52751) · [H5Spublic.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1392) · [LMX adapter: document.lm2:52751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52751)
+  Source: [H5Spublic.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1366) · [LMX adapter: document.lm2:51513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51513) · [H5Spublic.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spublic.h&lang=en#line-1392) · [LMX adapter: document.lm2:51513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ec6983e79dbfb335).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L44362)
+- [`document\hdf5\H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124)
 
   H5set_free_list_limits() sets size limits on all types of free lists. The HDF5 library uses free lists internally to manage memory. The types of free lists used are as follows: Regular free lists manage memory for single internal data structures. Array free lists manage memory for arrays of internal data structures. Block free lists manage memory for arbitrarily-sized blocks of bytes. Factory free lists manage memory for fixed-size blocks of bytes.
 
@@ -2113,7 +2113,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L44362):**
+  **Call shape [`H5set_free_list_limits`](../../docs/core_catalog/bindings/document.lm2#L43124):**
 
   ```lm2
   document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
@@ -2168,7 +2168,7 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   **C implementation:** [H5.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-603)
 
-  Source: [H5.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-575) · [H5public.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-627) · [LMX adapter: document.lm2:44342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44342)
+  Source: [H5.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-575) · [H5public.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-627) · [LMX adapter: document.lm2:43104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43104)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2890725324989596).
 
@@ -2181,7 +2181,7 @@ Create a two-dimensional HDF5 dataspace with extents 2 × 3 and pass its identif
 
 ```lm2
 DataPoints:
-    document\hdf5\hdf5\hid_t: space
+    space :document\hdf5\hdf5\hid_t
     return: document\hdf5\hdf5\hssize_t
     run:
         return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)
@@ -2189,7 +2189,7 @@ DataPoints:
 
 There are 6 positions. Their number depends on the shape regardless of the type of data stored.
 
-[`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L67)
+[`H5Sget_simple_extent_npoints`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca1d117fae20616d) · [Reference inputs](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L47) · [Call check](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2#L60)
 
 **Practical examples**
 
@@ -2210,7 +2210,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 | `op_data`, `func`, `ctx` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `idx_type`, `order`, `n`, `buf`, `idx`, `ainfo`, `size` | Index kind, iteration order and position n select an object. An info structure or capacity-bounded buffer receives metadata/name; fields selects requested information. |
 
-- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L42659)
+- [`document\hdf5\H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457)
 
   attr_id and releases the identifier.
 
@@ -2218,7 +2218,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L42659):**
+  **Call shape [`H5Aclose`](../../docs/core_catalog/bindings/document.lm2#L41457):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose(input_attr_id)
@@ -2245,13 +2245,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2242)
 
-  Source: [H5A.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2230) · [H5Apublic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-76) · [LMX adapter: document.lm2:42652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42652)
+  Source: [H5A.c:2230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2230) · [H5Apublic.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-76) · [LMX adapter: document.lm2:41450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a0fd26888871d49e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L45721)
+- [`document\hdf5\H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483)
 
   ------------------------------------------------------------------------- Function: H5Aclose_async
 
@@ -2259,7 +2259,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L45721):**
+  **Call shape [`H5Aclose_async`](../../docs/core_catalog/bindings/document.lm2#L44483):**
 
   ```lm2
   document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
@@ -2274,13 +2274,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2272)
 
-  Source: [H5A.c:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2262) · [H5Apublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-97) · [LMX adapter: document.lm2:45705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45705)
+  Source: [H5A.c:2262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2262) · [H5Apublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-97) · [LMX adapter: document.lm2:44467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_71a0162bffe3ebb8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L50408)
+- [`document\hdf5\H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170)
 
   H5Acreate1() creates an attribute, `name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -2290,7 +2290,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \plist_unused{acpl}
 
-  **Call shape [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L50408):**
+  **Call shape [`H5Acreate1`](../../docs/core_catalog/bindings/document.lm2#L49170):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
@@ -2343,13 +2343,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5Adeprec.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-103)
 
-  Source: [H5Adeprec.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-75) · [H5Apublic.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1115) · [LMX adapter: document.lm2:50395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50395)
+  Source: [H5Adeprec.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-75) · [H5Apublic.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1115) · [LMX adapter: document.lm2:49157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe298019fa21641b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L50453)
+- [`document\hdf5\H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215)
 
   H5Acreate2() creates an attribute, `attr_name`, which is attached to the object specified by the identifier `loc_id.`
 
@@ -2361,7 +2361,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L50453):**
+  **Call shape [`H5Acreate2`](../../docs/core_catalog/bindings/document.lm2#L49215):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
@@ -2421,13 +2421,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-224)
 
-  Source: [H5A.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-190) · [H5Apublic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-108) · [LMX adapter: document.lm2:50437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50437)
+  Source: [H5A.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-190) · [H5Apublic.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-108) · [LMX adapter: document.lm2:49199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5f674b5a598ecd95).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L45283)
+- [`document\hdf5\H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045)
 
   -------------------------------------------------------------------------- Function: H5Acreate_sync
 
@@ -2436,7 +2436,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L45283):**
+  **Call shape [`H5Acreate_async`](../../docs/core_catalog/bindings/document.lm2#L44045):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
@@ -2451,19 +2451,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-250)
 
-  Source: [H5A.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-239) · [H5Apublic.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-149) · [LMX adapter: document.lm2:45257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45257)
+  Source: [H5A.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-239) · [H5Apublic.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-149) · [LMX adapter: document.lm2:44019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_02345c5862070583).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49652)
+- [`document\hdf5\H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414)
 
   H5Acreate_by_name() creates an attribute, `attr_name`, which is attached to the object specified by `loc_id` and `obj_name.`
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49652):**
+  **Call shape [`H5Acreate_by_name`](../../docs/core_catalog/bindings/document.lm2#L48414):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
@@ -2523,13 +2523,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-372)
 
-  Source: [H5A.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-341) · [H5Apublic.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-163) · [LMX adapter: document.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49635)
+  Source: [H5A.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-341) · [H5Apublic.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-163) · [LMX adapter: document.lm2:48397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0514ae6409386204).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45035)
+- [`document\hdf5\H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797)
 
   -------------------------------------------------------------------------- Function: H5Acreate_by_name_async
 
@@ -2538,7 +2538,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45035):**
+  **Call shape [`H5Acreate_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43797):**
 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
@@ -2553,19 +2553,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-399)
 
-  Source: [H5A.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-388) · [H5Apublic.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-203) · [LMX adapter: document.lm2:45007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45007)
+  Source: [H5A.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-388) · [H5Apublic.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-203) · [LMX adapter: document.lm2:43769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_efc2a4fcaf713b69).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L48156)
+- [`document\hdf5\H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918)
 
   H5Adelete() removes the attribute specified by its name, attr_name, from a file, dataset, group, or named datatype.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L48156):**
+  **Call shape [`H5Adelete`](../../docs/core_catalog/bindings/document.lm2#L46918):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
@@ -2603,19 +2603,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2047)
 
-  Source: [H5A.c:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2032) · [H5Apublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-219) · [LMX adapter: document.lm2:48146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48146)
+  Source: [H5A.c:2032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2032) · [H5Apublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-219) · [LMX adapter: document.lm2:46908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46908)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b4f05fd1e24a02c6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48722)
+- [`document\hdf5\H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484)
 
   H5Adelete_by_idx() removes an attribute specified by its location in an index, from an object.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48722):**
+  **Call shape [`H5Adelete_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47484):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
@@ -2673,19 +2673,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2179)
 
-  Source: [H5A.c:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2154) · [H5Apublic.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-245) · [LMX adapter: document.lm2:48705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48705)
+  Source: [H5A.c:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2154) · [H5Apublic.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-245) · [LMX adapter: document.lm2:47467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47467)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_84035a3dda762a92).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L49592)
+- [`document\hdf5\H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354)
 
   H5Adelete_by_name() removes the attribute `attr_name` from an object specified by location and name, `loc_id` and obj_name, respectively.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L49592):**
+  **Call shape [`H5Adelete_by_name`](../../docs/core_catalog/bindings/document.lm2#L48354):**
 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
@@ -2721,13 +2721,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2108)
 
-  Source: [H5A.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2091) · [H5Apublic.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-285) · [LMX adapter: document.lm2:49579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49579)
+  Source: [H5A.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2091) · [H5Apublic.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-285) · [LMX adapter: document.lm2:48341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1646fdc13000b899).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L48287)
+- [`document\hdf5\H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049)
 
   H5Aexists() determines whether the attribute `attr_name` exists on the object specified by `obj_id.`
 
@@ -2738,7 +2738,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L48287):**
+  **Call shape [`H5Aexists`](../../docs/core_catalog/bindings/document.lm2#L47049):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
@@ -2759,17 +2759,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2415)
 
-  Source: [H5A.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2403) · [H5Apublic.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-311) · [LMX adapter: document.lm2:48276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48276)
+  Source: [H5A.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2403) · [H5Apublic.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-311) · [LMX adapter: document.lm2:47038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0e84712e82e06700).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L45675)
+- [`document\hdf5\H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437)
 
   -------------------------------------------------------------------------- NAME H5Aexists_async PURPOSE Asynchronous version of H5Aexists RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L45675):**
+  **Call shape [`H5Aexists_async`](../../docs/core_catalog/bindings/document.lm2#L44437):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
@@ -2777,13 +2777,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2443)
 
-  Source: [H5A.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2434) · [H5Apublic.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-330) · [LMX adapter: document.lm2:45656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45656)
+  Source: [H5A.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2434) · [H5Apublic.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-330) · [LMX adapter: document.lm2:44418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fcf0d63c7ff3dd8d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L49611)
+- [`document\hdf5\H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373)
 
   H5Aexists_by_name() determines whether the attribute attr_name exists on an object. That object is specified by its location and name, `loc_id` and `obj_name`, respectively.
 
@@ -2794,7 +2794,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L49611):**
+  **Call shape [`H5Aexists_by_name`](../../docs/core_catalog/bindings/document.lm2#L48373):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
@@ -2823,17 +2823,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2528)
 
-  Source: [H5A.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2517) · [H5Apublic.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-342) · [LMX adapter: document.lm2:49596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49596)
+  Source: [H5A.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2517) · [H5Apublic.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-342) · [LMX adapter: document.lm2:48358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4c7f9d006f5c4bdc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45090)
+- [`document\hdf5\H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852)
 
   -------------------------------------------------------------------------- NAME H5Aexists_by_name_async PURPOSE Asynchronous version of H5Aexists_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45090):**
+  **Call shape [`H5Aexists_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43852):**
 
   ```lm2
   document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
@@ -2841,17 +2841,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2556)
 
-  Source: [H5A.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2547) · [H5Apublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-373) · [LMX adapter: document.lm2:45069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45069)
+  Source: [H5A.c:2547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2547) · [H5Apublic.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-373) · [LMX adapter: document.lm2:43831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a758938329d7163b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42632)
+- [`document\hdf5\H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430)
 
   -------------------------------------------------------------------------- NAME H5Aget_create_plist PURPOSE Gets a copy of the creation property list for an attribute USAGE hssize_t H5Aget_create_plist (attr_id, buf_size, buf) hid_t attr_id; IN: Attribute to get the name of RETURNS This function returns the ID of a copy of the attribute's creation property list, or H5I_INVALID_HID on failure.
 
-  **Call shape [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42632):**
+  **Call shape [`H5Aget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L41430):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
@@ -2872,19 +2872,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1190)
 
-  Source: [H5A.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1170) · [H5Apublic.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-387) · [LMX adapter: document.lm2:42624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42624)
+  Source: [H5A.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1170) · [H5Apublic.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-387) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6bad3d29eebdb24e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L53193)
+- [`document\hdf5\H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955)
 
   H5Aget_info() retrieves attribute information, locating the attribute with an attribute identifier, `attr_id.` The attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L53193):**
+  **Call shape [`H5Aget_info`](../../docs/core_catalog/bindings/document.lm2#L51955):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
@@ -2899,19 +2899,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1423)
 
-  Source: [H5Apublic.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-408) · [LMX adapter: document.lm2:53183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53183) · [H5Apublic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-425) · [LMX adapter: document.lm2:53183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53183)
+  Source: [H5Apublic.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-408) · [LMX adapter: document.lm2:51945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51945) · [H5Apublic.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-425) · [LMX adapter: document.lm2:51945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51945)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fe0997a5589d0065).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48773)
+- [`document\hdf5\H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535)
 
   H5Aget_info_by_idx() retrieves information for an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, and the attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48773):**
+  **Call shape [`H5Aget_info_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47535):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
@@ -2934,19 +2934,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1522)
 
-  Source: [H5Apublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-427) · [LMX adapter: document.lm2:48751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48751) · [H5Apublic.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-460) · [LMX adapter: document.lm2:48751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48751)
+  Source: [H5Apublic.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-427) · [LMX adapter: document.lm2:47513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47513) · [H5Apublic.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-460) · [LMX adapter: document.lm2:47513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4d4120c7e31283ee).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49718)
+- [`document\hdf5\H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480)
 
   H5Aget_info_by_name() retrieves information for an attribute, attr_name, that is attached to an object specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute information is returned in the `ainfo` struct.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L49718):**
+  **Call shape [`H5Aget_info_by_name`](../../docs/core_catalog/bindings/document.lm2#L48480):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
@@ -2965,13 +2965,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1463)
 
-  Source: [H5Apublic.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-463) · [LMX adapter: document.lm2:49701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49701) · [H5Apublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-489) · [LMX adapter: document.lm2:49701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49701)
+  Source: [H5Apublic.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-463) · [LMX adapter: document.lm2:48463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48463) · [H5Apublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-489) · [LMX adapter: document.lm2:48463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48463)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6dac06d814b2b705).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L56308)
+- [`document\hdf5\H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070)
 
   H5Aget_name() retrieves the name of an attribute specified by the identifier, `attr_id.`
 
@@ -2979,7 +2979,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   than `buf_size`, if successful. Otherwise, returns a negative
   value.
 
-  **Call shape [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L56308):**
+  **Call shape [`H5Aget_name`](../../docs/core_catalog/bindings/document.lm2#L55070):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
@@ -2996,20 +2996,20 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1243)
 
-  Source: [H5Apublic.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-492) · [LMX adapter: document.lm2:56296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56296) · [H5Apublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-513) · [LMX adapter: document.lm2:56296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56296)
+  Source: [H5Apublic.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-492) · [LMX adapter: document.lm2:55058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55058) · [H5Apublic.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-513) · [LMX adapter: document.lm2:55058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55058)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_20576538e4077374).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L49038)
+- [`document\hdf5\H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800)
 
   H5Aget_name_by_idx() retrieves the name of an attribute that is attached to an object, which is specified by its location and name, `loc_id` and `obj_name`, respectively. The attribute is located by its index position, the size of the name is specified in `size`, and the attribute name is returned in `name.`
 
   **Result:** Returns attribute name size, in bytes, if successful;
   otherwise, returns a negative value.
 
-  **Call shape [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L49038):**
+  **Call shape [`H5Aget_name_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47800):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
@@ -3034,17 +3034,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1308)
 
-  Source: [H5Apublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-515) · [LMX adapter: document.lm2:49015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49015) · [H5Apublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-552) · [LMX adapter: document.lm2:49015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49015)
+  Source: [H5Apublic.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-515) · [LMX adapter: document.lm2:47777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47777) · [H5Apublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-552) · [LMX adapter: document.lm2:47777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d6885fa998466fa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L43321)
+- [`document\hdf5\H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119)
 
   -------------------------------------------------------------------------- NAME H5Aget_num_attrs PURPOSE Determines the number of attributes attached to an object NOTE Deprecated in favor of H5Oget_info[_by_idx] USAGE int H5Aget_num_attrs (loc_id) hid_t loc_id; IN: Object (dataset or group) to be queried RETURNS Number of attributes on success, negative on failure DESCRIPTION This function returns the number of attributes attached to a dataset or group, 'location_id'. NOTE Deprecated in favor of H5Oget_info --------------------------------------------------------------------------
 
-  **Call shape [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L43321):**
+  **Call shape [`H5Aget_num_attrs`](../../docs/core_catalog/bindings/document.lm2#L42119):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
@@ -3052,17 +3052,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5Adeprec.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-312)
 
-  Source: [H5Adeprec.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-293) · [H5Apublic.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1150) · [LMX adapter: document.lm2:43312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43312)
+  Source: [H5Adeprec.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-293) · [H5Apublic.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1150) · [LMX adapter: document.lm2:42110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_975f49262a29152c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L42640)
+- [`document\hdf5\H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438)
 
   -------------------------------------------------------------------------- NAME H5Aget_space PURPOSE Gets a copy of the dataspace for an attribute USAGE hid_t H5Aget_space (attr_id) hid_t attr_id; IN: Attribute to get dataspace of RETURNS A dataspace ID on success, H5I_INVALID_HID on failure
 
-  **Call shape [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L42640):**
+  **Call shape [`H5Aget_space`](../../docs/core_catalog/bindings/document.lm2#L41438):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_space(input_attr_id)
@@ -3081,13 +3081,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1099)
 
-  Source: [H5A.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1082) · [H5Apublic.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-556) · [LMX adapter: document.lm2:42624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42624)
+  Source: [H5A.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1082) · [H5Apublic.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-556) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8bbcf81a661432e0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L42671)
+- [`document\hdf5\H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469)
 
   ------------------------------------------------------------------------- Function: H5Aget_storage_size
 
@@ -3099,7 +3099,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L42671):**
+  **Call shape [`H5Aget_storage_size`](../../docs/core_catalog/bindings/document.lm2#L41469):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
@@ -3112,7 +3112,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   ```lm2
   ReadH5AgetStorageSize:
-      document\hdf5\hdf5\hid_t: attr_id
+      attr_id :document\hdf5\hdf5\hid_t
       return: document\hdf5\hdf5\hsize_t
       run:
           return: document\hdf5\hdf5\H5Aget_storage_size(attr_id)
@@ -3130,17 +3130,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1384)
 
-  Source: [H5A.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1369) · [H5Apublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-575) · [LMX adapter: document.lm2:42663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42663)
+  Source: [H5A.c:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1369) · [H5Apublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-575) · [LMX adapter: document.lm2:41461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5356d9e14626f9b1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L42648)
+- [`document\hdf5\H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446)
 
   -------------------------------------------------------------------------- NAME H5Aget_type PURPOSE Gets a copy of the datatype for an attribute USAGE hid_t H5Aget_type (attr_id) hid_t attr_id; IN: Attribute to get datatype of RETURNS A datatype ID on success, H5I_INVALID_HID on failure
 
-  **Call shape [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L42648):**
+  **Call shape [`H5Aget_type`](../../docs/core_catalog/bindings/document.lm2#L41446):**
 
   ```lm2
   document\hdf5\hdf5\H5Aget_type(input_attr_id)
@@ -3159,13 +3159,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1143)
 
-  Source: [H5A.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1126) · [H5Apublic.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-593) · [LMX adapter: document.lm2:42624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42624)
+  Source: [H5A.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1126) · [H5Apublic.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-593) · [LMX adapter: document.lm2:41422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41422)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b7cbf7e27b1750ae).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55881)
+- [`document\hdf5\H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643)
 
   H5Aiterate1() iterates over the attributes of the object specified by its identifier, `loc_id.` The object can be a group, dataset, or named datatype. For each attribute of the object, the `op_data` and some additional information specified below are passed to the operator function `op.` The iteration begins with the attribute specified by its index, `idx`; the index for the next attribute to be processed by the operator, op, is returned in `idx.` If `idx` is the null pointer, then all attributes are processed.
 
@@ -3173,7 +3173,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aiterate2()}
 
-  **Call shape [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L55881):**
+  **Call shape [`H5Aiterate1`](../../docs/core_catalog/bindings/document.lm2#L54643):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
@@ -3196,13 +3196,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5Adeprec.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-387)
 
-  Source: [H5Apublic.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1170) · [LMX adapter: document.lm2:55866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55866) · [H5Apublic.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1205) · [LMX adapter: document.lm2:55866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55866)
+  Source: [H5Apublic.h:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1170) · [LMX adapter: document.lm2:54628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54628) · [H5Apublic.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1205) · [LMX adapter: document.lm2:54628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54628)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d0781221bf87a8a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47942)
+- [`document\hdf5\H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704)
 
   H5Aiterate2() iterates over the attributes attached to a dataset, named datatype, or group, as specified by `loc_id.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -3212,7 +3212,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   zero if all attributes were processed, or a positive value
   indicating short-circuit success.
 
-  **Call shape [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L47942):**
+  **Call shape [`H5Aiterate2`](../../docs/core_catalog/bindings/document.lm2#L46704):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
@@ -3254,13 +3254,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1884)
 
-  Source: [H5Apublic.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-615) · [LMX adapter: document.lm2:47921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47921) · [H5Apublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-671) · [LMX adapter: document.lm2:47921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47921)
+  Source: [H5Apublic.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-615) · [LMX adapter: document.lm2:46683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46683) · [H5Apublic.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-671) · [LMX adapter: document.lm2:46683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1ac777da486ea72a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49103)
+- [`document\hdf5\H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865)
 
   H5Aiterate_by_name() iterates over the attributes attached to the dataset or group specified with `loc_id` and `obj_name.` For each attribute, user-provided data, `op_data`, with additional information, as defined below, is passed to a user-defined function, `op`, which operates on that attribute.
 
@@ -3270,7 +3270,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   value, zero if all attributes were processed, or a positive value
   indicating short-circuit success.
 
-  **Call shape [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49103):**
+  **Call shape [`H5Aiterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L47865):**
 
   ```lm2
   document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
@@ -3312,19 +3312,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1976)
 
-  Source: [H5Apublic.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-674) · [LMX adapter: document.lm2:49077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49077) · [H5Apublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-731) · [LMX adapter: document.lm2:49077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49077)
+  Source: [H5Apublic.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-674) · [LMX adapter: document.lm2:47839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47839) · [H5Apublic.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-731) · [LMX adapter: document.lm2:47839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6d524909ba995f2a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L50222)
+- [`document\hdf5\H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984)
 
   H5Aopen() opens an existing attribute, `attr_name`, that is attached to the object specified by an object identifier, `obj_id.`
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L50222):**
+  **Call shape [`H5Aopen`](../../docs/core_catalog/bindings/document.lm2#L48984):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
@@ -3373,17 +3373,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-540)
 
-  Source: [H5A.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-520) · [H5Apublic.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-735) · [LMX adapter: document.lm2:50210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50210)
+  Source: [H5A.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-520) · [H5Apublic.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-735) · [LMX adapter: document.lm2:48972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f1808fe2c82132a8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L45544)
+- [`document\hdf5\H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306)
 
   -------------------------------------------------------------------------- NAME H5Aopen_async PURPOSE Asynchronous version of H5Aopen
 
-  **Call shape [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L45544):**
+  **Call shape [`H5Aopen_async`](../../docs/core_catalog/bindings/document.lm2#L44306):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
@@ -3401,19 +3401,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-565)
 
-  Source: [H5A.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-554) · [H5Apublic.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-768) · [LMX adapter: document.lm2:45522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45522)
+  Source: [H5A.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-554) · [H5Apublic.h:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-768) · [LMX adapter: document.lm2:44284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44284)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_caecdb2af59f269f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48746)
+- [`document\hdf5\H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508)
 
   H5Aopen_by_idx() opens an existing attribute that is attached to an object specified by location and name, `loc_id` and obj_name, respectively.
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L48746):**
+  **Call shape [`H5Aopen_by_idx`](../../docs/core_catalog/bindings/document.lm2#L47508):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
@@ -3470,17 +3470,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-807)
 
-  Source: [H5A.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-782) · [H5Apublic.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-779) · [LMX adapter: document.lm2:48727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48727)
+  Source: [H5A.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-782) · [H5Apublic.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-779) · [LMX adapter: document.lm2:47489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47489)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_42e6dc3d3606a4c5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L45002)
+- [`document\hdf5\H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_idx_async PURPOSE Asynchronous version of H5Aopen_by_idx
 
-  **Call shape [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L45002):**
+  **Call shape [`H5Aopen_by_idx_async`](../../docs/core_catalog/bindings/document.lm2#L43764):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
@@ -3498,19 +3498,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-834)
 
-  Source: [H5A.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-823) · [H5Apublic.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-822) · [LMX adapter: document.lm2:44974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44974)
+  Source: [H5A.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-823) · [H5Apublic.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-822) · [LMX adapter: document.lm2:43736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43736)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_59bbf1539650f46c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L49630)
+- [`document\hdf5\H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392)
 
   H5Aopen_by_name() opens an existing attribute, `attr_name`, that is attached to an object specified by location and name, loc_id and `obj_name`, respectively.
 
   **Result:** \hid_ti{attribute}
 
-  **Call shape [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L49630):**
+  **Call shape [`H5Aopen_by_name`](../../docs/core_catalog/bindings/document.lm2#L48392):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
@@ -3564,17 +3564,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-669)
 
-  Source: [H5A.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-647) · [H5Apublic.h:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-836) · [LMX adapter: document.lm2:49616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49616)
+  Source: [H5A.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-647) · [H5Apublic.h:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-836) · [LMX adapter: document.lm2:48378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48378)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c8ba96003418b7bd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45064)
+- [`document\hdf5\H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826)
 
   -------------------------------------------------------------------------- NAME H5Aopen_by_name_async PURPOSE Asynchronous version of H5Aopen_by_name
 
-  **Call shape [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45064):**
+  **Call shape [`H5Aopen_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43826):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
@@ -3592,13 +3592,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-695)
 
-  Source: [H5A.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-684) · [H5Apublic.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-877) · [LMX adapter: document.lm2:45040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45040)
+  Source: [H5A.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-684) · [H5Apublic.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-877) · [LMX adapter: document.lm2:43802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d4f5e924bb13d793).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L56679)
+- [`document\hdf5\H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441)
 
   H5Aopen_idx() opens an attribute that is attached to the object specified with `loc_id.` The location object may be either a group, dataset, or named datatype, all of which may have any sort of attribute. The attribute specified by the index, idx, indicates the attribute to access. The value of `idx` is a 0-based, non-negative integer. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -3606,7 +3606,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aopen_by_idx()}
 
-  **Call shape [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L56679):**
+  **Call shape [`H5Aopen_idx`](../../docs/core_catalog/bindings/document.lm2#L55441):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
@@ -3644,13 +3644,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5Adeprec.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-246)
 
-  Source: [H5Adeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-223) · [H5Apublic.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1207) · [LMX adapter: document.lm2:56668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56668)
+  Source: [H5Adeprec.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-223) · [H5Apublic.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1207) · [LMX adapter: document.lm2:55430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55430)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c31f27082c7852cb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L48189)
+- [`document\hdf5\H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951)
 
   H5Aopen_name() opens an attribute specified by its name, name, which is attached to the object specified with loc_id. The location object may be either a group, dataset, or named datatype, which may have any sort of attribute. The attribute identifier returned from this function must be released with H5Aclose() or resource leaks will develop.
 
@@ -3658,7 +3658,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   \deprecation_note{H5Aopen_by_name()}
 
-  **Call shape [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L48189):**
+  **Call shape [`H5Aopen_name`](../../docs/core_catalog/bindings/document.lm2#L46951):**
 
   ```lm2
   document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
@@ -3696,19 +3696,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5Adeprec.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-179)
 
-  Source: [H5Adeprec.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-156) · [H5Apublic.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1233) · [LMX adapter: document.lm2:48177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48177)
+  Source: [H5Adeprec.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-156) · [H5Apublic.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1233) · [LMX adapter: document.lm2:46939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9624f2cc0d69aab3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L52099)
+- [`document\hdf5\H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861)
 
   H5Aread() reads an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is read into `buf` from the file.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L52099):**
+  **Call shape [`H5Aread`](../../docs/core_catalog/bindings/document.lm2#L50861):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
@@ -3735,15 +3735,15 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1029)
 
-  Source: [H5Apublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-891) · [LMX adapter: document.lm2:52088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52088) · [H5Apublic.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-920) · [LMX adapter: document.lm2:52088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52088)
+  Source: [H5Apublic.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-891) · [LMX adapter: document.lm2:50850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50850) · [H5Apublic.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-920) · [LMX adapter: document.lm2:50850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50850)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8ea3087ced3ad214).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L46093)
+- [`document\hdf5\H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855)
 
-  **Call shape [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L46093):**
+  **Call shape [`H5Aread_async`](../../docs/core_catalog/bindings/document.lm2#L44855):**
 
   ```lm2
   document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
@@ -3751,13 +3751,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1052)
 
-  Source: [H5Apublic.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-922) · [LMX adapter: document.lm2:46077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46077) · [H5Apublic.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-927) · [LMX adapter: document.lm2:46077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46077)
+  Source: [H5Apublic.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-922) · [LMX adapter: document.lm2:44839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44839) · [H5Apublic.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-927) · [LMX adapter: document.lm2:44839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44839)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4e36be3bb84e7785).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L49209)
+- [`document\hdf5\H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971)
 
   H5Arename() changes the name of the attribute located at loc_id.
 
@@ -3768,7 +3768,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L49209):**
+  **Call shape [`H5Arename`](../../docs/core_catalog/bindings/document.lm2#L47971):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
@@ -3791,17 +3791,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1673)
 
-  Source: [H5A.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1662) · [H5Apublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-933) · [LMX adapter: document.lm2:49197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49197)
+  Source: [H5A.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1662) · [H5Apublic.h:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-933) · [LMX adapter: document.lm2:47959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47959)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ae5b9ebcd438a09).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L45117)
+- [`document\hdf5\H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879)
 
   -------------------------------------------------------------------------- NAME H5Arename_async PURPOSE Asynchronous version of H5Arename RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L45117):**
+  **Call shape [`H5Arename_async`](../../docs/core_catalog/bindings/document.lm2#L43879):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
@@ -3809,13 +3809,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1696)
 
-  Source: [H5A.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1687) · [H5Apublic.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-955) · [LMX adapter: document.lm2:45095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45095)
+  Source: [H5A.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1687) · [H5Apublic.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-955) · [LMX adapter: document.lm2:43857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3429b86eabf419f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L49283)
+- [`document\hdf5\H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045)
 
   H5Arename_by_name() changes the name of attribute that is attached to the object specified by `loc_id` and `obj_name.` The attribute named `old_attr_name` is renamed new_attr_name.
 
@@ -3824,7 +3824,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L49283):**
+  **Call shape [`H5Arename_by_name`](../../docs/core_catalog/bindings/document.lm2#L48045):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
@@ -3848,17 +3848,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1785)
 
-  Source: [H5A.c:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1774) · [H5Apublic.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1019) · [LMX adapter: document.lm2:49267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49267)
+  Source: [H5A.c:1774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1774) · [H5Apublic.h:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1019) · [LMX adapter: document.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef1841a7c6db475d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45146)
+- [`document\hdf5\H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908)
 
   -------------------------------------------------------------------------- NAME H5Arename_by_name_async PURPOSE Asynchronous version of H5Arename_by_name RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L45146):**
+  **Call shape [`H5Arename_by_name_async`](../../docs/core_catalog/bindings/document.lm2#L43908):**
 
   ```lm2
   document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
@@ -3866,19 +3866,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1810)
 
-  Source: [H5A.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1801) · [H5Apublic.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-966) · [LMX adapter: document.lm2:45122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45122)
+  Source: [H5A.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1801) · [H5Apublic.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-966) · [LMX adapter: document.lm2:43884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_03ce5f72ffe869e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51807)
+- [`document\hdf5\H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569)
 
   H5Awrite() writes an attribute, specified with `attr_id.` The attribute's in-memory datatype is specified with `type_id.` The entire attribute is written from `buf` to the file.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L51807):**
+  **Call shape [`H5Awrite`](../../docs/core_catalog/bindings/document.lm2#L50569):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
@@ -3920,17 +3920,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-923)
 
-  Source: [H5A.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-906) · [H5Apublic.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-979) · [LMX adapter: document.lm2:51796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51796)
+  Source: [H5A.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-906) · [H5Apublic.h:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-979) · [LMX adapter: document.lm2:50558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50558)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_003f811fdec38509).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L46011)
+- [`document\hdf5\H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773)
 
   -------------------------------------------------------------------------- NAME H5Awrite_async PURPOSE Asynchronous version of H5Awrite RETURNS Non-negative on success/Negative on failure --------------------------------------------------------------------------
 
-  **Call shape [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L46011):**
+  **Call shape [`H5Awrite_async`](../../docs/core_catalog/bindings/document.lm2#L44773):**
 
   ```lm2
   document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
@@ -3938,13 +3938,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5A.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-946)
 
-  Source: [H5A.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-937) · [H5Apublic.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1008) · [LMX adapter: document.lm2:45989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45989)
+  Source: [H5A.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-937) · [H5Apublic.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Apublic.h&lang=en#line-1008) · [LMX adapter: document.lm2:44751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44751)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e3cbc6ba4bcaba1c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L59322)
+- [`document\hdf5\H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084)
 
   H5allocate_memory() allocates a memory buffer of size bytes that will later be freed internally by the HDF5 library.
 
@@ -3959,7 +3959,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L59322):**
+  **Call shape [`H5allocate_memory`](../../docs/core_catalog/bindings/document.lm2#L58084):**
 
   ```lm2
   document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
@@ -4036,13 +4036,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1163)
 
-  Source: [H5.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1134) · [H5public.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-842) · [LMX adapter: document.lm2:59310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59310)
+  Source: [H5.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1134) · [H5public.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-842) · [LMX adapter: document.lm2:58072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b0eeab347dac9d5e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L44668)
+- [`document\hdf5\H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430)
 
   H5atclose() registers a callback that the HDF5 library will invoke when closing. The full capabilities of the HDF5 library are available to callbacks invoked through this mechanism, and library shutdown will only begin in earnest when all callbacks have been invoked and have returned.
 
@@ -4052,7 +4052,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L44668):**
+  **Call shape [`H5atclose`](../../docs/core_catalog/bindings/document.lm2#L43430):**
 
   ```lm2
   document\hdf5\hdf5\H5atclose(input_func input_ctx)
@@ -4084,7 +4084,7 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   **C implementation:** [H5.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1083)
 
-  Source: [H5.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1072) · [H5public.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-540) · [LMX adapter: document.lm2:44656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44656)
+  Source: [H5.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1072) · [H5public.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-540) · [LMX adapter: document.lm2:43418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0345751c6eaaf31e).
 
@@ -4099,7 +4099,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 | --- | --- |
 | `search_path`, `index`, `plugin_control_mask`, `path_buf`, `buf_size`, `num_paths`, `filter`, `filter_config_flags` | A plugin search path and list position; the mask enables loading categories. Filter/cls supplies a filter or its description, and config_flags reports capabilities. |
 
-- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L42516)
+- [`document\hdf5\H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350)
 
   H5PLappend() inserts a plugin path at the end of the plugin search path list.
 
@@ -4110,7 +4110,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L42516):**
+  **Call shape [`H5PLappend`](../../docs/core_catalog/bindings/document.lm2#L41350):**
 
   ```lm2
   document\hdf5\hdf5\H5PLappend(input_search_path)
@@ -4130,13 +4130,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-134)
 
-  Source: [H5PL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-123) · [H5PLpublic.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-116) · [LMX adapter: document.lm2:42508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42508)
+  Source: [H5PL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-123) · [H5PLpublic.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-116) · [LMX adapter: document.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3fe54b2014835ec7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L59427)
+- [`document\hdf5\H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189)
 
   H5PLget() queries the plugin path at a specified index. If `path_buf` is non-NULL then it writes up to `buf_size` bytes into that buffer and always returns the length of the path name.
 
@@ -4148,7 +4148,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L59427):**
+  **Call shape [`H5PLget`](../../docs/core_catalog/bindings/document.lm2#L58189):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
@@ -4189,19 +4189,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-326)
 
-  Source: [H5PL.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-301) · [H5PLpublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-185) · [LMX adapter: document.lm2:59413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59413)
+  Source: [H5PL.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-301) · [H5PLpublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-185) · [LMX adapter: document.lm2:58175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a2170cfb21850b8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59828)
+- [`document\hdf5\H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590)
 
   H5PLget_loading_state() retrieves the bitmask that controls whether a certain type of plugin (e.g.: filters, VOL drivers) will be loaded by the HDF5 library.
 
   **Result:** \herr_t
 
-  **Call shape [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59828):**
+  **Call shape [`H5PLget_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58590):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
@@ -4219,43 +4219,43 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-106)
 
-  Source: [H5PLpublic.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-91) · [LMX adapter: document.lm2:59816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59816) · [H5PLpublic.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-115) · [LMX adapter: document.lm2:59816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59816)
+  Source: [H5PLpublic.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-91) · [LMX adapter: document.lm2:58578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58578) · [H5PLpublic.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-115) · [LMX adapter: document.lm2:58578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3fa30a79612661ad).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L59530)
+- [`document\hdf5\H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292)
 
-  **Call shape [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L59530):**
+  **Call shape [`H5PLget_plugin_info`](../../docs/core_catalog/bindings/document.lm2#L58292):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_info()
   ```
 
-  Source: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-37) · [LMX adapter: document.lm2:59525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59525)
+  Source: [H5PLextern.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-37) · [LMX adapter: document.lm2:58287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d32dcc3059748a5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L59452)
+- [`document\hdf5\H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214)
 
   These two functions are necessary to load this plugin using the HDF5 library.
 
-  **Call shape [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L59452):**
+  **Call shape [`H5PLget_plugin_type`](../../docs/core_catalog/bindings/document.lm2#L58214):**
 
   ```lm2
   document\hdf5\hdf5\H5PLget_plugin_type()
   ```
 
-  Source: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=en#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-36) · [LMX adapter: document.lm2:59446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59446)
+  Source: [null_vfd_plugin.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=en#line-153) · [H5PLextern.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-36) · [LMX adapter: document.lm2:58208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f501a0af726d2b60).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L46495)
+- [`document\hdf5\H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257)
 
   H5PLinsert() inserts a plugin path at the specified index in the plugin search path list, moving other paths after `index.`
 
@@ -4266,7 +4266,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L46495):**
+  **Call shape [`H5PLinsert`](../../docs/core_catalog/bindings/document.lm2#L45257):**
 
   ```lm2
   document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
@@ -4287,13 +4287,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-237)
 
-  Source: [H5PL.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-225) · [H5PLpublic.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-156) · [LMX adapter: document.lm2:46484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46484)
+  Source: [H5PL.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-225) · [H5PLpublic.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-156) · [LMX adapter: document.lm2:45246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_992188dfe7e11c17).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L42524)
+- [`document\hdf5\H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358)
 
   H5PLprepend() inserts a plugin path at the end of the plugin search path list.
 
@@ -4304,7 +4304,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L42524):**
+  **Call shape [`H5PLprepend`](../../docs/core_catalog/bindings/document.lm2#L41358):**
 
   ```lm2
   document\hdf5\hdf5\H5PLprepend(input_search_path)
@@ -4324,13 +4324,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-165)
 
-  Source: [H5PL.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-154) · [H5PLpublic.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-129) · [LMX adapter: document.lm2:42508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42508)
+  Source: [H5PL.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-154) · [H5PLpublic.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-129) · [LMX adapter: document.lm2:41342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41342)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63d6188d8137e927).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59841)
+- [`document\hdf5\H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603)
 
   H5PLremove() removes a plugin path at the specified `index` and compacts the plugin search path list.
 
@@ -4343,7 +4343,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L59841):**
+  **Call shape [`H5PLremove`](../../docs/core_catalog/bindings/document.lm2#L58603):**
 
   ```lm2
   document\hdf5\hdf5\H5PLremove(input_index)
@@ -4364,13 +4364,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-278)
 
-  Source: [H5PL.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-264) · [H5PLpublic.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-171) · [LMX adapter: document.lm2:59833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59833)
+  Source: [H5PL.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-264) · [H5PLpublic.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-171) · [LMX adapter: document.lm2:58595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58595)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4821f61c02714a99).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L46504)
+- [`document\hdf5\H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266)
 
   H5PLreplace() replaces a plugin path at the specified index in the plugin search path list.
 
@@ -4380,7 +4380,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L46504):**
+  **Call shape [`H5PLreplace`](../../docs/core_catalog/bindings/document.lm2#L45266):**
 
   ```lm2
   document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
@@ -4401,13 +4401,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-196)
 
-  Source: [H5PL.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-185) · [H5PLpublic.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-142) · [LMX adapter: document.lm2:46484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46484)
+  Source: [H5PL.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-185) · [H5PLpublic.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-142) · [LMX adapter: document.lm2:45246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45246)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0960f0a27f255079).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59884)
+- [`document\hdf5\H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646)
 
   H5PLset_loading_state() uses one argument to enable or disable individual plugin types.
 
@@ -4418,7 +4418,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L59884):**
+  **Call shape [`H5PLset_loading_state`](../../docs/core_catalog/bindings/document.lm2#L58646):**
 
   ```lm2
   document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
@@ -4471,13 +4471,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-75)
 
-  Source: [H5PL.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-50) · [H5PLpublic.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-53) · [LMX adapter: document.lm2:59873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59873)
+  Source: [H5PL.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-50) · [H5PLpublic.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-53) · [LMX adapter: document.lm2:58635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4f1525747c5eea0f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59812)
+- [`document\hdf5\H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574)
 
   H5PLsize() retrieves the number of paths stored in the plugin search path list.
 
@@ -4487,7 +4487,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L59812):**
+  **Call shape [`H5PLsize`](../../docs/core_catalog/bindings/document.lm2#L58574):**
 
   ```lm2
   document\hdf5\hdf5\H5PLsize(input_num_paths)
@@ -4499,8 +4499,8 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Check the HDF5 status after `H5PLsize`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5PLsize(num_paths)
-  int: failed := status < 0
+  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5PLsize(num_paths)
+  failed :int (status < 0)
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -4520,13 +4520,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5PL.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-377)
 
-  Source: [H5PL.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-366) · [H5PLpublic.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-209) · [LMX adapter: document.lm2:59805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59805)
+  Source: [H5PL.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-366) · [H5PLpublic.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLpublic.h&lang=en#line-209) · [LMX adapter: document.lm2:58567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fefa2e716363228).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L42362)
+- [`document\hdf5\H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268)
 
   H5Zfilter_avail() determines whether the filter specified in `id` is available to the application.
 
@@ -4535,7 +4535,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Non-negative (true/false) on success/Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L42362):**
+  **Call shape [`H5Zfilter_avail`](../../docs/core_catalog/bindings/document.lm2#L41268):**
 
   ```lm2
   document\hdf5\hdf5\H5Zfilter_avail(input_id)
@@ -4555,13 +4555,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5Z.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-772)
 
-  Source: [H5Z.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-763) · [H5Zpublic.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-296) · [LMX adapter: document.lm2:42354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42354)
+  Source: [H5Z.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-763) · [H5Zpublic.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-296) · [LMX adapter: document.lm2:41260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bea9600f83f85990).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data compression](https://en.wikipedia.org/wiki/Data_compression) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L44651)
+- [`document\hdf5\H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413)
 
   H5Zget_filter_info() retrieves information about a filter. At present, this means that the function retrieves a filter's configuration flags, indicating whether the filter is configured to decode data, encode data, neither, or both.
 
@@ -4573,7 +4573,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
            H5Z_FILTER_CONFIG_ENCODE_ENABLED & filter_config_flags
   ```
 
-  **Call shape [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L44651):**
+  **Call shape [`H5Zget_filter_info`](../../docs/core_catalog/bindings/document.lm2#L43413):**
 
   ```lm2
   document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
@@ -4624,13 +4624,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5Z.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-2077)
 
-  Source: [H5Zpublic.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-310) · [LMX adapter: document.lm2:44640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44640) · [H5Zpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-366) · [LMX adapter: document.lm2:44640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44640)
+  Source: [H5Zpublic.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-310) · [LMX adapter: document.lm2:43402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43402) · [H5Zpublic.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zpublic.h&lang=en#line-366) · [LMX adapter: document.lm2:43402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43402)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_37f515222b4bfaa8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data compression](https://en.wikipedia.org/wiki/Data_compression) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L42571)
+- [`document\hdf5\H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405)
 
   H5Zregister() registers a new filter with the HDF5 library.
 
@@ -4639,7 +4639,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Non-negative on success/Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L42571):**
+  **Call shape [`H5Zregister`](../../docs/core_catalog/bindings/document.lm2#L41405):**
 
   ```lm2
   document\hdf5\hdf5\H5Zregister(input_cls)
@@ -4885,13 +4885,13 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5Z.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-223)
 
-  Source: [H5Z.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-214) · [H5Zdevelop.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=en#line-242) · [LMX adapter: document.lm2:42563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42563)
+  Source: [H5Z.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-214) · [H5Zdevelop.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=en#line-242) · [LMX adapter: document.lm2:41397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_975690f96cb873e6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data compression](https://en.wikipedia.org/wiki/Data_compression) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L42350)
+- [`document\hdf5\H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256)
 
   H5Zunregister() unregisters the filter specified in `id.`
 
@@ -4901,7 +4901,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   Negative on failure
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L42350):**
+  **Call shape [`H5Zunregister`](../../docs/core_catalog/bindings/document.lm2#L41256):**
 
   ```lm2
   document\hdf5\hdf5\H5Zunregister(input_id)
@@ -4937,7 +4937,7 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   **C implementation:** [H5Z.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-425)
 
-  Source: [H5Z.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-415) · [H5Zdevelop.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=en#line-480) · [LMX adapter: document.lm2:42342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42342)
+  Source: [H5Z.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-415) · [H5Zdevelop.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Zdevelop.h&lang=en#line-480) · [LMX adapter: document.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_252bdca5a807be84).
 
@@ -4957,7 +4957,7 @@ An identifier denotes an open object and its category. Reference counts control 
 | `op_data`, `func` | An iteration/conversion callback and its user state. The callback receives current-object information according to its contract. |
 | `type`, `id`, `key`, `value`, `key_type_id`, `val_type_id`, `object`, `free_func` | An ID and its class, or a key/value in an HDF5 map. Registration associates object with a class and free_func; force controls forced identifier-group cleanup. |
 
-- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L44510)
+- [`document\hdf5\H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272)
 
   H5Iclear_type() deletes all identifiers of the type identified by the argument `type.`
 
@@ -4967,7 +4967,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L44510):**
+  **Call shape [`H5Iclear_type`](../../docs/core_catalog/bindings/document.lm2#L43272):**
 
   ```lm2
   document\hdf5\hdf5\H5Iclear_type(input_type input_force)
@@ -4998,13 +4998,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-191)
 
-  Source: [H5I.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-179) · [H5Ipublic.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-417) · [LMX adapter: document.lm2:44501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44501)
+  Source: [H5I.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-179) · [H5Ipublic.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-417) · [LMX adapter: document.lm2:43263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b24377d77669068f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L43232)
+- [`document\hdf5\H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030)
 
   ------------------------------------------------------------------------- Function: H5Idec_ref
 
@@ -5013,7 +5013,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L43232):**
+  **Call shape [`H5Idec_ref`](../../docs/core_catalog/bindings/document.lm2#L42030):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_ref(input_id)
@@ -5030,13 +5030,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-402)
 
-  Source: [H5I.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-389) · [H5Ipublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-318) · [LMX adapter: document.lm2:43224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43224)
+  Source: [H5I.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-389) · [H5Ipublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-318) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2dce7fb1d8caeb6e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41315)
+- [`document\hdf5\H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157)
 
   H5Idec_type_ref() decrements the reference count on an identifier type. The reference count is used by the library to indicate when an identifier type can be destroyed. If the reference count reaches zero, this function will destroy it.
 
@@ -5047,7 +5047,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41315):**
+  **Call shape [`H5Idec_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41157):**
 
   ```lm2
   document\hdf5\hdf5\H5Idec_type_ref(input_type)
@@ -5085,13 +5085,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-534)
 
-  Source: [H5I.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-509) · [H5Ipublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-489) · [LMX adapter: document.lm2:41305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41305)
+  Source: [H5I.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-509) · [H5Ipublic.h:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-489) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_93eb5df9700009a9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41290)
+- [`document\hdf5\H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132)
 
   H5Idestroy_type deletes an entire identifier type `type.` All identifiers of this type are destroyed and no new identifiers of this type can be registered.
 
@@ -5101,7 +5101,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41290):**
+  **Call shape [`H5Idestroy_type`](../../docs/core_catalog/bindings/document.lm2#L41132):**
 
   ```lm2
   document\hdf5\hdf5\H5Idestroy_type(input_type)
@@ -5133,13 +5133,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-220)
 
-  Source: [H5I.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-206) · [H5Ipublic.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-443) · [LMX adapter: document.lm2:41282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41282)
+  Source: [H5I.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-206) · [H5Ipublic.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-443) · [LMX adapter: document.lm2:41124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41124)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1277b10b52ecd099).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L43184)
+- [`document\hdf5\H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982)
 
   ------------------------------------------------------------------------- Function: H5Iget_file_id
 
@@ -5149,7 +5149,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L43184):**
+  **Call shape [`H5Iget_file_id`](../../docs/core_catalog/bindings/document.lm2#L41982):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_file_id(input_id)
@@ -5165,19 +5165,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-792)
 
-  Source: [H5I.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-779) · [H5Ipublic.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-211) · [LMX adapter: document.lm2:43176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43176)
+  Source: [H5I.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-779) · [H5Ipublic.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-211) · [LMX adapter: document.lm2:41974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41974)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a2f5057392f5ac69).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L54220)
+- [`document\hdf5\H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982)
 
   H5Iget_name() retrieves a name for the object identified by `id.`
 
   **Result:** ssize_t
 
-  **Call shape [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L54220):**
+  **Call shape [`H5Iget_name`](../../docs/core_catalog/bindings/document.lm2#L52982):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
@@ -5211,13 +5211,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-852)
 
-  Source: [H5Ipublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-235) · [LMX adapter: document.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54208) · [H5Ipublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-272) · [LMX adapter: document.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54208)
+  Source: [H5Ipublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-235) · [LMX adapter: document.lm2:52970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52970) · [H5Ipublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-272) · [LMX adapter: document.lm2:52970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52970)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ea79d9946398cad8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L43240)
+- [`document\hdf5\H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038)
 
   ------------------------------------------------------------------------- Function: H5Iget_ref
 
@@ -5226,7 +5226,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L43240):**
+  **Call shape [`H5Iget_ref`](../../docs/core_catalog/bindings/document.lm2#L42038):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_ref(input_id)
@@ -5241,13 +5241,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-460)
 
-  Source: [H5I.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-449) · [H5Ipublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-364) · [LMX adapter: document.lm2:43224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43224)
+  Source: [H5I.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-449) · [H5Ipublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-364) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ead5133a5dec9ca6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L43208)
+- [`document\hdf5\H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006)
 
   id. If no valid type can be determined or the identifier submitted is invalid, the function returns #H5I_BADID.
 
@@ -5258,7 +5258,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L43208):**
+  **Call shape [`H5Iget_type`](../../docs/core_catalog/bindings/document.lm2#L42006):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type(input_id)
@@ -5290,13 +5290,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-343)
 
-  Source: [H5I.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-327) · [H5Ipublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-185) · [LMX adapter: document.lm2:43200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43200)
+  Source: [H5I.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-327) · [H5Ipublic.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-185) · [LMX adapter: document.lm2:41998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_91f7b31b574d40b1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41324)
+- [`document\hdf5\H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166)
 
   H5Iget_type_ref() retrieves the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -5307,7 +5307,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41324):**
+  **Call shape [`H5Iget_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41166):**
 
   ```lm2
   document\hdf5\hdf5\H5Iget_type_ref(input_type)
@@ -5331,13 +5331,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-560)
 
-  Source: [H5I.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-549) · [H5Ipublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-511) · [LMX adapter: document.lm2:41305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41305)
+  Source: [H5I.c:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-549) · [H5Ipublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-511) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff6c5df7fc5a9fa4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L43248)
+- [`document\hdf5\H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046)
 
   ------------------------------------------------------------------------- Function: H5Iinc_ref
 
@@ -5346,7 +5346,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L43248):**
+  **Call shape [`H5Iinc_ref`](../../docs/core_catalog/bindings/document.lm2#L42046):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_ref(input_id)
@@ -5361,13 +5361,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-431)
 
-  Source: [H5I.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-420) · [H5Ipublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-273) · [LMX adapter: document.lm2:43224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43224)
+  Source: [H5I.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-420) · [H5Ipublic.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-273) · [LMX adapter: document.lm2:42022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8122ef68ff2dce32).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41333)
+- [`document\hdf5\H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175)
 
   H5Iinc_type_ref() increments the reference count on an ID type. The reference count is used by the library to indicate when an ID type can be destroyed.
 
@@ -5378,7 +5378,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41333):**
+  **Call shape [`H5Iinc_type_ref`](../../docs/core_catalog/bindings/document.lm2#L41175):**
 
   ```lm2
   document\hdf5\hdf5\H5Iinc_type_ref(input_type)
@@ -5402,13 +5402,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-489)
 
-  Source: [H5I.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-478) · [H5Ipublic.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-468) · [LMX adapter: document.lm2:41305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41305)
+  Source: [H5I.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-478) · [H5Ipublic.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-468) · [LMX adapter: document.lm2:41147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41147)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_be6b686ed230a93e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L43220)
+- [`document\hdf5\H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018)
 
   Out-of-range values: negative, for example Previously-valid identifiers that have been released: for example, a dataset identifier for which the dataset has been closed
 
@@ -5416,7 +5416,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L43220):**
+  **Call shape [`H5Iis_valid`](../../docs/core_catalog/bindings/document.lm2#L42018):**
 
   ```lm2
   document\hdf5\hdf5\H5Iis_valid(input_id)
@@ -5442,13 +5442,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-591)
 
-  Source: [H5I.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-580) · [H5Ipublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-647) · [LMX adapter: document.lm2:43212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43212)
+  Source: [H5I.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-580) · [H5Ipublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-647) · [LMX adapter: document.lm2:42010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42010)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_4a886d02a6721315).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L44438)
+- [`document\hdf5\H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200)
 
   H5Iiterate() calls the callback function `op` for each member of the identifier type `type.` The callback function type for `op`, H5I_iterate_func_t, is defined in H5Ipublic.h as: this H5I_iterate_func_t_snip op takes as parameters the identifier and a pass through of op_data, and returns an herr_t.
 
@@ -5458,7 +5458,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L44438):**
+  **Call shape [`H5Iiterate`](../../docs/core_catalog/bindings/document.lm2#L43200):**
 
   ```lm2
   document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
@@ -5501,13 +5501,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-758)
 
-  Source: [H5I.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-737) · [H5Ipublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-575) · [LMX adapter: document.lm2:44424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44424)
+  Source: [H5I.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-737) · [H5Ipublic.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-575) · [LMX adapter: document.lm2:43186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_d835e3025ea3ce09).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L44524)
+- [`document\hdf5\H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286)
 
   H5Inmembers() returns the number of identifiers of the identifier type specified in `type.`
 
@@ -5517,7 +5517,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L44524):**
+  **Call shape [`H5Inmembers`](../../docs/core_catalog/bindings/document.lm2#L43286):**
 
   ```lm2
   document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
@@ -5545,13 +5545,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-148)
 
-  Source: [H5I.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-135) · [H5Ipublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-609) · [LMX adapter: document.lm2:44515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44515)
+  Source: [H5I.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-135) · [H5Ipublic.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-609) · [LMX adapter: document.lm2:43277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63ba381b0f479ae0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L47135)
+- [`document\hdf5\H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897)
 
   H5Iobject_verify() returns a pointer to the memory referenced by id after verifying that `id` is of type `type.` This function is analogous to dereferencing a pointer in C with type checking.
 
@@ -5563,7 +5563,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L47135):**
+  **Call shape [`H5Iobject_verify`](../../docs/core_catalog/bindings/document.lm2#L45897):**
 
   ```lm2
   document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
@@ -5591,13 +5591,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-309)
 
-  Source: [H5I.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-295) · [H5Ipublic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-128) · [LMX adapter: document.lm2:47123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47123)
+  Source: [H5I.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-295) · [H5Ipublic.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-128) · [LMX adapter: document.lm2:45885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45885)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_63182b54477d7125).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L44474)
+- [`document\hdf5\H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236)
 
   H5Iregister() creates and returns a new ID for an object.
 
@@ -5608,7 +5608,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L44474):**
+  **Call shape [`H5Iregister`](../../docs/core_catalog/bindings/document.lm2#L43236):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister(input_type input_object)
@@ -5636,13 +5636,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-246)
 
-  Source: [H5I.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-235) · [H5Ipublic.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-104) · [LMX adapter: document.lm2:44464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44464)
+  Source: [H5I.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-235) · [H5Ipublic.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-104) · [LMX adapter: document.lm2:43226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9456557d4f526d76).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L44496)
+- [`document\hdf5\H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258)
 
   H5Iregister_future() creates and returns a new ID for a "future" object. Future objects are a special kind of object and represent a placeholder for an object that has not yet been created or opened. The `realize_cb` will be invoked by the HDF5 library to 'realize' the future object as an actual object. A call to H5Iobject_verify() will invoke the `realize_cb` callback and if it successfully returns, will return the actual object, not the future object.
 
@@ -5653,7 +5653,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L44496):**
+  **Call shape [`H5Iregister_future`](../../docs/core_catalog/bindings/document.lm2#L43258):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
@@ -5726,19 +5726,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-274)
 
-  Source: [H5I.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-263) · [H5Idevelop.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Idevelop.h&lang=en#line-58) · [LMX adapter: document.lm2:44479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44479)
+  Source: [H5I.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-263) · [H5Idevelop.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Idevelop.h&lang=en#line-58) · [LMX adapter: document.lm2:43241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_083cf3e83a0d9e09).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L59339)
+- [`document\hdf5\H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101)
 
   H5Iregister_type1() allocates space for a new ID type and returns an identifier for it.
 
   **Result:** Returns the type identifier on success, negative on failure.
 
-  **Call shape [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L59339):**
+  **Call shape [`H5Iregister_type1`](../../docs/core_catalog/bindings/document.lm2#L58101):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
@@ -5770,13 +5770,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5Ideprec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ideprec.c&lang=en#line-85)
 
-  Source: [H5Ipublic.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-682) · [LMX adapter: document.lm2:59327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59327) · [H5Ipublic.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-717) · [LMX adapter: document.lm2:59327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59327)
+  Source: [H5Ipublic.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-682) · [LMX adapter: document.lm2:58089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58089) · [H5Ipublic.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-717) · [LMX adapter: document.lm2:58089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6b0394fd4bbfe67c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L59408)
+- [`document\hdf5\H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170)
 
   H5Iregister_type2() allocates space for a new ID type and returns an identifier for it.
 
@@ -5787,7 +5787,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L59408):**
+  **Call shape [`H5Iregister_type2`](../../docs/core_catalog/bindings/document.lm2#L58170):**
 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
@@ -5825,13 +5825,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-92)
 
-  Source: [H5I.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-75) · [H5Ipublic.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-388) · [LMX adapter: document.lm2:59398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59398)
+  Source: [H5I.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-75) · [H5Ipublic.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-388) · [LMX adapter: document.lm2:58160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58160)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3ec462f95d846561).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L47147)
+- [`document\hdf5\H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909)
 
   H5Iremove_verify() first ensures that `id` belongs to `type.` If so, it removes `id` from its type and returns the pointer to the memory it referred to. This pointer is the same pointer that was placed in storage by H5Iregister(). If id does not belong to type, then NULL is returned.
 
@@ -5845,7 +5845,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L47147):**
+  **Call shape [`H5Iremove_verify`](../../docs/core_catalog/bindings/document.lm2#L45909):**
 
   ```lm2
   document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
@@ -5877,13 +5877,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-373)
 
-  Source: [H5I.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-358) · [H5Ipublic.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-153) · [LMX adapter: document.lm2:47123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-47123)
+  Source: [H5I.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-358) · [H5Ipublic.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-153) · [LMX adapter: document.lm2:45885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45885)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ca7ab8b66dafe12c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L44459)
+- [`document\hdf5\H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221)
 
   H5Isearch() searches through a given ID type to find an object that satisfies the criteria defined by `func.` If such an object is found, the pointer to the memory containing this object is returned. Otherwise, NULL is returned. To do this, `func` is called on every member of type `type.` The first member to satisfy func is returned.
 
@@ -5898,7 +5898,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L44459):**
+  **Call shape [`H5Isearch`](../../docs/core_catalog/bindings/document.lm2#L43221):**
 
   ```lm2
   document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
@@ -5948,13 +5948,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-668)
 
-  Source: [H5I.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-647) · [H5Ipublic.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-532) · [LMX adapter: document.lm2:44443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44443)
+  Source: [H5I.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-647) · [H5Ipublic.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-532) · [LMX adapter: document.lm2:43205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8fb0d860a29b4870).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41301)
+- [`document\hdf5\H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143)
 
   H5Itype_exists() determines whether the given identifier type, type, is registered with the library.
 
@@ -5964,7 +5964,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41301):**
+  **Call shape [`H5Itype_exists`](../../docs/core_catalog/bindings/document.lm2#L41143):**
 
   ```lm2
   document\hdf5\hdf5\H5Itype_exists(input_type)
@@ -5985,13 +5985,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5I.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-116)
 
-  Source: [H5I.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-105) · [H5Ipublic.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-631) · [LMX adapter: document.lm2:41294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41294)
+  Source: [H5I.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-105) · [H5Ipublic.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ipublic.h&lang=en#line-631) · [LMX adapter: document.lm2:41136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41136)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1dde3716b7c51fa0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L43408)
+- [`document\hdf5\H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206)
 
   ------------------------------------------------------------------------- Function: H5Mclose
 
@@ -5999,7 +5999,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L43408):**
+  **Call shape [`H5Mclose`](../../docs/core_catalog/bindings/document.lm2#L42206):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose(input_map_id)
@@ -6016,13 +6016,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-638)
 
-  Source: [H5M.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-626) · [H5Mpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-320) · [LMX adapter: document.lm2:43401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43401)
+  Source: [H5M.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-626) · [H5Mpublic.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-320) · [LMX adapter: document.lm2:42199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_855d548ac0f15e7f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L45844)
+- [`document\hdf5\H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606)
 
   ------------------------------------------------------------------------- Function: H5Mclose_async
 
@@ -6030,7 +6030,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L45844):**
+  **Call shape [`H5Mclose_async`](../../docs/core_catalog/bindings/document.lm2#L44606):**
 
   ```lm2
   document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
@@ -6045,13 +6045,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-668)
 
-  Source: [H5M.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-658) · [H5Mpublic.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-344) · [LMX adapter: document.lm2:45828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45828)
+  Source: [H5M.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-658) · [H5Mpublic.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-344) · [LMX adapter: document.lm2:44590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fbcaf8205cfc8ce1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L50501)
+- [`document\hdf5\H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263)
 
   H5Mcreate() creates a new map object for storing key-value pairs. The in-file datatype for keys is defined by `key_type_id` and the in-file datatype for values is defined by `val_type_id.` \p loc_id specifies the location to create the map object and \p name specifies the name of the link to the map object relative to loc_id.
 
@@ -6063,7 +6063,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L50501):**
+  **Call shape [`H5Mcreate`](../../docs/core_catalog/bindings/document.lm2#L49263):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
@@ -6089,13 +6089,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-337)
 
-  Source: [H5M.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-319) · [H5Mpublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-219) · [LMX adapter: document.lm2:50481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50481)
+  Source: [H5M.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-319) · [H5Mpublic.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-219) · [LMX adapter: document.lm2:49243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49243)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e85e8a13080b96c7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L43308)
+- [`document\hdf5\H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_anon
 
@@ -6109,7 +6109,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L43308):**
+  **Call shape [`H5Mcreate_anon`](../../docs/core_catalog/bindings/document.lm2#L42106):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
@@ -6132,13 +6132,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-424)
 
-  Source: [H5M.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-400) · [H5Mpublic.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-259) · [LMX adapter: document.lm2:43294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43294)
+  Source: [H5M.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-400) · [H5Mpublic.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-259) · [LMX adapter: document.lm2:42092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42092)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_cae17ff9b5b7b2cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L45177)
+- [`document\hdf5\H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939)
 
   ------------------------------------------------------------------------- Function: H5Mcreate_async
 
@@ -6148,7 +6148,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L45177):**
+  **Call shape [`H5Mcreate_async`](../../docs/core_catalog/bindings/document.lm2#L43939):**
 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
@@ -6163,13 +6163,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-365)
 
-  Source: [H5M.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-353) · [H5Mpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-251) · [LMX adapter: document.lm2:45151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45151)
+  Source: [H5M.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-353) · [H5Mpublic.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-251) · [LMX adapter: document.lm2:43913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43913)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f47253dbcf873d06).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51875)
+- [`document\hdf5\H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637)
 
   H5Mdelete() deletes a key-value pair from the map object specified by `map_id.` `key_mem_type_id` specifies the datatype for the provided key buffer key, and if different from that used to create the map object, the key will be internally converted to the datatype for the map object.
 
@@ -6179,7 +6179,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L51875):**
+  **Call shape [`H5Mdelete`](../../docs/core_catalog/bindings/document.lm2#L50637):**
 
   ```lm2
   document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
@@ -6207,13 +6207,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1449)
 
-  Source: [H5M.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1433) · [H5Mpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-642) · [LMX adapter: document.lm2:51861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51861)
+  Source: [H5M.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1433) · [H5Mpublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-642) · [LMX adapter: document.lm2:50623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_34a5f6a08806834f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51941)
+- [`document\hdf5\H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703)
 
   H5Mexists() checks if the provided key is stored in the map object specified by `map_id.` If `key_mem_type_id` is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query.
 
@@ -6223,7 +6223,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L51941):**
+  **Call shape [`H5Mexists`](../../docs/core_catalog/bindings/document.lm2#L50703):**
 
   ```lm2
   document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
@@ -6250,13 +6250,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1222)
 
-  Source: [H5M.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1208) · [H5Mpublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-527) · [LMX adapter: document.lm2:51925](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51925)
+  Source: [H5M.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1208) · [H5Mpublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-527) · [LMX adapter: document.lm2:50687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0cad4ab4d91134f8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51920)
+- [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682)
 
   H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers.
 
@@ -6266,7 +6266,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51920):**
+  **Call shape [`H5Mget`](../../docs/core_catalog/bindings/document.lm2#L50682):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -6301,13 +6301,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1150)
 
-  Source: [H5M.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1130) · [H5Mpublic.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-481) · [LMX adapter: document.lm2:51902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51902)
+  Source: [H5M.c:1130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1130) · [H5Mpublic.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-481) · [LMX adapter: document.lm2:50664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50664)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a0a80e63b26075ca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L43373)
+- [`document\hdf5\H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171)
 
   ------------------------------------------------------------------------- Function: H5Mget_access_plist
 
@@ -6319,7 +6319,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L43373):**
+  **Call shape [`H5Mget_access_plist`](../../docs/core_catalog/bindings/document.lm2#L42171):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
@@ -6337,13 +6337,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-867)
 
-  Source: [H5M.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-850) · [H5Mpublic.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-403) · [LMX adapter: document.lm2:43365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43365)
+  Source: [H5M.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-850) · [H5Mpublic.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-403) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c41499fa764b41b0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45954)
+- [`document\hdf5\H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716)
 
   ------------------------------------------------------------------------- Function: H5Mget_async
 
@@ -6351,7 +6351,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L45954):**
+  **Call shape [`H5Mget_async`](../../docs/core_catalog/bindings/document.lm2#L44716):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -6366,19 +6366,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1176)
 
-  Source: [H5M.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1166) · [H5Mpublic.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-519) · [LMX adapter: document.lm2:45929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45929)
+  Source: [H5M.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1166) · [H5Mpublic.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-519) · [LMX adapter: document.lm2:44691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44691)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7a86bb8675709502).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54781)
+- [`document\hdf5\H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543)
 
   H5Mget_count() retrieves the number of key-value pairs stored in a map specified by map_id.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L54781):**
+  **Call shape [`H5Mget_count`](../../docs/core_catalog/bindings/document.lm2#L53543):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
@@ -6390,8 +6390,8 @@ An identifier denotes an open object and its category. Reference counts control 
   Check the HDF5 status after `H5Mget_count`.
 
   ```lm2
-  document\hdf5\hdf5\herr_t: status := document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
-  int: failed := status < 0
+  status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+  failed :int (status < 0)
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
@@ -6405,13 +6405,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-910)
 
-  Source: [H5Mpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-419) · [LMX adapter: document.lm2:54770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54770) · [H5Mpublic.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-435) · [LMX adapter: document.lm2:54770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54770)
+  Source: [H5Mpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-419) · [LMX adapter: document.lm2:53532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53532) · [H5Mpublic.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-435) · [LMX adapter: document.lm2:53532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53532)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_53553a851c4a1597).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43381)
+- [`document\hdf5\H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179)
 
   ------------------------------------------------------------------------- Function: H5Mget_create_plist
 
@@ -6423,7 +6423,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L43381):**
+  **Call shape [`H5Mget_create_plist`](../../docs/core_catalog/bindings/document.lm2#L42179):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
@@ -6438,13 +6438,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-820)
 
-  Source: [H5M.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-806) · [H5Mpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-384) · [LMX adapter: document.lm2:43365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43365)
+  Source: [H5M.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-806) · [H5Mpublic.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-384) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c4b7f684259ca313).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L43389)
+- [`document\hdf5\H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187)
 
   ------------------------------------------------------------------------- Function: H5Mget_key_type
 
@@ -6456,7 +6456,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L43389):**
+  **Call shape [`H5Mget_key_type`](../../docs/core_catalog/bindings/document.lm2#L42187):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_key_type(input_map_id)
@@ -6471,13 +6471,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-732)
 
-  Source: [H5M.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-718) · [H5Mpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-350) · [LMX adapter: document.lm2:43365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43365)
+  Source: [H5M.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-718) · [H5Mpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-350) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_b8ad36a230cabf7e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L43397)
+- [`document\hdf5\H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195)
 
   ------------------------------------------------------------------------- Function: H5Mget_val_type
 
@@ -6489,7 +6489,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L43397):**
+  **Call shape [`H5Mget_val_type`](../../docs/core_catalog/bindings/document.lm2#L42195):**
 
   ```lm2
   document\hdf5\hdf5\H5Mget_val_type(input_map_id)
@@ -6504,13 +6504,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-776)
 
-  Source: [H5M.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-762) · [H5Mpublic.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-367) · [LMX adapter: document.lm2:43365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43365)
+  Source: [H5M.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-762) · [H5Mpublic.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-367) · [LMX adapter: document.lm2:42163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42163)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6c3733dc90c1fb4e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54807)
+- [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569)
 
   H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
@@ -6520,7 +6520,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54807):**
+  **Call shape [`H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L53569):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
@@ -6573,13 +6573,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1296)
 
-  Source: [H5M.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1264) · [H5Mpublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-552) · [LMX adapter: document.lm2:54786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54786)
+  Source: [H5M.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1264) · [H5Mpublic.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-552) · [LMX adapter: document.lm2:53548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_19e0caa2fdd17d7a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L51186)
+- [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948)
 
   H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
@@ -6589,7 +6589,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L51186):**
+  **Call shape [`H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L49948):**
 
   ```lm2
   document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
@@ -6642,13 +6642,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1377)
 
-  Source: [H5M.c:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1345) · [H5Mpublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-596) · [LMX adapter: document.lm2:51162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51162)
+  Source: [H5M.c:1345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1345) · [H5Mpublic.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-596) · [LMX adapter: document.lm2:49924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-49924)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8e6fbb7576d85d28).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L50171)
+- [`document\hdf5\H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933)
 
   H5Mopen() finds a map object specified by `name` under the location specified by `loc_id.` The map object should be close with H5Mclose() when the application is not longer interested in accessing it.
 
@@ -6660,7 +6660,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L50171):**
+  **Call shape [`H5Mopen`](../../docs/core_catalog/bindings/document.lm2#L48933):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
@@ -6684,13 +6684,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-567)
 
-  Source: [H5M.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-551) · [H5Mpublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-289) · [LMX adapter: document.lm2:50157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50157)
+  Source: [H5M.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-551) · [H5Mpublic.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-289) · [LMX adapter: document.lm2:48919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48919)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_44cf859111e0dadb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L45496)
+- [`document\hdf5\H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258)
 
   ------------------------------------------------------------------------ Function: H5Mopen_async
 
@@ -6700,7 +6700,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L45496):**
+  **Call shape [`H5Mopen_async`](../../docs/core_catalog/bindings/document.lm2#L44258):**
 
   ```lm2
   document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
@@ -6715,13 +6715,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-593)
 
-  Source: [H5M.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-581) · [H5Mpublic.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-314) · [LMX adapter: document.lm2:45474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45474)
+  Source: [H5M.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-581) · [H5Mpublic.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-314) · [LMX adapter: document.lm2:44236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44236)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1d94b7d0994b8f85).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51897)
+- [`document\hdf5\H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659)
 
   H5Mput() adds a key-value pair to a map object specified by \p map_id, or updates the value for the specified key if one was set previously.
 
@@ -6731,7 +6731,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L51897):**
+  **Call shape [`H5Mput`](../../docs/core_catalog/bindings/document.lm2#L50659):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
@@ -6766,13 +6766,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1018)
 
-  Source: [H5M.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1001) · [H5Mpublic.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-437) · [LMX adapter: document.lm2:51880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51880)
+  Source: [H5M.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1001) · [H5Mpublic.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-437) · [LMX adapter: document.lm2:50642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50642)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_fec1989f7fababb0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45984)
+- [`document\hdf5\H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746)
 
   ------------------------------------------------------------------------- Function: H5Mput_async
 
@@ -6780,7 +6780,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L45984):**
+  **Call shape [`H5Mput_async`](../../docs/core_catalog/bindings/document.lm2#L44746):**
 
   ```lm2
   document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
@@ -6795,19 +6795,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5M.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1044)
 
-  Source: [H5M.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1034) · [H5Mpublic.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-473) · [LMX adapter: document.lm2:45959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45959)
+  Source: [H5M.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1034) · [H5Mpublic.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Mpublic.h&lang=en#line-473) · [LMX adapter: document.lm2:44721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44721)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ced5f8e9346d6f36).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59856)
+- [`document\hdf5\H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618)
 
   H5check_version() verifies that the version of the HDF5 library with which an application was compiled, as indicated by the passed parameters, matches the version of the HDF5 library against which the application is currently linked.
 
   **Result:** \herr_t
 
-  **Call shape [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L59856):**
+  **Call shape [`H5check_version`](../../docs/core_catalog/bindings/document.lm2#L58618):**
 
   ```lm2
   document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
@@ -6854,13 +6854,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1034)
 
-  Source: [H5public.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-717) · [LMX adapter: document.lm2:59845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59845) · [H5public.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-766) · [LMX adapter: document.lm2:59845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59845)
+  Source: [H5public.h:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-717) · [LMX adapter: document.lm2:58607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58607) · [H5public.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-766) · [LMX adapter: document.lm2:58607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ba203ec55e9a0205).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L59471)
+- [`document\hdf5\H5close`](../../docs/core_catalog/bindings/document.lm2#L58233)
 
   ------------------------------------------------------------------------- Function: H5close
 
@@ -6868,7 +6868,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5close`](../../docs/core_catalog/bindings/document.lm2#L59471):**
+  **Call shape [`H5close`](../../docs/core_catalog/bindings/document.lm2#L58233):**
 
   ```lm2
   document\hdf5\hdf5\H5close()
@@ -6883,19 +6883,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1120)
 
-  Source: [H5.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1110) · [H5public.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-567) · [LMX adapter: document.lm2:59455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59455)
+  Source: [H5.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1110) · [H5public.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-567) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a0efdbe661f255a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59708)
+- [`document\hdf5\H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470)
 
   H5is_library_terminating() queries whether the HDF5 library is in the process of shutting down. The `is_terminating` flag will only be set to true after shutdown starts, it will be false before the library has been initialized, while the library is initialized, and after it has been closed. The value of `is_terminating` is undefined if this routine fails.
 
   **Result:** \herr_t
 
-  **Call shape [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L59708):**
+  **Call shape [`H5is_library_terminating`](../../docs/core_catalog/bindings/document.lm2#L58470):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
@@ -6910,19 +6910,19 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1291)
 
-  Source: [H5public.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-767) · [LMX adapter: document.lm2:59698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59698) · [H5public.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-782) · [LMX adapter: document.lm2:59698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59698)
+  Source: [H5public.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-767) · [LMX adapter: document.lm2:58460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58460) · [H5public.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-782) · [LMX adapter: document.lm2:58460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ef104d1a9c9e53c9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59721)
+- [`document\hdf5\H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483)
 
   The HDF5 library, although not internally multi-threaded, can be built with a thread-safety feature enabled that protects internal data structures with a mutex. In certain circumstances, it may be useful to determine, at run-time, whether the linked HDF5 library was built with the thread-safety feature enabled.
 
   **Result:** \herr_t
 
-  **Call shape [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L59721):**
+  **Call shape [`H5is_library_threadsafe`](../../docs/core_catalog/bindings/document.lm2#L58483):**
 
   ```lm2
   document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
@@ -6937,7 +6937,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
   **C implementation:** [H5.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1257)
 
-  Source: [H5public.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-783) · [LMX adapter: document.lm2:59712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59712) · [H5public.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-801) · [LMX adapter: document.lm2:59712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59712)
+  Source: [H5public.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-783) · [LMX adapter: document.lm2:58474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58474) · [H5public.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5public.h&lang=en#line-801) · [LMX adapter: document.lm2:58474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58474)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_084bde637358dcb6).
 
@@ -6955,13 +6955,13 @@ An error stack retains details of failed operations. An event set collects async
 | `err_stack`, `stack_id`, `msg`, `estack_id`, `direction`, `size`, `maj`, `min` | An error stack, traversal direction and message with major/minor codes. Stream is the diagnostic output, and file/line identifies its origin. |
 | `es_id`, `err_occurred`, `request`, `requests`, `timeout`, `num_in_progress`, `num_not_canceled` | An event set or asynchronous request; wait/cancel reports state and counts of pending/not-cancelled operations. Timeout bounds the wait as specified by HDF5. |
 
-- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L55392)
+- [`document\hdf5\H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154)
 
   H5EScancel() attempts to cancel operations in an event set specified by `es_id.` H5ES_NONE is a valid value for `es_id`, but functions as a no-op.
 
   **Result:** \herr_t
 
-  **Call shape [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L55392):**
+  **Call shape [`H5EScancel`](../../docs/core_catalog/bindings/document.lm2#L54154):**
 
   ```lm2
   document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
@@ -6976,13 +6976,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-327)
 
-  Source: [H5ESpublic.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-200) · [LMX adapter: document.lm2:55380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55380) · [H5ESpublic.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-216) · [LMX adapter: document.lm2:55380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55380)
+  Source: [H5ESpublic.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-200) · [LMX adapter: document.lm2:54142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54142) · [H5ESpublic.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-216) · [LMX adapter: document.lm2:54142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a3032c8bb3383add).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L42986)
+- [`document\hdf5\H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784)
 
   ------------------------------------------------------------------------- Function: H5ESclose
 
@@ -6990,7 +6990,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L42986):**
+  **Call shape [`H5ESclose`](../../docs/core_catalog/bindings/document.lm2#L41784):**
 
   ```lm2
   document\hdf5\hdf5\H5ESclose(input_es_id)
@@ -7009,13 +7009,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-609)
 
-  Source: [H5ES.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-595) · [H5ESpublic.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-372) · [LMX adapter: document.lm2:42979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42979)
+  Source: [H5ES.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-595) · [H5ESpublic.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-372) · [LMX adapter: document.lm2:41777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9d6e92d439a6495b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L59506)
+- [`document\hdf5\H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268)
 
   ------------------------------------------------------------------------- Function: H5EScreate
 
@@ -7024,7 +7024,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L59506):**
+  **Call shape [`H5EScreate`](../../docs/core_catalog/bindings/document.lm2#L58268):**
 
   ```lm2
   document\hdf5\hdf5\H5EScreate()
@@ -7039,13 +7039,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-80)
 
-  Source: [H5ES.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-69) · [H5ESpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-152) · [LMX adapter: document.lm2:59498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59498)
+  Source: [H5ES.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-69) · [H5ESpublic.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-152) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1e7658a2dadf8254).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L59256)
+- [`document\hdf5\H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018)
 
   ------------------------------------------------------------------------- Function: H5ESfree_err_info
 
@@ -7055,7 +7055,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L59256):**
+  **Call shape [`H5ESfree_err_info`](../../docs/core_catalog/bindings/document.lm2#L58018):**
 
   ```lm2
   document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
@@ -7072,19 +7072,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-486)
 
-  Source: [H5ES.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-476) · [H5ESpublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-318) · [LMX adapter: document.lm2:59247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59247)
+  Source: [H5ES.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-476) · [H5ESpublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-318) · [LMX adapter: document.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ff1e6d93ff6246ca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L55297)
+- [`document\hdf5\H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059)
 
   H5ESget_count() retrieves number of events in an event set specified by `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L55297):**
+  **Call shape [`H5ESget_count`](../../docs/core_catalog/bindings/document.lm2#L54059):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
@@ -7099,19 +7099,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-148)
 
-  Source: [H5ESpublic.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-218) · [LMX adapter: document.lm2:55288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55288) · [H5ESpublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-233) · [LMX adapter: document.lm2:55288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55288)
+  Source: [H5ESpublic.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-218) · [LMX adapter: document.lm2:54050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54050) · [H5ESpublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-233) · [LMX adapter: document.lm2:54050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5b4596ea4272cecb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L55310)
+- [`document\hdf5\H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072)
 
   H5ESget_err_count() retrieves the number of failed operations in an event set specified by `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L55310):**
+  **Call shape [`H5ESget_err_count`](../../docs/core_catalog/bindings/document.lm2#L54072):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
@@ -7129,19 +7129,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-404)
 
-  Source: [H5ESpublic.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-274) · [LMX adapter: document.lm2:55301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55301) · [H5ESpublic.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-292) · [LMX adapter: document.lm2:55301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55301)
+  Source: [H5ESpublic.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-274) · [LMX adapter: document.lm2:54063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54063) · [H5ESpublic.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-292) · [LMX adapter: document.lm2:54063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e51a68d38c2d3cc1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L56195)
+- [`document\hdf5\H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957)
 
   H5ESget_err_info() retrieves information about failed operations in an event set specified by `es_id.` The strings retrieved for each error info must be released by calling H5free_memory().
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L56195):**
+  **Call shape [`H5ESget_err_info`](../../docs/core_catalog/bindings/document.lm2#L54957):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
@@ -7160,19 +7160,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-446)
 
-  Source: [H5ESpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-294) · [LMX adapter: document.lm2:56181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56181) · [H5ESpublic.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-316) · [LMX adapter: document.lm2:56181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56181)
+  Source: [H5ESpublic.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-294) · [LMX adapter: document.lm2:54943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54943) · [H5ESpublic.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-316) · [LMX adapter: document.lm2:54943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1fb746707012d8a4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54927)
+- [`document\hdf5\H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689)
 
   H5ESget_err_status() checks if event set specified by es_id has failed operations.
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L54927):**
+  **Call shape [`H5ESget_err_status`](../../docs/core_catalog/bindings/document.lm2#L53689):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
@@ -7187,19 +7187,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-366)
 
-  Source: [H5ESpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-256) · [LMX adapter: document.lm2:54918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54918) · [H5ESpublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-272) · [LMX adapter: document.lm2:54918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54918)
+  Source: [H5ESpublic.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-256) · [LMX adapter: document.lm2:53680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53680) · [H5ESpublic.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-272) · [LMX adapter: document.lm2:53680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_875fbddd740ad7aa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55832)
+- [`document\hdf5\H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594)
 
   H5ESget_op_counter() retrieves the current accumulative count of event set operations since the event set creation of `es_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L55832):**
+  **Call shape [`H5ESget_op_counter`](../../docs/core_catalog/bindings/document.lm2#L54594):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
@@ -7218,15 +7218,15 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-188)
 
-  Source: [H5ESpublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-235) · [LMX adapter: document.lm2:55822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55822) · [H5ESpublic.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-254) · [LMX adapter: document.lm2:55822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55822)
+  Source: [H5ESpublic.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-235) · [LMX adapter: document.lm2:54584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54584) · [H5ESpublic.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-254) · [LMX adapter: document.lm2:54584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54584)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a99c63ee7780723d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L48020)
+- [`document\hdf5\H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782)
 
-  **Call shape [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L48020):**
+  **Call shape [`H5ESget_requests`](../../docs/core_catalog/bindings/document.lm2#L46782):**
 
   ```lm2
   document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
@@ -7234,13 +7234,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-235)
 
-  Source: [H5ESdevelop.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=en#line-45) · [LMX adapter: document.lm2:48005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-48005)
+  Source: [H5ESdevelop.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=en#line-45) · [LMX adapter: document.lm2:46767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46767)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_f8d6135dab601960).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L52113)
+- [`document\hdf5\H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875)
 
   ------------------------------------------------------------------------- Function: H5ESinsert_request
 
@@ -7248,7 +7248,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L52113):**
+  **Call shape [`H5ESinsert_request`](../../docs/core_catalog/bindings/document.lm2#L50875):**
 
   ```lm2
   document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
@@ -7266,13 +7266,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-112)
 
-  Source: [H5ES.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-99) · [H5ESdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=en#line-44) · [LMX adapter: document.lm2:52103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52103)
+  Source: [H5ES.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-99) · [H5ESdevelop.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESdevelop.h&lang=en#line-44) · [LMX adapter: document.lm2:50865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50865)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_8cc2793685d387c8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L46794)
+- [`document\hdf5\H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556)
 
   Only one complete callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -7282,7 +7282,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L46794):**
+  **Call shape [`H5ESregister_complete_func`](../../docs/core_catalog/bindings/document.lm2#L45556):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
@@ -7308,13 +7308,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-570)
 
-  Source: [H5ES.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-554) · [H5ESpublic.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-352) · [LMX adapter: document.lm2:46782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46782)
+  Source: [H5ES.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-554) · [H5ESpublic.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-352) · [LMX adapter: document.lm2:45544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45544)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_09b5a8363d28c129).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L46811)
+- [`document\hdf5\H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573)
 
   Only one insert callback can be registered for each event set. Registering a new callback will replace the existing one. H5ES_NONE is a valid value for 'es_id', but functions as a no-op
 
@@ -7324,7 +7324,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L46811):**
+  **Call shape [`H5ESregister_insert_func`](../../docs/core_catalog/bindings/document.lm2#L45573):**
 
   ```lm2
   document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
@@ -7350,19 +7350,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-529)
 
-  Source: [H5ES.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-513) · [H5ESpublic.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-332) · [LMX adapter: document.lm2:46799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46799)
+  Source: [H5ES.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-513) · [H5ESpublic.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-332) · [LMX adapter: document.lm2:45561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6e2fbe47efb49f4f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56931)
+- [`document\hdf5\H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693)
 
   H5ESwait() waits for operations in an event set `es_id` to wait with `timeout.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L56931):**
+  **Call shape [`H5ESwait`](../../docs/core_catalog/bindings/document.lm2#L55693):**
 
   ```lm2
   document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
@@ -7390,13 +7390,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5ES.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-288)
 
-  Source: [H5ESpublic.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-167) · [LMX adapter: document.lm2:56918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56918) · [H5ESpublic.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-198) · [LMX adapter: document.lm2:56918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56918)
+  Source: [H5ESpublic.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-167) · [LMX adapter: document.lm2:55680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55680) · [H5ESpublic.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ESpublic.h&lang=en#line-198) · [LMX adapter: document.lm2:55680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_96c7133f8f137bfc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L52083)
+- [`document\hdf5\H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845)
 
   -------------------------------------------------------------------------- H5Eappend_stack() appends the messages from error stack src_stack_id to the error stack `dst_stack_id.` If `close_source_stack` is `true`, the source error stack will be closed.
 
@@ -7406,7 +7406,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L52083):**
+  **Call shape [`H5Eappend_stack`](../../docs/core_catalog/bindings/document.lm2#L50845):**
 
   ```lm2
   document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
@@ -7427,13 +7427,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-895)
 
-  Source: [H5E.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-884) · [H5Epublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-298) · [LMX adapter: document.lm2:52070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52070)
+  Source: [H5E.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-884) · [H5Epublic.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-298) · [LMX adapter: document.lm2:50832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-50832)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dc4ae73947c38550).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L55582)
+- [`document\hdf5\H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344)
 
   -------------------------------------------------------------------------- H5Eauto_is_v2() determines whether the error auto reporting function for an error stack conforms to the #H5E_auto2_t `typedef` or the #H5E_auto1_t `typedef.`
 
@@ -7443,7 +7443,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L55582):**
+  **Call shape [`H5Eauto_is_v2`](../../docs/core_catalog/bindings/document.lm2#L54344):**
 
   ```lm2
   document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
@@ -7469,13 +7469,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-852)
 
-  Source: [H5E.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-839) · [H5Epublic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-665) · [LMX adapter: document.lm2:55569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55569)
+  Source: [H5E.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-839) · [H5Epublic.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-665) · [LMX adapter: document.lm2:54331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d2e1f370f0af7f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L59463)
+- [`document\hdf5\H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225)
 
   ------------------------------------------------------------------------- Function: H5Eclear1
 
@@ -7483,7 +7483,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L59463):**
+  **Call shape [`H5Eclear1`](../../docs/core_catalog/bindings/document.lm2#L58225):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear1()
@@ -7499,13 +7499,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-252)
 
-  Source: [H5Edeprec.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-241) · [H5Epublic.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-807) · [LMX adapter: document.lm2:59455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59455)
+  Source: [H5Edeprec.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-241) · [H5Epublic.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-807) · [LMX adapter: document.lm2:58217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58217)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_c618efaa642ded3d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L42963)
+- [`document\hdf5\H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761)
 
   -------------------------------------------------------------------------- err_stack is set to #H5E_DEFAULT, the error stack for the current thread.
 
@@ -7513,7 +7513,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L42963):**
+  **Call shape [`H5Eclear2`](../../docs/core_catalog/bindings/document.lm2#L41761):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclear2(input_err_stack)
@@ -7540,13 +7540,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-625)
 
-  Source: [H5E.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-615) · [H5Epublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-642) · [LMX adapter: document.lm2:42954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42954)
+  Source: [H5E.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-615) · [H5Epublic.h:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-642) · [LMX adapter: document.lm2:41752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9244d063926f5c72).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L42938)
+- [`document\hdf5\H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736)
 
   -------------------------------------------------------------------------- H5Eclose_msg() closes an error message identifier, which can be either a major or minor message.
 
@@ -7556,7 +7556,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L42938):**
+  **Call shape [`H5Eclose_msg`](../../docs/core_catalog/bindings/document.lm2#L41736):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_msg(input_err_id)
@@ -7576,13 +7576,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-200)
 
-  Source: [H5E.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-190) · [H5Epublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-233) · [LMX adapter: document.lm2:42930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42930)
+  Source: [H5E.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-190) · [H5Epublic.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-233) · [LMX adapter: document.lm2:41728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41728)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_ac3260f9a4058eb7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L43947)
+- [`document\hdf5\H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745)
 
   ------------------------------------------------------------------------- Function: H5Eclose_stack
 
@@ -7590,7 +7590,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L43947):**
+  **Call shape [`H5Eclose_stack`](../../docs/core_catalog/bindings/document.lm2#L42745):**
 
   ```lm2
   document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
@@ -7605,13 +7605,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-402)
 
-  Source: [H5E.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-392) · [H5Epublic.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-398) · [LMX adapter: document.lm2:43939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43939)
+  Source: [H5E.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-392) · [H5Epublic.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-398) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_27bc49926deab216).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L46870)
+- [`document\hdf5\H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632)
 
   -------------------------------------------------------------------------- H5Ecreate_msg() adds an error message to an error class defined by client library or application program. The error message can be either major or minor as indicated by the parameter `msg_type.`
 
@@ -7622,7 +7622,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L46870):**
+  **Call shape [`H5Ecreate_msg`](../../docs/core_catalog/bindings/document.lm2#L45632):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
@@ -7645,13 +7645,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-229)
 
-  Source: [H5E.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-218) · [H5Epublic.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-248) · [LMX adapter: document.lm2:46856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46856)
+  Source: [H5E.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-218) · [H5Epublic.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-248) · [LMX adapter: document.lm2:45618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_edb7a5d3b687e64f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L59514)
+- [`document\hdf5\H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276)
 
   ------------------------------------------------------------------------- Function: H5Ecreate_stack
 
@@ -7660,7 +7660,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L59514):**
+  **Call shape [`H5Ecreate_stack`](../../docs/core_catalog/bindings/document.lm2#L58276):**
 
   ```lm2
   document\hdf5\hdf5\H5Ecreate_stack()
@@ -7675,19 +7675,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-300)
 
-  Source: [H5E.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-289) · [H5Epublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-283) · [LMX adapter: document.lm2:59498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59498)
+  Source: [H5E.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-289) · [H5Epublic.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-283) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1908d68f9f877362).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L57384)
+- [`document\hdf5\H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146)
 
   -------------------------------------------------------------------------- H5Eget_auto1() returns the current settings for the automatic error stack traversal function, `func`, and its data, client_data. Either or both arguments may be `NULL`, in which case the value is not returned.
 
   **Result:** \herr_t
 
-  **Call shape [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L57384):**
+  **Call shape [`H5Eget_auto1`](../../docs/core_catalog/bindings/document.lm2#L56146):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
@@ -7726,19 +7726,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-349)
 
-  Source: [H5Epublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-808) · [LMX adapter: document.lm2:57373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57373) · [H5Epublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-853) · [LMX adapter: document.lm2:57373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-57373)
+  Source: [H5Epublic.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-808) · [LMX adapter: document.lm2:56135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56135) · [H5Epublic.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-853) · [LMX adapter: document.lm2:56135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bd68fd34e273e400).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L53348)
+- [`document\hdf5\H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110)
 
   -------------------------------------------------------------------------- H5Eget_auto2() returns the settings for the automatic error stack traversal function, `func`, and its data, `client_data`, that are associated with the error stack specified by `estack_id.`
 
   **Result:** \herr_t
 
-  **Call shape [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L53348):**
+  **Call shape [`H5Eget_auto2`](../../docs/core_catalog/bindings/document.lm2#L52110):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
@@ -7777,19 +7777,19 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-736)
 
-  Source: [H5Epublic.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-563) · [LMX adapter: document.lm2:53335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53335) · [H5Epublic.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-605) · [LMX adapter: document.lm2:53335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53335)
+  Source: [H5Epublic.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-563) · [LMX adapter: document.lm2:52097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52097) · [H5Epublic.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-605) · [LMX adapter: document.lm2:52097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2f76230a9ef96c97).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L54139)
+- [`document\hdf5\H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901)
 
   -------------------------------------------------------------------------- H5Eget_class_name() retrieves the name of the error class specified by the class identifier. If a non-NULL pointer is passed in for \p name and `size` is greater than zero, the class name of `size` long is returned. The length of the error class name is also returned.
 
   **Result:** Returns non-negative value as on success; otherwise returns negative value.
 
-  **Call shape [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L54139):**
+  **Call shape [`H5Eget_class_name`](../../docs/core_catalog/bindings/document.lm2#L52901):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
@@ -7808,13 +7808,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-171)
 
-  Source: [H5Epublic.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-399) · [LMX adapter: document.lm2:54124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54124) · [H5Epublic.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-423) · [LMX adapter: document.lm2:54124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54124)
+  Source: [H5Epublic.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-399) · [LMX adapter: document.lm2:52886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52886) · [H5Epublic.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-423) · [LMX adapter: document.lm2:52886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52886)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0f44f9a314fd5975).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L59522)
+- [`document\hdf5\H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284)
 
   ------------------------------------------------------------------------- Function: H5Eget_current_stack
 
@@ -7823,7 +7823,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L59522):**
+  **Call shape [`H5Eget_current_stack`](../../docs/core_catalog/bindings/document.lm2#L58284):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
@@ -7839,13 +7839,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-334)
 
-  Source: [H5E.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-322) · [H5Epublic.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-297) · [LMX adapter: document.lm2:59498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59498)
+  Source: [H5E.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-322) · [H5Epublic.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-297) · [LMX adapter: document.lm2:58260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_6716eecc04e1b88c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L40685)
+- [`document\hdf5\H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091)
 
   -------------------------------------------------------------------------- H5Eget_major() returns a constant character string that describes the error, given a major error number.
 
@@ -7856,7 +7856,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L40685):**
+  **Call shape [`H5Eget_major`](../../docs/core_catalog/bindings/document.lm2#L41091):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_major(input_maj)
@@ -7882,13 +7882,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-80)
 
-  Source: [H5Edeprec.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-69) · [H5Epublic.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-978) · [LMX adapter: document.lm2:40676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-40676)
+  Source: [H5Edeprec.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-69) · [H5Epublic.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-978) · [LMX adapter: document.lm2:41082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41082)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_e5e11135b937aeff).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L40711)
+- [`document\hdf5\H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105)
 
   -------------------------------------------------------------------------- H5Eget_minor() returns a constant character string that describes the error, given a minor error number.
 
@@ -7899,7 +7899,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L40711):**
+  **Call shape [`H5Eget_minor`](../../docs/core_catalog/bindings/document.lm2#L41105):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_minor(input_min)
@@ -7927,20 +7927,20 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-128)
 
-  Source: [H5Edeprec.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-117) · [H5Epublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-1001) · [LMX adapter: document.lm2:40702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-40702)
+  Source: [H5Edeprec.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-117) · [H5Epublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-1001) · [LMX adapter: document.lm2:41096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9a01afafcca0d95c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L53369)
+- [`document\hdf5\H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131)
 
   -------------------------------------------------------------------------- H5Eget_msg() retrieves the error message including its length and type. The error message is specified by `msg_id.` The user is responsible for passing in sufficient buffer space for the message. If `msg` is not NULL and `size` is greater than zero, the error message of `size` long is returned. The length of the message is also returned. If NULL is passed in as `msg`, only the length and type of the message is returned. If the return value is zero, it means there is no message.
 
   **Result:** Returns the size of the error message in bytes on success; otherwise
   returns a negative value.
 
-  **Call shape [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L53369):**
+  **Call shape [`H5Eget_msg`](../../docs/core_catalog/bindings/document.lm2#L52131):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
@@ -7955,13 +7955,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-270)
 
-  Source: [H5Epublic.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-687) · [LMX adapter: document.lm2:53353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53353) · [H5Epublic.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-712) · [LMX adapter: document.lm2:53353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53353)
+  Source: [H5Epublic.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-687) · [LMX adapter: document.lm2:52115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52115) · [H5Epublic.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-712) · [LMX adapter: document.lm2:52115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-52115)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_a6f38fa86ab5bb80).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L42975)
+- [`document\hdf5\H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773)
 
   ------------------------------------------------------------------------- Function: H5Eget_num
 
@@ -7970,7 +7970,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L42975):**
+  **Call shape [`H5Eget_num`](../../docs/core_catalog/bindings/document.lm2#L41773):**
 
   ```lm2
   document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
@@ -7983,7 +7983,7 @@ An error stack retains details of failed operations. An event set collects async
 
   ```lm2
   ReadH5EgetNum:
-      document\hdf5\hdf5\hid_t: error_stack_id
+      error_stack_id :document\hdf5\hdf5\hid_t
       return: native_ssize_t
       run:
           return: document\hdf5\hdf5\H5Eget_num(error_stack_id)
@@ -8000,13 +8000,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-436)
 
-  Source: [H5E.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-425) · [H5Epublic.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-729) · [LMX adapter: document.lm2:42967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42967)
+  Source: [H5E.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-425) · [H5Epublic.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-729) · [LMX adapter: document.lm2:41765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41765)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_0c78f8eda4e94572).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L55106)
+- [`document\hdf5\H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868)
 
   -------------------------------------------------------------------------- H5Eis_paused() can be used within HDF5 VOL connectors and other dynamically loaded components to check if the HDF5 library, or other component has paused pushing error on the default error stack or an application stack.
 
@@ -8016,7 +8016,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L55106):**
+  **Call shape [`H5Eis_paused`](../../docs/core_catalog/bindings/document.lm2#L53868):**
 
   ```lm2
   document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
@@ -8045,13 +8045,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-934)
 
-  Source: [H5E.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-924) · [H5Epublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-318) · [LMX adapter: document.lm2:55094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-55094)
+  Source: [H5E.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-924) · [H5Epublic.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-318) · [LMX adapter: document.lm2:53856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_57092c7540f55d44).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L43955)
+- [`document\hdf5\H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753)
 
   ------------------------------------------------------------------------- Function: H5Epause_stack
 
@@ -8059,7 +8059,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L43955):**
+  **Call shape [`H5Epause_stack`](../../docs/core_catalog/bindings/document.lm2#L42753):**
 
   ```lm2
   document\hdf5\hdf5\H5Epause_stack(input_stack_id)
@@ -8074,13 +8074,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-977)
 
-  Source: [H5E.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-967) · [H5Epublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-364) · [LMX adapter: document.lm2:43939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43939)
+  Source: [H5E.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-967) · [H5Epublic.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-364) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_dede052fca256741).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L56052)
+- [`document\hdf5\H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814)
 
   -------------------------------------------------------------------------- H5Epop() deletes the number of error records specified in `count` from the top of the error stack specified by `err_stack` (including major, minor messages and description). The number of error messages to be deleted is specified by `count.`
 
@@ -8090,7 +8090,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L56052):**
+  **Call shape [`H5Epop`](../../docs/core_catalog/bindings/document.lm2#L54814):**
 
   ```lm2
   document\hdf5\hdf5\H5Epop(input_err_stack input_count)
@@ -8110,13 +8110,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-476)
 
-  Source: [H5E.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-466) · [H5Epublic.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-477) · [LMX adapter: document.lm2:56040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-56040)
+  Source: [H5E.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-466) · [H5Epublic.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-477) · [LMX adapter: document.lm2:54802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-54802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_5ace43a7cd5f79a3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L59584)
+- [`document\hdf5\H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346)
 
   -------------------------------------------------------------------------- H5Eprint1() prints the error stack for the current thread on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed: H5Eprint1() is a convenience function for H5Ewalk1() with a function that prints error messages. Users are encouraged to write their own more specific error handlers.
 
@@ -8132,7 +8132,7 @@ An error stack retains details of failed operations. An event set collects async
            HDF5-DIAG: Error detected in thread 0.
   ```
 
-  **Call shape [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L59584):**
+  **Call shape [`H5Eprint1`](../../docs/core_catalog/bindings/document.lm2#L58346):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint1(input_stream)
@@ -8159,13 +8159,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-281)
 
-  Source: [H5Edeprec.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-267) · [H5Epublic.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-884) · [LMX adapter: document.lm2:59573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-59573)
+  Source: [H5Edeprec.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-267) · [H5Epublic.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-884) · [LMX adapter: document.lm2:58335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58335)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_85542c68bf735099).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L53110)
+- [`document\hdf5\H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872)
 
   -------------------------------------------------------------------------- H5Eprint2() prints the error stack specified by `err_stack` on the specified stream, `stream.` Even if the error stack is empty, a one-line message of the following form will be printed:
 
@@ -8181,7 +8181,7 @@ An error stack retains details of failed operations. An event set collects async
            HDF5-DIAG: Error detected in HDF5 library version: 1.5.62 thread 0.
   ```
 
-  **Call shape [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L53110):**
+  **Call shape [`H5Eprint2`](../../docs/core_catalog/bindings/document.lm2#L51872):**
 
   ```lm2
   document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
@@ -8215,13 +8215,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-665)
 
-  Source: [H5E.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-652) · [H5Epublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-496) · [LMX adapter: document.lm2:53098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-53098)
+  Source: [H5E.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-652) · [H5Epublic.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-496) · [LMX adapter: document.lm2:51860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-51860)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_991c456400fb431b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L44735)
+- [`document\hdf5\H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497)
 
   -------------------------------------------------------------------------- H5Epush1() pushes a new error record onto the error stack for the current thread.\n The error has major and minor numbers `maj_num` and `min_num`, the function `func` where the error was detected, the name of the file `file` where the error was detected, the line `line` within that file, and an error description string `str.`\n The function name, filename, and error description strings must be statically allocated.
 
@@ -8231,7 +8231,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L44735):**
+  **Call shape [`H5Epush1`](../../docs/core_catalog/bindings/document.lm2#L43497):**
 
   ```lm2
   document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
@@ -8262,7 +8262,7 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-183)
 
-  Source: [H5Edeprec.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-165) · [H5Epublic.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-854) · [LMX adapter: document.lm2:44715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44715)
+  Source: [H5Edeprec.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-165) · [H5Epublic.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-854) · [LMX adapter: document.lm2:43477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1a82c77303b218e4).
 
@@ -8295,7 +8295,7 @@ An error stack retains details of failed operations. An event set collects async
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L42453)
+- [`document\hdf5\H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287)
 
   -------------------------------------------------------------------------- H5Eregister_class() registers a client library or application program to the HDF5 error API so that the client library or application program can report errors together with the HDF5 library. It receives an identifier for this error class for further error operations. The library name and version number will be printed out in the error message as a preamble.
 
@@ -8306,7 +8306,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L42453):**
+  **Call shape [`H5Eregister_class`](../../docs/core_catalog/bindings/document.lm2#L41287):**
 
   ```lm2
   document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
@@ -8326,13 +8326,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-106)
 
-  Source: [H5E.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-95) · [H5Epublic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-195) · [LMX adapter: document.lm2:42439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42439)
+  Source: [H5E.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-95) · [H5Epublic.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-195) · [LMX adapter: document.lm2:41273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41273)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_2d892d0f2800e2a4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L43963)
+- [`document\hdf5\H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761)
 
   ------------------------------------------------------------------------- Function: H5Eresume_stack
 
@@ -8340,7 +8340,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L43963):**
+  **Call shape [`H5Eresume_stack`](../../docs/core_catalog/bindings/document.lm2#L42761):**
 
   ```lm2
   document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
@@ -8355,13 +8355,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-1011)
 
-  Source: [H5E.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-1001) · [H5Epublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-382) · [LMX adapter: document.lm2:43939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43939)
+  Source: [H5E.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-1001) · [H5Epublic.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-382) · [LMX adapter: document.lm2:42737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3718dc40a2b422e5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L44401)
+- [`document\hdf5\H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163)
 
   -------------------------------------------------------------------------- H5Eset_auto1() turns on or off automatic printing of errors. When turned on (non-null `func` pointer), any API function which returns an error indication will first call `func`, passing it \p client_data as an argument.
 
@@ -8371,7 +8371,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L44401):**
+  **Call shape [`H5Eset_auto1`](../../docs/core_catalog/bindings/document.lm2#L43163):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
@@ -8416,13 +8416,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-397)
 
-  Source: [H5Edeprec.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-376) · [H5Epublic.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-910) · [LMX adapter: document.lm2:44389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44389)
+  Source: [H5Edeprec.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-376) · [H5Epublic.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-910) · [LMX adapter: document.lm2:43151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43151)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_9c59fd5e807ff63b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L46830)
+- [`document\hdf5\H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592)
 
   -------------------------------------------------------------------------- H5Eset_auto2() turns on or off automatic printing of errors for the error stack specified with `estack_id.` An `estack_id` value of #H5E_DEFAULT indicates the current stack.
 
@@ -8432,7 +8432,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L46830):**
+  **Call shape [`H5Eset_auto2`](../../docs/core_catalog/bindings/document.lm2#L45592):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
@@ -8480,13 +8480,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-794)
 
-  Source: [H5E.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-774) · [H5Epublic.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-606) · [LMX adapter: document.lm2:46816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46816)
+  Source: [H5E.c:774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-774) · [H5Epublic.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-606) · [LMX adapter: document.lm2:45578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_7b2c31d298062100).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L42950)
+- [`document\hdf5\H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748)
 
   ------------------------------------------------------------------------- Function: H5Eset_current_stack
 
@@ -8494,7 +8494,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L42950):**
+  **Call shape [`H5Eset_current_stack`](../../docs/core_catalog/bindings/document.lm2#L41748):**
 
   ```lm2
   document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
@@ -8510,13 +8510,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-365)
 
-  Source: [H5E.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-354) · [H5Epublic.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-441) · [LMX adapter: document.lm2:42942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42942)
+  Source: [H5E.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-354) · [H5Epublic.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-441) · [LMX adapter: document.lm2:41740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41740)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_bc9dfb6ff6024d5d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L42718)
+- [`document\hdf5\H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516)
 
   -------------------------------------------------------------------------- H5Eunregister_class() removes the error class specified by \p class_id. All the major and minor errors in this class will also be closed.
 
@@ -8526,7 +8526,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L42718):**
+  **Call shape [`H5Eunregister_class`](../../docs/core_catalog/bindings/document.lm2#L41516):**
 
   ```lm2
   document\hdf5\hdf5\H5Eunregister_class(input_class_id)
@@ -8546,13 +8546,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-139)
 
-  Source: [H5E.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-129) · [H5Epublic.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-217) · [LMX adapter: document.lm2:42709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-42709)
+  Source: [H5E.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-129) · [H5Epublic.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-217) · [LMX adapter: document.lm2:41507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-41507)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_105033282fde96ed).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L44419)
+- [`document\hdf5\H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181)
 
   -------------------------------------------------------------------------- H5Ewalk1() walks the error stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -8562,7 +8562,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L44419):**
+  **Call shape [`H5Ewalk1`](../../docs/core_catalog/bindings/document.lm2#L43181):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
@@ -8601,13 +8601,13 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5Edeprec.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-313)
 
-  Source: [H5Edeprec.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-301) · [H5Epublic.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-943) · [LMX adapter: document.lm2:44406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-44406)
+  Source: [H5Edeprec.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-301) · [H5Epublic.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-943) · [LMX adapter: document.lm2:43168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-43168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_667e1287bccab41c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hierarchical Data Format](https://en.wikipedia.org/wiki/Hierarchical_Data_Format) · [Repository: HDF5 core and complete HL C](https://github.com/HDFGroup/hdf5)
 
-- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L46851)
+- [`document\hdf5\H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613)
 
   -------------------------------------------------------------------------- H5Ewalk2() walks the error stack specified by err_stack for the current thread and calls the function specified in `func` for each error along the way.
 
@@ -8617,7 +8617,7 @@ An error stack retains details of failed operations. An event set collects async
 
   -------------------------------------------------------------------------
 
-  **Call shape [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L46851):**
+  **Call shape [`H5Ewalk2`](../../docs/core_catalog/bindings/document.lm2#L45613):**
 
   ```lm2
   document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
@@ -8655,7 +8655,7 @@ An error stack retains details of failed operations. An event set collects async
 
   **C implementation:** [H5E.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-691)
 
-  Source: [H5E.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-680) · [H5Epublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-527) · [LMX adapter: document.lm2:46835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-46835)
+  Source: [H5E.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-680) · [H5Epublic.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Epublic.h&lang=en#line-527) · [LMX adapter: document.lm2:45597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-45597)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_1810cc695dbe8fce).
 

@@ -40,20 +40,20 @@
 ```lmx
 FxEqualityTypes:
     array:
-        []: value
+        value :[]
 
 FxValueSame:
     @: first second same := 0
     return: int
     test:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         if: same != 0
             return: FxSeqPredicate\truth(FxApply\apply(same, FxTwo\make(first second)))
-        int: firstArray := FxKernel\acceptsRequirement(
+        firstArray :int FxKernel\acceptsRequirement(
             candidate := first,
             requirement := FxEqualityTypes\array[0]
         )
-        int: secondArray := FxKernel\acceptsRequirement(
+        secondArray :int FxKernel\acceptsRequirement(
             candidate := second,
             requirement := FxEqualityTypes\array[0]
         )
@@ -64,7 +64,7 @@ FxValueSame:
         return: \first = \second
 ```
 
-`[]: value` здесь — обычное объявление типа «любой Array», включая плотные массивы и Structures. Объявление уже создаёт дескриптор экземпляра Array. Здесь требуется лишь его канонический TYPE: значение и элементы не читаются и не используются как признак отсутствия. Одно упоминание [] в роли TYPE также получает общее описание без создания экземпляра. `[]@` для этой проверки не подходит: это конкретный профиль массива ссылок. Оба различия уже описаны в [типах последовательностей](CORE_SEQUENCES_REGEX.en.md#types).
+`value :[]` здесь — обычное объявление типа «любой Array», включая плотные массивы и Structures. Объявление уже создаёт дескриптор экземпляра Array. Здесь требуется лишь его канонический TYPE: значение и элементы не читаются и не используются как признак отсутствия. Одно упоминание [] в роли TYPE также получает общее описание без создания экземпляра. `[]@` для этой проверки не подходит: это конкретный профиль массива ссылок. Оба различия уже описаны в [типах последовательностей](CORE_SEQUENCES_REGEX.en.md#types).
 
 `FxKernel\acceptsRequirement` — существующая точка интеграции [AR01](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md#interface-probe-ar01). Она должна возвращать `1` или `0` по установленной совместимости с требованием, без пробного вызова кандидата, конвертера или инициализатора. Ошибки `FxTypeToken` и `FxKernelFailure` сохраняются: перехватывать их и выдавать «не массив» нельзя. Нового операнда или ресивера данный код не требует; необходима реализация уже описанного AR01 в среде исполнения.
 
@@ -89,18 +89,18 @@ FxUnique:
     @: items same := 0
     return: @
     unique:
-        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
         @: heldItems := items, info := FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
+        count :int length(heldItems)
         @: result := FxSeqAllocate\make(info\lmx\arrayType count), heldSame := 0
         if: count > 1
             heldSame := same
         int: used := 0, i := 0
         while: i < count
-            @: item := FxSeqRead\read(heldItems i)
+            item :@ FxSeqRead\read(heldItems i)
             int: duplicate := 0, j := 0
             while: j < used
-                @: previous := FxSeqRead\read(result j)
+                previous :@ FxSeqRead\read(result j)
                 if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
@@ -121,7 +121,7 @@ FxUnique:
 
 ```lmx
 Example:
-    []: xs
+    xs :[]
     return: @
     run:
         throws:
@@ -135,7 +135,7 @@ Example:
         return: unique(xs)
 ```
 
-`[]: xs` принимает любой Array. Сам вызов не зависит от `int`, строк или конкретного типа элемента. Для исходного сравнительного сценария с целыми числами можно оставить его исходную сигнатуру `[]int: xs`, если это часть согласованного контракта сравнения языков; локальный `Equal` при этом всё равно удаляется.
+`xs :[]` принимает любой Array. Сам вызов не зависит от `int`, строк или конкретного типа элемента. Для исходного сравнительного сценария с целыми числами можно оставить его исходную сигнатуру `xs :[]int`, если это часть согласованного контракта сравнения языков; локальный `Equal` при этом всё равно удаляется.
 
 Полный `throws` показывает ошибки, которые может породить метод. Считаю такую явность преимуществом языка: длинный список не создаёт необходимости скрывать контракт. При многократном использовании одного списка применяется штатное `throws: copy(@Throws)`; в ядре выше уже переиспользован существующий `FxThrows\predicate`.
 

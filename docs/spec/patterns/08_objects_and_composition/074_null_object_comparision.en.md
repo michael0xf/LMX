@@ -14,13 +14,13 @@ Empty behavior is valid only for optional logging. Such an object should not be 
 
 ```lmx
 Silent:
-    int: value
+    value :int
     write:
         return
 
 Client:
-    int: value
-    @: log := @Silent\write
+    value :int
+    log :@ @(Silent\write)
     return: int
     execute:
         log(value)

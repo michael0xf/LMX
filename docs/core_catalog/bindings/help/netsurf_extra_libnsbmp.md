@@ -9,7 +9,7 @@ An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for 
 
 ```lm2
 SelectIcon:
-    @image\libnsbmp\ico_collection: icons
+    icons :@image\libnsbmp\ico_collection
     return: @image\libnsbmp\bmp_image
     run:
         uint16_t: width := 32, height := 32
@@ -57,7 +57,7 @@ bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 
 **Result:** BMP_OK on success or error code on faliure.
 
-**Call shape [`bmp_analyse`](../image.lm2#L65942):**
+**Call shape [`bmp_analyse`](../image.lm2#L64257):**
 
 ```lm2
 image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
@@ -70,9 +70,9 @@ Collect the inputs of `bmp_analyse` in one method description.
 
 ```lm2
 ReadBmpAnalyse:
-    @image\libnsbmp\bmp_image: bmp
-    size_t: size
-    @uint8_t: data
+    bmp :@image\libnsbmp\bmp_image
+    size :size_t
+    data :@uint8_t
     return: image\libnsbmp\bmp_result
     run:
         return: image\libnsbmp\bmp_analyse(bmp size data)
@@ -95,9 +95,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
-Source: [libnsbmp.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:65931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65931) · [libnsbmp.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:65931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65931)
+Source: [libnsbmp.c:1238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1238) · [libnsbmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-161) · [LMX adapter: image.lm2:64246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246) · [libnsbmp.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:64246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:175 (libnsbmp: bmp_analyse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:65931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65931)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:175 (libnsbmp: bmp_analyse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-175) · [LMX adapter: image.lm2:64246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64246)
 
 
 <a id="method-capi_34ba4595c35d5d30"></a>
@@ -120,7 +120,7 @@ bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`bmp_create`](../image.lm2#L65926):**
+**Call shape [`bmp_create`](../image.lm2#L64241):**
 
 ```lm2
 image\libnsbmp\bmp_create(input_bmp input_callbacks)
@@ -135,9 +135,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
-Source: [libnsbmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1213) · [libnsbmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-142) · [LMX adapter: image.lm2:65917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65917) · [libnsbmp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:65917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65917)
+Source: [libnsbmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1213) · [libnsbmp.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-142) · [LMX adapter: image.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64232) · [libnsbmp.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64232)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:149 (libnsbmp: bmp_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:65917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65917)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:149 (libnsbmp: bmp_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-149) · [LMX adapter: image.lm2:64232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64232)
 
 
 <a id="method-capi_61e3e1c3a25bfd45"></a>
@@ -159,7 +159,7 @@ bmp_result bmp_decode ( bmp_image * bmp )
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode`](../image.lm2#L66013):**
+**Call shape [`bmp_decode`](../image.lm2#L64328):**
 
 ```lm2
 image\libnsbmp\bmp_decode(input_bmp)
@@ -178,9 +178,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
-Source: [libnsbmp.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:66006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66006) · [libnsbmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:66006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66006)
+Source: [libnsbmp.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1275) · [libnsbmp.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-192) · [LMX adapter: image.lm2:64321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321) · [libnsbmp.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:64321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:202 (libnsbmp: bmp_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:66006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66006)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:202 (libnsbmp: bmp_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-202) · [LMX adapter: image.lm2:64321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64321)
 
 <a id="scenario-more_data_nsbmp_pixel"></a>
 **Decode a BMP pixel to RGBA**
@@ -196,13 +196,13 @@ include: "fixtures/more_data_nsbmp_pixel.lm3"
 NsbmpPixel:
     return: int
     run:
-        image\libnsbmp\bmp_bitmap_callback_vt: callbacks := NsBmpNative\bitmapCallbacks()
-        image\libnsbmp\bmp_image: bitmapImage
+        callbacks :image\libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
+        bitmapImage :image\libnsbmp\bmp_image
         Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
-        Standard\assert(image\bmp_analyse(@bitmapImage, 58, @BmpPixelFixture\bytes[0]) = NsBmpNative\BMP_OK())
+        Standard\assert(image\bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
         Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
         Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
-        @uint8_t: pixel := NsBmpNative\pixelBuffer(bitmapImage\bitmap)
+        pixel :@uint8_t NsBmpNative\pixelBuffer(bitmapImage\bitmap)
         Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
         image\bmp_finalise(@bitmapImage)
         Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
@@ -234,7 +234,7 @@ bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 
 **Result:** BMP_OK on success
 
-**Call shape [`bmp_decode_trans`](../image.lm2#L65957):**
+**Call shape [`bmp_decode_trans`](../image.lm2#L64272):**
 
 ```lm2
 image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
@@ -258,9 +258,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
-Source: [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:65947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65947) · [libnsbmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:65947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65947) · [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:65947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65947)
+Source: [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262) · [libnsbmp.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262) · [libnsbmp.c:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1342) · [libnsbmp.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-204) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:220 (libnsbmp: bmp_decode_trans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:65947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65947)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:220 (libnsbmp: bmp_decode_trans)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-220) · [LMX adapter: image.lm2:64262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64262)
 
 
 <a id="method-capi_ddb85dd0680666f7"></a>
@@ -280,7 +280,7 @@ void bmp_finalise ( bmp_image * bmp )
 
 **Native result:** `void`.
 
-**Call shape [`bmp_finalise`](../image.lm2#L66022):**
+**Call shape [`bmp_finalise`](../image.lm2#L64337):**
 
 ```lm2
 image\libnsbmp\bmp_finalise(input_bmp)
@@ -295,9 +295,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
-Source: [libnsbmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1377) · [libnsbmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-234) · [LMX adapter: image.lm2:66017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66017) · [libnsbmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:66017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66017)
+Source: [libnsbmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1377) · [libnsbmp.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-234) · [LMX adapter: image.lm2:64332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64332) · [libnsbmp.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:64332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64332)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:239 (libnsbmp: bmp_finalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:66017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66017)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:239 (libnsbmp: bmp_finalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-239) · [LMX adapter: image.lm2:64332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64332)
 
 
 <a id="method-capi_2baf7620b7ee73b3"></a>
@@ -321,7 +321,7 @@ bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 
 **Result:** BMP_OK on success
 
-**Call shape [`ico_analyse`](../image.lm2#L65987):**
+**Call shape [`ico_analyse`](../image.lm2#L64302):**
 
 ```lm2
 image\libnsbmp\ico_analyse(input_ico input_size input_data)
@@ -341,9 +341,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
-Source: [libnsbmp.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:65976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65976) · [libnsbmp.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:65976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65976)
+Source: [libnsbmp.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1260) · [libnsbmp.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-177) · [LMX adapter: image.lm2:64291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291) · [libnsbmp.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:64291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:190 (libnsbmp: ico_analyse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:65976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65976)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:190 (libnsbmp: ico_analyse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-190) · [LMX adapter: image.lm2:64291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64291)
 
 
 <a id="method-capi_f46fc262fa2a4665"></a>
@@ -366,7 +366,7 @@ bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt
 
 **Result:** BMP_OK on success or appropriate error code.
 
-**Call shape [`ico_collection_create`](../image.lm2#L65971):**
+**Call shape [`ico_collection_create`](../image.lm2#L64286):**
 
 ```lm2
 image\libnsbmp\ico_collection_create(input_ico input_callbacks)
@@ -381,9 +381,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
-Source: [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:65962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65962) · [libnsbmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:65962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65962) · [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:65962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65962)
+Source: [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277) · [libnsbmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277) · [libnsbmp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1225) · [libnsbmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-151) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:158 (libnsbmp: ico_collection_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:65962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65962)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:158 (libnsbmp: ico_collection_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-158) · [LMX adapter: image.lm2:64277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64277)
 
 
 <a id="method-capi_84657458d9a27d69"></a>
@@ -403,7 +403,7 @@ void ico_finalise ( ico_collection * ico )
 
 **Native result:** `void`.
 
-**Call shape [`ico_finalise`](../image.lm2#L66032):**
+**Call shape [`ico_finalise`](../image.lm2#L64347):**
 
 ```lm2
 image\libnsbmp\ico_finalise(input_ico)
@@ -418,9 +418,9 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
-Source: [libnsbmp.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1389) · [libnsbmp.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-241) · [LMX adapter: image.lm2:66027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66027) · [libnsbmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:66027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66027)
+Source: [libnsbmp.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1389) · [libnsbmp.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-241) · [LMX adapter: image.lm2:64342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64342) · [libnsbmp.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:64342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64342)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:246 (libnsbmp: ico_finalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:66027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-66027)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:246 (libnsbmp: ico_finalise)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-246) · [LMX adapter: image.lm2:64342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64342)
 
 
 <a id="method-capi_f7586062245cbde5"></a>
@@ -444,7 +444,7 @@ bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 
 **Native result:** `bmp_image *`.
 
-**Call shape [`ico_find`](../image.lm2#L66001):**
+**Call shape [`ico_find`](../image.lm2#L64316):**
 
 ```lm2
 image\libnsbmp\ico_find(input_ico input_width input_height)
@@ -462,6 +462,6 @@ exported interface documented in libnsbmp.h
 
 **C implementation:** [libnsbmp.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 
-Source: [libnsbmp.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1351) · [libnsbmp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-222) · [LMX adapter: image.lm2:65992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65992) · [libnsbmp.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:65992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65992)
+Source: [libnsbmp.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1351) · [libnsbmp.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-222) · [LMX adapter: image.lm2:64307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64307) · [libnsbmp.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:64307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64307)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:232 (libnsbmp: ico_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:65992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65992)
+**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: BMP file format](https://en.wikipedia.org/wiki/BMP_file_format) · [C source: libnsbmp.h:232 (libnsbmp: ico_find)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Finclude%2Flibnsbmp.h&lang=en#line-232) · [LMX adapter: image.lm2:64307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64307)

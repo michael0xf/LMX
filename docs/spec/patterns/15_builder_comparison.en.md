@@ -12,29 +12,28 @@ The call `Rectangle\demo()` returns **22**.
 
 ```lmx
 Rectangle:
-    int:
-        width := 0
-        height := 0
+    width :int 0
+    height :int 0
     return: int
     area:
         return: width * height
     builder:
-        int: value
+        value :int
         return: Rectangle
         set_width:
-            Rectangle\int\width := value
+            Rectangle\width := value
         set_height:
-            Rectangle\int\height := value
+            Rectangle\height := value
         finish:
             return: (merge(@Rectangle, ()))
     ---
     demo:
         builder\set_width(3)
         builder\set_height(4)
-        @: first := builder\finish()
+        first :@ builder\finish()
         builder\set_width(5)
         builder\set_height(2)
-        @: second := builder\finish()
+        second :@ builder\finish()
         return: first\area() + second\area()
 ```
 
@@ -354,14 +353,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 382 | 612 | 25 | 1.00× |
-| Python | 499 | 680 | 32 | 1.31× |
-| Java | 574 | 922 | 39 | 1.50× |
-| C++ | 436 | 617 | 34 | 1.14× |
-| C# | 581 | 925 | 40 | 1.52× |
-| TypeScript | 514 | 704 | 35 | 1.35× |
-| Go | 543 | 685 | 36 | 1.42× |
-| Rust | 565 | 767 | 41 | 1.48× |
+| LMX | 370 | 585 | 24 | 1.00× |
+| Python | 499 | 680 | 32 | 1.35× |
+| Java | 574 | 922 | 39 | 1.55× |
+| C++ | 436 | 617 | 34 | 1.18× |
+| C# | 581 | 925 | 40 | 1.57× |
+| TypeScript | 514 | 704 | 35 | 1.39× |
+| Go | 543 | 685 | 36 | 1.47× |
+| Rust | 565 | 767 | 41 | 1.53× |
 
 The series-wide table is available in [Excel](LMX_Comparison_10-18.xlsx) and [PDF](LMX_Comparison_10-18.pdf).
 

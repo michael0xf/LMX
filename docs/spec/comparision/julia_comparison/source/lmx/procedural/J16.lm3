@@ -1,9 +1,9 @@
 Example:
-    []int: xs
+    xs :[]int
     int: lo hi
     return: int
     run:
-        int: n := length(xs)
+        n :int length(xs)
         if: n = 0
             return: 0
         int:
@@ -13,5 +13,5 @@ Example:
             if: xs[i] >= lo && xs[i] <= hi
                 accepted += 1
             i += 1
-        int: scaled := 1000 * accepted
+        scaled :int (1000 * accepted)
         return: (scaled - scaled % n) / n

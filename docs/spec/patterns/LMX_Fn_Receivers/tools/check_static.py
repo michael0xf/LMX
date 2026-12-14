@@ -102,12 +102,31 @@ def main():
         errors.append('obsolete active receiver remains')
     if re.search(r'(?m)^\s*copy:\s*sys\\OPERANDS_TEMPLATE\s*$', source):
         errors.append('undocumented system operand template remains')
-    if not re.search(r'FxPreparedOperands:\s+lmx: T\s+@: left\s+operatorPriority: "\+"\s+@: right\s+required: left right', source):
-        errors.append('shared binary operator DATA lacks common type, separator or side requirements')
+    if not re.search(r'FxPreparedOperands:\s+@: left right\s+required: left right', source):
+        errors.append('ordinary binary DATA lacks its actual side requirements')
+    heads = list(re.finditer(r'(?m)^(?:independent:\s*)?([A-Za-z_]\w*):', source))
+    root_blocks = {match[1]: source[match.start():heads[i + 1].start() if i + 1 < len(heads) else len(source)]
+                   for i, match in enumerate(heads)}
+    for name in ['FxPreparedOperands', 'FxRecordOperands', 'FxBetween',
+                 'FxMaybeBindOperand', 'FxResultBindOperand', 'RxThenOperand',
+                 'RxRepeatOperands', 'RxOptionalOperand']:
+        block = root_blocks.get(name, '')
+        if not block or re.search(r'(?m)^    (?:T :lmx\b|lmx: T\b)', block):
+            errors.append(name + ': ordinary DATA is missing or has a fictitious generic input')
+    if 'operatorPriority:' in source:
+        errors.append('retired operatorPriority declaration remains')
+    if 'sys.operators[at] := registration' not in source:
+        errors.append('ordinary operator registration is absent')
+
 
     catalog = json.loads((ROOT / 'catalog.json').read_text(encoding='utf-8'))
     migration = json.loads((ROOT / 'CANONICAL_MIGRATION.json').read_text())
-    definitions = json.loads((ROOT / 'operation_definitions.json').read_text())['operations']
+    definition_document = json.loads((ROOT / 'operation_definitions.json').read_text())
+    operand_contract = definition_document['operand_contract']
+    if operand_contract.get('input_order') != ['left?', 'right?', 'depth?'] or operand_contract.get('generic_type') != (
+            'Automatic only when required by the actual generic contract; ordinary call rules, never the field name T'):
+        errors.append('operator metadata invents a universal type input or loses actual generic-call rules')
+    definitions = definition_document['operations']
     expected_count = len(definitions)
     if len(catalog) != expected_count or len({row['name'] for row in catalog}) != expected_count:
         errors.append('catalog must contain every canonical operation exactly once')
@@ -161,14 +180,14 @@ def main():
         if not (ROOT / row['source']).is_file():
             errors.append('missing catalog source '+row['source'])
     public=(ROOT/'src/public.lmx').read_text()
-    if 'fun:\n    const:\n        @:\n' not in public:
+    if 'fun:\n    const:\n' not in public:
         errors.append('core exports must be root constants under one const block')
     if re.search(r'^\s*fn\s*:=',public,re.M):
         errors.append('removed public fn alias remains')
     for row in catalog:
-        if '            '+spell(row['name'])+' := @'+row['api'] not in public:
+        if '        '+spell(row['name'])+' :@ @('+row['api']+')' not in public:
             errors.append('missing constant export '+row['name'])
-    public_names = [decode(n) for n in re.findall(r'^            ('+IDENT+r') ', public, re.M)]
+    public_names = [decode(n) for n in re.findall(r'^        ('+IDENT+r') :@ ', public, re.M)]
     if set(public_names) != {row['name'] for row in catalog}:
         errors.append('public constant names differ from the canonical catalogue')
     if len(public_names) != len(set(public_names)):
@@ -198,12 +217,12 @@ def main():
         'disabled_catalog_skeletons': sorted(disabled),
         'intentional_external_providers': sorted(providers),
         'provider_methods': kernel_calls,
-        'prepared_assertions': len(re.findall(r'\bsys\\assert\(', code)),
+        'prepared_assertions': len(re.findall(r'\bsys\.assert\(', code)),
         'checks': ['literal and bracket balance', 'four-space indentation',
                    'indentation-defined block boundaries', 'qualified root coverage',
                    'single-file assembly equality', 'complete unique callable/operand catalog coverage and canonical word/symbol names',
                    'no active obsolete receiver', 'two current assignment examples',
-                   'one common type, one priority separator and ordinary side requirements; no undocumented system template',
+                   'ordinary DATA and explicit unary/binary registration; no fictitious generic input or old priority marker',
                    'exact documented provider dependencies'],
         'limitations': ['does not implement full LMX grammar or name lookup',
                         'does not prove type admission, parent links or execution',

@@ -14,21 +14,20 @@
 
 ```lmx
 Account:
-    int:
-        id := 7
-        cents := 100
-    @: db
-    int: amount
+    id :int 7
+    cents :int 100
+    db :@
+    amount :int
     debit:
         throws: Funds
-        if: amount < 0 || amount > up.int\cents
+        if: amount < 0 || amount > \cents
             throw: Funds()
-        up.int\cents -= amount
+        \cents -= amount
     save:
-        up.@\db\upsert(up.int\id up.int\cents)
+        \db\upsert(\id \cents)
 ```
 
-Состояние обновляется через up.cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
+Состояние обновляется через \cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
 
 [Отдельный листинг](examples/lmx/019_active_record.lm3)
 
@@ -72,7 +71,7 @@ Active Record соединяет правила списания и сохран
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 176 | 13 |
+| LMX | 138 | 12 |
 | Python | 229 | 8 |
 | C# | 300 | 10 |
 

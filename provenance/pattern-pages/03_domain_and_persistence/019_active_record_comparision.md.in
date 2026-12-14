@@ -14,7 +14,7 @@
 
 {{listing:LMX}}
 
-Состояние обновляется через node\cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
+Состояние обновляется через \cents. db — явно заданный порт upsert(id,cents). Debit и Save принадлежат одному фактическому DATA.
 
 [Отдельный листинг](examples/lmx/019_active_record.lm3)
 

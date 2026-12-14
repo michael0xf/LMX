@@ -30,7 +30,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Example:\n    int: x\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@FxMaybeBindOperand\\bind\\throws)\n        return: some(x) bind @half bind @half\n",
+          "code": "Example:\n    x :int\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@(FxMaybeBindOperand\\bind\\throws))\n        return: some(x) bind @half bind @half\n",
           "notes_ru": "some(x) захватывает одно фактическое значение через подготовленный адаптивный вход актора; пользователь не пишет record. Обычная и операндная формы bind используют одно Maybe-связывание. Цепочка выполняется слева направо и останавливается на None; ошибки callback не превращаются в отсутствие. Полный конечный throws сохранён. Построение адаптера относится к подготовке контекста; при ленивом построении его ошибки дополнительно входят в достигнутый вызов.",
           "notes_en": "some(x) captures one actual typed value through the actor's prepared adaptive input. The receiver and operand spellings of bind use the same Maybe implementation. The chain is left-to-right, stops at None and does not convert callback failures into absence. The full finite throws contract is retained. Adapter construction belongs to context preparation; a lazy construction path also exposes its construction failures.",
           "depends_on": [
@@ -38,10 +38,10 @@
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 183,
+            "characters": 185,
             "nonblank_lines": 11,
-            "utf8_bytes": 281,
-            "sha256": "c518ec0044ae66090842534434d64a3c0fdbfde9091a8cf3239972443c21f779"
+            "utf8_bytes": 283,
+            "sha256": "91d483d1806bc14c9141dd1f790970ef53f1086848095812395a36a49ca8f025"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -89,8 +89,8 @@
       ],
       "variants": {
         "LMX": {
-          "procedural": "Example:\n    int: x\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: copy(@half\\throws)\n        @: result := half()\n        if: result\\int\\present = 0\n            return: result\n        return: half(\\result\\value)\n",
-          "functional": "Example:\n    int: x\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@FxMaybeBindOperand\\bind\\throws)\n        return: some(x) bind @half bind @half\n"
+          "procedural": "Example:\n    x :int\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: copy(@(half\\throws))\n        result :@ half()\n        if: result\\present = 0\n            return: result\n        return: half((result\\value)@)\n",
+          "functional": "Example:\n    x :int\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@(FxMaybeBindOperand\\bind\\throws))\n        return: some(x) bind @half bind @half\n"
         },
         "Haskell": {
           "standard": "module MonadExample where\n\nhalf :: Int -> Maybe Int\nhalf x = if even x then Just (x `div` 2) else Nothing\n\nrun :: Int -> Maybe Int\nrun x = Just x >>= half >>= half\n"
@@ -156,29 +156,29 @@
       "inline_current_lmx_variants": "Обычная форма bind(bind(some(x), half), half) использует тот же алгоритм; она поясняется одной строкой, без повторного полного листинга.",
       "lmx_variants": {
         "procedural": {
-          "code": "Example:\n    int: x\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: copy(@half\\throws)\n        @: result := half()\n        if: result\\int\\present = 0\n            return: result\n        return: half(\\result\\value)\n",
+          "code": "Example:\n    x :int\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: copy(@(half\\throws))\n        result :@ half()\n        if: result\\present = 0\n            return: result\n        return: half((result\\value)@)\n",
           "source_file": "examples/lmx/procedural/082_monad.lm3",
           "contract_id": "functional/082",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 197,
-            "characters_with_whitespace": 328,
+            "characters": 195,
+            "characters_with_whitespace": 325,
             "nonblank_lines": 14,
-            "utf8_bytes": 328,
-            "sha256": "a73af5de072da7cad047a7e758fa36600f5468713e0d950e0a82520f06571a84"
+            "utf8_bytes": 325,
+            "sha256": "7f3a52662c2d687f2f667e4d55aa3326aab6363439674510bd17fc73176751e1"
           }
         },
         "functional": {
-          "code": "Example:\n    int: x\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@FxMaybeBindOperand\\bind\\throws)\n        return: some(x) bind @half bind @half\n",
+          "code": "Example:\n    x :int\n    return: @FxMaybe\n    half:\n        throws: FxRecordArity\n        if: x % 2 = 0\n            return: some(x / 2)\n        return: none()\n    run:\n        throws: FxRecordArity copy(@(FxMaybeBindOperand\\bind\\throws))\n        return: some(x) bind @half bind @half\n",
           "source_file": "examples/lmx/082_monad.lm3",
           "contract_id": "functional/082",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 183,
-            "characters_with_whitespace": 281,
+            "characters": 185,
+            "characters_with_whitespace": 283,
             "nonblank_lines": 11,
-            "utf8_bytes": 281,
-            "sha256": "c518ec0044ae66090842534434d64a3c0fdbfde9091a8cf3239972443c21f779"
+            "utf8_bytes": 283,
+            "sha256": "91d483d1806bc14c9141dd1f790970ef53f1086848095812395a36a49ca8f025"
           }
         }
       },
@@ -237,15 +237,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxMaybe:\n    int: present := 0\n    @: value := 0\n\nFxSome:\n    @: value\n    return: @FxMaybe\n    some:\n        @: result := (merge(@FxMaybe, ()))\n        result\\int\\present := 1\n        result\\@\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n\nFxBind:\n    @FxMaybe: input\n    @: next\n    return: @FxMaybe\n    bind:\n        throws: copy(@FxThrows\\call)\n        if: input\\int\\present = 0\n            return: input\n        @: record := FxApply\\apply(next, FxOne\\make(input\\@\\value))\n        @FxMaybe: result := \\record\n        return: result\n",
+          "code": "FxMaybe:\n    present :int 0\n    value :@ 0\n\nFxSome:\n    value :@\n    return: @FxMaybe\n    some:\n        result :@ (merge(@FxMaybe, ()))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n\nFxBind:\n    input :@FxMaybe\n    next :@\n    return: @FxMaybe\n    bind:\n        throws: copy(@(FxThrows\\call))\n        if: input\\present = 0\n            return: input\n        record :@ FxApply\\apply(next, FxOne\\make(input\\value))\n        result :@FxMaybe record@\n        return: result\n",
           "notes_ru": "Основной листинг — точные определения FxMaybe, FxSome, FxNone, FxBind из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxMaybe, FxSome, FxNone, FxBind. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 405,
+            "characters": 385,
             "nonblank_lines": 26,
-            "utf8_bytes": 606,
-            "sha256": "1ec89d41dcc3e6fb15efc3ea84a3bb7d89dc1be07383f0f24345ca936fbdb345"
+            "utf8_bytes": 581,
+            "sha256": "552baf257f4be410a4ee8d7dd7f6ac51800050d2cdf470e49848f65f29ba9444"
           }
         },
         {
@@ -295,7 +295,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxMaybe:\n    int: present := 0\n    @: value := 0\n\nFxSome:\n    @: value\n    return: @FxMaybe\n    some:\n        @: result := (merge(@FxMaybe, ()))\n        result\\int\\present := 1\n        result\\@\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n\nFxBind:\n    @FxMaybe: input\n    @: next\n    return: @FxMaybe\n    bind:\n        throws: copy(@FxThrows\\call)\n        if: input\\int\\present = 0\n            return: input\n        @: record := FxApply\\apply(next, FxOne\\make(input\\@\\value))\n        @FxMaybe: result := \\record\n        return: result\n"
+          "core": "FxMaybe:\n    present :int 0\n    value :@ 0\n\nFxSome:\n    value :@\n    return: @FxMaybe\n    some:\n        result :@ (merge(@FxMaybe, ()))\n        result\\present := 1\n        result\\value := value\n        return: result\n\nFxNone:\n    return: @FxMaybe\n    none:\n        return: (merge(@FxMaybe, ()))\n\nFxBind:\n    input :@FxMaybe\n    next :@\n    return: @FxMaybe\n    bind:\n        throws: copy(@(FxThrows\\call))\n        if: input\\present = 0\n            return: input\n        record :@ FxApply\\apply(next, FxOne\\make(input\\value))\n        result :@FxMaybe record@\n        return: result\n"
         },
         "Haskell": {
           "implementation": "module MaybeValue (MaybeValue(..), some, none, bind) where\n\ndata MaybeValue a = Absent | Present a deriving (Eq, Show)\n\nsome :: a -> MaybeValue a\nsome = Present\n\nnone :: MaybeValue a\nnone = Absent\n\ninfixl 1 `bind`\nbind :: MaybeValue a -> (a -> MaybeValue b) -> MaybeValue b\nbind Absent _ = Absent\nbind (Present value) next = next value\n"
@@ -373,7 +373,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(@partial\\throws) FxCallFailure\n    lib:\n        int: x n\n        @: next\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: \\trampoline(evenStep(n))\n",
+          "code": "Trampoline:\n    n :int\n    return: @\n    Throws: copy(@(partial\\throws)) FxCallFailure\n    lib:\n        int: x n\n        next :@\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        n :int\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: trampoline(evenStep(n))@\n",
           "notes_ru": "Общий алгоритм шага находится в Trampoline\\lib\\f. В lib явно объявлены int: x, int: n и @: next. evenStep и oddStep передают результат, счётчик и следующий метод обычными аргументами lib\\f(1, n, @oddStep) и lib\\f(0, n, @evenStep). Отдельных переменных только для динамической передачи нет. Throws содержит список выходов один раз, четыре copy(@Throws) входят в подсчёт. Операции после запуска корня: Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), Trampoline\\Example\\run(100001). Выходы передаются вызывающему; это не корневой обработчик Message. [Разыменование и catch](FAILURE_BOUNDARIES.md#trampoline).",
           "notes_en": "Trampoline\\lib\\f owns the shared step algorithm. lib declares int: x, int: n and @: next. evenStep and oddStep explicitly pass the result, counter and next method through lib\\f(1, n, @oddStep) and lib\\f(0, n, @evenStep). No local exists only for dynamic argument forwarding. Throws declares the exits once; all four copy(@Throws) uses are counted. After root startup, ordinary case calls are Trampoline\\Example\\run(0), Trampoline\\Example\\run(1), and Trampoline\\Example\\run(100001). Exits propagate to the caller; this is not a root Message handler. [Dereference and catch](FAILURE_BOUNDARIES.md#trampoline).",
           "depends_on": [
@@ -382,10 +382,10 @@
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 353,
+            "characters": 355,
             "nonblank_lines": 25,
-            "utf8_bytes": 596,
-            "sha256": "bc6c6ff7094d74a003e55bad3531d5c5e77ab94c5c177c048fa3285e9b943c47"
+            "utf8_bytes": 598,
+            "sha256": "217a5e8dbdefae0843b38e63d54b92619aa7032d6ceae1d23cbb585dcfcb8b98"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -434,8 +434,8 @@
       ],
       "variants": {
         "LMX": {
-          "procedural": "Steps:\n    Example:\n        int: n\n        return: int\n        run:\n            int: value := 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
-          "functional": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(@partial\\throws) FxCallFailure\n    lib:\n        int: x n\n        @: next\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: \\trampoline(evenStep(n))\n"
+          "procedural": "Steps:\n    Example:\n        n :int\n        return: int\n        run:\n            value :int 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
+          "functional": "Trampoline:\n    n :int\n    return: @\n    Throws: copy(@(partial\\throws)) FxCallFailure\n    lib:\n        int: x n\n        next :@\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        n :int\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: trampoline(evenStep(n))@\n"
         },
         "Haskell": {
           "standard": "module TrampolineExample where\nimport Control.Monad.Free (Free(..), iter)\nimport Data.Functor.Identity (Identity(..))\n\nevenStep, oddStep :: Int -> Free Identity Bool\nevenStep 0 = Pure True\nevenStep n = Free (Identity (oddStep (n - 1)))\noddStep 0 = Pure False\noddStep n = Free (Identity (evenStep (n - 1)))\n\nparity :: Int -> Bool\nparity = iter runIdentity . evenStep\n"
@@ -506,29 +506,29 @@
       "inline_current_lmx_variants": [],
       "lmx_variants": {
         "procedural": {
-          "code": "Steps:\n    Example:\n        int: n\n        return: int\n        run:\n            int: value := 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
+          "code": "Steps:\n    Example:\n        n :int\n        return: int\n        run:\n            value :int 1\n            while: n > 0\n                value := 1 - value\n                n -= 1\n            return: value\n",
           "source_file": "examples/lmx/procedural/083_trampoline.lm3",
           "contract_id": "functional/083",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 84,
-            "characters_with_whitespace": 205,
+            "characters": 82,
+            "characters_with_whitespace": 202,
             "nonblank_lines": 10,
-            "utf8_bytes": 205,
-            "sha256": "9c4264f66a3727ef2dc884567bf2b832132b8e4046a0bc808f24eb2af4441b80"
+            "utf8_bytes": 202,
+            "sha256": "cd4cdec34ac89e3f3a433306220bee30afb6db990712a6101598268678a4a2a2"
           }
         },
         "functional": {
-          "code": "Trampoline:\n    int: n\n    return: @\n    Throws: copy(@partial\\throws) FxCallFailure\n    lib:\n        int: x n\n        @: next\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        int: n\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: \\trampoline(evenStep(n))\n",
+          "code": "Trampoline:\n    n :int\n    return: @\n    Throws: copy(@(partial\\throws)) FxCallFailure\n    lib:\n        int: x n\n        next :@\n        f:\n            throws: copy(@Throws)\n            if: n = 0\n                return: done(x)\n            return: more(thunk := partial(next, (n - 1)))\n    ---\n    evenStep:\n        throws: copy(@Throws)\n        return: lib\\f(1, n, @oddStep)\n    oddStep:\n        throws: copy(@Throws)\n        return: lib\\f(0, n, @evenStep)\n    Example:\n        n :int\n        return: int\n        run:\n            throws: copy(@Throws)\n            return: trampoline(evenStep(n))@\n",
           "source_file": "examples/lmx/083_trampoline.lm3",
           "contract_id": "functional/083",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 353,
-            "characters_with_whitespace": 596,
+            "characters": 355,
+            "characters_with_whitespace": 598,
             "nonblank_lines": 25,
-            "utf8_bytes": 596,
-            "sha256": "bc6c6ff7094d74a003e55bad3531d5c5e77ab94c5c177c048fa3285e9b943c47"
+            "utf8_bytes": 598,
+            "sha256": "217a5e8dbdefae0843b38e63d54b92619aa7032d6ceae1d23cbb585dcfcb8b98"
           }
         }
       },
@@ -593,15 +593,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxBounce:\n    int: done := 0\n    @:\n        value := 0\n        next := 0\n\nFxDone:\n    @: value\n    return: @FxBounce\n    done:\n        @: result := (merge(@FxBounce, ()))\n        result\\int\\done := 1\n        result\\@\\value := value\n        return: result\n\nFxMore:\n    @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        @: shape := FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        @: result := (merge(@FxBounce, ()))\n        result\\@\\next := thunk\n        return: result\n\nFxTrampoline:\n    @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(@FxThrows\\call)\n        @: empty := (copy(()))\n        while: current\\int\\done = 0\n            @: record := FxApply\\apply(current\\@\\next empty)\n            current := \\record\n        return: current\\@\\value\n",
+          "code": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n",
           "notes_ru": "Основной листинг — точные определения FxBounce, FxDone, FxMore, FxTrampoline из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxBounce, FxDone, FxMore, FxTrampoline. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 575,
-            "nonblank_lines": 34,
-            "utf8_bytes": 875,
-            "sha256": "5208eb7df8226c6dfe787543d6a45308d8417493ee276ba19e52a2277f9decee"
+            "characters": 547,
+            "nonblank_lines": 33,
+            "utf8_bytes": 828,
+            "sha256": "c29502cc5d3d576315dd79e19964997d287bde243d2e012e3d4eba7c553980d3"
           }
         },
         {
@@ -651,7 +651,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxBounce:\n    int: done := 0\n    @:\n        value := 0\n        next := 0\n\nFxDone:\n    @: value\n    return: @FxBounce\n    done:\n        @: result := (merge(@FxBounce, ()))\n        result\\int\\done := 1\n        result\\@\\value := value\n        return: result\n\nFxMore:\n    @: thunk\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        @: shape := FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        @: result := (merge(@FxBounce, ()))\n        result\\@\\next := thunk\n        return: result\n\nFxTrampoline:\n    @FxBounce: current\n    return: @\n    trampoline:\n        throws: copy(@FxThrows\\call)\n        @: empty := (copy(()))\n        while: current\\int\\done = 0\n            @: record := FxApply\\apply(current\\@\\next empty)\n            current := \\record\n        return: current\\@\\value\n"
+          "core": "FxBounce:\n    done :int 0\n    value :@ 0\n    next :@ 0\n\nFxDone:\n    value :@\n    return: @FxBounce\n    done:\n        result :@ (merge(@FxBounce, ()))\n        result\\done := 1\n        result\\value := value\n        return: result\n\nFxMore:\n    thunk :@\n    return: @\n    more:\n        throws: FxArity FxKernelFailure FxTypeToken\n        shape :@ FxKernel\\signature(subject := thunk)\n        if: length(shape\\inputTypes) != 0\n            throw: FxArity()\n        result :@ (merge(@FxBounce, ()))\n        result\\next := thunk\n        return: result\n\nFxTrampoline:\n    current :@FxBounce\n    return: @\n    trampoline:\n        throws: copy(@(FxThrows\\call))\n        empty :@ (copy(()))\n        while: current\\done = 0\n            record :@ FxApply\\apply(current\\next empty)\n            current := record@\n        return: current\\value\n"
         },
         "Haskell": {
           "implementation": "module Bounce (Bounce, done, more, run) where\n\ndata Bounce a = Done a | More (() -> Bounce a)\n\ndone :: a -> Bounce a\ndone = Done\n\nmore :: (() -> Bounce a) -> Bounce a\nmore = More\n\nrun :: Bounce a -> a\nrun (Done answer) = answer\nrun (More next) = run (next ())\n"
@@ -729,7 +729,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Resource:\n    int: value := 42\n\nTrace:\n    int:\n        mode := 0\n        events := 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\int\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(@FxThrows\\sequence)\n            Trace\\int\\mode := mode\n            Trace\\int\\events := 0\n            int: value := \\bracket(@Acquire\\open, @Release\\close, @Action\\use)\n            return: value * 1000 + Trace\\int\\events\n            catch:\n                @: error\n                FxCallFailure:\n                    return: -Trace\\int\\events\n",
+          "code": "Resource:\n    value :int 42\n\nTrace:\n    mode :int 0\n    events :int 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        resource :@\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\value\n    Release:\n        resource :@\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        mode :int\n        return: int\n        run:\n            throws: copy(@(FxThrows\\sequence))\n            Trace\\mode := mode\n            Trace\\events := 0\n            value :int (bracket(@(Acquire\\open), @(Release\\close), @(Action\\use)))@\n            return: value * 1000 + Trace\\events\n            catch:\n                error :@\n                FxCallFailure:\n                    return: -Trace\\events\n",
           "notes_ru": "В этом закрытом наборе Acquire/Action объявляют только ResourceFailure, Release не объявляет отказов. FxApply оборачивает только объявленные отказы своего target, а инфраструктурные отказы bracket идут отдельно. Поэтому здесь FxCallFailure означает именно ResourceFailure; проверка его имени и повторный throw не нужны. Payload принимается обычным @-параметром error, чтобы сохранить арность handler. FxCallFailure полностью обработан и не повторяется в outward throws. Общий клиент с произвольными callbacks обязан анализировать свой набор отказов. Доказательство: review/084_failure_boundary.md. Общие Trace\\lib\\eval и Trace\\lib\\code имеют явные входы x и failureMode: acquire вызывает lib\\code(1 2), action — lib\\code(2 1), release — lib\\eval(3). code передаёт x в eval(x), а обновление журнала явно читает и пишет Trace\\events. Договор отказов и освобождение ресурса сохранены.",
           "notes_en": "This closed callback set declares only ResourceFailure in acquire/action and no release failures. FxApply wraps only the target-declared failures; bracket infrastructure failures propagate under their separate names. Consequently this handler needs no failure-name comparison or rethrow. Its ordinary @ payload parameter preserves handler arity. FxCallFailure is fully handled and omitted from outward throws. A generic caller must review its own callback failure set; see review/084_failure_boundary.md. The shared Trace\\lib\\eval and Trace\\lib\\code use declared x and failureMode inputs: acquire calls lib\\code(1 2), action calls lib\\code(2 1), and release calls lib\\eval(3). code forwards x through eval(x), and the update explicitly reads and writes Trace\\events. Failure contracts and resource cleanup remain unchanged.",
           "depends_on": [
@@ -737,10 +737,10 @@
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 655,
-            "nonblank_lines": 47,
-            "utf8_bytes": 1182,
-            "sha256": "9ab4129bd503b561cecaa2e995757ccfa25fc8bb3fc5c7e968007fa8e37f8c45"
+            "characters": 629,
+            "nonblank_lines": 46,
+            "utf8_bytes": 1141,
+            "sha256": "de8912a30e7a44f79caa760cf2006e3c15367119954bd746552dd48003c1d312"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -788,8 +788,8 @@
       ],
       "variants": {
         "LMX": {
-          "procedural": "Around:\n    @: acquire release action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource := acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value := 42\n\nTrace:\n    int:\n        mode := 0\n        events := 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\int\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\int\\mode := mode\n            Trace\\int\\events := 0\n            int: value := Around\\use(@Acquire\\open, @Release\\close, @Action\\use)\n            return: value * 1000 + Trace\\int\\events\n            catch:\n                ResourceFailure:\n                    return: -Trace\\int\\events\n",
-          "functional": "Resource:\n    int: value := 42\n\nTrace:\n    int:\n        mode := 0\n        events := 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\int\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(@FxThrows\\sequence)\n            Trace\\int\\mode := mode\n            Trace\\int\\events := 0\n            int: value := \\bracket(@Acquire\\open, @Release\\close, @Action\\use)\n            return: value * 1000 + Trace\\int\\events\n            catch:\n                @: error\n                FxCallFailure:\n                    return: -Trace\\int\\events\n"
+          "procedural": "Around:\n    @: acquire release action\n    return: int\n    use:\n        throws: ResourceFailure\n        resource :@ acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    value :int 42\n\nTrace:\n    mode :int 0\n    events :int 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        resource :@\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\value\n    Release:\n        resource :@\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        mode :int\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            value :int Around\\use(@(Acquire\\open), @(Release\\close), @(Action\\use))\n            return: value * 1000 + Trace\\events\n            catch:\n                ResourceFailure:\n                    return: -Trace\\events\n",
+          "functional": "Resource:\n    value :int 42\n\nTrace:\n    mode :int 0\n    events :int 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        resource :@\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\value\n    Release:\n        resource :@\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        mode :int\n        return: int\n        run:\n            throws: copy(@(FxThrows\\sequence))\n            Trace\\mode := mode\n            Trace\\events := 0\n            value :int (bracket(@(Acquire\\open), @(Release\\close), @(Action\\use)))@\n            return: value * 1000 + Trace\\events\n            catch:\n                error :@\n                FxCallFailure:\n                    return: -Trace\\events\n"
         },
         "Haskell": {
           "standard": "module ExecuteAroundExample where\nimport Control.Exception (Exception, bracket, throwIO, try)\nimport Data.IORef (newIORef, modifyIORef', readIORef)\n\nnewtype Resource = Resource Int\ndata ResourceFailure = ResourceFailure deriving Show\ninstance Exception ResourceFailure\n\nrun :: Int -> IO Int\nrun mode = do\n  events <- newIORef 0\n  let note n = modifyIORef' events (\\x -> x * 10 + n)\n      failure = throwIO ResourceFailure\n      acquire = do\n        note 1\n        if mode == 2 then failure else pure (Resource 42)\n      action (Resource value) = do\n        note 2\n        if mode == 1 then failure else pure value\n      release _ = note 3\n  result <- try (bracket acquire release action) :: IO (Either ResourceFailure Int)\n  logValue <- readIORef events\n  pure (either (const (-logValue)) (\\value -> value * 1000 + logValue) result)\n"
@@ -865,29 +865,29 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "Around:\n    @: acquire release action\n    return: int\n    use:\n        throws: ResourceFailure\n        @: resource := acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    int: value := 42\n\nTrace:\n    int:\n        mode := 0\n        events := 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\int\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            Trace\\int\\mode := mode\n            Trace\\int\\events := 0\n            int: value := Around\\use(@Acquire\\open, @Release\\close, @Action\\use)\n            return: value * 1000 + Trace\\int\\events\n            catch:\n                ResourceFailure:\n                    return: -Trace\\int\\events\n",
+          "code": "Around:\n    @: acquire release action\n    return: int\n    use:\n        throws: ResourceFailure\n        resource :@ acquire()\n        finally:\n            release(resource := resource)\n        return: action(resource := resource)\n\nResource:\n    value :int 42\n\nTrace:\n    mode :int 0\n    events :int 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        resource :@\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\value\n    Release:\n        resource :@\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        mode :int\n        return: int\n        run:\n            Trace\\mode := mode\n            Trace\\events := 0\n            value :int Around\\use(@(Acquire\\open), @(Release\\close), @(Action\\use))\n            return: value * 1000 + Trace\\events\n            catch:\n                ResourceFailure:\n                    return: -Trace\\events\n",
           "source_file": "examples/lmx/procedural/084_execute_around.lm3",
           "contract_id": "functional/084",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 775,
-            "characters_with_whitespace": 1349,
-            "nonblank_lines": 54,
-            "utf8_bytes": 1349,
-            "sha256": "383fc469932fa8369ecda980be29d42cacd40cfe9b258987933fc0258b4cd0e3"
+            "characters": 743,
+            "characters_with_whitespace": 1301,
+            "nonblank_lines": 53,
+            "utf8_bytes": 1301,
+            "sha256": "c7140edf2dab807096f79a22ab3f39393761cb2c7c115ef53780b7e9d5f35aba"
           }
         },
         "functional": {
-          "code": "Resource:\n    int: value := 42\n\nTrace:\n    int:\n        mode := 0\n        events := 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\int\\events := Trace\\int\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\int\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        @: resource\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\int\\value\n    Release:\n        @: resource\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        int: mode\n        return: int\n        run:\n            throws: copy(@FxThrows\\sequence)\n            Trace\\int\\mode := mode\n            Trace\\int\\events := 0\n            int: value := \\bracket(@Acquire\\open, @Release\\close, @Action\\use)\n            return: value * 1000 + Trace\\int\\events\n            catch:\n                @: error\n                FxCallFailure:\n                    return: -Trace\\int\\events\n",
+          "code": "Resource:\n    value :int 42\n\nTrace:\n    mode :int 0\n    events :int 0\n    lib:\n        int: x failureMode\n        eval:\n            Trace\\events := Trace\\events * 10 + x\n        code:\n            throws: ResourceFailure\n            eval()\n            if: Trace\\mode = failureMode\n                throw: ResourceFailure()\n        end: code\n    Acquire:\n        return: @\n        open:\n            throws: ResourceFailure\n            lib\\code(1 2)\n        return: Resource\n    Action:\n        resource :@\n        return: int\n        use:\n            throws: ResourceFailure\n            lib\\code(2 1)\n        return: resource\\value\n    Release:\n        resource :@\n        close:\n            lib\\eval(3)\n        end: close\n    Example:\n        mode :int\n        return: int\n        run:\n            throws: copy(@(FxThrows\\sequence))\n            Trace\\mode := mode\n            Trace\\events := 0\n            value :int (bracket(@(Acquire\\open), @(Release\\close), @(Action\\use)))@\n            return: value * 1000 + Trace\\events\n            catch:\n                error :@\n                FxCallFailure:\n                    return: -Trace\\events\n",
           "source_file": "examples/lmx/084_execute_around.lm3",
           "contract_id": "functional/084",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 655,
-            "characters_with_whitespace": 1182,
-            "nonblank_lines": 47,
-            "utf8_bytes": 1182,
-            "sha256": "9ab4129bd503b561cecaa2e995757ccfa25fc8bb3fc5c7e968007fa8e37f8c45"
+            "characters": 629,
+            "characters_with_whitespace": 1141,
+            "nonblank_lines": 46,
+            "utf8_bytes": 1141,
+            "sha256": "de8912a30e7a44f79caa760cf2006e3c15367119954bd746552dd48003c1d312"
           }
         }
       },
@@ -938,15 +938,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxAround:\n    @: acquire release action arguments := ()\n    return: @\n    around:\n        throws: copy(@FxThrows\\traversal)\n        @:\n            openResource := acquire\n            closeResource := release\n            useResource := action\n            callArguments := arguments\n            resourceArgs := (copy(()))\n        sys\\resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n",
+          "code": "FxAround:\n    @: acquire release action arguments := ()\n    return: @\n    around:\n        throws: copy(@(FxThrows\\traversal))\n        @:\n            openResource := acquire\n            closeResource := release\n            useResource := action\n            callArguments := arguments\n            resourceArgs := (copy(()))\n        sys.resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n",
           "notes_ru": "Основной листинг — точные определения FxAround из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxAround. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 399,
+            "characters": 401,
             "nonblank_lines": 16,
-            "utf8_bytes": 573,
-            "sha256": "0da1381725cc69d18928d57e148f619e2e05a33aec36256df85e7a504c842a05"
+            "utf8_bytes": 575,
+            "sha256": "9e4f0c5d70c903d33151c563d85bfd87cbeb78dbec0895fb5c2bf2ff4d82496d"
           }
         },
         {
@@ -984,7 +984,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxAround:\n    @: acquire release action arguments := ()\n    return: @\n    around:\n        throws: copy(@FxThrows\\traversal)\n        @:\n            openResource := acquire\n            closeResource := release\n            useResource := action\n            callArguments := arguments\n            resourceArgs := (copy(()))\n        sys\\resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n"
+          "core": "FxAround:\n    @: acquire release action arguments := ()\n    return: @\n    around:\n        throws: copy(@(FxThrows\\traversal))\n        @:\n            openResource := acquire\n            closeResource := release\n            useResource := action\n            callArguments := arguments\n            resourceArgs := (copy(()))\n        sys.resize(resourceArgs 1)\n        resourceArgs[0] := FxApply\\apply(openResource, ())\n        finally:\n            FxApply\\apply(closeResource resourceArgs)\n        return: FxApply\\apply(useResource, FxAppend\\append(resourceArgs callArguments))\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE ScopedTypeVariables #-}\nmodule Around (bracket) where\nimport Control.Exception (SomeException, mask, throwIO, try)\n\nbracket :: forall resource released result.\n           IO resource -> (resource -> IO released) ->\n           (resource -> IO result) -> IO result\nbracket acquire release action = mask $ \\restore -> do\n  resource <- acquire\n  outcome <- try (restore (action resource)) :: IO (Either SomeException result)\n  _ <- release resource\n  either throwIO pure outcome\n"
@@ -1067,7 +1067,7 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@curry\\throws) FxRecordArity\n        @: add := curry(@Addition\\apply), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@(curry\\throws)) FxRecordArity\n        @: add := curry(@(Addition\\apply)), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n",
           "notes_ru": "Один общий curry создаёт независимые префиксы 5/100. Повторный add5(1) и полный результат 6101006 сохранены; ветвь 100 вызывается сразу, неиспользуемого saved нет. Действующий вариант с partial остаётся рядом. Полные тела и дополнительная стоимость curry раскрыты в [приложении](CURRY_ADAPTER_VARIANT.md).",
           "notes_en": "One general curry creates independent prefixes 5/100. The repeated add5(1) and result 6101006 remain; the one-use 100 branch is called directly and the unused saved local is removed. The partial alternative remains; complete curry bodies and dependency cost are disclosed in CURRY_ADAPTER_VARIANT.md.",
           "depends_on": [
@@ -1075,10 +1075,10 @@
           ],
           "primary_variant": "functional",
           "metrics": {
-            "characters": 206,
+            "characters": 210,
             "nonblank_lines": 11,
-            "utf8_bytes": 294,
-            "sha256": "c7b1029c246ed61edb327086722274ff3fafbadb1963feb231916b365cf5185d"
+            "utf8_bytes": 298,
+            "sha256": "d8cb6a43afae7e13b35d0b8ea15e1d14ec1b6f64cb81f090a3b0397150312ead"
           },
           "publication_role": "compatibility_mirror_not_separate_comparison"
         },
@@ -1126,8 +1126,8 @@
       ],
       "variants": {
         "LMX": {
-          "procedural": "CapturePrototype:\n    int: saved := 0\n    @: operation := 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            @: owner := parent()\n            return: owner\\@\\operation(owner\\int\\saved second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        @:\n            add5 := Curry\\capture(@Addition\\apply, 5)\n            add100 := Curry\\capture(@Addition\\apply, 100)\n        int: saved := 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
-          "functional": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@curry\\throws) FxRecordArity\n        @: add := curry(@Addition\\apply), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n"
+          "procedural": "CapturePrototype:\n    saved :int 0\n    operation :@ 0\n    inputs:\n        second :int\n        return: int\n        apply:\n            owner :@ parent()\n            return: owner\\operation(owner\\saved second)\n\nCurry:\n    binary :@\n    first :int\n    return: @\n    capture:\n        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))\n        return: @(instance\\inputs\\apply)\n\nAddition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        @:\n            add5 := Curry\\capture(@(Addition\\apply), 5)\n            add100 := Curry\\capture(@(Addition\\apply), 100)\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "functional": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@(curry\\throws)) FxRecordArity\n        @: add := curry(@(Addition\\apply)), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n"
         },
         "Haskell": {
           "standard": "module CurryingExample where\n\nadd :: Int -> Int -> Int\nadd first second = first + second\n\ndemo :: Int\ndemo = let add5 = add 5\n       in add5 1 * 1000000 + add 100 1 * 1000 + add5 1\n"
@@ -1218,29 +1218,29 @@
       ],
       "lmx_variants": {
         "procedural": {
-          "code": "CapturePrototype:\n    int: saved := 0\n    @: operation := 0\n    inputs:\n        int: second\n        return: int\n        apply:\n            @: owner := parent()\n            return: owner\\@\\operation(owner\\int\\saved second)\n\nCurry:\n    @: binary\n    int: first\n    return: @\n    capture:\n        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))\n        return: @instance\\inputs\\apply\n\nAddition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        @:\n            add5 := Curry\\capture(@Addition\\apply, 5)\n            add100 := Curry\\capture(@Addition\\apply, 100)\n        int: saved := 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
+          "code": "CapturePrototype:\n    saved :int 0\n    operation :@ 0\n    inputs:\n        second :int\n        return: int\n        apply:\n            owner :@ parent()\n            return: owner\\operation(owner\\saved second)\n\nCurry:\n    binary :@\n    first :int\n    return: @\n    capture:\n        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))\n        return: @(instance\\inputs\\apply)\n\nAddition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        @:\n            add5 := Curry\\capture(@(Addition\\apply), 5)\n            add100 := Curry\\capture(@(Addition\\apply), 100)\n        saved :int 1000\n        return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)\n",
           "source_file": "examples/lmx/procedural/085_currying.lm3",
           "contract_id": "functional/085",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 505,
-            "characters_with_whitespace": 758,
+            "characters": 491,
+            "characters_with_whitespace": 737,
             "nonblank_lines": 29,
-            "utf8_bytes": 758,
-            "sha256": "334fa54cc638b207df459cf81b6f5adf5099499980b8b5bc03f6519d9247d757"
+            "utf8_bytes": 737,
+            "sha256": "cded7eb9f3f5bb1631aaf9c0980612b8361e7eac9a67e5673e221e44f0b658d0"
           }
         },
         "functional": {
-          "code": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@curry\\throws) FxRecordArity\n        @: add := curry(@Addition\\apply), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n",
+          "code": "Addition:\n    int: first second\n    return: int\n    apply:\n        return: first + second\n\nDemo:\n    return: int\n    run:\n        throws: copy(@(curry\\throws)) FxRecordArity\n        @: add := curry(@(Addition\\apply)), add5 := add(5)\n        return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)\n",
           "source_file": "examples/lmx/085_currying.lm3",
           "contract_id": "functional/085",
           "runtime_execution": "NOT_RUN",
           "metrics": {
-            "characters": 206,
-            "characters_with_whitespace": 294,
+            "characters": 210,
+            "characters_with_whitespace": 298,
             "nonblank_lines": 11,
-            "utf8_bytes": 294,
-            "sha256": "c7b1029c246ed61edb327086722274ff3fafbadb1963feb231916b365cf5185d"
+            "utf8_bytes": 298,
+            "sha256": "d8cb6a43afae7e13b35d0b8ea15e1d14ec1b6f64cb81f090a3b0397150312ead"
           }
         }
       },
@@ -1256,7 +1256,7 @@
         {
           "file": "examples/lmx/variants/085_currying_core.lm3",
           "counts_as_primary": false,
-          "sha256": "d0f04c6d700cab0760a006b19cf566d1d5362a1dc409854e022af03b9e3399ff",
+          "sha256": "75841766a252175531536ca8f3cf64fa67cf64e4bfbef678044e117396acadfe",
           "role": "Alternative using partial; distinct from the two compared styles, retained as an additional source."
         }
       ],
@@ -1300,15 +1300,15 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@FxThrows\\capture)\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @FxForwardEngine\\run, emptyPayload, info\\throws, policy)\n",
+          "code": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n",
           "notes_ru": "Основной листинг — точные определения FxPartial из действующих исходников пакета. Публичные операции являются частью ядра; общие зависимости посчитаны отдельно в [реестре](IMPLEMENTATION_DEPENDENCIES.md). Другая версия библиотеки для этого примера не выбирается. Сам этот фрагмент не объявлен самостоятельной реализацией ядра.",
           "notes_en": "The primary listing is the exact production definitions FxPartial. Public operations belong to the single core; shared dependencies are measured separately in the dependency ledger. No alternate library edition is selected. This component fragment is not presented as a standalone kernel implementation.",
           "primary_variant": "core",
           "metrics": {
-            "characters": 501,
+            "characters": 505,
             "nonblank_lines": 16,
-            "utf8_bytes": 693,
-            "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
+            "utf8_bytes": 697,
+            "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
           }
         },
         {
@@ -1346,7 +1346,7 @@
       ],
       "variants": {
         "LMX": {
-          "core": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@FxThrows\\capture)\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @FxForwardEngine\\run, emptyPayload, info\\throws, policy)\n"
+          "core": "FxPartial:\n    @: operation prefix\n    return: @\n    partial:\n        throws: copy(@(FxThrows\\capture))\n        @: target := operation, info := FxKernel\\signature(subject := target)\n        int: n := length(info\\inputTypes), k := length(prefix)\n        if: k > n\n            throw: FxArity()\n        @:\n            captured := FxCapturePrefix\\capture(info\\inputTypes prefix)\n            remaining := FxSlice\\slice(info\\inputTypes, k, n - k)\n            contract := FxSignatures\\make(remaining info\\resultType)\n            policy := FxPrefixPolicy\\make(target captured)\n            emptyPayload := ()\n        return: FxWrap\\make(contract, @(FxForwardEngine\\run), emptyPayload, info\\throws, policy)\n"
         },
         "Haskell": {
           "implementation": "{-# LANGUAGE DataKinds, GADTs, KindSignatures, TypeFamilies, TypeOperators #-}\nmodule Partial (Args(..), Callable(..), Append, appendArgs, partial) where\nimport Data.Kind (Type)\n\ndata Args (types :: [Type]) where\n  Nil :: Args '[]\n  (:&) :: value -> Args rest -> Args (value ': rest)\ninfixr 5 :&\n\ntype family Append prefix rest where\n  Append '[] rest = rest\n  Append (value ': prefix) rest = value ': Append prefix rest\n\nappendArgs :: Args prefix -> Args rest -> Args (Append prefix rest)\nappendArgs Nil rest = rest\nappendArgs (value :& prefix) rest = value :& appendArgs prefix rest\n\nnewtype Callable inputs result = Callable { invoke :: Args inputs -> result }\n\npartial :: Callable (Append prefix rest) result -> Args prefix -> Callable rest result\npartial (Callable operation) prefix =\n  Callable (\\rest -> operation (appendArgs prefix rest))\n"

@@ -1,5 +1,5 @@
 Functions:
-    int: x
+    x :int
     return: int
     twice:
         return: x * 2

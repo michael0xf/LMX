@@ -1,9 +1,9 @@
 Steps:
     Example:
-        int: n
+        n :int
         return: int
         run:
-            int: value := 1
+            value :int 1
             while: n > 0
                 value := 1 - value
                 n -= 1

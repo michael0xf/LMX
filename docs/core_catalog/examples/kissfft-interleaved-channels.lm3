@@ -4,15 +4,15 @@ include: "../bindings/math.lm2"
 KissfftInterleavedChannels:
     return: int
     run:
-        [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
-        [8]math\transform\kissfft\kiss_fft_cpx: interleaved
+        values :[8]float [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+        interleaved :[8]math\transform\kissfft\kiss_fft_cpx
         [4]math\transform\kissfft\kiss_fft_cpx: left right
-        int: i := 0
+        i :int 0
         while: i < 8
             interleaved[i]\r := values[i]
             interleaved[i]\i := 0.0
             i := i + 1
-        math\transform\kissfft\kiss_fft_cfg: plan := math\transform\kiss_fft_alloc(4 0 0 0)
+        plan :math\transform\kissfft\kiss_fft_cfg math\transform\kiss_fft_alloc(4 0 0 0)
         Standard\assert(plan != 0)
         math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
         math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)

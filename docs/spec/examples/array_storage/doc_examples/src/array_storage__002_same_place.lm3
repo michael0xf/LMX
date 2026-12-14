@@ -1,5 +1,5 @@
 Example:
-    [2][2][2]int: arr
+    arr :[2][2][2]int
     return: int
     run:
         arr[5] := 42

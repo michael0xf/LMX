@@ -37,59 +37,57 @@ The procedure follows the three passes in Python. It counts incoming edges, queu
 
 ```lmx
 TopoState:
-    @:
-        graph := 0
-        degree := 0
-        queue := 0
-    int:
-        n := 0
-        head := 0
-        tail := 0
+    graph :@ 0
+    degree :@ 0
+    queue :@ 0
+    n :int 0
+    head :int 0
+    tail :int 0
 
 Topological:
     @: graph traverse
     return: @FxMaybe
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) FxRecordArity
-        @: state := (merge(@TopoState, ()))
-        state\@\graph := graph
-        state\int\n := length(graph)
-        state\@\degree := AlgorithmArray\make([]int, state\int\n, (0 record))
-        state\@\queue := FxSeqAllocate\make([]int, state\int\n)
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxApply\apply\throws)) FxRecordArity
+        state :@ (merge(@TopoState, ()))
+        state\graph := graph
+        state\n := length(graph)
+        state\degree := AlgorithmArray\make([]int, state\n, (record(0)))
+        state\queue := FxSeqAllocate\make([]int, state\n)
         FxApply\apply(traverse, FxOne\make(state))
-        if: state\int\tail != state\int\n
+        if: state\tail != state\n
             return: none()
-        return: some(state\@\queue)
+        return: some(state\queue)
 
 TopoCount:
-    @: state
+    state :@
     int: ignored vertex
     return: int
     run:
         throws: ReceiverIndex
-        state\@\degree[vertex] += 1
+        state\degree[vertex] += 1
         return: 0
 
 TopoEnqueue:
-    @: state
-    int: vertex
+    state :@
+    vertex :int
     return: int
     run:
         throws: ReceiverIndex
-        if: state\@\degree[vertex] = 0
-            state\@\queue[state\int\tail] := vertex
-            state\int\tail += 1
+        if: state\degree[vertex] = 0
+            state\queue[state\tail] := vertex
+            state\tail += 1
         return: vertex
 
 TopoRemove:
-    @: state
+    state :@
     int: tail vertex
     return: int
     run:
         throws: ReceiverIndex
-        state\@\degree[vertex] -= 1
-        if: state\@\degree[vertex] = 0
-            state\@\queue[tail] := vertex
+        state\degree[vertex] -= 1
+        if: state\degree[vertex] = 0
+            state\queue[tail] := vertex
             tail += 1
         return: tail
 ```
@@ -100,16 +98,16 @@ TopoRemove:
 
 ```lmx
 TopoProcedural:
-    @: graph
+    graph :@
     return: @FxMaybe
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex FxRecordArity
-        int: n := length(graph)
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) ReceiverIndex FxRecordArity
+        n :int length(graph)
         @:
-            degree := AlgorithmArray\make([]int, n, (0 record))
+            degree := AlgorithmArray\make([]int, n, (record(0)))
             order := FxSeqAllocate\make([]int n)
         int: i := 0, j := 0
-        @: row
+        row :@
         while: i < n
             row := graph[i]
             j := 0
@@ -117,20 +115,20 @@ TopoProcedural:
                 degree[row[j]] += 1
                 j += 1
             i += 1
-        int: tail := 0
+        tail :int 0
         i := 0
         while: i < n
             if: degree[i] = 0
                 order[tail] := i
                 tail += 1
             i += 1
-        int: head := 0
+        head :int 0
         while: head < tail
             row := graph[order[head]]
             head += 1
             j := 0
             while: j < length(row)
-                int: vertex := row[j]
+                vertex :int row[j]
                 degree[vertex] -= 1
                 if: degree[vertex] = 0
                     order[tail] := vertex
@@ -150,29 +148,29 @@ TopoRow:
     @: state row
     return: int
     count:
-        throws: copy(@foldl\throws) copy(@partial\throws)
-        return: \foldl(row, (0 record), partial(@TopoCount\run, (state)))
+        throws: copy(@(foldl\throws)) copy(@(partial\throws))
+        return: (foldl(row, (record(0)), partial(@(TopoCount\run), (state))))@
 
 TopoVisit:
-    @: state
+    state :@
     return: int
     next:
-        throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
+        throws: copy(@(foldl\throws)) copy(@(partial\throws)) Stop ReceiverIndex
         if: state\int\head = state\int\tail
             throw: Stop()
-        int: vertex := state\@\queue[state\int\head]
+        vertex :int state\@\queue[state\int\head]
         state\int\head += 1
-        state\int\tail := \foldl(state\@\graph[vertex], (state\int\tail record), partial(@TopoRemove\run, (state)))
+        state\int\tail := (foldl(state\@\graph[vertex], (record(state\int\tail)), partial(@(TopoRemove\run), (state))))@
         return: vertex
 
 TopoFunctional:
-    @: state
+    state :@
     return: int
     run:
-        throws: copy(@map\throws) copy(@range\throws) copy(@collect\throws) copy(@partial\throws)
-        map(state\@\graph, partial(@TopoRow\count, (state)))
-        map(range(0 state\int\n), partial(@TopoEnqueue\run, (state)))
-        collect(partial(@TopoVisit\next, (state)))
+        throws: copy(@(map\throws)) copy(@(range\throws)) copy(@(collect\throws)) copy(@(partial\throws))
+        map(state\@\graph, partial(@(TopoRow\count), (state)))
+        map(range(0 state\int\n), partial(@(TopoEnqueue\run), (state)))
+        collect(partial(@(TopoVisit\next), (state)))
         return: 0
 ```
 
@@ -240,7 +238,7 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
 | LMX — procedural | 791 | 49 |
-| LMX — functional | 1868 | 87 |
+| LMX — functional | 1826 | 85 |
 | Python | <span style="color:#176233"><u>333</u></span> | 15 |
 | Java | 423 | 18 |
 

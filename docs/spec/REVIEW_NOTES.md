@@ -44,8 +44,7 @@ been replaced.
 
 The clean graph is the complete literal source, including terminal primitive
 declarations in their direct `{type value}` representation. Receiver records,
-including `for`, `if`, `merge`, `copy`, and `import`, remain as written. All semantic
-computation and transformation occurs in namespace.
+including `for`, `if`, `merge`, `copy`, and `import`, remain as written. Finished built-in constant expressions are folded by the graph builder. Frame-dependent computation remains in the source graph and produces local values when reached.
 
 This rule now constrains the descriptions of argument replacement, expression
 evaluation, source copying, stream reception, and import. A result can contain
@@ -102,16 +101,14 @@ operation-scoped bindings, runtime tables, arenas, and scheduling remain their
 existing mechanisms. The clarification does not remove physically stored header
 fields or require recalculating them from source text at each access.
 
-The receiving `context` control is explicit: read its ordinary declaration in the same
-graph, and let generated methods reflect receiving opt-in, computed-type formal positions,
-and unmarked lexical controls. The caller requires no modifier for dynamic reading or own-place filling; direct dynamic writes to its selected place require `context` on that source declaration and the ordinary lexical write rules. Do not add a second
+The receiving `context` control is explicit and typed. Translation reads its ordinary declaration and address mark in the same graph; generated methods reflect receiving opt-in, computed-type formal positions and unmarked lexical controls. Native L2 does not reread modifier names or marks automatically at runtime. The caller requires no modifier for dynamic reading or own-place filling; direct dynamic writes to its selected place require `context` on that source declaration and the ordinary lexical write rules. Do not add a second
 binary graph marked with binding permission, initialization, or other node flags. Historical
 working-copy receipts are labeled obsolete provenance, not permission to restore
 that representation under an alternative name.
 
 ## 3. Integrated changes
 
-Current rule reconciliation: [1 December 2026](REVISION_2026-12-01_LMX.md). The following contract table is updated; dated execution receipts elsewhere on this page remain historical.
+Current rule reconciliation: [14 December repair](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md); the [1 December edition](REVISION_2026-12-01_LMX.md) is historical. The following contract table is updated; dated execution receipts elsewhere on this page remain historical.
 
 | Area | Resulting contract | Principal files |
 | --- | --- | --- |
@@ -120,19 +117,19 @@ Current rule reconciliation: [1 December 2026](REVISION_2026-12-01_LMX.md). The 
 | Named signature | name :: data consumes a declaration identifier and the complete right-hand DATA; it creates a constant positional signature description | Semantics, grammar, L2, guide |
 | Structural versus signature matching | A structural template checks its required tree; positional signature matching checks ordered input types/count and result contract | Semantics, L2, kernel, CORE |
 | Selection | Explicit target first, known ordered DATA places, one actual sequence; computed lmx resumes the common processor without replaying effects | Semantics, L2, guide |
-| Binding | Own actual/default/autofill places; transparent caller place; former own-copy fallback; derived uninit for the specified inline local | Semantics, L2, kernel, CORE |
+| Binding | Explicit actual, active lexical source, own default and permitted contextual fallback fill distinct call places; a free lexical name addresses its found outer place | Semantics, L2, kernel, CORE |
 | Admission stages | The clean graph stores the written declarations. Call compilation checks statically known candidates. Required build tests run after L1/C generation and before machine compilation. Reached interpreted calls apply `satisfies`, native calls use their prepared contract, and either path can call `satisfies` explicitly. [Admission](LMX_semantics.en.md#admission) | Semantics, guide, kernel, CORE |
 | Receiving `context` | Only the receiver permits caller lookup; plain receivers remain lexical, computed-type DATA declarations retain formal positions, and explicit passing remains ordinary | Semantics, guide, kernel |
 | Declaration actuals | The receiving contract preserves the declaration as DATA without executing its initializer during supply | Semantics, guide, kernel |
 | Iterate behavior | Step repeatedly executes the retained declaration; body uses the same receiving item and its original live demo.total place without an extra initializer call | Guide, semantics, coding instruction |
-| Operands | Binary infix left/depth/right; separately declared unary prefix depth/right and suffix left/depth; bilateral match first. Each side is one argument. Grouping preserves each expression and LMX Array boundary; the selected operation consumes the grouped input. | Semantics, grammar, L2, guide |
+| Operands | Explicit sys.operators registrations carry operation/template; left/right flags select prefix, suffix or binary attachment. T and explicit depth are not operand sides. Ordinary and registered uses can share one method address; each side consumes one occurrence. | Semantics, grammar, L2, guide |
 | Raw expression arguments | Original occurrence/context, explicit sys eval, no hidden evaluation by dereference, no permanent graph cache | Semantics, guide, kernel |
-| Expression order | LMX demand dependencies and per-evaluation effect count; exact C-relative precedence and associativity for C counterparts, extended by additional LMX operations including power | Semantics, grammar, coding instruction |
-| Sys name/priority | Identifier spelling without value lookup; priority from the available operand's ordinary properties | Semantics, L2, guide |
+| Expression order | Unary operators adjoin; binary operators use spaces. User operators have the highest expression-precedence class. Address-taking binds above postfix dereference, then path transitions. Other established built-in precedence and effect dependencies remain | Semantics, grammar, coding instruction |
+| Sys name/priority | Written identifier spelling is retained; known names resolve to addresses before native execution. Built-in priority queries do not replace user-operator registration | Semantics, L2, guide |
 | Import | Root const declarations, including intrinsically constant user Structures; preserved source identity/parent; multiple sources | Semantics, guide |
 | Copy and merge | Copy transfers stored slot addresses and keeps original targets/parents. Merge deeply copies its used graph with one shared reference/parent map; first source supplies model slots | Semantics, L2, kernel, guide |
 | Stream input and result | Common CODE source consumption; input source count separate from output count; whole named sources use @Struct; no implicit destination model | All affected contracts and the field-stream observations |
-| Arrays and physical types | Common variable-length descriptor/storage model; direct canonical TypeRef immediately before value; ownership intervals do not determine type | L2, kernel, CORE |
+| Arrays and physical types | Static shared descriptions and frame-local computed descriptions retain the source requirement; modifiers use true-only address sets. Instance creation follows ordinary place filling. The record prefix references the declared type; ownership intervals do not determine it | L2, kernel, CORE |
 | Uninitialized graph leaves and graph assignment | `uninit:T` is code only with zero payload; no graph write into it; frame assignment leaves source unchanged; P01 resolved by the author | Semantics, L2, kernel, guide |
 | Native/editing | Explicit compilation/update boundary; no restoration of old load-dirty or automatic invalidation mechanisms | Semantics, L2, kernel |
 | Complete program and R0 | Full graph plus compiled-method binary; R0 C method with a local graph pointer; interpreter also uses binary R0; no disguised working graph | CORE, kernel, coding instruction, semantics, L2, guide |

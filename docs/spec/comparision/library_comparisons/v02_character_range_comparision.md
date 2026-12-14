@@ -1,10 +1,10 @@
 # Inclusive range: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [V02](../haskell_comparision/source/lmx/V02.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#v02).
+Edition: 2026-12-14. Client: [V02](../haskell_comparision/source/lmx/V02.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#v02).
 
 ## Contract
 
-Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand receives one right group and checks its two bounds under its own contract; it uses comparison priority. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.
+Two inclusive bounds, original ordered types, no int conversion, reversed interval false. The LMX operand receives one right group and checks its two bounds under its own contract; it is explicitly registered as binary and has user-operator precedence. Haskell fixes two bounds by a pair and requires Ord. Neither helper is a regular-expression matcher.
 
 LMX public names: `between`. These names belong to the proposed core; no user library import is needed.
 
@@ -16,18 +16,15 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxBetween:
-    lmx: T
-    @: left
-    operatorPriority: "<="
-    @: right
+    @: left right
     required: left right
     return: int
     between:
         throws: RangeArity
-        @: bounds := \right
+        bounds :@ right@
         if: length(bounds) != 2
             throw: RangeArity()
-        return: \bounds[0] <= \left && \left <= \bounds[1]
+        return: bounds[0]@ <= left@ && left@ <= bounds[1]@
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -56,8 +53,8 @@ between value (lower, upper) = lower <= value && value <= upper
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 199 | 13 | 306 |
-| All reachable LMX source roots, counted once | 199 | 13 | 306 |
+| LMX entry definitions shown above | 169 | 10 | 258 |
+| All reachable LMX source roots, counted once | 169 | 10 | 258 |
 | Complete Haskell comparison module | 315 | 6 | 373 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

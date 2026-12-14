@@ -34,11 +34,13 @@ AUDIT = ROOT / 'tests/effect_formatting_review.json'
 REGEN = ROOT / 'tests/effect_regeneration_review.json'
 HEADER = re.compile(rf'^( *)(?:independent:\s*)?({IDENT}):\s*$')
 DECL = re.compile(r'^( *)throws:\s*(.*?)\s*$')
-COPY = re.compile(rf'copy\(\s*@?({QUALIFIED})\s*\)|copy:\s*({QUALIFIED})')
+COPY_PATH = rf'(?:(?:sys|math|c|py)\.)?{QUALIFIED}'
+COPY = re.compile(rf'copy\(\s*(?:@\(\s*({COPY_PATH})\s*\)|@?({COPY_PATH}))\s*\)|copy:\s*({COPY_PATH})')
 
 # OPERATION_FORMS.md §4.1 and kernel/binding.lm2 expose these two paths.
 # The package does not supply the system operations' failure names.
-SYSTEM_COPIES = frozenset({r'sys\resize\throws', r'sys\reserve\throws'})
+SYSTEM_COPIES = frozenset({r'sys.resize\throws', r'sys.reserve\throws',
+                           r'sys\resize\throws', r'sys\reserve\throws'})
 
 # These readable names identify exact conservative declarations, not categories
 # inferred from code. Unknown future sets remain inline until explicitly named.
@@ -220,7 +222,7 @@ class Source:
         names = set()
         copies = set()
         entries = []
-        token = re.compile(rf'copy\(\s*@?{QUALIFIED}\s*\)|copy:\s*{QUALIFIED}|{IDENT}')
+        token = re.compile(COPY.pattern + rf'|{IDENT}')
         for line in self.entries(span):
             offset = 0
             for match in token.finditer(line):
@@ -233,7 +235,10 @@ class Source:
         for entry in entries:
             match = COPY.fullmatch(entry)
             if match:
-                target = canonical_path(match.group(1) or match.group(2))
+                written = next(value for value in match.groups() if value is not None)
+                service = re.match(r'^(sys|math|c|py)\.', written)
+                target = (service[0] + canonical_path(written[service.end():])
+                          if service else canonical_path(written))
                 if target not in self.headers:
                     parts = path_parts(span.key)
                     for size in range(len(parts), 0, -1):
@@ -276,7 +281,7 @@ class Source:
 
 
 def inline(names, indent=0, copies=()):
-    entries = [spell(n) for n in names] + [f'copy(@{path})' for path in copies]
+    entries = [spell(n) for n in names] + [f'copy(@({path}))' for path in copies]
     line = ' ' * indent + 'throws:' + (' ' + ' '.join(entries) if entries else '')
     if len(line) <= 110 or len(entries) <= 1:
         return line + '\n'
@@ -284,7 +289,7 @@ def inline(names, indent=0, copies=()):
 
 
 def reference(name, indent=0):
-    return ' ' * indent + f'throws: copy(@{BANK_ROOT}\\{name})\n'
+    return ' ' * indent + f'throws: copy(@({BANK_ROOT}\\{name}))\n'
 
 
 def field(name, names):

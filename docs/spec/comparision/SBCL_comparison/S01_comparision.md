@@ -81,8 +81,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 261 | 445 | 17 |
-| LMX — функциональный | 120 | 174 | 7 |
+| LMX — процедурный | 261 | 443 | 17 |
+| LMX — функциональный | 142 | 203 | 8 |
 | Common Lisp / SBCL | 143 | 172 | 3 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -91,18 +91,18 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     int: gain offset
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []int: calibrated := []
-        sys\resize(calibrated, length(items))
+        throws: copy(@(sys.resize\throws))
+        calibrated :[]int []
+        sys.resize(calibrated, length(items))
         int:
             total := 0
             i := 0
         while: i < length(items)
-            int: value := items[i] * gain + offset
+            value :int (items[i] * gain + offset)
             calibrated[i] := value
             total += value
             i += 1
@@ -115,15 +115,16 @@ Example:
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     int: gain offset
     return: @
     run:
-        []int: calibrated := items * gain + offset
-        return: (calibrated; (+ 0 copy(calibrated)))
+        throws: copy(@(sum\throws))
+        calibrated :[]int (items * gain + offset)
+        return: (calibrated; sum(calibrated)@)
 ```
 
-[Полный исходник](source/lmx/S01.lm3). 120 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S01.lm3). 142 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

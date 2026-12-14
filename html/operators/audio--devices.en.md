@@ -12,8 +12,8 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_miniaudio.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L40562) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
-| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L58765) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
+| miniaudio | [Help](../../docs/core_catalog/bindings/media_miniaudio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/media_miniaudio.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L39573) | Create audio devices and process PCM with explicit ownership; scalar gain conversion needs no audio device. |
+| SDL 3 | [Help](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#example) | [Adapters](../../docs/core_catalog/bindings/audio.lm2#L57301) | SDL3 provides platform, input, audio and graphics services together with portable standard-library utilities. |
 
 <a id="purpose-devices"></a>
 ## Devices and streams
@@ -31,13 +31,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 | `callback`, `userdata` | Stream-processing callback and its user data. |
 | `chmap`, `count`, `gain` | `chmap` maps channels and `count` is its entry count; `gain` is linear stream gain. |
 
-- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58809)
+- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
 
   Use this function to query if an audio device is paused.
 
   **Result:** true if device is valid and paused, false otherwise.
 
-  **Call shape [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58809):**
+  **Call shape [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454):**
 
   ```lm2
   audio\sdl\AudioDevicePaused(input_devid)
@@ -64,19 +64,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1986)
 
-  Source: [SDL_audio.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-837) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802) · [SDL_audio.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-857) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802)
+  Source: [SDL_audio.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-837) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447) · [SDL_audio.h:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-857) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e2a3bd8cf223127f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_AudioDevicePaused](https://wiki.libsdl.org/SDL3/SDL_AudioDevicePaused) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L59540)
+- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
 
   Use this function to query if an audio device associated with a stream is paused.
 
   **Result:** true if device is valid and paused, false otherwise.
 
-  **Call shape [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L59540):**
+  **Call shape [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053):**
 
   ```lm2
   audio\sdl\AudioStreamDevicePaused(input_stream)
@@ -99,20 +99,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2329)
 
-  Source: [SDL_audio.h:1771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1771) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1788) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1771) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1788) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2be7209912e320ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_AudioStreamDevicePaused](https://wiki.libsdl.org/SDL3/SDL_AudioStreamDevicePaused) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59074)
+- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
 
   Bind a single audio stream to an audio device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59074):**
+  **Call shape [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587):**
 
   ```lm2
   audio\sdl\BindAudioStream(input_devid input_stream)
@@ -136,20 +136,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2140)
 
-  Source: [SDL_audio.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-978) · [LMX adapter: audio.lm2:59065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59065) · [SDL_audio.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-997) · [LMX adapter: audio.lm2:59065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59065)
+  Source: [SDL_audio.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-978) · [LMX adapter: audio.lm2:57578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57578) · [SDL_audio.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-997) · [LMX adapter: audio.lm2:57578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_352134462101df2b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_BindAudioStream](https://wiki.libsdl.org/SDL3/SDL_BindAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L59090)
+- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
 
   Bind a list of audio streams to an audio device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L59090):**
+  **Call shape [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603):**
 
   ```lm2
   audio\sdl\BindAudioStreams(input_devid input_streams input_num_streams)
@@ -191,20 +191,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2050)
 
-  Source: [SDL_audio.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-938) · [LMX adapter: audio.lm2:59079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59079) · [SDL_audio.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-976) · [LMX adapter: audio.lm2:59079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59079)
+  Source: [SDL_audio.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-938) · [LMX adapter: audio.lm2:57592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57592) · [SDL_audio.h:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-976) · [LMX adapter: audio.lm2:57592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57592)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fc1fbdc66ccff967).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_BindAudioStreams](https://wiki.libsdl.org/SDL3/SDL_BindAudioStreams) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59547)
+- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
 
   Clear any pending data in the stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59547):**
+  **Call shape [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060):**
 
   ```lm2
   audio\sdl\ClearAudioStream(input_stream)
@@ -229,17 +229,17 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1497)
 
-  Source: [SDL_audio.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1703) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1722) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1703) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1722) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_721834a4fde3916c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_ClearAudioStream](https://wiki.libsdl.org/SDL3/SDL_ClearAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58846)
+- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
 
   Close a previously-opened audio device.
 
-  **Call shape [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58846):**
+  **Call shape [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491):**
 
   ```lm2
   audio\sdl\CloseAudioDevice(input_devid)
@@ -265,20 +265,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1725)
 
-  Source: [SDL_audio.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-917) · [LMX adapter: audio.lm2:58841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58841) · [SDL_audio.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-936) · [LMX adapter: audio.lm2:58841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58841)
+  Source: [SDL_audio.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-917) · [LMX adapter: audio.lm2:57486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57486) · [SDL_audio.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-936) · [LMX adapter: audio.lm2:57486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57486)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a90f4f058356793d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_CloseAudioDevice](https://wiki.libsdl.org/SDL3/SDL_CloseAudioDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59611)
+- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
 
   Create a new audio stream.
 
   **Result:** a new audio stream on success or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59611):**
+  **Call shape [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124):**
 
   ```lm2
   audio\sdl\CreateAudioStream(input_src_spec input_dst_spec)
@@ -310,17 +310,17 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-439)
 
-  Source: [SDL_audio.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1057) · [LMX adapter: audio.lm2:59603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59603) · [SDL_audio.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1084) · [LMX adapter: audio.lm2:59603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59603)
+  Source: [SDL_audio.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1057) · [LMX adapter: audio.lm2:58116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58116) · [SDL_audio.h:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1084) · [LMX adapter: audio.lm2:58116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3feb93ecc7182f9f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_CreateAudioStream](https://wiki.libsdl.org/SDL3/SDL_CreateAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59592)
+- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
 
   Free an audio stream.
 
-  **Call shape [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59592):**
+  **Call shape [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105):**
 
   ```lm2
   audio\sdl\DestroyAudioStream(input_stream)
@@ -347,20 +347,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1514)
 
-  Source: [SDL_audio.h:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1988) · [LMX adapter: audio.lm2:59587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59587) · [SDL_audio.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2007) · [LMX adapter: audio.lm2:59587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59587)
+  Source: [SDL_audio.h:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1988) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58100) · [SDL_audio.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2007) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_bcef1a17fb144cdb).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_DestroyAudioStream](https://wiki.libsdl.org/SDL3/SDL_DestroyAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59555)
+- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
 
   Tell the stream that you're done sending data, and anything being buffered should be converted/resampled and made available immediately.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59555):**
+  **Call shape [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
 
   ```lm2
   audio\sdl\FlushAudioStream(input_stream)
@@ -383,13 +383,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1080)
 
-  Source: [SDL_audio.h:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1683) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1701) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1683) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1701) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b11485df7eac7eef).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_FlushAudioStream](https://wiki.libsdl.org/SDL3/SDL_FlushAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59142)
+- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
 
   Get the current channel map of an audio device.
 
@@ -397,7 +397,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59142):**
+  **Call shape [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655):**
 
   ```lm2
   audio\sdl\GetAudioDeviceChannelMap(input_devid input_count)
@@ -422,20 +422,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1654)
 
-  Source: [SDL_audio.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-640) · [LMX adapter: audio.lm2:59132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59132) · [SDL_audio.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-661) · [LMX adapter: audio.lm2:59132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59132)
+  Source: [SDL_audio.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-640) · [LMX adapter: audio.lm2:57645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57645) · [SDL_audio.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-661) · [LMX adapter: audio.lm2:57645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57645)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e815cdd4ccb7b0e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioDeviceChannelMap](https://wiki.libsdl.org/SDL3/SDL_GetAudioDeviceChannelMap) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L59060)
+- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
 
   Get the current audio format of a specific audio device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L59060):**
+  **Call shape [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573):**
 
   ```lm2
   audio\sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
@@ -471,20 +471,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1634)
 
-  Source: [SDL_audio.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-605) · [LMX adapter: audio.lm2:59049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59049) · [SDL_audio.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-638) · [LMX adapter: audio.lm2:59049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59049)
+  Source: [SDL_audio.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-605) · [LMX adapter: audio.lm2:57562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57562) · [SDL_audio.h:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-638) · [LMX adapter: audio.lm2:57562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57562)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eefb483c0ed77788).
 
   **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioDeviceFormat](https://wiki.libsdl.org/SDL3/SDL_GetAudioDeviceFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58798)
+- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
 
   Get the gain of an audio device.
 
   **Result:** the gain of the device or -1.0f on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L58798):**
+  **Call shape [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443):**
 
   ```lm2
   audio\sdl\GetAudioDeviceGain(input_devid)
@@ -511,20 +511,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1998)
 
-  Source: [SDL_audio.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-859) · [LMX adapter: audio.lm2:58791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58791) · [SDL_audio.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-880) · [LMX adapter: audio.lm2:58791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58791)
+  Source: [SDL_audio.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-859) · [LMX adapter: audio.lm2:57436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57436) · [SDL_audio.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-880) · [LMX adapter: audio.lm2:57436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57436)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06f694c20da42558).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioDeviceGain](https://wiki.libsdl.org/SDL3/SDL_GetAudioDeviceGain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L58787)
+- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
 
   Get the human-readable name of a specific audio device.
 
   **Result:** the name of the audio device, or NULL on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L58787):**
+  **Call shape [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432):**
 
   ```lm2
   audio\sdl\GetAudioDeviceName(input_devid)
@@ -553,20 +553,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1592)
 
-  Source: [SDL_audio.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-580) · [LMX adapter: audio.lm2:58780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58780) · [SDL_audio.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-603) · [LMX adapter: audio.lm2:58780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58780)
+  Source: [SDL_audio.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-580) · [LMX adapter: audio.lm2:57425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57425) · [SDL_audio.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-603) · [LMX adapter: audio.lm2:57425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57425)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0de607fa1d3848d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioDeviceName](https://wiki.libsdl.org/SDL3/SDL_GetAudioDeviceName) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L59522)
+- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
 
   Get the number of converted/resampled bytes available.
 
   **Result:** the number of converted/resampled bytes available or -1 on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L59522):**
+  **Call shape [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035):**
 
   ```lm2
   audio\sdl\GetAudioStreamAvailable(input_stream)
@@ -598,20 +598,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1454)
 
-  Source: [SDL_audiocvt.c:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1453) · [SDL_audio.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1617) · [LMX adapter: audio.lm2:59514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59514)
+  Source: [SDL_audiocvt.c:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1453) · [SDL_audio.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1617) · [LMX adapter: audio.lm2:58027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6a6bca08bba3382).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamAvailable](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamAvailable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L59341)
+- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
 
   Get converted/resampled data from the stream.
 
   **Result:** the number of bytes read from the stream or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L59341):**
+  **Call shape [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854):**
 
   ```lm2
   audio\sdl\GetAudioStreamData(input_stream input_buf input_len)
@@ -643,19 +643,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1448)
 
-  Source: [SDL_audio.h:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1587) · [LMX adapter: audio.lm2:59330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59330) · [SDL_audio.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1615) · [LMX adapter: audio.lm2:59330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59330)
+  Source: [SDL_audio.h:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1587) · [LMX adapter: audio.lm2:57843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57843) · [SDL_audio.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1615) · [LMX adapter: audio.lm2:57843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58e07de233ff1fca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamData](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59481)
+- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
 
   Query an audio stream for its currently-bound device.
 
   **Result:** the bound audio device, or 0 if not bound or invalid.
 
-  **Call shape [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59481):**
+  **Call shape [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
 
   ```lm2
   audio\sdl\GetAudioStreamDevice(input_stream)
@@ -681,20 +681,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2222)
 
-  Source: [SDL_audio.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1036) · [LMX adapter: audio.lm2:59474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59474) · [SDL_audio.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1055) · [LMX adapter: audio.lm2:59474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59474)
+  Source: [SDL_audio.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1036) · [LMX adapter: audio.lm2:57987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57987) · [SDL_audio.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1055) · [LMX adapter: audio.lm2:57987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57987)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e183c822a29811f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamDevice](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L59325)
+- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
 
   Query the current format of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L59325):**
+  **Call shape [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838):**
 
   ```lm2
   audio\sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -714,20 +714,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-536)
 
-  Source: [SDL_audio.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1113) · [LMX adapter: audio.lm2:59315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59315) · [SDL_audio.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1129) · [LMX adapter: audio.lm2:59315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59315)
+  Source: [SDL_audio.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1113) · [LMX adapter: audio.lm2:57828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57828) · [SDL_audio.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1129) · [LMX adapter: audio.lm2:57828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ca5c1e90ba1cd7b).
 
   **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamFormat](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59503)
+- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
 
   Get the frequency ratio of an audio stream.
 
   **Result:** the frequency ratio of the stream or 0.0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59503):**
+  **Call shape [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016):**
 
   ```lm2
   audio\sdl\GetAudioStreamFrequencyRatio(input_stream)
@@ -747,20 +747,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-718)
 
-  Source: [SDL_audio.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1171) · [LMX adapter: audio.lm2:59496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59496) · [SDL_audio.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1185) · [LMX adapter: audio.lm2:59496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59496)
+  Source: [SDL_audio.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1171) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58009) · [SDL_audio.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1185) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_807695be9d01fa84).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamFrequencyRatio](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamFrequencyRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59510)
+- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
 
   Get the gain of an audio stream.
 
   **Result:** the gain of the stream or -1.0f on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59510):**
+  **Call shape [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023):**
 
   ```lm2
   audio\sdl\GetAudioStreamGain(input_stream)
@@ -785,13 +785,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-755)
 
-  Source: [SDL_audio.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1215) · [LMX adapter: audio.lm2:59496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59496) · [SDL_audio.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1234) · [LMX adapter: audio.lm2:59496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59496)
+  Source: [SDL_audio.h:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1215) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58009) · [SDL_audio.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1234) · [LMX adapter: audio.lm2:58009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d3bbbe9411aab167).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamGain](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamGain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59371)
+- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
 
   Get the current input channel map of an audio stream.
 
@@ -799,7 +799,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59371):**
+  **Call shape [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884):**
 
   ```lm2
   audio\sdl\GetAudioStreamInputChannelMap(input_stream input_count)
@@ -825,13 +825,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-682)
 
-  Source: [SDL_audio.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1261) · [LMX adapter: audio.lm2:59361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59361) · [SDL_audio.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1283) · [LMX adapter: audio.lm2:59361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59361)
+  Source: [SDL_audio.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1261) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57874) · [SDL_audio.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1283) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_09297695f2f177ac).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamInputChannelMap](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamInputChannelMap) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59380)
+- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
 
   Get the current output channel map of an audio stream.
 
@@ -839,7 +839,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   the current output spec's channels, or NULL if default. This
   should be freed with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59380):**
+  **Call shape [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893):**
 
   ```lm2
   audio\sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
@@ -865,20 +865,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-700)
 
-  Source: [SDL_audio.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1285) · [LMX adapter: audio.lm2:59361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59361) · [SDL_audio.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1307) · [LMX adapter: audio.lm2:59361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59361)
+  Source: [SDL_audio.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1285) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57874) · [SDL_audio.h:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1307) · [LMX adapter: audio.lm2:57874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57874)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0c27353e1612cc9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamOutputChannelMap](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamOutputChannelMap) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L59492)
+- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
 
   Get the properties associated with an audio stream.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L59492):**
+  **Call shape [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005):**
 
   ```lm2
   audio\sdl\GetAudioStreamProperties(input_stream)
@@ -906,20 +906,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-475)
 
-  Source: [SDL_audio.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1086) · [LMX adapter: audio.lm2:59485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59485) · [SDL_audio.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1108) · [LMX adapter: audio.lm2:59485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59485)
+  Source: [SDL_audio.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1086) · [LMX adapter: audio.lm2:57998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57998) · [SDL_audio.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1108) · [LMX adapter: audio.lm2:57998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57998)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d9e615170b0fbcc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamProperties](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamProperties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L59529)
+- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
 
   Get the number of bytes currently queued.
 
   **Result:** the number of bytes queued or -1 on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L59529):**
+  **Call shape [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
 
   ```lm2
   audio\sdl\GetAudioStreamQueued(input_stream)
@@ -963,20 +963,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1480)
 
-  Source: [SDL_audiocvt.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1479) · [SDL_audio.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1644) · [LMX adapter: audio.lm2:59514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59514)
+  Source: [SDL_audiocvt.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1479) · [SDL_audio.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1644) · [LMX adapter: audio.lm2:58027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b65b45676068d07c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioStreamQueued](https://wiki.libsdl.org/SDL3/SDL_GetAudioStreamQueued) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59562)
+- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
 
   Lock an audio stream for serialized access.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59562):**
+  **Call shape [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075):**
 
   ```lm2
   audio\sdl\LockAudioStream(input_stream)
@@ -1018,20 +1018,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-516)
 
-  Source: [SDL_audio.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1791) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1827) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1791) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1827) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10365e8cb5058134).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_LockAudioStream](https://wiki.libsdl.org/SDL3/SDL_LockAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L59105)
+- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
 
   Open a specific audio device.
 
   **Result:** the device ID on success or 0 on failure; call SDL_GetError() for
   more information.
 
-  **Call shape [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L59105):**
+  **Call shape [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618):**
 
   ```lm2
   audio\sdl\OpenAudioDevice(input_devid input_spec)
@@ -1106,13 +1106,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1894)
 
-  Source: [SDL_audio.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-663) · [LMX adapter: audio.lm2:59095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59095) · [SDL_audio.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-737) · [LMX adapter: audio.lm2:59095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59095)
+  Source: [SDL_audio.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-663) · [LMX adapter: audio.lm2:57608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57608) · [SDL_audio.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-737) · [LMX adapter: audio.lm2:57608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6e1df58e12d81f1d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_OpenAudioDevice](https://wiki.libsdl.org/SDL3/SDL_OpenAudioDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L59127)
+- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
 
   Convenience function for straightforward audio init for the common case.
 
@@ -1121,7 +1121,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   call SDL_DestroyAudioStream to free resources and close the
   device.
 
-  **Call shape [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L59127):**
+  **Call shape [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640):**
 
   ```lm2
   audio\sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
@@ -1176,20 +1176,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2242)
 
-  Source: [SDL_audio.h:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2010) · [LMX adapter: audio.lm2:59110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59110) · [SDL_audio.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2070) · [LMX adapter: audio.lm2:59110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59110)
+  Source: [SDL_audio.h:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2010) · [LMX adapter: audio.lm2:57623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57623) · [SDL_audio.h:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-2070) · [LMX adapter: audio.lm2:57623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57623)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_030a1c1c74dc9547).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_OpenAudioDeviceStream](https://wiki.libsdl.org/SDL3/SDL_OpenAudioDeviceStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58830)
+- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
 
   Use this function to pause audio playback on a specified device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58830):**
+  **Call shape [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475):**
 
   ```lm2
   audio\sdl\PauseAudioDevice(input_devid)
@@ -1202,7 +1202,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   ```lm2
   PausePlayback:
-      audio\sdl\SDL_AudioDeviceID: device
+      device :audio\sdl\SDL_AudioDeviceID
       return: native_bool
       run:
           return: audio\sdl\PauseAudioDevice(device)
@@ -1239,20 +1239,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1976)
 
-  Source: [SDL_audio.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-778) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802) · [SDL_audio.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-807) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802)
+  Source: [SDL_audio.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-778) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447) · [SDL_audio.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-807) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_069709219ee901c5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_PauseAudioDevice](https://wiki.libsdl.org/SDL3/SDL_PauseAudioDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59569)
+- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
 
   Use this function to pause audio playback on the audio device associated with an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59569):**
+  **Call shape [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082):**
 
   ```lm2
   audio\sdl\PauseAudioStreamDevice(input_stream)
@@ -1279,20 +1279,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2309)
 
-  Source: [SDL_audio.h:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1724) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1746) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1724) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1746) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9f3b025eea5fc3cc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_PauseAudioStreamDevice](https://wiki.libsdl.org/SDL3/SDL_PauseAudioStreamDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L59250)
+- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
 
   Add data to the stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L59250):**
+  **Call shape [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763):**
 
   ```lm2
   audio\sdl\PutAudioStreamData(input_stream input_buf input_len)
@@ -1324,20 +1324,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-858)
 
-  Source: [SDL_audio.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1427) · [LMX adapter: audio.lm2:59239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59239) · [SDL_audio.h:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1455) · [LMX adapter: audio.lm2:59239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59239)
+  Source: [SDL_audio.h:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1427) · [LMX adapter: audio.lm2:57752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57752) · [SDL_audio.h:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1455) · [LMX adapter: audio.lm2:57752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57752)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_53bee0a5822b990c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_PutAudioStreamData](https://wiki.libsdl.org/SDL3/SDL_PutAudioStreamData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L59271)
+- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
 
   Add external data to an audio stream without copying it.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L59271):**
+  **Call shape [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784):**
 
   ```lm2
   audio\sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
@@ -1382,20 +1382,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1058)
 
-  Source: [SDL_audio.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1487) · [LMX adapter: audio.lm2:59255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59255) · [SDL_audio.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1532) · [LMX adapter: audio.lm2:59255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59255)
+  Source: [SDL_audio.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1487) · [LMX adapter: audio.lm2:57768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57768) · [SDL_audio.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1532) · [LMX adapter: audio.lm2:57768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_248dfb6c9b07dace).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_PutAudioStreamDataNoCopy](https://wiki.libsdl.org/SDL3/SDL_PutAudioStreamDataNoCopy) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L59234)
+- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
 
   Add data to the stream with each channel in a separate array.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L59234):**
+  **Call shape [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747):**
 
   ```lm2
   audio\sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
@@ -1447,20 +1447,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-980)
 
-  Source: [SDL_audio.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1534) · [LMX adapter: audio.lm2:59222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59222) · [SDL_audio.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1585) · [LMX adapter: audio.lm2:59222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59222)
+  Source: [SDL_audio.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1534) · [LMX adapter: audio.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57735) · [SDL_audio.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1585) · [LMX adapter: audio.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57735)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf3734dde1dcac4f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_PutAudioStreamPlanarData](https://wiki.libsdl.org/SDL3/SDL_PutAudioStreamPlanarData) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58837)
+- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
 
   Use this function to unpause audio playback on a specified device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L58837):**
+  **Call shape [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482):**
 
   ```lm2
   audio\sdl\ResumeAudioDevice(input_devid)
@@ -1492,20 +1492,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1981)
 
-  Source: [SDL_audio.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-809) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802) · [SDL_audio.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-835) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802)
+  Source: [SDL_audio.h:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-809) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447) · [SDL_audio.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-835) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f905cf48d0568fa).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_ResumeAudioDevice](https://wiki.libsdl.org/SDL3/SDL_ResumeAudioDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59576)
+- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
 
   Use this function to unpause audio playback on the audio device associated with an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L59576):**
+  **Call shape [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089):**
 
   ```lm2
   audio\sdl\ResumeAudioStreamDevice(input_stream)
@@ -1531,20 +1531,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2319)
 
-  Source: [SDL_audio.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1748) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1769) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1748) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1769) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5f55ccfe80d77aa4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_ResumeAudioStreamDevice](https://wiki.libsdl.org/SDL3/SDL_ResumeAudioStreamDevice) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L59044)
+- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
 
   Change the gain of an audio device.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L59044):**
+  **Call shape [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557):**
 
   ```lm2
   audio\sdl\SetAudioDeviceGain(input_devid input_gain)
@@ -1582,20 +1582,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2007)
 
-  Source: [SDL_audio.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-882) · [LMX adapter: audio.lm2:59035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59035) · [SDL_audio.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-915) · [LMX adapter: audio.lm2:59035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59035)
+  Source: [SDL_audio.h:882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-882) · [LMX adapter: audio.lm2:57548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57548) · [SDL_audio.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-915) · [LMX adapter: audio.lm2:57548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57548)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0482e99e3ca0fdfd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioDeviceGain](https://wiki.libsdl.org/SDL3/SDL_SetAudioDeviceGain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L59356)
+- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
 
   Change the input and output formats of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L59356):**
+  **Call shape [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869):**
 
   ```lm2
   audio\sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
@@ -1635,20 +1635,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-566)
 
-  Source: [SDL_audio.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1131) · [LMX adapter: audio.lm2:59346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59346) · [SDL_audio.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1169) · [LMX adapter: audio.lm2:59346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59346)
+  Source: [SDL_audio.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1131) · [LMX adapter: audio.lm2:57859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57859) · [SDL_audio.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1169) · [LMX adapter: audio.lm2:57859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57859)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c557647347f1f774).
 
   **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamFormat](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamFormat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59298)
+- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
 
   Change the frequency ratio of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L59298):**
+  **Call shape [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811):**
 
   ```lm2
   audio\sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
@@ -1678,20 +1678,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-732)
 
-  Source: [SDL_audio.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1187) · [LMX adapter: audio.lm2:59289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59289) · [SDL_audio.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1213) · [LMX adapter: audio.lm2:59289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59289)
+  Source: [SDL_audio.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1187) · [LMX adapter: audio.lm2:57802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57802) · [SDL_audio.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1213) · [LMX adapter: audio.lm2:57802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab065bda74c7396a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamFrequencyRatio](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamFrequencyRatio) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59285)
+- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
 
   Change the gain of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L59285):**
+  **Call shape [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798):**
 
   ```lm2
   audio\sdl\SetAudioStreamGain(input_stream input_gain)
@@ -1719,20 +1719,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-769)
 
-  Source: [SDL_audio.h:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1236) · [LMX adapter: audio.lm2:59276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59276) · [SDL_audio.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1259) · [LMX adapter: audio.lm2:59276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59276)
+  Source: [SDL_audio.h:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1236) · [LMX adapter: audio.lm2:57789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57789) · [SDL_audio.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1259) · [LMX adapter: audio.lm2:57789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57789)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3106aed11eff7c6f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamGain](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamGain) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L59182)
+- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
 
   Set a callback that runs when data is requested from an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information. This only fails if `stream` is NULL.
 
-  **Call shape [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L59182):**
+  **Call shape [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695):**
 
   ```lm2
   audio\sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
@@ -1778,20 +1778,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-490)
 
-  Source: [SDL_audio.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1892) · [LMX adapter: audio.lm2:59170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59170) · [SDL_audio.h:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1936) · [LMX adapter: audio.lm2:59170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59170)
+  Source: [SDL_audio.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1892) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57683) · [SDL_audio.h:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1936) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aacd38e8765af62).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamGetCallback](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamGetCallback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59208)
+- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
 
   Set the current input channel map of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59208):**
+  **Call shape [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721):**
 
   ```lm2
   audio\sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
@@ -1853,20 +1853,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-672)
 
-  Source: [SDL_audio.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1309) · [LMX adapter: audio.lm2:59197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59197) · [SDL_audio.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1367) · [LMX adapter: audio.lm2:59197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59197)
+  Source: [SDL_audio.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1309) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57710) · [SDL_audio.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1367) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4e263c1ff0f975d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamInputChannelMap](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamInputChannelMap) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59217)
+- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
 
   Set the current output channel map of an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L59217):**
+  **Call shape [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730):**
 
   ```lm2
   audio\sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
@@ -1926,20 +1926,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-677)
 
-  Source: [SDL_audio.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1369) · [LMX adapter: audio.lm2:59197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59197) · [SDL_audio.h:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1425) · [LMX adapter: audio.lm2:59197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59197)
+  Source: [SDL_audio.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1369) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57710) · [SDL_audio.h:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1425) · [LMX adapter: audio.lm2:57710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57710)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_59f41c6aaa72e909).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamOutputChannelMap](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamOutputChannelMap) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L59192)
+- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
 
   Set a callback that runs when data is added to an audio stream.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information. This only fails if `stream` is NULL.
 
-  **Call shape [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L59192):**
+  **Call shape [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705):**
 
   ```lm2
   audio\sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
@@ -1988,17 +1988,17 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-503)
 
-  Source: [SDL_audio.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1938) · [LMX adapter: audio.lm2:59170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59170) · [SDL_audio.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1985) · [LMX adapter: audio.lm2:59170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59170)
+  Source: [SDL_audio.h:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1938) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57683) · [SDL_audio.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1985) · [LMX adapter: audio.lm2:57683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4d7d37dc7545ff50).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_SetAudioStreamPutCallback](https://wiki.libsdl.org/SDL3/SDL_SetAudioStreamPutCallback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59598)
+- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
 
   Unbind a single audio stream from its audio device.
 
-  **Call shape [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59598):**
+  **Call shape [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111):**
 
   ```lm2
   audio\sdl\UnbindAudioStream(input_stream)
@@ -2020,17 +2020,17 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2217)
 
-  Source: [SDL_audio.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1020) · [LMX adapter: audio.lm2:59587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59587) · [SDL_audio.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1034) · [LMX adapter: audio.lm2:59587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59587)
+  Source: [SDL_audio.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1020) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58100) · [SDL_audio.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1034) · [LMX adapter: audio.lm2:58100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58100)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00bc02382f02ca02).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_UnbindAudioStream](https://wiki.libsdl.org/SDL3/SDL_UnbindAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L59310)
+- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
 
   Unbind a list of audio streams from their audio devices.
 
-  **Call shape [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L59310):**
+  **Call shape [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823):**
 
   ```lm2
   audio\sdl\UnbindAudioStreams(input_streams input_num_streams)
@@ -2057,20 +2057,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2146)
 
-  Source: [SDL_audio.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2145) · [SDL_audio.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-999) · [LMX adapter: audio.lm2:59303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59303)
+  Source: [SDL_audio.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2145) · [SDL_audio.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-999) · [LMX adapter: audio.lm2:57816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57816)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fc10651f364f9d8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_UnbindAudioStreams](https://wiki.libsdl.org/SDL3/SDL_UnbindAudioStreams) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59583)
+- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
 
   Unlock an audio stream for serialized access.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
 
-  **Call shape [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L59583):**
+  **Call shape [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096):**
 
   ```lm2
   audio\sdl\UnlockAudioStream(input_stream)
@@ -2092,13 +2092,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audiocvt.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-526)
 
-  Source: [SDL_audio.h:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1830) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533) · [SDL_audio.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1846) · [LMX adapter: audio.lm2:59533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59533)
+  Source: [SDL_audio.h:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1830) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046) · [SDL_audio.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-1846) · [LMX adapter: audio.lm2:58046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7498fb40e7480943).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_UnlockAudioStream](https://wiki.libsdl.org/SDL3/SDL_UnlockAudioStream) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41255)
+- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
 
   Initializes a device config with default settings.
 
@@ -2122,7 +2122,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L41255):**
+  **Call shape [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643):**
 
   ```lm2
   audio\miniaudio\ma_device_config_init(input_deviceType)
@@ -2187,37 +2187,37 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43782) · [LMX adapter: audio.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41248)
+  **Implementation in header:** [miniaudio.h:43782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43782) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39636)
 
-  Source: [miniaudio.h:8555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8555) · [LMX adapter: audio.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41248) · [miniaudio.h:8619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8619) · [LMX adapter: audio.lm2:41248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41248)
+  Source: [miniaudio.h:8555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8555) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39636) · [miniaudio.h:8619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8619) · [LMX adapter: audio.lm2:39636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39636)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_43db07900b25f719).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L54231)
+- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
 
   Retrieves a pointer to the context that owns the given device.
 
-  **Call shape [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L54231):**
+  **Call shape [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095):**
 
   ```lm2
   audio\miniaudio\ma_device_get_context(input_pDevice)
   ```
 
-  **Implementation in header:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44367) · [LMX adapter: audio.lm2:54224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54224)
+  **Implementation in header:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44367) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51088)
 
-  Source: [miniaudio.h:9047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9047) · [LMX adapter: audio.lm2:54224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54224) · [miniaudio.h:9050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9050) · [LMX adapter: audio.lm2:54224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54224)
+  Source: [miniaudio.h:9047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9047) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51088) · [miniaudio.h:9050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9050) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51088)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_98c66b934f7b05f4).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L48045)
+- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
 
   Retrieves information about the device.
 
-  **Call shape [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L48045):**
+  **Call shape [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909):**
 
   ```lm2
   audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
@@ -2254,37 +2254,37 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44381) · [LMX adapter: audio.lm2:48033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48033)
+  **Implementation in header:** [miniaudio.h:44381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44381) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44897)
 
-  Source: [miniaudio.h:9058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9058) · [LMX adapter: audio.lm2:48033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48033) · [miniaudio.h:9091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9091) · [LMX adapter: audio.lm2:48033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48033)
+  Source: [miniaudio.h:9058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9058) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44897) · [miniaudio.h:9091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9091) · [LMX adapter: audio.lm2:44897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6fb6d921517d5e48).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L54242)
+- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
 
   Helper function for retrieving the log object associated with the context that owns this device.
 
-  **Call shape [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L54242):**
+  **Call shape [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106):**
 
   ```lm2
   audio\miniaudio\ma_device_get_log(input_pDevice)
   ```
 
-  **Implementation in header:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44376) · [LMX adapter: audio.lm2:54235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54235)
+  **Implementation in header:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44376) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51099)
 
-  Source: [miniaudio.h:9052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9052) · [LMX adapter: audio.lm2:54235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54235) · [miniaudio.h:9055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9055) · [LMX adapter: audio.lm2:54235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54235)
+  Source: [miniaudio.h:9052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9052) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51099) · [miniaudio.h:9055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9055) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51099)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_bee53da4dfd33992).
 
   **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48092)
+- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
 
   Retrieves the master volume factor for the device.
 
-  **Call shape [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L48092):**
+  **Call shape [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956):**
 
   ```lm2
   audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
@@ -2327,19 +2327,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44631) · [LMX adapter: audio.lm2:48083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48083)
+  **Implementation in header:** [miniaudio.h:44631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44631) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44947)
 
-  Source: [miniaudio.h:9422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9422) · [LMX adapter: audio.lm2:48083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48083) · [miniaudio.h:9463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9463) · [LMX adapter: audio.lm2:48083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48083)
+  Source: [miniaudio.h:9422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9422) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44947) · [miniaudio.h:9463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9463) · [LMX adapter: audio.lm2:44947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44947)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a5676c87f48cec7b).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L48079)
+- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
 
   Retrieves the master gain in decibels.
 
-  **Call shape [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L48079):**
+  **Call shape [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943):**
 
   ```lm2
   audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
@@ -2382,19 +2382,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44656) · [LMX adapter: audio.lm2:48070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48070)
+  **Implementation in header:** [miniaudio.h:44656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44656) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44934)
 
-  Source: [miniaudio.h:9512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9512) · [LMX adapter: audio.lm2:48070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48070) · [miniaudio.h:9553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9553) · [LMX adapter: audio.lm2:48070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48070)
+  Source: [miniaudio.h:9512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9512) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44934) · [miniaudio.h:9553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9553) · [LMX adapter: audio.lm2:44934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44934)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9ee1f6f91f4b35d0).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L48009)
+- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
 
   Retrieves the name of the device.
 
-  **Call shape [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L48009):**
+  **Call shape [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873):**
 
   ```lm2
   audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
@@ -2447,19 +2447,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44417) · [LMX adapter: audio.lm2:47993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47993)
+  **Implementation in header:** [miniaudio.h:44417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44417) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44857)
 
-  Source: [miniaudio.h:9094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9094) · [LMX adapter: audio.lm2:47993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47993) · [miniaudio.h:9144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9144) · [LMX adapter: audio.lm2:47993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47993)
+  Source: [miniaudio.h:9094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9094) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44857) · [miniaudio.h:9144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9144) · [LMX adapter: audio.lm2:44857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44857)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_af89ab1c2928c463).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L53063)
+- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
 
   Retrieves the state of the device.
 
-  **Call shape [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L53063):**
+  **Call shape [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927):**
 
   ```lm2
   audio\miniaudio\ma_device_get_state(input_pDevice)
@@ -2514,19 +2514,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44607) · [LMX adapter: audio.lm2:53057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53057)
+  **Implementation in header:** [miniaudio.h:44607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44607) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49921)
 
-  Source: [miniaudio.h:9270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9270) · [LMX adapter: audio.lm2:53057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53057) · [miniaudio.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9322) · [LMX adapter: audio.lm2:53057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53057)
+  Source: [miniaudio.h:9270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9270) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49921) · [miniaudio.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9322) · [LMX adapter: audio.lm2:49921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_712895690acd6a43).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L48065)
+- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
 
   Called from the data callback of asynchronous backends to allow miniaudio to process the data and fire the miniaudio data callback.
 
-  **Call shape [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L48065):**
+  **Call shape [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929):**
 
   ```lm2
   audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
@@ -2574,31 +2574,31 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44677) · [LMX adapter: audio.lm2:48050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48050)
+  **Implementation in header:** [miniaudio.h:44677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44677) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44914)
 
-  Source: [miniaudio.h:9556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9556) · [LMX adapter: audio.lm2:48050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48050) · [miniaudio.h:9601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9601) · [LMX adapter: audio.lm2:48050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48050)
+  Source: [miniaudio.h:9556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9556) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44914) · [miniaudio.h:9601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9601) · [LMX adapter: audio.lm2:44914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44914)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_0fa2b516b81f75ac).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L53076)
+- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
 
-  **Call shape [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L53076):**
+  **Call shape [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940):**
 
   ```lm2
   audio\miniaudio\ma_device_id_equal(input_pA input_pB)
   ```
 
-  **Implementation in header:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:53068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53068)
+  **Implementation in header:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49932)
 
-  Source: [miniaudio.h:7072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-7072) · [LMX adapter: audio.lm2:53068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53068) · [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:53068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53068)
+  Source: [miniaudio.h:7072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-7072) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49932) · [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49932)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_78286d8443fa0aef).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L47396)
+- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
 
   Initializes a device.
 
@@ -2622,7 +2622,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L47396):**
+  **Call shape [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260):**
 
   ```lm2
   audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
@@ -2956,19 +2956,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43792) · [LMX adapter: audio.lm2:47381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47381)
+  **Implementation in header:** [miniaudio.h:43792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43792) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44245)
 
-  Source: [miniaudio.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8622) · [LMX adapter: audio.lm2:47381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47381) · [miniaudio.h:8952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8952) · [LMX adapter: audio.lm2:47381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47381)
+  Source: [miniaudio.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8622) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44245) · [miniaudio.h:8952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8952) · [LMX adapter: audio.lm2:44245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44245)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7acfdb504083d35f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43022)
+- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
 
   Initializes a device without a context, with extra parameters for controlling the configuration of the internal self-managed context.
 
-  **Call shape [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L43022):**
+  **Call shape [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886):**
 
   ```lm2
   audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
@@ -3026,19 +3026,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44201) · [LMX adapter: audio.lm2:43005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43005)
+  **Implementation in header:** [miniaudio.h:44201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44201) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39869)
 
-  Source: [miniaudio.h:8954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8954) · [LMX adapter: audio.lm2:43005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43005) · [miniaudio.h:9010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9010) · [LMX adapter: audio.lm2:43005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43005)
+  Source: [miniaudio.h:8954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8954) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39869) · [miniaudio.h:9010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9010) · [LMX adapter: audio.lm2:39869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39869)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8024296783d1dd7c).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L53053)
+- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
 
   Determines whether or not the device is started.
 
-  **Call shape [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L53053):**
+  **Call shape [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917):**
 
   ```lm2
   audio\miniaudio\ma_device_is_started(input_pDevice)
@@ -3072,99 +3072,99 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44602) · [LMX adapter: audio.lm2:53047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53047)
+  **Implementation in header:** [miniaudio.h:44602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44602) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49911)
 
-  Source: [miniaudio.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9236) · [LMX adapter: audio.lm2:53047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53047) · [miniaudio.h:9267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9267) · [LMX adapter: audio.lm2:53047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-53047)
+  Source: [miniaudio.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9236) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49911) · [miniaudio.h:9267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9267) · [LMX adapter: audio.lm2:49911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49911)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5119a54921c5d183).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52809)
+- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
 
-  **Call shape [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52809):**
+  **Call shape [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_config_init()
   ```
 
-  **Implementation in header:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43207) · [LMX adapter: audio.lm2:52804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52804)
+  **Implementation in header:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43207) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49668)
 
-  Source: [miniaudio.h:6759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6759) · [LMX adapter: audio.lm2:52804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52804)
+  Source: [miniaudio.h:6759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6759) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5a4cf8306652e4a9).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L45167)
+- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
 
-  **Call shape [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L45167):**
+  **Call shape [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
   ```
 
-  **Implementation in header:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43244) · [LMX adapter: audio.lm2:45155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45155)
+  **Implementation in header:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43244) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42019)
 
-  Source: [miniaudio.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6768) · [LMX adapter: audio.lm2:45155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45155) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-4379) · [LMX adapter: audio.lm2:45155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45155)
+  Source: [miniaudio.h:6768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6768) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42019) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-4379) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9ed9d1ba39ada0da).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L47988)
+- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
 
-  **Call shape [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L47988):**
+  **Call shape [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
   ```
 
-  **Implementation in header:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:47979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47979)
+  **Implementation in header:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44843)
 
-  Source: [miniaudio.h:6771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6771) · [LMX adapter: audio.lm2:47979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47979) · [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:47979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47979)
+  Source: [miniaudio.h:6771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6771) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44843) · [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_cf65e5db2de6e764).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L47974)
+- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
 
-  **Call shape [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L47974):**
+  **Call shape [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
   ```
 
-  **Implementation in header:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:47965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47965)
+  **Implementation in header:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44829)
 
-  Source: [miniaudio.h:6770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6770) · [LMX adapter: audio.lm2:47965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47965) · [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:47965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47965)
+  Source: [miniaudio.h:6770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6770) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44829) · [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_eb7a46ee00bc59db).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47960)
+- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
 
-  **Call shape [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L47960):**
+  **Call shape [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824):**
 
   ```lm2
   audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
   ```
 
-  **Implementation in header:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43286) · [LMX adapter: audio.lm2:47952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47952)
+  **Implementation in header:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43286) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44816)
 
-  Source: [miniaudio.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6769) · [LMX adapter: audio.lm2:47952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47952) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-4379) · [LMX adapter: audio.lm2:47952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47952)
+  Source: [miniaudio.h:6769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6769) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44816) · [miniaudio.h:4379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-4379) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44816)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_a891a2ef1f4d1914).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Synchronization (computer science)](https://en.wikipedia.org/wiki/Synchronization_%28computer_science%29) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L48028)
+- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
 
   Performs post backend initialization routines for setting up internal data conversion.
 
-  **Call shape [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L48028):**
+  **Call shape [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892):**
 
   ```lm2
   audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
@@ -3213,19 +3213,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:42863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-42863) · [LMX adapter: audio.lm2:48014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48014)
+  **Implementation in header:** [miniaudio.h:42863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-42863) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44878)
 
-  Source: [miniaudio.h:9325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9325) · [LMX adapter: audio.lm2:48014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48014) · [miniaudio.h:9371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9371) · [LMX adapter: audio.lm2:48014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48014)
+  Source: [miniaudio.h:9325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9325) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44878) · [miniaudio.h:9371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9371) · [LMX adapter: audio.lm2:44878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_4a8e9ecbd1ac208f).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L47947)
+- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
 
   Sets the master volume factor for the device.
 
-  **Call shape [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L47947):**
+  **Call shape [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811):**
 
   ```lm2
   audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
@@ -3273,19 +3273,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44616) · [LMX adapter: audio.lm2:47939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47939)
+  **Implementation in header:** [miniaudio.h:44616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44616) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44803)
 
-  Source: [miniaudio.h:9374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9374) · [LMX adapter: audio.lm2:47939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47939) · [miniaudio.h:9420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9420) · [LMX adapter: audio.lm2:47939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47939)
+  Source: [miniaudio.h:9374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9374) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44803) · [miniaudio.h:9420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9420) · [LMX adapter: audio.lm2:44803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_621bf8bc0218852a).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L47935)
+- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
 
   Sets the master volume for the device as gain in decibels.
 
-  **Call shape [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L47935):**
+  **Call shape [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799):**
 
   ```lm2
   audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
@@ -3332,15 +3332,15 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44647) · [LMX adapter: audio.lm2:47926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47926)
+  **Implementation in header:** [miniaudio.h:44647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44647) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44790)
 
-  Source: [miniaudio.h:9465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9465) · [LMX adapter: audio.lm2:47926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47926) · [miniaudio.h:9510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9510) · [LMX adapter: audio.lm2:47926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47926)
+  Source: [miniaudio.h:9465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9465) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44790) · [miniaudio.h:9510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9510) · [LMX adapter: audio.lm2:44790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44790)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_7ff739c5279d65a5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L54214)
+- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
 
   Starts the device. For playback devices this begins playback. For capture devices it begins recording.
 
@@ -3364,7 +3364,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L54214):**
+  **Call shape [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078):**
 
   ```lm2
   audio\miniaudio\ma_device_start(input_pDevice)
@@ -3407,19 +3407,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44456) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208)
+  **Implementation in header:** [miniaudio.h:44456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44456) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072)
 
-  Source: [miniaudio.h:9147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9147) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208) · [miniaudio.h:9188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9188) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208)
+  Source: [miniaudio.h:9147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9147) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072) · [miniaudio.h:9188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9188) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_8d18e05cf0140d11).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L54220)
+- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
 
   Stops the device. For playback devices this stops playback. For capture devices it stops recording.
 
-  **Call shape [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L54220):**
+  **Call shape [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084):**
 
   ```lm2
   audio\miniaudio\ma_device_stop(input_pDevice)
@@ -3465,15 +3465,15 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44525) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208)
+  **Implementation in header:** [miniaudio.h:44525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44525) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072)
 
-  Source: [miniaudio.h:9190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9190) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208) · [miniaudio.h:9234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9234) · [LMX adapter: audio.lm2:54208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54208)
+  Source: [miniaudio.h:9190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9190) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072) · [miniaudio.h:9234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9234) · [LMX adapter: audio.lm2:51072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_30cffd2098af55ee).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54251)
+- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
 
   Uninitializes a device.
 
@@ -3497,7 +3497,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54251):**
+  **Call shape [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115):**
 
   ```lm2
   audio\miniaudio\ma_device_uninit(input_pDevice)
@@ -3532,9 +3532,9 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:44290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44290) · [LMX adapter: audio.lm2:54246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54246)
+  **Implementation in header:** [miniaudio.h:44290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44290) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51110)
 
-  Source: [miniaudio.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9012) · [LMX adapter: audio.lm2:54246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54246) · [miniaudio.h:9044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9044) · [LMX adapter: audio.lm2:54246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54246)
+  Source: [miniaudio.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9012) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51110) · [miniaudio.h:9044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9044) · [LMX adapter: audio.lm2:51110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51110)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_907875b9302d820b).
 
@@ -3550,14 +3550,14 @@ A device connects a PCM stream to playback or capture. Select direction and form
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Enumeration outputs: playback/capture device information and the corresponding array counts. |
 | `callback`, `pUserData` | Device-enumeration callback and user data. |
 
-- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59014)
+- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
 
   Use this function to get the name of a built in audio driver.
 
   **Result:** the name of the audio driver at the requested index, or NULL if an
   invalid index was specified.
 
-  **Call shape [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59014):**
+  **Call shape [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527):**
 
   ```lm2
   audio\sdl\GetAudioDriver(input_index)
@@ -3584,13 +3584,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-137)
 
-  Source: [SDL_audio.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-482) · [LMX adapter: audio.lm2:59007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59007) · [SDL_audio.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-504) · [LMX adapter: audio.lm2:59007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59007)
+  Source: [SDL_audio.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-482) · [LMX adapter: audio.lm2:57520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57520) · [SDL_audio.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-504) · [LMX adapter: audio.lm2:57520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44472fe312568b45).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioDriver](https://wiki.libsdl.org/SDL3/SDL_GetAudioDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L59624)
+- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
 
   Get a list of currently-connected audio playback devices.
 
@@ -3598,7 +3598,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   SDL_GetError() for more information. This should be freed with
   SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L59624):**
+  **Call shape [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137):**
 
   ```lm2
   audio\sdl\GetAudioPlaybackDevices(input_count)
@@ -3629,13 +3629,13 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1531)
 
-  Source: [SDL_audio.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-522) · [LMX adapter: audio.lm2:59616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59616) · [SDL_audio.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-549) · [LMX adapter: audio.lm2:59616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59616)
+  Source: [SDL_audio.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-522) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58129) · [SDL_audio.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-549) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b47024f170b18490).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioPlaybackDevices](https://wiki.libsdl.org/SDL3/SDL_GetAudioPlaybackDevices) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L59632)
+- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
 
   Get a list of currently-connected audio recording devices.
 
@@ -3643,7 +3643,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   call SDL_GetError() for more information. This should be freed
   with SDL_free() when it is no longer needed.
 
-  **Call shape [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L59632):**
+  **Call shape [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145):**
 
   ```lm2
   audio\sdl\GetAudioRecordingDevices(input_count)
@@ -3674,20 +3674,20 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-1536)
 
-  Source: [SDL_audio.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-551) · [LMX adapter: audio.lm2:59616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59616) · [SDL_audio.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-578) · [LMX adapter: audio.lm2:59616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59616)
+  Source: [SDL_audio.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-551) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58129) · [SDL_audio.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-578) · [LMX adapter: audio.lm2:58129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58129)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_88a2deb17b97a569).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetAudioRecordingDevices](https://wiki.libsdl.org/SDL3/SDL_GetAudioRecordingDevices) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59459)
+- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
 
   Get the name of the current audio driver.
 
   **Result:** the name of the current audio driver or NULL if no driver has been
   initialized.
 
-  **Call shape [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L59459):**
+  **Call shape [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
 
   ```lm2
   audio\sdl\GetCurrentAudioDriver()
@@ -3708,19 +3708,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-146)
 
-  Source: [SDL_audio.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-506) · [LMX adapter: audio.lm2:59452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59452) · [SDL_audio.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-520) · [LMX adapter: audio.lm2:59452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59452)
+  Source: [SDL_audio.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-506) · [LMX adapter: audio.lm2:57965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57965) · [SDL_audio.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-520) · [LMX adapter: audio.lm2:57965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57965)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cf0f072da36961f2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetCurrentAudioDriver](https://wiki.libsdl.org/SDL3/SDL_GetCurrentAudioDriver) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L59469)
+- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
 
   Use this function to get the number of built-in audio drivers.
 
   **Result:** the number of built-in audio drivers.
 
-  **Call shape [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L59469):**
+  **Call shape [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982):**
 
   ```lm2
   audio\sdl\GetNumAudioDrivers()
@@ -3735,7 +3735,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
   HasAudioDriver:
       return: int
       run:
-          int: count := audio\sdl\GetNumAudioDrivers()
+          count :int audio\sdl\GetNumAudioDrivers()
           return: count > 0
   ```
 
@@ -3764,19 +3764,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-109)
 
-  Source: [SDL_audio.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-459) · [LMX adapter: audio.lm2:59462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59462) · [SDL_audio.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-480) · [LMX adapter: audio.lm2:59462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-59462)
+  Source: [SDL_audio.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-459) · [LMX adapter: audio.lm2:57975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57975) · [SDL_audio.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-480) · [LMX adapter: audio.lm2:57975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57975)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d863c631c07a84cc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_GetNumAudioDrivers](https://wiki.libsdl.org/SDL3/SDL_GetNumAudioDrivers) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L58816)
+- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
 
   Determine if an audio device is physical (instead of logical).
 
   **Result:** true if devid is a physical device, false if it is logical.
 
-  **Call shape [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L58816):**
+  **Call shape [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
 
   ```lm2
   audio\sdl\IsAudioDevicePhysical(input_devid)
@@ -3806,19 +3806,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-371)
 
-  Source: [SDL_audio.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-739) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802) · [SDL_audio.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-762) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802)
+  Source: [SDL_audio.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-739) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447) · [SDL_audio.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-762) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_92a29ba255697a87).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_IsAudioDevicePhysical](https://wiki.libsdl.org/SDL3/SDL_IsAudioDevicePhysical) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L58823)
+- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
 
   Determine if an audio device is a playback device (instead of recording).
 
   **Result:** true if devid is a playback device, false if it is recording.
 
-  **Call shape [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L58823):**
+  **Call shape [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468):**
 
   ```lm2
   audio\sdl\IsAudioDevicePlayback(input_devid)
@@ -3837,17 +3837,17 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   **C implementation:** [SDL_audio.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-383)
 
-  Source: [SDL_audio.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-764) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802) · [SDL_audio.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-776) · [LMX adapter: audio.lm2:58802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-58802)
+  Source: [SDL_audio.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-764) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447) · [SDL_audio.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_audio.h&lang=en#line-776) · [LMX adapter: audio.lm2:57447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-57447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39aaab637839f5a6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Documentation: SDL_IsAudioDevicePlayback](https://wiki.libsdl.org/SDL3/SDL_IsAudioDevicePlayback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52777)
+- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
 
   Initializes a `ma_context_config` object.
 
-  **Call shape [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L52777):**
+  **Call shape [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641):**
 
   ```lm2
   audio\miniaudio\ma_context_config_init()
@@ -3873,19 +3873,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43351) · [LMX adapter: audio.lm2:52771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52771)
+  **Implementation in header:** [miniaudio.h:43351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43351) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49635)
 
-  Source: [miniaudio.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8087) · [LMX adapter: audio.lm2:52771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52771) · [miniaudio.h:8108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8108) · [LMX adapter: audio.lm2:52771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52771)
+  Source: [miniaudio.h:8087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8087) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49635) · [miniaudio.h:8108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8108) · [LMX adapter: audio.lm2:49635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_9bb5b483df4261d7).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L47376)
+- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
 
   Enumerates over every device (both playback and capture).
 
-  **Call shape [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L47376):**
+  **Call shape [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240):**
 
   ```lm2
   audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
@@ -3952,19 +3952,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43616) · [LMX adapter: audio.lm2:47366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47366)
+  **Implementation in header:** [miniaudio.h:43616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43616) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44230)
 
-  Source: [miniaudio.h:8373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8373) · [LMX adapter: audio.lm2:47366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47366) · [miniaudio.h:8438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8438) · [LMX adapter: audio.lm2:47366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47366)
+  Source: [miniaudio.h:8373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8373) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44230) · [miniaudio.h:8438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8438) · [LMX adapter: audio.lm2:44230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44230)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_c6060b310ac492b5).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L47361)
+- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
 
   Retrieves information about a device of the given type, with the specified ID and share mode.
 
-  **Call shape [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L47361):**
+  **Call shape [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225):**
 
   ```lm2
   audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
@@ -4008,15 +4008,15 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43741) · [LMX adapter: audio.lm2:47347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47347)
+  **Implementation in header:** [miniaudio.h:43741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43741) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44211)
 
-  Source: [miniaudio.h:8495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8495) · [LMX adapter: audio.lm2:47347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47347) · [miniaudio.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8535) · [LMX adapter: audio.lm2:47347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47347)
+  Source: [miniaudio.h:8495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8495) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44211) · [miniaudio.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8535) · [LMX adapter: audio.lm2:44211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44211)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_38e917f76ff09e50).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L47419)
+- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
 
   Retrieves basic information about every active playback and/or capture device.
 
@@ -4040,7 +4040,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L47419):**
+  **Call shape [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283):**
 
   ```lm2
   audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
@@ -4096,19 +4096,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43686) · [LMX adapter: audio.lm2:47401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47401)
+  **Implementation in header:** [miniaudio.h:43686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43686) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44265)
 
-  Source: [miniaudio.h:8440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8440) · [LMX adapter: audio.lm2:47401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47401) · [miniaudio.h:8493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8493) · [LMX adapter: audio.lm2:47401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47401)
+  Source: [miniaudio.h:8440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8440) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44265) · [miniaudio.h:8493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8493) · [LMX adapter: audio.lm2:44265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44265)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_ec1384de8c3142ef).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L54125)
+- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
 
   Retrieves a pointer to the log object associated with this context.
 
-  **Call shape [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L54125):**
+  **Call shape [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989):**
 
   ```lm2
   audio\miniaudio\ma_context_get_log(input_pContext)
@@ -4131,15 +4131,15 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43606) · [LMX adapter: audio.lm2:54118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54118)
+  **Implementation in header:** [miniaudio.h:43606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43606) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50982)
 
-  Source: [miniaudio.h:8354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8354) · [LMX adapter: audio.lm2:54118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54118) · [miniaudio.h:8371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8371) · [LMX adapter: audio.lm2:54118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54118)
+  Source: [miniaudio.h:8354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8354) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50982) · [miniaudio.h:8371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8371) · [LMX adapter: audio.lm2:50982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50982)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_60d80bb2a68020ec).
 
   **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L43040)
+- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
 
   Initializes a context.
 
@@ -4163,7 +4163,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L43040):**
+  **Call shape [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904):**
 
   ```lm2
   audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
@@ -4373,19 +4373,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43359) · [LMX adapter: audio.lm2:43027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43027)
+  **Implementation in header:** [miniaudio.h:43359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43359) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39891)
 
-  Source: [miniaudio.h:8110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8110) · [LMX adapter: audio.lm2:43027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43027) · [miniaudio.h:8320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8320) · [LMX adapter: audio.lm2:43027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43027)
+  Source: [miniaudio.h:8110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8110) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39891) · [miniaudio.h:8320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8320) · [LMX adapter: audio.lm2:39891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_5da0b77154ebe0fa).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L54103)
+- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
 
   Determines if the given context supports loopback mode.
 
-  **Call shape [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L54103):**
+  **Call shape [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967):**
 
   ```lm2
   audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
@@ -4405,19 +4405,19 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43772) · [LMX adapter: audio.lm2:54097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54097)
+  **Implementation in header:** [miniaudio.h:43772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43772) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50961)
 
-  Source: [miniaudio.h:8537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8537) · [LMX adapter: audio.lm2:54097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54097) · [miniaudio.h:8551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8551) · [LMX adapter: audio.lm2:54097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54097)
+  Source: [miniaudio.h:8537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8537) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50961) · [miniaudio.h:8551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8551) · [LMX adapter: audio.lm2:50961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_67b82b63ddb90591).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L52876)
+- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
 
   Retrieves the size of the ma_context object.
 
-  **Call shape [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L52876):**
+  **Call shape [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740):**
 
   ```lm2
   audio\miniaudio\ma_context_sizeof()
@@ -4430,15 +4430,15 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43600) · [LMX adapter: audio.lm2:52870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52870)
+  **Implementation in header:** [miniaudio.h:43600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43600) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49734)
 
-  Source: [miniaudio.h:8347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8347) · [LMX adapter: audio.lm2:52870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52870) · [miniaudio.h:8352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8352) · [LMX adapter: audio.lm2:52870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-52870)
+  Source: [miniaudio.h:8347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8347) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49734) · [miniaudio.h:8352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8352) · [LMX adapter: audio.lm2:49734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_796535609c793127).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54114)
+- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
 
   Uninitializes a context.
 
@@ -4460,7 +4460,7 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
 
-  **Call shape [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L54114):**
+  **Call shape [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978):**
 
   ```lm2
   audio\miniaudio\ma_context_uninit(input_pContext)
@@ -4487,55 +4487,55 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:43578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43578) · [LMX adapter: audio.lm2:54107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54107)
+  **Implementation in header:** [miniaudio.h:43578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43578) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50971)
 
-  Source: [miniaudio.h:8322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8322) · [LMX adapter: audio.lm2:54107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54107) · [miniaudio.h:8345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8345) · [LMX adapter: audio.lm2:54107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-54107)
+  Source: [miniaudio.h:8322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8322) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50971) · [miniaudio.h:8345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-8345) · [LMX adapter: audio.lm2:50971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_91de30e826d10485).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L42968)
+- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
 
   Retrieves the backend enum from the given name.
 
-  **Call shape [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L42968):**
+  **Call shape [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832):**
 
   ```lm2
   audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
   ```
 
-  **Implementation in header:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19625) · [LMX adapter: audio.lm2:42960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42960)
+  **Implementation in header:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19625) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39824)
 
-  Source: [miniaudio.h:9663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9663) · [LMX adapter: audio.lm2:42960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42960) · [miniaudio.h:9666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9666) · [LMX adapter: audio.lm2:42960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42960)
+  Source: [miniaudio.h:9663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9663) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39824) · [miniaudio.h:9666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9666) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39824)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_6b31b932c6b69d3c).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L40700)
+- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
 
   Retrieves a friendly name for a backend.
 
-  **Call shape [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L40700):**
+  **Call shape [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604):**
 
   ```lm2
   audio\miniaudio\ma_get_backend_name(input_backend)
   ```
 
-  **Implementation in header:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19616) · [LMX adapter: audio.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40694)
+  **Implementation in header:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19616) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39598)
 
-  Source: [miniaudio.h:9658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9658) · [LMX adapter: audio.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40694) · [miniaudio.h:9661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9661) · [LMX adapter: audio.lm2:40694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40694)
+  Source: [miniaudio.h:9658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9658) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39598) · [miniaudio.h:9661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9661) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39598)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d841b05b7c3681f3).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L47148)
+- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
 
   Retrieves compile-time enabled backends.
 
-  **Call shape [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L47148):**
+  **Call shape [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012):**
 
   ```lm2
   audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
@@ -4607,45 +4607,45 @@ A device connects a PCM stream to playback or capture. Select direction and form
 
   </details>
 
-  **Implementation in header:** [miniaudio.h:19762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19762) · [LMX adapter: audio.lm2:47136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47136)
+  **Implementation in header:** [miniaudio.h:19762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19762) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44000)
 
-  Source: [miniaudio.h:9673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9673) · [LMX adapter: audio.lm2:47136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47136) · [miniaudio.h:9744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9744) · [LMX adapter: audio.lm2:47136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47136)
+  Source: [miniaudio.h:9673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9673) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44000) · [miniaudio.h:9744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9744) · [LMX adapter: audio.lm2:44000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_d629b941e73aee8e).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L40710)
+- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
 
   Determines whether or not the given backend is available by the compilation environment.
 
-  **Call shape [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L40710):**
+  **Call shape [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614):**
 
   ```lm2
   audio\miniaudio\ma_is_backend_enabled(input_backend)
   ```
 
-  **Implementation in header:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19647) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704)
+  **Implementation in header:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19647) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
 
-  Source: [miniaudio.h:9668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9668) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704) · [miniaudio.h:9671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9671) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704)
+  Source: [miniaudio.h:9668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9668) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608) · [miniaudio.h:9671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9671) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_50f6e010e9cfab2d).
 
   **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Digital audio](https://en.wikipedia.org/wiki/Digital_audio) · [Wikipedia: Digital recording](https://en.wikipedia.org/wiki/Digital_recording) · [Repository: miniaudio](https://github.com/mackron/miniaudio)
 
-- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L40716)
+- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
 
   Determines whether or not loopback mode is support by a backend.
 
-  **Call shape [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L40716):**
+  **Call shape [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620):**
 
   ```lm2
   audio\miniaudio\ma_is_loopback_supported(input_backend)
   ```
 
-  **Implementation in header:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19796) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704)
+  **Implementation in header:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19796) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
 
-  Source: [miniaudio.h:9746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9746) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704) · [miniaudio.h:9749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9749) · [LMX adapter: audio.lm2:40704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40704)
+  Source: [miniaudio.h:9746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9746) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608) · [miniaudio.h:9749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9749) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39608)
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_miniaudio.md#method-capi_82dffdfe227b15af).
 

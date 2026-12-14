@@ -4,12 +4,12 @@ SharedHandlers:
     return: int
     run:
         catch:
-            int: value := 0
+            value :int 0
             return: int
             Read:
                 return: value
             Double:
-                int: saved := value
+                saved :int value
                 value *= 2
                 return: value + saved
             Chain:
@@ -21,10 +21,10 @@ SharedHandlers:
         return: 41
 
 CatchDeliveryState:
-    int: trace := 0
+    trace :int 0
 
 CatchDelivery:
-    int: selected := 0
+    selected :int 0
     return: int
     raise:
         throws: First Second Third
@@ -36,29 +36,29 @@ CatchDelivery:
             throw: Third(1)
         return: 0
     run:
-        CatchDeliveryState\int\trace := 0
+        CatchDeliveryState\trace := 0
         raise(selected)
         catch:
-            int: value := 9
+            value :int 9
             First:
-                CatchDeliveryState\int\trace := CatchDeliveryState\int\trace * 10 + value
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value
             Second:
-                CatchDeliveryState\int\trace := CatchDeliveryState\int\trace * 10 + value * 2
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 2
             Third:
-                CatchDeliveryState\int\trace := CatchDeliveryState\int\trace * 10 + value * 3
+                CatchDeliveryState\trace := CatchDeliveryState\trace * 10 + value * 3
         ---
-        CatchDeliveryState\int\trace += 100
-        return: CatchDeliveryState\int\trace
+        CatchDeliveryState\trace += 100
+        return: CatchDeliveryState\trace
 
 CatchExamples:
     return: int
     ordinary:
         return: SharedHandlers\run\catch\Chain(3)
     omitted:
-        int: value := 100
+        value :int 100
         return: SharedHandlers\run\catch\Read()
     reference:
-        @: target := @SharedHandlers\run\catch\Double
+        target :@ @(SharedHandlers\run\catch\Double)
         return: target(4)
     initialPass:
         return: SharedHandlers\run()

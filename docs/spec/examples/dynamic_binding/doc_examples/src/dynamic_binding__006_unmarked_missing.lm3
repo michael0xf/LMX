@@ -1,5 +1,5 @@
 PlainInput:
-    int: x
+    x :int
     return: int
     read:
         return: x
@@ -7,5 +7,5 @@ PlainInput:
 RunUnmarkedMissing:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: PlainInput\read()

@@ -14,24 +14,24 @@
 
 ```lmx
 Work:
-    @: dirty db
+    dirty :@, db :@
     int: id cents
     mark:
-        up.@\dirty\set(id cents)
+        \dirty\set(id cents)
     writeAll:
-        @: rows := up.@\dirty\entries()
-        int: i := 0
+        rows :@ \dirty\entries()
+        i :int 0
         while: i < length(rows)
-            @: row := rows[i]
-            up.@\db\upsert(row\int\id row\int\cents)
+            row :@ rows[i]
+            \db\upsert(row\id row\cents)
             i += 1
     ---
     flush:
-        up.@\db\atomic(body := writeAll)
-        up.@\dirty\clear()
+        \db\atomic(body := writeAll)
+        \dirty\clear()
 ```
 
-dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. `up.` выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
+dirty — явно переданная обычная карта с set/entries/clear, db — порт с upsert/atomic. atomic вызывает callback один раз в транзакции; commit/rollback реализует адаптер. node выбирает состояние этого Unit of Work. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`.
 
 [Отдельный листинг](examples/lmx/017_unit_of_work.lm3)
 
@@ -82,7 +82,7 @@ Python использует dict, C# Dictionary, LMX — переданную к
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 242 | 16 |
+| LMX | 201 | 16 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 

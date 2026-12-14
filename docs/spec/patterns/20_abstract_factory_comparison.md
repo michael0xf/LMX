@@ -13,30 +13,30 @@
 <!-- counted-lmx: primary -->
 ```lmx
 Button:
-    int: value
+    value :int
     return: int
     render:
         return: value
 
 Frame:
-    int: value
-    @: button
+    value :int
+    button :@
     return: int
     render:
         return: value + button\render()
 
 Light:
-    int: theme := 1
+    theme :int 1
     return: @
     button:
-        return: derive(@Button, (int: value := theme))
+        return: derive(@Button, (value :int theme))
     frame:
-        return: derive(@Frame, (int: value := theme * 10))
+        return: derive(@Frame, (value :int (theme * 10)))
 
-Dark: merge(@Light, (int: theme := 2))
+Dark: merge(@Light, (theme :int 2))
 
 Client:
-    @: factory
+    factory :@
     return: int
     render:
         @: button := factory\button(), frame := factory\frame()
@@ -368,14 +368,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 444 | 639 | 31 | 1.00× |
-| Python | 468 | 652 | 35 | 1.05× |
-| Java | 591 | 859 | 34 | 1.33× |
-| C++ | 470 | 624 | 34 | 1.06× |
-| C# | 572 | 834 | 34 | 1.29× |
-| TypeScript | 636 | 818 | 36 | 1.43× |
-| Go | 582 | 728 | 36 | 1.31× |
-| Rust | 598 | 793 | 40 | 1.35× |
+| LMX | 438 | 629 | 31 | 1.00× |
+| Python | 468 | 652 | 35 | 1.07× |
+| Java | 591 | 859 | 34 | 1.35× |
+| C++ | 470 | 624 | 34 | 1.07× |
+| C# | 572 | 834 | 34 | 1.31× |
+| TypeScript | 636 | 818 | 36 | 1.45× |
+| Go | 582 | 728 | 36 | 1.33× |
+| Rust | 598 | 793 | 40 | 1.37× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

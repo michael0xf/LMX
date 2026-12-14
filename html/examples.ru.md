@@ -41,13 +41,13 @@
 <a id="dynamic-binding"></a>
 ## Лексическое и динамическое связывание
 
-Откуда берётся значение, если аргумент пропущен? Лексическое связывание следует месту объявления. Модификатор `context` разрешает также обратиться к окружению вызывающего. В объявлении всегда указан тип. Сравните `context: int: x`, `context: T: x` после `lmx: T` и `context: type(sample): x`.
+Откуда берётся значение, если аргумент пропущен? Лексическое связывание следует месту объявления. Модификатор `context` разрешает также обратиться к окружению вызывающего. В объявлении всегда указан тип. Сравните `context: x :int`, `context: x :T` после `T :lmx` и `context: x :type(sample)`.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/dynamic_binding/README.md).
 
 - [001_typed_own.lm3](../docs/spec/examples/dynamic_binding/001_typed_own.lm3) — Типизированный `context`-вход получает значение, сохраняя собственное место. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__001_typed_own.lm3).
 - [002_computed_formal.lm3](../docs/spec/examples/dynamic_binding/002_computed_formal.lm3) — Тип входа `x` задаёт `T`. Значение передают явно или получают из контекста. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__002_computed_formal.lm3).
-- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — Объявление `context: type(sample): x` в CODE создаёт локальную переменную. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
+- [003_computed_local.lm3](../docs/spec/examples/dynamic_binding/003_computed_local.lm3) — Объявление `context: x :type(sample)` в CODE создаёт локальную переменную. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__003_computed_local.lm3).
 - [004_external_place.lm3](../docs/spec/examples/dynamic_binding/004_external_place.lm3) — Прямая динамическая запись в место вызывающего при `context` у принимающего и исходного объявлений. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__004_external_place.lm3).
 - [005_lexical_and_default.lm3](../docs/spec/examples/dynamic_binding/005_lexical_and_default.lm3) — Лексическое связывание, собственное начальное значение и приоритет явного аргумента. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__005_lexical_and_default.lm3).
 - [006_unmarked_missing.lm3](../docs/spec/examples/dynamic_binding/006_unmarked_missing.lm3) — Ожидается ошибка: локальная переменная вызывающего не заполняет обычный вход без `context`. [Копия](../docs/spec/examples/dynamic_binding/doc_examples/src/dynamic_binding__006_unmarked_missing.lm3).
@@ -169,7 +169,7 @@
 <a id="lmx-expression-revision"></a>
 ## Границы групп и формы операторов
 
-Как определить, какие поля составят один аргумент? Сравните явно записанную группу со ссылкой на неё, а затем с вызовом, который возвращает эту ссылку. [Один шаблон](LMX_semantics.ru.md#operand-receiver) с `operatorPriority` допускает по одному операнду с каждой стороны.
+Как определить, какие поля составят один аргумент? Сравните явно записанную группу со ссылкой на неё, а затем с вызовом, который возвращает эту ссылку. [Зарегистрированные формы](LMX_semantics.ru.md#operand-receiver) задают одну сторону для унарного применения и две для двустороннего. Унарные формы примыкают, двусторонние отделяются пробелами.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/lmx_expression_revision/README.md).
 

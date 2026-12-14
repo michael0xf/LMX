@@ -1,26 +1,26 @@
 Squares:
-    int: limit := 0
+    limit :int 0
     Next:
         return: int
         next:
             throws: Stop
-            @: owner := parent()
-            int: i := 0
-            while: i < owner\int\limit
+            owner :@ parent()
+            i :int 0
+            while: i < owner\limit
                 yield: i * i
                 i += 1
             throw: Stop()
 
 Example:
-    int: limit
+    limit :int
     return: @
     run:
-        throws: copy(@Squares\Next\next\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: source := (merge(@Squares, (int: limit := limit)))
-        []@: out := []
+        throws: copy(@(Squares\Next\next\throws)) copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        source :@ (merge(@Squares, (limit :int limit)))
+        out :[]@ []
         while: 1
-            int: value := source\Next\next()
-            FxSeqPush\append(out, (value record))
+            value :int source\Next\next()
+            FxSeqPush\append(out, (record(value)))
         catch:
             Stop:
                 return: out

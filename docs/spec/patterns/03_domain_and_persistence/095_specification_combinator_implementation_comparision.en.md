@@ -17,10 +17,10 @@ LMX shows a shared algorithm with actual types and the original context. The ref
 ```lmx
 FxAllOfTypeToken:
     integer:
-        int: value
+        value :int
 
 FxAllOfState:
-    @: predicates := 0
+    predicates :@ 0
 
 FxAllOfEngine:
     @: state frame
@@ -28,15 +28,15 @@ FxAllOfEngine:
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
         @: activeState := state, activeFrame := frame
-        int: i := 0
-        while: i < length(activeState\@\predicates)
+        i :int 0
+        while: i < length(activeState\predicates)
             @:
-                predicate := \activeState\@\predicates[i]
+                predicate := (activeState\predicates[i])@
                 flag := FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
-                return: (0 FxRecordOperands\record)
+                return: (FxRecordOperands\record(0))
             i += 1
-        return: (1 FxRecordOperands\record)
+        return: (FxRecordOperands\record(1))
 
 FxAllOf:
     @:
@@ -44,7 +44,7 @@ FxAllOf:
         contract := 0
     return: @
     allOf:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             values := FxSeqRecords\make(source := predicates)
             selected := contract
@@ -53,34 +53,34 @@ FxAllOf:
         if: selected = 0
             if: length(values) = 0
                 throw: FxArity()
-            @: first := \values[0], info := FxKernel\signature(first)
+            @: first := values[0]@, info := FxKernel\signature(first)
             selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
             policy := FxOwnPolicy\make(selected)
-        @: shape := FxKernel\signature(selected)
+        shape :@ FxKernel\signature(selected)
         if: shape\hasResult = 0
             throw: FxTypeToken()
-        if: \shape\resultType != \integerType
+        if: (shape\resultType)@ != integerType@
             throw: FxTypeToken()
-        @: failures := (copy(()))
-        int: i := 0
+        failures :@ (copy(()))
+        i :int 0
         while: i < length(values)
-            @: operation := \values[i], info := FxKernel\signature(operation)
+            @: operation := values[i]@, info := FxKernel\signature(operation)
             if: info\hasResult = 0 || length(info\inputTypes) != length(shape\inputTypes)
                 throw: FxTypeToken()
-            if: \info\resultType != \integerType
+            if: (info\resultType)@ != integerType@
                 throw: FxTypeToken()
-            int: position := 0
+            position :int 0
             while: position < length(shape\inputTypes)
-                if: \info\inputTypes[position] != \shape\inputTypes[position]
+                if: (info\inputTypes[position])@ != (shape\inputTypes[position])@
                     throw: FxTypeToken()
                 position += 1
             failures := FxFailures\union(failures info\throws)
             i += 1
-        @: state := (merge(@FxAllOfState, ()))
-        state\@\predicates := values
-        return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
+        state :@ (merge(@FxAllOfState, ()))
+        state\predicates := values
+        return: FxWrap\make(selected, @(FxAllOfEngine\run), state, failures, policy)
 ```
 
 The exact current definition of FxAllOfTypeToken, FxAllOfState, FxAllOfEngine, FxAllOf is extracted from the shared core. Clients use its canonical name and explicit domain arguments; there is no second algorithm in a local module. Shared dependencies are listed and counted once in the [registry](../COMMON_OPERATION_DEPENDENCIES.md).
@@ -129,7 +129,7 @@ LMX explicitly constructs a retained graph and selects its owner; Python closure
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 1599 | 63 |
+| LMX | 1597 | 63 |
 | Python | 83 | 4 |
 | C# | 176 | 8 |
 

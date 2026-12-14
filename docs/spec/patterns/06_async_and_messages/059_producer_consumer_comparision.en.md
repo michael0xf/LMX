@@ -14,7 +14,7 @@ The result is the same, but overload behavior is not: a bounded LMX/Erlang path 
 
 ```lmx
 ProducerMessage:
-    @: consumer
+    consumer :@
     run:
         post:
             ask:
@@ -24,12 +24,12 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value total := 0
-    @: sink
+    value :int, total :int 0
+    sink :@
     accept:
-        up.int\total += value
+        \total += value
     finish:
-        sink\write(up.int\total)
+        sink\write(\total)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -82,7 +82,7 @@ LMX and Erlang express the consumer as the owner of state; Go shows a channel be
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 231 | 16 |
+| LMX | 218 | 16 |
 | Go | 154 | 7 |
 | Erlang | 276 | 11 |
 

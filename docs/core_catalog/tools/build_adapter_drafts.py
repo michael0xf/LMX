@@ -22,6 +22,7 @@ import build_c_catalog as catalog
 import extract_inventory as census
 import native_bindings
 import native_type_resolution
+from lmx_declarations import single, single_from_old
 
 TYPES_DIR = Path(__file__).resolve().parents[1] / "types"
 sys.path.insert(0, str(TYPES_DIR))
@@ -605,7 +606,7 @@ def grouped_fields(lines):
                 stop += 1
         fields = [line[len(head) + 2:] for line in lines[start:stop]]
         if stop == start + 1:
-            out.append(lines[start])
+            out.append(single_from_old(head, value) if sep else lines[start])
         elif all(name.isidentifier() for name in fields):
             out.append(head + ": " + " ".join(fields))
         else:
@@ -616,20 +617,8 @@ def grouped_fields(lines):
 
 
 def compact_aliases(lines):
-    """Group initialized references, leaving :: signatures in place."""
-    result = []
-    start = 0
-    while start < len(lines):
-        if not lines[start].startswith("@") or " := " not in lines[start]:
-            result.append(lines[start])
-            start += 1
-            continue
-        end = start + 1
-        while end < len(lines) and lines[end].startswith("@") and " := " in lines[end]:
-            end += 1
-        result.extend(grouped_fields(lines[start:end]))
-        start = end
-    return result
+    """Published callable fields remain single declarations."""
+    return list(lines)
 
 
 def alias_rows(text):
@@ -665,7 +654,7 @@ def source_locations(text):
             locations[path] = number
             stack.append((indent, match[1]))
         else:
-            match = re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+(?::=\s+)?[A-Za-z_]\w*\\)", body)
+            match = re.match(r"([A-Za-z_]\w*)\s+:(?![=:])", body) or re.match(r"(?:@[^:]+:\s+|)([A-Za-z_]\w*)(?:\s+::|\s+(?::=\s+)?[A-Za-z_]\w*\\)", body)
             if match:
                 path = "\\".join([name for _, name in stack] + [match[1]])
                 if path in locations:
@@ -676,9 +665,11 @@ def source_locations(text):
 
 def read_binding_policy(text):
     """Per-method choices override the preferred libraries of their group."""
+    from lmx_declarations import inspection_line
     choices, priorities = {}, {"math": ("sdl",)}
     seen_priorities = set()
     for line in text.splitlines():
+        line = inspection_line(line)
         match = re.fullmatch(r"    @: (choice|libraryPriority)\d+ (?::= )?(.*)", line)
         if not match:
             continue
@@ -699,9 +690,9 @@ def read_binding_policy(text):
 
 def binding_policy_text(choices, priorities):
     lines = ["C99DefaultBindings:"]
-    lines += ["    @: libraryPriority" + str(i) + " := " + catalog.native((path, tuple(libraries)))
+    lines += ["    " + single("libraryPriority" + str(i), "@", catalog.native((path, tuple(libraries))))
               for i, (path, libraries) in enumerate(sorted(priorities.items()))]
-    lines += ["    @: choice" + str(i) + " := " + catalog.native(row)
+    lines += ["    " + single("choice" + str(i), "@", catalog.native(row))
               for i, row in enumerate(sorted(choices))]
     return "\n".join(lines) + "\n"
 
@@ -721,6 +712,9 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
     occupied = native_graph_paths(entries) if occupied is None else set(occupied)
     groups = defaultdict(list)
     old_defaults = {row.get("default_path") for row in (*entries.values(), *unavailable.values())} - {None, ""}
+    documented_defaults = {
+        name: target for row in (*entries.values(), *unavailable.values())
+        for name, target in row.get("document_routes", {}).items() if target in old_defaults}
     for row in (*entries.values(), *unavailable.values()):
         row["public_path"] = row["alias_path"]
         row["default_path"] = ""
@@ -748,7 +742,7 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
                 raise ValueError("Library-prefixed alias shadows a graph name: " + path)
             row["prefixed_path"] = path
             aliases[path] = {"id": row["id"], "signature": row["signature_path"],
-                             "target": row["body_path"], "kind": "prefixed"}
+                             "target": row["body_path"], "kind": "prefixed", "target_kind": "body"}
             owners[path] = row["id"]
 
     by_route = {}
@@ -775,7 +769,8 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
             target = selected.get("prefixed_path", selected["body_path"])
             selected["default_target_path"] = target
             aliases[public] = {"id": selected["id"], "signature": selected["signature_path"],
-                               "target": target, "kind": "default"}
+                               "target": target, "kind": "default",
+                               "target_kind": "reference" if selected.get("prefixed_path") else "body"}
         if len(candidates) > 1 or public in choices:
             policy_rows.append((public, selected["alias_path"]))
 
@@ -792,20 +787,40 @@ def public_aliases(entries, unavailable, choices, priorities, occupied=None):
     for row in (*entries.values(), *unavailable.values()):
         # A changed explicit default transfers only that public name; source
         # IDs, method bodies and all library-qualified routes remain intact.
+        document_routes = row.get("document_routes", {})
         row["old_routes"] = sorted(path for path in row.get("old_routes", [])
-                                   if path not in old_defaults or owners.get(path) == row["id"])
+                                   if document_routes.get(path, path) not in old_defaults
+                                   or owners.get(document_routes.get(path, path)) == row["id"])
+        if document_routes:
+            row["document_routes"] = {
+                name: target for name, target in document_routes.items()
+                if target not in old_defaults or owners.get(target) == row["id"]}
+    records = {**entries, **unavailable}
+    for name, target in documented_defaults.items():
+        if target in owners:
+            records[owners[target]].setdefault("document_routes", {})[name] = target
     return dict(sorted(aliases.items())), sorted(policy_rows)
 
 
 def alias_source_line(path, alias):
-    return "@" + alias["signature"] + ": " + path.rsplit("\\", 1)[-1] + " := " + alias["target"]
+    # A method structure is addressed; a published pointer variable contributes
+    # its value. Taking that variable's address would add a pointer level.
+    value = alias["target"] if alias.get("target_kind") == "reference" else "@(" + alias["target"] + ")"
+    return single(path.rsplit("\\", 1)[-1], "@" + alias["signature"], value)
 
 
 def binding_routes(entries, unavailable):
     routes, owners = {}, {}
     for row in (*entries.values(), *unavailable.values()):
         current = {row.get(key) for key in ("body_path", "alias_path", "prefixed_path", "public_path", "default_path")}
-        row["old_routes"] = sorted(set(row.get("old_routes", [])) | (current - {None, ""}))
+        retained = set(row.get("old_routes", [])) | (current - {None, ""})
+        # A historical documentation label is tied to an exact recorded route
+        # of this source identity. It is not a newly declared runtime alias.
+        for name, target in row.get("document_routes", {}).items():
+            if not name or target not in retained:
+                raise ValueError("Document route is not owned by its retained method: " + row["id"] + ": " + name)
+            retained.add(name)
+        row["old_routes"] = sorted(retained)
         target = row["body_path"] if row["id"] in entries else row["help_file"] + "#" + row["help_anchor"]
         for path in row["old_routes"]:
             if path in owners and owners[path] != row["id"]:
@@ -837,7 +852,8 @@ def native_grouped_route(entry, placement, native, retained=None):
         body_path = retained.get("body_path", "")
         if (body_path.startswith(library + "\\") and body_path.endswith("\\" + operation)
                 and body_path.rsplit("\\", 1)[0] == retained.get("data_path")):
-            return body_path
+            tail = body_path[len(library) + 1:]
+            return body_path if tail.startswith("case\\") else library + "\\case\\" + tail
     fields = [(p["type"], p["name"]) for p in native["data"]]
     types = [typ for typ, _ in fields]
     category = word(types[0]) if types and len(set(types)) == 1 else "mixed_" + "_".join(map(word, types)) if types else "none"
@@ -856,14 +872,43 @@ def native_grouped_route(entry, placement, native, retained=None):
     # registrations from being merged; existing retained routes stay stable.
     native_key = hashlib.sha256(json.dumps(contract, separators=(",", ":")).encode()).hexdigest()[:12]
     group += "_native_" + native_key
-    data = library + "\\" + short_group(category) + "\\" + short_group(group)
+    data = library + "\\case\\" + short_group(category) + "\\" + short_group(group)
     return data + "\\" + operation
 
 
-def grouped_sources(root, components, plans_by_component, project=None):
+def retained_native(entry, previous):
+    """Reuse a captured C contract for a syntax-only adapter projection.
+
+    A bindings-only run must not resolve headers, aliases or implementations
+    again. Identity, the original declaration and every parameter mapping still
+    have to match the retained catalogue before its native facts can be reused.
+    """
+    if not previous or any(previous.get(key) != value for key, value in (
+            ("id", entry["id"]), ("component", entry["component"]),
+            ("symbol", entry["name"]), ("source", entry["source"]),
+            ("source_signature", entry.get("signature", "")))):
+        raise ValueError("Retained native contract does not match source declaration: " + entry["id"])
+    data, mappings = previous["data"], previous["parameter_mapping"]
+    if len(data) != len(mappings) or any(field["name"] != mapping["name"]
+                                       for field, mapping in zip(data, mappings)):
+        raise ValueError("Retained native DATA mapping is incomplete: " + entry["id"])
+    keys = ("return", "native_types", "native_gate", "native_symbol", "native_header",
+            "native_status", "native_prototype", "native_resolution", "native_return_source",
+            "native_implementation", "native_build_requirements", "requirements", "mode")
+    result = {key: previous[key] for key in keys}
+    result["type_resolution"] = previous.get("type_resolution", {})
+    result["aliases"] = previous["native_aliases"]
+    result["data"] = [dict(field, c_name=mapping["c_name"], c_type=mapping["c_type"])
+                      for field, mapping in zip(data, mappings)]
+    return result
+
+
+def grouped_sources(root, components, plans_by_component, project=None, *, retained_only=False):
     """One ordinary native wrapper per admitted fixed source declaration."""
-    from method_help import MethodHelp, enrich_binding_contracts
-    help_renderer = MethodHelp(project if project is not None else root.parents[1], root)
+    from method_help import MethodHelp, RetainedMethodHelp, enrich_binding_contracts
+    project = project if project is not None else root.parents[1]
+    help_renderer = (RetainedMethodHelp(project, root, components) if retained_only
+                     else MethodHelp(project, root))
 
     def node():
         return {"children": {}, "data": None, "code": None, "before": [], "after": []}
@@ -885,8 +930,9 @@ def grouped_sources(root, components, plans_by_component, project=None):
             if not plan["callable"]:
                 continue
             entry, placement = component.decode_entry(plan["id"], component.entries[plan["id"]])
-            native = native_bindings.describe(entry, plan)
             previous_row = previous_entries.get(plan["id"], {})
+            native = (retained_native(entry, previous_row) if retained_only
+                      else native_bindings.describe(entry, plan))
             native_path = None if native["requirements"] else native_grouped_route(entry, placement, native, previous_row)
             package, library = placement["package"], library_name(component.cid)
             library_path = package + "\\" + library
@@ -921,6 +967,10 @@ def grouped_sources(root, components, plans_by_component, project=None):
                 "old_adapter_file": previous_row.get("old_adapter_file", previous_row.get("adapter_file", "bindings/" + package.split("\\")[0] + ".lm2")),
                 "help_file": "bindings/help/" + component.ci + ".md",
                 "help_anchor": "method-" + plan["id"]}
+            if retained_only and "type_resolution" not in previous_row:
+                record.pop("type_resolution", None)
+            if previous_row.get("document_routes"):
+                record["document_routes"] = dict(previous_row["document_routes"])
             native_records[component.cid].append(record)
             for path in previous_paths:
                 # Shared default names appear only on their selected record.
@@ -956,8 +1006,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
             tail = data_path[len(library_path) + 1:]
             signature_name = short_group(("SDL" if library == "sdl" else library) + "_" + tail.replace("\\", "_"))
             signature_path = library_path + "\\" + signature_name
-            if (body_path == previous_row.get("body_path") and
-                    previous_row.get("signature_path", "").rsplit("\\", 1)[0] == library_path):
+            if previous_row.get("signature_path", "").rsplit("\\", 1)[0] == library_path:
                 signature_path = previous_row["signature_path"]
             alias_path = library_path + "\\" + method
             if method in aliases[library_path]:
@@ -993,7 +1042,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Alias shadows native DATA group: " + library_path + "\\" + name)
-            target["after"].append("@" + signature_path.rsplit("\\", 1)[1] + ": " + name + " := " + body_path)
+            target["after"].append(single(name, "@" + signature_path.rsplit("\\", 1)[1], "@(" + body_path + ")"))
 
     policy_path = root / "bindings/defaults.lmx"
     if not policy_path.exists():
@@ -1040,7 +1089,7 @@ def grouped_sources(root, components, plans_by_component, project=None):
     help_renderer.records = enrich_binding_contracts(help_renderer.records,
                                                     {"entries": index, "unavailable": unavailable})
     outputs.update(help_renderer.output_files())
-    projection = {"format": "lmx.native-bindings.v2", "entries": index, "unavailable": unavailable,
+    projection = {**previous, "format": "lmx.native-bindings.v2", "entries": index, "unavailable": unavailable,
                   "old_routes": old_routes, "legacy_paths": legacy_paths,
                   "generated_files": {name: hashlib.sha256(content.encode("utf-8") if isinstance(content, str) else content).hexdigest()
                                       for name, content in outputs.items()},
@@ -1048,14 +1097,20 @@ def grouped_sources(root, components, plans_by_component, project=None):
                              "source_candidates": len(index) + len(unavailable), "data_groups": len(shapes),
                              "package_files": len(tree["children"]), "default_choices": len(policy_rows),
                              "prefixed_aliases": sum(alias["kind"] == "prefixed" for alias in package_aliases.values())}}
+    if "type_registry" in projection:
+        table = native_bindings.type_table.load_table(root / "types/type_table.lmx")
+        projection["type_registry"] = dict(projection["type_registry"], sha256=table.sha256,
+            rows=len(table.rows), public_forms=len(table.by_name),
+            local_declarations=sum(map(len, type_definitions.values())))
     return outputs, projection
 
 
-def write_grouped_sources(root, components, plans_by_component, project=None):
+def write_grouped_sources(root, components, plans_by_component, project=None, *, retained_only=False):
     index_path = root / "bindings/index.json.gz"
     previous = binding_index(root) if index_path.exists() else {}
     previous_files = previous.get("generated_files", {})
-    outputs, projection = grouped_sources(root, components, plans_by_component, project)
+    outputs, projection = grouped_sources(root, components, plans_by_component, project,
+                                          retained_only=retained_only)
     for name, content in outputs.items():
         path = root / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1199,10 +1254,11 @@ def generate_bindings_only(root, project=None):
                       parameters=sum(len(p["parameters"]) for p in plans),
                       typed_facades=sum(p["adapter_mode"] == "typed_prepared_gate" for p in plans),
                       direct_scalar=sum(p["adapter_mode"] == "direct_scalar" for p in plans))
-    projection = write_grouped_sources(root, components, plans_by_component, project)
+    projection = write_grouped_sources(root, components, plans_by_component, project, retained_only=True)
     report = {"format": "lmx.native-bindings.v2", "status": "NATIVE_SOURCES_GENERATED",
               "mode": "bindings-only", "components": len(components), "counts": dict(counts),
               "grouping": projection["counts"], "source_header_scan": "NOT_RUN",
+              "native_contracts": "RETAINED_DECLARATIONS_VALIDATED_NO_SOURCE_RESCAN",
               "typed_plans": "GENERATION_PROVENANCE_ONLY_UNCHANGED",
               "runtime": "NOT_RUN", "native_abi_coverage": "NOT_PROVED_BY_METADATA",
               "generator_inputs": {p.relative_to(Path(__file__).resolve().parents[1]).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()

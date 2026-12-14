@@ -1,7 +1,7 @@
 Example:
     @: items labels
-    []int: positions
+    positions :[]int
     return: @
     run:
-        throws: copy(@select\throws)
+        throws: copy(@(select\throws))
         return: (select(items positions); select(labels positions))

@@ -1,21 +1,20 @@
 FutureMessage:
-    int:
-        requestId
-        next
-        ready := 0
-        value := 0
+    requestId :int
+    next :int
+    ready :int 0
+    value :int 0
     @: waiters replies
     reply:
-        replies\send(requestId up.int\value)
+        replies\send(requestId \value)
     get:
-        if: up.int\ready = 1
+        if: \ready = 1
             reply()
             return
         waiters\push(requestId)
     resolve:
-        if: up.int\ready = 1
+        if: \ready = 1
             return
-        up.int\value := next
-        up.int\ready := 1
+        \value := next
+        \ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())

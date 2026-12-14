@@ -11,15 +11,15 @@
 # Types are canonical TypeRef references; maxLength bounds length AND byte size.
 
 FxSeqInfo:
-    @: source
+    source :@
     return: @
     get:
-        throws: copy(@FxThrows\kernel)
+        throws: copy(@(FxThrows\kernel))
         return: FxKernel\arrayInfo(source := source)
 
 FxSeqRead:
-    @: source
-    int: index
+    source :@
+    index :int
     return: @
     read:
         throws: FxKernelFailure FxTypeToken ReceiverIndex
@@ -30,26 +30,26 @@ FxSeqRead:
 # This empty-then-resize helper admits unconstrained linear Array types only.
 # Shaped tensor outputs use the prepared full-type allocation context instead.
 FxSeqAllocate:
-    lmx: arrayType
-    int: count
+    arrayType :lmx
+    count :int
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
         if: count < 0
             throw: SequenceSize()
         @: out := (arrayType: []), info := FxSeqInfo\get(out)
-        if: count > info\int\maxLength
+        if: count > info\maxLength
             throw: SequenceSize()
-        sys\resize(out count)
+        sys.resize(out count)
         return: out
 
 FxSeqEmpty:
-    @: source
+    source :@
     return: @
     make:
         throws: FxKernelFailure FxTypeToken SequenceSize
-        @: info := FxSeqInfo\get(source)
-        return: FxSeqAllocate\make(info\lmx\arrayType 0)
+        info :@ FxSeqInfo\get(source)
+        return: FxSeqAllocate\make(info\arrayType 0)
 
 # Check before adding. The limit is supplied by actual element layout; no
 # fixed native word size or fixed upper bound occurs in the algorithms.
@@ -65,7 +65,7 @@ FxSeqSize:
         return: base + extra
 
 FxSeqBounds:
-    @: source
+    source :@
     int: begin end
     return: int
     count:
@@ -87,38 +87,38 @@ FxSeqAdmit:
         return: FxKernel\arrayAdmit(target := target, value := value)
 
 FxSeqStore:
-    @: target
-    int: index
-    @: value
+    target :@
+    index :int
+    value :@
     write:
         throws: FxKernelFailure FxTypeToken ReceiverIndex SequenceElement
-        @: ready := FxSeqAdmit\admit(target value)
+        ready :@ FxSeqAdmit\admit(target value)
         FxKernel\arrayWrite(target := target, index := index, value := ready)
 
 FxSeqPush:
     @: target value
     return: @
     append:
-        throws: copy(@FxThrows\mutation)
+        throws: copy(@(FxThrows\mutation))
         @: info := FxSeqInfo\get(target), ready := FxSeqAdmit\admit(target value)
         int:
             oldSize := length(target)
-            newSize := FxSeqSize\sum(oldSize 1 info\int\maxLength)
-        sys\resize(target newSize)
+            newSize := FxSeqSize\sum(oldSize 1 info\maxLength)
+        sys.resize(target newSize)
         FxKernel\arrayWrite(target := target, index := oldSize, value := ready)
         return: target
 
 # Explicitly requested record vector / call transport. Collections themselves
 # read one element at a time and do not prebox the complete dense source.
 FxSeqRecords:
-    @: source
+    source :@
     return: @
     make:
-        throws: copy(@FxThrows\sequence)
+        throws: copy(@(FxThrows\sequence))
         FxSeqInfo\get(source)
-        int: count := length(source)
-        @: out := FxSeqAllocate\make([]@, count)
-        int: i := 0
+        count :int length(source)
+        out :@ FxSeqAllocate\make([]@, count)
+        i :int 0
         while: i < count
             out[i] := FxSeqRead\read(source i)
             i += 1
@@ -127,22 +127,22 @@ FxSeqRecords:
 # Integer admission for masks/indices is exact: a nonzero machine address is
 # not a truth value. uninit:int is a different record and has no payload.
 FxSeqInteger:
-    @: value
+    value :@
     return: int
     read:
         throws: SequenceElement
-        int: sample := 0
+        sample :int 0
         if: type(value) != type(@sample)
             throw: SequenceElement()
-        return: \value
+        return: value@
 
 FxSeqPredicate:
-    @: value
+    value :@
     return: int
     truth:
         throws: FxPredicate
-        int: sample := 0
+        sample :int 0
         if: type(value) != type(@sample)
             throw: FxPredicate()
-        int: flag := \value
+        flag :int value@
         return: flag != 0

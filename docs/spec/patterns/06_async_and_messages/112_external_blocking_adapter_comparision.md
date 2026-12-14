@@ -15,55 +15,53 @@
 Метод `submit` сразу возвращает 1, если задание принято, или 0 при отказе. Исполнитель копирует входные данные и удерживает нужные ресурсы, пока работает с внешней библиотекой. Освободив их, он посылает `completed`. Поле значения учитывается только при успешном завершении.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 # Method submit is nonblocking. The physical blocking call belongs to native L2.
 BlockingClientMessage:
-    int: value
-    i64: token
-    int: ok
+    value :int
+    token :i64
+    ok :int
     @: native selfAddress lifecycle events
-    int:
-        phase := 0
-        active := 0
-    i64:
-        next := 0
-        current := 0
+    phase :int 0
+    active :int 0
+    next :i64 0
+    current :i64 0
     submit:
-        if: up.(2)int\phase != 0 || up.(2)int\active = 1
+        if: \phase != 0 || \active = 1
             events\rejected(1)
             return
-        if: up.(1)i64\next = 9223372036854775807
+        if: \next = 9223372036854775807
             events\rejected(2)
             return
-        up.(1)i64\next += 1
-        up.(1)i64\current := up.(1)i64\next
-        up.(2)int\active := 1
-        int: admitted := native\submit(up.(1)i64\current value selfAddress)
+        \next += 1
+        \current := \next
+        \active := 1
+        admitted :int native\submit(\current value selfAddress)
         if: admitted != 1
-            up.(2)int\active := 0
+            \active := 0
             events\rejected(3)
     completed:
-        if: up.(2)int\active = 0 || token != up.(1)i64\current
+        if: \active = 0 || token != \current
             return
-        up.(2)int\active := 0
+        \active := 0
         events\finished(token ok value)
-        if: up.(2)int\phase = 1
+        if: \phase = 1
             finishClose()
     beginClose:
-        if: up.(2)int\phase != 0
+        if: \phase != 0
             return
-        up.(2)int\phase := 1
-        if: up.(2)int\active = 0
+        \phase := 1
+        if: \active = 0
             finishClose()
     finishClose:
-        if: up.(2)int\phase != 1 || up.(2)int\active != 0
+        if: \phase != 1 || \active != 0
             return
         native\releaseIdle()
-        up.(2)int\phase := 2
+        \phase := 2
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(up.(2)int\phase up.(2)int\active)
+        events\status(\phase \active)
 ```
 
 [Исходник](examples/lmx/112_external_blocking_adapter.lm3)
@@ -162,7 +160,7 @@ blocking_loop(Call, ReleaseIdle, Observer, Token, Active, Closing) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1035 | 49 |
+| LMX | 808 | 47 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

@@ -18,11 +18,11 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value := 3
+        value :int 3
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_number
+            context: on_number :lmx
             return: on_number()
     ---
     Pair:
@@ -30,19 +30,19 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_pair
+            context: on_pair :lmx
             return: on_pair()
 
 Actions:
     return: int
     on_number:
-        context: int: value
+        context: value :int
         return: value
     on_pair:
         context: int: left right
         return: left + right
     demo:
-        int: result := 0
+        result :int 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:
@@ -402,14 +402,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 484 | 850 | 39 | 1.00× |
+| LMX | 480 | 844 | 39 | 1.00× |
 | Python | 482 | 673 | 33 | 1.00× |
-| Java | 717 | 1080 | 42 | 1.48× |
-| C++ | 627 | 883 | 43 | 1.30× |
-| C# | 597 | 957 | 41 | 1.23× |
-| TypeScript | 619 | 881 | 40 | 1.28× |
-| Go | 716 | 991 | 49 | 1.48× |
-| Rust | 713 | 965 | 43 | 1.47× |
+| Java | 717 | 1080 | 42 | 1.49× |
+| C++ | 627 | 883 | 43 | 1.31× |
+| C# | 597 | 957 | 41 | 1.24× |
+| TypeScript | 619 | 881 | 40 | 1.29× |
+| Go | 716 | 991 | 49 | 1.49× |
+| Rust | 713 | 965 | 43 | 1.49× |
 
 ## Sources
 

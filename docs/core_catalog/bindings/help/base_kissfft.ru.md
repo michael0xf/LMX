@@ -13,7 +13,7 @@ PaddingForTransform:
     run:
         int:
             samples := 17
-            length := math.transform\kissfft\kiss_fft_next_fast_size(samples)
+            length := math\transform\kissfft\kiss_fft_next_fast_size(samples)
         return: length - samples
 ```
 
@@ -50,15 +50,15 @@ void KISS_FFT_API kfc_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_cleanup`](../math.lm2#L40286):**
+**Форма вызова [`kfc_cleanup`](../math.lm2#L39210):**
 
 ```lm2
-math.transform\kissfft\kfc_cleanup()
+math\transform\kissfft\kfc_cleanup()
 ```
 
 **Реализация C:** [kfc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-63)
 
-Источник: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:40281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:40281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281)
+Источник: [kfc.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205) · [kfc.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -82,15 +82,15 @@ void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx *
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_fft`](../math.lm2#L40161):**
+**Форма вызова [`kfc_fft`](../math.lm2#L39085):**
 
 ```lm2
-math.transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
+math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 ```
 
 **Реализация C:** [kfc.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-75)
 
-Источник: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:40152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152)
+Источник: [kfc.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076) · [kfc.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -114,15 +114,15 @@ void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kfc_ifft`](../math.lm2#L40169):**
+**Форма вызова [`kfc_ifft`](../math.lm2#L39093):**
 
 ```lm2
-math.transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
+math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 ```
 
 **Реализация C:** [kfc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.c&lang=ru#line-80)
 
-Источник: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:40152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:40152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40152)
+Источник: [kfc.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076) · [kfc.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkfc.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:39076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39076)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -146,10 +146,10 @@ void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft`](../math.lm2#L40184):**
+**Форма вызова [`kiss_fft`](../math.lm2#L39108):**
 
 ```lm2
-math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
+math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 ```
 
 <details>
@@ -162,7 +162,7 @@ math.transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 
 **Реализация C:** [kiss_fft.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-397)
 
-Источник: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:40174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40174) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:40174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40174)
+Источник: [kiss_fft.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39098) · [kiss_fft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:39098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39098)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -182,31 +182,31 @@ KissfftLinearConvolution:
             values := [1.0, 2.0, 3.0, 0.0]
             taps := [1.0, -1.0, 0.0, 0.0]
             expected := [1.0, 1.0, 1.0, -3.0]
-        [4]math.transform\kissfft\kiss_fft_cpx: input filter a b product output
-        int: i := 0
+        [4]math\transform\kissfft\kiss_fft_cpx: input filter a b product output
+        i :int 0
         while: i < 4
             input[i]\r := values[i]
             input[i]\i := 0.0
             filter[i]\r := taps[i]
             filter[i]\i := 0.0
             i := i + 1
-        math.transform\kissfft\kiss_fft_cfg:
-            forward := math.transform\kiss_fft_alloc(4 0 0 0)
-            inverse := math.transform\kiss_fft_alloc(4 1 0 0)
+        math\transform\kissfft\kiss_fft_cfg:
+            forward := math\transform\kiss_fft_alloc(4 0 0 0)
+            inverse := math\transform\kiss_fft_alloc(4 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
-        math.transform\kiss_fft(forward @input[0] @a[0])
-        math.transform\kiss_fft(forward @filter[0] @b[0])
+        math\transform\kiss_fft(forward @input[0] @a[0])
+        math\transform\kiss_fft(forward @filter[0] @b[0])
         i := 0
         while: i < 4
             product[i]\r := a[i]\r * b[i]\r - a[i]\i * b[i]\i
             product[i]\i := a[i]\r * b[i]\i + a[i]\i * b[i]\r
             i := i + 1
-        math.transform\kiss_fft(inverse @product[0] @output[0])
+        math\transform\kiss_fft(inverse @product[0] @output[0])
         i := 0
         while: i < 4
-            Standard\assert(math.fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
-            Standard\assert(math.fabs(output[i]\i) < 1e-5)
+            Standard\assert(math\fabs(output[i]\r / 4.0 - expected[i]) < 1e-5)
+            Standard\assert(math\fabs(output[i]\i) < 1e-5)
             i := i + 1
         Standard\free(inverse)
         Standard\free(forward)
@@ -241,10 +241,10 @@ kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * m
 
 **Нативный результат:** `kiss_fft_cfg`.
 
-**Форма вызова [`kiss_fft_alloc`](../math.lm2#L40132):**
+**Форма вызова [`kiss_fft_alloc`](../math.lm2#L39056):**
 
 ```lm2
-math.transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 <details>
@@ -272,7 +272,7 @@ return value — это непрерывный блок memory, выделенн
 
 **Реализация C:** [kiss_fft.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-337)
 
-Источник: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [Адаптер LMX: math.lm2:40120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40120) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:40120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40120)
+Источник: [kiss_fft.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-330) · [kiss_fft.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-94) · [Адаптер LMX: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39044) · [kiss_fft.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:39044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39044)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -292,15 +292,15 @@ void KISS_FFT_API kiss_fft_cleanup ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft_cleanup`](../math.lm2#L40293):**
+**Форма вызова [`kiss_fft_cleanup`](../math.lm2#L39217):**
 
 ```lm2
-math.transform\kissfft\kiss_fft_cleanup()
+math\transform\kissfft\kiss_fft_cleanup()
 ```
 
 **Реализация C:** [kiss_fft.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-403)
 
-Источник: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:40281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:40281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40281)
+Источник: [kiss_fft.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205) · [kiss_fft.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:39205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39205)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -327,20 +327,20 @@ int KISS_FFT_API kiss_fft_next_fast_size ( int n )
 **Пример LMX:**
 
 ```lm2
-math.transform\kissfft\kiss_fft_next_fast_size(17)
+math\transform\kissfft\kiss_fft_next_fast_size(17)
 ```
 
 Ожидаемый результат — `18`.
 
-**Форма вызова [`kiss_fft_next_fast_size`](../math.lm2#L40008):**
+**Форма вызова [`kiss_fft_next_fast_size`](../math.lm2#L39004):**
 
 ```lm2
-math.transform\kissfft\kiss_fft_next_fast_size(input_n)
+math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 ```
 
 **Реализация C:** [kiss_fft.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-408)
 
-Источник: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:40002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40002) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:40002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40002)
+Источник: [kiss_fft.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38998) · [kiss_fft.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-150) · [Адаптер LMX: math.lm2:38998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38998)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -365,15 +365,15 @@ void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fft_stride`](../math.lm2#L40201):**
+**Форма вызова [`kiss_fft_stride`](../math.lm2#L39125):**
 
 ```lm2
-math.transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
+math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_stride)
 ```
 
 **Реализация C:** [kiss_fft.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-371)
 
-Источник: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:40189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40189) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:40189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40189)
+Источник: [kiss_fft.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39113) · [kiss_fft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:39113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39113)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -389,25 +389,25 @@ include: "../bindings/math.lm2"
 KissfftInterleavedChannels:
     return: int
     run:
-        [8]float: values := [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
-        [8]math.transform\kissfft\kiss_fft_cpx: interleaved
-        [4]math.transform\kissfft\kiss_fft_cpx: left right
-        int: i := 0
+        values :[8]float [1.0, 2.0, 0.0, 2.0, -1.0, 2.0, 0.0, 2.0]
+        interleaved :[8]math\transform\kissfft\kiss_fft_cpx
+        [4]math\transform\kissfft\kiss_fft_cpx: left right
+        i :int 0
         while: i < 8
             interleaved[i]\r := values[i]
             interleaved[i]\i := 0.0
             i := i + 1
-        math.transform\kissfft\kiss_fft_cfg: plan := math.transform\kiss_fft_alloc(4 0 0 0)
+        plan :math\transform\kissfft\kiss_fft_cfg math\transform\kiss_fft_alloc(4 0 0 0)
         Standard\assert(plan != 0)
-        math.transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
-        math.transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
-        Standard\assert(math.fabs(left[0]\r) < 1e-5)
-        Standard\assert(math.fabs(left[1]\r - 2.0) < 1e-5)
-        Standard\assert(math.fabs(right[0]\r - 8.0) < 1e-5)
+        math\transform\kiss_fft_stride(plan @interleaved[0] @left[0] 2)
+        math\transform\kiss_fft_stride(plan @interleaved[1] @right[0] 2)
+        Standard\assert(math\fabs(left[0]\r) < 1e-5)
+        Standard\assert(math\fabs(left[1]\r - 2.0) < 1e-5)
+        Standard\assert(math\fabs(right[0]\r - 8.0) < 1e-5)
         i := 1
         while: i < 4
-            Standard\assert(math.fabs(right[i]\r) < 1e-5)
-            Standard\assert(math.fabs(right[i]\i) < 1e-5)
+            Standard\assert(math\fabs(right[i]\r) < 1e-5)
+            Standard\assert(math\fabs(right[i]\i) < 1e-5)
             i := i + 1
         Standard\free(plan)
         Standard\puts("left bin 1 = 2; right DC = 8")
@@ -438,10 +438,10 @@ void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , k
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftnd`](../math.lm2#L40216):**
+**Форма вызова [`kiss_fftnd`](../math.lm2#L39140):**
 
 ```lm2
-math.transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
 ```
 
 <details>
@@ -482,7 +482,7 @@ FFT каждый столбец размером 2.
 
 **Реализация C:** [kiss_fftnd.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-156)
 
-Источник: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:40206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40206)
+Источник: [kiss_fftnd.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-94) · [kiss_fftnd.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:39130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39130)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -508,15 +508,15 @@ kiss_fftnd_cfg KISS_FFT_API kiss_fftnd_alloc ( const int * dims , int ndims , in
 
 **Нативный результат:** `kiss_fftnd_cfg`.
 
-**Форма вызова [`kiss_fftnd_alloc`](../math.lm2#L40098):**
+**Форма вызова [`kiss_fftnd_alloc`](../math.lm2#L39022):**
 
 ```lm2
-math.transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 **Реализация C:** [kiss_fftnd.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-20)
 
-Источник: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:40085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40085)
+Источник: [kiss_fftnd.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:39009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39009)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -540,10 +540,10 @@ void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * ti
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftndr`](../math.lm2#L40247):**
+**Форма вызова [`kiss_fftndr`](../math.lm2#L39171):**
 
 ```lm2
-math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
+math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
 
 <details>
@@ -555,7 +555,7 @@ math.transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 
 **Реализация C:** [kiss_fftndr.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-74)
 
-Источник: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:40237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40237) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:40237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40237)
+Источник: [kiss_fftndr.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39161) · [kiss_fftndr.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:39161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39161)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -581,15 +581,15 @@ kiss_fftndr_cfg KISS_FFT_API kiss_fftndr_alloc ( const int * dims , int ndims , 
 
 **Нативный результат:** `kiss_fftndr_cfg`.
 
-**Форма вызова [`kiss_fftndr_alloc`](../math.lm2#L40115):**
+**Форма вызова [`kiss_fftndr_alloc`](../math.lm2#L39039):**
 
 ```lm2
-math.transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
+math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_fft input_mem input_lenmem)
 ```
 
 **Реализация C:** [kiss_fftndr.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-30)
 
-Источник: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:40102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40102)
+Источник: [kiss_fftndr.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:39026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39026)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -613,15 +613,15 @@ void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freq
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftndri`](../math.lm2#L40232):**
+**Форма вызова [`kiss_fftndri`](../math.lm2#L39156):**
 
 ```lm2
-math.transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
+math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 ```
 
 **Реализация C:** [kiss_fftndr.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-100)
 
-Источник: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:40221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40221) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:40221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40221)
+Источник: [kiss_fftndr.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145) · [kiss_fftndr.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39145)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -645,10 +645,10 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftr`](../math.lm2#L40277):**
+**Форма вызова [`kiss_fftr`](../math.lm2#L39201):**
 
 ```lm2
-math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
+math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
 
 <details>
@@ -660,7 +660,7 @@ math.transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 
 **Реализация C:** [kiss_fftr.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-63)
 
-Источник: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:40267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40267) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:40267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40267)
+Источник: [kiss_fftr.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39191) · [kiss_fftr.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:39191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39191)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -676,28 +676,28 @@ include: "../bindings/math.lm2"
 KissfftRealTone:
     return: int
     run:
-        [8]math.transform\kissfft\kiss_fft_scalar:
+        [8]math\transform\kissfft\kiss_fft_scalar:
             input := [1.0, 0.0, -1.0, 0.0, 1.0, 0.0, -1.0, 0.0]
             restored
-        [5]math.transform\kissfft\kiss_fft_cpx: spectrum
-        math.transform\kissfft\kiss_fftr_cfg:
-            forward := math.transform\kiss_fftr_alloc(8 0 0 0)
-            inverse := math.transform\kiss_fftr_alloc(8 1 0 0)
+        spectrum :[5]math\transform\kissfft\kiss_fft_cpx
+        math\transform\kissfft\kiss_fftr_cfg:
+            forward := math\transform\kiss_fftr_alloc(8 0 0 0)
+            inverse := math\transform\kiss_fftr_alloc(8 1 0 0)
         Standard\assert(forward != 0)
         Standard\assert(inverse != 0)
-        math.transform\kiss_fftr(forward @input[0] @spectrum[0])
-        int: k := 0
+        math\transform\kiss_fftr(forward @input[0] @spectrum[0])
+        k :int 0
         while: k < 5
-            float: expected := 0.0
+            expected :float 0.0
             if: k = 2
                 expected := 4.0
-            Standard\assert(math.fabs(spectrum[k]\r - expected) < 1e-5)
-            Standard\assert(math.fabs(spectrum[k]\i) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\r - expected) < 1e-5)
+            Standard\assert(math\fabs(spectrum[k]\i) < 1e-5)
             k := k + 1
-        math.transform\kiss_fftri(inverse @spectrum[0] @restored[0])
-        int: i := 0
+        math\transform\kiss_fftri(inverse @spectrum[0] @restored[0])
+        i :int 0
         while: i < 8
-            Standard\assert(math.fabs(restored[i] / 8.0 - input[i]) < 1e-5)
+            Standard\assert(math\fabs(restored[i] / 8.0 - input[i]) < 1e-5)
             i := i + 1
         Standard\free(inverse)
         Standard\free(forward)
@@ -730,15 +730,15 @@ kiss_fftr_cfg KISS_FFT_API kiss_fftr_alloc ( int nfft , int inverse_fft , void *
 
 **Нативный результат:** `kiss_fftr_cfg`.
 
-**Форма вызова [`kiss_fftr_alloc`](../math.lm2#L40147):**
+**Форма вызова [`kiss_fftr_alloc`](../math.lm2#L39071):**
 
 ```lm2
-math.transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
 ```
 
 **Реализация C:** [kiss_fftr.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-21)
 
-Источник: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:40136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40136)
+Источник: [kiss_fftr.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:39060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39060)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)
 
@@ -762,14 +762,14 @@ void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`kiss_fftri`](../math.lm2#L40262):**
+**Форма вызова [`kiss_fftri`](../math.lm2#L39186):**
 
 ```lm2
-math.transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
+math\transform\kissfft\kiss_fftri(input_cfg input_freqdata input_timedata)
 ```
 
 **Реализация C:** [kiss_fftr.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-119)
 
-Источник: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:40252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40252) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:40252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40252)
+Источник: [kiss_fftr.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39176) · [kiss_fftr.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:39176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39176)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Быстрое преобразование Фурье](https://ru.wikipedia.org/wiki/%D0%91%D1%8B%D1%81%D1%82%D1%80%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%BE%D0%B1%D1%80%D0%B0%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5_%D0%A4%D1%83%D1%80%D1%8C%D0%B5) · [Репозиторий: kissfft](https://github.com/mborgerding/kissfft)

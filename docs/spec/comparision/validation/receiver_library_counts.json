@@ -1,7 +1,7 @@
 {
   "format": "receiver-library-comparisons-v2",
   "status": "publication_consistency_not_execution",
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "comparisons": [
     {
       "file": "library_comparisons/h01_apply_comparision.md",
@@ -20,16 +20,16 @@
         "LMX_Fn_Receivers/src/generic_runtime.lmx"
       ],
       "lmx_entry": {
-        "characters": 190,
+        "characters": 184,
         "nonblank_lines": 9,
-        "utf8_bytes": 272,
-        "sha256": "ab880fc3e614263a8cf5876e59388e68ade3fdd042c69ba7b4f8da51f4280f8f"
+        "utf8_bytes": 265,
+        "sha256": "00d4d84c60e79c24dba0b7dacb5a7b30af4f30bf9ddd93044e0e82e586608db9"
       },
       "lmx": {
-        "characters": 2057,
+        "characters": 2051,
         "nonblank_lines": 163,
-        "utf8_bytes": 3431,
-        "sha256": "7d71a53ec0033adec03eba07f07cae9dfeb14c1de6f35918c6bf166f3ff12926"
+        "utf8_bytes": 3423,
+        "sha256": "70d09e8eda43f7bdd22d8922d16796a0f1700fa271a13879fec14591ffc53d4b"
       },
       "haskell": {
         "characters": 79,
@@ -113,16 +113,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 501,
+        "characters": 505,
         "nonblank_lines": 16,
-        "utf8_bytes": 693,
-        "sha256": "46ff65e0ecf3bd001e395c89cd1649262878c47de7948203e908deff3ecdfc21"
+        "utf8_bytes": 697,
+        "sha256": "bb44c6d999fb66ceb9a241ed106910cfa6232f0ebdf7f38deb91a1fbfa3d9e2f"
       },
       "lmx": {
-        "characters": 14558,
-        "nonblank_lines": 730,
-        "utf8_bytes": 22082,
-        "sha256": "edb961f722183bb0d0e79cb0672b8bad7e6db9da06c174ee5dc0ada1c8beeedb"
+        "characters": 14381,
+        "nonblank_lines": 726,
+        "utf8_bytes": 21781,
+        "sha256": "6e929b01f3799b7774d66e8865404529c29895cf6657dea915517559645ee2d0"
       },
       "haskell": {
         "characters": 699,
@@ -204,16 +204,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 472,
+        "characters": 465,
         "nonblank_lines": 17,
-        "utf8_bytes": 664,
-        "sha256": "8a820e1543495b81839c93d3e1e371e4c0bff0684127cc9eba83be497f359d9c"
+        "utf8_bytes": 656,
+        "sha256": "443d67cc7bcb669a5098cb010db2bcc57ce231d1caeb28363a07bfab779fb33e"
       },
       "lmx": {
-        "characters": 13804,
-        "nonblank_lines": 708,
-        "utf8_bytes": 21112,
-        "sha256": "9d6de3dde37f3d8df2a97535a2dbbc61c991168444ae341f68c662cbe52ed119"
+        "characters": 13610,
+        "nonblank_lines": 703,
+        "utf8_bytes": 20784,
+        "sha256": "b5d037228b64d1380b0e1a890417bb954ac73b79d2f48c5407850fc05fccb697"
       },
       "haskell": {
         "characters": 389,
@@ -297,16 +297,16 @@
         "LMX_Fn_Receivers/src/sequences_core.lmx"
       ],
       "lmx_entry": {
-        "characters": 1051,
-        "nonblank_lines": 47,
-        "utf8_bytes": 1524,
-        "sha256": "e9c76c778ea73195bf99b4910b26822c3d8eb591f7af2a14b239546210f50b17"
+        "characters": 1014,
+        "nonblank_lines": 46,
+        "utf8_bytes": 1469,
+        "sha256": "e405a933229c075566784caa96186c2f8b6107f9fbbbbc6dfa4541d21cec8b05"
       },
       "lmx": {
-        "characters": 14056,
-        "nonblank_lines": 716,
-        "utf8_bytes": 21459,
-        "sha256": "0d645e74651f88e1367bf9e634f4c77862e3812def9f236ce3fe4887745866fc"
+        "characters": 13836,
+        "nonblank_lines": 711,
+        "utf8_bytes": 21102,
+        "sha256": "4d8f139db44f351fded87f4a97fb831366633ce86a854fee8a246ec5d5250985"
       },
       "haskell": {
         "characters": 1309,
@@ -421,16 +421,16 @@
           "LMX_Fn_Receivers/src/sequences_core.lmx"
         ],
         "lmx_entry": {
-          "characters": 352,
+          "characters": 346,
           "nonblank_lines": 14,
-          "utf8_bytes": 540,
-          "sha256": "e9a0e1b901317f398cd5d56d95f9fbe5c9d514db5188ef0a543315b12ac94422"
+          "utf8_bytes": 532,
+          "sha256": "edc0dfaad127616b9d041c0dc48d23ad05304f5f14a8a34f6b1aa41565409863"
         },
         "lmx": {
-          "characters": 13357,
-          "nonblank_lines": 683,
-          "utf8_bytes": 20475,
-          "sha256": "a63b34847e83a9677f0fdb6b01fa8a27c2ddae9fda09a5779b67754cf321461f"
+          "characters": 13168,
+          "nonblank_lines": 679,
+          "utf8_bytes": 20165,
+          "sha256": "71ef907b79bf6d077e4857689ed3bb337bc5308317aa612c0f5df6f47df4bab9"
         },
         "different_failure_api": true,
         "included_in_primary_metric": false
@@ -450,16 +450,16 @@
         "LMX_Fn_Receivers/src/coreComparisonExamples.lmx"
       ],
       "lmx_entry": {
-        "characters": 199,
-        "nonblank_lines": 13,
-        "utf8_bytes": 306,
-        "sha256": "edda99b043d839265f12b5ceb6ebb0cef2a8cd2e29fb969b2b541a1c887f126d"
+        "characters": 169,
+        "nonblank_lines": 10,
+        "utf8_bytes": 258,
+        "sha256": "b7469bbf9e49ab9600c31a678411edbc49f0a300b01a858a937a26070be05550"
       },
       "lmx": {
-        "characters": 199,
-        "nonblank_lines": 13,
-        "utf8_bytes": 306,
-        "sha256": "edda99b043d839265f12b5ceb6ebb0cef2a8cd2e29fb969b2b541a1c887f126d"
+        "characters": 169,
+        "nonblank_lines": 10,
+        "utf8_bytes": 258,
+        "sha256": "b7469bbf9e49ab9600c31a678411edbc49f0a300b01a858a937a26070be05550"
       },
       "haskell": {
         "characters": 315,

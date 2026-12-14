@@ -8,11 +8,11 @@ TinySoundFontNative:
             return: c.TML_NOTE_ON
     ---
     TML_NOTE_ONCallSignature :: TML_NOTE_ONCall
-    @TML_NOTE_ONCallSignature: TML_NOTE_ON := TML_NOTE_ONCall\run
+    TML_NOTE_ON :@TML_NOTE_ONCallSignature @(TML_NOTE_ONCall\run)
     TML_NOTE_OFFCall:
         return: int
         run:
             return: c.TML_NOTE_OFF
     ---
     TML_NOTE_OFFCallSignature :: TML_NOTE_OFFCall
-    @TML_NOTE_OFFCallSignature: TML_NOTE_OFF := TML_NOTE_OFFCall\run
+    TML_NOTE_OFF :@TML_NOTE_OFFCallSignature @(TML_NOTE_OFFCall\run)

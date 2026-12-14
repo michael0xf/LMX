@@ -18,19 +18,19 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 
 ```lmx
 Repository:
-    []@: rows
-    int: id
+    rows :[]@
+    id :int
     return: @
     Match:
-        @: row
+        row :@
         return: int
         accepts:
-            return: row\int\id = id
+            return: row\id = id
     find:
-        throws: copy(@FxThrows\predicate)
-        @: found := findFirst(rows @Match\accepts)
-        if: found\int\present
-            return: \found\@\value
+        throws: copy(@(FxThrows\predicate))
+        found :@ findFirst(rows @(Match\accepts))
+        if: found\present
+            return: (found\value)@
         return: 0
 ```
 
@@ -81,7 +81,7 @@ The client supplies an account number. The repository chooses how to look it up 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 206 | 15 |
+| LMX | 200 | 15 |
 | Python | 189 | 8 |
 | C# | 227 | 7 |
 

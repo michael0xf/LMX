@@ -9,10 +9,10 @@ Open a ZIP entry containing the three bytes `abc`. Before reading it, check whet
 
 ```lm2
 EntryFitsBuffer:
-    @archive\kuba_zip\struct_zip_t: archiveFile
+    archiveFile :@archive\kuba_zip\struct_zip_t
     return: int
     run:
-        ulonglong: size := archive\kuba_zip\zip_entry_size(archiveFile)
+        size :ulonglong archive\kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -71,7 +71,7 @@ for (i = file_start; i < argc; i++) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_close`](../archive.lm2#L852):**
+**Call shape [`zip_close`](../archive.lm2#L838):**
 
 ```lm2
 archive\kuba_zip\zip_close(input_zip)
@@ -79,9 +79,9 @@ archive\kuba_zip\zip_close(input_zip)
 
 **C implementation:** [zip.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1685)
 
-Source: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847) · [zip.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-216) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847) · [zipcli.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-118)
+Source: [zip.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-211) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833) · [zip.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-216) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833) · [zipcli.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-118)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:216 (kuba_zip: zip_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-216) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:216 (kuba_zip: zip_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-216) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 
 
 <a id="method-capi_cd79a07b71af3108"></a>
@@ -105,7 +105,7 @@ extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_create`](../archive.lm2#L319):**
+**Call shape [`zip_create`](../archive.lm2#L305):**
 
 ```lm2
 archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
@@ -113,9 +113,9 @@ archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
 
 **C implementation:** [zip.c:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3333)
 
-Source: [zip.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-690) · [LMX adapter: archive.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-308) · [zip.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-699) · [LMX adapter: archive.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-308)
+Source: [zip.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-690) · [LMX adapter: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-294) · [zip.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-699) · [LMX adapter: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-294)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:699 (kuba_zip: zip_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-699) · [LMX adapter: archive.lm2:308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-308)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:699 (kuba_zip: zip_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-699) · [LMX adapter: archive.lm2:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-294)
 
 
 <a id="method-capi_51d14c89a1023d41"></a>
@@ -135,7 +135,7 @@ extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 
 **Native result:** `void`.
 
-**Call shape [`zip_cstream_close`](../archive.lm2#L858):**
+**Call shape [`zip_cstream_close`](../archive.lm2#L844):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_close(input_zip)
@@ -143,9 +143,9 @@ archive\kuba_zip\zip_cstream_close(input_zip)
 
 **C implementation:** [zip.c:3327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3327)
 
-Source: [zip.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-680) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847) · [zip.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-686) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847)
+Source: [zip.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-680) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833) · [zip.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-686) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:686 (kuba_zip: zip_cstream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-686) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:686 (kuba_zip: zip_cstream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-686) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 
 
 <a id="method-capi_605708a1f79615e9"></a>
@@ -169,7 +169,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , 
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_cstream_open`](../archive.lm2#L513):**
+**Call shape [`zip_cstream_open`](../archive.lm2#L499):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
@@ -177,9 +177,9 @@ archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 
 **C implementation:** [zip.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3232)
 
-Source: [zip.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-645) · [LMX adapter: archive.lm2:499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-499) · [zip.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-659) · [LMX adapter: archive.lm2:499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-499)
+Source: [zip.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-645) · [LMX adapter: archive.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-485) · [zip.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-659) · [LMX adapter: archive.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-485)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:659 (kuba_zip: zip_cstream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-659) · [LMX adapter: archive.lm2:499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-499)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:659 (kuba_zip: zip_cstream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-659) · [LMX adapter: archive.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-485)
 
 
 <a id="method-capi_e02077be556131c7"></a>
@@ -204,7 +204,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_cstream_openwitherror`](../archive.lm2#L533):**
+**Call shape [`zip_cstream_openwitherror`](../archive.lm2#L519):**
 
 ```lm2
 archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
@@ -212,9 +212,9 @@ archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode i
 
 **C implementation:** [zip.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3237)
 
-Source: [zip.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-662) · [LMX adapter: archive.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-518) · [zip.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-678) · [LMX adapter: archive.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-518)
+Source: [zip.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-662) · [LMX adapter: archive.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-504) · [zip.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-678) · [LMX adapter: archive.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-504)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:678 (kuba_zip: zip_cstream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-678) · [LMX adapter: archive.lm2:518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-518)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:678 (kuba_zip: zip_cstream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-678) · [LMX adapter: archive.lm2:504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-504)
 
 
 <a id="method-capi_58c22a1bf46c20dd"></a>
@@ -238,7 +238,7 @@ extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape [`zip_entries_delete`](../archive.lm2#L549):**
+**Call shape [`zip_entries_delete`](../archive.lm2#L535):**
 
 ```lm2
 archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
@@ -251,9 +251,9 @@ Collect the inputs of `zip_entries_delete` in one method description.
 
 ```lm2
 ReadZipEntriesDelete:
-    @archive\kuba_zip\struct_zip_t: zip
-    const: @[]@char: entries
-    size_t: len
+    zip :@archive\kuba_zip\struct_zip_t
+    const: entries :@[]@char
+    len :size_t
     return: native_ssize_t
     run:
         return: archive\kuba_zip\zip_entries_delete(zip entries len)
@@ -263,9 +263,9 @@ Calling `run` yields a `native_ssize_t` value that another method of the same in
 
 **C implementation:** [zip.c:2958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2958)
 
-Source: [zip.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-518) · [LMX adapter: archive.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-538) · [zip.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-526) · [LMX adapter: archive.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-538)
+Source: [zip.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-518) · [LMX adapter: archive.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-524) · [zip.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-526) · [LMX adapter: archive.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-524)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:526 (kuba_zip: zip_entries_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-526) · [LMX adapter: archive.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-538)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:526 (kuba_zip: zip_entries_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-526) · [LMX adapter: archive.lm2:524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-524)
 
 
 <a id="method-capi_7310ee83d2f9a8a6"></a>
@@ -289,7 +289,7 @@ extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
-**Call shape [`zip_entries_deletebyindex`](../archive.lm2#L695):**
+**Call shape [`zip_entries_deletebyindex`](../archive.lm2#L681):**
 
 ```lm2
 archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
@@ -297,9 +297,9 @@ archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 
 **C implementation:** [zip.c:2996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2996)
 
-Source: [zip.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-529) · [LMX adapter: archive.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-684) · [zip.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-537) · [LMX adapter: archive.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-684)
+Source: [zip.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-529) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670) · [zip.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-537) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:537 (kuba_zip: zip_entries_deletebyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-537) · [LMX adapter: archive.lm2:684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-684)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:537 (kuba_zip: zip_entries_deletebyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-537) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670)
 
 
 <a id="method-capi_cafd60720e1ee524"></a>
@@ -342,7 +342,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entries_total`](../archive.lm2#L785):**
+**Call shape [`zip_entries_total`](../archive.lm2#L771):**
 
 ```lm2
 archive\kuba_zip\zip_entries_total(input_zip)
@@ -350,9 +350,9 @@ archive\kuba_zip\zip_entries_total(input_zip)
 
 **C implementation:** [zip.c:2947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2947)
 
-Source: [zip.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-505) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778) · [zip.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-514) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778) · [unzipcli.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-127)
+Source: [zip.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-505) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764) · [zip.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-514) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764) · [unzipcli.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-127)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:514 (kuba_zip: zip_entries_total)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-514) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:514 (kuba_zip: zip_entries_total)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-514) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764)
 
 
 <a id="method-capi_a9d9a36d16d6e7df"></a>
@@ -394,7 +394,7 @@ extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_close`](../archive.lm2#L753):**
+**Call shape [`zip_entry_close`](../archive.lm2#L739):**
 
 ```lm2
 archive\kuba_zip\zip_entry_close(input_zip)
@@ -413,9 +413,9 @@ Success gives 1. On failure `status` retains the original diagnostic code.
 
 **C implementation:** [zip.c:2098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2098)
 
-Source: [zip.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-280) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [zip.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-287) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [zipcli.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-123)
+Source: [zip.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-280) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [zip.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-287) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [zipcli.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-123)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:287 (kuba_zip: zip_entry_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-287) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:287 (kuba_zip: zip_entry_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-287) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
 
 <a id="method-capi_00c60ebb8e58b467"></a>
@@ -457,7 +457,7 @@ printf(" %11s", sbuf);
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_comp_size`](../archive.lm2#L814):**
+**Call shape [`zip_entry_comp_size`](../archive.lm2#L800):**
 
 ```lm2
 archive\kuba_zip\zip_entry_comp_size(input_zip)
@@ -469,17 +469,17 @@ archive\kuba_zip\zip_entry_comp_size(input_zip)
 Compare the result of `zip_entry_comp_size` with a threshold of 16, including the boundary.
 
 ```lm2
-ulonglong: measured := archive\kuba_zip\zip_entry_comp_size(zip)
-int: atLeast16 := measured >= 16
+measured :ulonglong archive\kuba_zip\zip_entry_comp_size(zip)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [zip.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2389)
 
-Source: [zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-353) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [zip.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-360) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [unzipcli.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-148)
+Source: [zip.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-353) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [zip.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-360) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [unzipcli.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-148)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:360 (kuba_zip: zip_entry_comp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-360) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:360 (kuba_zip: zip_entry_comp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-360) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
 
 <a id="method-capi_f38e3feb24123668"></a>
@@ -521,7 +521,7 @@ printf(" %08x", crc);
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_crc32`](../archive.lm2#L803):**
+**Call shape [`zip_entry_crc32`](../archive.lm2#L789):**
 
 ```lm2
 archive\kuba_zip\zip_entry_crc32(input_zip)
@@ -529,9 +529,9 @@ archive\kuba_zip\zip_entry_crc32(input_zip)
 
 **C implementation:** [zip.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2393)
 
-Source: [zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-362) · [LMX adapter: archive.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-796) · [zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-796) · [unzipcli.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-149)
+Source: [zip.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-362) · [LMX adapter: archive.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-782) · [zip.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-782) · [unzipcli.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-149)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:369 (kuba_zip: zip_entry_crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-796)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyclic redundancy check](https://en.wikipedia.org/wiki/Cyclic_redundancy_check) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:369 (kuba_zip: zip_entry_crc32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369) · [LMX adapter: archive.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-782)
 
 
 <a id="method-capi_2beb7545f08ce267"></a>
@@ -553,7 +553,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 
 **Result:** the offset in bytes.
 
-**Call shape [`zip_entry_dir_offset`](../archive.lm2#L821):**
+**Call shape [`zip_entry_dir_offset`](../archive.lm2#L807):**
 
 ```lm2
 archive\kuba_zip\zip_entry_dir_offset(input_zip)
@@ -561,9 +561,9 @@ archive\kuba_zip\zip_entry_dir_offset(input_zip)
 
 **C implementation:** [zip.c:2397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2397)
 
-Source: [zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-371) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+Source: [zip.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-371) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [zip.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:379 (kuba_zip: zip_entry_dir_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:379 (kuba_zip: zip_entry_dir_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-379) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
 
 <a id="method-capi_2c6db1713f7cb10c"></a>
@@ -587,7 +587,7 @@ extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_ext
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_extract`](../archive.lm2#L730):**
+**Call shape [`zip_entry_extract`](../archive.lm2#L716):**
 
 ```lm2
 archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
@@ -595,9 +595,9 @@ archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 
 **C implementation:** [zip.c:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2906)
 
-Source: [zip.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-487) · [LMX adapter: archive.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-718) · [zip.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-498) · [LMX adapter: archive.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-718)
+Source: [zip.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-487) · [LMX adapter: archive.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-704) · [zip.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-498) · [LMX adapter: archive.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-704)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:498 (kuba_zip: zip_entry_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-498) · [LMX adapter: archive.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-718)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:498 (kuba_zip: zip_entry_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-498) · [LMX adapter: archive.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-704)
 
 
 <a id="method-capi_a5c7a6280c53f37b"></a>
@@ -640,7 +640,7 @@ unsigned long long sz = zip_entry_size(zip);
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_fread`](../archive.lm2#L584):**
+**Call shape [`zip_entry_fread`](../archive.lm2#L570):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fread(input_zip input_filename)
@@ -648,9 +648,9 @@ archive\kuba_zip\zip_entry_fread(input_zip input_filename)
 
 **C implementation:** [zip.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2837)
 
-Source: [zip.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-477) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575) · [zip.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-485) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575) · [unzipcli.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-252)
+Source: [zip.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-477) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561) · [zip.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-485) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561) · [unzipcli.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-252)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:485 (kuba_zip: zip_entry_fread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-485) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:485 (kuba_zip: zip_entry_fread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-485) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561)
 
 
 <a id="method-capi_53802a76bc6d0a84"></a>
@@ -693,7 +693,7 @@ zip_entry_close(zip);
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_fwrite`](../archive.lm2#L592):**
+**Call shape [`zip_entry_fwrite`](../archive.lm2#L578):**
 
 ```lm2
 archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
@@ -701,9 +701,9 @@ archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
 
 **C implementation:** [zip.c:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2461)
 
-Source: [zip.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-404) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575) · [zip.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-412) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575) · [zipcli.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-121)
+Source: [zip.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-404) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561) · [zip.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-412) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561) · [zipcli.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-121)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:412 (kuba_zip: zip_entry_fwrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-412) · [LMX adapter: archive.lm2:575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-575)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:412 (kuba_zip: zip_entry_fwrite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-412) · [LMX adapter: archive.lm2:561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-561)
 
 
 <a id="method-capi_2e8ec1f70a1f0c9b"></a>
@@ -725,7 +725,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zi
 
 **Result:** the entry's local header file offset in bytes.
 
-**Call shape [`zip_entry_header_offset`](../archive.lm2#L828):**
+**Call shape [`zip_entry_header_offset`](../archive.lm2#L814):**
 
 ```lm2
 archive\kuba_zip\zip_entry_header_offset(input_zip)
@@ -733,9 +733,9 @@ archive\kuba_zip\zip_entry_header_offset(input_zip)
 
 **C implementation:** [zip.c:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2401)
 
-Source: [zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-381) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [zip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+Source: [zip.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-381) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [zip.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:388 (kuba_zip: zip_entry_header_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:388 (kuba_zip: zip_entry_header_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-388) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
 
 <a id="method-capi_a6c3caf17c7afbd3"></a>
@@ -757,7 +757,7 @@ extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 
 **Result:** the index on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_index`](../archive.lm2#L792):**
+**Call shape [`zip_entry_index`](../archive.lm2#L778):**
 
 ```lm2
 archive\kuba_zip\zip_entry_index(input_zip)
@@ -765,9 +765,9 @@ archive\kuba_zip\zip_entry_index(input_zip)
 
 **C implementation:** [zip.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2334)
 
-Source: [zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-305) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778) · [zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-312) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778)
+Source: [zip.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-305) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764) · [zip.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-312) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:312 (kuba_zip: zip_entry_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-312) · [LMX adapter: archive.lm2:778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-778)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:312 (kuba_zip: zip_entry_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-312) · [LMX adapter: archive.lm2:764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-764)
 
 
 <a id="method-capi_912de4f45cdab70e"></a>
@@ -810,7 +810,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_isdir`](../archive.lm2#L760):**
+**Call shape [`zip_entry_isdir`](../archive.lm2#L746):**
 
 ```lm2
 archive\kuba_zip\zip_entry_isdir(input_zip)
@@ -818,9 +818,9 @@ archive\kuba_zip\zip_entry_isdir(input_zip)
 
 **C implementation:** [zip.c:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2343)
 
-Source: [zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-314) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [unzipcli.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-150)
+Source: [zip.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-314) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [zip.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [unzipcli.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-150)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:322 (kuba_zip: zip_entry_isdir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:322 (kuba_zip: zip_entry_isdir)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-322) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
 
 <a id="method-capi_24fc15f4a09683db"></a>
@@ -843,7 +843,7 @@ extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape [`zip_entry_issymlink`](../archive.lm2#L767):**
+**Call shape [`zip_entry_issymlink`](../archive.lm2#L753):**
 
 ```lm2
 archive\kuba_zip\zip_entry_issymlink(input_zip)
@@ -851,9 +851,9 @@ archive\kuba_zip\zip_entry_issymlink(input_zip)
 
 **C implementation:** [zip.c:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2366)
 
-Source: [zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-324) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [zip.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-332) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+Source: [zip.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-324) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [zip.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-332) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:332 (kuba_zip: zip_entry_issymlink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-332) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:332 (kuba_zip: zip_entry_issymlink)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-332) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
 
 <a id="method-capi_3b5826a9745bb4f1"></a>
@@ -895,7 +895,7 @@ for (i = 0; i < total; i++) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_name`](../archive.lm2#L742):**
+**Call shape [`zip_entry_name`](../archive.lm2#L728):**
 
 ```lm2
 archive\kuba_zip\zip_entry_name(input_zip)
@@ -915,9 +915,9 @@ for compatibility with Amiga and UNIX file systems etc.
 
 **C implementation:** [zip.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2326)
 
-Source: [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-735) · [zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-303) · [LMX adapter: archive.lm2:735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-735) · [unzipcli.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-141)
+Source: [zip.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-289) · [LMX adapter: archive.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-721) · [zip.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-303) · [LMX adapter: archive.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-721) · [unzipcli.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-141)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:303 (kuba_zip: zip_entry_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-303) · [LMX adapter: archive.lm2:735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-735)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:303 (kuba_zip: zip_entry_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-303) · [LMX adapter: archive.lm2:721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-721)
 
 
 <a id="method-capi_2f6646e260c16e97"></a>
@@ -943,7 +943,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * bu
 Otherwise a negative number (< 0) on error (e.g. bufsize is not
 large enough).
 
-**Call shape [`zip_entry_noallocread`](../archive.lm2#L625):**
+**Call shape [`zip_entry_noallocread`](../archive.lm2#L611):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
@@ -961,9 +961,9 @@ For large entries, please take a look at zip_entry_extract function.
 
 **C implementation:** [zip.c:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2713)
 
-Source: [zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-436) · [LMX adapter: archive.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-613) · [zip.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-453) · [LMX adapter: archive.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-613)
+Source: [zip.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-436) · [LMX adapter: archive.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-599) · [zip.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-453) · [LMX adapter: archive.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-599)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:453 (kuba_zip: zip_entry_noallocread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-453) · [LMX adapter: archive.lm2:613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-613)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:453 (kuba_zip: zip_entry_noallocread)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-453) · [LMX adapter: archive.lm2:599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-599)
 
 
 <a id="method-capi_365c13157eb57695"></a>
@@ -990,7 +990,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip ,
 Otherwise a negative number (< 0) on error (e.g. offset is too
 large).
 
-**Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L713):**
+**Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L699):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
@@ -1006,9 +1006,9 @@ note: each call will iterate from the start of the entry
 
 **C implementation:** [zip.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2758)
 
-Source: [zip.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-456) · [LMX adapter: archive.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-700) · [zip.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-472) · [LMX adapter: archive.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-700)
+Source: [zip.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-456) · [LMX adapter: archive.lm2:686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-686) · [zip.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-472) · [LMX adapter: archive.lm2:686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-686)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:472 (kuba_zip: zip_entry_noallocreadwithoffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-472) · [LMX adapter: archive.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-700)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:472 (kuba_zip: zip_entry_noallocreadwithoffset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-472) · [LMX adapter: archive.lm2:686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-686)
 
 
 <a id="method-capi_6b944e7fb95e80e3"></a>
@@ -1051,7 +1051,7 @@ for (i = file_start; i < argc; i++) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_open`](../archive.lm2#L563):**
+**Call shape [`zip_entry_open`](../archive.lm2#L549):**
 
 ```lm2
 archive\kuba_zip\zip_entry_open(input_zip input_entryname)
@@ -1068,9 +1068,9 @@ in global dictionary.
 
 **C implementation:** [zip.c:2011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2011)
 
-Source: [zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-238) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554) · [zip.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-250) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554) · [zipcli.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-116)
+Source: [zip.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-238) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540) · [zip.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-250) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540) · [zipcli.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-116)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:250 (kuba_zip: zip_entry_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-250) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:250 (kuba_zip: zip_entry_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-250) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540)
 
 
 <a id="method-capi_2395e31527190e2f"></a>
@@ -1113,7 +1113,7 @@ for (i = 0; i < total; i++) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_openbyindex`](../archive.lm2#L679):**
+**Call shape [`zip_entry_openbyindex`](../archive.lm2#L665):**
 
 ```lm2
 archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
@@ -1129,9 +1129,9 @@ mode.
 
 **C implementation:** [zip.c:2019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2019)
 
-Source: [zip.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-267) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670) · [zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-278) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670) · [unzipcli.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-138)
+Source: [zip.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-267) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656) · [zip.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-278) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656) · [unzipcli.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-138)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:278 (kuba_zip: zip_entry_openbyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-278) · [LMX adapter: archive.lm2:670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-670)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:278 (kuba_zip: zip_entry_openbyindex)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-278) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656)
 
 
 <a id="method-capi_b9101252565df1f9"></a>
@@ -1154,7 +1154,7 @@ extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const c
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L571):**
+**Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L557):**
 
 ```lm2
 archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
@@ -1171,9 +1171,9 @@ in global dictionary (case sensitive).
 
 **C implementation:** [zip.c:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2015)
 
-Source: [zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-252) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554) · [zip.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-264) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554)
+Source: [zip.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-252) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540) · [zip.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-264) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:264 (kuba_zip: zip_entry_opencasesensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-264) · [LMX adapter: archive.lm2:554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-554)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:264 (kuba_zip: zip_entry_opencasesensitive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-264) · [LMX adapter: archive.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-540)
 
 
 <a id="method-capi_4f17861b68c605b4"></a>
@@ -1218,7 +1218,7 @@ if (password) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_read`](../archive.lm2#L642):**
+**Call shape [`zip_entry_read`](../archive.lm2#L628):**
 
 ```lm2
 archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
@@ -1236,9 +1236,9 @@ for large entries, please take a look at zip_entry_extract function.
 
 **C implementation:** [zip.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2679)
 
-Source: [zip.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-418) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630) · [zip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630) · [unzipcli.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-235)
+Source: [zip.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-418) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616) · [zip.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616) · [unzipcli.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-235)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:433 (kuba_zip: zip_entry_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:433 (kuba_zip: zip_entry_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-433) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616)
 
 
 <a id="method-capi_f65ca532064869ff"></a>
@@ -1280,7 +1280,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_entry_size`](../archive.lm2#L836):**
+**Call shape [`zip_entry_size`](../archive.lm2#L822):**
 
 ```lm2
 archive\kuba_zip\zip_entry_size(input_zip)
@@ -1288,9 +1288,9 @@ archive\kuba_zip\zip_entry_size(input_zip)
 
 **C implementation:** [zip.c:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2381)
 
-Source: [zip.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-334) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [zip.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-342) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [unzipcli.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-147)
+Source: [zip.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-334) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [zip.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-342) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [unzipcli.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-147)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:342 (kuba_zip: zip_entry_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-342) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:342 (kuba_zip: zip_entry_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-342) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
 
 <a id="method-capi_229c88073ab9303c"></a>
@@ -1312,7 +1312,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip 
 
 **Result:** the uncompressed size in bytes.
 
-**Call shape [`zip_entry_uncomp_size`](../archive.lm2#L843):**
+**Call shape [`zip_entry_uncomp_size`](../archive.lm2#L829):**
 
 ```lm2
 archive\kuba_zip\zip_entry_uncomp_size(input_zip)
@@ -1320,9 +1320,9 @@ archive\kuba_zip\zip_entry_uncomp_size(input_zip)
 
 **C implementation:** [zip.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2385)
 
-Source: [zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-344) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807) · [zip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+Source: [zip.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-344) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793) · [zip.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:351 (kuba_zip: zip_entry_uncomp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-807)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:351 (kuba_zip: zip_entry_uncomp_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-351) · [LMX adapter: archive.lm2:793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-793)
 
 
 <a id="method-capi_7a31ad0555924465"></a>
@@ -1346,7 +1346,7 @@ extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , 
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_entry_write`](../archive.lm2#L608):**
+**Call shape [`zip_entry_write`](../archive.lm2#L594):**
 
 ```lm2
 archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
@@ -1354,9 +1354,9 @@ archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 
 **C implementation:** [zip.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2407)
 
-Source: [zip.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-392) · [LMX adapter: archive.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-597) · [zip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-597)
+Source: [zip.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-392) · [LMX adapter: archive.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-583) · [zip.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-583)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:401 (kuba_zip: zip_entry_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-597)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:401 (kuba_zip: zip_entry_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-401) · [LMX adapter: archive.lm2:583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-583)
 
 <a id="scenario-more_data_kuba_zip_entry"></a>
 **Store a named file in ZIP**
@@ -1370,8 +1370,8 @@ include: "../bindings/standard.lm2"
 KubaZipEntry:
     return: int
     run:
-        @archive\kuba_zip\struct_zip_t: zipArchive := archive\zip_open("notes.zip", 6, 'w')
-        [6]char: text
+        zipArchive :@archive\kuba_zip\struct_zip_t archive\zip_open("notes.zip", 6, 'w')
+        text :[6]char
         Standard\memset(@text[0], 0, 6)
         Standard\assert(zipArchive != 0)
         Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
@@ -1416,7 +1416,7 @@ extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , in
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_extract`](../archive.lm2#L336):**
+**Call shape [`zip_extract`](../archive.lm2#L322):**
 
 ```lm2
 archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
@@ -1435,9 +1435,9 @@ data to the on_extract_entry callback.
 
 **C implementation:** [zip.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3382)
 
-Source: [zip.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-706) · [LMX adapter: archive.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-324) · [zip.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-722) · [LMX adapter: archive.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-324)
+Source: [zip.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-706) · [LMX adapter: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-310) · [zip.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-722) · [LMX adapter: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-310)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:722 (kuba_zip: zip_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-722) · [LMX adapter: archive.lm2:324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-324)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:722 (kuba_zip: zip_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-722) · [LMX adapter: archive.lm2:310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-310)
 
 
 <a id="method-capi_530dcb56943e3feb"></a>
@@ -1460,7 +1460,7 @@ extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
 
-**Call shape [`zip_is64`](../archive.lm2#L774):**
+**Call shape [`zip_is64`](../archive.lm2#L760):**
 
 ```lm2
 archive\kuba_zip\zip_is64(input_zip)
@@ -1468,9 +1468,9 @@ archive\kuba_zip\zip_is64(input_zip)
 
 **C implementation:** [zip.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1708)
 
-Source: [zip.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-218) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746) · [zip.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-226) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+Source: [zip.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-218) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732) · [zip.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-226) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:226 (kuba_zip: zip_is64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-226) · [LMX adapter: archive.lm2:746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-746)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:226 (kuba_zip: zip_is64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-226) · [LMX adapter: archive.lm2:732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-732)
 
 
 <a id="method-capi_9d75fc1847b88a41"></a>
@@ -1493,7 +1493,7 @@ extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 
 **Result:** the return code - 0 if successful, negative number (< 0) on error.
 
-**Call shape [`zip_offset`](../archive.lm2#L665):**
+**Call shape [`zip_offset`](../archive.lm2#L651):**
 
 ```lm2
 archive\kuba_zip\zip_offset(input_zip input_offset)
@@ -1501,9 +1501,9 @@ archive\kuba_zip\zip_offset(input_zip input_offset)
 
 **C implementation:** [zip.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1717)
 
-Source: [zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-228) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656) · [zip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656)
+Source: [zip.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-228) · [LMX adapter: archive.lm2:642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-642) · [zip.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-642)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:236 (kuba_zip: zip_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-656)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:236 (kuba_zip: zip_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-236) · [LMX adapter: archive.lm2:642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-642)
 
 
 <a id="method-capi_04eb4cc70b84b6f0"></a>
@@ -1547,7 +1547,7 @@ printf("Archive:  %s\n", archive);
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_open`](../archive.lm2#L353):**
+**Call shape [`zip_open`](../archive.lm2#L339):**
 
 ```lm2
 archive\kuba_zip\zip_open(input_zipname input_level input_mode)
@@ -1555,9 +1555,9 @@ archive\kuba_zip\zip_open(input_zipname input_level input_mode)
 
 **C implementation:** [zip.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1482)
 
-Source: [zip.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-147) · [LMX adapter: archive.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-341) · [zip.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159) · [LMX adapter: archive.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-341) · [unzipcli.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-336)
+Source: [zip.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-147) · [LMX adapter: archive.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-327) · [zip.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159) · [LMX adapter: archive.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-327) · [unzipcli.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-336)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:159 (kuba_zip: zip_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159) · [LMX adapter: archive.lm2:341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-341)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:159 (kuba_zip: zip_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-159) · [LMX adapter: archive.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-327)
 
 
 <a id="method-capi_91cecfc8b91873e3"></a>
@@ -1602,7 +1602,7 @@ if (!zip) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_open_with_password`](../archive.lm2#L372):**
+**Call shape [`zip_open_with_password`](../archive.lm2#L358):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
@@ -1610,9 +1610,9 @@ archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode inp
 
 **C implementation:** [zip.c:1587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1587)
 
-Source: [zip.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-179) · [LMX adapter: archive.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-358) · [zip.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-191) · [LMX adapter: archive.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-358) · [unzipcli.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-334)
+Source: [zip.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-179) · [LMX adapter: archive.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-344) · [zip.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-191) · [LMX adapter: archive.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-344) · [unzipcli.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Funzipcli.c&lang=en#line-334)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:191 (kuba_zip: zip_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-191) · [LMX adapter: archive.lm2:358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-358)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:191 (kuba_zip: zip_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-191) · [LMX adapter: archive.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-344)
 
 
 <a id="method-capi_4c9bd5bcf68436db"></a>
@@ -1658,7 +1658,7 @@ if (!zip) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_open_with_password_and_error`](../archive.lm2#L393):**
+**Call shape [`zip_open_with_password_and_error`](../archive.lm2#L379):**
 
 ```lm2
 archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
@@ -1666,9 +1666,9 @@ archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level inpu
 
 **C implementation:** [zip.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1594)
 
-Source: [zip.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-195) · [LMX adapter: archive.lm2:377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-377) · [zip.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-208) · [LMX adapter: archive.lm2:377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-377) · [zipcli.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-102)
+Source: [zip.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-195) · [LMX adapter: archive.lm2:363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-363) · [zip.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-208) · [LMX adapter: archive.lm2:363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-363) · [zipcli.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-102)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:208 (kuba_zip: zip_open_with_password_and_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-208) · [LMX adapter: archive.lm2:377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-377)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:208 (kuba_zip: zip_open_with_password_and_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-208) · [LMX adapter: archive.lm2:363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-363)
 
 
 <a id="method-capi_91d8527519970d95"></a>
@@ -1713,7 +1713,7 @@ if (!zip) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_openwitherror`](../archive.lm2#L412):**
+**Call shape [`zip_openwitherror`](../archive.lm2#L398):**
 
 ```lm2
 archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
@@ -1721,9 +1721,9 @@ archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_er
 
 **C implementation:** [zip.c:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-1487)
 
-Source: [zip.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-162) · [LMX adapter: archive.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-398) · [zip.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177) · [LMX adapter: archive.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-398) · [zipcli.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-105)
+Source: [zip.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-162) · [LMX adapter: archive.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-384) · [zip.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177) · [LMX adapter: archive.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-384) · [zipcli.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-105)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:177 (kuba_zip: zip_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177) · [LMX adapter: archive.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-398)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:177 (kuba_zip: zip_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-177) · [LMX adapter: archive.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-384)
 
 
 <a id="method-capi_852d4628b1e51572"></a>
@@ -1743,7 +1743,7 @@ extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 
 **Native result:** `void`.
 
-**Call shape [`zip_stream_close`](../archive.lm2#L864):**
+**Call shape [`zip_stream_close`](../archive.lm2#L850):**
 
 ```lm2
 archive\kuba_zip\zip_stream_close(input_zip)
@@ -1751,9 +1751,9 @@ archive\kuba_zip\zip_stream_close(input_zip)
 
 **C implementation:** [zip.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3207)
 
-Source: [zip.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-636) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847) · [zip.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-643) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847)
+Source: [zip.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-636) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833) · [zip.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-643) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:643 (kuba_zip: zip_stream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-643) · [LMX adapter: archive.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-847)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:643 (kuba_zip: zip_stream_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-643) · [LMX adapter: archive.lm2:833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-833)
 
 
 <a id="method-capi_3e8e7542a5e49038"></a>
@@ -1777,7 +1777,7 @@ extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , 
 
 **Result:** copy size
 
-**Call shape [`zip_stream_copy`](../archive.lm2#L651):**
+**Call shape [`zip_stream_copy`](../archive.lm2#L637):**
 
 ```lm2
 archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
@@ -1785,9 +1785,9 @@ archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 
 **C implementation:** [zip.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3176)
 
-Source: [zip.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-624) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630) · [zip.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-633) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630)
+Source: [zip.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-624) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616) · [zip.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-633) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:633 (kuba_zip: zip_stream_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-633) · [LMX adapter: archive.lm2:630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-630)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:633 (kuba_zip: zip_stream_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-633) · [LMX adapter: archive.lm2:616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-616)
 
 
 <a id="method-capi_4fa962875eff8aa2"></a>
@@ -1813,7 +1813,7 @@ extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , c
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
-**Call shape [`zip_stream_extract`](../archive.lm2#L432):**
+**Call shape [`zip_stream_extract`](../archive.lm2#L418):**
 
 ```lm2
 archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
@@ -1832,9 +1832,9 @@ data to the on_extract callback.
 
 **C implementation:** [zip.c:3039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3039)
 
-Source: [zip.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-545) · [LMX adapter: archive.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-417) · [zip.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-563) · [LMX adapter: archive.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-417)
+Source: [zip.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-545) · [LMX adapter: archive.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-403) · [zip.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-563) · [LMX adapter: archive.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-403)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:563 (kuba_zip: zip_stream_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-563) · [LMX adapter: archive.lm2:417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-417)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:563 (kuba_zip: zip_stream_extract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-563) · [LMX adapter: archive.lm2:403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-403)
 
 
 <a id="method-capi_6cf5f7a2e65c7a2d"></a>
@@ -1859,7 +1859,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t 
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_open`](../archive.lm2#L452):**
+**Call shape [`zip_stream_open`](../archive.lm2#L438):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
@@ -1867,9 +1867,9 @@ archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 
 **C implementation:** [zip.c:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3059)
 
-Source: [zip.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-569) · [LMX adapter: archive.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-437) · [zip.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-584) · [LMX adapter: archive.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-437)
+Source: [zip.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-569) · [LMX adapter: archive.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-423) · [zip.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-584) · [LMX adapter: archive.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-423)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:584 (kuba_zip: zip_stream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-584) · [LMX adapter: archive.lm2:437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-437)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:584 (kuba_zip: zip_stream_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-584) · [LMX adapter: archive.lm2:423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-423)
 
 
 <a id="method-capi_f55c5dab39ed07d4"></a>
@@ -1895,7 +1895,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * st
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_open_with_password`](../archive.lm2#L472):**
+**Call shape [`zip_stream_open_with_password`](../archive.lm2#L458):**
 
 ```lm2
 archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
@@ -1903,9 +1903,9 @@ archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_lev
 
 **C implementation:** [zip.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3065)
 
-Source: [zip.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-587) · [LMX adapter: archive.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-457) · [zip.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-599) · [LMX adapter: archive.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-457)
+Source: [zip.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-587) · [LMX adapter: archive.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-443) · [zip.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-599) · [LMX adapter: archive.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-443)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:599 (kuba_zip: zip_stream_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-599) · [LMX adapter: archive.lm2:457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-457)
+**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:599 (kuba_zip: zip_stream_open_with_password)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-599) · [LMX adapter: archive.lm2:443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-443)
 
 
 <a id="method-capi_954666ac4401e4b1"></a>
@@ -1931,7 +1931,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream 
 
 **Result:** the zip archive handler or NULL on error
 
-**Call shape [`zip_stream_openwitherror`](../archive.lm2#L494):**
+**Call shape [`zip_stream_openwitherror`](../archive.lm2#L480):**
 
 ```lm2
 archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
@@ -1939,9 +1939,9 @@ archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level in
 
 **C implementation:** [zip.c:3077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3077)
 
-Source: [zip.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-602) · [LMX adapter: archive.lm2:477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-477) · [zip.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-619) · [LMX adapter: archive.lm2:477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-477)
+Source: [zip.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-602) · [LMX adapter: archive.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-463) · [zip.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-619) · [LMX adapter: archive.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-463)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:619 (kuba_zip: zip_stream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-619) · [LMX adapter: archive.lm2:477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-477)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:619 (kuba_zip: zip_stream_openwitherror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-619) · [LMX adapter: archive.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-463)
 
 
 <a id="method-capi_28d1d364fc475166"></a>
@@ -1984,7 +1984,7 @@ for (i = file_start; i < argc; i++) {
 
 Specify files, archive name and operation as command arguments. Example license — MIT; bundled miniz retains MIT and Unlicense notices.
 
-**Call shape [`zip_strerror`](../archive.lm2#L303):**
+**Call shape [`zip_strerror`](../archive.lm2#L289):**
 
 ```lm2
 archive\kuba_zip\zip_strerror(input_errnum)
@@ -1992,6 +1992,6 @@ archive\kuba_zip\zip_strerror(input_errnum)
 
 **C implementation:** [zip.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-355)
 
-Source: [zip.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-131) · [LMX adapter: archive.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-296) · [zip.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137) · [LMX adapter: archive.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-296) · [zipcli.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-109)
+Source: [zip.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-131) · [LMX adapter: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-282) · [zip.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137) · [LMX adapter: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-282) · [zipcli.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fkuba_zip%2Fcmd%2Fzipcli.c&lang=en#line-109)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:137 (kuba_zip: zip_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137) · [LMX adapter: archive.lm2:296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-296)
+**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [C source: zip.h:137 (kuba_zip: zip_strerror)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-137) · [LMX adapter: archive.lm2:282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-282)

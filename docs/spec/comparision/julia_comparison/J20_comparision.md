@@ -6,7 +6,7 @@
 
 Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона.
 
-Сценарий расширен по замечанию автора: показана обработка данных и полезный итог, а не только вызов одной функции. Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона. Ключ key в записях входного набора LMX находится в блоке int.
+Сценарий расширен по замечанию автора: показана обработка данных и полезный итог, а не только вызов одной функции. Обе полные реализации выполняют один новый прикладной сценарий: процедурная задаёт алгоритм явно, функциональная использует общие операции ядра. Изменённые тексты требуют нового P0-прогона. Ключ key :int в записях входного набора LMX опубликован отдельным полем.
 
 ## Вход и ожидаемое наблюдение
 
@@ -54,8 +54,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 598 | 1001 | 28 |
-| LMX функциональный | 310 | 445 | 16 |
+| LMX процедурный | 584 | 985 | 28 |
+| LMX функциональный | 296 | 429 | 16 |
 | Julia | <span style="color:#176233"><u>111</u></span> | 131 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -64,36 +64,36 @@
 
 ```lmx
 Example:
-    @: items
-    int: capacity
+    items :@
+    capacity :int
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws)) copy(@(sys.resize\throws))
         @:
             info := FxSeqInfo\get(items)
-            out := FxSeqAllocate\make(info\lmx\arrayType, length(items))
-        int: i := 0
+            out := FxSeqAllocate\make(info\arrayType, length(items))
+        i :int 0
         while: i < length(items)
             @:
                 held := FxSeqRead\read(items i)
-                value := \held
-            int: j := i
+                value := held@
+            j :int i
             while: j > 0
                 @:
                     previous := FxSeqRead\read(out, j - 1)
-                    item := \previous
-                if: (item\int\key > value\int\key) - (item\int\key < value\int\key) <= 0
+                    item := previous@
+                if: (item\key > value\key) - (item\key < value\key) <= 0
                     break
                 FxSeqStore\write(out j previous)
                 j -= 1
             FxSeqStore\write(out j held)
             i += 1
         if: capacity < length(out)
-            sys\resize(out capacity)
+            sys.resize(out capacity)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J20.lm3). 598 непробельных символов; 28 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J20.lm3). 584 непробельных символов; 28 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -102,22 +102,22 @@ Order:
     @: first second
     return: int
     compare:
-        return: (first\int\key > second\int\key) - (first\int\key < second\int\key)
+        return: (first\key > second\key) - (first\key < second\key)
 
 Example:
-    @: items
-    int: capacity
+    items :@
+    capacity :int
     return: @
     run:
-        throws: copy(@sort\throws) copy(@slice\throws)
-        @: ordered := sort(items, @Order\compare)
-        int: count := length(ordered)
+        throws: copy(@(sort\throws)) copy(@(slice\throws))
+        ordered :@ sort(items, @(Order\compare))
+        count :int length(ordered)
         if: capacity < count
             count := capacity
         return: slice(ordered 0 count)
 ```
 
-[Полный исходник](source/lmx/J20.lm3). 310 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J20.lm3). 296 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

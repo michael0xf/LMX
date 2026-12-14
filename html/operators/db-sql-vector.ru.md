@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L32070) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L31104) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL
@@ -21,9 +21,9 @@
 | --- | --- |
 | `db`, `pzErrMsg`, `pApi` | Соединение SQLite для регистрации расширения, место для текста ошибки и таблица API, передаваемая SQLite в точку входа. |
 
-- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L32082)
+- [`db\sql\vector\sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117)
 
-  **Форма вызова [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L32082):**
+  **Форма вызова [`sqlite3_vec_init`](../../docs/core_catalog/bindings/db.lm2#L31117):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -31,7 +31,7 @@
 
   **Реализация C:** [sqlite-vec.c:10064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-  Источник: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:32073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-32073)
+  Источник: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:31108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#method-capi_ed587c8c4b279f1f).
 
@@ -50,8 +50,8 @@
   SqliteVecDistance:
       return: int
       run:
-          @db\sql\sqlite3\sqlite3: database := 0
-          @db\sql\sqlite3\sqlite3_stmt: query := 0
+          database :@db\sql\sqlite3\sqlite3 0
+          query :@db\sql\sqlite3\sqlite3_stmt 0
           Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
           Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
@@ -66,9 +66,9 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_sqlite_vec_distance.lm3&lang=ru&ref=main#line-1)
 
-- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L32089)
+- [`db\sql\vector\sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124)
 
-  **Форма вызова [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L32089):**
+  **Форма вызова [`sqlite3_vec_numpy_init`](../../docs/core_catalog/bindings/db.lm2#L31124):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -95,9 +95,9 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Исходник C: sqlite-vec.c:10149 (sqlite_vec: sqlite3_vec_numpy_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10149)
 
-- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L32096)
+- [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131)
 
-  **Форма вызова [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L32096):**
+  **Форма вызова [`sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131):**
 
   ```lm2
   db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)
@@ -118,9 +118,9 @@
 
 ```lm2
 EnableVectors:
-    @db\sql\vector\sqlite_vec\sqlite3: database
-    @@char: errorMessage
-    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
+    database :@db\sql\vector\sqlite_vec\sqlite3
+    errorMessage :@@char
+    const: api :@db\sql\vector\sqlite_vec\sqlite3_api_routines
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
@@ -128,7 +128,7 @@ EnableVectors:
 
 Код 0 означает успех. На том же соединении выражение `vec_distance_L2('[0,0]', '[3,4]')` теперь даёт расстояние 5.
 
-[`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#method-capi_ed587c8c4b279f1f) · [Исходные данные](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L70) · [Проверка вызова](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L93)
+[`sqlite3_vec_init`](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#method-capi_ed587c8c4b279f1f) · [Исходные данные](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L62) · [Проверка вызова](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2#L83)
 
 **Практические примеры**
 

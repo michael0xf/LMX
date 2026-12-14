@@ -99,24 +99,16 @@ class OwnerDataExtraction(unittest.TestCase):
         self.assertEqual(data['declared_inputs'], ['context: int: x'])
         self.assertEqual(data['computed_type_inputs'], [])
 
-    def test_operator_separator_is_metadata_and_preserves_source_order(self):
-        data = owner_data('''Owner:
-    lmx: Common
-    Common: previous
-    operatorPriority: "*"
-    Common: next
-    int: depth
-    required: next
-    return: Common
-    run:
-        required: previous
-        return: previous
-''')
-        self.assertEqual(data['declared_inputs'],
-                         ['lmx: Common', 'Common: previous', 'Common: next', 'int: depth'])
+    def test_single_declarations_keep_type_roles_and_source_order(self):
+        data = owner_data("Owner:\n    Common :lmx\n    previous :Common\n    next :Common\n    depth :int\n    required: next\n    return: Common\n    run:\n        required: previous\n        return: previous\n")
+        self.assertEqual(data['declared_inputs'], ['Common :lmx', 'previous :Common', 'next :Common', 'depth :int'])
+        self.assertEqual(data['computed_type_inputs'], ['previous :Common', 'next :Common'])
         self.assertEqual(data['required'], ['next'])
-        self.assertIn('operatorPriority: "*"', data['source_declaration'])
         self.assertEqual(data['result_declaration'], 'Common')
+
+    def test_retired_priority_marker_is_not_an_input(self):
+        with self.assertRaisesRegex(ValueError, 'retired operatorPriority'):
+            owner_data('Owner:\n    operatorPriority: "*"\n')
 
     def test_no_return_and_no_copy_is_void(self):
         self.assertEqual(owner_data('Owner:\n    run:\n        return\n')
@@ -125,8 +117,8 @@ class OwnerDataExtraction(unittest.TestCase):
     def test_real_catalogue_has_no_code_as_input(self):
         rows = json.loads((ROOT / 'catalog.json').read_text())
         expected = {
-            r'RxOptionalOperand\optional': ['lmx: T', '@: left'],
-            r'FxStdCut\drop': ['@: items', 'int: count'],
+            r'RxOptionalOperand\optional': ['T :lmx', 'left :@'],
+            r'FxStdCut\drop': ['items :@', 'count :int'],
             r'FxTextTrim\trimEnd': ['[]char: text', '[]char: chars := " \\t\\r\\n\\v\\f"',
                                      '@: predicate := 0', '@: same := 0'],
         }

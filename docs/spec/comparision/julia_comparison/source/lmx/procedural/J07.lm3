@@ -1,6 +1,6 @@
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: int
     run:
         int:

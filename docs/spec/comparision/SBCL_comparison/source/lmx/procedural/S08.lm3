@@ -2,12 +2,12 @@ Example:
     []int: items completed
     return: @
     run:
-        throws: copy(@sys\resize\throws)
+        throws: copy(@(sys.resize\throws))
         []int:
             seen := []
             pending := []
-        sys\resize(seen, length(items))
-        sys\resize(pending, length(items))
+        sys.resize(seen, length(items))
+        sys.resize(pending, length(items))
         int:
             distinct := 0
             used := 0
@@ -29,5 +29,5 @@ Example:
                     used += 1
                 ---
             i += 1
-        sys\resize(pending used)
+        sys.resize(pending used)
         return: (pending; length(items) - distinct; distinct - used)

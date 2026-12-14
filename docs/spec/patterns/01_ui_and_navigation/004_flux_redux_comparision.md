@@ -20,20 +20,19 @@ Reducer:
         return: state + delta
 
 Store:
-    int:
-        state := 0
-        delta
+    state :int 0
+    delta :int
     dispatch:
-        up.int\state := Reducer\reduce(up.int\state delta)
+        \state := Reducer\reduce(\state delta)
 
 Demo:
     return: int
     run:
-        Store\int\state := 0
+        Store\state := 0
         Store\dispatch(delta := 2)
-        int: previous := Store\int\state
+        previous :int Store\state
         Store\dispatch(delta := 3)
-        return: previous * 10 + Store\int\state
+        return: previous * 10 + Store\state
 ```
 
 Вызов `Demo\run()`. Редуктор чист в данном примере; изменяется только ссылка/значение store. Состояние — скаляр, поэтому старое значение сохраняется обычным копированием.
@@ -94,7 +93,7 @@ TypeScript использует объект action, C# — value record, LMX �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 288 | 19 |
+| LMX | 260 | 18 |
 | TypeScript | 402 | 14 |
 | C# | 366 | 14 |
 

@@ -6,9 +6,9 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 
 | ID | Scenario | LMX procedural | LMX functional | Language 1 | Characters | Language 2 | Characters |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 106 | [Double Buffer](106_double_buffer_comparision.en.md) | 947 | 1193 | C++ | 516 | Go | <span style="color:#176233"><u>478</u></span> |
-| 107 | [Dirty Flag](107_dirty_flag_comparision.en.md) | 846 | 789 | C++ | 555 | JavaScript | <span style="color:#176233"><u>438</u></span> |
-| 108 | [Fixed Timestep Game Loop](108_fixed_timestep_comparision.en.md) | 992 | 1155 | C++ | 713 | JavaScript | <span style="color:#176233"><u>501</u></span> |
+| 106 | [Double Buffer](106_double_buffer_comparision.en.md) | 919 | 1181 | C++ | 516 | Go | <span style="color:#176233"><u>478</u></span> |
+| 107 | [Dirty Flag](107_dirty_flag_comparision.en.md) | 808 | 753 | C++ | 555 | JavaScript | <span style="color:#176233"><u>438</u></span> |
+| 108 | [Fixed Timestep Game Loop](108_fixed_timestep_comparision.en.md) | 946 | 1119 | C++ | 713 | JavaScript | <span style="color:#176233"><u>501</u></span> |
 
 The pair is selected for each mechanism: C++/Go for buffers, and C++/JavaScript for the cache and frame simulation.
 

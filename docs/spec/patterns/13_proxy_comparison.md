@@ -12,7 +12,7 @@
 
 ```lmx
 requests:
-    int: value
+    value :int
     return: int
     real:
         return: value * 2
@@ -21,8 +21,8 @@ requests:
             return: 0
         return: real()
     demo:
-        @: request := @proxy
-        int: total := request(-3)
+        request :@ @proxy
+        total :int request(-3)
         total += request(7)
         request := @real
         return: total + request(-3)
@@ -211,14 +211,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 183 | 317 | 15 | 1.00× |
-| Python | 181 | 259 | 14 | 0.99× |
-| Java | 346 | 493 | 20 | 1.89× |
-| C++ | 209 | 290 | 16 | 1.14× |
-| C# | 274 | 424 | 20 | 1.50× |
-| TypeScript | 256 | 340 | 16 | 1.40× |
-| Go | 217 | 315 | 20 | 1.19× |
-| Rust | 220 | 323 | 18 | 1.20× |
+| LMX | 179 | 311 | 15 | 1.00× |
+| Python | 181 | 259 | 14 | 1.01× |
+| Java | 346 | 493 | 20 | 1.93× |
+| C++ | 209 | 290 | 16 | 1.17× |
+| C# | 274 | 424 | 20 | 1.53× |
+| TypeScript | 256 | 340 | 16 | 1.43× |
+| Go | 217 | 315 | 20 | 1.21× |
+| Rust | 220 | 323 | 18 | 1.23× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

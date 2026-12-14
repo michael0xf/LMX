@@ -1,245 +1,245 @@
 C99Native_netsurf_extra_libnsgif:
-    []char: component "netsurf_extra:libnsgif"
+    component :[]char "netsurf_extra:libnsgif"
     Types:
         lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3:
-            []char: source "enum nsgif_disposal"
-            []char: role "parameter"
+            source :[]char "enum nsgif_disposal"
+            role :[]char "parameter"
         lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3:
-            []char: source "const char *"
-            []char: role "result"
+            source :[]char "const char *"
+            role :[]char "result"
         lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214:
-            []char: source "const nsgif_bitmap_cb_vt *"
-            []char: role "parameter"
+            source :[]char "const nsgif_bitmap_cb_vt *"
+            role :[]char "parameter"
         lmx_netsurf_extra_libnsgif_readonly_nsgif_frame_info_t_7eb8ef74fe:
-            []char: source "const nsgif_frame_info_t *"
-            []char: role "result"
+            source :[]char "const nsgif_frame_info_t *"
+            role :[]char "result"
         lmx_netsurf_extra_libnsgif_readonly_nsgif_info_t_18e006672c:
-            []char: source "const nsgif_info_t *"
-            []char: role "result"
+            source :[]char "const nsgif_info_t *"
+            role :[]char "result"
         lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850:
-            []char: source "const nsgif_t *"
-            []char: role "parameter"
+            source :[]char "const nsgif_t *"
+            role :[]char "parameter"
         lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10:
-            []char: source "const uint8_t *"
-            []char: role "parameter"
+            source :[]char "const uint8_t *"
+            role :[]char "parameter"
         lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0:
-            []char: source "uint32_t [ NSGIF_MAX_COLOURS ]"
-            []char: role "parameter"
+            source :[]char "uint32_t [ NSGIF_MAX_COLOURS ]"
+            role :[]char "parameter"
     Entries:
         capi_98e336c155c20086:
-            []char: symbol "nsgif_create"
-            []char: header "nsgif.h"
-            []char: signature "nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "nsgif_error"
-            size_t: line 260
+            symbol :[]char "nsgif_create"
+            header :[]char "nsgif.h"
+            signature :[]char "nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nsgif_error"
+            line :size_t 260
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_bitmap_cb_vt_485ab6a214"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_246cd58d9ad18755:
-            []char: symbol "nsgif_data_complete"
-            []char: header "nsgif.h"
-            []char: signature "void nsgif_data_complete ( nsgif_t * gif )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 321
+            symbol :[]char "nsgif_data_complete"
+            header :[]char "nsgif.h"
+            signature :[]char "void nsgif_data_complete ( nsgif_t * gif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 321
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_2c56dfa10ef8b568:
-            []char: symbol "nsgif_data_scan"
-            []char: header "nsgif.h"
-            []char: signature "nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "nsgif_error"
-            size_t: line 301
+            symbol :[]char "nsgif_data_scan"
+            header :[]char "nsgif.h"
+            signature :[]char "nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nsgif_error"
+            line :size_t 301
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_uint8_t_73908ccc10"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_f91738f806f53732:
-            []char: symbol "nsgif_destroy"
-            []char: header "nsgif.h"
-            []char: signature "void nsgif_destroy ( nsgif_t * gif )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 270
+            symbol :[]char "nsgif_destroy"
+            header :[]char "nsgif.h"
+            signature :[]char "void nsgif_destroy ( nsgif_t * gif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 270
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_bf297ee77f7bb39e:
-            []char: symbol "nsgif_frame_decode"
-            []char: header "nsgif.h"
-            []char: signature "nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "nsgif_error"
-            size_t: line 358
+            symbol :[]char "nsgif_frame_decode"
+            header :[]char "nsgif.h"
+            signature :[]char "nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nsgif_error"
+            line :size_t 358
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_f79d51bb6df6f93e:
-            []char: symbol "nsgif_frame_prepare"
-            []char: header "nsgif.h"
-            []char: signature "nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "nsgif_error"
-            size_t: line 342
+            symbol :[]char "nsgif_frame_prepare"
+            header :[]char "nsgif.h"
+            signature :[]char "nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nsgif_error"
+            line :size_t 342
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_033b2f8e2b6ab4f6:
-            []char: symbol "nsgif_get_frame_info"
-            []char: header "nsgif.h"
-            []char: signature "const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const nsgif_frame_info_t *"
-            size_t: line 460
+            symbol :[]char "nsgif_get_frame_info"
+            header :[]char "nsgif.h"
+            signature :[]char "const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const nsgif_frame_info_t *"
+            line :size_t 460
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
-                []char: item1 "lmx_netsurf_extra_libnsgif_readonly_nsgif_frame_info_t_7eb8ef74fe"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
+                item1 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_frame_info_t_7eb8ef74fe"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_ee651b4a8b37800a:
-            []char: symbol "nsgif_get_info"
-            []char: header "nsgif.h"
-            []char: signature "const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const nsgif_info_t *"
-            size_t: line 450
+            symbol :[]char "nsgif_get_info"
+            header :[]char "nsgif.h"
+            signature :[]char "const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const nsgif_info_t *"
+            line :size_t 450
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
-                []char: item1 "lmx_netsurf_extra_libnsgif_readonly_nsgif_info_t_18e006672c"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
+                item1 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_info_t_18e006672c"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_7ced7007f6340456:
-            []char: symbol "nsgif_global_palette"
-            []char: header "nsgif.h"
-            []char: signature "void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 476
+            symbol :[]char "nsgif_global_palette"
+            header :[]char "nsgif.h"
+            signature :[]char "void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 476
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
-                []char: item1 "lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
+                item1 :[]char "lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_7824027916fd19fc:
-            []char: symbol "nsgif_local_palette"
-            []char: header "nsgif.h"
-            []char: signature "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "bool"
-            size_t: line 495
+            symbol :[]char "nsgif_local_palette"
+            header :[]char "nsgif.h"
+            signature :[]char "bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "bool"
+            line :size_t 495
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
-                []char: item1 "lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_nsgif_t_91cdbeb850"
+                item1 :[]char "lmx_netsurf_extra_libnsgif_uint32_t_NSGIF_MAX_COLOURS_e2dac5b4c0"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_5acdbee38771f57c:
-            []char: symbol "nsgif_reset"
-            []char: header "nsgif.h"
-            []char: signature "nsgif_error nsgif_reset ( nsgif_t * gif )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "nsgif_error"
-            size_t: line 375
+            symbol :[]char "nsgif_reset"
+            header :[]char "nsgif.h"
+            signature :[]char "nsgif_error nsgif_reset ( nsgif_t * gif )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "nsgif_error"
+            line :size_t 375
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_d009b30a7b436657:
-            []char: symbol "nsgif_set_frame_delay_behaviour"
-            []char: header "nsgif.h"
-            []char: signature "void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 527
+            symbol :[]char "nsgif_set_frame_delay_behaviour"
+            header :[]char "nsgif.h"
+            signature :[]char "void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 527
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_2c8edb29c9478e34:
-            []char: symbol "nsgif_str_disposal"
-            []char: header "nsgif.h"
-            []char: signature "const char * nsgif_str_disposal ( enum nsgif_disposal disposal )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const char *"
-            size_t: line 420
+            symbol :[]char "nsgif_str_disposal"
+            header :[]char "nsgif.h"
+            signature :[]char "const char * nsgif_str_disposal ( enum nsgif_disposal disposal )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 420
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3"
-                []char: item1 "lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_enum_nsgif_disposal_9f6d655df3"
+                item1 :[]char "lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"
         capi_8e35f8b1b5e35732:
-            []char: symbol "nsgif_strerror"
-            []char: header "nsgif.h"
-            []char: signature "const char * nsgif_strerror ( nsgif_error err )"
-            []char: source "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const char *"
-            size_t: line 249
+            symbol :[]char "nsgif_strerror"
+            header :[]char "nsgif.h"
+            signature :[]char "const char * nsgif_strerror ( nsgif_error err )"
+            source :[]char "third_party/lmx_c99_compact/vendor/libnsgif/include/nsgif.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const char *"
+            line :size_t 249
             Aliases:
-                []char: item0 "lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3"
+                item0 :[]char "lmx_netsurf_extra_libnsgif_readonly_char_8f74a0a1c3"
             Conditions:
-                []char: item0 "ifndef NSNSGIF_H"
+                item0 :[]char "ifndef NSNSGIF_H"
             Targets:
-                []char: item0 "LMX::nsgif"
+                item0 :[]char "LMX::nsgif"

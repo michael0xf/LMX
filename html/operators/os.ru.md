@@ -12,10 +12,10 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L2086) | Память, строки, контейнеры, файлы и системные службы. |
+| gb | [Справка](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1996) | Память, строки, контейнеры, файлы и системные службы. |
 | Apache APR | [Справка](../../docs/core_catalog/bindings/platform_extra_apr.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L14) | Apache Portable Runtime предоставляет пулы, коллекции и абстракции операционной системы. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1802) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6885) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L1730) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/os.lm2#L6617) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Связанные группы
 
@@ -217,13 +217,13 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AppQuit](https://wiki.libsdl.org/SDL3/SDL_AppQuit) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7705)
+- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
 
   Точка входа для использования SDL в SDL_MAIN_USE_CALLBACKS.
 
   **Результат:** стандартное основное return value Unix.
 
-  **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7705):**
+  **Форма вызова [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380):**
 
   ```lm2
   os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
@@ -244,19 +244,19 @@
 
   **Реализация C — варианты исходников:** [emscripten/SDL_sysmain_callbacks.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_callbacks.c&lang=ru#line-89) · [generic/SDL_sysmain_callbacks.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fgeneric%2FSDL_sysmain_callbacks.c&lang=ru#line-54) · [ngage/SDL_sysmain_callbacks.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fngage%2FSDL_sysmain_callbacks.c&lang=ru#line-25)
 
-  Источник: [SDL_main.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-584) · [Адаптер LMX: os.lm2:7688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7688) · [SDL_main.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-609) · [Адаптер LMX: os.lm2:7688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7688)
+  Источник: [SDL_main.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-584) · [Адаптер LMX: os.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7363) · [SDL_main.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-609) · [Адаптер LMX: os.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d2a983008b88633a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_EnterAppMainCallbacks](https://wiki.libsdl.org/SDL3/SDL_EnterAppMainCallbacks) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L8101)
+- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
 
   Возвращает значение, является ли это main thread.
 
   **Результат:** true, если этот thread является основным, или false в противном случае.
 
-  **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L8101):**
+  **Форма вызова [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776):**
 
   ```lm2
   os\sdl\IsMainThread()
@@ -291,19 +291,19 @@
 
   **Реализация C:** [SDL.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-272)
 
-  Источник: [SDL_init.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_init.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_init.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_init.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d101cc35c238a113).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsMainThread](https://wiki.libsdl.org/SDL3/SDL_IsMainThread) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7593)
+- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
 
   Зарегистрируйте class окна win32 для использования SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7593):**
+  **Форма вызова [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268):**
 
   ```lm2
   os\sdl\RegisterApp(input_name input_style input_hInst)
@@ -326,19 +326,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-76) · [SDL_video_unsupported.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-29) · [SDL_windowsevents.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2807)
 
-  Источник: [SDL_main.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-614) · [Адаптер LMX: os.lm2:7580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7580) · [SDL_main.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-641) · [Адаптер LMX: os.lm2:7580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7580)
+  Источник: [SDL_main.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-614) · [Адаптер LMX: os.lm2:7255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7255) · [SDL_main.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-641) · [Адаптер LMX: os.lm2:7255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f2c3d41a0b2497a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RegisterApp](https://wiki.libsdl.org/SDL3/SDL_RegisterApp) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7729)
+- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
 
   Инициализирует и запускает приложение SDL, выполняя инициализацию для конкретной платформы перед вызовом вашего mainFunction и очистку после его возврата, если это необходимо для конкретной платформы, в противном случае он просто вызывает mainFunction.
 
   **Результат:** return value из mainFunction: 0  в случае успеха, в противном случае — неудачи; SDL_GetError() может содержать дополнительную информацию об ошибке.
 
-  **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7729):**
+  **Форма вызова [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404):**
 
   ```lm2
   os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
@@ -372,19 +372,19 @@
 
   </details>
 
-  Источник: [SDL_sysmain_runapp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=ru#line-28) · [SDL_main.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-551) · [Адаптер LMX: os.lm2:7710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7710)
+  Источник: [SDL_sysmain_runapp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=ru#line-28) · [SDL_main.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-551) · [Адаптер LMX: os.lm2:7385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8860345fb186f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RunApp](https://wiki.libsdl.org/SDL3/SDL_RunApp) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7462)
+- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
 
   Вызов function в main thread во время обработки события.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7462):**
+  **Форма вызова [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137):**
 
   ```lm2
   os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
@@ -408,17 +408,17 @@
 
   **Реализация C:** [SDL_events.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1405)
 
-  Источник: [SDL_init.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-343) · [Адаптер LMX: os.lm2:7451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7451) · [SDL_init.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-367) · [Адаптер LMX: os.lm2:7451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7451)
+  Источник: [SDL_init.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-343) · [Адаптер LMX: os.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7126) · [SDL_init.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-367) · [Адаптер LMX: os.lm2:7126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47a3c881b263302a).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RunOnMainThread](https://wiki.libsdl.org/SDL3/SDL_RunOnMainThread) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8242)
+- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
 
   Обход сбоя SDL_Init(), если SDL_main() не используется в качестве точки входа.
 
-  **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L8242):**
+  **Форма вызова [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917):**
 
   ```lm2
   os\sdl\SetMainReady()
@@ -439,17 +439,17 @@
 
   **Реализация C:** [SDL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-263)
 
-  Источник: [SDL_main.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-534) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_main.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-549) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_main.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-534) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_main.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-549) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3e399e4afaaea0e0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetMainReady](https://wiki.libsdl.org/SDL3/SDL_SetMainReady) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8248)
+- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
 
   Отмените регистрацию class окна win32 из вызова SDL_RegisterApp.
 
-  **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L8248):**
+  **Форма вызова [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923):**
 
   ```lm2
   os\sdl\UnregisterApp()
@@ -474,7 +474,7 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-91) · [SDL_video_unsupported.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-37) · [SDL_windowsevents.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2863)
 
-  Источник: [SDL_windowsevents.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2862) · [SDL_main.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_windowsevents.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2862) · [SDL_main.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_39150ed3c0075b9f).
 
@@ -523,13 +523,13 @@
 | `name`, `envvar`, `value`, `overwrite` | Имя выбирает переменную; setter записывает `value`, `overwrite` разрешает замену. APR env_get записывает найденное значение через выходной `value`. |
 | `pool` | APR `pool` владеет возвращённой копией строкового значения. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7853)
+- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
 
   Создайте набор переменных среды
 
   **Результат:** pointer на новую среду или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7853):**
+  **Форма вызова [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528):**
 
   ```lm2
   os\sdl\CreateEnvironment(input_populated)
@@ -552,17 +552,17 @@
 
   **Реализация C:** [SDL_getenv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-89)
 
-  Источник: [SDL_stdinc.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1675) · [Адаптер LMX: os.lm2:7846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7846) · [SDL_stdinc.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1695) · [Адаптер LMX: os.lm2:7846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7846)
+  Источник: [SDL_stdinc.h:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1675) · [Адаптер LMX: os.lm2:7521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7521) · [SDL_stdinc.h:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1695) · [Адаптер LMX: os.lm2:7521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7521)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_49e2d8e9e0cf1f7a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CreateEnvironment](https://wiki.libsdl.org/SDL3/SDL_CreateEnvironment) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8271)
+- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
 
   Уничтожить набор переменных среды.
 
-  **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8271):**
+  **Форма вызова [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946):**
 
   ```lm2
   os\sdl\DestroyEnvironment(input_env)
@@ -581,19 +581,19 @@
 
   **Реализация C:** [SDL_getenv.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-318)
 
-  Источник: [SDL_stdinc.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1783) · [Адаптер LMX: os.lm2:8266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8266) · [SDL_stdinc.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1795) · [Адаптер LMX: os.lm2:8266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8266)
+  Источник: [SDL_stdinc.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1783) · [Адаптер LMX: os.lm2:7941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7941) · [SDL_stdinc.h:1795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1795) · [Адаптер LMX: os.lm2:7941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0b176b03917fb8f2).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_DestroyEnvironment](https://wiki.libsdl.org/SDL3/SDL_DestroyEnvironment) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8152)
+- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
 
   Получите среду процесса.
 
   **Результат:** pointer на среду процесса или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L8152):**
+  **Форма вызова [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827):**
 
   ```lm2
   os\sdl\GetEnvironment()
@@ -617,19 +617,19 @@
 
   **Реализация C:** [SDL_getenv.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-66)
 
-  Источник: [SDL_stdinc.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1652) · [Адаптер LMX: os.lm2:8144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8144) · [SDL_stdinc.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1673) · [Адаптер LMX: os.lm2:8144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8144)
+  Источник: [SDL_stdinc.h:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1652) · [Адаптер LMX: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7819) · [SDL_stdinc.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1673) · [Адаптер LMX: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7819)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0dd8ca0d8e317684).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetEnvironment](https://wiki.libsdl.org/SDL3/SDL_GetEnvironment) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7743)
+- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7743):**
+  **Форма вызова [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418):**
 
   ```lm2
   os\sdl\GetEnvironmentVariable(input_env input_name)
@@ -652,19 +652,19 @@
 
   **Реализация C:** [SDL_getenv.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-155)
 
-  Источник: [SDL_stdinc.h:1697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1697) · [Адаптер LMX: os.lm2:7734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7734) · [SDL_stdinc.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1715) · [Адаптер LMX: os.lm2:7734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7734)
+  Источник: [SDL_stdinc.h:1697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1697) · [Адаптер LMX: os.lm2:7409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7409) · [SDL_stdinc.h:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1715) · [Адаптер LMX: os.lm2:7409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ac6eab9fd1974fe).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_GetEnvironmentVariable) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8262)
+- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
   Получите все переменные в среде.
 
   **Результат:** NULL завершаемый array pointer на переменные среды в форме "variable=value" или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L8262):**
+  **Форма вызова [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937):**
 
   ```lm2
   os\sdl\GetEnvironmentVariables(input_env)
@@ -687,19 +687,19 @@
 
   **Реализация C:** [SDL_getenv.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-221)
 
-  Источник: [SDL_stdinc.h:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1717) · [Адаптер LMX: os.lm2:8253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8253) · [SDL_stdinc.h:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1736) · [Адаптер LMX: os.lm2:8253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8253)
+  Источник: [SDL_stdinc.h:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1717) · [Адаптер LMX: os.lm2:7928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7928) · [SDL_stdinc.h:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1736) · [Адаптер LMX: os.lm2:7928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7e2f2a62dfd4e5bf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetEnvironmentVariables](https://wiki.libsdl.org/SDL3/SDL_GetEnvironmentVariables) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7774)
+- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
   Установите значение переменной в среде.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7774):**
+  **Форма вызова [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449):**
 
   ```lm2
   os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
@@ -722,19 +722,19 @@
 
   **Реализация C:** [SDL_getenv.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-252)
 
-  Источник: [SDL_stdinc.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1738) · [Адаптер LMX: os.lm2:7761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7761) · [SDL_stdinc.h:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1760) · [Адаптер LMX: os.lm2:7761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7761)
+  Источник: [SDL_stdinc.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1738) · [Адаптер LMX: os.lm2:7436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7436) · [SDL_stdinc.h:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1760) · [Адаптер LMX: os.lm2:7436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae736995ea2c6229).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_SetEnvironmentVariable) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7756)
+- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
 
   Очистите переменную из среды.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7756):**
+  **Форма вызова [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431):**
 
   ```lm2
   os\sdl\UnsetEnvironmentVariable(input_env input_name)
@@ -746,8 +746,8 @@
   Сохраним ответ `UnsetEnvironmentVariable` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\UnsetEnvironmentVariable(env name)
+  matches :int 0
+  flag :native_bool os\sdl\UnsetEnvironmentVariable(env name)
   if: flag
       matches += 1
   ```
@@ -772,19 +772,19 @@
 
   **Реализация C:** [SDL_getenv.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-293)
 
-  Источник: [SDL_stdinc.h:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1762) · [Адаптер LMX: os.lm2:7747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7747) · [SDL_stdinc.h:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1781) · [Адаптер LMX: os.lm2:7747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7747)
+  Источник: [SDL_stdinc.h:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1762) · [Адаптер LMX: os.lm2:7422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7422) · [SDL_stdinc.h:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1781) · [Адаптер LMX: os.lm2:7422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2cd888fe531c9cf6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnsetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_UnsetEnvironmentVariable) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7335)
+- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7335):**
+  **Форма вызова [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7010):**
 
   ```lm2
   os\sdl\getenv(input_name)
@@ -805,19 +805,19 @@
 
   **Реализация C:** [SDL_getenv.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-620)
 
-  Источник: [SDL_stdinc.h:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1797) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313) · [SDL_stdinc.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1812) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313)
+  Источник: [SDL_stdinc.h:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1797) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988) · [SDL_stdinc.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1812) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1d10744d2ccfef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_getenv](https://wiki.libsdl.org/SDL3/SDL_getenv) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
 
   Получите значение переменной в среде.
 
   **Результат:** pointer на значение переменной или NULL, если его невозможно найти.
 
-  **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7342):**
+  **Форма вызова [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017):**
 
   ```lm2
   os\sdl\getenv_unsafe(input_name)
@@ -840,19 +840,19 @@
 
   **Реализация C — варианты исходников:** [SDL_getenv.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-544) · [SDL_getenv.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-559) · [SDL_getenv.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-596)
 
-  Источник: [SDL_stdinc.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1814) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313) · [SDL_stdinc.h:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1836) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313)
+  Источник: [SDL_stdinc.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1814) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988) · [SDL_stdinc.h:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1836) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f72c3a1b39c910a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_getenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_getenv_unsafe) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7624)
+- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
 
   Установите значение переменной в среде.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7624):**
+  **Форма вызова [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299):**
 
   ```lm2
   os\sdl\setenv_unsafe(input_name input_value input_overwrite)
@@ -871,19 +871,19 @@
 
   **Реализация C — варианты исходников:** [SDL_getenv.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-333) · [SDL_getenv.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-348) · [SDL_getenv.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-376) · [SDL_getenv.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-399)
 
-  Источник: [SDL_stdinc.h:1838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1838) · [Адаптер LMX: os.lm2:7613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7613) · [SDL_stdinc.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1854) · [Адаптер LMX: os.lm2:7613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7613)
+  Источник: [SDL_stdinc.h:1838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1838) · [Адаптер LMX: os.lm2:7288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7288) · [SDL_stdinc.h:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1854) · [Адаптер LMX: os.lm2:7288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7288)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5793bd5f4d36ffd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_setenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_setenv_unsafe) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7353)
+- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
 
   Очистите переменную из среды.
 
   **Результат:** 0 в случае успеха, -1 в случае ошибки.
 
-  **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7353):**
+  **Форма вызова [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028):**
 
   ```lm2
   os\sdl\unsetenv_unsafe(input_name)
@@ -904,17 +904,17 @@
 
   **Реализация C — варианты исходников:** [SDL_getenv.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-466) · [SDL_getenv.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-481) · [SDL_getenv.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-497) · [SDL_getenv.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-514)
 
-  Источник: [SDL_getenv.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-479) · [SDL_stdinc.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1856) · [Адаптер LMX: os.lm2:7346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7346)
+  Источник: [SDL_getenv.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-479) · [SDL_stdinc.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-1856) · [Адаптер LMX: os.lm2:7021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dfc0e14e44717b5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_unsetenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_unsetenv_unsafe) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L552)
+- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
 
   Удаление переменной из среды
 
-  **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L552):**
+  **Форма вызова [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L481):**
 
   ```lm2
   os\apr\env_delete(input_envvar input_pool)
@@ -922,17 +922,17 @@
 
   **Реализация C — варианты исходников:** [unix/env.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-71) · [win32/env.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-163)
 
-  Источник: [apr_env.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-54) · [Адаптер LMX: os.lm2:544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-544) · [apr_env.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-544)
+  Источник: [apr_env.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-54) · [Адаптер LMX: os.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-473) · [apr_env.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_07eebfbbe25f6baf).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1447)
+- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
 
   Получить значение переменной среды
 
-  **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1447):**
+  **Форма вызова [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1376):**
 
   ```lm2
   os\apr\env_get(input_value input_envvar input_pool)
@@ -940,17 +940,17 @@
 
   **Реализация C — варианты исходников:** [unix/env.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-31) · [win32/env.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-45)
 
-  Источник: [apr_env.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-36) · [Адаптер LMX: os.lm2:1437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1437) · [apr_env.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-42) · [Адаптер LMX: os.lm2:1437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1437)
+  Источник: [apr_env.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-36) · [Адаптер LMX: os.lm2:1366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1366) · [apr_env.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-42) · [Адаптер LMX: os.lm2:1366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1366)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ba986ba3495420e2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
 
   Установите значение переменной среды
 
-  **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L526):**
+  **Форма вызова [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L455):**
 
   ```lm2
   os\apr\env_set(input_envvar input_value input_pool)
@@ -958,43 +958,43 @@
 
   **Реализация C — варианты исходников:** [unix/env.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=ru#line-49) · [win32/env.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=ru#line-121)
 
-  Источник: [apr_env.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-517) · [apr_env.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-51) · [Адаптер LMX: os.lm2:517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-517)
+  Источник: [apr_env.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-45) · [Адаптер LMX: os.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-446) · [apr_env.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_env.h&lang=ru#line-51) · [Адаптер LMX: os.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a171191e79501ac3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2183)
+- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
-  **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2183):**
+  **Форма вызова [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2092):**
 
   ```lm2
   os\gb\set_env(input_name input_value)
   ```
 
-  **Реализация в заголовке:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8984) · [Адаптер LMX: os.lm2:2178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2178)
+  **Реализация в заголовке:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8984) · [Адаптер LMX: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2087)
 
-  Источник: [gb.h:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2150) · [Адаптер LMX: os.lm2:2178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2178)
+  Источник: [gb.h:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2150) · [Адаптер LMX: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f56591458d7bf7d7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2150 (gb: gb_set_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2150) · [Адаптер LMX: os.lm2:2178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2178)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2150 (gb: gb_set_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2150) · [Адаптер LMX: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2087)
 
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2174)
+- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
 
-  **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2174):**
+  **Форма вызова [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083):**
 
   ```lm2
   os\gb\unset_env(input_name)
   ```
 
-  **Реализация в заголовке:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8993) · [Адаптер LMX: os.lm2:2170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2170)
+  **Реализация в заголовке:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8993) · [Адаптер LMX: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2079)
 
-  Источник: [gb.h:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2151) · [Адаптер LMX: os.lm2:2170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2170)
+  Источник: [gb.h:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2151) · [Адаптер LMX: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2079)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2d35e76072c95fdd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2151 (gb: gb_unset_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2151) · [Адаптер LMX: os.lm2:2170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2170)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2151 (gb: gb_unset_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2151) · [Адаптер LMX: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2079)
 
 ### Платформа и возможности процессора
 
@@ -1002,11 +1002,11 @@
 
 Аргументов нет: `SDL_GDKSuspendComplete` сообщает системе о завершении подготовки к suspend; `SDL_GetAndroidJNIEnv` возвращает JNI environment текущего потока.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L8170)
+- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
 
   callback из приложения, чтобы продолжить приостановку.
 
-  **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L8170):**
+  **Форма вызова [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845):**
 
   ```lm2
   os\sdl\GDKSuspendComplete()
@@ -1035,19 +1035,19 @@
 
   **Реализация C:** [SDL_core_unsupported.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-54)
 
-  Источник: [SDL_main.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-664) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_main.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-688) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_main.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-664) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_main.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main.h&lang=ru#line-688) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2291481e9710e35a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GDKSuspendComplete](https://wiki.libsdl.org/SDL3/SDL_GDKSuspendComplete) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L8141)
+- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
 
   Получите среду собственного интерфейса Android Java текущего thread.
 
   **Результат:** pointer на object собственного интерфейса Java (JNIEnv), к которому прикреплен текущий thread, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L8141):**
+  **Форма вызова [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816):**
 
   ```lm2
   os\sdl\GetAndroidJNIEnv()
@@ -1059,8 +1059,8 @@
   Сохраним адрес, возвращённый `GetAndroidJNIEnv`, и проверим его перед обращением к данным.
 
   ```lm2
-  @: address := os\sdl\GetAndroidJNIEnv()
-  int: hasAddress := address != 0
+  address :@ os\sdl\GetAndroidJNIEnv()
+  hasAddress :int (address != 0)
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1086,7 +1086,7 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-135) · [SDL_android.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2822)
 
-  Источник: [SDL_android.c:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2815) · [SDL_system.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-306) · [Адаптер LMX: os.lm2:8125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8125)
+  Источник: [SDL_android.c:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2815) · [SDL_system.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-306) · [Адаптер LMX: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f213fa675fa533a2).
 
@@ -1101,11 +1101,11 @@
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR преобразует системный межпроцессный mutex и APR mutex; `mech` задаёт механизм, `cont` — pool, `register_cleanup` — регистрацию очистки. |
 | `dll`, `proc_name` | GB `dll` handle и имя экспортируемой функции; результат — адрес найденной функции. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L665)
+- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L665):**
+  **Форма вызова [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594):**
 
   ```lm2
   os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
@@ -1117,8 +1117,8 @@
   Вызовем `os_proc_mutex_get` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed := os\apr\os_proc_mutex_get(ospmutex pmutex)
-  int: matched := observed = expectedStatus
+  observed :os\apr\apr_status_t os\apr\os_proc_mutex_get(ospmutex pmutex)
+  matched :int (observed = expectedStatus)
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
@@ -1134,17 +1134,17 @@
 
   </details>
 
-  Источник: [apr_portable.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-250) · [Адаптер LMX: os.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-657) · [apr_portable.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-255) · [Адаптер LMX: os.lm2:657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-657)
+  Источник: [apr_portable.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-250) · [Адаптер LMX: os.lm2:586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-586) · [apr_portable.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-255) · [Адаптер LMX: os.lm2:586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f73beff92e8eee36).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L681)
+- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
 
   Преобразование mutex proc из type apr в type, специфичный для ОС, а также предоставление механизма, используемого mutex apr. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L681):**
+  **Форма вызова [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610):**
 
   ```lm2
   os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
@@ -1161,17 +1161,17 @@
 
   </details>
 
-  Источник: [apr_portable.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-670) · [apr_portable.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-670)
+  Источник: [apr_portable.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-258) · [Адаптер LMX: os.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-599) · [apr_portable.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-267) · [Адаптер LMX: os.lm2:599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_103e1f21caace1ff).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1292)
+- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
 
   Преобразование mutex proc из type, специфичного для ОС, в type APR
 
-  **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1292):**
+  **Форма вызова [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221):**
 
   ```lm2
   os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
@@ -1188,17 +1188,17 @@
 
   </details>
 
-  Источник: [apr_portable.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-431) · [Адаптер LMX: os.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1282) · [apr_portable.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-437) · [Адаптер LMX: os.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1282)
+  Источник: [apr_portable.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-431) · [Адаптер LMX: os.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1211) · [apr_portable.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-437) · [Адаптер LMX: os.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1211)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_380e841a4697e681).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1277)
+- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
 
   Преобразуйте mutex proc из type, специфичного для операционной системы, в type apr, используя указанный механизм. Позволяет устранить неоднозначность для платформ с несколькими доступными механизмами.
 
-  **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1277):**
+  **Форма вызова [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206):**
 
   ```lm2
   os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
@@ -1215,27 +1215,27 @@
 
   </details>
 
-  Источник: [apr_portable.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-441) · [Адаптер LMX: os.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1261) · [apr_portable.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-453) · [Адаптер LMX: os.lm2:1261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1261)
+  Источник: [apr_portable.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-441) · [Адаптер LMX: os.lm2:1190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1190) · [apr_portable.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-453) · [Адаптер LMX: os.lm2:1190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_daf00ada496a008e).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2547)
+- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
 
-  **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2547):**
+  **Форма вызова [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252):**
 
   ```lm2
   os\gb\dll_proc_address(input_dll input_proc_name)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8661) · [Адаптер LMX: os.lm2:2540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2540) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8671) · [Адаптер LMX: os.lm2:2540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2540)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8661) · [Адаптер LMX: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8671) · [Адаптер LMX: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245)
 
-  Источник: [gb.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2109) · [Адаптер LMX: os.lm2:2540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2540)
+  Источник: [gb.h:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2109) · [Адаптер LMX: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b34e3a65d224ff34).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2109 (gb: gb_dll_proc_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2109) · [Адаптер LMX: os.lm2:2540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2540)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2109 (gb: gb_dll_proc_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2109) · [Адаптер LMX: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2245)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -1243,9 +1243,9 @@
 
 `code` — код завершения процесса, передаваемый `gb_exit`.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L3076)
+- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
 
-  **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L3076):**
+  **Форма вызова [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2757):**
 
   ```lm2
   os\gb\exit(input_code)
@@ -1264,13 +1264,13 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8971) · [Адаптер LMX: os.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3072) · [gb.h:8973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8973) · [Адаптер LMX: os.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3072)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8971) · [Адаптер LMX: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2753) · [gb.h:8973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8973) · [Адаптер LMX: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2753)
 
-  Источник: [gb.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2148) · [Адаптер LMX: os.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3072)
+  Источник: [gb.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2148) · [Адаптер LMX: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2753)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_67bdb86ff98eddd6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2148 (gb: gb_exit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2148) · [Адаптер LMX: os.lm2:3072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3072)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2148 (gb: gb_exit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2148) · [Адаптер LMX: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2753)
 
 <a id="purpose-libraries"></a>
 ## Динамические модули
@@ -1283,13 +1283,13 @@
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Выходы получают module/symbol; get/put преобразует APR `dso` `handle` в native `handle` и обратно. |
 | `buf`, `bufsize` | `dso_error` записывает текст ошибки в буфер указанной ёмкость в байтах. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7814)
+- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
 
   Найдите адрес именованной function в общем object.
 
   **Результат:** pointer на function или NULL при сбое; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7814):**
+  **Форма вызова [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489):**
 
   ```lm2
   os\sdl\LoadFunction(input_handle input_name)
@@ -1316,19 +1316,19 @@
 
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-55) · [dummy/SDL_sysloadso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-34) · [windows/SDL_sysloadso.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-50)
 
-  Источник: [SDL_loadso.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:7805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7805) · [SDL_loadso.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:7805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7805)
+  Источник: [SDL_loadso.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:7480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7480) · [SDL_loadso.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:7480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aee954a28fa03a60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LoadFunction](https://wiki.libsdl.org/SDL3/SDL_LoadFunction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7393)
+- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
 
   Динамическая загрузка общего object.
 
   **Результат:** непрозрачный pointer на handle object или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7393):**
+  **Форма вызова [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068):**
 
   ```lm2
   os\sdl\LoadObject(input_sofile)
@@ -1340,8 +1340,8 @@
   Сохраним адрес, возвращённый `LoadObject`, и проверим его перед обращением к данным.
 
   ```lm2
-  @os\sdl\SDL_SharedObject: address := os\sdl\LoadObject(sofile)
-  int: hasAddress := address != 0
+  address :@os\sdl\SDL_SharedObject os\sdl\LoadObject(sofile)
+  hasAddress :int (address != 0)
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -1362,17 +1362,17 @@
 
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-35) · [dummy/SDL_sysloadso.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-28) · [windows/SDL_sysloadso.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-30)
 
-  Источник: [SDL_sysloadso.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-26) · [SDL_loadso.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-79) · [Адаптер LMX: os.lm2:7386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7386)
+  Источник: [SDL_sysloadso.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-26) · [SDL_loadso.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-79) · [Адаптер LMX: os.lm2:7061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7061)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ab0e88c4c9760931).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LoadObject](https://wiki.libsdl.org/SDL3/SDL_LoadObject) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8281)
+- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
 
   Выгрузить общий object из memory.
 
-  **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L8281):**
+  **Форма вызова [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956):**
 
   ```lm2
   os\sdl\UnloadObject(input_handle)
@@ -1393,17 +1393,17 @@
 
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-75) · [dummy/SDL_sysloadso.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-40) · [windows/SDL_sysloadso.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-61)
 
-  Источник: [SDL_loadso.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:8276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8276) · [SDL_loadso.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-137) · [Адаптер LMX: os.lm2:8276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8276)
+  Источник: [SDL_loadso.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7951) · [SDL_loadso.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_loadso.h&lang=ru#line-137) · [Адаптер LMX: os.lm2:7951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fb453615a28982ad).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_UnloadObject](https://wiki.libsdl.org/SDL3/SDL_UnloadObject) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L597)
+- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
 
   Сообщайте дополнительную информацию в случае сбоя function DSO.
 
-  **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L597):**
+  **Форма вызова [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
   os\apr\dso_error(input_dso input_buf input_bufsize)
@@ -1422,17 +1422,17 @@
 
   </details>
 
-  Источник: [apr_dso.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-587) · [apr_dso.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-587)
+  Источник: [apr_dso.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-516) · [apr_dso.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-84) · [Адаптер LMX: os.lm2:516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_67188f2b45dcc57e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1152)
+- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
   Загрузите библиотеку DSO. Нам необходимо предоставить альтернативу RTLD_GLOBAL, которая на сегодняшний день является единственным поддерживаемым method загрузки DSO.
 
-  **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1152):**
+  **Форма вызова [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081):**
 
   ```lm2
   os\apr\dso_load(input_res_handle input_path input_ctx)
@@ -1451,17 +1451,17 @@
 
   </details>
 
-  Источник: [apr_dso.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-51) · [Адаптер LMX: os.lm2:1141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1141) · [apr_dso.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:1141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1141)
+  Источник: [apr_dso.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-51) · [Адаптер LMX: os.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1070) · [apr_dso.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1070)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ff55f1bc0152a70c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L582)
+- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
 
   Загрузите символ из handle DSO.
 
-  **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L582):**
+  **Форма вызова [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511):**
 
   ```lm2
   os\apr\dso_sym(input_ressym input_handle input_symname)
@@ -1480,17 +1480,17 @@
 
   </details>
 
-  Источник: [apr_dso.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-572) · [apr_dso.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-572)
+  Источник: [apr_dso.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-68) · [Адаптер LMX: os.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-501) · [apr_dso.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-501)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_536eed7b2f3a1871).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1521)
+- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
 
   Закройте библиотеку DSO.
 
-  **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1521):**
+  **Форма вызова [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450):**
 
   ```lm2
   os\apr\dso_unload(input_handle)
@@ -1509,17 +1509,17 @@
 
   </details>
 
-  Источник: [apr_dso.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1515) · [apr_dso.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1515)
+  Источник: [apr_dso.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:1444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1444) · [apr_dso.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_dso.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:1444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6bb665cf0f04d669).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L625)
+- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
 
   преобразовать handle apr dso в специфичный для ОС
 
-  **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L625):**
+  **Форма вызова [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554):**
 
   ```lm2
   os\apr\os_dso_handle_get(input_dso input_aprdso)
@@ -1538,17 +1538,17 @@
 
   </details>
 
-  Источник: [apr_portable.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-508) · [Адаптер LMX: os.lm2:617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-617) · [apr_portable.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-513) · [Адаптер LMX: os.lm2:617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-617)
+  Источник: [apr_portable.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-508) · [Адаптер LMX: os.lm2:546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-546) · [apr_portable.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-513) · [Адаптер LMX: os.lm2:546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a73adf254f0a530a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1136)
+- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
 
   преобразовать handle dso из ОС, специфичной для апреля
 
-  **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1136):**
+  **Форма вызова [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065):**
 
   ```lm2
   os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
@@ -1567,7 +1567,7 @@
 
   </details>
 
-  Источник: [apr_portable.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-498) · [Адаптер LMX: os.lm2:1126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1126) · [apr_portable.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-504) · [Адаптер LMX: os.lm2:1126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1126)
+  Источник: [apr_portable.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-498) · [Адаптер LMX: os.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1055) · [apr_portable.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-504) · [Адаптер LMX: os.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1055)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e5f269d6ae4657e4).
 
@@ -1592,13 +1592,13 @@
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/`title` получает строку; controller vibration выбирает `index` и силы моторов, позиционирование — координаты. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` выбирает полноэкранный режим рабочего стола; `show` управляет видимостью курсора. `varargs` передаёт значения для строки формата заголовка окна. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L8133)
+- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
 
   Получите instance Java class активности Android.
 
   **Результат:** проект задания, представляющий instance class Activity приложения Android, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L8133):**
+  **Форма вызова [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808):**
 
   ```lm2
   os\sdl\GetAndroidActivity()
@@ -1623,19 +1623,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-105) · [SDL_android.c:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2827)
 
-  Источник: [SDL_system.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-328) · [Адаптер LMX: os.lm2:8125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8125) · [SDL_system.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:8125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8125)
+  Источник: [SDL_system.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-328) · [Адаптер LMX: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7800) · [SDL_system.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:7800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7800)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61c08d1b0022821a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidActivity](https://wiki.libsdl.org/SDL3/SDL_GetAndroidActivity) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7896)
+- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
 
   Получите путь, используемый для кэширования данных для этого приложения Android.
 
   **Результат:** путь, используемый для cache этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7896):**
+  **Форма вызова [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571):**
 
   ```lm2
   os\sdl\GetAndroidCachePath()
@@ -1661,19 +1661,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-111) · [SDL_android.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3058)
 
-  Источник: [SDL_system.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888) · [SDL_system.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-522) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888)
+  Источник: [SDL_system.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563) · [SDL_system.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-522) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16df6890f201f682).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidCachePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidCachePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7904)
+- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
 
   Получите путь, используемый для внешнего storage для этого приложения Android.
 
   **Результат:** путь, используемый для внешнего storage этого приложения в случае успеха, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7904):**
+  **Форма вызова [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579):**
 
   ```lm2
   os\sdl\GetAndroidExternalStoragePath()
@@ -1701,19 +1701,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-118) · [SDL_android.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3013)
 
-  Источник: [SDL_system.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-478) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888) · [SDL_system.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888)
+  Источник: [SDL_system.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-478) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563) · [SDL_system.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56a1ce6be78b67ac).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidExternalStoragePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidExternalStoragePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7885)
+- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
 
   Получите текущее состояние внешнего storage для этого приложения Android.
 
   **Результат:** текущее состояние внешнего storage или 0, если внешнее storage в данный момент недоступно.
 
-  **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7885):**
+  **Форма вызова [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560):**
 
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
@@ -1735,19 +1735,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-124) · [SDL_android.c:2973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2973)
 
-  Источник: [SDL_system.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-461) · [Адаптер LMX: os.lm2:7878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7878) · [SDL_system.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-476) · [Адаптер LMX: os.lm2:7878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7878)
+  Источник: [SDL_system.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-461) · [Адаптер LMX: os.lm2:7553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7553) · [SDL_system.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-476) · [Адаптер LMX: os.lm2:7553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f94d0851df334f41).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidExternalStorageState](https://wiki.libsdl.org/SDL3/SDL_GetAndroidExternalStorageState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7911)
+- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
 
   Получите путь, используемый для внутренней памяти этого приложения Android.
 
   **Результат:** путь, используемый для внутреннего storage, или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7911):**
+  **Форма вызова [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586):**
 
   ```lm2
   os\sdl\GetAndroidInternalStoragePath()
@@ -1774,19 +1774,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-129) · [SDL_android.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2919)
 
-  Источник: [SDL_system.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-438) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888) · [SDL_system.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-459) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888)
+  Источник: [SDL_system.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-438) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563) · [SDL_system.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-459) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d605b5595ddb91a5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidInternalStoragePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidInternalStoragePath) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7936)
+- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
 
   Запросить уровень Android API текущего устройства.
 
   **Результат:** уровень Android API.
 
-  **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7936):**
+  **Форма вызова [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611):**
 
   ```lm2
   os\sdl\GetAndroidSDKVersion()
@@ -1830,19 +1830,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-166) · [SDL_android.c:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2840)
 
-  Источник: [SDL_system.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-353) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929) · [SDL_system.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-389) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL_system.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-353) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604) · [SDL_system.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-389) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e21c7bd64425c08b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAndroidSDKVersion](https://wiki.libsdl.org/SDL3/SDL_GetAndroidSDKVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7943)
+- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
 
   Определите размер строки cache L1 для CPU.
 
   **Результат:** размер строки cache L1 для CPU в byte.
 
-  **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7943):**
+  **Форма вызова [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618):**
 
   ```lm2
   os\sdl\GetCPUCacheLineSize()
@@ -1861,19 +1861,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-862)
 
-  Источник: [SDL_cpuinfo.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929) · [SDL_cpuinfo.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL_cpuinfo.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604) · [SDL_cpuinfo.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-87) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13df3323a48f3c3b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCPUCacheLineSize](https://wiki.libsdl.org/SDL3/SDL_GetCPUCacheLineSize) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7420)
+- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
 
   Получите index адаптера и выхода DXGI для указанного дисплея.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7420):**
+  **Форма вызова [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095):**
 
   ```lm2
   os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
@@ -1890,19 +1890,19 @@
 
   **Реализация C — варианты исходников:** [SDL_video_unsupported.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-47) · [SDL_windowsvideo.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=ru#line-806)
 
-  Источник: [SDL_system.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:7410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7410) · [SDL_system.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-131) · [Адаптер LMX: os.lm2:7410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7410)
+  Источник: [SDL_system.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7085) · [SDL_system.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-131) · [Адаптер LMX: os.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_766ba448b566e769).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDXGIOutputInfo](https://wiki.libsdl.org/SDL3/SDL_GetDXGIOutputInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6967)
+- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
 
   Получите index адаптера D3D9, соответствующий указанному дисплею.
 
   **Результат:** index адаптера D3D9 в случае успеха или -1 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6967):**
+  **Форма вызова [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918):**
 
   ```lm2
   os\sdl\GetDirect3D9AdapterIndex(input_displayID)
@@ -1919,19 +1919,19 @@
 
   **Реализация C — варианты исходников:** [SDL_video_unsupported.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-55) · [SDL_video_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-64) · [SDL_windowsvideo.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=ru#line-767)
 
-  Источник: [SDL_system.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:6960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6960) · [SDL_system.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:6960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6960)
+  Источник: [SDL_system.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6911) · [SDL_system.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:6911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6911)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fee4d8f55ef52d7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDirect3D9AdapterIndex](https://wiki.libsdl.org/SDL3/SDL_GetDirect3D9AdapterIndex) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8305)
+- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
 
   Получает ссылку на handle пользователя по умолчанию для GDK.
 
   **Результат:** true в случае успеха или false в случае неудачи; вызовите SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L8305):**
+  **Форма вызова [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980):**
 
   ```lm2
   os\sdl\GetGDKDefaultUser(input_outUserHandle)
@@ -1948,19 +1948,19 @@
 
   **Реализация C:** [SDL_core_unsupported.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-59)
 
-  Источник: [SDL_system.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-817) · [Адаптер LMX: os.lm2:8298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8298) · [SDL_system.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-830) · [Адаптер LMX: os.lm2:8298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8298)
+  Источник: [SDL_system.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-817) · [Адаптер LMX: os.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7973) · [SDL_system.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-830) · [Адаптер LMX: os.lm2:7973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6b3390127801f7d6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGDKDefaultUser](https://wiki.libsdl.org/SDL3/SDL_GetGDKDefaultUser) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8293)
+- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
 
   Получает ссылку на глобальный handle queue асинхронных задач для GDK, инициализируя при необходимости.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L8293):**
+  **Форма вызова [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968):**
 
   ```lm2
   os\sdl\GetGDKTaskQueue(input_outTaskQueue)
@@ -1972,8 +1972,8 @@
   Сохраним ответ `GetGDKTaskQueue` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\GetGDKTaskQueue(outTaskQueue)
+  matches :int 0
+  flag :native_bool os\sdl\GetGDKTaskQueue(outTaskQueue)
   if: flag
       matches += 1
   ```
@@ -1991,19 +1991,19 @@
 
   **Реализация C:** [SDL_video_unsupported.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-75)
 
-  Источник: [SDL_system.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:8286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8286) · [SDL_system.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-815) · [Адаптер LMX: os.lm2:8286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8286)
+  Источник: [SDL_system.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7961) · [SDL_system.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-815) · [Адаптер LMX: os.lm2:7961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_872e7e2f3583dcaf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetGDKTaskQueue](https://wiki.libsdl.org/SDL3/SDL_GetGDKTaskQueue) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8321)
+- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
 
   Получите текущие сведения об источнике питания.
 
   **Результат:** текущее состояние батареи или `SDL_POWERSTATE_ERROR` в случае неисправности; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L8321):**
+  **Форма вызова [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996):**
 
   ```lm2
   os\sdl\GetPowerInfo(input_seconds input_percent)
@@ -2028,19 +2028,19 @@
 
   **Реализация C:** [SDL_power.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fpower%2FSDL_power.c&lang=ru#line-84)
 
-  Источник: [SDL_power.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:8310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8310) · [SDL_power.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:8310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8310)
+  Источник: [SDL_power.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:7985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7985) · [SDL_power.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_power.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:7985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4664260aa60f8771).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetPowerInfo) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7926)
+- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
 
   Получите версию кода библиотеки SDL, связанной с вашей программой.
 
   **Результат:** произвольная string, однозначно определяющая точную версию используемой библиотеки SDL.
 
-  **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7926):**
+  **Форма вызова [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601):**
 
   ```lm2
   os\sdl\GetRevision()
@@ -2069,19 +2069,19 @@
 
   **Реализация C:** [SDL.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-755)
 
-  Источник: [SDL.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-754) · [SDL_version.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=ru#line-162) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888)
+  Источник: [SDL.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-754) · [SDL_version.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=ru#line-162) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f6a0b123543054c1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetRevision](https://wiki.libsdl.org/SDL3/SDL_GetRevision) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L8162)
+- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
 
   Сообщите о согласовании, которое необходимо этой системе для распределений SIMD.
 
   **Результат:** alignment в byte, необходимое для доступных, известных инструкций SIMD.
 
-  **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L8162):**
+  **Форма вызова [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837):**
 
   ```lm2
   os\sdl\GetSIMDAlignment()
@@ -2104,19 +2104,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1268)
 
-  Источник: [SDL_cpuinfo.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-323) · [Адаптер LMX: os.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8155) · [SDL_cpuinfo.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-345) · [Адаптер LMX: os.lm2:8155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8155)
+  Источник: [SDL_cpuinfo.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-323) · [Адаптер LMX: os.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7830) · [SDL_cpuinfo.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-345) · [Адаптер LMX: os.lm2:7830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_748e7ae9415dcbdb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSIMDAlignment](https://wiki.libsdl.org/SDL3/SDL_GetSIMDAlignment) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7958)
+- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
 
   Сообщите размер страницы memory.
 
   **Результат:** размер одной страницы memory в byte или 0, если SDL не может определить эту информацию.
 
-  **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7958):**
+  **Форма вызова [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633):**
 
   ```lm2
   os\sdl\GetSystemPageSize()
@@ -2137,19 +2137,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1212)
 
-  Источник: [SDL_cpuinfo.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-347) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929) · [SDL_cpuinfo.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-366) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL_cpuinfo.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-347) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604) · [SDL_cpuinfo.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-366) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da41d10165d3f622).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSystemPageSize](https://wiki.libsdl.org/SDL3/SDL_GetSystemPageSize) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7965)
+- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
 
   Получите сумму RAM, настроенную в системе.
 
   **Результат:** Объём RAM, установленной в системе, в MiB.
 
-  **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7965):**
+  **Форма вызова [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640):**
 
   ```lm2
   os\sdl\GetSystemRAM()
@@ -2166,19 +2166,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1127)
 
-  Источник: [SDL_cpuinfo.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929) · [SDL_cpuinfo.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-321) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL_cpuinfo.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604) · [SDL_cpuinfo.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-321) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_622efd5d67b10966).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSystemRAM](https://wiki.libsdl.org/SDL3/SDL_GetSystemRAM) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7972)
+- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
 
   Получите версию SDL, связанную с вашей программой.
 
   **Результат:** версия связанной библиотеки.
 
-  **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7972):**
+  **Форма вызова [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647):**
 
   ```lm2
   os\sdl\GetVersion()
@@ -2203,19 +2203,19 @@
 
   **Реализация C:** [SDL.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-749)
 
-  Источник: [SDL.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-748) · [SDL_version.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=ru#line-142) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-748) · [SDL_version.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_version.h&lang=ru#line-142) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a394e04aaf5c17f8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetVersion](https://wiki.libsdl.org/SDL3/SDL_GetVersion) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7989)
+- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
 
   Определите, поддерживает ли CPU функции ARM SIMD (ARMv6).
 
   **Результат:** true, если CPU имеет функции ARM SIMD , или false, если нет.
 
-  **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7989):**
+  **Форма вызова [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664):**
 
   ```lm2
   os\sdl\HasARMSIMD()
@@ -2238,19 +2238,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1105)
 
-  Источник: [SDL_cpuinfo.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-254) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8288bd332e40020).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasARMSIMD](https://wiki.libsdl.org/SDL3/SDL_HasARMSIMD) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7996)
+- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
   Определите, имеет ли CPU функции AVX.
 
   **Результат:** true, если CPU имеет функции AVX, или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7996):**
+  **Форма вызова [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671):**
 
   ```lm2
   os\sdl\HasAVX()
@@ -2272,19 +2272,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1090)
 
-  Источник: [SDL_cpuinfo.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-206) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-220) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-206) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-220) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ce97b6961d18ee4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasAVX](https://wiki.libsdl.org/SDL3/SDL_HasAVX) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L8003)
+- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
   Определите, имеет ли CPU функции AVX2.
 
   **Результат:** true, если CPU имеет функции AVX2, или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L8003):**
+  **Форма вызова [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678):**
 
   ```lm2
   os\sdl\HasAVX2()
@@ -2306,19 +2306,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1095)
 
-  Источник: [SDL_cpuinfo.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-222) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-222) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4cd3c9c99491684).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasAVX2](https://wiki.libsdl.org/SDL3/SDL_HasAVX2) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L8010)
+- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
 
   Определите, имеет ли CPU функции AVX-512F (foundation).
 
   **Результат:** true, если CPU имеет функции AVX-512F , или false, если нет.
 
-  **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L8010):**
+  **Форма вызова [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685):**
 
   ```lm2
   os\sdl\HasAVX512F()
@@ -2340,19 +2340,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1100)
 
-  Источник: [SDL_cpuinfo.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-252) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-252) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f31c629140eaff62).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasAVX512F](https://wiki.libsdl.org/SDL3/SDL_HasAVX512F) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L8017)
+- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
 
   Определите, поддерживает ли CPU функции AltiVec.
 
   **Результат:** true, если CPU имеет функции AltiVec, или false, если нет.
 
-  **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L8017):**
+  **Форма вызова [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692):**
 
   ```lm2
   os\sdl\HasAltiVec()
@@ -2371,19 +2371,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1055)
 
-  Источник: [SDL_cpuinfo.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-101) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-89) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-101) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_06308db5aacdc075).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasAltiVec](https://wiki.libsdl.org/SDL3/SDL_HasAltiVec) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L8024)
+- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
 
   Определите, имеет ли CPU функции LASX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LASX , или false, если нет.
 
-  **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L8024):**
+  **Форма вызова [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699):**
 
   ```lm2
   os\sdl\HasLASX()
@@ -2402,19 +2402,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1120)
 
-  Источник: [SDL_cpuinfo.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-298) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-298) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81b9c5c9f3911665).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasLASX](https://wiki.libsdl.org/SDL3/SDL_HasLASX) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L8031)
+- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
 
   Определите, имеет ли CPU функции LSX (LOONGARCH SIMD) .
 
   **Результат:** true, если CPU имеет функции LOONGARCH LSX , или false, если нет.
 
-  **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L8031):**
+  **Форма вызова [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706):**
 
   ```lm2
   os\sdl\HasLSX()
@@ -2433,19 +2433,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1115)
 
-  Источник: [SDL_cpuinfo.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-284) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-296) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-284) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-296) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2f52d67ce6ce55f2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasLSX](https://wiki.libsdl.org/SDL3/SDL_HasLSX) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L8038)
+- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
 
   Определите, имеет ли CPU функции MMX.
 
   **Результат:** true, если CPU имеет функции MMX, или false, если нет.
 
-  **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L8038):**
+  **Форма вызова [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713):**
 
   ```lm2
   os\sdl\HasMMX()
@@ -2464,19 +2464,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1060)
 
-  Источник: [SDL_cpuinfo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-103) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-103) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-114) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af61232b51f75aec).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasMMX](https://wiki.libsdl.org/SDL3/SDL_HasMMX) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L8045)
+- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
 
   Определите, имеет ли CPU функции NEON (ARM SIMD) .
 
   **Результат:** true, если CPU имеет функции ARM NEON , или false, если нет.
 
-  **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L8045):**
+  **Форма вызова [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720):**
 
   ```lm2
   os\sdl\HasNEON()
@@ -2495,19 +2495,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1110)
 
-  Источник: [SDL_cpuinfo.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-282) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-282) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7a434ef3ee9b3a7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasNEON](https://wiki.libsdl.org/SDL3/SDL_HasNEON) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L8052)
+- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
 
   Определите, имеет ли CPU функции SSE.
 
   **Результат:** true, если CPU имеет функции SSE, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L8052):**
+  **Форма вызова [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727):**
 
   ```lm2
   os\sdl\HasSSE()
@@ -2531,19 +2531,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1065)
 
-  Источник: [SDL_cpuinfo.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-132) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_849460993c8712d6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasSSE](https://wiki.libsdl.org/SDL3/SDL_HasSSE) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L8059)
+- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
 
   Определите, имеет ли CPU функции SSE2.
 
   **Результат:** true, если CPU имеет функции SSE2, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L8059):**
+  **Форма вызова [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734):**
 
   ```lm2
   os\sdl\HasSSE2()
@@ -2567,19 +2567,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1070)
 
-  Источник: [SDL_cpuinfo.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-134) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-150) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-134) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-150) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8dd9654c9a5ba5c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasSSE2](https://wiki.libsdl.org/SDL3/SDL_HasSSE2) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L8066)
+- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
 
   Определите, имеет ли CPU функции SSE3.
 
   **Результат:** true, если CPU имеет функции SSE3, или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L8066):**
+  **Форма вызова [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741):**
 
   ```lm2
   os\sdl\HasSSE3()
@@ -2603,19 +2603,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1075)
 
-  Источник: [SDL_cpuinfo.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-168) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-168) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e210b56211613350).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasSSE3](https://wiki.libsdl.org/SDL3/SDL_HasSSE3) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L8073)
+- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
 
   Определите, имеет ли CPU функции SSE4.1 .
 
   **Результат:** true, если CPU имеет функции SSE4.1 , или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L8073):**
+  **Форма вызова [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748):**
 
   ```lm2
   os\sdl\HasSSE41()
@@ -2639,19 +2639,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1080)
 
-  Источник: [SDL_cpuinfo.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-170) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b36cb2a1ebb24604).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasSSE41](https://wiki.libsdl.org/SDL3/SDL_HasSSE41) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L8080)
+- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
 
   Определите, имеет ли CPU функции SSE4.2 .
 
   **Результат:** true, если CPU имеет функции SSE4.2 , или false, если нет.
 
-  **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L8080):**
+  **Форма вызова [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755):**
 
   ```lm2
   os\sdl\HasSSE42()
@@ -2675,19 +2675,19 @@
 
   **Реализация C:** [SDL_cpuinfo.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1085)
 
-  Источник: [SDL_cpuinfo.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_cpuinfo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-204) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_cpuinfo.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_cpuinfo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-204) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b1c9112d034f75dc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasSSE42](https://wiki.libsdl.org/SDL3/SDL_HasSSE42) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7575)
+- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
 
   Запрашивайте разрешения во время выполнения асинхронно.
 
   **Результат:** true, если запрос был отправлен, false, если при отправке произошла ошибка. Результат запроса сообщается только через callback, а не через return value.
 
-  **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7575):**
+  **Форма вызова [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250):**
 
   ```lm2
   os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
@@ -2715,17 +2715,17 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-141) · [SDL_android.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3203)
 
-  Источник: [SDL_system.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-537) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563) · [SDL_system.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-571) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
+  Источник: [SDL_system.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-537) · [Адаптер LMX: os.lm2:7238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7238) · [SDL_system.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-571) · [Адаптер LMX: os.lm2:7238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e1f257b8e07dad10).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RequestAndroidPermission](https://wiki.libsdl.org/SDL3/SDL_RequestAndroidPermission) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8236)
+- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
 
   Запустите поведение кнопки «Назад» в системе Android.
 
-  **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L8236):**
+  **Форма вызова [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911):**
 
   ```lm2
   os\sdl\SendAndroidBackButton()
@@ -2742,19 +2742,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-100) · [SDL_android.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2913)
 
-  Источник: [SDL_system.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-413) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-420) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-413) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-420) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3cf603e2f92d3ea1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SendAndroidBackButton](https://wiki.libsdl.org/SDL3/SDL_SendAndroidBackButton) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7529)
+- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
 
   Отправьте пользовательскую команду в SDLActivity.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7529):**
+  **Форма вызова [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204):**
 
   ```lm2
   os\sdl\SendAndroidMessage(input_command input_param)
@@ -2775,19 +2775,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-149) · [SDL_android.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2684)
 
-  Источник: [SDL_android.c:2681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2681) · [SDL_system.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-601) · [Адаптер LMX: os.lm2:7520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7520)
+  Источник: [SDL_android.c:2681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2681) · [SDL_system.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-601) · [Адаптер LMX: os.lm2:7195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_415bdc74e890f9a8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SendAndroidMessage](https://wiki.libsdl.org/SDL3/SDL_SendAndroidMessage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7641)
+- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
 
   Показывает всплывающее уведомление Android.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7641):**
+  **Форма вызова [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316):**
 
   ```lm2
   os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
@@ -2814,211 +2814,211 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-156) · [SDL_android.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3104)
 
-  Источник: [SDL_system.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-573) · [Адаптер LMX: os.lm2:7629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7629) · [SDL_system.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-599) · [Адаптер LMX: os.lm2:7629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7629)
+  Источник: [SDL_system.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-573) · [Адаптер LMX: os.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7304) · [SDL_system.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-599) · [Адаптер LMX: os.lm2:7304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7fa76b7e944582bf).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ShowAndroidToast](https://wiki.libsdl.org/SDL3/SDL_ShowAndroidToast) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2981)
+- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
 
-  **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2981):**
+  **Форма вызова [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686):**
 
   ```lm2
   os\gb\platform_destroy(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9805) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10624) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9805) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10624) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2509) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2509) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0d4a2f4786c8cdf0).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2509 (gb: gb_platform_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2509) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2509 (gb: gb_platform_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2509) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2986)
+- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
 
-  **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2986):**
+  **Форма вызова [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691):**
 
   ```lm2
   os\gb\platform_display(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9782) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10605) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9782) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10605) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2508) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2508) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5adbdc155d45539d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2508 (gb: gb_platform_display)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2508) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2508 (gb: gb_platform_display)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2508) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2787)
+- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
 
   Ручка UTF-8
 
-  **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2787):**
+  **Форма вызова [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492):**
 
   ```lm2
   os\gb\platform_get_clipboard_text(input_p input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10015) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10665) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
+  **Реализация в заголовке — варианты исходников:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10015) · [Адаптер LMX: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10665) · [Адаптер LMX: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484)
 
-  Источник: [gb.h:10014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10014) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779) · [gb.h:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2515) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
+  Источник: [gb.h:10014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10014) · [Адаптер LMX: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484) · [gb.h:2515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2515) · [Адаптер LMX: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0dcd4905f95fa95e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2515 (gb: gb_platform_get_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2515) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2515 (gb: gb_platform_get_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2515) · [Адаптер LMX: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2484)
 
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2973)
+- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
 
-  **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2973):**
+  **Форма вызова [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678):**
 
   ```lm2
   os\gb\platform_has_clipboard_text(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9962) · [Адаптер LMX: os.lm2:2968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2968) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10656) · [Адаптер LMX: os.lm2:2968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2968)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9962) · [Адаптер LMX: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10656) · [Адаптер LMX: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673)
 
-  Источник: [gb.h:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2513) · [Адаптер LMX: os.lm2:2968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2968)
+  Источник: [gb.h:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2513) · [Адаптер LMX: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ecee9bcf31fe155c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2513 (gb: gb_platform_has_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2513) · [Адаптер LMX: os.lm2:2968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2968)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2513 (gb: gb_platform_has_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2513) · [Адаптер LMX: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2673)
 
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2991)
+- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
 
-  **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2991):**
+  **Форма вызова [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696):**
 
   ```lm2
   os\gb\platform_hide_window(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9936) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10702) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9936) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10702) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2522) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2522) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_05c319c8dcc5b1b0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2522 (gb: gb_platform_hide_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2522) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2522 (gb: gb_platform_hide_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2522) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2774)
+- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
 
   OpenGL-рендеринг
 
-  **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2774):**
+  **Форма вызова [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479):**
 
   ```lm2
   os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9547) · [Адаптер LMX: os.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2755) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10283) · [Адаптер LMX: os.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2755)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9547) · [Адаптер LMX: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10283) · [Адаптер LMX: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460)
 
-  Источник: [gb.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2505) · [Адаптер LMX: os.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2755) · [gb.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2506) · [Адаптер LMX: os.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2755)
+  Источник: [gb.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2505) · [Адаптер LMX: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460) · [gb.h:2506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2506) · [Адаптер LMX: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e1e5e145624e3aff).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2506 (gb: gb_platform_init_with_opengl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2506) · [Адаптер LMX: os.lm2:2755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2755)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2506 (gb: gb_platform_init_with_opengl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2506) · [Адаптер LMX: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2460)
 
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2750)
+- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
 
   Программный рендеринг
 
-  **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2750):**
+  **Форма вызова [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455):**
 
   ```lm2
   os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9538) · [Адаптер LMX: os.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2737) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10278) · [Адаптер LMX: os.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2737)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9538) · [Адаптер LMX: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10278) · [Адаптер LMX: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442)
 
-  Источник: [gb.h:10277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10277) · [Адаптер LMX: os.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2737) · [gb.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2504) · [Адаптер LMX: os.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2737)
+  Источник: [gb.h:10277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10277) · [Адаптер LMX: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442) · [gb.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2504) · [Адаптер LMX: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_299576d7081d5a85).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2504 (gb: gb_platform_init_with_software)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2504) · [Адаптер LMX: os.lm2:2737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2737)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2504 (gb: gb_platform_init_with_software)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2504) · [Адаптер LMX: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2442)
 
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2996)
+- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
 
-  **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2996):**
+  **Форма вызова [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701):**
 
   ```lm2
   os\gb\platform_make_opengl_context_current(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9925) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10694) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9925) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10694) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2520) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2520) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3b97dd718d6d266b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2520 (gb: gb_platform_make_opengl_context_current)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2520) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2520 (gb: gb_platform_make_opengl_context_current)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2520) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2732)
+- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
 
   Ручка UTF-8
 
-  **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2732):**
+  **Форма вызова [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437):**
 
   ```lm2
   os\gb\platform_set_clipboard_text(input_p input_str)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9985) · [Адаптер LMX: os.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2725) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10661) · [Адаптер LMX: os.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2725)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9985) · [Адаптер LMX: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10661) · [Адаптер LMX: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430)
 
-  Источник: [gb.h:9984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9984) · [Адаптер LMX: os.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2725) · [gb.h:2514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2514) · [Адаптер LMX: os.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2725)
+  Источник: [gb.h:9984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9984) · [Адаптер LMX: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430) · [gb.h:2514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2514) · [Адаптер LMX: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7b3588b522889912).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2514 (gb: gb_platform_set_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2514) · [Адаптер LMX: os.lm2:2725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2725)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2514 (gb: gb_platform_set_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2514) · [Адаптер LMX: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2430)
 
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2820)
+- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
 
-  **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2820):**
+  **Форма вызова [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525):**
 
   ```lm2
   os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9833) · [Адаптер LMX: os.lm2:2811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2811) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10652) · [Адаптер LMX: os.lm2:2811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2811)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9833) · [Адаптер LMX: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10652) · [Адаптер LMX: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516)
 
-  Источник: [gb.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2512) · [Адаптер LMX: os.lm2:2811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2811)
+  Источник: [gb.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2512) · [Адаптер LMX: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_833929bf47192154).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2512 (gb: gb_platform_set_controller_vibration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2512) · [Адаптер LMX: os.lm2:2811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2811)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2512 (gb: gb_platform_set_controller_vibration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2512) · [Адаптер LMX: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2516)
 
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2799)
+- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
 
-  **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2799):**
+  **Форма вызова [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504):**
 
   ```lm2
   os\gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9820) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10644) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9820) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10644) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
-  Источник: [gb.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2511) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  Источник: [gb.h:2511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2511) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_13336cf50bb88b40).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2511 (gb: gb_platform_set_mouse_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2511) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2511 (gb: gb_platform_set_mouse_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2511) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2806)
+- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
 
-  **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2806):**
+  **Форма вызова [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511):**
 
   ```lm2
   os\gb\platform_set_window_position(input_p input_x input_y)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9846) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10670) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9846) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10670) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
-  Источник: [gb.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2516) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  Источник: [gb.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2516) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_007076a433fbd023).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2516 (gb: gb_platform_set_window_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2516) · [Адаптер LMX: os.lm2:2792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2792)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2516 (gb: gb_platform_set_window_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2516) · [Адаптер LMX: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2497)
 
 - [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
@@ -3032,85 +3032,85 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2517 (gb: gb_platform_set_window_title)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2517) · [Описание LMX: bundles_extra_gb.lmx:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=ru#line-562)
 
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2720)
+- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
 
-  **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2720):**
+  **Форма вызова [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425):**
 
   ```lm2
   os\gb\platform_show_cursor(input_p input_show)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9815) · [Адаптер LMX: os.lm2:2714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2714) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10636) · [Адаптер LMX: os.lm2:2714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2714)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9815) · [Адаптер LMX: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10636) · [Адаптер LMX: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419)
 
-  Источник: [gb.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2510) · [Адаптер LMX: os.lm2:2714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2714)
+  Источник: [gb.h:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2510) · [Адаптер LMX: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b67185914bb0e4df).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2510 (gb: gb_platform_show_cursor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2510) · [Адаптер LMX: os.lm2:2714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2714)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2510 (gb: gb_platform_show_cursor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2510) · [Адаптер LMX: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2419)
 
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L3001)
+- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
 
-  **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L3001):**
+  **Форма вызова [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706):**
 
   ```lm2
   os\gb\platform_show_window(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9931) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10698) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9931) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10698) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2521) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2521) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fc741f192c32e0be).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2521 (gb: gb_platform_show_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2521) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2521 (gb: gb_platform_show_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2521) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L3006)
+- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
 
-  **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L3006):**
+  **Форма вызова [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711):**
 
   ```lm2
   os\gb\platform_toggle_borderless(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9910) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10690) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9910) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10690) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2519) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2519) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_bfb2f70c631f4e8f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2519 (gb: gb_platform_toggle_borderless)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2519) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2519 (gb: gb_platform_toggle_borderless)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2519) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2710)
+- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
-  **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2710):**
+  **Форма вызова [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415):**
 
   ```lm2
   os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9869) · [Адаптер LMX: os.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2704) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10686) · [Адаптер LMX: os.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2704)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9869) · [Адаптер LMX: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10686) · [Адаптер LMX: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409)
 
-  Источник: [gb.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2518) · [Адаптер LMX: os.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2704)
+  Источник: [gb.h:2518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2518) · [Адаптер LMX: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_de498578b9c924c3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2518 (gb: gb_platform_toggle_fullscreen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2518) · [Адаптер LMX: os.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2704)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2518 (gb: gb_platform_toggle_fullscreen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2518) · [Адаптер LMX: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2409)
 
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L3011)
+- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
 
-  **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L3011):**
+  **Форма вызова [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716):**
 
   ```lm2
   os\gb\platform_update(input_p)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9604) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10488) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9604) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10488) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
-  Источник: [gb.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2507) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  Источник: [gb.h:2507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2507) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9c77a3832a86e40d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2507 (gb: gb_platform_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2507) · [Адаптер LMX: os.lm2:2977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2977)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2507 (gb: gb_platform_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2507) · [Адаптер LMX: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2682)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -3122,13 +3122,13 @@
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Платформенные hooks получают `callback` и пользовательскими данными; iOS animation `callback` связан с `window` и интервалом кадров. `enabled` управляет iOS event pump. |
 | `pvsn`, `x` | APR version записывает версию в `pvsn`; `gb_is_power_of_two` проверяет целое `x`. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7875)
+- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
 
   Получите изолированную среду приложения, если таковая имеется.
 
   **Результат:** изолированная среда приложения или SDL_SANDBOX_NONE, если приложение не работает в изолированной среде.
 
-  **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7875):**
+  **Форма вызова [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550):**
 
   ```lm2
   os\sdl\GetSandbox()
@@ -3143,19 +3143,19 @@
 
   **Реализация C:** [SDL.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-884)
 
-  Источник: [SDL_system.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-659) · [Адаптер LMX: os.lm2:7867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7867) · [SDL_system.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-667) · [Адаптер LMX: os.lm2:7867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7867)
+  Источник: [SDL_system.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-659) · [Адаптер LMX: os.lm2:7542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7542) · [SDL_system.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-667) · [Адаптер LMX: os.lm2:7542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9bbc068ab7ab25c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetSandbox](https://wiki.libsdl.org/SDL3/SDL_GetSandbox) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L8087)
+- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
 
   Запросите, работает ли приложение на Chromebook.
 
   **Результат:** true, если это Chromebook, и false в противном случае.
 
-  **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L8087):**
+  **Форма вызова [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762):**
 
   ```lm2
   os\sdl\IsChromebook()
@@ -3172,19 +3172,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-171) · [SDL_android.c:2901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2901)
 
-  Источник: [SDL_system.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-391) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_system.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-400) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_system.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-391) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_system.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-400) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1f058ab29f4766e2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsChromebook](https://wiki.libsdl.org/SDL3/SDL_IsChromebook) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L8094)
+- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
 
   Запросите, работает ли приложение на док-станции Samsung DeX.
 
   **Результат:** true, если это док-станция DeX, в противном случае — false.
 
-  **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L8094):**
+  **Форма вызова [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769):**
 
   ```lm2
   os\sdl\IsDeXMode()
@@ -3201,19 +3201,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-177) · [SDL_android.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2907)
 
-  Источник: [SDL_system.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-402) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_system.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-411) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_system.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-402) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_system.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-411) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76784b9def00f934).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsDeXMode](https://wiki.libsdl.org/SDL3/SDL_IsDeXMode) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L8108)
+- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
 
   Запросите, является ли текущее устройство TV.
 
   **Результат:** true, если устройство является TV, в противном случае — false.
 
-  **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L8108):**
+  **Форма вызова [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783):**
 
   ```lm2
   os\sdl\IsTV()
@@ -3225,8 +3225,8 @@
   Сохраним ответ `IsTV` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\IsTV()
+  matches :int 0
+  flag :native_bool os\sdl\IsTV()
   if: flag
       matches += 1
   ```
@@ -3246,19 +3246,19 @@
 
   **Реализация C:** [SDL.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-846)
 
-  Источник: [SDL_system.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-632) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_system.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_system.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-632) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_system.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-643) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68521cf3f51f5a1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsTV](https://wiki.libsdl.org/SDL3/SDL_IsTV) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L8115)
+- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
 
   Запросить, является ли текущее устройство планшетом.
 
   **Результат:** true, если устройство является планшетом, в противном случае — false.
 
-  **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L8115):**
+  **Форма вызова [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790):**
 
   ```lm2
   os\sdl\IsTablet()
@@ -3277,19 +3277,19 @@
 
   **Реализация C:** [SDL.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-834)
 
-  Источник: [SDL_system.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-619) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_system.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-630) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_system.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-619) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_system.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-630) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcee8ef3fee32b93).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_IsTablet](https://wiki.libsdl.org/SDL3/SDL_IsTablet) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7500)
+- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
 
   Устанавливает красивое значение UNIX для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7500):**
+  **Форма вызова [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
@@ -3308,19 +3308,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-35) · [SDL_threadprio.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-252)
 
-  Источник: [SDL_system.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-183) · [Адаптер LMX: os.lm2:7491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7491) · [SDL_system.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:7491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7491)
+  Источник: [SDL_system.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-183) · [Адаптер LMX: os.lm2:7166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7166) · [SDL_system.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:7166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9938693bf1dfef49).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetLinuxThreadPriority](https://wiki.libsdl.org/SDL3/SDL_SetLinuxThreadPriority) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7515)
+- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
 
   Устанавливает приоритет (не хороший уровень) и политику планирования для thread.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7515):**
+  **Форма вызова [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190):**
 
   ```lm2
   os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
@@ -3341,17 +3341,17 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-42) · [SDL_threadprio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-284)
 
-  Источник: [SDL_threadprio.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-283) · [SDL_system.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:7505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7505)
+  Источник: [SDL_threadprio.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-283) · [SDL_system.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-199) · [Адаптер LMX: os.lm2:7180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1cbfd36e1d121c19).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Параллельные вычисления](https://ru.wikipedia.org/wiki/%D0%9F%D0%B0%D1%80%D0%B0%D0%BB%D0%BB%D0%B5%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D0%B2%D1%8B%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetLinuxThreadPriorityAndPolicy](https://wiki.libsdl.org/SDL3/SDL_SetLinuxThreadPriorityAndPolicy) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7474)
+- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
 
   Установите callback для каждого сообщения Windows, запускайте его перед TranslateMessage().
 
-  **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7474):**
+  **Форма вызова [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149):**
 
   ```lm2
   os\sdl\SetWindowsMessageHook(input_callback input_userdata)
@@ -3373,17 +3373,17 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-84) · [SDL_video_unsupported.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-41) · [SDL_windowsevents.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-193)
 
-  Источник: [SDL_system.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:7467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7467) · [SDL_system.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:7467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7467)
+  Источник: [SDL_system.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:7142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7142) · [SDL_system.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-96) · [Адаптер LMX: os.lm2:7142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83f66e1603a9542d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Окно (интерфейс пользователя)](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D0%BD%D0%BE_%28%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%84%D0%B5%D0%B9%D1%81_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D1%8F%29) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetWindowsMessageHook](https://wiki.libsdl.org/SDL3/SDL_SetWindowsMessageHook) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7486)
+- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
 
   Установите callback для каждого события X11.
 
-  **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7486):**
+  **Форма вызова [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161):**
 
   ```lm2
   os\sdl\SetX11EventHook(input_callback input_userdata)
@@ -3402,19 +3402,19 @@
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-27) · [SDL_x11events.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fx11%2FSDL_x11events.c&lang=ru#line-236)
 
-  Источник: [SDL_system.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7479) · [SDL_system.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-178) · [Адаптер LMX: os.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7479)
+  Источник: [SDL_system.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-165) · [Адаптер LMX: os.lm2:7154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7154) · [SDL_system.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-178) · [Адаптер LMX: os.lm2:7154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65fc7bb5ef3d0535).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetX11EventHook](https://wiki.libsdl.org/SDL3/SDL_SetX11EventHook) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7832)
+- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
 
   Используйте эту function, чтобы установить callback анимации на Apple iOS.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7832):**
+  **Форма вызова [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507):**
 
   ```lm2
   os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
@@ -3453,17 +3453,17 @@
 
   **Реализация C:** [SDL_video_unsupported.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-94)
 
-  Источник: [SDL_system.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7819) · [SDL_system.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:7819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7819)
+  Источник: [SDL_system.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7494) · [SDL_system.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-281) · [Адаптер LMX: os.lm2:7494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a1cc519a8f1a1150).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetiOSAnimationCallback](https://wiki.libsdl.org/SDL3/SDL_SetiOSAnimationCallback) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7842)
+- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
 
   Используйте эту function, чтобы включить или отключить насос событий SDL на Apple iOS.
 
-  **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7842):**
+  **Форма вызова [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517):**
 
   ```lm2
   os\sdl\SetiOSEventPump(input_enabled)
@@ -3484,17 +3484,17 @@
 
   **Реализация C:** [SDL_video_unsupported.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-103)
 
-  Источник: [SDL_system.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:7837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7837) · [SDL_system.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-296) · [Адаптер LMX: os.lm2:7837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7837)
+  Источник: [SDL_system.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-283) · [Адаптер LMX: os.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7512) · [SDL_system.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-296) · [Адаптер LMX: os.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3fc968127ce5882a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetiOSEventPump](https://wiki.libsdl.org/SDL3/SDL_SetiOSEventPump) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1593)
+- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1522)
 
   Возвращает информацию о версии APR в числовой форме.
 
-  **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1593):**
+  **Форма вызова [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1522):**
 
   ```lm2
   os\apr\version(input_pvsn)
@@ -3502,17 +3502,17 @@
 
   **Реализация C:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=ru#line-20)
 
-  Источник: [apr_version.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-146) · [Адаптер LMX: os.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1588) · [apr_version.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1588)
+  Источник: [apr_version.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-146) · [Адаптер LMX: os.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1517) · [apr_version.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-152) · [Адаптер LMX: os.lm2:1517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bfc5ebc665dab20).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L2054)
+- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
 
   Возвращает информацию о версии APR-util в числовой форме.
 
-  **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L2054):**
+  **Форма вызова [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967):**
 
   ```lm2
   os\apr_util\apu_version(input_pvsn)
@@ -3520,17 +3520,17 @@
 
   **Реализация C:** [apu_version.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-22)
 
-  Источник: [apu_version.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:2049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2049) · [apu_version.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:2049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2049)
+  Источник: [apu_version.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:1962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1962) · [apu_version.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-127) · [Адаптер LMX: os.lm2:1962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_e32c57226c3109ba).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2464)
+- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2464):**
+  **Форма вызова [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169):**
 
   ```lm2
   os\gb\is_power_of_two(input_x)
@@ -3543,13 +3543,13 @@
 
   </details>
 
-  **Реализация в заголовке:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3632) · [Адаптер LMX: os.lm2:2458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2458)
+  **Реализация в заголовке:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3632) · [Адаптер LMX: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2163)
 
-  Источник: [gb.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-792) · [Адаптер LMX: os.lm2:2458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2458) · [gb.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-799) · [Адаптер LMX: os.lm2:2458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2458)
+  Источник: [gb.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-792) · [Адаптер LMX: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2163) · [gb.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-799) · [Адаптер LMX: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9969bf89bc7a0aef).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:799 (gb: gb_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-799) · [Адаптер LMX: os.lm2:2458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2458)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:799 (gb: gb_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-799) · [Адаптер LMX: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2163)
 
 ### Подготовка и сброс состояния
 
@@ -3557,13 +3557,13 @@
 
 `flags` — битовая маска SDL_INIT_*; выбранные подсистемы инициализируются или завершаются.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L7070)
+- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
 
   function совместимости для инициализации библиотеки SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L7070):**
+  **Форма вызова [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949):**
 
   ```lm2
   os\sdl\InitSubSystem(input_flags)
@@ -3575,8 +3575,8 @@
   Сохраним ответ `InitSubSystem` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\InitSubSystem(flags)
+  matches :int 0
+  flag :native_bool os\sdl\InitSubSystem(flags)
   if: flag
       matches += 1
   ```
@@ -3600,17 +3600,17 @@
 
   **Реализация C:** [SDL.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-329)
 
-  Источник: [SDL_init.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-240) · [Адаптер LMX: os.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7056) · [SDL_init.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-257) · [Адаптер LMX: os.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7056)
+  Источник: [SDL_init.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-240) · [Адаптер LMX: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6935) · [SDL_init.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-257) · [Адаптер LMX: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_409294002a7c55de).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_InitSubSystem](https://wiki.libsdl.org/SDL3/SDL_InitSubSystem) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L7079)
+- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
 
   Завершите работу определенных подсистем SDL.
 
-  **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L7079):**
+  **Форма вызова [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958):**
 
   ```lm2
   os\sdl\QuitSubSystem(input_flags)
@@ -3632,7 +3632,7 @@
 
   **Реализация C:** [SDL.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-589)
 
-  Источник: [SDL_init.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-259) · [Адаптер LMX: os.lm2:7074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7074) · [SDL_init.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-274) · [Адаптер LMX: os.lm2:7074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7074)
+  Источник: [SDL_init.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-259) · [Адаптер LMX: os.lm2:6953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6953) · [SDL_init.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-274) · [Адаптер LMX: os.lm2:6953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6953)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6031578eaa41546).
 
@@ -3644,11 +3644,11 @@
 
 Аргументов нет: каждая функция сообщает SDL о названном в её имени событии жизненного цикла приложения.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L8176)
+- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidChangeStatusBarOrientation.
 
-  **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L8176):**
+  **Форма вызова [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851):**
 
   ```lm2
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
@@ -3667,17 +3667,17 @@
 
   **Реализация C:** [SDL_video_unsupported.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-85)
 
-  Источник: [SDL_system.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-776) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-791) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-776) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-791) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_487aa4fa878cacea).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationDidChangeStatusBarOrientation](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidChangeStatusBarOrientation) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8182)
+- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidEnterBackground.
 
-  **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8182):**
+  **Форма вызова [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
@@ -3696,17 +3696,17 @@
 
   **Реализация C:** [SDL_video.c:6241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6241)
 
-  Источник: [SDL_system.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-723) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-738) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-723) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-738) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b05faf77ff165a92).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationDidEnterBackground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidEnterBackground) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8188)
+- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidBecomeActive.
 
-  **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8188):**
+  **Форма вызова [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863):**
 
   ```lm2
   os\sdl\OnApplicationDidEnterForeground()
@@ -3725,17 +3725,17 @@
 
   **Реализация C:** [SDL_video.c:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6251)
 
-  Источник: [SDL_system.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-757) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-772) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-757) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-772) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_57ce2af1b08dd481).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationDidEnterForeground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidEnterForeground) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L8194)
+- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationDidReceiveMemoryWarning.
 
-  **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L8194):**
+  **Форма вызова [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869):**
 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
@@ -3754,17 +3754,17 @@
 
   **Реализация C:** [SDL_video.c:6218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6218)
 
-  Источник: [SDL_system.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-689) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-704) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-689) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-704) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7d4df74aee44a6ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationDidReceiveMemoryWarning](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidReceiveMemoryWarning) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8200)
+- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillResignActive.
 
-  **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L8200):**
+  **Форма вызова [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterBackground()
@@ -3783,17 +3783,17 @@
 
   **Реализация C:** [SDL_video.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6223)
 
-  Источник: [SDL_system.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-706) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-721) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-706) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-721) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff0e31513d1acad6).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationWillEnterBackground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationWillEnterBackground) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8206)
+- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillEnterForeground.
 
-  **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L8206):**
+  **Форма вызова [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881):**
 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
@@ -3812,17 +3812,17 @@
 
   **Реализация C:** [SDL_video.c:6246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6246)
 
-  Источник: [SDL_system.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-740) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_system.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-755) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_system.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-740) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_system.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-755) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c2415525a8f0f03).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OnApplicationWillEnterForeground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationWillEnterForeground) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L8212)
+- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
 
   Пусть приложения iOS с внешней обработкой событий сообщают onApplicationWillTerminate.
 
-  **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L8212):**
+  **Форма вызова [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887):**
 
   ```lm2
   os\sdl\OnApplicationWillTerminate()
@@ -3856,7 +3856,7 @@
 
   **Реализация C:** [SDL_video.c:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6213)
 
-  Источник: [SDL_video.c:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6210) · [SDL_system.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-672) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_video.c:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6210) · [SDL_system.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_system.h&lang=ru#line-672) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a167feae4a3dd4e2).
 
@@ -3868,11 +3868,11 @@
 
 Аргументов нет: результат — строка версии APR или APR-util.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1490)
+- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
 
   Верните информацию о версии APR в виде string.
 
-  **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1490):**
+  **Форма вызова [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1419):**
 
   ```lm2
   os\apr\version_string()
@@ -3884,25 +3884,25 @@
   Сохраним адрес, возвращённый `version_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: @char: address := os\apr\version_string()
-  int: hasAddress := address != 0
+  const: address :@char os\apr\version_string()
+  hasAddress :int (address != 0)
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
   **Реализация C:** [version.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=ru#line-32)
 
-  Источник: [apr_version.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1484) · [apr_version.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-155) · [Адаптер LMX: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1484)
+  Источник: [apr_version.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-154) · [Адаптер LMX: os.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1413) · [apr_version.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_version.h&lang=ru#line-155) · [Адаптер LMX: os.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1413)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_593dc0c95709b738).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L2030)
+- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
   Верните информацию о версии APU в виде string.
 
-  **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L2030):**
+  **Форма вызова [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943):**
 
   ```lm2
   os\apr_util\apu_version_string()
@@ -3910,7 +3910,7 @@
 
   **Реализация C:** [apu_version.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=ru#line-34)
 
-  Источник: [apu_version.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2024) · [apu_version.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:2024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2024)
+  Источник: [apu_version.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:1937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1937) · [apu_version.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapu_version.h&lang=ru#line-130) · [Адаптер LMX: os.lm2:1937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1937)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ba740464e3b6fd1d).
 
@@ -3927,13 +3927,13 @@
 | `ostime`, `aprtime`, `cont` | APR native-time get/put преобразует системное время и время APR; `cont` владеет созданным представлением. |
 | `ms` | `gb_sleep_ms` задаёт задержку в миллисекундах; yield и utc_time_now вызываются без аргументов. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7608)
+- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
 
   Установите подсказку с определенным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7608):**
+  **Форма вызова [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283):**
 
   ```lm2
   os\sdl\SetHintWithPriority(input_name input_value input_priority)
@@ -3945,8 +3945,8 @@
   Сохраним ответ `SetHintWithPriority` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\SetHintWithPriority(name givenValue priority)
+  matches :int 0
+  flag :native_bool os\sdl\SetHintWithPriority(name givenValue priority)
   if: flag
       matches += 1
   ```
@@ -3971,17 +3971,17 @@
 
   **Реализация C:** [SDL_hints.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-105)
 
-  Источник: [SDL_hints.h:4862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4862) · [Адаптер LMX: os.lm2:7598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7598) · [SDL_hints.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4883) · [Адаптер LMX: os.lm2:7598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7598)
+  Источник: [SDL_hints.h:4862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4862) · [Адаптер LMX: os.lm2:7273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7273) · [SDL_hints.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4883) · [Адаптер LMX: os.lm2:7273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c56436fd822f9f31).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetHintWithPriority](https://wiki.libsdl.org/SDL3/SDL_SetHintWithPriority) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1230)
+- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
 
   Получите развернутое время в собственном format платформы.
 
-  **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1230):**
+  **Форма вызова [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159):**
 
   ```lm2
   os\apr\os_exp_time_get(input_ostime input_aprtime)
@@ -3989,17 +3989,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-184) · [win32/time.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-274)
 
-  Источник: [apr_portable.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1222) · [apr_portable.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1222)
+  Источник: [apr_portable.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-271) · [Адаптер LMX: os.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1151) · [apr_portable.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:1151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2e1c40dc84105770).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1042)
+- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
 
   Поместите время в разобранном виде в format APR.
 
-  **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1042):**
+  **Форма вызова [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971):**
 
   ```lm2
   os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
@@ -4007,17 +4007,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-214) · [win32/time.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-298)
 
-  Источник: [apr_portable.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:1032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1032) · [apr_portable.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-475) · [Адаптер LMX: os.lm2:1032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1032)
+  Источник: [apr_portable.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-961) · [apr_portable.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-475) · [Адаптер LMX: os.lm2:961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2646947f72102820).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1243)
+- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
 
   Получите сжатое время в собственном format платформы.
 
-  **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1243):**
+  **Форма вызова [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172):**
 
   ```lm2
   os\apr\os_imp_time_get(input_ostime input_aprtime)
@@ -4025,17 +4025,17 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-176) · [win32/time.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-266)
 
-  Источник: [apr_portable.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:1235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1235) · [apr_portable.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-284) · [Адаптер LMX: os.lm2:1235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1235)
+  Источник: [apr_portable.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1164) · [apr_portable.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-284) · [Адаптер LMX: os.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a016da5902164ea8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1057)
+- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
   Поместите сжатое время в format APR.
 
-  **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L1057):**
+  **Форма вызова [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
 
   ```lm2
   os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
@@ -4043,77 +4043,77 @@
 
   **Реализация C — варианты исходников:** [unix/time.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-206) · [win32/time.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-288)
 
-  Источник: [apr_portable.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-459) · [Адаптер LMX: os.lm2:1047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1047) · [apr_portable.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-465) · [Адаптер LMX: os.lm2:1047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1047)
+  Источник: [apr_portable.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-459) · [Адаптер LMX: os.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-976) · [apr_portable.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-465) · [Адаптер LMX: os.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-976)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1069d2a0e99e7c16).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3093)
+- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
 
-  **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L3093):**
+  **Форма вызова [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774):**
 
   ```lm2
   os\gb\sleep_ms(input_ms)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8745) · [Адаптер LMX: os.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3089) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8795) · [Адаптер LMX: os.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3089)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8745) · [Адаптер LMX: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8795) · [Адаптер LMX: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770)
 
-  Источник: [gb.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2121) · [Адаптер LMX: os.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3089)
+  Источник: [gb.h:2121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2121) · [Адаптер LMX: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8e3e40488a5ab0b2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2121 (gb: gb_sleep_ms)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2121) · [Адаптер LMX: os.lm2:3089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3089)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2121 (gb: gb_sleep_ms)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2121) · [Адаптер LMX: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2770)
 
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2909)
+- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
 
-  **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2909):**
+  **Форма вызова [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614):**
 
   ```lm2
   os\gb\utc_time_now()
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8734) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8778) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8734) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8778) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
-  Источник: [gb.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2120) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  Источник: [gb.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2120) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_21eb697661654123).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2120 (gb: gb_utc_time_now)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2120) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2120 (gb: gb_utc_time_now)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2120) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2931)
+- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
 
-  **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2931):**
+  **Форма вызова [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2636):**
 
   ```lm2
   os\gb\yield()
   ```
 
-  **Реализация в заголовке:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8976) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **Реализация в заголовке:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8976) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-  Источник: [gb.h:2149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2149) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  Источник: [gb.h:2149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2149) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_477df23ada38cdb7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2149 (gb: gb_yield)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2149) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2149 (gb: gb_yield)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2149) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2937)
+- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
 
   Заборы
 
-  **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2937):**
+  **Форма вызова [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642):**
 
   ```lm2
   os\gb\yield_thread()
   ```
 
-  **Реализация в заголовке:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4539) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **Реализация в заголовке:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4539) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-  Источник: [gb.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-913) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912) · [gb.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-914) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  Источник: [gb.h:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-913) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617) · [gb.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-914) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b8d5d5bcb3d52dc2).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:914 (gb: gb_yield_thread)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-914) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:914 (gb: gb_yield_thread)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-914) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
 <a id="purpose-hooks"></a>
 ## Сигналы, события и callback
@@ -4126,13 +4126,13 @@
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError форматирует текст ошибки; `apr_strerror` преобразует `statcode` в строку с заданной ёмкость в байтах. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks регистрируются по имени с функцией, порядком и зависимостями before/after; `aHooks` задаёт сортируемый набор. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7545)
+- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
 
   Добавьте function для просмотра конкретной подсказки.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7545):**
+  **Форма вызова [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220):**
 
   ```lm2
   os\sdl\AddHintCallback(input_name input_callback input_userdata)
@@ -4153,19 +4153,19 @@
 
   **Реализация C:** [SDL_hints.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-317)
 
-  Источник: [SDL_hints.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4996) · [Адаптер LMX: os.lm2:7534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7534) · [SDL_hints.h:5015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5015) · [Адаптер LMX: os.lm2:7534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7534)
+  Источник: [SDL_hints.h:4996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4996) · [Адаптер LMX: os.lm2:7209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7209) · [SDL_hints.h:5015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5015) · [Адаптер LMX: os.lm2:7209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22cae20e06e2905e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AddHintCallback](https://wiki.libsdl.org/SDL3/SDL_AddHintCallback) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7328)
+- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
 
   Получите значение подсказки.
 
   **Результат:** строковое значение подсказки или NULL, если подсказка не установлена.
 
-  **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7328):**
+  **Форма вызова [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003):**
 
   ```lm2
   os\sdl\GetHint(input_name)
@@ -4185,19 +4185,19 @@
 
   **Реализация C:** [SDL_hints.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-258)
 
-  Источник: [SDL_hints.h:4942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4942) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313) · [SDL_hints.h:4955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4955) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313)
+  Источник: [SDL_hints.h:4942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4942) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988) · [SDL_hints.h:4955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4955) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94be8a349b936058).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHint](https://wiki.libsdl.org/SDL3/SDL_GetHint) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7655)
+- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
 
   Получите boolean значение переменной подсказки.
 
   **Результат:** boolean значение подсказки или предоставленное значение по умолчанию, если подсказка не существует.
 
-  **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7655):**
+  **Форма вызова [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330):**
 
   ```lm2
   os\sdl\GetHintBoolean(input_name input_default_value)
@@ -4209,8 +4209,8 @@
   Сохраним ответ `GetHintBoolean` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\GetHintBoolean(name default_value)
+  matches :int 0
+  flag :native_bool os\sdl\GetHintBoolean(name default_value)
   if: flag
       matches += 1
   ```
@@ -4231,17 +4231,17 @@
 
   **Реализация C:** [SDL_hints.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-311)
 
-  Источник: [SDL_hints.h:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4957) · [Адаптер LMX: os.lm2:7646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7646) · [SDL_hints.h:4972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4972) · [Адаптер LMX: os.lm2:7646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7646)
+  Источник: [SDL_hints.h:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4957) · [Адаптер LMX: os.lm2:7321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7321) · [SDL_hints.h:4972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4972) · [Адаптер LMX: os.lm2:7321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a023738841552e12).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetHintBoolean](https://wiki.libsdl.org/SDL3/SDL_GetHintBoolean) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7558)
+- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
 
   Удалить function, наблюдающую за конкретной подсказкой.
 
-  **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7558):**
+  **Форма вызова [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233):**
 
   ```lm2
   os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
@@ -4260,19 +4260,19 @@
 
   **Реализация C:** [SDL_hints.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-374)
 
-  Источник: [SDL_hints.h:5017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5017) · [Адаптер LMX: os.lm2:7549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7549) · [SDL_hints.h:5031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5031) · [Адаптер LMX: os.lm2:7549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7549)
+  Источник: [SDL_hints.h:5017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5017) · [Адаптер LMX: os.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7224) · [SDL_hints.h:5031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-5031) · [Адаптер LMX: os.lm2:7224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10db4ea264fc1277).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_RemoveHintCallback](https://wiki.libsdl.org/SDL3/SDL_RemoveHintCallback) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7364)
+- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
 
   Сбросьте подсказку к значению по умолчанию.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7364):**
+  **Форма вызова [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039):**
 
   ```lm2
   os\sdl\ResetHint(input_name)
@@ -4294,17 +4294,17 @@
 
   **Реализация C:** [SDL_hints.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-166)
 
-  Источник: [SDL_hints.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4907) · [Адаптер LMX: os.lm2:7357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7357) · [SDL_hints.h:4925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4925) · [Адаптер LMX: os.lm2:7357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7357)
+  Источник: [SDL_hints.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4907) · [Адаптер LMX: os.lm2:7032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7032) · [SDL_hints.h:4925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4925) · [Адаптер LMX: os.lm2:7032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32657fa205e68ea7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ResetHint](https://wiki.libsdl.org/SDL3/SDL_ResetHint) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L8224)
+- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
 
   Сбросьте все подсказки к значениям по умолчанию.
 
-  **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L8224):**
+  **Форма вызова [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899):**
 
   ```lm2
   os\sdl\ResetHints()
@@ -4325,7 +4325,7 @@
 
   **Реализация C:** [SDL_hints.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-248)
 
-  Источник: [SDL_hints.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4927) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_hints.h:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4940) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_hints.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4927) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_hints.h:4940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4940) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d02cc445f8f2bc4).
 
@@ -4372,13 +4372,13 @@
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetError](https://wiki.libsdl.org/SDL3/SDL_SetError) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7800)
+- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
 
   Установите сообщение об ошибке SDL для текущего thread.
 
   **Результат:** ложь.
 
-  **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7800):**
+  **Форма вызова [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475):**
 
   ```lm2
   os\sdl\SetErrorV(input_fmt input_ap)
@@ -4401,19 +4401,19 @@
 
   **Реализация C:** [SDL_error.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-40)
 
-  Источник: [SDL_error.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-91) · [Адаптер LMX: os.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7791) · [SDL_error.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-108) · [Адаптер LMX: os.lm2:7791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7791)
+  Источник: [SDL_error.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-91) · [Адаптер LMX: os.lm2:7466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7466) · [SDL_error.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-108) · [Адаптер LMX: os.lm2:7466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b7b6140197a0c24).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetErrorV](https://wiki.libsdl.org/SDL3/SDL_SetErrorV) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7382)
+- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
 
   Установите подсказку с обычным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7382):**
+  **Форма вызова [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057):**
 
   ```lm2
   os\sdl\SetHint(input_name input_value)
@@ -4436,17 +4436,17 @@
 
   **Реализация C:** [SDL_hints.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-253)
 
-  Источник: [SDL_hints.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4885) · [Адаптер LMX: os.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7368) · [SDL_hints.h:4905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4905) · [Адаптер LMX: os.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7368)
+  Источник: [SDL_hints.h:4885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4885) · [Адаптер LMX: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7043) · [SDL_hints.h:4905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hints.h&lang=ru#line-4905) · [Адаптер LMX: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_61d44efcce78c66a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetHint](https://wiki.libsdl.org/SDL3/SDL_SetHint) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1971)
+- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
 
   Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
-  **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1971):**
+  **Форма вызова [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884):**
 
   ```lm2
   os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
@@ -4454,17 +4454,17 @@
 
   **Реализация C:** [apr_hooks.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-286)
 
-  Источник: [apr_hooks.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-337) · [Адаптер LMX: os.lm2:1963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1963) · [apr_hooks.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1963)
+  Источник: [apr_hooks.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-337) · [Адаптер LMX: os.lm2:1876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1876) · [apr_hooks.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f2798b17fcef3bf4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L2038)
+- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
   Удалить все зарегистрированные на данный момент function.
 
-  **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L2038):**
+  **Форма вызова [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951):**
 
   ```lm2
   os\apr_util\hook_deregister_all()
@@ -4472,17 +4472,17 @@
 
   **Реализация C:** [apr_hooks.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-266)
 
-  Источник: [apr_hooks.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033) · [apr_hooks.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033)
+  Источник: [apr_hooks.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-348) · [Адаптер LMX: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946) · [apr_hooks.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-351) · [Адаптер LMX: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bad3f18a02484903).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L2044)
+- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
 
   Сортировка всех зарегистрированных function для данного хука.
 
-  **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L2044):**
+  **Форма вызова [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957):**
 
   ```lm2
   os\apr_util\hook_sort_all()
@@ -4490,17 +4490,17 @@
 
   **Реализация C:** [apr_hooks.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-244)
 
-  Источник: [apr_hooks.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033) · [apr_hooks.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:2033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2033)
+  Источник: [apr_hooks.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946) · [apr_hooks.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:1946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3f57e94f41348b69).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1994)
+- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
 
   Зарегистрируйте function-перехватчик для сортировки.
 
-  **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1994):**
+  **Форма вызова [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907):**
 
   ```lm2
   os\apr_util\hook_sort_register(input_szHookName input_aHooks)
@@ -4508,17 +4508,17 @@
 
   **Реализация C:** [apr_hooks.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-229)
 
-  Источник: [apr_hooks.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1987) · [apr_hooks.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:1987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1987)
+  Источник: [apr_hooks.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1900) · [apr_hooks.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_hooks.h&lang=ru#line-330) · [Адаптер LMX: os.lm2:1900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_140d5b89a8157590).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1958)
+- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
   function для реализации макроса APR_OPTIONAL_HOOK
 
-  **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1958):**
+  **Форма вызова [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871):**
 
   ```lm2
   os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
@@ -4533,17 +4533,17 @@
 
   **Реализация C:** [apr_hooks.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-339)
 
-  Источник: [apr_optional_hooks.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1944) · [apr_optional_hooks.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-48) · [Адаптер LMX: os.lm2:1944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1944)
+  Источник: [apr_optional_hooks.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-35) · [Адаптер LMX: os.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1857) · [apr_optional_hooks.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-48) · [Адаптер LMX: os.lm2:1857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1857)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_9e37ab8e8043b221).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1907)
+- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
 
   **Результат:** structure хука для данного хука
 
-  **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1907):**
+  **Форма вызова [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820):**
 
   ```lm2
   os\apr_util\optional_hook_get(input_szName)
@@ -4551,17 +4551,17 @@
 
   **Реализация C:** [apr_hooks.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-324)
 
-  Источник: [apr_optional_hooks.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1901) · [apr_optional_hooks.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1901)
+  Источник: [apr_optional_hooks.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-69) · [Адаптер LMX: os.lm2:1814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1814) · [apr_optional_hooks.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional_hooks.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_46f0e26ed0b5aefd).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L512)
+- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
 
   Возвращает удобочитаемую string, описывающую указанную ошибку.
 
-  **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L512):**
+  **Форма вызова [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L441):**
 
   ```lm2
   os\apr\strerror(input_statcode input_buf input_bufsize)
@@ -4569,7 +4569,7 @@
 
   **Реализация C:** [errorcodes.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Ferrorcodes.c&lang=ru#line-416)
 
-  Источник: [apr_errno.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=ru#line-46) · [Адаптер LMX: os.lm2:502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-502) · [apr_errno.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-502)
+  Источник: [apr_errno.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=ru#line-46) · [Адаптер LMX: os.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-431) · [apr_errno.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_errno.h&lang=ru#line-52) · [Адаптер LMX: os.lm2:431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fcd46e3fceb303d0).
 
@@ -4586,13 +4586,13 @@
 
 `appname`, `appversion`, `appidentifier` задают основные metadata приложения. Для отдельного свойства `name` выбирает ключ, `value` задаёт значение; операция чтения возвращает сохранённую строку.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7321)
+- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
 
   Получите метаданные о вашем приложении.
 
   **Результат:** текущее значение свойства метаданных или значение по умолчанию, если оно не установлено, NULL для свойств без значения по умолчанию.
 
-  **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7321):**
+  **Форма вызова [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996):**
 
   ```lm2
   os\sdl\GetAppMetadataProperty(input_name)
@@ -4614,19 +4614,19 @@
 
   **Реализация C:** [SDL.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-158)
 
-  Источник: [SDL_init.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-479) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313) · [SDL_init.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:7313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7313)
+  Источник: [SDL_init.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-479) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988) · [SDL_init.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:6988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7dd0ba0b89583c9f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetAppMetadataProperty](https://wiki.libsdl.org/SDL3/SDL_GetAppMetadataProperty) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7309)
+- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
 
   Укажите основные метаданные о вашем приложении.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L7309):**
+  **Форма вызова [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984):**
 
   ```lm2
   os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
@@ -4638,8 +4638,8 @@
   Сохраним ответ `SetAppMetadata` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\SetAppMetadata(appname appversion appidentifier)
+  matches :int 0
+  flag :native_bool os\sdl\SetAppMetadata(appname appversion appidentifier)
   if: flag
       matches += 1
   ```
@@ -4672,15 +4672,15 @@
 
   **Реализация C:** [SDL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-123)
 
-  Источник: [SDL.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-121) · [SDL_init.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-369) · [Адаптер LMX: os.lm2:7298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7298)
+  Источник: [SDL.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-121) · [SDL_init.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-369) · [Адаптер LMX: os.lm2:6973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_00cb291fde5be83f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetAppMetadata](https://wiki.libsdl.org/SDL3/SDL_SetAppMetadata) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7374)
+- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
 
-  **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7374):**
+  **Форма вызова [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049):**
 
   ```lm2
   os\sdl\SetAppMetadataProperty(input_name input_value)
@@ -4688,7 +4688,7 @@
 
   **Реализация C:** [SDL.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-149)
 
-  Источник: [SDL_init.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7368) · [SDL_init.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:7368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7368)
+  Источник: [SDL_init.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-469) · [Адаптер LMX: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7043) · [SDL_init.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-457) · [Адаптер LMX: os.lm2:7043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_186b0da8a461c7ac).
 
@@ -4703,13 +4703,13 @@
 | `flags`, `argc`, `argv`, `env` | SDL `flags` выбирает подсистемы; APR app init получает `argv`/environment и обновляет параметры согласно платформенному startup. |
 | `a`, `core`, `thread` | GB affinity `a` хранит топологию CPU; `core`/`thread` выбирает доступный аппаратный поток для привязки. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L7063)
+- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
 
   Инициализировать библиотеку SDL.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L7063):**
+  **Форма вызова [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6942):**
 
   ```lm2
   os\sdl\Init(input_flags)
@@ -4721,8 +4721,8 @@
   Сохраним ответ `Init` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0
-  native_bool: flag := os\sdl\Init(flags)
+  matches :int 0
+  flag :native_bool os\sdl\Init(flags)
   if: flag
       matches += 1
   ```
@@ -4768,17 +4768,17 @@
 
   **Реализация C:** [SDL.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-584)
 
-  Источник: [SDL_init.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-181) · [Адаптер LMX: os.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7056) · [SDL_init.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7056)
+  Источник: [SDL_init.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-181) · [Адаптер LMX: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6935) · [SDL_init.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-238) · [Адаптер LMX: os.lm2:6935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2aa61475695e0c60).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_Init](https://wiki.libsdl.org/SDL3/SDL_Init) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L8218)
+- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
 
   Завершить работу всех инициализированных подсистем и освободить их ресурсы.
 
-  **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L8218):**
+  **Форма вызова [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7893):**
 
   ```lm2
   os\sdl\Quit()
@@ -4802,19 +4802,19 @@
 
   **Реализация C:** [SDL.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-705)
 
-  Источник: [SDL_init.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_init.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_init.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_init.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67dc2ab451e17925).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_Quit](https://wiki.libsdl.org/SDL3/SDL_Quit) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L7052)
+- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
 
   Получите mask указанных подсистем, которые в данный момент инициализированы.
 
   **Результат:** mask всех инициализированных подсистем, если `flags` равна 0, в противном случае возвращается статус инициализации указанных подсистем.
 
-  **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L7052):**
+  **Форма вызова [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931):**
 
   ```lm2
   os\sdl\WasInit(input_flags)
@@ -4834,33 +4834,33 @@
 
   **Реализация C:** [SDL.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-675)
 
-  Источник: [SDL_init.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:7044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7044) · [SDL_init.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-290) · [Адаптер LMX: os.lm2:7044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7044)
+  Источник: [SDL_init.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-276) · [Адаптер LMX: os.lm2:6923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6923) · [SDL_init.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_init.h&lang=ru#line-290) · [Адаптер LMX: os.lm2:6923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6923)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2714e745a6ad9e07).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_WasInit](https://wiki.libsdl.org/SDL3/SDL_WasInit) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1106)
+- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
 
   Настройте приложение с нормализованными argc, argv (и, возможно, env), чтобы справиться со странностями, специфичными для платформы, такими как службы Win32, кодовые страницы и сигналы. Это должна быть первая function, вызываемая для любой программы APR. См. apr_initialize(), если это потребитель библиотеки апреля. В противном случае этот вызов идентичен apr_initialize() и должен быть закрыт вызовом apr_terminate() в конце выполнения программы.
 
-  **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1106):**
+  **Форма вызова [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035):**
 
   ```lm2
   os\apr\app_initialize(input_argc input_argv input_env)
   ```
 
-  Источник: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:1095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1095) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-198) · [Адаптер LMX: os.lm2:1095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1095)
+  Источник: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1024) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-198) · [Адаптер LMX: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1024)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fce9271aefbeb732).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1481)
+- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
 
   Настройте любые внутренние structure данных APR. Это должна быть первая function, вызываемая для любой библиотеки APR. Безопасно вызывать apr_initialize несколько раз, пока apr_terminate() вызывается одинаковое количество раз. См. apr_app_initialize(), если это приложение, а не потребитель библиотеки апреля.
 
-  **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1481):**
+  **Форма вызова [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1410):**
 
   ```lm2
   os\apr\initialize()
@@ -4868,7 +4868,7 @@
 
   **Реализация C — варианты исходников:** [netware/start.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-135) · [unix/start.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-41) · [win32/start.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-170)
 
-  Источник: [apr_general.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1473) · [apr_general.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-184) · [Адаптер LMX: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1473)
+  Источник: [apr_general.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-177) · [Адаптер LMX: os.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1402) · [apr_general.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-184) · [Адаптер LMX: os.lm2:1402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ec6699cedc87f849).
 
@@ -4889,14 +4889,14 @@
       return: int
       run:
           Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-          @os\memory\apr\apr_pool_t: pool := 0
+          pool :@os\memory\apr\apr_pool_t 0
           Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-          @seq\apr\apr_hash_t: settings := seq\apr\hash_make(pool)
+          settings :@seq\apr\apr_hash_t seq\apr\hash_make(pool)
           Standard\assert(settings != 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
           seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
           Standard\assert(seq\apr\hash_count(settings) = 2)
-          @char: port := seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          port :@char seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
           Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
           seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
           Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
@@ -4910,11 +4910,11 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=ru&ref=main#line-1)
 
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически. apr_terminate необходимо вызывать один раз для каждого вызова apr_initialize() или apr_app_initialize(). Программа APR должна вызвать эту function при завершении работы после прекращения использования служб APR. Разработчики APR предлагают использовать atexit(apr_terminate) для обеспечения этого вызова. При использовании APR из языка, отличного от C, который имеет проблемы с calling convention, вместо этого используйте apr_terminate2().
 
-  **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1501):**
+  **Форма вызова [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1430):**
 
   ```lm2
   os\apr\terminate()
@@ -4929,17 +4929,17 @@
 
   **Реализация C — варианты исходников:** [netware/start.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-173) · [unix/start.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-76) · [win32/start.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-216)
 
-  Источник: [apr_general.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1493) · [apr_general.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1493)
+  Источник: [apr_general.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1422) · [apr_general.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_e088ee009e819d70).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1510)
+- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
 
   Уничтожьте все внутренние structure данных APR, которые не были удалены автоматически, аналогично apr_terminate(). Программа APR должна вызвать function apr_terminate() или apr_terminate2 после завершения использования сервисов APR. Разработчики APR предлагают использовать `atexit`(apr_terminate) , чтобы убедиться в этом. apr_terminate2 существует для того, чтобы разрешить приложениям на языке, отличном от C, удалять apr, а apr_terminate() рекомендуется для приложений на языке C.
 
-  **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1510):**
+  **Форма вызова [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439):**
 
   ```lm2
   os\apr\terminate2()
@@ -4947,61 +4947,61 @@
 
   **Реализация C — варианты исходников:** [netware/start.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-200) · [unix/start.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-86) · [win32/start.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-229)
 
-  Источник: [apr_general.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1493) · [apr_general.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-224) · [Адаптер LMX: os.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1493)
+  Источник: [apr_general.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-215) · [Адаптер LMX: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1422) · [apr_general.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-224) · [Адаптер LMX: os.lm2:1422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1422)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0e010497c34f7c33).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2953)
+- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
 
   важный TODO(счет): Этот gbAffinity для Linux нуждается в значительном улучшении! примечание (zangent): мне нужно прочитать /proc/cpuinfo, чтобы узнать количество thread на ядро.
 
-  **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2953):**
+  **Форма вызова [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658):**
 
   ```lm2
   os\gb\affinity_init(input_a)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4951) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5027) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5085) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  **Реализация в заголовке — варианты исходников:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4951) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5027) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5085) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
-  Источник: [gb.h:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5081) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942) · [gb.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1049) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  Источник: [gb.h:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5081) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1049) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_1322e1ba75833e44).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1049 (gb: gb_affinity_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1049) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1049 (gb: gb_affinity_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1049) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2688)
+- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
 
-  **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2688):**
+  **Форма вызова [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393):**
 
   ```lm2
   os\gb\affinity_set(input_a input_core input_thread)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5005) · [Адаптер LMX: os.lm2:2680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2680) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5059) · [Адаптер LMX: os.lm2:2680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2680) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5155) · [Адаптер LMX: os.lm2:2680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2680)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5005) · [Адаптер LMX: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5059) · [Адаптер LMX: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5155) · [Адаптер LMX: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385)
 
-  Источник: [gb.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1051) · [Адаптер LMX: os.lm2:2680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2680)
+  Источник: [gb.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1051) · [Адаптер LMX: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d5eef3bb6c109d34).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1051 (gb: gb_affinity_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1051) · [Адаптер LMX: os.lm2:2680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2680)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1051 (gb: gb_affinity_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1051) · [Адаптер LMX: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2385)
 
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2675)
+- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
 
-  **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2675):**
+  **Форма вызова [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380):**
 
   ```lm2
   os\gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5021) · [Адаптер LMX: os.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2668) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5075) · [Адаптер LMX: os.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2668) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5159) · [Адаптер LMX: os.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2668)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5021) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5075) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5159) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
 
-  Источник: [gb.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052) · [Адаптер LMX: os.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2668)
+  Источник: [gb.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_3fc1e303bcbf1768).
 
-  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1052 (gb: gb_affinity_thread_count_for_core)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052) · [Адаптер LMX: os.lm2:2668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2668)
+  **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1052 (gb: gb_affinity_thread_count_for_core)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
 
 ### Каталоги LDAP
 
@@ -5009,11 +5009,11 @@ LDAP — протокол доступа к каталогу, например �
 
 После этого можно читать и менять параметры соединения. Номер `option` определяет тип значения. При записи `invalue` указывает на новое значение, при чтении `outvalue` — на место для результата. Подробности об ошибке доступны через `result_err`, пока существует пул `pool`.
 
-- [`os\apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L71)
+- [`os\apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
 
   Читает параметр сеанса LDAP и записывает его значение по переданному адресу.
 
-  **Форма вызова [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L71):**
+  **Форма вызова [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67):**
 
   ```lm2
   os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
@@ -5025,8 +5025,8 @@ LDAP — протокол доступа к каталогу, например �
   Прочитаем версию протокола действующего сеанса OpenLDAP. Коду 0x0011 соответствует параметр LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version := 0
-  @os\apr_util\apr_ldap_err_t: detail
+  version :int 0
+  detail :@os\apr_util\apr_ldap_err_t
   int:
       status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
       usesV3 := status = 0 && version = 3
@@ -5040,11 +5040,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L106)
+- [`os\apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
 
   Записывает название используемой реализации LDAP в поле reason возвращаемой структуры.
 
-  **Форма вызова [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L106):**
+  **Форма вызова [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102):**
 
   ```lm2
   os\apr_util\ldap_info(input_pool input_result_err)
@@ -5056,7 +5056,7 @@ LDAP — протокол доступа к каталогу, например �
   Узнаем, с какой реализацией LDAP собрана библиотека. Передадим действующий пул памяти APR и адрес переменной для ответа.
 
   ```lm2
-  @os\apr_util\apr_ldap_err_t: info
+  info :@os\apr_util\apr_ldap_err_t
   int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
   ```
 
@@ -5068,11 +5068,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L59)
+- [`os\apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
 
   Создаёт объект подключения к каталогу LDAP с заданными именем сервера, портом и режимом защиты.
 
-  **Форма вызова [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L59):**
+  **Форма вызова [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55):**
 
   ```lm2
   os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
@@ -5084,9 +5084,9 @@ LDAP — протокол доступа к каталогу, например �
   Подготовим подключение к серверу из строки C host. Для LDAP поверх TLS выберем порт 636 и режим APR_LDAP_SSL с кодом 1.
 
   ```lm2
-  @os\apr_util\LDAP: connection
-  @os\apr_util\apr_ldap_err_t: detail
-  int: status := os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+  connection :@os\apr_util\LDAP
+  detail :@os\apr_util\apr_ldap_err_t
+  status :int os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
   ```
 
   Код 0 означает, что дескриптор подготовлен. Аутентификация в каталоге остаётся отдельным шагом.
@@ -5097,11 +5097,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L79)
+- [`os\apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
 
   Подготавливает блокировку для таблицы повторной аутентификации при перенаправлении LDAP.
 
-  **Форма вызова [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L79):**
+  **Форма вызова [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75):**
 
   ```lm2
   os\apr_util\ldap_rebind_init(input_pool)
@@ -5114,7 +5114,7 @@ LDAP — протокол доступа к каталогу, например �
 
   ```lm2
   os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
-  int: ready := status = 0
+  ready :int (status = 0)
   ```
 
   Нулевой код означает успех. Пул servicePool должен оставаться действительным, пока потоки пользуются таблицей.
@@ -5125,11 +5125,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L118)
+- [`os\apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
 
   Меняет значение выбранного параметра сеанса LDAP.
 
-  **Форма вызова [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L118):**
+  **Форма вызова [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114):**
 
   ```lm2
   os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
@@ -5141,9 +5141,9 @@ LDAP — протокол доступа к каталогу, например �
   Выберем версию 3 протокола в созданном сеансе OpenLDAP. Передадим адрес числа 3 для параметра LDAP_OPT_PROTOCOL_VERSION.
 
   ```lm2
-  int: version := 3
-  @os\apr_util\apr_ldap_err_t: detail
-  int: status := os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+  version :int 3
+  detail :@os\apr_util\apr_ldap_err_t
+  status :int os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
   ```
 
   При коде 0 сеанс использует выбранную версию. При ошибке проверьте описание причины через detail.
@@ -5154,11 +5154,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L86)
+- [`os\apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
 
   Освобождает ресурсы, выделенные при инициализации защищённых соединений LDAP.
 
-  **Форма вызова [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L86):**
+  **Форма вызова [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82):**
 
   ```lm2
   os\apr_util\ldap_ssl_deinit()
@@ -5181,11 +5181,11 @@ LDAP — протокол доступа к каталогу, например �
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L97)
+- [`os\apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
 
   Подготавливает поддержку защищённых соединений LDAP с учётом выбранного сертификата.
 
-  **Форма вызова [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L97):**
+  **Форма вызова [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93):**
 
   ```lm2
   os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
@@ -5197,7 +5197,7 @@ LDAP — протокол доступа к каталогу, например �
   Подготовим подсистему TLS библиотеки LDAP без передачи файла сертификата на этом шаге. Тип файла 0 означает, что формат не задан.
 
   ```lm2
-  @os\apr_util\apr_ldap_err_t: detail
+  detail :@os\apr_util\apr_ldap_err_t
   int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
   ```
 
@@ -5218,11 +5218,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `sl`, `p`, `to` | `sl` — skiplist; init создаёт её в pool `p`, preheight задаётся целым `to`. |
 | `XXX1`, `XXX2`, `myfree` | `XXX1`/`XXX2` — comparator-функции APR для порядка элементов и поиска; `myfree` вызывается для освобождаемого элемента. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L768)
+- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
 
   Удалите каждый элемент из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L768):**
+  **Форма вызова [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697):**
 
   ```lm2
   os\apr\skiplist_destroy(input_sl input_myfree)
@@ -5230,17 +5230,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-825)
 
-  Источник: [apr_skiplist.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-761) · [apr_skiplist.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-317) · [Адаптер LMX: os.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-761)
+  Источник: [apr_skiplist.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-312) · [Адаптер LMX: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-690) · [apr_skiplist.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-317) · [Адаптер LMX: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a05e3436021b76ad).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1323)
+- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
 
   Выделение нового списка пропуска. В отличие от большинства function APR, пул не является обязательным. Если пул не указан, вместо него будут использоваться function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1323):**
+  **Форма вызова [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252):**
 
   ```lm2
   os\apr\skiplist_init(input_sl input_p)
@@ -5248,17 +5248,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-239)
 
-  Источник: [apr_skiplist.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-90) · [Адаптер LMX: os.lm2:1314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1314) · [apr_skiplist.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:1314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1314)
+  Источник: [apr_skiplist.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-90) · [Адаптер LMX: os.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1243) · [apr_skiplist.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-97) · [Адаптер LMX: os.lm2:1243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1243)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_21ca28a32df250ae).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L743)
+- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
 
   Установите function сравнения, которые будут использоваться для поиска в списке пропуска. Если заменяются существующие function сравнения, index будет заменен во время этого вызова. Это потенциально дорогостоящая операция.
 
-  **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L743):**
+  **Форма вызова [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672):**
 
   ```lm2
   os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
@@ -5266,17 +5266,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-258)
 
-  Источник: [apr_skiplist.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-725) · [apr_skiplist.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-725)
+  Источник: [apr_skiplist.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-99) · [Адаптер LMX: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-654) · [apr_skiplist.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-109) · [Адаптер LMX: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_d4d62e9ce62635d9).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L789)
+- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
 
   Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет).
 
-  **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L789):**
+  **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718):**
 
   ```lm2
   os\apr\skiplist_set_preheight(input_sl input_to)
@@ -5308,7 +5308,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-815)
 
-  Источник: [apr_skiplist.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-780) · [apr_skiplist.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-366) · [Адаптер LMX: os.lm2:780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-780)
+  Источник: [apr_skiplist.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-709) · [apr_skiplist.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-366) · [Адаптер LMX: os.lm2:709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b22f932a198d4d51).
 
@@ -5320,9 +5320,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `a` — gbAffinity, ресурсы которого освобождает `gb_affinity_destroy`.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2946)
+- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
 
-  **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2946):**
+  **Форма вызова [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651):**
 
   ```lm2
   os\gb\affinity_destroy(input_a)
@@ -5341,13 +5341,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `affinity_destroy`.
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5000) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942) · [gb.h:5055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5055) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942) · [gb.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5151) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5000) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5055) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647) · [gb.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5151) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
-  Источник: [gb.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1050) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  Источник: [gb.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1050) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2f9649307cb2c4d9).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1050 (gb: gb_affinity_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1050) · [Адаптер LMX: os.lm2:2942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2942)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1050 (gb: gb_affinity_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1050) · [Адаптер LMX: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2647)
 
 ### Побайтовые и низкоуровневые операции
 
@@ -5355,9 +5355,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `mask` — 64-битное целое; результат — количество единичных битов.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3124)
+- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
 
-  **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L3124):**
+  **Форма вызова [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793):**
 
   ```lm2
   os\gb\count_set_bits(input_mask)
@@ -5370,7 +5370,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   ReadCountSetBits:
-      os\gb\u64: mask
+      mask :os\gb\u64
       return: os\gb\isize
       run:
           return: os\gb\count_set_bits(mask)
@@ -5378,13 +5378,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:9020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9020) · [Адаптер LMX: os.lm2:3119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3119)
+  **Реализация в заголовке:** [gb.h:9020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9020) · [Адаптер LMX: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2788)
 
-  Источник: [gb.h:2157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2157) · [Адаптер LMX: os.lm2:3119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3119)
+  Источник: [gb.h:2157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2157) · [Адаптер LMX: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4d253ce1e719ffe9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2157 (gb: gb_count_set_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2157) · [Адаптер LMX: os.lm2:3119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3119)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2157 (gb: gb_count_set_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2157) · [Адаптер LMX: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2788)
 
 ### Выделение и изменение размера
 
@@ -5392,9 +5392,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `s` — gbScratchMemory; `start` и `size` задают внешнюю область памяти и её длину в байтах для scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2847)
+- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
 
-  **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2847):**
+  **Форма вызова [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552):**
 
   ```lm2
   os\gb\scratch_memory_init(input_s input_start input_size)
@@ -5413,13 +5413,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-  **Реализация в заголовке:** [gb.h:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5699) · [Адаптер LMX: os.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2838)
+  **Реализация в заголовке:** [gb.h:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5699) · [Адаптер LMX: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2543)
 
-  Источник: [gb.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1283) · [Адаптер LMX: os.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2838)
+  Источник: [gb.h:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1283) · [Адаптер LMX: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_383a53f98977704b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1283 (gb: gb_scratch_memory_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1283) · [Адаптер LMX: os.lm2:2838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2838)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1283 (gb: gb_scratch_memory_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1283) · [Адаптер LMX: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2543)
 
 ### Платформа и возможности процессора
 
@@ -5427,9 +5427,9 @@ Skip list хранит элементы в заданном порядке ср�
 
 `modes` — выходной массив gbVideoMode, `max_mode_count` — его ёмкость в элементах. `get_fullscreen_modes` возвращает число записанных режимов; get_desktop вызывается без аргументов и возвращает текущий режим.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2895)
+- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
 
-  **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2895):**
+  **Форма вызова [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600):**
 
   ```lm2
   os\gb\video_mode_get_desktop()
@@ -5449,29 +5449,29 @@ Skip list хранит элементы в заданном порядке ср�
 
   При вызове `run` получим значение типа `gbVideoMode`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9941) · [Адаптер LMX: os.lm2:2890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2890) · [gb.h:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10728) · [Адаптер LMX: os.lm2:2890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2890)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9941) · [Адаптер LMX: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2595) · [gb.h:10728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10728) · [Адаптер LMX: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2595)
 
-  Источник: [gb.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2497) · [Адаптер LMX: os.lm2:2890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2890)
+  Источник: [gb.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2497) · [Адаптер LMX: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8279e7a9a52a15c4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2497 (gb: gb_video_mode_get_desktop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2497) · [Адаптер LMX: os.lm2:2890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2890)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2497 (gb: gb_video_mode_get_desktop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2497) · [Адаптер LMX: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2595)
 
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2859)
+- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
 
-  **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2859):**
+  **Форма вызова [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564):**
 
   ```lm2
   os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9947) · [Адаптер LMX: os.lm2:2852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2852) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10736) · [Адаптер LMX: os.lm2:2852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2852)
+  **Реализация в заголовке — варианты исходников:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9947) · [Адаптер LMX: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10736) · [Адаптер LMX: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557)
 
-  Источник: [gb.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2498) · [Адаптер LMX: os.lm2:2852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2852)
+  Источник: [gb.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2498) · [Адаптер LMX: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_977c0a6eaee9a684).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2498 (gb: gb_video_mode_get_fullscreen_modes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2498) · [Адаптер LMX: os.lm2:2852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2852)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2498 (gb: gb_video_mode_get_fullscreen_modes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2498) · [Адаптер LMX: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2557)
 
 <a id="purpose-support"></a>
 ## Системные вспомогательные операции
@@ -5662,11 +5662,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LogMessage](https://wiki.libsdl.org/SDL3/SDL_LogMessage) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7683)
+- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
 
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
-  **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7683):**
+  **Форма вызова [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358):**
 
   ```lm2
   os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
@@ -5693,7 +5693,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-587)
 
-  Источник: [SDL_log.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-444) · [Адаптер LMX: os.lm2:7672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7672) · [SDL_log.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-466) · [Адаптер LMX: os.lm2:7672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7672)
+  Источник: [SDL_log.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-444) · [Адаптер LMX: os.lm2:7347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7347) · [SDL_log.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-466) · [Адаптер LMX: os.lm2:7347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7347)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_07e152253befec32).
 
@@ -5803,13 +5803,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LogWarn](https://wiki.libsdl.org/SDL3/SDL_LogWarn) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7951)
+- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
 
   Получите количество доступных логических ядер CPU.
 
   **Результат:** общее количество логических ядер CPU. В процессорах, в которых используются такие технологии, как гиперпоточность, количество логических ядер может превышать количество физических ядер.
 
-  **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7951):**
+  **Форма вызова [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626):**
 
   ```lm2
   os\sdl\GetNumLogicalCPUCores()
@@ -5837,19 +5837,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_cpuinfo.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-633)
 
-  Источник: [SDL_cpuinfo.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929) · [SDL_cpuinfo.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:7929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7929)
+  Источник: [SDL_cpuinfo.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-62) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604) · [SDL_cpuinfo.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_cpuinfo.h&lang=ru#line-73) · [Адаптер LMX: os.lm2:7604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7604)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d9cdddf02e8d36c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumLogicalCPUCores](https://wiki.libsdl.org/SDL3/SDL_GetNumLogicalCPUCores) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7405)
+- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
 
   Получите приоритет определенной категории журнала.
 
   **Результат:** SDL_LogPriority для запрошенной категории.
 
-  **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7405):**
+  **Форма вызова [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080):**
 
   ```lm2
   os\sdl\GetLogPriority(input_category)
@@ -5868,17 +5868,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-238)
 
-  Источник: [SDL_log.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-174) · [Адаптер LMX: os.lm2:7398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7398) · [SDL_log.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:7398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7398)
+  Источник: [SDL_log.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-174) · [Адаптер LMX: os.lm2:7073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7073) · [SDL_log.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:7073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7073)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ab35f1945c1cf10).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetLogPriority](https://wiki.libsdl.org/SDL3/SDL_GetLogPriority) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7667)
+- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
 
   Установите приоритет определенной категории журнала.
 
-  **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7667):**
+  **Форма вызова [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342):**
 
   ```lm2
   os\sdl\SetLogPriority(input_category input_priority)
@@ -5899,19 +5899,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-206)
 
-  Источник: [SDL_log.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:7660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7660) · [SDL_log.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:7660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7660)
+  Источник: [SDL_log.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:7335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7335) · [SDL_log.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:7335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9a339abddbdc0d).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetLogPriority](https://wiki.libsdl.org/SDL3/SDL_SetLogPriority) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7446)
+- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
 
   Установите текст, добавляемый в начало, для регистрации сообщений с заданным приоритетом.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7446):**
+  **Форма вызова [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121):**
 
   ```lm2
   os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
@@ -5936,19 +5936,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-464)
 
-  Источник: [SDL_log.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:7437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7437) · [SDL_log.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-225) · [Адаптер LMX: os.lm2:7437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7437)
+  Источник: [SDL_log.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-202) · [Адаптер LMX: os.lm2:7112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7112) · [SDL_log.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-225) · [Адаптер LMX: os.lm2:7112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae4227a432913277).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetLogPriorityPrefix](https://wiki.libsdl.org/SDL3/SDL_SetLogPriorityPrefix) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7982)
+- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
 
   Удалите все предыдущие сообщения об ошибках для этого thread.
 
   **Результат:** правда.
 
-  **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7982):**
+  **Форма вызова [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657):**
 
   ```lm2
   os\sdl\ClearError()
@@ -5968,19 +5968,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_error.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-102)
 
-  Источник: [SDL_error.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_error.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_error.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-160) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_error.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-172) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee181ac0f24ca426).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ClearError](https://wiki.libsdl.org/SDL3/SDL_ClearError) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7919)
+- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
 
   Получить сообщение о последней ошибке, произошедшей в текущем thread.
 
   **Результат:** сообщение с информацией о конкретной произошедшей ошибке или пустая string, если сообщение об ошибке не было установлено с момента последнего вызова SDL_ClearError().
 
-  **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7919):**
+  **Форма вызова [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7594):**
 
   ```lm2
   os\sdl\GetError()
@@ -6012,7 +6012,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_error.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-83)
 
-  Источник: [SDL_error.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888) · [SDL_error.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:7888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7888)
+  Источник: [SDL_error.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563) · [SDL_error.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:7563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58a362bedd3f6501).
 
@@ -6053,13 +6053,13 @@ Skip list хранит элементы в заданном порядке ср�
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_LogError](https://wiki.libsdl.org/SDL3/SDL_LogError) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L8122)
+- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
 
   Установите ошибку, указывающую, что memory allocation не удалось.
 
   **Результат:** ложь.
 
-  **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L8122):**
+  **Форма вызова [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797):**
 
   ```lm2
   os\sdl\OutOfMemory()
@@ -6078,19 +6078,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_error.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-113)
 
-  Источник: [SDL_error.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-110) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975) · [SDL_error.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:7975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7975)
+  Источник: [SDL_error.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-110) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650) · [SDL_error.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_error.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:7650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0751845f66631d7a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_OutOfMemory](https://wiki.libsdl.org/SDL3/SDL_OutOfMemory) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7864)
+- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
 
   Получите function вывода журнала по умолчанию.
 
   **Результат:** callback вывода журнала по умолчанию. Его следует вызывать с NULL в качестве argument пользовательских данных.
 
-  **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7864):**
+  **Форма вызова [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539):**
 
   ```lm2
   os\sdl\GetDefaultLogOutputFunction()
@@ -6110,17 +6110,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-812)
 
-  Источник: [SDL_log.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-487) · [Адаптер LMX: os.lm2:7857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7857) · [SDL_log.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:7857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7857)
+  Источник: [SDL_log.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-487) · [Адаптер LMX: os.lm2:7532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7532) · [SDL_log.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-500) · [Адаптер LMX: os.lm2:7532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_98b82d2ba78262eb).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetDefaultLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_GetDefaultLogOutputFunction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7786)
+- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
 
   Получите текущую function вывода журнала.
 
-  **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7786):**
+  **Форма вызова [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461):**
 
   ```lm2
   os\sdl\GetLogOutputFunction(input_callback input_userdata)
@@ -6140,17 +6140,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-817)
 
-  Источник: [SDL_log.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:7779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7779) · [SDL_log.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-517) · [Адаптер LMX: os.lm2:7779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7779)
+  Источник: [SDL_log.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-502) · [Адаптер LMX: os.lm2:7454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7454) · [SDL_log.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-517) · [Адаптер LMX: os.lm2:7454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7454)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c49dc98dcd21b67e).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_GetLogOutputFunction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L8230)
+- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
 
   Сбросьте все приоритеты по умолчанию.
 
-  **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L8230):**
+  **Форма вызова [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905):**
 
   ```lm2
   os\sdl\ResetLogPriorities()
@@ -6172,17 +6172,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-376)
 
-  Источник: [SDL_log.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165) · [SDL_log.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:8165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-8165)
+  Источник: [SDL_log.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840) · [SDL_log.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-200) · [Адаптер LMX: os.lm2:7840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7840)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9d24cc31ddcd3450).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ResetLogPriorities](https://wiki.libsdl.org/SDL3/SDL_ResetLogPriorities) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7432)
+- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
 
   Замените function вывода журнала по умолчанию на свою собственную.
 
-  **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7432):**
+  **Форма вызова [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107):**
 
   ```lm2
   os\sdl\SetLogOutputFunction(input_callback input_userdata)
@@ -6202,17 +6202,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-831)
 
-  Источник: [SDL_log.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-519) · [Адаптер LMX: os.lm2:7425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7425) · [SDL_log.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-532) · [Адаптер LMX: os.lm2:7425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7425)
+  Источник: [SDL_log.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-519) · [Адаптер LMX: os.lm2:7100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7100) · [SDL_log.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-532) · [Адаптер LMX: os.lm2:7100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4b05f6f68c14bc14).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_SetLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_SetLogOutputFunction) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7113)
+- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
 
   Установите приоритет всех категорий журналов.
 
-  **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7113):**
+  **Форма вызова [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968):**
 
   ```lm2
   os\sdl\SetLogPriorities(input_priority)
@@ -6232,7 +6232,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [SDL_log.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-190)
 
-  Источник: [SDL_log.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:7108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7108) · [SDL_log.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:7108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-7108)
+  Источник: [SDL_log.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-144) · [Адаптер LMX: os.lm2:6963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6963) · [SDL_log.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_log.h&lang=ru#line-156) · [Адаптер LMX: os.lm2:6963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-6963)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1e94b0f8a8ae2ac9).
 
@@ -6251,9 +6251,9 @@ Skip list хранит элементы в заданном порядке ср�
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap получает целое `i`; key_state_update — новый признак нажатия. Assert handler получает условие, место и сообщение. |
 | `vm` | Описание области виртуальной памяти gb для очистки или сокращения. `lead_size` и `size` задают отступ сохраняемой области и её размер в байтах. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1982)
+- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
 
-  **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1982):**
+  **Форма вызова [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895):**
 
   ```lm2
   os\apr_util\dynamic_fn_register(input_szName input_pfn)
@@ -6261,17 +6261,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_hooks.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-384)
 
-  Источник: [apr_optional.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:1976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1976) · [apr_optional.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:1976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1976)
+  Источник: [apr_optional.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-60) · [Адаптер LMX: os.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1889) · [apr_optional.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-61) · [Адаптер LMX: os.lm2:1889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1889)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f8d951be2bf15aaa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1917)
+- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
 
   Частная function! не используйте!
 
-  **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1917):**
+  **Форма вызова [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830):**
 
   ```lm2
   os\apr_util\dynamic_fn_retrieve(input_szName)
@@ -6279,17 +6279,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_hooks.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-373)
 
-  Источник: [apr_optional.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1911) · [apr_optional.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1911)
+  Источник: [apr_optional.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-75) · [Адаптер LMX: os.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1824) · [apr_optional.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_optional.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1824)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_574657af30eabda2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1460)
+- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
 
   Генерировать случайные byte.
 
-  **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1460):**
+  **Форма вызова [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389):**
 
   ```lm2
   os\apr\generate_random_bytes(input_buf input_length)
@@ -6301,35 +6301,35 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `generate_random_bytes` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed := os\apr\generate_random_bytes(buf length)
-  int: matched := observed = expectedStatus
+  observed :os\apr\apr_status_t os\apr\generate_random_bytes(buf length)
+  matched :int (observed = expectedStatus)
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
   **Реализация C — варианты исходников:** [netware/rand.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Frand.c&lang=ru#line-59) · [unix/rand.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=ru#line-112) · [win32/rand.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=ru#line-26)
 
-  Источник: [apr_general.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:1452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1452) · [apr_general.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-241) · [Адаптер LMX: os.lm2:1452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1452)
+  Источник: [apr_general.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-236) · [Адаптер LMX: os.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1381) · [apr_general.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-241) · [Адаптер LMX: os.lm2:1381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_83f41cb3509e3af4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2617)
+- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
 
-  **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2617):**
+  **Форма вызова [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322):**
 
   ```lm2
   os\gb\align_forward(input_ptr input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3638) · [Адаптер LMX: os.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2610)
+  **Реализация в заголовке:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3638) · [Адаптер LMX: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2315)
 
-  Источник: [gb.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2610)
+  Источник: [gb.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8d481e00ef323b37).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:801 (gb: gb_align_forward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:2610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2610)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:801 (gb: gb_align_forward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-801) · [Адаптер LMX: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2315)
 
 - [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
@@ -6343,47 +6343,47 @@ Skip list хранит элементы в заданном порядке ср�
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:788 (gb: gb_assert_handler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-788) · [Описание LMX: bundles_extra_gb.lmx:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=ru#line-391)
 
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2518)
+- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
 
   Возвращает index или -1, если не найден.
 
-  **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2518):**
+  **Форма вызова [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223):**
 
   ```lm2
   os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
-  **Реализация в заголовке:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5954) · [Адаптер LMX: os.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2505)
+  **Реализация в заголовке:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5954) · [Адаптер LMX: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2210)
 
-  Источник: [gb.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1336) · [Адаптер LMX: os.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2505) · [gb.h:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1338) · [Адаптер LMX: os.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2505)
+  Источник: [gb.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1336) · [Адаптер LMX: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2210) · [gb.h:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1338) · [Адаптер LMX: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b1663dc2275477d1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1338 (gb: gb_binary_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1338) · [Адаптер LMX: os.lm2:2505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2505)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1338 (gb: gb_binary_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1338) · [Адаптер LMX: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2210)
 
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2535)
+- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
 
   Используйте это, если вам не нужно выделение размера "fancy".
 
-  **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2535):**
+  **Форма вызова [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240):**
 
   ```lm2
   os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
-  **Реализация в заголовке:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4057) · [Адаптер LMX: os.lm2:2523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2523)
+  **Реализация в заголовке:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4057) · [Адаптер LMX: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2228)
 
-  Источник: [gb.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1137) · [Адаптер LMX: os.lm2:2523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2523) · [gb.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1138) · [Адаптер LMX: os.lm2:2523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2523)
+  Источник: [gb.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1137) · [Адаптер LMX: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2228) · [gb.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1138) · [Адаптер LMX: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_2c2bc6dfc6efea98).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1138 (gb: gb_default_resize_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1138) · [Адаптер LMX: os.lm2:2523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2523)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1138 (gb: gb_default_resize_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1138) · [Адаптер LMX: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2228)
 
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2166)
+- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2166):**
+  **Форма вызова [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075):**
 
   ```lm2
   os\gb\dll_load(input_filepath)
@@ -6396,211 +6396,211 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8657) · [Адаптер LMX: os.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2160) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8665) · [Адаптер LMX: os.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2160)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8657) · [Адаптер LMX: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2069) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8665) · [Адаптер LMX: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2069)
 
-  Источник: [gb.h:8649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8649) · [Адаптер LMX: os.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2160) · [gb.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2107) · [Адаптер LMX: os.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2160)
+  Источник: [gb.h:8649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8649) · [Адаптер LMX: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2069) · [gb.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2107) · [Адаптер LMX: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d88fd549525bfec7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2107 (gb: gb_dll_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2107) · [Адаптер LMX: os.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2160)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2107 (gb: gb_dll_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2107) · [Адаптер LMX: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2069)
 
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2287)
+- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
 
-  **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2287):**
+  **Форма вызова [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112):**
 
   ```lm2
   os\gb\dll_unload(input_dll)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8660) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8670) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8660) · [Адаптер LMX: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8670) · [Адаптер LMX: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108)
 
-  Источник: [gb.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2108) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
+  Источник: [gb.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2108) · [Адаптер LMX: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_12a355d78bdb9ef9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2108 (gb: gb_dll_unload)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2108) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2108 (gb: gb_dll_unload)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2108) · [Адаптер LMX: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2108)
 
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L3055)
+- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
 
-  **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L3055):**
+  **Форма вызова [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748):**
 
   ```lm2
   os\gb\endian_swap16(input_i)
   ```
 
-  **Реализация в заголовке:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9003) · [Адаптер LMX: os.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3050)
+  **Реализация в заголовке:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9003) · [Адаптер LMX: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2743)
 
-  Источник: [gb.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2153) · [Адаптер LMX: os.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3050)
+  Источник: [gb.h:2153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2153) · [Адаптер LMX: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8d61f29f29effb59).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2153 (gb: gb_endian_swap16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2153) · [Адаптер LMX: os.lm2:3050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3050)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2153 (gb: gb_endian_swap16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2153) · [Адаптер LMX: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2743)
 
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L3085)
+- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
-  **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L3085):**
+  **Форма вызова [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766):**
 
   ```lm2
   os\gb\endian_swap32(input_i)
   ```
 
-  **Реализация в заголовке:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9007) · [Адаптер LMX: os.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3080)
+  **Реализация в заголовке:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9007) · [Адаптер LMX: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2761)
 
-  Источник: [gb.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2154) · [Адаптер LMX: os.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3080)
+  Источник: [gb.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2154) · [Адаптер LMX: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2761)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d8fdf168ab829d34).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2154 (gb: gb_endian_swap32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2154) · [Адаптер LMX: os.lm2:3080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3080)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2154 (gb: gb_endian_swap32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2154) · [Адаптер LMX: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2761)
 
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3115)
+- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
 
-  **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L3115):**
+  **Форма вызова [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784):**
 
   ```lm2
   os\gb\endian_swap64(input_i)
   ```
 
-  **Реализация в заголовке:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9012) · [Адаптер LMX: os.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3110)
+  **Реализация в заголовке:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9012) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
 
-  Источник: [gb.h:2155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2155) · [Адаптер LMX: os.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3110)
+  Источник: [gb.h:2155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2155) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_a8093d770ed9a73c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2155 (gb: gb_endian_swap64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2155) · [Адаптер LMX: os.lm2:3110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3110)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2155 (gb: gb_endian_swap64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2155) · [Адаптер LMX: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2779)
 
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2699)
+- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
 
-  **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2699):**
+  **Форма вызова [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404):**
 
   ```lm2
   os\gb\key_state_update(input_s input_is_down)
   ```
 
-  **Реализация в заголовке:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9042) · [Адаптер LMX: os.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2693)
+  **Реализация в заголовке:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-9042) · [Адаптер LMX: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2398)
 
-  Источник: [gb.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2314) · [Адаптер LMX: os.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2693)
+  Источник: [gb.h:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2314) · [Адаптер LMX: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9b5564f03bb198ed).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2314 (gb: gb_key_state_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2314) · [Адаптер LMX: os.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2693)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2314 (gb: gb_key_state_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2314) · [Адаптер LMX: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2398)
 
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2916)
+- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
 
-  **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2916):**
+  **Форма вызова [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2621):**
 
   ```lm2
   os\gb\lfence()
   ```
 
-  **Реализация в заголовке:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4575) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **Реализация в заголовке:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4575) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-  Источник: [gb.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-917) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  Источник: [gb.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-917) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_acc12f29d47aa774).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:917 (gb: gb_lfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-917) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:917 (gb: gb_lfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-917) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2921)
+- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
 
-  **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2921):**
+  **Форма вызова [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2626):**
 
   ```lm2
   os\gb\mfence()
   ```
 
-  **Реализация в заголовке:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4551) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **Реализация в заголовке:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4551) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-  Источник: [gb.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-915) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  Источник: [gb.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-915) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_5efe38b7599bceb1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:915 (gb: gb_mfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-915) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:915 (gb: gb_mfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-915) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2628)
+- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
-  **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2628):**
+  **Форма вызова [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333):**
 
   ```lm2
   os\gb\pointer_add(input_ptr input_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3649) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  **Реализация в заголовке:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3649) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
-  Источник: [gb.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-803) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  Источник: [gb.h:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-803) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7563bd2cbe8228e9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:803 (gb: gb_pointer_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-803) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:803 (gb: gb_pointer_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-803) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2494)
+- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
 
-  **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2494):**
+  **Форма вызова [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199):**
 
   ```lm2
   os\gb\pointer_add_const(input_ptr input_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3651) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  **Реализация в заголовке:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3651) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
-  Источник: [gb.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-805) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  Источник: [gb.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-805) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b47bbfd09d3e424e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:805 (gb: gb_pointer_add_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-805) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:805 (gb: gb_pointer_add_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-805) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2194)
+- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
 
-  **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2194):**
+  **Форма вызова [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103):**
 
   ```lm2
   os\gb\pointer_diff(input_begin input_end)
   ```
 
-  **Реализация в заголовке:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3653) · [Адаптер LMX: os.lm2:2188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2188)
+  **Реализация в заголовке:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3653) · [Адаптер LMX: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2097)
 
-  Источник: [gb.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-807) · [Адаптер LMX: os.lm2:2188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2188)
+  Источник: [gb.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-807) · [Адаптер LMX: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_af22a50486b74cda).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:807 (gb: gb_pointer_diff)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-807) · [Адаптер LMX: os.lm2:2188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2188)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:807 (gb: gb_pointer_diff)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-807) · [Адаптер LMX: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2097)
 
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2634)
+- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
 
-  **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2634):**
+  **Форма вызова [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339):**
 
   ```lm2
   os\gb\pointer_sub(input_ptr input_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3650) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  **Реализация в заголовке:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3650) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
-  Источник: [gb.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-804) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  Источник: [gb.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-804) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ea1650053f0e0ef6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:804 (gb: gb_pointer_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-804) · [Адаптер LMX: os.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2621)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:804 (gb: gb_pointer_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-804) · [Адаптер LMX: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2326)
 
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2500)
+- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
 
-  **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2500):**
+  **Форма вызова [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205):**
 
   ```lm2
   os\gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
-  **Реализация в заголовке:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3652) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  **Реализация в заголовке:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3652) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
-  Источник: [gb.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-806) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  Источник: [gb.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-806) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_4fdb629e8e8feb63).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:806 (gb: gb_pointer_sub_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-806) · [Адаптер LMX: os.lm2:2487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2487)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:806 (gb: gb_pointer_sub_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-806) · [Адаптер LMX: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2192)
 
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2904)
+- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2904):**
+  **Форма вызова [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609):**
 
   ```lm2
   os\gb\rdtsc()
@@ -6613,115 +6613,115 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8683) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8685) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8691) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8697) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  **Реализация в заголовке — варианты исходников:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8683) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8685) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8691) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8697) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
-  Источник: [gb.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2112) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898) · [gb.h:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2118) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  Источник: [gb.h:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2112) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603) · [gb.h:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2118) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_7dd6c36530deb284).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2118 (gb: gb_rdtsc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2118) · [Адаптер LMX: os.lm2:2898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2898)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2118 (gb: gb_rdtsc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2118) · [Адаптер LMX: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2603)
 
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2656)
+- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
 
-  **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2656):**
+  **Форма вызова [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2361):**
 
   ```lm2
   os\gb\reverse(input_base input_count input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5985) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  **Реализация в заголовке:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5985) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
-  Источник: [gb.h:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1344) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  Источник: [gb.h:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1344) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9b13fd7ff7d20219).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1344 (gb: gb_reverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1344) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1344 (gb: gb_reverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1344) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2926)
+- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
 
-  **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2926):**
+  **Форма вызова [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2631):**
 
   ```lm2
   os\gb\sfence()
   ```
 
-  **Реализация в заголовке:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4563) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **Реализация в заголовке:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4563) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-  Источник: [gb.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-916) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  Источник: [gb.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-916) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_127fa273d07a6247).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:916 (gb: gb_sfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-916) · [Адаптер LMX: os.lm2:2912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2912)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:916 (gb: gb_sfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-916) · [Адаптер LMX: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2663)
+- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
 
-  **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2663):**
+  **Форма вызова [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368):**
 
   ```lm2
   os\gb\shuffle(input_base input_count input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5972) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  **Реализация в заголовке:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5972) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
-  Источник: [gb.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1341) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  Источник: [gb.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1341) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_faa3772da35ebc34).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1341 (gb: gb_shuffle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1341) · [Адаптер LMX: os.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2649)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1341 (gb: gb_shuffle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1341) · [Адаптер LMX: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2354)
 
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2405)
+- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
 
-  **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2405):**
+  **Форма вызова [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146):**
 
   ```lm2
   os\gb\vm_purge(input_vm)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5232) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5280) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5232) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5280) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
-  Источник: [gb.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1072) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  Источник: [gb.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1072) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0fcf26c63f7e15d9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1072 (gb: gb_vm_purge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1072) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1072 (gb: gb_vm_purge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1072) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2560)
+- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
 
-  **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2560):**
+  **Форма вызова [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265):**
 
   ```lm2
   os\gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5216) · [Адаптер LMX: os.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2552) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5264) · [Адаптер LMX: os.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2552)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5216) · [Адаптер LMX: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5264) · [Адаптер LMX: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257)
 
-  Источник: [gb.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1071) · [Адаптер LMX: os.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2552)
+  Источник: [gb.h:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1071) · [Адаптер LMX: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_ac87d128fbbf118d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1071 (gb: gb_vm_trim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1071) · [Адаптер LMX: os.lm2:2552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2552)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1071 (gb: gb_vm_trim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1071) · [Адаптер LMX: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2257)
 
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2644)
+- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
 
-  **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2644):**
+  **Форма вызова [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349):**
 
   ```lm2
   os\gb\zero_size(input_ptr input_size)
   ```
 
-  **Реализация в заголовке:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3655) · [Адаптер LMX: os.lm2:2638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2638)
+  **Реализация в заголовке:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3655) · [Адаптер LMX: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2343)
 
-  Источник: [gb.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-810) · [Адаптер LMX: os.lm2:2638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2638)
+  Источник: [gb.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-810) · [Адаптер LMX: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_6fdf7cd6b4b47109).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:810 (gb: gb_zero_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-810) · [Адаптер LMX: os.lm2:2638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2638)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:810 (gb: gb_zero_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-810) · [Адаптер LMX: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2343)
 
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L567)
+- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
 
   Вспомогательный макрос для APR_STRINGIFY
 
-  **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L567):**
+  **Форма вызова [`memchr`](../../docs/core_catalog/bindings/os.lm2#L496):**
 
   ```lm2
   os\apr\memchr(input_s input_c input_n)
@@ -6729,7 +6729,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_strings.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=ru#line-216)
 
-  Источник: [apr_general.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-557) · [apr_general.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-167) · [Адаптер LMX: os.lm2:557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-557)
+  Источник: [apr_general.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-158) · [Адаптер LMX: os.lm2:486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-486) · [apr_general.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-167) · [Адаптер LMX: os.lm2:486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-486)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2d197b9d1cdc1d36).
 
@@ -6745,13 +6745,13 @@ Skip list хранит элементы в заданном порядке ср�
 | `dirname`, `p` | `dirname` получает домашний каталог указанного пользователя; выходные строки выделяются из APR pool `p`. |
 | `left`, `right` | Два идентификатора одного вида для сравнения. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L86)
+- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
 
   Сравните два идентификатора группы на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Результат:** APR_SUCCESS, если structure apr_gid_t идентифицируют одну и ту же группу, APR_EMISMATCH, если нет, APR_BADARG, если apr_gid_t недействителен.
 
-  **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L86):**
+  **Форма вызова [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387):**
 
   ```lm2
   os\apr\gid_compare(input_left input_right)
@@ -6763,25 +6763,25 @@ Skip list хранит элементы в заданном порядке ср�
   Вызовем `gid_compare` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  os\apr\apr_status_t: observed := os\apr\gid_compare(left right)
-  int: matched := observed = expectedStatus
+  observed :os\apr\apr_status_t os\apr\gid_compare(left right)
+  matched :int (observed = expectedStatus)
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
   **Реализация C:** [groupinfo.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=ru#line-89)
 
-  Источник: [apr_user.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-136) · [Адаптер LMX: os.lm2:77](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-77) · [apr_user.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-145) · [Адаптер LMX: os.lm2:77](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-77)
+  Источник: [apr_user.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-136) · [Адаптер LMX: os.lm2:378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-378) · [apr_user.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-145) · [Адаптер LMX: os.lm2:378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_af828884b3263df4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L612)
+- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
 
   Получить идентификатор группы для указанного имени группы. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L612):**
+  **Форма вызова [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L541):**
 
   ```lm2
   os\apr\gid_get(input_groupid input_groupname input_p)
@@ -6789,17 +6789,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/groupinfo.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=ru#line-37) · [unix/groupinfo.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=ru#line-61) · [win32/groupinfo.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=ru#line-25)
 
-  Источник: [apr_user.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-602) · [apr_user.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-602)
+  Источник: [apr_user.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-126) · [Адаптер LMX: os.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-531) · [apr_user.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bed8b3e6db7ab4d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1403)
+- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
 
   Получить имя группы для указанного идентификатора группы. Эта function доступна, только если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1403):**
+  **Форма вызова [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332):**
 
   ```lm2
   os\apr\gid_name_get(input_groupname input_groupid input_p)
@@ -6807,19 +6807,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/groupinfo.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=ru#line-31) · [unix/groupinfo.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=ru#line-33) · [win32/groupinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=ru#line-69)
 
-  Источник: [apr_user.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1393) · [apr_user.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1393)
+  Источник: [apr_user.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-116) · [Адаптер LMX: os.lm2:1322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1322) · [apr_user.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-123) · [Адаптер LMX: os.lm2:1322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1322)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_dac79a01a564236f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L473)
+- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
 
   Сравните два идентификатора пользователя на предмет равенства. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
   **Результат:** APR_SUCCESS, если structure apr_uid_t идентифицируют одного и того же пользователя, APR_EMISMATCH, если нет, APR_BADARG, если apr_uid_t недействителен.
 
-  **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L473):**
+  **Форма вызова [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414):**
 
   ```lm2
   os\apr\uid_compare(input_left input_right)
@@ -6827,17 +6827,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [userinfo.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-279)
 
-  Источник: [apr_user.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-464) · [apr_user.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-464)
+  Источник: [apr_user.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-102) · [Адаптер LMX: os.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-405) · [apr_user.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-111) · [Адаптер LMX: os.lm2:405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-405)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_54bf12fa39f833ac).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1090)
+- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
   Получить идентификатор пользователя (и идентификатор группы) вызывающего процесса. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1090):**
+  **Форма вызова [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019):**
 
   ```lm2
   os\apr\uid_current(input_userid input_groupid input_p)
@@ -6845,17 +6845,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-49) · [unix/userinfo.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-91) · [win32/userinfo.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-163)
 
-  Источник: [apr_user.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:1080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1080) · [apr_user.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:1080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1080)
+  Источник: [apr_user.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-59) · [Адаптер LMX: os.lm2:1009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1009) · [apr_user.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-66) · [Адаптер LMX: os.lm2:1009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1009)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_9c32122c6786e730).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1075)
+- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
 
   Получить идентификатор пользователя (и идентификатор группы) для указанного имени пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1075):**
+  **Форма вызова [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004):**
 
   ```lm2
   os\apr\uid_get(input_userid input_groupid input_username input_p)
@@ -6863,17 +6863,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-59) · [unix/userinfo.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-104) · [win32/userinfo.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-211)
 
-  Источник: [apr_user.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1062) · [apr_user.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1062)
+  Источник: [apr_user.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-991) · [apr_user.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-991)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_16bfe2587ea0333e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1433)
+- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
 
   Получить домашний каталог указанного пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1433):**
+  **Форма вызова [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362):**
 
   ```lm2
   os\apr\uid_homepath_get(input_dirname input_username input_p)
@@ -6881,17 +6881,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-40) · [unix/userinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-69) · [win32/userinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-67)
 
-  Источник: [apr_user.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-91) · [Адаптер LMX: os.lm2:1423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1423) · [apr_user.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-98) · [Адаптер LMX: os.lm2:1423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1423)
+  Источник: [apr_user.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-91) · [Адаптер LMX: os.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1352) · [apr_user.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-98) · [Адаптер LMX: os.lm2:1352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1352)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_66f78dd68d01cb06).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Путь к файлу](https://ru.wikipedia.org/wiki/%D0%9F%D1%83%D1%82%D1%8C_%D0%BA_%D1%84%D0%B0%D0%B9%D0%BB%D1%83) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1418)
+- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
 
   Получить имя пользователя для указанного идентификатора пользователя. Эта function доступна только в том случае, если определен APR_HAS_USER.
 
-  **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1418):**
+  **Форма вызова [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347):**
 
   ```lm2
   os\apr\uid_name_get(input_username input_userid input_p)
@@ -6899,7 +6899,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/userinfo.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=ru#line-65) · [unix/userinfo.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=ru#line-120) · [win32/userinfo.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=ru#line-258)
 
-  Источник: [apr_user.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1408) · [apr_user.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:1408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1408)
+  Источник: [apr_user.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1337) · [apr_user.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_user.h&lang=ru#line-77) · [Адаптер LMX: os.lm2:1337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3dca7d36c50bc847).
 
@@ -6915,11 +6915,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `ld`, `bindDN`, `bindPW` | Соединение LDAP и имя/пароль для повторного подключения при переходе по referral. |
 | `pool`, `result_err` | APR `pool` для создаваемых данных и выходное описание результата/ошибки. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1927)
+- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
 
   Это URL URL-адрес ldap? ldap://
 
-  **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1927):**
+  **Форма вызова [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840):**
 
   ```lm2
   os\apr_util\ldap_is_ldap_url(input_url)
@@ -6940,17 +6940,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_ldap_url.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-117)
 
-  Источник: [apr_ldap_url.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
+  Источник: [apr_ldap_url.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-70) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-74) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_efbec99ade192405).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1933)
+- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
   Это URL URL-адрес socket ldap? лдапи://
 
-  **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1933):**
+  **Форма вызова [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846):**
 
   ```lm2
   os\apr_util\ldap_is_ldapi_url(input_url)
@@ -6958,17 +6958,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_ldap_url.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-157)
 
-  Источник: [apr_ldap_url.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
+  Источник: [apr_ldap_url.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-82) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-86) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_3ed1f46050fa5750).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1939)
+- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
 
   Это URL URL-адрес SSL ldap? ldaps://
 
-  **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1939):**
+  **Форма вызова [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852):**
 
   ```lm2
   os\apr_util\ldap_is_ldaps_url(input_url)
@@ -6976,7 +6976,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_ldap_url.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-137)
 
-  Источник: [apr_ldap_url.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921) · [apr_ldap_url.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1921)
+  Источник: [apr_ldap_url.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834) · [apr_ldap_url.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-80) · [Адаптер LMX: os.lm2:1834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_02b19af014b32af1).
 
@@ -7030,11 +7030,11 @@ Skip list хранит элементы в заданном порядке ср�
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L2011)
+- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
 
   Разобрать LDAP URL.
 
-  **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L2011):**
+  **Форма вызова [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924):**
 
   ```lm2
   os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
@@ -7042,17 +7042,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_ldap_url.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-582)
 
-  Источник: [apr_ldap_url.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999) · [apr_ldap_url.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999)
+  Источник: [apr_ldap_url.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-100) · [Адаптер LMX: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912) · [apr_ldap_url.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-107) · [Адаптер LMX: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_f9a39d891d8398ac).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L2020)
+- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
 
   Разобрать LDAP URL.
 
-  **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L2020):**
+  **Форма вызова [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933):**
 
   ```lm2
   os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
@@ -7060,7 +7060,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_ldap_url.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=ru#line-259)
 
-  Источник: [apr_ldap_url.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999) · [apr_ldap_url.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:1999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1999)
+  Источник: [apr_ldap_url.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912) · [apr_ldap_url.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_ldap_url.h&lang=ru#line-95) · [Адаптер LMX: os.lm2:1912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_bec7663d376d29b6).
 
@@ -7077,11 +7077,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `pool`, `cont`, `flags`, `register_cleanup` | `pool` владеет обёрткой; `flags` задаёт `file` режим, `register_cleanup` — очистку при завершении `pool`. |
 | `tid1`, `tid2`, `uuid_data` | `thread_equal` сравнивает два системных ID потока; `uuid_data` принимает 16-байтовый UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1532)
+- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
 
   Получите имя системного набора символов по умолчанию.
 
-  **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1532):**
+  **Форма вызова [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461):**
 
   ```lm2
   os\apr\os_default_encoding(input_pool)
@@ -7089,17 +7089,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/charset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=ru#line-25) · [unix/charset.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=ru#line-36) · [win32/charset.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=ru#line-22)
 
-  Источник: [apr_portable.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-528) · [Адаптер LMX: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1526) · [apr_portable.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-532) · [Адаптер LMX: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1526)
+  Источник: [apr_portable.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-528) · [Адаптер LMX: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1455) · [apr_portable.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-532) · [Адаптер LMX: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_4bcb529e3576d5b1).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1217)
+- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
 
   преобразовать каталог из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1217):**
+  **Форма вызова [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146):**
 
   ```lm2
   os\apr\os_dir_get(input_thedir input_dir)
@@ -7107,17 +7107,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/dir.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-147) · [unix/dir.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-353) · [win32/dir.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-407)
 
-  Источник: [apr_portable.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:1209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1209) · [apr_portable.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-239) · [Адаптер LMX: os.lm2:1209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1209)
+  Источник: [apr_portable.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-234) · [Адаптер LMX: os.lm2:1138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1138) · [apr_portable.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-239) · [Адаптер LMX: os.lm2:1138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_da2abbbe615049f4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1121)
+- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
 
   преобразовать каталог из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1121):**
+  **Форма вызова [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050):**
 
   ```lm2
   os\apr\os_dir_put(input_dir input_thedir input_cont)
@@ -7125,17 +7125,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/dir.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-158) · [unix/dir.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-362) · [win32/dir.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-417)
 
-  Источник: [apr_portable.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-392) · [Адаптер LMX: os.lm2:1111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1111) · [apr_portable.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-398) · [Адаптер LMX: os.lm2:1111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1111)
+  Источник: [apr_portable.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-392) · [Адаптер LMX: os.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1040) · [apr_portable.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-398) · [Адаптер LMX: os.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1040)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_21b2a10c25aad6b2).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Каталог (файловая система)](https://ru.wikipedia.org/wiki/%D0%9A%D0%B0%D1%82%D0%B0%D0%BB%D0%BE%D0%B3_%28%D1%84%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%B0%D1%8F_%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B0%29) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L639)
+- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
 
   преобразовать файл из type APR в type, специфичный для ОС. В Unix можно получить file descriptor только из type файла apr.
 
-  **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L639):**
+  **Форма вызова [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568):**
 
   ```lm2
   os\apr\os_file_get(input_thefile input_file)
@@ -7143,17 +7143,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/open.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-180) · [unix/open.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-278) · [win32/open.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-621)
 
-  Источник: [apr_portable.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-224) · [Адаптер LMX: os.lm2:630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-630) · [apr_portable.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-231) · [Адаптер LMX: os.lm2:630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-630)
+  Источник: [apr_portable.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-224) · [Адаптер LMX: os.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-559) · [apr_portable.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-231) · [Адаптер LMX: os.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-559)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_63495d02455c9e5a).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1170)
+- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1170):**
+  **Форма вызова [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099):**
 
   ```lm2
   os\apr\os_file_put(input_file input_thefile input_flags input_cont)
@@ -7161,15 +7161,15 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/open.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-188) · [unix/open.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-285) · [win32/open.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-628)
 
-  Источник: [apr_portable.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:1157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1157) · [apr_portable.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-361) · [Адаптер LMX: os.lm2:1157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1157)
+  Источник: [apr_portable.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-352) · [Адаптер LMX: os.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1086) · [apr_portable.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-361) · [Адаптер LMX: os.lm2:1086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1086)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7dc2d0b9efe37212).
 
   **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Файл](https://ru.wikipedia.org/wiki/%D0%A4%D0%B0%D0%B9%D0%BB) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L652)
+- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
 
-  **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L652):**
+  **Форма вызова [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581):**
 
   ```lm2
   os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
@@ -7177,17 +7177,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [global_mutex.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=ru#line-204)
 
-  Источник: [apr_portable.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-644)
+  Источник: [apr_portable.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-219) · [Адаптер LMX: os.lm2:573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ca489cd225ebd756).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Мьютекс](https://ru.wikipedia.org/wiki/%D0%9C%D1%8C%D1%8E%D1%82%D0%B5%D0%BA%D1%81) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1539)
+- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
 
   Получите имя текущего набора символов локали. Отправляется к apr_os_default_encoding(), если данные текущей локали не могут быть получены в этой системе.
 
-  **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1539):**
+  **Форма вызова [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468):**
 
   ```lm2
   os\apr\os_locale_encoding(input_pool)
@@ -7195,17 +7195,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/charset.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=ru#line-31) · [unix/charset.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=ru#line-66) · [win32/charset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=ru#line-28)
 
-  Источник: [apr_portable.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-535) · [Адаптер LMX: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1526) · [apr_portable.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-541) · [Адаптер LMX: os.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1526)
+  Источник: [apr_portable.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-535) · [Адаптер LMX: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1455) · [apr_portable.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-541) · [Адаптер LMX: os.lm2:1455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1455)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_a3844acb91487cb2).
 
   **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1204)
+- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1204):**
+  **Форма вызова [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133):**
 
   ```lm2
   os\apr\os_pipe_put(input_file input_thefile input_cont)
@@ -7213,17 +7213,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/pipe.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-129) · [os2/pipe.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-231) · [unix/pipe.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-172) · [win32/pipe.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-269)
 
-  Источник: [apr_portable.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-365) · [Адаптер LMX: os.lm2:1193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1193) · [apr_portable.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-373) · [Адаптер LMX: os.lm2:1193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1193)
+  Источник: [apr_portable.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-365) · [Адаптер LMX: os.lm2:1122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1122) · [apr_portable.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-373) · [Адаптер LMX: os.lm2:1122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_70414c2b6a6f2fd4).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1188)
+- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
 
   преобразовать файл из type, специфичного для ОС, в type APR. В Unix можно поместить file descriptor только в type файла apr.
 
-  **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1188):**
+  **Форма вызова [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117):**
 
   ```lm2
   os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
@@ -7231,17 +7231,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [netware/pipe.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-99) · [os2/pipe.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-208) · [unix/pipe.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-136) · [win32/pipe.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-246)
 
-  Источник: [apr_portable.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-377) · [Адаптер LMX: os.lm2:1175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1175) · [apr_portable.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-387) · [Адаптер LMX: os.lm2:1175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1175)
+  Источник: [apr_portable.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-377) · [Адаптер LMX: os.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1104) · [apr_portable.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-387) · [Адаптер LMX: os.lm2:1104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_1ce656e6b232e2fc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L694)
+- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
 
   преобразовать shm из type apr в type, специфичный для ОС.
 
-  **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L694):**
+  **Форма вызова [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623):**
 
   ```lm2
   os\apr\os_shm_get(input_osshm input_shm)
@@ -7249,17 +7249,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [beos/shm.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-183) · [os2/shm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-142) · [unix/shm.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-758) · [win32/shm.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-421)
 
-  Источник: [apr_portable.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-287) · [Адаптер LMX: os.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-686) · [apr_portable.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-686)
+  Источник: [apr_portable.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-287) · [Адаптер LMX: os.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-615) · [apr_portable.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_79b6ac03ba25b738).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1309)
+- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
 
   преобразовать общую memory из type, специфичного для ОС, в type APR. В архитектурах с разветвлением () это обычно не что иное, как сопоставленный блок memory. В архитектурах без разветвлений это обычно некий внутренний handle для передачи сопоставления от процесса к процессу.
 
-  **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1309):**
+  **Форма вызова [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238):**
 
   ```lm2
   os\apr\os_shm_put(input_shm input_osshm input_cont)
@@ -7267,17 +7267,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [beos/shm.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-189) · [os2/shm.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-149) · [unix/shm.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-764) · [win32/shm.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-428)
 
-  Источник: [apr_portable.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-479) · [Адаптер LMX: os.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1297) · [apr_portable.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-488) · [Адаптер LMX: os.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1297)
+  Источник: [apr_portable.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-479) · [Адаптер LMX: os.lm2:1226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1226) · [apr_portable.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-488) · [Адаптер LMX: os.lm2:1226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b3088b1c0338e653).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L707)
+- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
 
   Преобразование socket из type apr в специальный socket OS.
 
-  **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L707):**
+  **Форма вызова [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636):**
 
   ```lm2
   os\apr\os_sock_get(input_thesock input_sock)
@@ -7285,17 +7285,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/sockets.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-254) · [unix/sockets.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-506) · [win32/sockets.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-485)
 
-  Источник: [apr_portable.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-699) · [apr_portable.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-699)
+  Источник: [apr_portable.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-242) · [Адаптер LMX: os.lm2:628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-628) · [apr_portable.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-247) · [Адаптер LMX: os.lm2:628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2d6b9c56693173de).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1340)
+- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
 
   Создайте socket из существующего дескриптора, а также локальных и удаленных address socket. Если вы знаете только дескриптор/дескриптор или если это не настоящий socket, используйте вместо него apr_os_sock_put().
 
-  **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1340):**
+  **Форма вызова [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269):**
 
   ```lm2
   os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
@@ -7303,17 +7303,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/sockets.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-260) · [unix/sockets.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-512) · [win32/sockets.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-492)
 
-  Источник: [apr_portable.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-417) · [Адаптер LMX: os.lm2:1328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1328) · [apr_portable.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-427) · [Адаптер LMX: os.lm2:1328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1328)
+  Источник: [apr_portable.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-417) · [Адаптер LMX: os.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1257) · [apr_portable.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-427) · [Адаптер LMX: os.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0f878120e3651d19).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1358)
+- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
 
   Преобразуйте socket из type, специфичного для конкретной ОС, в type APR. Если sock указывает на NULL, socket будет создан из предоставленного пула. Если **sock не указывает на NULL, structure, на которую указывает sock, будет повторно использоваться и обновляться с использованием данного socket. Если это настоящий socket, лучше всего вызвать apr_os_sock_make() и предоставить APR дополнительную информацию о socket.
 
-  **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1358):**
+  **Форма вызова [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287):**
 
   ```lm2
   os\apr\os_sock_put(input_sock input_thesock input_cont)
@@ -7321,17 +7321,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [os2/sockets.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-295) · [unix/sockets.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-550) · [win32/sockets.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-528)
 
-  Источник: [apr_portable.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-402) · [Адаптер LMX: os.lm2:1345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1345) · [apr_portable.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-413) · [Адаптер LMX: os.lm2:1345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1345)
+  Источник: [apr_portable.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-402) · [Адаптер LMX: os.lm2:1274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1274) · [apr_portable.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-413) · [Адаптер LMX: os.lm2:1274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_addce4698f2509eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1470)
+- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
 
   Получить тему ID
 
-  **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1470):**
+  **Форма вызова [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399):**
 
   ```lm2
   os\apr\os_thread_current()
@@ -7348,19 +7348,19 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1464) · [apr_portable.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-338) · [Адаптер LMX: os.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1464)
+  Источник: [apr_portable.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-335) · [Адаптер LMX: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1393) · [apr_portable.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-338) · [Адаптер LMX: os.lm2:1393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c986fd177943dca4).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L267)
+- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
 
   Сравните два идентификатора thread
 
   **Результат:** ненулевое значение, если два thread равны, ноль в противном случае
 
-  **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L267):**
+  **Форма вызова [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400):**
 
   ```lm2
   os\apr\os_thread_equal(input_tid1 input_tid2)
@@ -7388,17 +7388,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-259) · [apr_portable.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-259)
+  Источник: [apr_portable.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-392) · [apr_portable.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe3003a3f58e26b1).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1256)
+- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
 
   преобразовать thread в type ОС из type APR.
 
-  **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1256):**
+  **Форма вызова [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185):**
 
   ```lm2
   os\apr\os_thread_get(input_thethd input_thd)
@@ -7415,17 +7415,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-300) · [Адаптер LMX: os.lm2:1248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1248) · [apr_portable.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:1248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1248)
+  Источник: [apr_portable.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-300) · [Адаптер LMX: os.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1177) · [apr_portable.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_56457c4e03d0c586).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1373)
+- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
 
   преобразовать thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1373):**
+  **Форма вызова [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302):**
 
   ```lm2
   os\apr\os_thread_put(input_thd input_thethd input_cont)
@@ -7442,17 +7442,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-316) · [Адаптер LMX: os.lm2:1363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1363) · [apr_portable.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-322) · [Адаптер LMX: os.lm2:1363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1363)
+  Источник: [apr_portable.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-316) · [Адаптер LMX: os.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1292) · [apr_portable.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-322) · [Адаптер LMX: os.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7e833a27ba316837).
 
   **По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L720)
+- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
 
   преобразовать ключ частной memory thread в type, специфичный для ОС, из type APR.
 
-  **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L720):**
+  **Форма вызова [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649):**
 
   ```lm2
   os\apr\os_threadkey_get(input_thekey input_key)
@@ -7469,17 +7469,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-308) · [Адаптер LMX: os.lm2:712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-712) · [apr_portable.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-313) · [Адаптер LMX: os.lm2:712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-712)
+  Источник: [apr_portable.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-308) · [Адаптер LMX: os.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-641) · [apr_portable.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-313) · [Адаптер LMX: os.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_3aebe013c1f5ae7c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1388)
+- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
 
   преобразовать ключ частной memory thread из type, специфичного для ОС, в type APR.
 
-  **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1388):**
+  **Форма вызова [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317):**
 
   ```lm2
   os\apr\os_threadkey_put(input_key input_thekey input_cont)
@@ -7496,17 +7496,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  Источник: [apr_portable.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-326) · [Адаптер LMX: os.lm2:1378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1378) · [apr_portable.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1378)
+  Источник: [apr_portable.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-326) · [Адаптер LMX: os.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1307) · [apr_portable.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_49cdbfa2a44f2147).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Поток выполнения](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D1%82%D0%BE%D0%BA_%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1631)
+- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
 
   Частное: модуль apr_uuid от apr-util, если он поддерживается платформой.
 
-  **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1631):**
+  **Форма вызова [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560):**
 
   ```lm2
   os\apr\os_uuid_get(input_uuid_data)
@@ -7514,7 +7514,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C — варианты исходников:** [unix/rand.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=ru#line-79) · [unix/rand.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=ru#line-96) · [win32/rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=ru#line-53)
 
-  Источник: [apr_portable.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-521) · [Адаптер LMX: os.lm2:1625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1625) · [apr_portable.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-524) · [Адаптер LMX: os.lm2:1625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1625)
+  Источник: [apr_portable.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-521) · [Адаптер LMX: os.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1554) · [apr_portable.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_portable.h&lang=ru#line-524) · [Адаптер LMX: os.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_07485b534ce4c6c1).
 
@@ -7533,11 +7533,11 @@ Skip list хранит элементы в заданном порядке ср�
 | `mem`, `size` | Блок памяти и размер в байтах для выделения/освобождения через skip list. |
 | `sl1`, `sl2` | Два списка для merge: элементы переходят в `sl1`, `sl2` становится пустым. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L803)
+- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, допускающую дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L803):**
+  **Форма вызова [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732):**
 
   ```lm2
   os\apr\skiplist_add(input_sl input_data)
@@ -7545,17 +7545,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-615)
 
-  Источник: [apr_skiplist.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-233) · [Адаптер LMX: os.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-794) · [apr_skiplist.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-241) · [Адаптер LMX: os.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-794)
+  Источник: [apr_skiplist.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-233) · [Адаптер LMX: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-723) · [apr_skiplist.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-241) · [Адаптер LMX: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fc2536677cfcbb5d).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L840)
+- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, допускающую дубликаты.
 
-  **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L840):**
+  **Форма вызова [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769):**
 
   ```lm2
   os\apr\skiplist_add_compare(input_sl input_data input_comp)
@@ -7563,17 +7563,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-606)
 
-  Источник: [apr_skiplist.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-223) · [Адаптер LMX: os.lm2:830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-830) · [apr_skiplist.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-230) · [Адаптер LMX: os.lm2:830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-830)
+  Источник: [apr_skiplist.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-223) · [Адаптер LMX: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-759) · [apr_skiplist.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-230) · [Адаптер LMX: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-759)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_df2b4e2888d2fcb5).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L734)
+- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
 
   Установите в качестве function индексирования указанные function сравнения и перестройте index. Если index уже существует, он не будет заменен и function сравнения не будут изменены.
 
-  **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L734):**
+  **Форма вызова [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663):**
 
   ```lm2
   os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
@@ -7581,17 +7581,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-271)
 
-  Источник: [apr_skiplist.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-112) · [Адаптер LMX: os.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-725) · [apr_skiplist.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-122) · [Адаптер LMX: os.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-725)
+  Источник: [apr_skiplist.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-112) · [Адаптер LMX: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-654) · [apr_skiplist.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-122) · [Адаптер LMX: os.lm2:654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_0bac282c926a8a72).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L1027)
+- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
 
   Выделите memory, используя тот же механизм, что и для списка пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет выделена из пула или из списка свободных ресурсов, поддерживаемого списком пропуска. В противном случае memory будет выделена с использованием function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L1027):**
+  **Форма вызова [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956):**
 
   ```lm2
   os\apr\skiplist_alloc(input_sl input_size)
@@ -7599,17 +7599,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-84)
 
-  Источник: [apr_skiplist.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-67) · [Адаптер LMX: os.lm2:1017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1017) · [apr_skiplist.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:1017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1017)
+  Источник: [apr_skiplist.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-67) · [Адаптер LMX: os.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-946) · [apr_skiplist.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-76) · [Адаптер LMX: os.lm2:946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_24e99b44c16298b5).
 
   **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1583)
+- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
 
   Вернуть элемент узла списка пропуска
 
-  **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1583):**
+  **Форма вызова [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512):**
 
   ```lm2
   os\apr\skiplist_element(input_iter)
@@ -7617,17 +7617,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-433)
 
-  Источник: [apr_skiplist.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1577) · [apr_skiplist.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-201) · [Адаптер LMX: os.lm2:1577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1577)
+  Источник: [apr_skiplist.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-197) · [Адаптер LMX: os.lm2:1506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1506) · [apr_skiplist.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-201) · [Адаптер LMX: os.lm2:1506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1506)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_ee80e28f8c4b5c15).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L934)
+- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
 
   Верните следующий соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L934):**
+  **Форма вызова [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863):**
 
   ```lm2
   os\apr\skiplist_find(input_sl input_data input_iter)
@@ -7635,17 +7635,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-388)
 
-  Источник: [apr_skiplist.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-145) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924) · [apr_skiplist.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-153) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924)
+  Источник: [apr_skiplist.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-145) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853) · [apr_skiplist.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-153) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f869fdb583a2d3b1).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L975)
+- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
 
   Верните следующий соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L975):**
+  **Форма вызова [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904):**
 
   ```lm2
   os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
@@ -7653,17 +7653,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-381)
 
-  Источник: [apr_skiplist.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-131) · [Адаптер LMX: os.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-963) · [apr_skiplist.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-140) · [Адаптер LMX: os.lm2:963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-963)
+  Источник: [apr_skiplist.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-131) · [Адаптер LMX: os.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-892) · [apr_skiplist.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-140) · [Адаптер LMX: os.lm2:892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_817768bcb84df6eb).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L825)
+- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
 
   Освободите memory, используя тот же механизм, что и список пропуска. Если для apr_skiplist_init() был предоставлен пул, memory будет добавлена ​​в свободный список, поддерживаемый списком пропуска, и будет доступна для операций в списке пропуска или для других вызовов apr_skiplist_alloc(). В противном случае memory будет освобождена с помощью function heap стандартной библиотеки C.
 
-  **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L825):**
+  **Форма вызова [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754):**
 
   ```lm2
   os\apr\skiplist_free(input_sl input_mem)
@@ -7671,17 +7671,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-132)
 
-  Источник: [apr_skiplist.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-815) · [apr_skiplist.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-815)
+  Источник: [apr_skiplist.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-78) · [Адаптер LMX: os.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-744) · [apr_skiplist.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-88) · [Адаптер LMX: os.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-744)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_cb8814c0e4c1d123).
 
   **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1572)
+- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
 
   Возвращает список, поддерживаемый абстракцией списка пропуска.
 
-  **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1572):**
+  **Форма вызова [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501):**
 
   ```lm2
   os\apr\skiplist_getlist(input_sl)
@@ -7689,17 +7689,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-407)
 
-  Источник: [apr_skiplist.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-125) · [Адаптер LMX: os.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1566) · [apr_skiplist.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1566)
+  Источник: [apr_skiplist.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-125) · [Адаптер LMX: os.lm2:1495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1495) · [apr_skiplist.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-129) · [Адаптер LMX: os.lm2:1495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5e3d2b0d4304015e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1604)
+- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
 
   Возвращает высоту списка (количество путей пропуска) в O(1).
 
-  **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1604):**
+  **Форма вызова [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533):**
 
   ```lm2
   os\apr\skiplist_height(input_sl)
@@ -7707,17 +7707,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-805)
 
-  Источник: [apr_skiplist.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1598) · [apr_skiplist.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1598)
+  Источник: [apr_skiplist.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-340) · [Адаптер LMX: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1527) · [apr_skiplist.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-344) · [Адаптер LMX: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_5c8b710c41614701).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L811)
+- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
 
   Вставить элемент в skip list, если такого элемента в нём ещё нет, используя существующую function сравнения. Если function сравнения для списка не задана, элемент не вставляется и возвращается NULL.
 
-  **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L811):**
+  **Форма вызова [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740):**
 
   ```lm2
   os\apr\skiplist_insert(input_sl input_data)
@@ -7725,17 +7725,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-601)
 
-  Источник: [apr_skiplist.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-794) · [apr_skiplist.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-794)
+  Источник: [apr_skiplist.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-213) · [Адаптер LMX: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-723) · [apr_skiplist.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-221) · [Адаптер LMX: os.lm2:723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_6a9b950114caf5c0).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
+- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
 
   Вставьте элемент в список пропуска, используя указанную function сравнения, если он еще не существует.
 
-  **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L848):**
+  **Форма вызова [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777):**
 
   ```lm2
   os\apr\skiplist_insert_compare(input_sl input_data input_comp)
@@ -7743,17 +7743,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-592)
 
-  Источник: [apr_skiplist.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-830) · [apr_skiplist.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-210) · [Адаптер LMX: os.lm2:830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-830)
+  Источник: [apr_skiplist.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-203) · [Адаптер LMX: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-759) · [apr_skiplist.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-210) · [Адаптер LMX: os.lm2:759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-759)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_620e1ef06441c747).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L942)
+- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
 
   Верните последний соответствующий элемент в списке пропуска, используя текущую function сравнения.
 
-  **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L942):**
+  **Форма вызова [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871):**
 
   ```lm2
   os\apr\skiplist_last(input_sl input_data input_iter)
@@ -7761,17 +7761,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-400)
 
-  Источник: [apr_skiplist.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-168) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924) · [apr_skiplist.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-176) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924)
+  Источник: [apr_skiplist.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-168) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853) · [apr_skiplist.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-176) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_92d72ea72b5439b8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L959)
+- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
 
   Верните последний соответствующий элемент в списке пропуска, используя указанную function сравнения.
 
-  **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L959):**
+  **Форма вызова [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888):**
 
   ```lm2
   os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
@@ -7779,17 +7779,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-393)
 
-  Источник: [apr_skiplist.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-155) · [Адаптер LMX: os.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-947) · [apr_skiplist.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-164) · [Адаптер LMX: os.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-947)
+  Источник: [apr_skiplist.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-155) · [Адаптер LMX: os.lm2:876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-876) · [apr_skiplist.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-164) · [Адаптер LMX: os.lm2:876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_80a7b3bf158061a3).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1551)
+- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
 
   Объедините два списка пропуска. XXX SEMANTICS
 
-  **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1551):**
+  **Форма вызова [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480):**
 
   ```lm2
   os\apr\skiplist_merge(input_sl1 input_sl2)
@@ -7797,17 +7797,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-839)
 
-  Источник: [apr_skiplist.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:1544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1544) · [apr_skiplist.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-373) · [Адаптер LMX: os.lm2:1544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1544)
+  Источник: [apr_skiplist.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-368) · [Адаптер LMX: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1473) · [apr_skiplist.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-373) · [Адаптер LMX: os.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_64102e55fd811d81).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L1004)
+- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
 
   Возвращает следующий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L1004):**
+  **Форма вызова [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933):**
 
   ```lm2
   os\apr\skiplist_next(input_sl input_iter)
@@ -7815,17 +7815,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-415)
 
-  Источник: [apr_skiplist.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-995) · [apr_skiplist.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-995)
+  Источник: [apr_skiplist.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-179) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924) · [apr_skiplist.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-186) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_f648c139ab3a4f71).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1562)
+- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
 
   Верните первый элемент в списке пропуска, оставив элемент в списке пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1562):**
+  **Форма вызова [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491):**
 
   ```lm2
   os\apr\skiplist_peek(input_sl)
@@ -7833,17 +7833,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-790)
 
-  Источник: [apr_skiplist.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-327) · [Адаптер LMX: os.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1555) · [apr_skiplist.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1555)
+  Источник: [apr_skiplist.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-327) · [Адаптер LMX: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1484) · [apr_skiplist.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-332) · [Адаптер LMX: os.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_51fba7ba690bfc8a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L757)
+- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
 
   Возвращает первый элемент в списке пропуска, удаляя элемент из списка пропуска. NULL будет возвращен, если элементов нет.
 
-  **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L757):**
+  **Форма вызова [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686):**
 
   ```lm2
   os\apr\skiplist_pop(input_sl input_myfree)
@@ -7851,17 +7851,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-778)
 
-  Источник: [apr_skiplist.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-319) · [Адаптер LMX: os.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-748) · [apr_skiplist.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-748)
+  Источник: [apr_skiplist.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-319) · [Адаптер LMX: os.lm2:677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-677) · [apr_skiplist.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-325) · [Адаптер LMX: os.lm2:677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-677)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_043797c40684c978).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1610)
+- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
   Возвращает предопределенную максимальную высоту списка пропуска.
 
-  **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1610):**
+  **Форма вызова [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539):**
 
   ```lm2
   os\apr\skiplist_preheight(input_sl)
@@ -7869,17 +7869,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-810)
 
-  Источник: [apr_skiplist.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1598) · [apr_skiplist.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-350) · [Адаптер LMX: os.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1598)
+  Источник: [apr_skiplist.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-346) · [Адаптер LMX: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1527) · [apr_skiplist.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-350) · [Адаптер LMX: os.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2c93d4ebb5b045b7).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L1012)
+- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
 
   Вернуть предыдущий элемент в списке пропуска. Если iter указывает на значение NULL при записи, будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L1012):**
+  **Форма вызова [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941):**
 
   ```lm2
   os\apr\skiplist_previous(input_sl input_iter)
@@ -7887,17 +7887,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-424)
 
-  Источник: [apr_skiplist.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-995) · [apr_skiplist.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-995)
+  Источник: [apr_skiplist.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-188) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924) · [apr_skiplist.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-195) · [Адаптер LMX: os.lm2:924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_fe42934ba09fcd6c).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L866)
+- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
 
   Удалите элемент из списка пропуска, используя существующую function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX. Если для списка пропуска не задана function сравнения, элемент не будет удален и будет возвращен 0.
 
-  **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L866):**
+  **Форма вызова [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795):**
 
   ```lm2
   os\apr\skiplist_remove(input_sl input_data input_myfree)
@@ -7905,17 +7905,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-746)
 
-  Источник: [apr_skiplist.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853) · [apr_skiplist.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-303) · [Адаптер LMX: os.lm2:853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-853)
+  Источник: [apr_skiplist.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-292) · [Адаптер LMX: os.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-782) · [apr_skiplist.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-303) · [Адаптер LMX: os.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-782)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2c834201de754cbc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L775)
+- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
 
   Удалите все элементы из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L775):**
+  **Форма вызова [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704):**
 
   ```lm2
   os\apr\skiplist_remove_all(input_sl input_myfree)
@@ -7923,17 +7923,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-751)
 
-  Источник: [apr_skiplist.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-761) · [apr_skiplist.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-761)
+  Источник: [apr_skiplist.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-305) · [Адаптер LMX: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-690) · [apr_skiplist.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-310) · [Адаптер LMX: os.lm2:690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_c00c04170f05d87a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L901)
+- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
 
   Удалите элемент из списка пропуска, используя указанную function сравнения для поиска элемента. В случае дубликатов первая запись будет удалена. Если элемент не найден, будет возвращен 0. В противном случае будет возвращен heightXXX.
 
-  **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L901):**
+  **Форма вызова [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830):**
 
   ```lm2
   os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
@@ -7941,17 +7941,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-717)
 
-  Источник: [apr_skiplist.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-887) · [apr_skiplist.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-887)
+  Источник: [apr_skiplist.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-279) · [Адаптер LMX: os.lm2:816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-816) · [apr_skiplist.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-289) · [Адаптер LMX: os.lm2:816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_50c47cb3e95e2f9a).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L990)
+- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
 
   Удалить узел из списка пропуска.
 
-  **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L990):**
+  **Форма вызова [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919):**
 
   ```lm2
   os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
@@ -7959,17 +7959,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-700)
 
-  Источник: [apr_skiplist.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-980) · [apr_skiplist.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-275) · [Адаптер LMX: os.lm2:980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-980)
+  Источник: [apr_skiplist.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-269) · [Адаптер LMX: os.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-909) · [apr_skiplist.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-275) · [Адаптер LMX: os.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_801e2b4b717d26fa).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L882)
+- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
 
   Добавьте элемент в список пропуска, используя существующую function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L882):**
+  **Форма вызова [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811):**
 
   ```lm2
   os\apr\skiplist_replace(input_sl input_data input_myfree)
@@ -7977,17 +7977,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-630)
 
-  Источник: [apr_skiplist.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-257) · [Адаптер LMX: os.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-870) · [apr_skiplist.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-266) · [Адаптер LMX: os.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-870)
+  Источник: [apr_skiplist.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-257) · [Адаптер LMX: os.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-799) · [apr_skiplist.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-266) · [Адаптер LMX: os.lm2:799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_7ffec6ccde8ab614).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L919)
+- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
 
   Добавьте элемент в список пропуска, используя указанную function сравнения, удалив существующие дубликаты. Если для списка пропуска не задана function сравнения, элемент не будет вставлен, не будет заменен и будет возвращен NULL.
 
-  **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L919):**
+  **Форма вызова [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848):**
 
   ```lm2
   os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
@@ -7995,17 +7995,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_skiplist.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-620)
 
-  Источник: [apr_skiplist.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-905) · [apr_skiplist.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-253) · [Адаптер LMX: os.lm2:905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-905)
+  Источник: [apr_skiplist.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-243) · [Адаптер LMX: os.lm2:834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-834) · [apr_skiplist.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-253) · [Адаптер LMX: os.lm2:834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_b18dff08a1e78bca).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1620)
+- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
 
   Возвращает размер списка (количество элементов) в O(1).
 
-  **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1620):**
+  **Форма вызова [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549):**
 
   ```lm2
   os\apr\skiplist_size(input_sl)
@@ -8017,15 +8017,15 @@ Skip list хранит элементы в заданном порядке ср�
   Сравним результат `skiplist_size` с порогом 16, включая саму границу.
 
   ```lm2
-  size_t: measured := os\apr\skiplist_size(sl)
-  int: atLeast16 := measured >= 16
+  measured :size_t os\apr\skiplist_size(sl)
+  atLeast16 :int (measured >= 16)
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
   **Реализация C:** [apr_skiplist.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-800)
 
-  Источник: [apr_skiplist.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-334) · [Адаптер LMX: os.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1614) · [apr_skiplist.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-338) · [Адаптер LMX: os.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1614)
+  Источник: [apr_skiplist.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-334) · [Адаптер LMX: os.lm2:1543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1543) · [apr_skiplist.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_skiplist.h&lang=ru#line-338) · [Адаптер LMX: os.lm2:1543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-1543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_22aaadfb0d4800eb).
 
@@ -8041,41 +8041,41 @@ Skip list хранит элементы в заданном порядке ср�
 | `buffer`, `len` | UCS-2 → UTF-8 пишет `buffer` с заданной ёмкость в байтах `len`. |
 | `a`, `b`, `n` | Case-insensitive compare получает две строки; `n` ограничивает сравнение первыми `n` байтами. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2476)
+- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
 
-  **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2476):**
+  **Форма вызова [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181):**
 
   ```lm2
   os\gb\char_first_occurence(input_str input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6260) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  **Реализация в заголовке:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6260) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
-  Источник: [gb.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1381) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  Источник: [gb.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1381) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_0a3ec27a5f0de4c9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1381 (gb: gb_char_first_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1381) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1381 (gb: gb_char_first_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1381) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2121)
+- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
 
-  **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2121):**
+  **Форма вызова [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030):**
 
   ```lm2
   os\gb\char_is_alpha(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6040) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6040) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-  Источник: [gb.h:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1357) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  Источник: [gb.h:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1357) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_79d4dc89deacd6e8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1357 (gb: gb_char_is_alpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1357) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1357 (gb: gb_char_is_alpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1357) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2126)
+- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
 
-  **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2126):**
+  **Форма вызова [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035):**
 
   ```lm2
   os\gb\char_is_alphanumeric(input_c)
@@ -8088,7 +8088,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   ```lm2
   ReadCharIsAlphanumeric:
-      char: c
+      c :char
       return: os\gb\b32
       run:
           return: os\gb\char_is_alphanumeric(c)
@@ -8096,83 +8096,83 @@ Skip list хранит элементы в заданном порядке ср�
 
   При вызове `run` получим значение типа `b32`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:6047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6047) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [gb.h:6047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6047) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-  Источник: [gb.h:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1358) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  Источник: [gb.h:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1358) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_b9545684c2539ab4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1358 (gb: gb_char_is_alphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1358) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1358 (gb: gb_char_is_alphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1358) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
 
-  **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2131):**
+  **Форма вызова [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040):**
 
   ```lm2
   os\gb\char_is_digit(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6026) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6026) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-  Источник: [gb.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1355) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  Источник: [gb.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1355) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_90e1c678f2d290b2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1355 (gb: gb_char_is_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1355) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1355 (gb: gb_char_is_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1355) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2136)
+- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
 
-  **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2136):**
+  **Форма вызова [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045):**
 
   ```lm2
   os\gb\char_is_hex_digit(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6032) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6032) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-  Источник: [gb.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1356) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  Источник: [gb.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1356) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_8d0622a2860cb52c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1356 (gb: gb_char_is_hex_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1356) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1356 (gb: gb_char_is_hex_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1356) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2141)
+- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
-  **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2141):**
+  **Форма вызова [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050):**
 
   ```lm2
   os\gb\char_is_space(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6015) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6015) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-  Источник: [gb.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1354) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  Источник: [gb.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1354) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_753a3e0d92b56f2c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1354 (gb: gb_char_is_space)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1354) · [Адаптер LMX: os.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2116)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1354 (gb: gb_char_is_space)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1354) · [Адаптер LMX: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2025)
 
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2482)
+- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
 
-  **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2482):**
+  **Форма вызова [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187):**
 
   ```lm2
   os\gb\char_last_occurence(input_str input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6271) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  **Реализация в заголовке:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6271) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
-  Источник: [gb.h:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1382) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  Источник: [gb.h:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1382) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fe1614ca8209e761).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1382 (gb: gb_char_last_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1382) · [Адаптер LMX: os.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2469)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1382 (gb: gb_char_last_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1382) · [Адаптер LMX: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2174)
 
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2107)
+- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
 
   /////////////////////////////////////////////////////////////
 
-  **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2107):**
+  **Форма вызова [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016):**
 
   ```lm2
   os\gb\char_to_lower(input_c)
@@ -8185,131 +8185,131 @@ Skip list хранит элементы в заданном порядке ср�
 
   </details>
 
-  **Реализация в заголовке:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  **Реализация в заголовке:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
-  Источник: [gb.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1346) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101) · [gb.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1352) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  Источник: [gb.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1346) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010) · [gb.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1352) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c74dca6e262e96e0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1352 (gb: gb_char_to_lower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1352) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1352 (gb: gb_char_to_lower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1352) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2112)
+- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
 
-  **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2112):**
+  **Форма вызова [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021):**
 
   ```lm2
   os\gb\char_to_upper(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6009) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  **Реализация в заголовке:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6009) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
-  Источник: [gb.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1353) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  Источник: [gb.h:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1353) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_44b76cc98929ab3d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1353 (gb: gb_char_to_upper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1353) · [Адаптер LMX: os.lm2:2101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2101)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1353 (gb: gb_char_to_upper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1353) · [Адаптер LMX: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2010)
 
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2150)
+- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
 
-  **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2150):**
+  **Форма вызова [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059):**
 
   ```lm2
   os\gb\digit_to_int(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6051) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  **Реализация в заголовке:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6051) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
-  Источник: [gb.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1359) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  Источник: [gb.h:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1359) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_897f8836c285c580).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1359 (gb: gb_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1359) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1359 (gb: gb_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1359) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2155)
+- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
 
-  **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2155):**
+  **Форма вызова [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064):**
 
   ```lm2
   os\gb\hex_digit_to_int(input_c)
   ```
 
-  **Реализация в заголовке:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6055) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  **Реализация в заголовке:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6055) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
-  Источник: [gb.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1360) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  Источник: [gb.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1360) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_be538fc6bd3a4758).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1360 (gb: gb_hex_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1360) · [Адаптер LMX: os.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2145)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1360 (gb: gb_hex_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1360) · [Адаптер LMX: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2054)
 
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2573)
+- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
 
-  **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2573):**
+  **Форма вызова [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278):**
 
   ```lm2
   os\gb\i64_to_str(input_value input_string input_base)
   ```
 
-  **Реализация в заголовке:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6403) · [Адаптер LMX: os.lm2:2565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2565)
+  **Реализация в заголовке:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6403) · [Адаптер LMX: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2270)
 
-  Источник: [gb.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1392) · [Адаптер LMX: os.lm2:2565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2565)
+  Источник: [gb.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1392) · [Адаптер LMX: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_390abbf68a7bc06a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1392 (gb: gb_i64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1392) · [Адаптер LMX: os.lm2:2565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2565)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1392 (gb: gb_i64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1392) · [Адаптер LMX: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2270)
 
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2886)
+- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
-  **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2886):**
+  **Форма вызова [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591):**
 
   ```lm2
   os\gb\u64_to_str(input_value input_string input_base)
   ```
 
-  **Реализация в заголовке:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6429) · [Адаптер LMX: os.lm2:2878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2878)
+  **Реализация в заголовке:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6429) · [Адаптер LMX: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2583)
 
-  Источник: [gb.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1393) · [Адаптер LMX: os.lm2:2878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2878)
+  Источник: [gb.h:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1393) · [Адаптер LMX: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_fd31bd3085212627).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1393 (gb: gb_u64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1393) · [Адаптер LMX: os.lm2:2878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2878)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1393 (gb: gb_u64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1393) · [Адаптер LMX: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2583)
 
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2873)
+- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
 
-  **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2873):**
+  **Форма вызова [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578):**
 
   ```lm2
   os\gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6810) · [Адаптер LMX: os.lm2:2864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2864)
+  **Реализация в заголовке:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6810) · [Адаптер LMX: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2569)
 
-  Источник: [gb.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1408) · [Адаптер LMX: os.lm2:2864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2864)
+  Источник: [gb.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1408) · [Адаптер LMX: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_e830254c2dc3628b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1408 (gb: gb_ucs2_to_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1408) · [Адаптер LMX: os.lm2:2864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2864)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1408 (gb: gb_ucs2_to_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1408) · [Адаптер LMX: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2569)
 
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L3033)
+- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
 
-  **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L3033):**
+  **Форма вызова [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738):**
 
   ```lm2
   os\gb\ucs2_to_utf8_buf(input_str)
   ```
 
-  **Реализация в заголовке:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6854) · [Адаптер LMX: os.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3028)
+  **Реализация в заголовке:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6854) · [Адаптер LMX: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2733)
 
-  Источник: [gb.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1410) · [Адаптер LMX: os.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3028)
+  Источник: [gb.h:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1410) · [Адаптер LMX: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_17c6a93c9c3793df).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1410 (gb: gb_ucs2_to_utf8_buf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1410) · [Адаптер LMX: os.lm2:3028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3028)
+  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1410 (gb: gb_ucs2_to_utf8_buf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1410) · [Адаптер LMX: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2733)
 
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L497)
+- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
 
   Пара прототипов function на случай, если на какой-то платформе их нет.
 
-  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L497):**
+  **Форма вызова [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426):**
 
   ```lm2
   os\apr\strcasecmp(input_a input_b)
@@ -8324,15 +8324,15 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_cpystrn.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-248)
 
-  Источник: [apr_cpystrn.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-246) · [apr_general.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-490)
+  Источник: [apr_cpystrn.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-246) · [apr_general.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-121) · [Адаптер LMX: os.lm2:419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_bb9748c98bd1db26).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Строковый тип](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D1%8B%D0%B9_%D1%82%D0%B8%D0%BF) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L539)
+- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
 
-  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L539):**
+  **Форма вызова [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468):**
 
   ```lm2
   os\apr\strncasecmp(input_a input_b input_n)
@@ -8340,7 +8340,7 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Реализация C:** [apr_cpystrn.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-267)
 
-  Источник: [apr_general.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-531)
+  Источник: [apr_general.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=ru#line-133) · [Адаптер LMX: os.lm2:460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-460)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr.ru.md#method-capi_2fdef6af28758033).
 
@@ -8355,13 +8355,13 @@ Skip list хранит элементы в заданном порядке ср�
 LowercaseLetter:
     return: char
     run:
-        char: code := 65
+        code :char 65
         return: os\gb\char_to_lower(code)
 ```
 
 Получим код 97, то есть букву a. Этот приём подходит для одиночных букв ASCII.
 
-[`gb_char_to_lower`](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c74dca6e262e96e0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L54) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L68)
+[`gb_char_to_lower`](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c74dca6e262e96e0) · [Исходные данные](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L48) · [Проверка вызова](../../docs/core_catalog/bindings/bundles_extra_gb.help.lm2#L61)
 
 **Практические примеры**
 
@@ -8377,11 +8377,11 @@ LowercaseLetter:
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | Allocator callback получает тип операции, размер и выравнивание в байтах и прежний участок для resize. |
 | `addr`, `vm`, `ptr` | `vm` alloc/free получает желаемый адрес/описание отображения; scratch is_in_use проверяет принадлежность `ptr` активной scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L3023)
+- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
-  **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L3023):**
+  **Форма вызова [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728):**
 
   ```lm2
   os\gb\scratch_allocator(input_s)
@@ -8394,7 +8394,7 @@ LowercaseLetter:
 
   ```lm2
   ReadScratchAllocator:
-      @os\gb\gbScratchMemory: s
+      s :@os\gb\gbScratchMemory
       return: os\gb\gbAllocator
       run:
           return: os\gb\scratch_allocator(s)
@@ -8402,107 +8402,107 @@ LowercaseLetter:
 
   При вызове `run` получим значение типа `gbAllocator`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:5715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5715) · [Адаптер LMX: os.lm2:3016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3016)
+  **Реализация в заголовке:** [gb.h:5715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5715) · [Адаптер LMX: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721)
 
-  Источник: [gb.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1287) · [Адаптер LMX: os.lm2:3016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3016) · [gb.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1288) · [Адаптер LMX: os.lm2:3016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3016)
+  Источник: [gb.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1287) · [Адаптер LMX: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721) · [gb.h:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1288) · [Адаптер LMX: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_9ae8f54c876bbf9a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1288 (gb: gb_scratch_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1288) · [Адаптер LMX: os.lm2:3016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3016)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1288 (gb: gb_scratch_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1288) · [Адаптер LMX: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721)
 
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2594)
+- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
 
-  **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2594):**
+  **Форма вызова [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299):**
 
   ```lm2
   os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
-  Источник: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1289) · [Адаптер LMX: os.lm2:2578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2578)
+  Источник: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1289) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_816fd9b4a53d7376).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1289 (gb: gb_scratch_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1289) · [Адаптер LMX: os.lm2:2578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2578)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1289 (gb: gb_scratch_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1289) · [Адаптер LMX: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
 
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2833)
+- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
 
-  **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2833):**
+  **Форма вызова [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538):**
 
   ```lm2
   os\gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
-  **Реализация в заголовке:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5707) · [Адаптер LMX: os.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2825)
+  **Реализация в заголовке:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5707) · [Адаптер LMX: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
 
-  Источник: [gb.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1284) · [Адаптер LMX: os.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2825)
+  Источник: [gb.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1284) · [Адаптер LMX: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_32dfc451a0b98b17).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1284 (gb: gb_scratch_memory_is_in_use)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1284) · [Адаптер LMX: os.lm2:2825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2825)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1284 (gb: gb_scratch_memory_is_in_use)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1284) · [Адаптер LMX: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
 
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2963)
+- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
 
-  **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2963):**
+  **Форма вызова [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668):**
 
   ```lm2
   os\gb\temp_arena_memory_begin(input_arena)
   ```
 
-  **Реализация в заголовке:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5410) · [Адаптер LMX: os.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2958)
+  **Реализация в заголовке:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5410) · [Адаптер LMX: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
 
-  Источник: [gb.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1187) · [Адаптер LMX: os.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2958)
+  Источник: [gb.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1187) · [Адаптер LMX: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f14fc4a2feff298c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1187 (gb: gb_temp_arena_memory_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1187) · [Адаптер LMX: os.lm2:2958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2958)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1187 (gb: gb_temp_arena_memory_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1187) · [Адаптер LMX: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
 
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2356)
+- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
 
-  **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2356):**
+  **Форма вызова [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121):**
 
   ```lm2
   os\gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
-  **Реализация в заголовке:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5418) · [Адаптер LMX: os.lm2:2352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2352)
+  **Реализация в заголовке:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5418) · [Адаптер LMX: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
 
-  Источник: [gb.h:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1188) · [Адаптер LMX: os.lm2:2352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2352)
+  Источник: [gb.h:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1188) · [Адаптер LMX: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_10f36c3774c9eb99).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1188 (gb: gb_temp_arena_memory_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1188) · [Адаптер LMX: os.lm2:2352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2352)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1188 (gb: gb_temp_arena_memory_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1188) · [Адаптер LMX: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
 
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2606)
+- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
 
-  **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2606):**
+  **Форма вызова [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311):**
 
   ```lm2
   os\gb\vm_alloc(input_addr input_size)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5190) · [Адаптер LMX: os.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2599) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5251) · [Адаптер LMX: os.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2599)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5190) · [Адаптер LMX: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5251) · [Адаптер LMX: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
 
-  Источник: [gb.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069) · [Адаптер LMX: os.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2599)
+  Источник: [gb.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069) · [Адаптер LMX: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_afb4501447584fdf).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1069 (gb: gb_vm_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069) · [Адаптер LMX: os.lm2:2599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2599)
+  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Менеджер памяти](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D0%BD%D0%B5%D0%B4%D0%B6%D0%B5%D1%80_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1069 (gb: gb_vm_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069) · [Адаптер LMX: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
 
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2400)
+- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
 
-  **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2400):**
+  **Форма вызова [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141):**
 
   ```lm2
   os\gb\vm_free(input_vm)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5198) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5259) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  **Реализация в заголовке — варианты исходников:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5198) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5259) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
-  Источник: [gb.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1070) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  Источник: [gb.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1070) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_f2960eb1fea78028).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1070 (gb: gb_vm_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1070) · [Адаптер LMX: os.lm2:2395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2395)
+  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:1070 (gb: gb_vm_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1070) · [Адаптер LMX: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2136)
 
 ### Платформа и возможности процессора
 
@@ -8513,25 +8513,25 @@ LowercaseLetter:
 | `width`, `height`, `bits_per_pixel` | Размеры в пикселях и число битов на пиксель формируют значение gbVideoMode. |
 | `mode` | Готовое gbVideoMode передаётся проверке доступности выбранного режима. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2429)
+- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
 
-  **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2429):**
+  **Форма вызова [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158):**
 
   ```lm2
   os\gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
-  **Реализация в заголовке:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10763) · [Адаптер LMX: os.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2422)
+  **Реализация в заголовке:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10763) · [Адаптер LMX: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2151)
 
-  Источник: [gb.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2495) · [Адаптер LMX: os.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2422)
+  Источник: [gb.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2495) · [Адаптер LMX: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_d43d557636583d92).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2495 (gb: gb_video_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2495) · [Адаптер LMX: os.lm2:2422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2422)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2495 (gb: gb_video_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2495) · [Адаптер LMX: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2151)
 
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2378)
+- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
 
-  **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2378):**
+  **Форма вызова [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131):**
 
   ```lm2
   os\gb\video_mode_is_valid(input_mode)
@@ -8544,7 +8544,7 @@ LowercaseLetter:
 
   ```lm2
   ReadVideoModeIsValid:
-      os\gb\gbVideoMode: mode
+      mode :os\gb\gbVideoMode
       return: os\gb\b32
       run:
           return: os\gb\video_mode_is_valid(mode)
@@ -8552,12 +8552,12 @@ LowercaseLetter:
 
   При вызове `run` получим значение типа `b32`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация в заголовке:** [gb.h:10771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10771) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
+  **Реализация в заголовке:** [gb.h:10771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-10771) · [Адаптер LMX: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2126)
 
-  Источник: [gb.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2496) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
+  Источник: [gb.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2496) · [Адаптер LMX: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_gb.ru.md#method-capi_c9110a952cdb67a9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2496 (gb: gb_video_mode_is_valid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2496) · [Адаптер LMX: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
+  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Исходник C: gb.h:2496 (gb: gb_video_mode_is_valid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-2496) · [Адаптер LMX: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2126)
 
 [Все группы операторов](../operators.ru.md)

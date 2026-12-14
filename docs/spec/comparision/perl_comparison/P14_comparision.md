@@ -33,8 +33,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 409 | 813 | 26 |
-| LMX функциональный | 261 | 356 | 13 |
+| LMX процедурный | 411 | 811 | 26 |
+| LMX функциональный | 267 | 361 | 13 |
 | Perl | <span style="color:#176233"><u>170</u></span> | 220 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -43,12 +43,12 @@
 
 ```lmx
 Example:
-    []char: text
-    int: columns
+    text :[]char
+    columns :int
     return: @
     run:
-        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
+        throws: copy(@(sys.resize\throws)) copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
         int:
             empty := 0
             begin := 0
@@ -57,41 +57,41 @@ Example:
             if: i = length(text) || text[i] = ','
                 if: i = begin
                     empty += 1
-                []char: part := []
-                sys\resize(part, i - begin)
-                int: j := 0
+                part :[]char []
+                sys.resize(part, i - begin)
+                j :int 0
                 while: j < length(part)
                     part[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out, (part record))
+                FxSeqPush\append(out, (record(part)))
                 if: i = length(text)
                     return: (out; length(out) = columns; empty)
                 begin := i + 1
             i += 1
 ```
 
-[Полный исходник](source/lmx/procedural/P14.lm3). 409 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P14.lm3). 411 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Empty:
-    []char: text
+    text :[]char
     return: int
     test:
         return: length(text) = 0
 
 Example:
-    []char: text
-    int: columns
+    text :[]char
+    columns :int
     return: @
     run:
-        throws: copy(@byteText\throws) copy(@split\throws) copy(@count\throws)
-        @: fields := split(byteText(text), ",")
-        return: (fields; length(fields) = columns; count(fields, @Empty\test))
+        throws: copy(@(byteText\throws)) copy(@(split\throws)) copy(@(count\throws))
+        fields :@ split(byteText(text), ",")
+        return: (fields; length(fields) = columns; count(fields, @(Empty\test)))
 ```
 
-[Полный исходник](source/lmx/P14.lm3). 261 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P14.lm3). 267 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

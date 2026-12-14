@@ -14,23 +14,23 @@
 
 ```lmx
 Options:
-    int: value count price
+    value :int, count :int, price :int
     return: @
     withCount:
-        up.int\count := value
-        return: @up.
+        \count := value
+        return: @\
     withPrice:
-        up.int\price := value
-        return: @up.
+        \price := value
+        return: @\
 
 Demo:
     return: int
     run:
-        @: options := Options\withCount(3)\withPrice(7)
-        return: options\int\count * options\int\price
+        options :@ Options\withCount(3)\withPrice(7)
+        return: options\count * options\price
 ```
 
-Параметр `value` стоит первым. Оба метода меняют поля через `up.` и возвращают адрес `Options`.
+Параметр `value` стоит первым. Оба метода меняют поля через `node` и возвращают адрес `Options`.
 
 [Отдельный листинг](examples/lmx/079_fluent_interface.lm3)
 
@@ -75,7 +75,7 @@ def demo():
 
 ## Разбор LMX
 
-Параметр `value` стоит первым. Оба метода меняют поля через `up.` и возвращают адрес `Options`.
+Параметр `value` стоит первым. Оба метода меняют поля через `node` и возвращают адрес `Options`.
 
 ## Сопоставление
 
@@ -85,7 +85,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 226 | 14 |
+| LMX | 204 | 14 |
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 

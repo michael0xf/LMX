@@ -14,24 +14,24 @@ The map preserves the order of first insertion. The atomic port guarantees commi
 
 ```lmx
 Work:
-    @: dirty db
+    dirty :@, db :@
     int: id cents
     mark:
-        up.@\dirty\set(id cents)
+        \dirty\set(id cents)
     writeAll:
-        @: rows := up.@\dirty\entries()
-        int: i := 0
+        rows :@ \dirty\entries()
+        i :int 0
         while: i < length(rows)
-            @: row := rows[i]
-            up.@\db\upsert(row\int\id row\int\cents)
+            row :@ rows[i]
+            \db\upsert(row\id row\cents)
             i += 1
     ---
     flush:
-        up.@\db\atomic(body := writeAll)
-        up.@\dirty\clear()
+        \db\atomic(body := writeAll)
+        \dirty\clear()
 ```
 
-dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. `up.` selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
+dirty is an explicitly supplied ordinary map with set/entries/clear; db is a port with upsert/atomic. atomic calls the callback once within a transaction; the adapter implements commit/rollback. `\` selects the state of this Unit of Work. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract.
 
 [Standalone listing](examples/lmx/017_unit_of_work.lm3)
 
@@ -82,7 +82,7 @@ Python uses dict, C# uses Dictionary, and LMX uses the supplied map. In all thre
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 242 | 16 |
+| LMX | 201 | 16 |
 | Python | 233 | 11 |
 | C# | 339 | 14 |
 

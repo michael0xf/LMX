@@ -1,6 +1,6 @@
 Fits:
     []int: required available
-    int: i
+    i :int
     return: int
     accepts:
         return: required[i] > 0 && required[i] <= available[i]
@@ -9,7 +9,7 @@ Example:
     []int: required available
     return: int
     run:
-        throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@all\throws)
+        throws: copy(@(partial\throws)) copy(@(FxSeqRange\range\throws)) copy(@(all\throws))
         if: length(required) != length(available)
             return: 0
-        return: all(range(0, length(required), 1), partial(@Fits\accepts, (required; available)))
+        return: all(range(0, length(required), 1), partial(@(Fits\accepts), (required; available)))

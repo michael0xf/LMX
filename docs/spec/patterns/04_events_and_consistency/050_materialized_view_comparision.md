@@ -14,23 +14,22 @@ ProjectionMessage получает события (seq=1,delta=10),(2,5),дуб�
 
 ```lmx
 ProjectionMessage:
-    int:
-        total := 0
-        last := 0
-        seq
-        delta
+    total :int 0
+    last :int 0
+    seq :int
+    delta :int
     return: int
     apply:
         throws: Gap
-        if: seq <= up.int\last
+        if: seq <= \last
             return: query()
-        if: seq != up.int\last + 1
+        if: seq != \last + 1
             throw: Gap()
-        up.int\total += delta
-        up.int\last := seq
+        \total += delta
+        \last := seq
         return: query()
     query:
-        return: up.int\total
+        return: \total
 ```
 
 Один Message владеет total/last. Параметры seq/delta приходят по Message или HTTP intake, apply изменяет только собственный граф. Возврат query не сканирует исходный журнал.
@@ -81,7 +80,7 @@ func (p *Projection) Query() int { return p.Total }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 220 | 18 |
+| LMX | 188 | 17 |
 | Java | 205 | 11 |
 | Go | 269 | 11 |
 

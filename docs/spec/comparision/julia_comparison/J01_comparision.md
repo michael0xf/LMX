@@ -30,8 +30,8 @@ Julia-диапазон включает достижимую правую гра
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 381 | 606 | 18 |
-| LMX функциональный | <span style="color:#176233"><u>101</u></span> | 143 | 6 |
+| LMX процедурный | 373 | 594 | 18 |
+| LMX функциональный | <span style="color:#176233"><u>103</u></span> | 145 | 6 |
 | Julia | 109 | 162 | 3 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -43,23 +43,23 @@ Example:
     int: start stop step
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) SequenceStep SequenceSize
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(sys.resize\throws)) SequenceStep SequenceSize
         if: step = 0
             throw: SequenceStep()
-        []int: out := []
-        @: info := FxSeqInfo\get(out)
-        bigint: value := start
+        out :[]int []
+        info :@ FxSeqInfo\get(out)
+        value :bigint start
         while: (step > 0 && value < stop) || (step < 0 && value > stop)
-            if: length(out) = info\int\maxLength
+            if: length(out) = info\maxLength
                 throw: SequenceSize()
-            int: at := length(out)
-            sys\resize(out, at + 1)
+            at :int length(out)
+            sys.resize(out, at + 1)
             out[at] := value
             value += step
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J01.lm3). 381 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J01.lm3). 373 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -68,11 +68,11 @@ Example:
     int: start stop step
     return: @
     run:
-        throws: copy(@FxSeqRange\range\throws)
+        throws: copy(@(FxSeqRange\range\throws))
         return: range(start stop step)
 ```
 
-[Полный исходник](source/lmx/J01.lm3). 101 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J01.lm3). 103 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

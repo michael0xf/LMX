@@ -14,19 +14,18 @@ Integer units eliminate rounding. Concurrent access requires a Message owner or 
 
 ```lmx
 Account:
-    int:
-        balance := 100
-        amount
+    balance :int 100
+    amount :int
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > up.int\balance
+        if: amount < 0 || amount > \balance
             throw: Funds()
-        up.int\balance -= amount
-        return: up.int\balance
+        \balance -= amount
+        return: \balance
 ```
 
-up.balance is the explicit domain state of the selected instance. An ordinary balance := ... would change the local call location.
+\balance is the explicit domain state of the selected instance. An ordinary balance := ... would change the local call location.
 
 [Standalone listing](examples/lmx/024_domain_model.lm3)
 
@@ -67,7 +66,7 @@ The data and the rule belong to one domain component in every language; there is
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 154 | 11 |
+| LMX | 132 | 10 |
 | Python | 179 | 6 |
 | C# | 224 | 9 |
 

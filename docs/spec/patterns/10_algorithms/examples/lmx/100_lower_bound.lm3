@@ -3,7 +3,7 @@ LowerBoundStep:
     int: low high
     return: int
     search:
-        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws)
+        throws: copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws))
         int: begin := low, finish := high
         if: begin >= finish
             return: begin
@@ -11,7 +11,7 @@ LowerBoundStep:
             sourceItems := items
             searchKey := needle
             comparator := less
-        int: middle := begin + (finish - begin) / 2
+        middle :int (begin + (finish - begin) / 2)
         @:
             item := FxSeqRead\read(sourceItems middle)
             flag := FxApply\apply(comparator, FxTwo\make(item searchKey))
@@ -23,10 +23,10 @@ LowerBound:
     @: items needle less
     return: int
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@LowerBoundStep\search\throws)
-        @: sourceItems := items
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(LowerBoundStep\search\throws))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 0
         return: LowerBoundStep\search(sourceItems needle less 0 count)

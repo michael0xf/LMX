@@ -12,24 +12,24 @@
 
 ```lmx
 Product:
-    int: payload := 0
+    payload :int 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            return: derive(@Product, (int: payload := 10))
+            return: derive(@Product, (payload :int 10))
         large:
-            return: derive(@Product, (int: payload := 20))
+            return: derive(@Product, (payload :int 20))
 
 add1:
-    @: product
+    product :@
     return: int
     execute:
         return: product\read() + 1
     demo:
-        int: first := execute(Product\create\small())
+        first :int execute(Product\create\small())
         return: first + execute(Product\create\large())
 ```
 
@@ -293,14 +293,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 312 | 471 | 20 | 1.00× |
-| Python | 328 | 461 | 24 | 1.05× |
-| Java | 411 | 701 | 35 | 1.32× |
-| C++ | 297 | 443 | 27 | 0.95× |
-| C# | 395 | 640 | 29 | 1.27× |
-| TypeScript | 394 | 546 | 27 | 1.26× |
-| Go | 390 | 503 | 29 | 1.25× |
-| Rust | 364 | 526 | 30 | 1.17× |
+| LMX | 304 | 459 | 20 | 1.00× |
+| Python | 328 | 461 | 24 | 1.08× |
+| Java | 411 | 701 | 35 | 1.35× |
+| C++ | 297 | 443 | 27 | 0.98× |
+| C# | 395 | 640 | 29 | 1.30× |
+| TypeScript | 394 | 546 | 27 | 1.30× |
+| Go | 390 | 503 | 29 | 1.28× |
+| Rust | 364 | 526 | 30 | 1.20× |
 
 ## Источники
 

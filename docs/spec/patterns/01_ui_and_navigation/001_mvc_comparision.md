@@ -14,30 +14,30 @@
 
 ```lmx
 Model:
-    int: count := 5
+    count :int 5
     increment:
-        up.int\count += 1
+        \count += 1
 
 View:
-    @: model := @Model
+    model :@ @Model
     return: int
     render:
-        return: model\int\count
+        return: model\count
 
 Controller:
-    @: model := @Model
+    model :@ @Model
     click:
         model\increment()
 
 Demo:
     return: int
     run:
-        Model\int\count := 5
+        Model\count := 5
         Controller\click()
         return: View\render()
 ```
 
-Вызов `Demo\run()`. Контроллер просит модель увеличить поле `up.count`. После этого представление читает обновлённое значение. Действия выполняются по очереди.
+Вызов `Demo\run()`. Контроллер просит модель увеличить поле `\count`. После этого представление читает обновлённое значение. Действия выполняются по очереди.
 
 [Отдельный листинг](examples/lmx/001_mvc.lm3)
 
@@ -102,7 +102,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 228 | 19 |
+| LMX | 206 | 19 |
 | TypeScript | 302 | 14 |
 | C# | 422 | 21 |
 

@@ -10,22 +10,22 @@
 
 ```lmx
 CapturePrototype:
-    int: saved := 0
-    @: operation := 0
+    saved :int 0
+    operation :@ 0
     inputs:
-        int: second
+        second :int
         return: int
         apply:
-            @: owner := parent()
-            return: owner\@\operation(owner\int\saved second)
+            owner :@ parent()
+            return: owner\operation(owner\saved second)
 
 Curry:
-    @: binary
-    int: first
+    binary :@
+    first :int
     return: @
     capture:
-        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))
-        return: @instance\inputs\apply
+        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))
+        return: @(instance\inputs\apply)
 
 Addition:
     int: first second
@@ -37,13 +37,13 @@ ClosureProbe:
     return: int
     run:
         @:
-            add5 := Curry\capture(@Addition\add, 5)
-            add100 := Curry\capture(@Addition\add, 100)
-        int: saved := 1000
+            add5 := Curry\capture(@(Addition\add), 5)
+            add100 := Curry\capture(@(Addition\add), 100)
+        saved :int 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](source/lmx/procedural/H03.lm3). 507 непробельных символов; 29 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H03.lm3). 493 непробельных символов; 29 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -57,15 +57,15 @@ Addition:
 ClosureProbe:
     return: int
     run:
-        throws: copy(@partial\throws)
+        throws: copy(@(partial\throws))
         @:
-            add5 := partial(@Addition\add, (5))
-            add100 := partial(@Addition\add, (100))
-        int: saved := 1000
+            add5 := partial(@(Addition\add), (5))
+            add100 := partial(@(Addition\add), (100))
+        saved :int 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](source/lmx/H03.lm3). 242 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/H03.lm3). 246 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -106,6 +106,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 507 | 29 |
-| LMX — функциональный | 242 | 14 |
+| LMX — процедурный | 493 | 29 |
+| LMX — функциональный | 246 | 14 |
 | Haskell | 137 | 7 |

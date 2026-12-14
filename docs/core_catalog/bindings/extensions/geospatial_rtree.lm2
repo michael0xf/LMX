@@ -9,4 +9,4 @@ RtreeNative:
             return: c.more_science_spatial_match
     ---
     CollectMatchedIdsCallSignature :: CollectMatchedIdsCall
-    @CollectMatchedIdsCallSignature: collectMatchedIds := CollectMatchedIdsCall\run
+    collectMatchedIds :@CollectMatchedIdsCallSignature @(CollectMatchedIdsCall\run)

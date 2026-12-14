@@ -9,10 +9,10 @@ Create an SLJIT compiler and check that its pointer is valid. Read its error cod
 
 ```lm2
 ReadyToCompile:
-    @code\jit\sljit\struct_sljit_compiler: compiler
+    compiler :@code\jit\sljit\struct_sljit_compiler
     return: int
     run:
-        code\jit\sljit\sljit_s32: status := code\jit\sljit\sljit_get_compiler_error(compiler)
+        status :code\jit\sljit\sljit_s32 code\jit\sljit\sljit_get_compiler_error(compiler)
         return: status = 0
 ```
 
@@ -58,7 +58,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape [`sljit_alloc_memory`](../code.lm2#L968):**
+**Call shape [`sljit_alloc_memory`](../code.lm2#L926):**
 
 ```lm2
 code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
@@ -73,9 +73,9 @@ Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <
 
 **C implementation:** [sljitLir.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-715)
 
-Source: [sljitLir.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-690) · [LMX adapter: code.lm2:957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-957) · [sljitLir.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-957)
+Source: [sljitLir.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-690) · [LMX adapter: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915) · [sljitLir.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:699 (sljit: sljit_alloc_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-957)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:699 (sljit: sljit_alloc_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-699) · [LMX adapter: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-915)
 
 
 <a id="method-capi_c0d0ccc561e36951"></a>
@@ -99,7 +99,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
 
-**Call shape [`sljit_allocate_stack`](../code.lm2#L1861):**
+**Call shape [`sljit_allocate_stack`](../code.lm2#L1819):**
 
 ```lm2
 code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
@@ -116,9 +116,9 @@ Note: see sljit_create_compiler for the explanation of allocator_data.
 
 **C implementation — source variants:** [sljitUtils.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-190) · [sljitUtils.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-267)
 
-Source: [sljitLir.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2714) · [LMX adapter: code.lm2:1851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1851) · [sljitLir.h:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1851)
+Source: [sljitLir.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2714) · [LMX adapter: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809) · [sljitLir.h:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2716 (sljit: sljit_allocate_stack)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1851)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2716 (sljit: sljit_allocate_stack)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2716) · [LMX adapter: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1809)
 
 
 <a id="method-capi_242972bdfcc2c16c"></a>
@@ -140,7 +140,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_cmp_info`](../code.lm2#L2261):**
+**Call shape [`sljit_cmp_info`](../code.lm2#L2183):**
 
 ```lm2
 code\jit\sljit\sljit_cmp_info(input_type)
@@ -171,9 +171,9 @@ Otherwise it returns zero.
 
 </details>
 
-Source: [sljitLir.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-818) · [LMX adapter: code.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2253) · [sljitLir.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2253)
+Source: [sljitLir.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-818) · [LMX adapter: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175) · [sljitLir.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:828 (sljit: sljit_cmp_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2253)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:828 (sljit: sljit_cmp_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-828) · [LMX adapter: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2175)
 
 
 <a id="method-capi_fe7cf6c412eca20e"></a>
@@ -195,17 +195,17 @@ static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_comp
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Call shape [`sljit_compiler_get_allocator_data`](../code.lm2#L1993):**
+**Call shape [`sljit_compiler_get_allocator_data`](../code.lm2#L1951):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+**Implementation in header:** [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
-Source: [sljitLir.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-701) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987) · [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+Source: [sljitLir.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-701) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945) · [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:702 (sljit: sljit_compiler_get_allocator_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:702 (sljit: sljit_compiler_get_allocator_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
 
 <a id="method-capi_b1e07e9c1248f388"></a>
@@ -225,17 +225,17 @@ static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler 
 
 **Native result:** `SLJIT_INLINE void *`.
 
-**Call shape [`sljit_compiler_get_user_data`](../code.lm2#L1998):**
+**Call shape [`sljit_compiler_get_user_data`](../code.lm2#L1956):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+**Implementation in header:** [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
-Source: [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+Source: [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:705 (sljit: sljit_compiler_get_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1987)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:705 (sljit: sljit_compiler_get_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
 
 
 <a id="method-capi_48c07dc146d75ffa"></a>
@@ -256,17 +256,17 @@ static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * 
 
 **Native result:** `SLJIT_INLINE void`.
 
-**Call shape [`sljit_compiler_set_user_data`](../code.lm2#L896):**
+**Call shape [`sljit_compiler_set_user_data`](../code.lm2#L854):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 ```
 
-**Implementation in header:** [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-889)
+**Implementation in header:** [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
 
-Source: [sljitLir.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-703) · [LMX adapter: code.lm2:889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-889) · [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-889)
+Source: [sljitLir.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-703) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847) · [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:704 (sljit: sljit_compiler_set_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-889)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:704 (sljit: sljit_compiler_set_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
 
 
 <a id="method-capi_06b5b0ec035a99da"></a>
@@ -289,7 +289,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_compiler_verbose`](../code.lm2#L909):**
+**Call shape [`sljit_compiler_verbose`](../code.lm2#L867):**
 
 ```lm2
 code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
@@ -297,9 +297,9 @@ code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 
 **C implementation:** [sljitLir.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-1168)
 
-Source: [sljitLir.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-708) · [LMX adapter: code.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-901) · [sljitLir.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-901)
+Source: [sljitLir.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-708) · [LMX adapter: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859) · [sljitLir.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:709 (sljit: sljit_compiler_verbose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-901)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:709 (sljit: sljit_compiler_verbose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-709) · [LMX adapter: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-859)
 
 
 <a id="method-capi_a4af95035a7ed909"></a>
@@ -321,7 +321,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Call shape [`sljit_create_compiler`](../code.lm2#L1940):**
+**Call shape [`sljit_create_compiler`](../code.lm2#L1898):**
 
 ```lm2
 code\jit\sljit\sljit_create_compiler(input_allocator_data)
@@ -336,9 +336,9 @@ Returns NULL if failed.
 
 **C implementation:** [sljitLir.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-486)
 
-Source: [sljitLir.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-663) · [LMX adapter: code.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1932) · [sljitLir.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1932)
+Source: [sljitLir.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-663) · [LMX adapter: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890) · [sljitLir.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:670 (sljit: sljit_create_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1932)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:670 (sljit: sljit_create_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-670) · [LMX adapter: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1890)
 
 <a id="scenario-more_systems_sljit_sum"></a>
 **Compile an addition of two arguments in memory**
@@ -353,12 +353,12 @@ include: "../bindings/extensions/base_sljit.lm2"
 MoreSystemsSljitSum:
     return: int
     run:
-        @code\jit\sljit\struct_sljit_compiler: compiler := code\jit\sljit\sljit_create_compiler(0)
+        compiler :@code\jit\sljit\struct_sljit_compiler code\jit\sljit\sljit_create_compiler(0)
         Standard\assert(compiler != 0)
         Standard\assert(code\jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
         Standard\assert(code\jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
         Standard\assert(code\jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
-        @: machineCode := code\jit\sljit\sljit_generate_code(compiler 0 0)
+        machineCode :@ code\jit\sljit\sljit_generate_code(compiler 0 0)
         Standard\assert(machineCode != 0)
         code\jit\sljit\sljit_free_compiler(compiler)
         Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
@@ -395,7 +395,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sl
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
-**Call shape [`sljit_deserialize_compiler`](../code.lm2#L884):**
+**Call shape [`sljit_deserialize_compiler`](../code.lm2#L842):**
 
 ```lm2
 code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
@@ -428,9 +428,9 @@ information cannot be deserialized.
 
 **C implementation:** [sljitSerialize.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-323)
 
-Source: [sljitLir.h:2637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2637) · [LMX adapter: code.lm2:871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-871) · [sljitLir.h:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-871)
+Source: [sljitLir.h:2637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2637) · [LMX adapter: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829) · [sljitLir.h:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2661 (sljit: sljit_deserialize_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-871)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2661 (sljit: sljit_deserialize_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2661) · [LMX adapter: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-829)
 
 
 <a id="method-capi_296c709d002e404d"></a>
@@ -454,7 +454,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Call shape [`sljit_emit_aligned_label`](../code.lm2#L1033):**
+**Call shape [`sljit_emit_aligned_label`](../code.lm2#L991):**
 
 ```lm2
 code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
@@ -511,9 +511,9 @@ Note: the constant pool (if present) may be stored before the label.
 
 </details>
 
-Source: [sljitLir.h:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1681) · [LMX adapter: code.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1019) · [sljitLir.h:1711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1019)
+Source: [sljitLir.h:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1681) · [LMX adapter: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977) · [sljitLir.h:1711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1711 (sljit: sljit_emit_aligned_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:1019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1019)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1711 (sljit: sljit_emit_aligned_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1711) · [LMX adapter: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-977)
 
 
 <a id="method-capi_6aa5a5f908f7baf1"></a>
@@ -538,7 +538,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compile
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_atomic_load`](../code.lm2#L1097):**
+**Call shape [`sljit_emit_atomic_load`](../code.lm2#L1055):**
 
 ```lm2
 code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
@@ -582,9 +582,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2378) · [LMX adapter: code.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1084) · [sljitLir.h:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1084)
+Source: [sljitLir.h:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2378) · [LMX adapter: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042) · [sljitLir.h:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2401 (sljit: sljit_emit_atomic_load)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1084)
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2401 (sljit: sljit_emit_atomic_load)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2401) · [LMX adapter: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1042)
 
 
 <a id="method-capi_22365a0f0e1ca400"></a>
@@ -610,7 +610,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compil
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_atomic_store`](../code.lm2#L1190):**
+**Call shape [`sljit_emit_atomic_store`](../code.lm2#L1148):**
 
 ```lm2
 code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
@@ -651,9 +651,9 @@ is updated with a new value. Otherwise the memory is unchanged.
 
 </details>
 
-Source: [sljitLir.h:2405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2405) · [LMX adapter: code.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1177) · [sljitLir.h:2422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1177)
+Source: [sljitLir.h:2405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2405) · [LMX adapter: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135) · [sljitLir.h:2422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2422 (sljit: sljit_emit_atomic_store)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1177)
+**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2422 (sljit: sljit_emit_atomic_store)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2422) · [LMX adapter: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1135)
 
 
 <a id="method-capi_6b9ddf9c8f47f674"></a>
@@ -677,7 +677,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_call`](../code.lm2#L1079):**
+**Call shape [`sljit_emit_call`](../code.lm2#L1037):**
 
 ```lm2
 code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
@@ -708,9 +708,9 @@ Flags: destroy all flags.
 
 </details>
 
-Source: [sljitLir.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1858) · [LMX adapter: code.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1067) · [sljitLir.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1067)
+Source: [sljitLir.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1858) · [LMX adapter: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025) · [sljitLir.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1864 (sljit: sljit_emit_call)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1067)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1864 (sljit: sljit_emit_call)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1864) · [LMX adapter: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1025)
 
 
 <a id="method-capi_bf11b4c3cd5e9b56"></a>
@@ -737,7 +737,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compi
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_cmp`](../code.lm2#L1616):**
+**Call shape [`sljit_emit_cmp`](../code.lm2#L1574):**
 
 ```lm2
 code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -752,9 +752,9 @@ Flags: may destroy flags.
 
 **C implementation — source variants:** [sljitLir.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2907) · [sljitNativeMIPS_common.c:3611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3611) · [sljitNativeRISCV_common.c:3561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3561)
 
-Source: [sljitLir.h:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1866) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598) · [sljitLir.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598)
+Source: [sljitLir.h:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1866) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556) · [sljitLir.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1875 (sljit: sljit_emit_cmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1875 (sljit: sljit_emit_cmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1875) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
 
 
 <a id="method-capi_f8269fd3ab88345d"></a>
@@ -780,7 +780,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
 
-**Call shape [`sljit_emit_const`](../code.lm2#L1737):**
+**Call shape [`sljit_emit_const`](../code.lm2#L1695):**
 
 ```lm2
 code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
@@ -815,9 +815,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2440) · [LMX adapter: code.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1724) · [sljitLir.h:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1724)
+Source: [sljitLir.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2440) · [LMX adapter: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682) · [sljitLir.h:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2450 (sljit: sljit_emit_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1724)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2450 (sljit: sljit_emit_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2450) · [LMX adapter: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1682)
 
 
 <a id="method-capi_b9e11618c06dbbf5"></a>
@@ -844,7 +844,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_enter`](../code.lm2#L1223):**
+**Call shape [`sljit_emit_enter`](../code.lm2#L1181):**
 
 ```lm2
 code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -867,9 +867,9 @@ code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types inp
 
 </details>
 
-Source: [sljitLir.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-934) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210) · [sljitLir.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210)
+Source: [sljitLir.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-934) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168) · [sljitLir.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:937 (sljit: sljit_emit_enter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:937 (sljit: sljit_emit_enter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-937) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
 
 
 <a id="method-capi_e0c4f88879c156c9"></a>
@@ -896,7 +896,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_fcmp`](../code.lm2#L1630):**
+**Call shape [`sljit_emit_fcmp`](../code.lm2#L1588):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
@@ -913,9 +913,9 @@ Note: when any operand is NaN the behaviour depends on the comparison type.
 
 **C implementation:** [sljitLir.c:3665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3665)
 
-Source: [sljitLir.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1879) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598) · [sljitLir.h:1889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598)
+Source: [sljitLir.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1879) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556) · [sljitLir.h:1889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1889 (sljit: sljit_emit_fcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1598)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1889 (sljit: sljit_emit_fcmp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1889) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1556)
 
 
 <a id="method-capi_57c4dfc0095f6ae5"></a>
@@ -940,7 +940,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fcopy`](../code.lm2#L1111):**
+**Call shape [`sljit_emit_fcopy`](../code.lm2#L1069):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
@@ -953,10 +953,10 @@ Collect the inputs of `sljit_emit_fcopy` in one method description.
 
 ```lm2
 ReadSljitEmitFcopy:
-    @code\jit\sljit\struct_sljit_compiler: compiler
-    code\jit\sljit\sljit_s32: op
-    code\jit\sljit\sljit_s32: freg
-    code\jit\sljit\sljit_s32: reg
+    compiler :@code\jit\sljit\struct_sljit_compiler
+    op :code\jit\sljit\sljit_s32
+    freg :code\jit\sljit\sljit_s32
+    reg :code\jit\sljit\sljit_s32
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
         return: code\jit\sljit\sljit_emit_fcopy(compiler op freg reg)
@@ -993,9 +993,9 @@ reg must be a register or register pair
 
 </details>
 
-Source: [sljitLir.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1656) · [LMX adapter: code.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1101) · [sljitLir.h:1662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1101)
+Source: [sljitLir.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1656) · [LMX adapter: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059) · [sljitLir.h:1662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1662 (sljit: sljit_emit_fcopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1101)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1662 (sljit: sljit_emit_fcopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1662) · [LMX adapter: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1059)
 
 
 <a id="method-capi_12710799cc4f94d4"></a>
@@ -1021,7 +1021,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fmem`](../code.lm2#L1311):**
+**Call shape [`sljit_emit_fmem`](../code.lm2#L1269):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
@@ -1053,9 +1053,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2104) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299) · [sljitLir.h:2116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299)
+Source: [sljitLir.h:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2104) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257) · [sljitLir.h:2116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2116 (sljit: sljit_emit_fmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2116 (sljit: sljit_emit_fmem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2116) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
 
 
 <a id="method-capi_58369f4d532d513e"></a>
@@ -1081,7 +1081,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compile
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fmem_update`](../code.lm2#L1321):**
+**Call shape [`sljit_emit_fmem_update`](../code.lm2#L1279):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
@@ -1102,9 +1102,9 @@ Flags: - (does not modify flags)
 
 **C implementation — source variants:** [sljitLir.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3760) · [sljitNativeARM_64.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2909) · [sljitNativePPC_common.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3271)
 
-Source: [sljitLir.h:2120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2120) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299) · [sljitLir.h:2130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299)
+Source: [sljitLir.h:2120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2120) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257) · [sljitLir.h:2130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2130 (sljit: sljit_emit_fmem_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1299)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2130 (sljit: sljit_emit_fmem_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2130) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1257)
 
 
 <a id="method-capi_83b455229edfb9da"></a>
@@ -1131,7 +1131,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fop1`](../code.lm2#L1562):**
+**Call shape [`sljit_emit_fop1`](../code.lm2#L1520):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -1153,9 +1153,9 @@ code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw inpu
 
 </details>
 
-Source: [sljitLir.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1578) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547) · [sljitLir.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547)
+Source: [sljitLir.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1578) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505) · [sljitLir.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1582 (sljit: sljit_emit_fop1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1582 (sljit: sljit_emit_fop1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1582) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
 
 
 <a id="method-capi_b340ec0317bbb8ec"></a>
@@ -1184,7 +1184,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fop2`](../code.lm2#L1679):**
+**Call shape [`sljit_emit_fop2`](../code.lm2#L1637):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1206,9 +1206,9 @@ code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw inpu
 
 </details>
 
-Source: [sljitLir.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1598) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660) · [sljitLir.h:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660)
+Source: [sljitLir.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1598) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618) · [sljitLir.h:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1602 (sljit: sljit_emit_fop2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1602 (sljit: sljit_emit_fop2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1602) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
 
 
 <a id="method-capi_b9f62ba062960d38"></a>
@@ -1236,7 +1236,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fop2r`](../code.lm2#L1132):**
+**Call shape [`sljit_emit_fop2r`](../code.lm2#L1090):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
@@ -1244,9 +1244,9 @@ code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src
 
 **C implementation — source variants:** [sljitLir.c:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2650) · [sljitNativeS390X.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3590) · [sljitNativeX86_common.c:3525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3525)
 
-Source: [sljitLir.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1614) · [LMX adapter: code.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1116) · [sljitLir.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1116)
+Source: [sljitLir.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1614) · [LMX adapter: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074) · [sljitLir.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1615 (sljit: sljit_emit_fop2r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1116)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1615 (sljit: sljit_emit_fop2r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1615) · [LMX adapter: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1074)
 
 
 <a id="method-capi_731e65a0d6314bfa"></a>
@@ -1273,7 +1273,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fselect`](../code.lm2#L1429):**
+**Call shape [`sljit_emit_fselect`](../code.lm2#L1387):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
@@ -1311,9 +1311,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2000) · [LMX adapter: code.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1413) · [sljitLir.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1413)
+Source: [sljitLir.h:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2000) · [LMX adapter: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371) · [sljitLir.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2015 (sljit: sljit_emit_fselect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1413)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2015 (sljit: sljit_emit_fselect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2015) · [LMX adapter: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1371)
 
 
 <a id="method-capi_a9ad0efac3ae5827"></a>
@@ -1337,7 +1337,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fset32`](../code.lm2#L1048):**
+**Call shape [`sljit_emit_fset32`](../code.lm2#L1006):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
@@ -1360,9 +1360,9 @@ code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 
 </details>
 
-Source: [sljitLir.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1620) · [LMX adapter: code.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1038) · [sljitLir.h:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1038)
+Source: [sljitLir.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1620) · [LMX adapter: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996) · [sljitLir.h:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1622 (sljit: sljit_emit_fset32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1038)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1622 (sljit: sljit_emit_fset32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1622) · [LMX adapter: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-996)
 
 
 <a id="method-capi_6da5fc994adf04f6"></a>
@@ -1384,7 +1384,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_fset64`](../code.lm2#L1062):**
+**Call shape [`sljit_emit_fset64`](../code.lm2#L1020):**
 
 ```lm2
 code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
@@ -1410,9 +1410,9 @@ code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 
 </details>
 
-Source: [sljitLir.h:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1053)
+Source: [sljitLir.h:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1011)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1624 (sljit: sljit_emit_fset64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1053)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1624 (sljit: sljit_emit_fset64)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1624) · [LMX adapter: code.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1011)
 
 
 <a id="method-capi_49bae83f20a9a67e"></a>
@@ -1438,7 +1438,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_icall`](../code.lm2#L1295):**
+**Call shape [`sljit_emit_icall`](../code.lm2#L1253):**
 
 ```lm2
 code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
@@ -1469,9 +1469,9 @@ Flags: destroy all flags.
 
 </details>
 
-Source: [sljitLir.h:1929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1929) · [LMX adapter: code.lm2:1279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1279) · [sljitLir.h:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1279)
+Source: [sljitLir.h:1929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1929) · [LMX adapter: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237) · [sljitLir.h:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1937 (sljit: sljit_emit_icall)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1279)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1937 (sljit: sljit_emit_icall)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1937) · [LMX adapter: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1237)
 
 
 <a id="method-capi_749a507ea3af7d07"></a>
@@ -1496,7 +1496,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_ijump`](../code.lm2#L1522):**
+**Call shape [`sljit_emit_ijump`](../code.lm2#L1480):**
 
 ```lm2
 code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
@@ -1525,9 +1525,9 @@ Flags: does not modify flags.
 
 </details>
 
-Source: [sljitLir.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1921) · [LMX adapter: code.lm2:1510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1510) · [sljitLir.h:1927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1510)
+Source: [sljitLir.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1921) · [LMX adapter: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468) · [sljitLir.h:1927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1927 (sljit: sljit_emit_ijump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1510)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1927 (sljit: sljit_emit_ijump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1927) · [LMX adapter: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1468)
 
 
 <a id="method-capi_13cfe4257a58a99d"></a>
@@ -1550,7 +1550,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_jump`](../code.lm2#L981):**
+**Call shape [`sljit_emit_jump`](../code.lm2#L939):**
 
 ```lm2
 code\jit\sljit\sljit_emit_jump(input_compiler input_type)
@@ -1579,9 +1579,9 @@ Flags: does not modify flags.
 
 </details>
 
-Source: [sljitLir.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1851) · [LMX adapter: code.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-972) · [sljitLir.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-972)
+Source: [sljitLir.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1851) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930) · [sljitLir.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1856 (sljit: sljit_emit_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-972)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1856 (sljit: sljit_emit_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1856) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
 
 
 <a id="method-capi_d88ccb833f6ff19b"></a>
@@ -1603,7 +1603,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
-**Call shape [`sljit_emit_label`](../code.lm2#L2008):**
+**Call shape [`sljit_emit_label`](../code.lm2#L1966):**
 
 ```lm2
 code\jit\sljit\sljit_emit_label(input_compiler)
@@ -1615,8 +1615,8 @@ code\jit\sljit\sljit_emit_label(input_compiler)
 Save the address returned by `sljit_emit_label` and check it before accessing the data.
 
 ```lm2
-@code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label: address := code\jit\sljit\sljit_emit_label(compiler)
-int: hasAddress := address != 0
+address :@code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label code\jit\sljit\sljit_emit_label(compiler)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1637,9 +1637,9 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 </details>
 
-Source: [sljitLir.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1667) · [LMX adapter: code.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2002) · [sljitLir.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2002)
+Source: [sljitLir.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1667) · [LMX adapter: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960) · [sljitLir.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1669 (sljit: sljit_emit_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2002)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1669 (sljit: sljit_emit_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1669) · [LMX adapter: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1960)
 
 
 <a id="method-capi_ddc85f4a8ee2b31e"></a>
@@ -1665,7 +1665,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_mem`](../code.lm2#L1337):**
+**Call shape [`sljit_emit_mem`](../code.lm2#L1295):**
 
 ```lm2
 code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
@@ -1720,9 +1720,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2051) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325) · [sljitLir.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325)
+Source: [sljitLir.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2051) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283) · [sljitLir.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2079 (sljit: sljit_emit_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2079 (sljit: sljit_emit_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2079) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
 
 
 <a id="method-capi_e53b20a91e5cd4b5"></a>
@@ -1748,7 +1748,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_mem_update`](../code.lm2#L1349):**
+**Call shape [`sljit_emit_mem_update`](../code.lm2#L1307):**
 
 ```lm2
 code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
@@ -1777,9 +1777,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2083) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325) · [sljitLir.h:2100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325)
+Source: [sljitLir.h:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2083) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283) · [sljitLir.h:2100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2100 (sljit: sljit_emit_mem_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1325](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1325)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2100 (sljit: sljit_emit_mem_update)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2100) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1283)
 
 
 <a id="method-capi_3d0c4359f8810532"></a>
@@ -1802,7 +1802,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op0`](../code.lm2#L953):**
+**Call shape [`sljit_emit_op0`](../code.lm2#L911):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op0(input_compiler input_op)
@@ -1815,8 +1815,8 @@ Collect the inputs of `sljit_emit_op0` in one method description.
 
 ```lm2
 ReadSljitEmitOp0:
-    @code\jit\sljit\struct_sljit_compiler: compiler
-    code\jit\sljit\sljit_s32: op
+    compiler :@code\jit\sljit\struct_sljit_compiler
+    op :code\jit\sljit\sljit_s32
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
         return: code\jit\sljit\sljit_emit_op0(compiler op)
@@ -1840,9 +1840,9 @@ Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another m
 
 </details>
 
-Source: [sljitLir.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1224) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944) · [sljitLir.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
+Source: [sljitLir.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1224) · [LMX adapter: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902) · [sljitLir.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1230 (sljit: sljit_emit_op0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1230 (sljit: sljit_emit_op0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1230) · [LMX adapter: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-902)
 
 
 <a id="method-capi_e9f435b919df9c97"></a>
@@ -1869,7 +1869,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op1`](../code.lm2#L1575):**
+**Call shape [`sljit_emit_op1`](../code.lm2#L1533):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
@@ -1902,9 +1902,9 @@ LEVAL will be defined later with different parameters as needed
 
 </details>
 
-Source: [sljitNativeS390X.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2118) · [sljitLir.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1313) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547) · [sljitLir.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1319) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547)
+Source: [sljitNativeS390X.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2118) · [sljitLir.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1313) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505) · [sljitLir.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1319) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1319 (sljit: sljit_emit_op1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1319) · [LMX adapter: code.lm2:1547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1547)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1319 (sljit: sljit_emit_op1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1319) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1505)
 
 
 <a id="method-capi_cee8276803d6605e"></a>
@@ -1933,7 +1933,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op2`](../code.lm2#L1693):**
+**Call shape [`sljit_emit_op2`](../code.lm2#L1651):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -1955,9 +1955,9 @@ code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input
 
 </details>
 
-Source: [sljitLir.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1394) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660) · [sljitLir.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660)
+Source: [sljitLir.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1394) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618) · [sljitLir.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1400 (sljit: sljit_emit_op2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1660)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1400 (sljit: sljit_emit_op2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1400) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1618)
 
 
 <a id="method-capi_cd75c21c3dc411b2"></a>
@@ -1987,7 +1987,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op2_shift`](../code.lm2#L1655):**
+**Call shape [`sljit_emit_op2_shift`](../code.lm2#L1613):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
@@ -2018,9 +2018,9 @@ Flags: - (may destroy flags)
 
 </details>
 
-Source: [sljitLir.h:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1477) · [LMX adapter: code.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1635) · [sljitLir.h:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1635)
+Source: [sljitLir.h:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1477) · [LMX adapter: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593) · [sljitLir.h:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1482 (sljit: sljit_emit_op2_shift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1635)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1482 (sljit: sljit_emit_op2_shift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1482) · [LMX adapter: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1593)
 
 
 <a id="method-capi_6544ad6fbf9e7e21"></a>
@@ -2049,7 +2049,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1719):**
+**Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1677):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
@@ -2071,9 +2071,9 @@ zero flag is undefined.
 
 **C implementation — source variants:** [sljitLir.c:3683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3683) · [sljitLir.c:3700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3700)
 
-Source: [sljitLir.h:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1897) · [LMX adapter: code.lm2:1697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1697) · [sljitLir.h:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1697)
+Source: [sljitLir.h:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1897) · [LMX adapter: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655) · [sljitLir.h:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1911 (sljit: sljit_emit_op2cmpz)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1697)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1911 (sljit: sljit_emit_op2cmpz)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1911) · [LMX adapter: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1655)
 
 
 <a id="method-capi_e65778ab4885b559"></a>
@@ -2101,7 +2101,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op2r`](../code.lm2#L1152):**
+**Call shape [`sljit_emit_op2r`](../code.lm2#L1110):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
@@ -2123,9 +2123,9 @@ code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 
 
 </details>
 
-Source: [sljitLir.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1419) · [LMX adapter: code.lm2:1136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1136) · [sljitLir.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1136)
+Source: [sljitLir.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1419) · [LMX adapter: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094) · [sljitLir.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1420 (sljit: sljit_emit_op2r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1136)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1420 (sljit: sljit_emit_op2r)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1420) · [LMX adapter: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1094)
 
 
 <a id="method-capi_7c9af844d1b221d1"></a>
@@ -2152,7 +2152,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op2u`](../code.lm2#L1594):**
+**Call shape [`sljit_emit_op2u`](../code.lm2#L1552):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
@@ -2174,9 +2174,9 @@ code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w in
 
 </details>
 
-Source: [sljitLir.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1405) · [LMX adapter: code.lm2:1579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1579) · [sljitLir.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1579)
+Source: [sljitLir.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1405) · [LMX adapter: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537) · [sljitLir.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1408 (sljit: sljit_emit_op2u)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1579)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1408 (sljit: sljit_emit_op2u)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1408) · [LMX adapter: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1537)
 
 
 <a id="method-capi_b5375daf8329889f"></a>
@@ -2201,7 +2201,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
-**Call shape [`sljit_emit_op_addr`](../code.lm2#L1481):**
+**Call shape [`sljit_emit_op_addr`](../code.lm2#L1439):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
@@ -2223,9 +2223,9 @@ code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 
 </details>
 
-Source: [sljitLir.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2463) · [LMX adapter: code.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1470) · [sljitLir.h:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1470)
+Source: [sljitLir.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2463) · [LMX adapter: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428) · [sljitLir.h:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2465 (sljit: sljit_emit_op_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1470)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2465 (sljit: sljit_emit_op_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2465) · [LMX adapter: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1428)
 
 
 <a id="method-capi_bada82f2c1c0695b"></a>
@@ -2249,7 +2249,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op_custom`](../code.lm2#L925):**
+**Call shape [`sljit_emit_op_custom`](../code.lm2#L883):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
@@ -2282,9 +2282,9 @@ Otherwise: size must be 4 and instruction argument must be 4 byte aligned.
 
 </details>
 
-Source: [sljitLir.h:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2529) · [LMX adapter: code.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-914) · [sljitLir.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-914)
+Source: [sljitLir.h:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2529) · [LMX adapter: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872) · [sljitLir.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2540 (sljit: sljit_emit_op_custom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-914)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2540 (sljit: sljit_emit_op_custom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2540) · [LMX adapter: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-872)
 
 
 <a id="method-capi_505ea03dc1f47d16"></a>
@@ -2309,7 +2309,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op_dst`](../code.lm2#L1466):**
+**Call shape [`sljit_emit_op_dst`](../code.lm2#L1424):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
@@ -2331,9 +2331,9 @@ code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 
 </details>
 
-Source: [sljitLir.h:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1532) · [LMX adapter: code.lm2:1454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1454) · [sljitLir.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1454)
+Source: [sljitLir.h:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1532) · [LMX adapter: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412) · [sljitLir.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1538 (sljit: sljit_emit_op_dst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1454)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1538 (sljit: sljit_emit_op_dst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1538) · [LMX adapter: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1412)
 
 
 <a id="method-capi_74952049f64c7b61"></a>
@@ -2359,7 +2359,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op_flags`](../code.lm2#L1542):**
+**Call shape [`sljit_emit_op_flags`](../code.lm2#L1500):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
@@ -2394,9 +2394,9 @@ Flags: Z (may destroy flags)
 
 </details>
 
-Source: [sljitLir.h:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1939) · [LMX adapter: code.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1527) · [sljitLir.h:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1527)
+Source: [sljitLir.h:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1939) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485) · [sljitLir.h:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1951 (sljit: sljit_emit_op_flags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1527)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1951 (sljit: sljit_emit_op_flags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1951) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
 
 
 <a id="method-capi_b018c06c5401ee25"></a>
@@ -2421,7 +2421,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_op_src`](../code.lm2#L1498):**
+**Call shape [`sljit_emit_op_src`](../code.lm2#L1456):**
 
 ```lm2
 code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
@@ -2454,9 +2454,9 @@ Note: this instruction never fails, even if the memory address is invalid. Flags
 
 </details>
 
-Source: [sljitLir.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1518) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485) · [sljitLir.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+Source: [sljitLir.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1518) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443) · [sljitLir.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1525 (sljit: sljit_emit_op_src)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1525 (sljit: sljit_emit_op_src)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1525) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
 
 
 <a id="method-capi_27c67c56ff6514d4"></a>
@@ -2479,7 +2479,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_return`](../code.lm2#L1506):**
+**Call shape [`sljit_emit_return`](../code.lm2#L1464):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
@@ -2487,9 +2487,9 @@ code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 
 **C implementation:** [sljitLir.c:3533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3533)
 
-Source: [sljitLir.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+Source: [sljitLir.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:967 (sljit: sljit_emit_return)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1485)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:967 (sljit: sljit_emit_return)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-967) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1443)
 
 
 <a id="method-capi_37a2c9f6df6f1bf7"></a>
@@ -2513,7 +2513,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_return_to`](../code.lm2#L1755):**
+**Call shape [`sljit_emit_return_to`](../code.lm2#L1713):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
@@ -2536,9 +2536,9 @@ code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 
 </details>
 
-Source: [sljitLir.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-970) · [LMX adapter: code.lm2:1742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1742) · [sljitLir.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1742)
+Source: [sljitLir.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-970) · [LMX adapter: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700) · [sljitLir.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:978 (sljit: sljit_emit_return_to)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1742)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:978 (sljit: sljit_emit_return_to)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-978) · [LMX adapter: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1700)
 
 
 <a id="method-capi_f57e898c45e43f9c"></a>
@@ -2560,7 +2560,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compile
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_return_void`](../code.lm2#L1965):**
+**Call shape [`sljit_emit_return_void`](../code.lm2#L1923):**
 
 ```lm2
 code\jit\sljit\sljit_emit_return_void(input_compiler)
@@ -2583,9 +2583,9 @@ code\jit\sljit\sljit_emit_return_void(input_compiler)
 
 </details>
 
-Source: [sljitLir.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-958) · [LMX adapter: code.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1956) · [sljitLir.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1956)
+Source: [sljitLir.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-958) · [LMX adapter: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914) · [sljitLir.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:965 (sljit: sljit_emit_return_void)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1956)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:965 (sljit: sljit_emit_return_void)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-965) · [LMX adapter: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1914)
 
 
 <a id="method-capi_710286f6686cd228"></a>
@@ -2612,7 +2612,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_select`](../code.lm2#L1449):**
+**Call shape [`sljit_emit_select`](../code.lm2#L1407):**
 
 ```lm2
 code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
@@ -2670,9 +2670,9 @@ When SLJIT_COMPARE_SELECT is specified: - (may destroy flags)
 
 </details>
 
-Source: [sljitLir.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1961) · [LMX adapter: code.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1433) · [sljitLir.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1433)
+Source: [sljitLir.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1961) · [LMX adapter: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391) · [sljitLir.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1995 (sljit: sljit_emit_select)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1433)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1995 (sljit: sljit_emit_select)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1995) · [LMX adapter: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1391)
 
 
 <a id="method-capi_32703b839d146144"></a>
@@ -2700,7 +2700,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_shift_into`](../code.lm2#L1172):**
+**Call shape [`sljit_emit_shift_into`](../code.lm2#L1130):**
 
 ```lm2
 code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
@@ -2722,9 +2722,9 @@ code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input
 
 </details>
 
-Source: [sljitLir.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1459) · [LMX adapter: code.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1157) · [sljitLir.h:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1157)
+Source: [sljitLir.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1459) · [LMX adapter: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115) · [sljitLir.h:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1464 (sljit: sljit_emit_shift_into)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1157)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1464 (sljit: sljit_emit_shift_into)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1464) · [LMX adapter: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1115)
 
 
 <a id="method-capi_24434f760eb220a0"></a>
@@ -2750,7 +2750,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compile
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_extend`](../code.lm2#L1382):**
+**Call shape [`sljit_emit_simd_extend`](../code.lm2#L1340):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
@@ -2788,9 +2788,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2295) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369) · [sljitLir.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369)
+Source: [sljitLir.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2295) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327) · [sljitLir.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2313 (sljit: sljit_emit_simd_extend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2313 (sljit: sljit_emit_simd_extend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2313) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
 
 
 <a id="method-capi_f4e79027b1601892"></a>
@@ -2817,7 +2817,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compi
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L1274):**
+**Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L1232):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
@@ -2864,9 +2864,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2234) · [LMX adapter: code.lm2:1260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1260) · [sljitLir.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1260)
+Source: [sljitLir.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2234) · [LMX adapter: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218) · [sljitLir.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2261 (sljit: sljit_emit_simd_lane_mov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1260)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2261 (sljit: sljit_emit_simd_lane_mov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2261) · [LMX adapter: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1218)
 
 
 <a id="method-capi_35d416cd69e0bd0f"></a>
@@ -2892,7 +2892,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1205):**
+**Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1163):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
@@ -2929,9 +2929,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2265) · [LMX adapter: code.lm2:1194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1194) · [sljitLir.h:2280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1194)
+Source: [sljitLir.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2265) · [LMX adapter: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152) · [sljitLir.h:2280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2280 (sljit: sljit_emit_simd_lane_replicate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1194)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2280 (sljit: sljit_emit_simd_lane_replicate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2280) · [LMX adapter: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1152)
 
 
 <a id="method-capi_fe406532e63186fd"></a>
@@ -2957,7 +2957,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_mov`](../code.lm2#L1408):**
+**Call shape [`sljit_emit_simd_mov`](../code.lm2#L1366):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
@@ -2970,11 +2970,11 @@ Collect the inputs of `sljit_emit_simd_mov` in one method description.
 
 ```lm2
 ReadSljitEmitSimdMov:
-    @code\jit\sljit\struct_sljit_compiler: compiler
-    code\jit\sljit\sljit_s32: givenType
-    code\jit\sljit\sljit_s32: vreg
-    code\jit\sljit\sljit_s32: srcdst
-    code\jit\sljit\sljit_sw: srcdstw
+    compiler :@code\jit\sljit\struct_sljit_compiler
+    givenType :code\jit\sljit\sljit_s32
+    vreg :code\jit\sljit\sljit_s32
+    srcdst :code\jit\sljit\sljit_s32
+    srcdstw :code\jit\sljit\sljit_sw
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
         return: code\jit\sljit\sljit_emit_simd_mov(compiler givenType vreg srcdst srcdstw)
@@ -3017,9 +3017,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2183) · [LMX adapter: code.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1396) · [sljitLir.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1396)
+Source: [sljitLir.h:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2183) · [LMX adapter: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354) · [sljitLir.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2201 (sljit: sljit_emit_simd_mov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1396)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2201 (sljit: sljit_emit_simd_mov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2201) · [LMX adapter: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1354)
 
 
 <a id="method-capi_44249766b2c6bf1a"></a>
@@ -3046,7 +3046,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_op2`](../code.lm2#L1256):**
+**Call shape [`sljit_emit_simd_op2`](../code.lm2#L1214):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
@@ -3084,9 +3084,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2346) · [LMX adapter: code.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1243) · [sljitLir.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1243)
+Source: [sljitLir.h:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2346) · [LMX adapter: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201) · [sljitLir.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2361 (sljit: sljit_emit_simd_op2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1243)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2361 (sljit: sljit_emit_simd_op2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2361) · [LMX adapter: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1201)
 
 
 <a id="method-capi_62fad6277fa678c6"></a>
@@ -3112,7 +3112,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1392):**
+**Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1350):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
@@ -3152,9 +3152,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2205) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369) · [sljitLir.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369)
+Source: [sljitLir.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2205) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327) · [sljitLir.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2223 (sljit: sljit_emit_simd_replicate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1369)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2223 (sljit: sljit_emit_simd_replicate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2223) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1327)
 
 
 <a id="method-capi_df1a6fd74c14c05f"></a>
@@ -3180,7 +3180,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_emit_simd_sign`](../code.lm2#L1365):**
+**Call shape [`sljit_emit_simd_sign`](../code.lm2#L1323):**
 
 ```lm2
 code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
@@ -3216,9 +3216,9 @@ Flags: - (does not modify flags)
 
 </details>
 
-Source: [sljitLir.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2317) · [LMX adapter: code.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1353) · [sljitLir.h:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1353)
+Source: [sljitLir.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2317) · [LMX adapter: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311) · [sljitLir.h:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2331 (sljit: sljit_emit_simd_sign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1353)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2331 (sljit: sljit_emit_simd_sign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2331) · [LMX adapter: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1311)
 
 
 <a id="method-capi_9501204662de9933"></a>
@@ -3241,7 +3241,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_alloca
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_free_code`](../code.lm2#L1951):**
+**Call shape [`sljit_free_code`](../code.lm2#L1909):**
 
 ```lm2
 code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
@@ -3249,9 +3249,9 @@ code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 
 **C implementation:** [sljitLir.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-624)
 
-Source: [sljitLir.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-733) · [LMX adapter: code.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944) · [sljitLir.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
+Source: [sljitLir.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-733) · [LMX adapter: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902) · [sljitLir.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:735 (sljit: sljit_free_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1944)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:735 (sljit: sljit_free_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-735) · [LMX adapter: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1902)
 
 
 <a id="method-capi_7dfaf473734e3b73"></a>
@@ -3273,7 +3273,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_free_compiler`](../code.lm2#L1975):**
+**Call shape [`sljit_free_compiler`](../code.lm2#L1933):**
 
 ```lm2
 code\jit\sljit\sljit_free_compiler(input_compiler)
@@ -3281,9 +3281,9 @@ code\jit\sljit\sljit_free_compiler(input_compiler)
 
 **C implementation:** [sljitLir.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-591)
 
-Source: [sljitLir.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-672) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969) · [sljitLir.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
+Source: [sljitLir.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-672) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927) · [sljitLir.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:673 (sljit: sljit_free_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:673 (sljit: sljit_free_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-673) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
 
 
 <a id="method-capi_4f0fb179182bcbb8"></a>
@@ -3304,7 +3304,7 @@ SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack *
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC`.
 
-**Call shape [`sljit_free_stack`](../code.lm2#L1811):**
+**Call shape [`sljit_free_stack`](../code.lm2#L1769):**
 
 ```lm2
 code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
@@ -3312,9 +3312,9 @@ code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 
 **C implementation — source variants:** [sljitUtils.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-220) · [sljitUtils.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-245) · [sljitUtils.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-255)
 
-Source: [sljitLir.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1804)
+Source: [sljitLir.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1762)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2717 (sljit: sljit_free_stack)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1804)
+**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2717 (sljit: sljit_free_stack)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2717) · [LMX adapter: code.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1762)
 
 
 <a id="method-capi_56bef411404977c5"></a>
@@ -3334,7 +3334,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_free_unused_memory_exec`](../code.lm2#L1917):**
+**Call shape [`sljit_free_unused_memory_exec`](../code.lm2#L1875):**
 
 ```lm2
 code\jit\sljit\sljit_free_unused_memory_exec()
@@ -3342,9 +3342,9 @@ code\jit\sljit\sljit_free_unused_memory_exec()
 
 **C implementation — source variants:** [sljitExecAllocatorCore.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=en#line-297) · [sljitWXExecAllocatorPosix.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=en#line-141) · [sljitWXExecAllocatorWindows.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=en#line-99)
 
-Source: [sljitLir.h:2776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2776) · [LMX adapter: code.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1909) · [sljitLir.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1909)
+Source: [sljitLir.h:2776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2776) · [LMX adapter: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867) · [sljitLir.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2781 (sljit: sljit_free_unused_memory_exec)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1909)
+**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2781 (sljit: sljit_free_unused_memory_exec)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2781) · [LMX adapter: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1867)
 
 
 <a id="method-capi_19caaac27d8c7c51"></a>
@@ -3368,7 +3368,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * co
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape [`sljit_generate_code`](../code.lm2#L997):**
+**Call shape [`sljit_generate_code`](../code.lm2#L955):**
 
 ```lm2
 code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
@@ -3399,9 +3399,9 @@ SLJIT_MALLOC_FREE functions
 
 </details>
 
-Source: [sljitLir.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-724) · [LMX adapter: code.lm2:986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-986) · [sljitLir.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-986)
+Source: [sljitLir.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-724) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944) · [sljitLir.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:731 (sljit: sljit_generate_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-986)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:731 (sljit: sljit_generate_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-731) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-944)
 
 
 <a id="method-capi_b9a63a4225f0c477"></a>
@@ -3423,17 +3423,17 @@ static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler *
 
 **Native result:** `SLJIT_INLINE sljit_s32`.
 
-**Call shape [`sljit_get_compiler_error`](../code.lm2#L2050):**
+**Call shape [`sljit_get_compiler_error`](../code.lm2#L2008):**
 
 ```lm2
 code\jit\sljit\sljit_get_compiler_error(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2042)
+**Implementation in header:** [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
 
-Source: [sljitLir.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-675) · [LMX adapter: code.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2042) · [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2042)
+Source: [sljitLir.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-675) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000) · [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:680 (sljit: sljit_get_compiler_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2042)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:680 (sljit: sljit_get_compiler_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
 
 
 <a id="method-capi_15d73ba7aaf58862"></a>
@@ -3453,17 +3453,17 @@ static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ 
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_get_const_addr`](../code.lm2#L2095):**
+**Call shape [`sljit_get_const_addr`](../code.lm2#L2053):**
 
 ```lm2
 code\jit\sljit\sljit_get_const_addr(input_const_)
 ```
 
-**Implementation in header:** [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+**Implementation in header:** [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
 
-Source: [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+Source: [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2488 (sljit: sljit_get_const_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2488 (sljit: sljit_get_const_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
 
 
 <a id="method-capi_37f7766a0f632dd7"></a>
@@ -3485,7 +3485,7 @@ static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler
 
 **Native result:** `SLJIT_INLINE sljit_sw`.
 
-**Call shape [`sljit_get_executable_offset`](../code.lm2#L2063):**
+**Call shape [`sljit_get_executable_offset`](../code.lm2#L2021):**
 
 ```lm2
 code\jit\sljit\sljit_get_executable_offset(input_compiler)
@@ -3498,11 +3498,11 @@ Before a successful code generation, this function returns with 0.
 
 </details>
 
-**Implementation in header:** [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2054)
+**Implementation in header:** [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
 
-Source: [sljitLir.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-737) · [LMX adapter: code.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2054) · [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2054)
+Source: [sljitLir.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-737) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012) · [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:746 (sljit: sljit_get_executable_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2054)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:746 (sljit: sljit_get_executable_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
 
 
 <a id="method-capi_46300508dc8ab139"></a>
@@ -3522,17 +3522,17 @@ static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_co
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Call shape [`sljit_get_first_const`](../code.lm2#L2017):**
+**Call shape [`sljit_get_first_const`](../code.lm2#L1975):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_const(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+**Implementation in header:** [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
 
-Source: [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+Source: [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2579 (sljit: sljit_get_first_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2012)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2579 (sljit: sljit_get_first_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
 
 
 <a id="method-capi_5a839b5f4ebd55b6"></a>
@@ -3552,17 +3552,17 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_comp
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Call shape [`sljit_get_first_jump`](../code.lm2#L2026):**
+**Call shape [`sljit_get_first_jump`](../code.lm2#L1984):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_jump(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2021)
+**Implementation in header:** [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
 
-Source: [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2021)
+Source: [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2578 (sljit: sljit_get_first_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:2021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2021)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2578 (sljit: sljit_get_first_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
 
 
 <a id="method-capi_d095412b00b097f6"></a>
@@ -3584,17 +3584,17 @@ static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_co
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape [`sljit_get_first_label`](../code.lm2#L2038):**
+**Call shape [`sljit_get_first_label`](../code.lm2#L1996):**
 
 ```lm2
 code\jit\sljit\sljit_get_first_label(input_compiler)
 ```
 
-**Implementation in header:** [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2030)
+**Implementation in header:** [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
 
-Source: [sljitLir.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2572) · [LMX adapter: code.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2030) · [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2030)
+Source: [sljitLir.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2572) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988) · [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2577 (sljit: sljit_get_first_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:2030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2030)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2577 (sljit: sljit_get_first_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
 
 
 <a id="method-capi_406080f344b99a1e"></a>
@@ -3616,7 +3616,7 @@ static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compil
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_get_generated_code_size`](../code.lm2#L2074):**
+**Call shape [`sljit_get_generated_code_size`](../code.lm2#L2032):**
 
 ```lm2
 code\jit\sljit\sljit_get_generated_code_size(input_compiler)
@@ -3629,7 +3629,7 @@ Collect the inputs of `sljit_get_generated_code_size` in one method description.
 
 ```lm2
 ReadSljitGetGeneratedCodeSize:
-    @code\jit\sljit\struct_sljit_compiler: compiler
+    compiler :@code\jit\sljit\struct_sljit_compiler
     return: code\jit\sljit\sljit_uw
     run:
         return: code\jit\sljit\sljit_get_generated_code_size(compiler)
@@ -3644,11 +3644,11 @@ Before a successful code generation, this function returns with 0.
 
 </details>
 
-**Implementation in header:** [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+**Implementation in header:** [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
 
-Source: [sljitLir.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-748) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067) · [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+Source: [sljitLir.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-748) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025) · [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:752 (sljit: sljit_get_generated_code_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:752 (sljit: sljit_get_generated_code_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2025)
 
 
 <a id="method-capi_aee8914cb283a0d3"></a>
@@ -3670,17 +3670,17 @@ static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_get_jump_addr`](../code.lm2#L2148):**
+**Call shape [`sljit_get_jump_addr`](../code.lm2#L2106):**
 
 ```lm2
 code\jit\sljit\sljit_get_jump_addr(input_jump)
 ```
 
-**Implementation in header:** [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+**Implementation in header:** [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
-Source: [sljitLir.h:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2483) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140) · [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+Source: [sljitLir.h:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2483) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098) · [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2487 (sljit: sljit_get_jump_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2487 (sljit: sljit_get_jump_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
 
 <a id="method-capi_0f1a0192338594a0"></a>
@@ -3700,17 +3700,17 @@ static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * lab
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_get_label_abs_addr`](../code.lm2#L2184):**
+**Call shape [`sljit_get_label_abs_addr`](../code.lm2#L2142):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_abs_addr(input_label)
 ```
 
-**Implementation in header — source variants:** [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179) · [sljitLir.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2480) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+**Implementation in header — source variants:** [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137) · [sljitLir.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2480) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
-Source: [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+Source: [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2478 (sljit: sljit_get_label_abs_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2478 (sljit: sljit_get_label_abs_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
 
 <a id="method-capi_1d168eeab7ab7dd9"></a>
@@ -3732,7 +3732,7 @@ static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_get_label_addr`](../code.lm2#L2191):**
+**Call shape [`sljit_get_label_addr`](../code.lm2#L2149):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_addr(input_label)
@@ -3747,11 +3747,11 @@ for reading memory.
 
 </details>
 
-**Implementation in header:** [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+**Implementation in header:** [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
-Source: [sljitLir.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2468) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179) · [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+Source: [sljitLir.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2468) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137) · [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2476 (sljit: sljit_get_label_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2179)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2476 (sljit: sljit_get_label_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
 
 
 <a id="method-capi_3e1db3cf0361fb88"></a>
@@ -3773,7 +3773,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * l
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
 
-**Call shape [`sljit_get_label_index`](../code.lm2#L2175):**
+**Call shape [`sljit_get_label_index`](../code.lm2#L2133):**
 
 ```lm2
 code\jit\sljit\sljit_get_label_index(input_label)
@@ -3790,9 +3790,9 @@ if no code is generated since the last sljit_emit_label() call.
 
 **C implementation:** [sljitSerialize.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-30)
 
-Source: [sljitLir.h:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2585) · [LMX adapter: code.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2167) · [sljitLir.h:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2167)
+Source: [sljitLir.h:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2585) · [LMX adapter: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125) · [sljitLir.h:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2594 (sljit: sljit_get_label_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2167)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2594 (sljit: sljit_get_label_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2594) · [LMX adapter: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2125)
 
 
 <a id="method-capi_a59a49327611f990"></a>
@@ -3817,7 +3817,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_get_local_base`](../code.lm2#L1773):**
+**Call shape [`sljit_get_local_base`](../code.lm2#L1731):**
 
 ```lm2
 code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
@@ -3835,9 +3835,9 @@ Flags: - (may destroy flags)
 
 **C implementation — source variants:** [sljitLir.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3893) · [sljitNativeARM_64.c:3669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3669) · [sljitNativeX86_common.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5225)
 
-Source: [sljitLir.h:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2427) · [LMX adapter: code.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1760) · [sljitLir.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1760)
+Source: [sljitLir.h:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2427) · [LMX adapter: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718) · [sljitLir.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2438 (sljit: sljit_get_local_base)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1760)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2438 (sljit: sljit_get_local_base)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2438) · [LMX adapter: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1718)
 
 
 <a id="method-capi_15e35a565499d4c7"></a>
@@ -3857,17 +3857,17 @@ static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_con
 
 **Native result:** `SLJIT_INLINE struct sljit_const *`.
 
-**Call shape [`sljit_get_next_const`](../code.lm2#L2085):**
+**Call shape [`sljit_get_next_const`](../code.lm2#L2043):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_const(input_const_)
 ```
 
-**Implementation in header:** [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2079)
+**Implementation in header:** [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
 
-Source: [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2079)
+Source: [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2583 (sljit: sljit_get_next_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2079)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2583 (sljit: sljit_get_next_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
 
 
 <a id="method-capi_2f7cc0cfca1c0862"></a>
@@ -3887,17 +3887,17 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump 
 
 **Native result:** `SLJIT_INLINE struct sljit_jump *`.
 
-**Call shape [`sljit_get_next_jump`](../code.lm2#L2105):**
+**Call shape [`sljit_get_next_jump`](../code.lm2#L2063):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_jump(input_jump)
 ```
 
-**Implementation in header:** [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2100)
+**Implementation in header:** [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
 
-Source: [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2100)
+Source: [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2582 (sljit: sljit_get_next_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2100)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2582 (sljit: sljit_get_next_jump)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
 
 
 <a id="method-capi_0f5e97140ac38178"></a>
@@ -3917,17 +3917,17 @@ static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_lab
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape [`sljit_get_next_label`](../code.lm2#L2163):**
+**Call shape [`sljit_get_next_label`](../code.lm2#L2121):**
 
 ```lm2
 code\jit\sljit\sljit_get_next_label(input_label)
 ```
 
-**Implementation in header:** [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2158)
+**Implementation in header:** [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
 
-Source: [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2158)
+Source: [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2581 (sljit: sljit_get_next_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2158)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2581 (sljit: sljit_get_next_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
 
 
 <a id="method-capi_33ffb3378d7e33f7"></a>
@@ -3947,7 +3947,7 @@ SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
 
-**Call shape [`sljit_get_platform_name`](../code.lm2#L1927):**
+**Call shape [`sljit_get_platform_name`](../code.lm2#L1885):**
 
 ```lm2
 code\jit\sljit\sljit_get_platform_name()
@@ -3969,9 +3969,9 @@ code\jit\sljit\sljit_get_platform_name()
 
 </details>
 
-Source: [sljitLir.h:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2668) · [LMX adapter: code.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1920) · [sljitLir.h:2671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1920)
+Source: [sljitLir.h:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2668) · [LMX adapter: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878) · [sljitLir.h:2671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2671 (sljit: sljit_get_platform_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1920)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2671 (sljit: sljit_get_platform_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2671) · [LMX adapter: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1878)
 
 
 <a id="method-capi_c1043f8d4f46cc27"></a>
@@ -3994,7 +3994,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , s
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_get_register_index`](../code.lm2#L2249):**
+**Call shape [`sljit_get_register_index`](../code.lm2#L2171):**
 
 ```lm2
 code\jit\sljit\sljit_get_register_index(input_type input_reg)
@@ -4033,9 +4033,9 @@ registers on x86-32 or unsupported simd registers.
 
 </details>
 
-Source: [sljitLir.h:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2512) · [LMX adapter: code.lm2:2241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2241) · [sljitLir.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2241)
+Source: [sljitLir.h:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2512) · [LMX adapter: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163) · [sljitLir.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2527 (sljit: sljit_get_register_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2241)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2527 (sljit: sljit_get_register_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2527) · [LMX adapter: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2163)
 
 
 <a id="method-capi_fa5718aae5b7d38b"></a>
@@ -4055,7 +4055,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_typ
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_has_cpu_feature`](../code.lm2#L2237):**
+**Call shape [`sljit_has_cpu_feature`](../code.lm2#L2159):**
 
 ```lm2
 code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
@@ -4068,7 +4068,7 @@ Collect the inputs of `sljit_has_cpu_feature` in one method description.
 
 ```lm2
 ReadSljitHasCpuFeature:
-    code\jit\sljit\sljit_s32: feature_type
+    feature_type :code\jit\sljit\sljit_s32
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
         return: code\jit\sljit\sljit_has_cpu_feature(feature_type)
@@ -4092,9 +4092,9 @@ Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another m
 
 </details>
 
-Source: [sljitLir.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2232)
+Source: [sljitLir.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2154)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:816 (sljit: sljit_has_cpu_feature)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2232)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:816 (sljit: sljit_has_cpu_feature)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-816) · [LMX adapter: code.lm2:2154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2154)
 
 
 <a id="method-capi_20f5537baa7c3a08"></a>
@@ -4114,17 +4114,17 @@ static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jum
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
-**Call shape [`sljit_jump_get_label`](../code.lm2#L2136):**
+**Call shape [`sljit_jump_get_label`](../code.lm2#L2094):**
 
 ```lm2
 code\jit\sljit\sljit_jump_get_label(input_jump)
 ```
 
-**Implementation in header:** [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2131)
+**Implementation in header:** [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
 
-Source: [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2131)
+Source: [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2601 (sljit: sljit_jump_get_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2131)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2601 (sljit: sljit_jump_get_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
 
 
 <a id="method-capi_b4def31a1a0d27b6"></a>
@@ -4144,17 +4144,17 @@ static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
-**Call shape [`sljit_jump_get_target`](../code.lm2#L2153):**
+**Call shape [`sljit_jump_get_target`](../code.lm2#L2111):**
 
 ```lm2
 code\jit\sljit\sljit_jump_get_target(input_jump)
 ```
 
-**Implementation in header:** [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+**Implementation in header:** [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
-Source: [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+Source: [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2603 (sljit: sljit_jump_get_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2140)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2603 (sljit: sljit_jump_get_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
 
 
 <a id="method-capi_2fd3eb74e4e623bc"></a>
@@ -4176,7 +4176,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * ju
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_jump_has_label`](../code.lm2#L2117):**
+**Call shape [`sljit_jump_has_label`](../code.lm2#L2075):**
 
 ```lm2
 code\jit\sljit\sljit_jump_has_label(input_jump)
@@ -4184,9 +4184,9 @@ code\jit\sljit\sljit_jump_has_label(input_jump)
 
 **C implementation:** [sljitSerialize.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-35)
 
-Source: [sljitLir.h:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2596) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109) · [sljitLir.h:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+Source: [sljitLir.h:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2596) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067) · [sljitLir.h:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2600 (sljit: sljit_jump_has_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2600 (sljit: sljit_jump_has_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2600) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
 
 <a id="method-capi_32cc30e5e6f91921"></a>
@@ -4206,7 +4206,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * j
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_jump_has_target`](../code.lm2#L2122):**
+**Call shape [`sljit_jump_has_target`](../code.lm2#L2080):**
 
 ```lm2
 code\jit\sljit\sljit_jump_has_target(input_jump)
@@ -4214,9 +4214,9 @@ code\jit\sljit\sljit_jump_has_target(input_jump)
 
 **C implementation:** [sljitSerialize.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-40)
 
-Source: [sljitLir.h:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+Source: [sljitLir.h:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2602 (sljit: sljit_jump_has_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2602 (sljit: sljit_jump_has_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2602) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
 
 <a id="method-capi_2d956b71920baa4d"></a>
@@ -4236,7 +4236,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_jump_is_mov_addr`](../code.lm2#L2127):**
+**Call shape [`sljit_jump_is_mov_addr`](../code.lm2#L2085):**
 
 ```lm2
 code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
@@ -4249,7 +4249,7 @@ Collect the inputs of `sljit_jump_is_mov_addr` in one method description.
 
 ```lm2
 ReadSljitJumpIsMovAddr:
-    @code\jit\sljit\struct_sljit_jump: jump
+    jump :@code\jit\sljit\struct_sljit_jump
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
         return: code\jit\sljit\sljit_jump_is_mov_addr(jump)
@@ -4259,9 +4259,9 @@ Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another m
 
 **C implementation:** [sljitSerialize.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-45)
 
-Source: [sljitLir.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+Source: [sljitLir.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2604 (sljit: sljit_jump_is_mov_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2109)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2604 (sljit: sljit_jump_is_mov_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2604) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2067)
 
 
 <a id="method-capi_a79ca1cd787517cf"></a>
@@ -4283,7 +4283,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_read_only_buffer_end_writing`](../code.lm2#L1890):**
+**Call shape [`sljit_read_only_buffer_end_writing`](../code.lm2#L1848):**
 
 ```lm2
 code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
@@ -4291,9 +4291,9 @@ code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_ex
 
 **C implementation:** [sljitLir.c:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3918)
 
-Source: [sljitLir.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1881)
+Source: [sljitLir.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1839)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2499 (sljit: sljit_read_only_buffer_end_writing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1881)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2499 (sljit: sljit_read_only_buffer_end_writing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2499) · [LMX adapter: code.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1839)
 
 
 <a id="method-capi_ce2eda03dea317c4"></a>
@@ -4317,7 +4317,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
-**Call shape [`sljit_read_only_buffer_start_writing`](../code.lm2#L1905):**
+**Call shape [`sljit_read_only_buffer_start_writing`](../code.lm2#L1863):**
 
 ```lm2
 code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
@@ -4325,9 +4325,9 @@ code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_
 
 **C implementation:** [sljitLir.c:3909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3909)
 
-Source: [sljitLir.h:2496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2496) · [LMX adapter: code.lm2:1894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1894) · [sljitLir.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1894)
+Source: [sljitLir.h:2496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2496) · [LMX adapter: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852) · [sljitLir.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2498 (sljit: sljit_read_only_buffer_start_writing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1894)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2498 (sljit: sljit_read_only_buffer_start_writing)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2498) · [LMX adapter: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1852)
 
 
 <a id="method-capi_e2201e439a5d8198"></a>
@@ -4351,7 +4351,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_comp
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
 
-**Call shape [`sljit_serialize_compiler`](../code.lm2#L1014):**
+**Call shape [`sljit_serialize_compiler`](../code.lm2#L972):**
 
 ```lm2
 code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
@@ -4379,9 +4379,9 @@ sizeof(sljit_uw).
 
 **C implementation:** [sljitSerialize.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-129)
 
-Source: [sljitLir.h:2612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2612) · [LMX adapter: code.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1002) · [sljitLir.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1002)
+Source: [sljitLir.h:2612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2612) · [LMX adapter: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960) · [sljitLir.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2634 (sljit: sljit_serialize_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:1002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1002)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2634 (sljit: sljit_serialize_compiler)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2634) · [LMX adapter: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-960)
 
 
 <a id="method-capi_7c032810fffdca05"></a>
@@ -4403,7 +4403,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_com
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_compiler_memory_error`](../code.lm2#L1983):**
+**Call shape [`sljit_set_compiler_memory_error`](../code.lm2#L1941):**
 
 ```lm2
 code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
@@ -4411,9 +4411,9 @@ code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 
 **C implementation:** [sljitLir.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-618)
 
-Source: [sljitLir.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-682) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969) · [sljitLir.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
+Source: [sljitLir.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-682) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927) · [sljitLir.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:688 (sljit: sljit_set_compiler_memory_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1969)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:688 (sljit: sljit_set_compiler_memory_error)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-688) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1927)
 
 
 <a id="method-capi_2cd05aab0b797262"></a>
@@ -4438,7 +4438,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , s
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_const`](../code.lm2#L1846):**
+**Call shape [`sljit_set_const`](../code.lm2#L1804):**
 
 ```lm2
 code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
@@ -4460,9 +4460,9 @@ code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_exec
 
 </details>
 
-Source: [sljitLir.h:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2493) · [LMX adapter: code.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1834) · [sljitLir.h:2494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1834)
+Source: [sljitLir.h:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2493) · [LMX adapter: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792) · [sljitLir.h:2494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2494 (sljit: sljit_set_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1834)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2494 (sljit: sljit_set_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2494) · [LMX adapter: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1792)
 
 
 <a id="method-capi_0e16c90d30ed64b3"></a>
@@ -4489,7 +4489,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * c
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
-**Call shape [`sljit_set_context`](../code.lm2#L1238):**
+**Call shape [`sljit_set_context`](../code.lm2#L1196):**
 
 ```lm2
 code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
@@ -4523,9 +4523,9 @@ the previous context.
 
 </details>
 
-Source: [sljitLir.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-941) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210) · [sljitLir.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210)
+Source: [sljitLir.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-941) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168) · [sljitLir.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:954 (sljit: sljit_set_context)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1210)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:954 (sljit: sljit_set_context)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-954) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1168)
 
 
 <a id="method-capi_bfc39a8d1d233241"></a>
@@ -4548,7 +4548,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * 
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_current_flags`](../code.lm2#L940):**
+**Call shape [`sljit_set_current_flags`](../code.lm2#L898):**
 
 ```lm2
 code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
@@ -4564,9 +4564,9 @@ SLJIT_CURRENT_FLAGS_* constants.
 
 **C implementation:** [sljitLir.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-650)
 
-Source: [sljitLir.h:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2558) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930) · [sljitLir.h:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
+Source: [sljitLir.h:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2558) · [LMX adapter: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888) · [sljitLir.h:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2565 (sljit: sljit_set_current_flags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-930)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2565 (sljit: sljit_set_current_flags)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2565) · [LMX adapter: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-888)
 
 
 <a id="method-capi_97843b57a7cf1127"></a>
@@ -4591,7 +4591,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , s
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_function_context`](../code.lm2#L866):**
+**Call shape [`sljit_set_function_context`](../code.lm2#L824):**
 
 ```lm2
 code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
@@ -4606,9 +4606,9 @@ shift > 0
 
 **C implementation:** [sljitNativePPC_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-295)
 
-Source: [sljitNativePPC_common.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-270) · [sljitLir.h:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2768) · [LMX adapter: code.lm2:852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-852) · [sljitLir.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2771) · [LMX adapter: code.lm2:852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-852)
+Source: [sljitNativePPC_common.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-270) · [sljitLir.h:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2768) · [LMX adapter: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-810) · [sljitLir.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2771) · [LMX adapter: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-810)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2771 (sljit: sljit_set_function_context)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2771) · [LMX adapter: code.lm2:852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-852)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2771 (sljit: sljit_set_function_context)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2771) · [LMX adapter: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-810)
 
 
 <a id="method-capi_47e5e6375a190554"></a>
@@ -4632,7 +4632,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_jump_addr`](../code.lm2#L1877):**
+**Call shape [`sljit_set_jump_addr`](../code.lm2#L1835):**
 
 ```lm2
 code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
@@ -4657,9 +4657,9 @@ code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_
 
 </details>
 
-Source: [sljitLir.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2490) · [LMX adapter: code.lm2:1866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1866) · [sljitLir.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1866)
+Source: [sljitLir.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2490) · [LMX adapter: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824) · [sljitLir.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2492 (sljit: sljit_set_jump_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1866)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2492 (sljit: sljit_set_jump_addr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2492) · [LMX adapter: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1824)
 
 
 <a id="method-capi_4c91f95f854e2630"></a>
@@ -4682,7 +4682,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struc
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_label`](../code.lm2#L1786):**
+**Call shape [`sljit_set_label`](../code.lm2#L1744):**
 
 ```lm2
 code\jit\sljit\sljit_set_label(input_jump input_label)
@@ -4690,9 +4690,9 @@ code\jit\sljit\sljit_set_label(input_jump input_label)
 
 **C implementation:** [sljitLir.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-631)
 
-Source: [sljitLir.h:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1916) · [LMX adapter: code.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1778) · [sljitLir.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1778)
+Source: [sljitLir.h:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1916) · [LMX adapter: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736) · [sljitLir.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1917 (sljit: sljit_set_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1778)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1917 (sljit: sljit_set_label)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1917) · [LMX adapter: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1736)
 
 
 <a id="method-capi_d811d6781fc64e0e"></a>
@@ -4715,7 +4715,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , slji
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
-**Call shape [`sljit_set_target`](../code.lm2#L1799):**
+**Call shape [`sljit_set_target`](../code.lm2#L1757):**
 
 ```lm2
 code\jit\sljit\sljit_set_target(input_jump input_target)
@@ -4723,9 +4723,9 @@ code\jit\sljit\sljit_set_target(input_jump input_target)
 
 **C implementation:** [sljitLir.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-639)
 
-Source: [sljitLir.h:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1918) · [LMX adapter: code.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1791) · [sljitLir.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1791)
+Source: [sljitLir.h:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1918) · [LMX adapter: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749) · [sljitLir.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1919 (sljit: sljit_set_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1791)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:1919 (sljit: sljit_set_target)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-1919) · [LMX adapter: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1749)
 
 
 <a id="method-capi_118ab28167165076"></a>
@@ -4749,7 +4749,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
 
-**Call shape [`sljit_stack_resize`](../code.lm2#L1829):**
+**Call shape [`sljit_stack_resize`](../code.lm2#L1787):**
 
 ```lm2
 code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
@@ -4762,9 +4762,9 @@ Collect the inputs of `sljit_stack_resize` in one method description.
 
 ```lm2
 ReadSljitStackResize:
-    @code\jit\sljit\struct_sljit_stack: stack
-    @code\jit\sljit\sljit_u8: new_start
-    code\jit\sljit\sljit_uw: extra_allocation
+    stack :@code\jit\sljit\struct_sljit_stack
+    new_start :@code\jit\sljit\sljit_u8
+    extra_allocation :code\jit\sljit\sljit_uw
     return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC
     run:
         return: code\jit\sljit\sljit_stack_resize(stack new_start extra_allocation)
@@ -4795,6 +4795,6 @@ Note: min_start <= start_location <= new_start
 
 **C implementation — source variants:** [sljitUtils.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-227) · [sljitUtils.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-328)
 
-Source: [sljitLir.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2719) · [LMX adapter: code.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1816) · [sljitLir.h:2743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1816)
+Source: [sljitLir.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2719) · [LMX adapter: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774) · [sljitLir.h:2743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774)
 
-**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2743 (sljit: sljit_stack_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1816)
+**Further reading:** [DevDocs: Functions (related C reference)](https://devdocs.io/c/language/functions) · [Wikipedia: Just-in-time compilation](https://en.wikipedia.org/wiki/Just-in-time_compilation) · [C source: sljitLir.h:2743 (sljit: sljit_stack_resize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2743) · [LMX adapter: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1774)

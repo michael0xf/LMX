@@ -36,8 +36,8 @@ count=0 обработан явно: values[-0:] означало бы весь 
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 411 | 700 | 25 |
-| LMX функциональный | 200 | 294 | 10 |
+| LMX процедурный | 403 | 688 | 25 |
+| LMX функциональный | 202 | 295 | 10 |
 | Julia | <span style="color:#176233"><u>172</u></span> | 209 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -46,25 +46,25 @@ count=0 обработан явно: values[-0:] означало бы весь 
 
 ```lmx
 Example:
-    @: values
+    values :@
     int: count newestFirst
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) ReceiverIndex
         if: count < 0
             throw: ReceiverIndex()
-        @: info := FxSeqInfo\get(values)
-        int: n := count
+        info :@ FxSeqInfo\get(values)
+        n :int count
         if: n > length(values)
             n := length(values)
-        @: out := FxSeqAllocate\make(info\lmx\arrayType n)
+        out :@ FxSeqAllocate\make(info\arrayType n)
         int:
             at := length(values) - n
             step := 1
         if: newestFirst
             at := length(values) - 1
             step := -1
-        int: i := 0
+        i :int 0
         while: i < n
             out[i] := values[at]
             at += step
@@ -72,24 +72,24 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J26.lm3). 411 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J26.lm3). 403 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: values
+    values :@
     int: count newestFirst
     return: @
     run:
-        throws: copy(@slice\throws) ReceiverIndex
+        throws: copy(@(slice\throws)) ReceiverIndex
         if: count < 0
             throw: ReceiverIndex()
-        @: window := count = 0 ? values[:0] : values[-count:]
+        window :@ (count = 0 ? values[:0] : values[-count:])
         return: newestFirst ? window[::-1] : window
 ```
 
-[Полный исходник](source/lmx/J26.lm3). 200 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J26.lm3). 202 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

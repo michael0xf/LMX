@@ -14,16 +14,16 @@
 
 ```lmx
 AppMessage:
-    int: record
-    @: sidecar
+    record :int
+    sidecar :@
     run:
         post:
             ask:
-                sidecar\append(record := record)
+                sidecar\append(record(record :=))
 
 LogSidecarMessage:
-    int: record
-    @: sink
+    record :int
+    sink :@
     append:
         sink\write(record)
 ```
@@ -65,7 +65,7 @@ static void Sidecar(System.Collections.Generic.IEnumerable<int> input,
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 132 | 12 |
+| LMX | 134 | 12 |
 | Go | 130 | 4 |
 | C# | 204 | 5 |
 

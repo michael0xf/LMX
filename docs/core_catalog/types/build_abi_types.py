@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT.parent / "tools"))
 
 from call_syntax import format_actuals
 from native_type_table import TypeTableError, load_table
+from lmx_declarations import single
 
 
 def quote(value):
@@ -60,12 +61,14 @@ def call(symbol, *values):
     return symbol + "(" + format_actuals(values) + ")"
 
 
-def declarations(fields):
+def declarations(fields, *, published=False):
     """Keep the original field order and share a head only within a run."""
     for head, run in groupby(fields, key=lambda field: field[0]):
-        assignments = [name + " := " + value for _, name, value in run]
-        if len(assignments) == 1:
-            yield "            " + head + ": " + assignments[0]
+        entries = list(run)
+        assignments = [name + " := " + value for _, name, value in entries]
+        if len(entries) == 1 or published:
+            for _, name, value in entries:
+                yield "            " + single(name, head, value)
         else:
             yield "            " + head + ":"
             for assignment in assignments:
@@ -81,13 +84,13 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "    include: " + quote("abi_value_bridge.h"),
         "    include: " + quote("<stdlib.h>"),
         "    BridgeAbi" + title + "Read:",
-        "        @BridgeAbi\\Integer: source",
+        "        source :@BridgeAbi\\Integer",
         "        return: " + lmx_type,
         "        read:",
         "            throws: BridgeAbiError",
-        "            []char: text := source\\[]char\\decimal",
-        "            @: fields := sys\\descriptor(text)",
-        "            @char: bytes := (cast: (@char) \\(fields\\storage))",
+        "            text :[]char source\\decimal",
+        "            fields :@ sys\\descriptor(text)",
+        "            bytes :@char (cast: (@char) (fields\\storage)@)",
         *declarations([(lmx_type, "value", "0"),
                        ("int", "status", call("c." + symbol_read, "bytes", "length(text)", "(@value)"))]),
         "            if: status != 0",
@@ -95,25 +98,25 @@ def adapter_text(c_type, lmx_type, suffix, optional):
         "            return: value",
         "    ---",
         "    BridgeAbi" + title + "Write:",
-        "        " + lmx_type + ": value",
+        "        value :" + lmx_type,
         "        return: @BridgeAbi\\Integer",
         "        write:",
         "            throws: BridgeAbiError",
-        "            size_t: capacity := c.lmx_abi_integer_text_capacity()",
+        "            capacity :size_t c.lmx_abi_integer_text_capacity()",
         "            if: capacity = 0",
         "                throw: " + call("BridgeAbiError", "3", quote("Integer text capacity overflow")),
-        "            @char: bytes := (cast: (@char) c.malloc(capacity))",
+        "            bytes :@char (cast: (@char) c.malloc(capacity))",
         "            if: bytes = 0",
         "                throw: " + call("BridgeAbiError", "1", quote("Integer text allocation failed")),
         "            finally:",
         "                c.free(bytes)",
-        "            size_t: written := 0",
-        "            int: status := " + call("c." + symbol_write, "value", "bytes", "capacity", "(@written)"),
+        "            written :size_t 0",
+        "            status :int " + call("c." + symbol_write, "value", "bytes", "capacity", "(@written)"),
         "            if: status != 0",
         "                throw: " + call("BridgeAbiError", "status", quote("Integer text conversion failed")),
-        "            @: text := ([]char: [])",
+        "            text :@ ([]char: [])",
         "            " + call("sys\\resize", "text", "written"),
-        "            size_t: i := 0",
+        "            i :size_t 0",
         "            while: i < written",
         "                text[i] := bytes[i]",
         "                i += 1",
@@ -144,7 +147,7 @@ def main():
     (ROOT / "abi_registry.json").write_text(json.dumps(registry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     lines = ["# Generated review projection of c_abi_types.py; ordinary LMX DATA.",
              "# Entry names are metadata keys, not TypeRef or native representation codes.",
-             "BridgeAbiRegistry:", "    int: schemaVersion := " + str(SCHEMA_VERSION),
+             "BridgeAbiRegistry:", "    schemaVersion :int " + str(SCHEMA_VERSION),
              "    Types:"]
     for i, row in enumerate(registry["types"]):
         lines.append("        type_" + str(i).zfill(3) + ":")
@@ -154,12 +157,12 @@ def main():
                 fields.append(("int", key, str(int(value))))
             else:
                 fields.append(("[]char", key, quote("; ".join(value) if isinstance(value, list) else value)))
-        lines.extend(declarations(fields))
-    lines += ["    ---", "    IntegerAdapters:"]
+        lines.extend(declarations(fields, published=True))
+    lines += ["    ---", "    IntegerAdapters:", "        case:"]
     for row in adapters:
-        lines.append("        " + row["converter_suffix"] + ":")
-        lines.extend(declarations(("[]char", key, quote("" if value is None else value))
-                                  for key, value in row.items()))
+        lines.append("            " + row["converter_suffix"] + ":")
+        lines.extend("    " + line for line in declarations((("[]char", key, quote("" if value is None else value))
+                                   for key, value in row.items()), published=True))
     (ROOT / "abi_registry.lmx").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json.dumps({"types": len(BASE_TYPES), "integer_adapters": len(adapters), "lmx_methods": 2 * len(adapters)}))
 

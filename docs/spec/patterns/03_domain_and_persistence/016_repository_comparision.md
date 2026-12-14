@@ -16,19 +16,19 @@
 
 ```lmx
 Repository:
-    []@: rows
-    int: id
+    rows :[]@
+    id :int
     return: @
     Match:
-        @: row
+        row :@
         return: int
         accepts:
-            return: row\int\id = id
+            return: row\id = id
     find:
-        throws: copy(@FxThrows\predicate)
-        @: found := findFirst(rows @Match\accepts)
-        if: found\int\present
-            return: \found\@\value
+        throws: copy(@(FxThrows\predicate))
+        found :@ findFirst(rows @(Match\accepts))
+        if: found\present
+            return: (found\value)@
         return: 0
 ```
 
@@ -79,7 +79,7 @@ public sealed class Repository(IReadOnlyList<Account> rows) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 206 | 15 |
+| LMX | 200 | 15 |
 | Python | 189 | 8 |
 | C# | 227 | 7 |
 

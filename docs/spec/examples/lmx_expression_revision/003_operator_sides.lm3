@@ -1,8 +1,6 @@
 operators:
-    lmx: T
-    T: left
-    operatorPriority: "*"
-    T: right
+    T :lmx
+    T: left right
     return: T
     acceleration:
         if: left = nil
@@ -16,9 +14,9 @@ Example:
     run:
         import: operators
         int:
-            prefix := acceleration 8
-            suffix := 8 acceleration
+            prefix := `acceleration`8
+            suffix := 8`acceleration`
             both := 8 acceleration 3
-            zero := 0 acceleration 8
-            again := acceleration 8
+            zero := 0 `acceleration`8
+            again := `acceleration`8
         return: [prefix suffix both zero again]

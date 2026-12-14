@@ -35,8 +35,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 495 | 792 | 23 |
-| LMX функциональный | 98 | 137 | 6 |
+| LMX процедурный | 499 | 794 | 23 |
+| LMX функциональный | 102 | 141 | 6 |
 | Julia | <span style="color:#176233"><u>66</u></span> | 81 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -45,44 +45,44 @@
 
 ```lmx
 Example:
-    @: xs
+    xs :@
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxValueSame\test\throws) copy(@sys\resize\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws)) copy(@(FxValueSame\test\throws)) copy(@(sys.resize\throws))
         @:
             info := FxSeqInfo\get(xs)
-            out := FxSeqAllocate\make(info\lmx\arrayType, length(xs))
+            out := FxSeqAllocate\make(info\arrayType, length(xs))
         int:
             used := 0
             i := length(xs)
         while: i > 0
             i -= 1
-            @: item := FxSeqRead\read(xs i)
-            int: j := 0
+            item :@ FxSeqRead\read(xs i)
+            j :int 0
             while: j < used && FxValueSame\test(FxSeqRead\read(out j), item, 0) = 0
                 j += 1
             if: j = used
                 FxSeqStore\write(out used item)
                 used += 1
         ---
-        sys\resize(out used)
+        sys.resize(out used)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J03.lm3). 495 непробельных символов; 23 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J03.lm3). 499 непробельных символов; 23 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: xs
+    xs :@
     return: @
     run:
-        throws: copy(@reverse\throws) copy(@unique\throws)
+        throws: copy(@(reverse\throws)) copy(@(unique\throws))
         return: unique(reverse(xs))
 ```
 
-[Полный исходник](source/lmx/J03.lm3). 98 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J03.lm3). 102 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

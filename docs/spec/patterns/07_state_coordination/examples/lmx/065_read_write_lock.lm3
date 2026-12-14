@@ -1,8 +1,8 @@
 ValueMessage:
-    int: newValue value := 10
+    newValue :int, value :int 10
     return: int
     read:
-        return: up.int\value
+        return: \value
     write:
-        up.int\value := newValue
+        \value := newValue
         return: read()

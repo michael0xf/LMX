@@ -97,8 +97,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 346 | 608 | 22 |
-| LMX — функциональный | 234 | 318 | 10 |
+| LMX — процедурный | 344 | 604 | 22 |
+| LMX — функциональный | 236 | 319 | 10 |
 | Common Lisp / SBCL | 207 | 255 | 4 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -107,20 +107,20 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     int: start end
-    []int: replacement
+    replacement :[]int
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []int: result := []
-        sys\resize(result, length(items))
+        throws: copy(@(sys.resize\throws))
+        result :[]int []
+        sys.resize(result, length(items))
         int:
             changed := 0
             delta := 0
             i := 0
         while: i < length(items)
-            int: value := items[i]
+            value :int items[i]
             if: i >= start && i < end
                 value := replacement[i - start]
             result[i] := value
@@ -130,24 +130,24 @@ Example:
         return: (result; changed; delta)
 ```
 
-[Полный исходник](source/lmx/procedural/S09.lm3). 346 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S09.lm3). 344 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     int: start end
-    []int: replacement
+    replacement :[]int
     return: @
     run:
-        throws: copy(@replaceRange\throws) copy(@sum\throws)
-        []int: result := [copy(items)]
+        throws: copy(@(replaceRange\throws)) copy(@(sum\throws))
+        result :[]int [copy(items)]
         replaceRange(result start end replacement)
-        return: (result; \(sum (result != items)); \(sum (result - items)))
+        return: (result; (sum (result != items))@; (sum (result - items))@)
 ```
 
-[Полный исходник](source/lmx/S09.lm3). 234 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S09.lm3). 236 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

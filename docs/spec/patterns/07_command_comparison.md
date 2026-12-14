@@ -4,7 +4,7 @@
 
 ## Как получается результат
 
-Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@actions\twice` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
+Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@(actions\twice)` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
 
 Вызов `commands\demo()` возвращает **4**.
 
@@ -12,10 +12,10 @@
 
 ```lmx
 commands:
-    int: value := 0
+    value :int 0
     return: int
     actions:
-        lmx: command := @add_two
+        command :lmx @add_two
         add_two:
             value += 2
         twice:
@@ -24,7 +24,7 @@ commands:
             command()
     demo:
         actions\invoke()
-        actions\invoke(@actions\twice)
+        actions\invoke(@(actions\twice))
         return: value
 ```
 
@@ -218,14 +218,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 169 | 304 | 15 | 1.00× |
-| Python | 185 | 283 | 17 | 1.09× |
-| Java | 317 | 543 | 28 | 1.88× |
-| C++ | 252 | 371 | 18 | 1.49× |
-| C# | 250 | 437 | 20 | 1.48× |
-| TypeScript | 210 | 318 | 15 | 1.24× |
-| Go | 214 | 353 | 20 | 1.27× |
-| Rust | 281 | 361 | 13 | 1.66× |
+| LMX | 167 | 300 | 15 | 1.00× |
+| Python | 185 | 283 | 17 | 1.11× |
+| Java | 317 | 543 | 28 | 1.90× |
+| C++ | 252 | 371 | 18 | 1.51× |
+| C# | 250 | 437 | 20 | 1.50× |
+| TypeScript | 210 | 318 | 15 | 1.26× |
+| Go | 214 | 353 | 20 | 1.28× |
+| Rust | 281 | 361 | 13 | 1.68× |
 
 ## Источники
 

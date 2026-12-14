@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/base_zlib.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L12291).
+Адаптеры: [archive](../bindings/archive.lm2#L11900).
 
 Версия: `1.4`.
 Записей: **120**; кандидатов вызова: **96**; scalar prototypes: **0**.

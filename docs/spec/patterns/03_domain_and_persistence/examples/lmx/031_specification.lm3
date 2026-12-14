@@ -1,5 +1,5 @@
 Predicates:
-    int: value
+    value :int
     return: int
     nonnegative:
         return: value >= 0
@@ -9,5 +9,5 @@ Predicates:
 SpecificationExample:
     return: @
     build:
-        throws: copy(@FxThrows\adapter)
-        return: allOf((@Predicates\nonnegative; @Predicates\below100))
+        throws: copy(@(FxThrows\adapter))
+        return: allOf((@(Predicates\nonnegative); @(Predicates\below100)))

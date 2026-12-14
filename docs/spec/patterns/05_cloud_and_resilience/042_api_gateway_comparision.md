@@ -14,8 +14,8 @@
 
 ```lmx
 GatewayMessage:
-    int: route
-    @: http
+    route :int
+    http :@
     return: int
     dispatch:
         if: route = 1

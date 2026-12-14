@@ -9,14 +9,7 @@ We start with types, which determine the available values and admitted operation
 <a id="types"></a>
 ## 1. Type expressions and declarations
 
-A type is represented by TypeRef: an ordinary direct reference to its canonical
-immutable system Structure. Every `{type value}` record uses this address as its
-type prefix, including primitives; there is no integer type counter or table-index
-token. The normalized complete LEFT alone determines identity. `[]int` of length
-2 or 3 has one TypeRef; `[][]int` and `[](2)int` are equivalent; `[2][3]int` and
-`[3][2]int` are different requirements. Names, initializer rows, current length and
-reserve do not enter the interning key. Equal dynamically obtained requirements
-reuse the same canonical description.
+TypeRef is an ordinary direct reference to a type description. The type prefix in a `{type value}` record contains this address, not a table index. Constant primitive, pointer and Array descriptions are shared by the process; a user Structure is its own type. A computed form retains its source structural expression and lexical bindings, and each execution creates a description in the frame's local type descriptor. That local description is an ordinary Structure checked by `satisfies`. `[]int` values of lengths 2 and 3 share one constant type; `[2][3]int` and `[3][2]int` differ. Current length, reserve and initializer rows do not specialize a type. An equal computed requirement need not receive the shared static description's address.
 
 In TYPE, `[]T` contributes one unspecified axis and `[extent]T` one axis constrained
 to the obtained nonnegative integer. Consecutive axes run outer to inner:
@@ -24,47 +17,41 @@ to the obtained nonnegative integer. Consecutive axes run outer to inner:
 Composition retains order: `[]@int`, `@[]int`, `[][]int` and `@@int` differ.
 Repeated axes describe one flat Array, without allocated row objects. The primary
 Lmx remains parent/length/storage. Declared rank and explicit dimensions belong to
-the shared TYPE description. Only dynamic Arrays have capacity. For them capacity=length needs no secondary reserve descriptor, even for nD; reserve beyond length uses an optional compact capacity-only entry, with
+the type description, shared for a constant type and local for a computed type. Only dynamic Arrays have capacity. For them capacity=length needs no secondary reserve descriptor, even for nD; reserve beyond length uses an optional compact capacity-only entry, with
 no change of TypeRef ([storage](ARRAY_STORAGE.en.md#array-profiles)). Pointer depth
 has no fixed language limit beyond finite available resources.
 
-The common TYPE normalizer accepts a canonical TypeRef, type expression resolved in TYPE position,
-uninitialized scalar/pointer record or full model under its receiving contract and preserves
-complete structural/callable requirements. In []@ the element type @ is the void-pointer requirement; storage contains those addresses directly. lmx is the distinct lmx-link type referencing the Array of an existing LMX graph Structure; @link yields an ordinary pointer with the same target address. It allocates no Array value or separate STRUCT/ARRAY kind. An ordinary
-integer does not become a type or metadata address. Normalizing a model introduces
-no special C object layout or second graph.
+The common TYPE consumer accepts a type description, a resolved type expression, an uninitialized scalar/pointer record or a complete model under its contract, retaining structural and callable requirements. Elements of `[]@` are directly stored void addresses. `lmx` is the distinct reference type for an existing graph Structure. For a variable `link`, `@link` takes its place address and `@link@` returns its stored value. `@Struct` takes the address of a directly named Structure. An ordinary integer does not become a type or metadata address. Obtaining a description creates neither a second graph nor a separate C layout for a user model.
 
-A [type reference](TYPE_REFERENCES.md#type-reference) points to an immutable Structure. Values of the same type share its `TypeRef`.
+A [type description](TYPE_REFERENCES.md#type-reference) retains the complete requirement. Modifiers are stored separately: each modifier's arena table contains only marked addresses; absence means false. Modifier combinations create no additional TypeRefs. `const` and `case` apply to direct children; native L2 uses available requirements during translation, without automatically reading marks at execution time.
 
 | Written form | Meaning |
 | --- | --- |
-| `[]: pending` | Declared generic Array instance with its own descriptor; not typed absence |
-| `[]@: refs` | Declared dynamic Array of raw void-pointer values; descriptor exists immediately |
-| `[]int: values` | Declared dynamic int Array; descriptor exists without an initializer |
-| `[](3)` in TYPE | Complete void Array type: three unspecified axes, no element-type requirement |
-| `[](3): pending` | Declared dynamic Array instance with that three-axis void Array requirement |
-| `[]([2 3])` in TYPE | Complete void Array type with extents 2 and 3 |
-| `[]int: values := []` | Initialized empty array of int |
-| `[]int: values := [1 2 3]` | Initialized named typed array |
-| `[]int: [1 2 3]` | One anonymous typed array value |
-| `[]: [1 2 3]` | One anonymous ordinary Structure/reference-array value |
-| `[]: values := [1 2 3]` | Named generic-array place initialized with a Structure |
-| `@: values := [1 2 3]` | Universal reference to a Structure; no additional wrapper |
-| `[]T: [copy(@S)]` | Typed array from the explicit element stream inside the square group |
-| `[]T: destination := Source` | New Array instance initialized from suitable source elements; not an alias of the source descriptor |
-| `@: p` / `@T: p` | Uninitialized universal/typed reference |
-| `@T: p := 0` | Initialized null reference; distinct from uninit |
-| `@int: 65536` | One unnamed reference-to-int value given by address 65536; no place is declared |
-| `@x` | Address of the actual place x under the selected level's address contract |
-| `@x` | Pointer type constructed from x in TYPE role |
-| `@(name)` / `[](name)` in a completed declaration Frame | Ordinary compact declarations, equivalent to `@: name` / `[]: name` |
+| `pending :[]` | Void-array formal without its own default |
+| `refs :[]@` | Formal for an Array of directly stored void addresses |
+| `values :[]int` | Int-array formal, filled under the common argument rules |
+| `[](3)` | In TYPE: three unspecified axes of a void Array |
+| `pending :[](3)` | Formal with a computed three-axis requirement |
+| `[]([2 3])` | In TYPE: a void Array with extents 2 and 3 |
+| `values :[]int []` | An existing empty int Array |
+| `values :[]int [1 2 3]` | A named typed Array |
+| `[]int: [1 2 3]` | An anonymous typed Array value |
+| `[1 2 3]` | One ordinary LMX group retaining its elements |
+| `values :@ [1 2 3]` | A pointer to the group under the ordinary value rules |
+| `[]T: [copy(@S)]` | A typed value from explicitly obtained elements |
+| `destination :[]T Source` | A new Array from admitted elements, not an alias of the descriptor |
+| `p :@` | Pointer formal without its own default |
+| `p :@T 0` | An initialized null pointer |
+| `@int: 65536` | An anonymous typed pointer value |
+| `@x` | In VALUE: address of place x; in TYPE: a pointer requirement |
+| `@(expression)` | In VALUE: address of the expression result |
 
-The author-approved structural forms `@Model: p`, `@int: left`, `[]Model: arr`, `[]int: values`, `[]Model: arr := [Model Model]`, `[]Model: [Model Model]`, `[]int: values := [1 2 3]`, and `[]int: [1 2 3]` are retained explicitly in the [positive-form acceptance matrix](TYPE_DECLARATION_FORMS.md). The complete type is always on the left of the colon. In the Model initializers both elements refer to the existing Model value; construction does not copy its fields, reparent it or replace the complete requirement with a coarse universal-reference requirement. Named and anonymous square initializers share ordinary element admission.
+A single declaration has the form `name :TYPE value`, for example `p :@Model @Model` or `values :[]int [1 2 3]`. A formal can have no own default: `p :@Model`. An existing series `int: a := 1, b := 2` remains a dense `[2]int` group; published storage uses single fields. An ordinary `Struct:` declares a Structure in DATA, not variables of its own type. [Declaration forms](TYPE_DECLARATION_FORMS.md) retain explicit element requirements: a reference to Model neither copies its fields nor changes its parent.
 
-A sole declaration identifier is consumed as a NAME before lookup; a sole square group supplies anonymous data. A NAME followed by a square group supplies the explicit initializer. An existing same-named value cannot change this classification. The generic receiver path determines argument roles before attaching an initializer group as if it were an index. There is no whitespace-specific array parser.
+In `name :TYPE value`, the left part is consumed as the declared NAME and the type is resolved by the declaration contract. A known variable `T :lmx` permits `name :T value` and a dense group `T: a := 1, b := 2`. Repeated names create separate occurrences; ambiguous access requires `(number)name`. Spaces distinguish attached `:TYPE` from the structural colon following a head. The common parser retains delimiters and the receiving consumer's role.
 
 The first argument distinguishes a named place from an unnamed value for references as well as arrays.
-`@int: p` declares a place; `@int: 65536` constructs a reference value from the address. There are no unnamed
+`p :@int` declares a place; `@int: 65536` constructs a reference value from the address. There are no unnamed
 variables. This is the ordinary NAME/VALUE distinction, not a separate declaration or parser rule.
 
 A typed anonymous array constructor requires its square group. `[]T: copy(@S)` is not an alternative anonymous
@@ -76,16 +63,15 @@ The receiving role distinguishes size constraints from indexing. In a TYPE descr
 In VALUE/PLACE, `a[expression]` remains ordinary indexing: `a[()]` and
 `a[copy(empty)]` do not become type constructors when their expression yields
 an empty stream. The common P0 parses the complete bracket region in both
-cases; it does not decide by digits, whitespace, capitalization, or trial
-execution. Original groups and type prefixes remain in the source graph.
+cases; it does not infer a type role from digits, capitalization or trial execution; spaces obey the common lexical rules. Original groups and type prefixes remain in the source graph.
 A structural colon does not turn every indexed receiver head into a type:
 ordinary indexed callable receivers keep their selected receiving contract.
 
 ```lmx
 [2]Struct: [a b]
-[2]Struct: var := [a b]
-[]Struct: var := [a b]
-Struct[2]:= [a b]
+var :[2]Struct [a b]
+var :[]Struct [a b]
+Struct[2] := [a b]
 ```
 
 The first three independent lines use the selected TYPE/declaration contract:
@@ -100,9 +86,9 @@ an implicit conversion between an existing value and a type description.
 
 [Full TYPE forms](TYPE_DECLARATION_FORMS.md#sized-postfix).
 
-A reference to `Struct` is declared as `@Struct: p`. In TYPE a group after `@` is only the depth: `@(2)Struct` is `@@Struct`; a group is never a description of the base. In VALUE, `@Struct` obtains the address. `@D\field` takes the address of field `field` in `D`; bare `@(D\field)` now has ordinary compact-declaration reading, not an address exception.
+A reference to Struct is declared as `p :@Struct`. A group after `@` in TYPE specifies depth: `@(2)Struct` has requirement `@@Struct`. In VALUE, `@Struct` takes the named Structure's address and `@(D\field)` takes the selected field's address. The parentheses include the whole path because `@` binds more tightly than a transition. Postfix `p@` dereferences; leading `\` selects lexical scope.
 
-`type(x)` returns the declared type stored in `{type value}` as a `lmx` value. Primitives, pointers and arrays use shared descriptions. A user structure represents its own type. `type@(ptr)` follows the whole pointer chain and yields `nil` if any link is null. Ordinary expansion applies to arguments. Even an uninitialized scalar already has its declared type. Declaring an Array creates its instance descriptor immediately.
+`type(x)` returns the declared type from `{type value}` as `lmx`. Constant primitive, pointer and Array descriptions are shared; computed descriptions are local. A user Structure represents its own type. `type@(ptr)` follows the whole pointer chain and returns `nil` for a null link. Arguments use the common expansion rules. A scalar formal already has a type requirement; a concrete Array value appears under the place-filling rules.
 
 ### Typed initializer rows and independent DATA fields
 
@@ -126,15 +112,15 @@ do not inspect source-bracket flags.
 
 ### Explicit and dynamic axis sizes
 
-`[][3]int: var := [1 2 3 4 5 6]` obtains shape `[2,3]` from its LEFT and length.
-`[][]int: var := [1 2 3; 4 5 6]` and `[][]int: var := [[1 2 3] [4 5 6]]` can store
+`var :[][3]int [1 2 3 4 5 6]` obtains shape `[2,3]` from its LEFT and length.
+`var :[][]int [1 2 3; 4 5 6]` and `var :[][]int [[1 2 3] [4 5 6]]` can store
 identical ordered values, but have a different type with two unspecified extents.
 The initializer validates row boundaries without retaining them as runtime shape.
 A line break inside a bounded square initializer adds no row or declaration end.
 Omitting var constructs the corresponding anonymous value.
 
 ```lmx
-int: columns := 3
+columns :int 3
 [][columns]int: [1 2 3 4 5 6]
 [][columns + 1]int: [1 2 3 4 5 6 7 8]
 [2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
@@ -147,7 +133,7 @@ Explicit rows are rectangular and match all written constraints. One missing ext
 
 Contradictory sizes/rows or impossible length/products fail. Unknown shape alone fails only when a reached operation requires unavailable dimension information.
 
-Without an initializer, declaration still allocates the Array instance descriptor. Fully specified axes also allocate the complete fixed storage immediately, without capacity. Incomplete axes select dynamic storage with proportional reserve for the specified axes. Allocation does not imply zero filling of primitive elements.
+An Array instance appears under ordinary place filling. A supplied actual replaces its own default, and an unused default is not evaluated. Having no admitted source for a required value is an ordinary argument error. An explicit `[]` is an existing empty value. A resulting fixed Array has the required storage without capacity; a dynamic Array uses ordinary reserve. Allocation does not imply zero-filled elements.
 
 `[](R)T` still denotes R unspecified axes; `[R]T` denotes one axis of size R.
 `@(P)T` remains pointer depth. The full algorithm and cases are in
@@ -156,13 +142,9 @@ Without an initializer, declaration still allocates the Array instance descripto
 shape contradictions and insufficient information for a reached dimensional
 operation are translator/interpreter diagnostics, without a new user exception family.
 
-### Interning, admission, and layout
+### Type descriptions, admission, and layout
 
-The common type context interns the complete normalized LEFT, including evaluated
-explicit size constraints and qualifiers. `[2]T` and `[3]T` differ; `[]T` fixes no
-extent. Unknown dimensions stay unknown. A constructor uses that normalized type;
-an existing value admitted through another requirement retains its actual TypeRef,
-with no alias-induced specialization or retagging. Admission itself performs no copy; an Array destination separately receives an element copy under the assignment or construction contract.
+Constant descriptions are prepared in the process's shared tables. Computed forms retain their source head, such as `[columns + 1]int`, without substitution of `[n0]int` or automatic shared interning of the result. Each frame obtains its computed description. `[2]T` and `[3]T` differ in their requirements; `[]T` fixes no extent. Modifiers are not part of the type key. Admission retains an existing value's actual description and does not itself copy elements; a separate assignment or construction contract copies them into an Array place.
 
 Complete requirements form a directed compatibility hierarchy. Written fixed sizes
 refine corresponding unsized requirements; generic flat consumers admit compatible
@@ -180,14 +162,9 @@ TypeRef and fixed type constraints. They do not modify an interned description.
 A saved TypeRef remains valid while needed. Pointer/place queries retain their
 ordinary roles without recursive dereference. Type words contain no packed flags.
 
-Same-context attach preserves record/TypeRef identities and keeps metadata alive
-after the donor is released. Copy keeps the complete type. Independent restoration
-interns full descriptions in the destination and relocates TypeRefs; old-process
-addresses are not portable. A dynamic reserve may restore as length without changing type; fixed Arrays remain without capacity.
-Known written dimensions, values and ordinary alias/copy rules are preserved.
-[Complete representation](ARRAY_STORAGE.en.md#array-profiles).
+Same-context attach preserves record identities and the admitted lifetime of descriptions after the donor is released. Copy retains the complete type. Independent restoration matches constant descriptions to the receiving process's shared descriptions and transfers computed descriptions with their local context. Old-process addresses are not portable. A dynamic reserve may restore as length; a fixed Array still has no capacity. Written dimensions, values and ordinary alias/copy rules remain intact. [Complete representation](ARRAY_STORAGE.en.md#array-profiles).
 
-For primitives, pointers and arrays `sys.descriptor(type(obj))` returns the same shared type description. For an ordinary object `sys.descriptor(obj)` retains its three live field addresses.
+`sys.descriptor(type(obj))` returns the selected type's description, shared or local according to its category. For an ordinary object, `sys.descriptor(obj)` returns the three live header-field addresses.
 
 The ordinary object overload still returns its three live primary-field addresses; the no-argument form keeps current DATA. There is no integer lookup, copied type object or secondary allocation.
 
@@ -235,40 +212,39 @@ The attached group determines the rank or extents whether or not a base
 follows. Void does not mean `[]@`; an admitted value retains its actual
 element type and storage. [Omitted element type](TYPE_DECLARATION_FORMS.md#omitted-array-element-type).
 
-The head supplies the requirement for a new variable. `:=` provides its initializer.
+In a single declaration, `:TYPE` specifies the variable's requirement and the following value supplies its default. Grouped declarations write defaults with `:=`.
 
 ```lmx
-int: value := 7
-lmx: T := type(value)
-T: same := value
-[]int: numbers := [1 2 3]
-lmx: numbersType := type(numbers)
+value :int 7
+T :lmx type(value)
+same :T value
+numbers :[]int [1 2 3]
+numbersType :lmx type(numbers)
 ```
 
 `type(T)` gives `lmx`. The declaration of `same` uses the type `int` held in T. `@T` refers to a pointer to the variable T. `numbersType` holds the description of `[]int`. Length and reserve belong to the instance. `[3]int` has a distinct requirement. `type(@double)` yields `@double` and `type@(@double)` yields `double`.
 
-The compact form exists at every depth: `@@(name)` in the position of a completed Frame is `@@: name`, and so on for `@@@(name)`. It declares a universal reference of that depth and never obtains a type from `name`.
+A pointer of any finite depth uses the common declaration form, such as `name :@@` or `name :@@@`. `@(expression)` in VALUE remains address-taking; parentheses following `@` do not introduce a separate compact declaration.
 
 The group following a TYPE prefix is the count of that prefix: the rank or the array of axis sizes after `[]`, the depth after `@`. A group is never a description of the base: an explicit base is written after the count without parentheses, `[](axes)Struct`, and without a count `[]Struct` and `@Struct`.
 
 With no following element type, `[](3)` is a complete void Array TYPE; the count is not conditional on a following base. The axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted (the author's clarification of 2026-12-01).
 
-`[]: [Name]` holds a group with one element and is not `[]: Name`. `[]: []` and `[]int: []` hold a present empty group and construct an empty value; a missing initializer still creates the Array descriptor and never means uninit:Array; it does not supply element values. Empty and one-element groups are kept in the clean graph and in roundtrip.
+`[]: [Name]` contains one Name value and differs from the formal `Name :[]`. Explicit `[]` and `[]int: []` create existing empty values; a declaration without a default is filled under the common argument rules. Empty and single-element groups remain in the graph and roundtrip. `callable[one]` passes one Array; `callable(one)` uses the ordinary argument form.
 
 Standalone `[]` in VALUE position constructs an ordinary empty Array; `[items]` constructs an anonymous Array as `[]@: [items]` does. The symbolic head `[]:` retains its declaration role. The declaration Frame supplies its NAME and optional initializer.
 
-`[]@int` is an array of pointers to int, `@[]int` a pointer to an array of int, `[][]int` one flat int Array with two logical axes, `@@int` a pointer to a pointer to int, `[]@@int` an array of depth-2 pointers to int. A depth beyond the available resources is refused by the ordinary resource failure; a depth is never truncated or wrapped. The depth of a type orders no chain of objects: `@@@int: p := 0` initializes one null reference and allocates no intermediate cells.
+`[]@int` is an array of pointers to int, `@[]int` a pointer to an array of int, `[][]int` one flat int Array with two logical axes, `@@int` a pointer to a pointer to int, `[]@@int` an array of depth-2 pointers to int. A depth beyond the available resources is refused by the ordinary resource failure; a depth is never truncated or wrapped. The depth of a type orders no chain of objects: `p :@@@int 0` initializes one null reference and allocates no intermediate cells.
 
-`[]@[]int` is an ordinary composition of reference and Array requirements.
-A graph Structure is an Array reached through the distinct lmx-link type. Copying a link under its receiving contract retains the target address without another Array header. @link returns an ordinary pointer directly to that same Structure, not to the link record. []lmx stores link values. []@ stores raw void addresses and admits the declared lmx-to-[]@ direction, without an implicit conversion back from an arbitrary pointer array. Nested graph references do not create tensor axes. Pointers to Arrays support the target’s operations under its type. In an Expression, a data reference retains its own group.
+`[]@[]int` is ordinary composition of pointer and Array requirements. A graph Structure is reached through the distinct lmx reference type. Copying the reference value retains the target address without another Array header. `@link` addresses the variable place link; reading `@link@` returns its value. `[]lmx` stores lmx references and `[]@` stores void addresses. The admitted lmx-to-`[]@` conversion does not authorize conversion back from an arbitrary pointer Array. Nested graph references create no tensor axes. A pointer to an Array supports its admitted target operations; a data reference in Expression retains its own group.
 
 In the TYPE role, n prefixes `@` mean n levels of pointer, and the nested requirement of each level is kept. In a chain of addressable places
 
 ```lmx
-int: value := 7
-@int: p1 := @value
-@@int: p2 := @p1
-@@@int: p3 := @p2
+value :int 7
+p1 :@int @value
+p2 :@@int @p1
+p3 :@@@int @p2
 ```
 
 each level addresses the real place of the previous level: `p2` holds the address of the cell `p1`, not the target stored in it, and no level is skipped because machine pointers have one size. The same holds for n > 3.
@@ -279,20 +255,11 @@ An anonymous constructor yields one Array value and declares no name; an ordinar
 
 Collecting a stream into a constructor follows its declared element type. copy copies the address stored in a graph storage slot; it does not copy the slot address or duplicate the addressed {type value} record. The name remains bound to the destination slot, and ordinary copying does not change the target parent. merge deeply copies the used source graph under one source-to-copy map for the operation, preserving sharing and cycles and redirecting internal references and lexical parents to their copies. It does not mutate the original targets. An empty explicit stream contributes zero elements. Obtaining a demanded initializer expression executes it once; consuming a stored record does not execute its declaration initializer.
 
-In DATA, `array(int: first := 1; int: second := 2)` and its vertical form `array:` with the same fields declare an ordinary named Structure, which is also an Array. Its name keeps the declaration contract of a Structure; it is not an assignable variable holding a reference.
+In DATA, `array(first :int 1, second :int 2)` and its vertical form `array:` with the same fields declare an ordinary named Structure, which is also an Array. Its name keeps the declaration contract of a Structure; it is not an assignable variable holding a reference.
 
 In CODE the same forms keep their ordinary role of a call. Sequence operations receive that named Structure explicitly as @array; its named fields and physical elements stay its ordinary fields and elements. Reading the graph does not execute the receiver forms stored in it, and methods in it do not create a separate callable container. Two separately written groups construct their own values. An Array declaration with `[]` creates its own descriptor and initializes its storage from the admitted source elements. A pointer declaration with `@` can retain a reference to the existing Structure. These are distinct value-copy and alias contracts; passing type admission alone does not choose one or reparent the source.
 
-Within the common canonical type context, equal complete normalized requirements
-return the same descriptor address. The key contains constructor, element/model
-requirement, qualifiers, explicit dimensions and pointer composition/depth; it
-contains neither names, row boundaries nor current length/capacity. Unspecified
-axes remain unspecified. `[]int`, `[]char`, `@int` and `@@int` are not merged just
-because their machine sizes match. A full structural/callable requirement is not
-erased to a coarse universal-reference description, and a type description does
-not create a distinct C layout for each named user model. The common interner
-publishes stable immutable descriptions, without local numbering or a second
-registry. Restoration resolves descriptions and relocates TypeRefs in its destination.
+A constant type's complete description determines its shared identity: constructor, element or model requirement, written axes, pointer composition and depth. Names, initializer rows, current length/capacity and modifiers are not part of that key. `[]int`, `[]char`, `@int` and `@@int` are not merged because their machine sizes match. A computed type retains its source expression Structure and obtains a local description on every execution; structural/callable requirements are not erased to a common void pointer. A description creates no separate C layout for each user model.
 
 One normalization and resolution path serves every consumer: type operands `[]T` and pointer types, typed heads and declarations, `type`, descriptor checks and layout access, `satisfies` and complete signatures, the interpreter, native lowering and the common call transports, copy/merge, and saving and restoring values. Prepared native code keeps the same type contract without automatic tracking of graph writes.
 
@@ -301,7 +268,7 @@ The relation above keeps its direction; it is not pointer equality of the TypeRe
 <a id="expressions"></a>
 ## 2. One Expression mechanism
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
+A user operator is explicitly registered in `sys.operators`. A record contains the method pointer `operation` and a `template` reference whose integer left/right flags specify 0/1 prefix, 1/0 suffix or 1/1 binary; 0/0 is not an operator. One method can have several registrations. Unary spelling adjoins its operand; binary spelling uses spaces. User operators occupy the highest expression-precedence class. Automatic T and depth are not operand sides. Method field names are arbitrary, and a group or Array occupies one position. `required` retains argument obligations.
 
 Expression uses the ordinary graph and one [grouper](EXPRESSION_GROUPING.md), which selects occurrences without executing them. Every group is an LMX Structure and Array.
 
@@ -311,19 +278,19 @@ During runtime Expression evaluation, the grouper removes single-element wrapper
 
 A computed link re-enters the same mechanism on demand. Each method determines whether it needs a value, a place or an unevaluated occurrence.
 
-`::` extracts frame-variable requirements from DATA, including `int: x := f()`, while ignoring names, initializers and ordinary Structure definitions.
+`::` extracts frame-variable requirements from DATA, including `x :int f()`, while ignoring names, initializers and ordinary Structure definitions.
 
 `map`, `apply`, `partial`, `compose`, `pipe`, sequence mutations and searches retain their real receiving contracts in both forms. The parsed role selects the receiver or operand representation of one published operation family, the target definition is explicitly selected before filling DATA.
 
 The shared translator preserves omissions, named actuals, source order and all non-VALUE roles; it does not blindly reinterpret one callable's DATA as another ABI.
 
-Built-in receivers already enter Expression through P0 and need semantic lowering. Square operation configurations use the [bracket contract](BRACKET_SUBPARSER.en.md); it reuses the common expression parser rather than introducing a second one. Library-built VALUE operands reuse `FxAsOperand`. See [operation forms](OPERATION_FORMS.md) and [publication](GENERIC_OPERATIONS.md#32-публикация-под-одним-именем-и-пересечение-перегрузок).
+Built-in operations use the common graph and semantic lowering. Square configurations follow the [bracket contract](BRACKET_SUBPARSER.en.md). A suitable ordinary method is registered directly, retaining its address and parent. `FxAsOperand\asOperand(operation template)` is needed only for real argument repacking or traversal, not to duplicate every call. [Operation forms](OPERATION_FORMS.md) and [open registration](patterns/LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md) describe the common contract.
 
 Array presence selects the admitted Array contract; explicitly passed graph structures and ordinary Arrays participate according to their actual element types, and text remains an ordinary `[]char` Array. Ordinary `*`, `+`, `-`, `/` and comparisons are elementwise. Matrix multiplication is explicitly `A [*] B`; whole `[op]` and explicit indexed `[op rules]` retain their distinct method contracts. An absent axisRules list is not an empty list, and options alone do not create one. `:=` assigns corresponding elements, including `(a b c) := (b c a)`; `.:` is slice assignment with explicit right-aligned broadcasting to a fixed target shape.
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-The common type is supplied first, then the present sides. Each omitted declared side receives `nil` on this application and remains unsupplied. Only an explicit modifier supplies the final named `depth` argument.
+The common operation type is supplied as descriptor T under the ordinary rules, including an ordinary generic call. T is not a left operator side. An omitted declared side receives nil and remains unsupplied for `required`; an explicit numeric zero is supplied. Only explicit depth adds the final named `depth := val` argument.
 
 Minimum [fuse](FUSION.en.md) admits supported Scalar/Map plans with a fresh result. Reductions, contractions and merged stores need separately declared support. Configuration, numerical policies and View contexts are ordinary Structures and method references; the system parent supplies an instance's access context without adding a required user field to every Array.
 
@@ -723,7 +690,7 @@ The main interface consumes ready Pattern values under its own VALUE contracts. 
 <a id="adapters"></a>
 ## 5. Callable adapters and exact signatures
 
-A library publication keeps call and operand forms of an explicitly selected method. Same-named structures require indexed or qualified selection; actuals do not select an overload. Maybe, Result and sequences retain their chosen contracts, independent of physical Array layout. [Common operation contract](GENERIC_OPERATIONS.md).
+A suitable published method supports ordinary and registered operator use through the same address. An adapter is retained only for its real additional work. Same-named Structures use ordinary occurrence selection; explicit `dispatch(methods, code, args)` selects an admitted case and returns the call result. Plain argument filling does not implicitly search for another target. Maybe, Result and sequences retain their chosen contracts, independent of Array layout. [Common operation contract](GENERIC_OPERATIONS.md).
 
 The uploaded semantics' [adapter contract](LMX_semantics.en.md#adapter-observations) is retained. Type identity remains ordered input requirements plus result requirement; labels, defaults, receiving context/required policies, and declared exits are additional call behavior, not invented type components. Named `Name :: DATA` and the type-token form remain interchangeable except for the specified existing relationship between named signatures and `call`.
 

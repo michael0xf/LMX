@@ -14,31 +14,30 @@ Errors, cancellation, lifetime, removal of lost clients, and distributed deliver
 
 ```lmx
 FutureMessage:
-    int:
-        requestId
-        next
-        ready := 0
-        value := 0
+    requestId :int
+    next :int
+    ready :int 0
+    value :int 0
     @: waiters replies
     reply:
-        replies\send(requestId up.int\value)
+        replies\send(requestId \value)
     get:
-        if: up.int\ready = 1
+        if: \ready = 1
             reply()
             return
         waiters\push(requestId)
     resolve:
-        if: up.int\ready = 1
+        if: \ready = 1
             return
-        up.int\value := next
-        up.int\ready := 1
+        \value := next
+        \ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current up.value.
+waiters is a supplied owner-local FIFO of IDs; replies.send(id,value):void delivers a response to a live client Message. This is an explicitly chosen future protocol, not a built-in LMX Future type; the callback does not reference a completed frame. A repeated resolve is ignored without changing the result in all three versions. The shared reply is included in full in both the listing and the count. reply() receives requestId explicitly, while reply(waiters\pop()) receives the next ID positionally; both read the current \value.
 
 [Standalone listing](examples/lmx/064_future_promise.lm3)
 
@@ -86,7 +85,7 @@ LMX/Erlang retain waiters at the owner. In Go, close(done) both publishes the va
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 277 | 21 |
+| LMX | 245 | 20 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

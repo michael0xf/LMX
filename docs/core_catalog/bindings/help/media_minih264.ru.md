@@ -9,7 +9,7 @@
 
 ```lm2
 OddFrameWidth:
-    const: @video\minih264\H264E_create_param_t: options
+    const: options :@video\minih264\H264E_create_param_t
     @int: stateSize scratchSize
     return: int
     run:
@@ -59,7 +59,7 @@ int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H26
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
 
-**Форма вызова [`H264E_encode`](../video.lm2#L2379):**
+**Форма вызова [`H264E_encode`](../video.lm2#L2312):**
 
 ```lm2
 video\minih264\H264E_encode(input_enc input_scratch input_run_param input_frame input_coded_data input_sizeof_coded_data)
@@ -85,11 +85,11 @@ output buffer находится в рабочей области RAM.
 
 </details>
 
-**Реализация в заголовке:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11464) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362)
+**Реализация в заголовке:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11464) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295)
 
-Источник: [minih264e.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-282) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-291) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-296) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-292) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-295) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-294) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-293) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362) · [minih264e.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-297) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362)
+Источник: [minih264e.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-282) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-291) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-296) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-292) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-295) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-294) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-293) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295) · [minih264e.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-297) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:291 (minih264: H264E_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-291) · [Адаптер LMX: video.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2362)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:291 (minih264: H264E_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-291) · [Адаптер LMX: video.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2295)
 
 
 <a id="method-capi_2f2d699135e1cf63"></a>
@@ -113,17 +113,17 @@ int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 **Результат:** -ноль в случае успеха
 -error code (H264E_STATUS_*), в случае неудачи
 
-**Форма вызова [`H264E_init`](../video.lm2#L2393):**
+**Форма вызова [`H264E_init`](../video.lm2#L2326):**
 
 ```lm2
 video\minih264\H264E_init(input_enc input_param)
 ```
 
-**Реализация в заголовке:** [minih264e.h:11182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11182) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384)
+**Реализация в заголовке:** [minih264e.h:11182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11182) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317)
 
-Источник: [minih264e.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-270) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384) · [minih264e.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-277) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384) · [minih264e.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-278) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384) · [minih264e.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-279) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384)
+Источник: [minih264e.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-270) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317) · [minih264e.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-277) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317) · [minih264e.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-278) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317) · [minih264e.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-279) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:277 (minih264: H264E_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-277) · [Адаптер LMX: video.lm2:2384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2384)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:277 (minih264: H264E_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-277) · [Адаптер LMX: video.lm2:2317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2317)
 
 
 <a id="method-capi_27a199f78f570bbc"></a>
@@ -145,7 +145,7 @@ void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`H264E_set_vbv_state`](../video.lm2#L2357):**
+**Форма вызова [`H264E_set_vbv_state`](../video.lm2#L2290):**
 
 ```lm2
 video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
@@ -158,11 +158,11 @@ video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_full
 
 </details>
 
-**Реализация в заголовке:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11708) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347)
+**Реализация в заголовке:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11708) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280)
 
-Источник: [minih264e.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-300) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347) · [minih264e.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-308) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347) · [minih264e.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-309) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347) · [minih264e.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-311) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347) · [minih264e.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-310) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347)
+Источник: [minih264e.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-300) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280) · [minih264e.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-308) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280) · [minih264e.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-309) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280) · [minih264e.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-311) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280) · [minih264e.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-310) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:308 (minih264: H264E_set_vbv_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-308) · [Адаптер LMX: video.lm2:2347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2347)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:308 (minih264: H264E_set_vbv_state)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-308) · [Адаптер LMX: video.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2280)
 
 
 <a id="method-capi_456860c95259f83f"></a>
@@ -201,17 +201,17 @@ scratch = malloc(sizeof_scratch);
 error = H264E_init(enc, param);
 }
 
-**Форма вызова [`H264E_sizeof`](../video.lm2#L2411):**
+**Форма вызова [`H264E_sizeof`](../video.lm2#L2344):**
 
 ```lm2
 video\minih264\H264E_sizeof(input_param input_sizeof_persist input_sizeof_scratch)
 ```
 
-**Реализация в заголовке:** [minih264e.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11678) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398)
+**Реализация в заголовке:** [minih264e.h:11678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11678) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331)
 
-Источник: [minih264e.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-242) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398) · [minih264e.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-264) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398) · [minih264e.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-265) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398) · [minih264e.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-266) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398) · [minih264e.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-267) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398)
+Источник: [minih264e.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-242) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331) · [minih264e.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-264) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331) · [minih264e.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-265) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331) · [minih264e.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-266) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331) · [minih264e.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-267) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:264 (minih264: H264E_sizeof)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-264) · [Адаптер LMX: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2398)
+**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: H.264](https://ru.wikipedia.org/wiki/H.264) · [Исходник C: minih264e.h:264 (minih264: H264E_sizeof)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-264) · [Адаптер LMX: video.lm2:2331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-2331)
 
 <a id="scenario-more_systems_h264_key_frame"></a>
 **Закодировать ключевой кадр H.264**
@@ -237,13 +237,13 @@ MoreSystemsH264KeyFrame:
             persistentSize := 0
             scratchSize := 0
         Standard\assert(video\minih264\H264E_sizeof(@config @persistentSize @scratchSize) = Minih264Native\H264E_STATUS_SUCCESS())
-        @video\minih264\H264E_persist_t: encoder := Standard\malloc(persistentSize)
-        @video\minih264\H264E_scratch_t: scratch := Standard\malloc(scratchSize)
-        @uchar: pixels := Standard\malloc(384)
+        encoder :@video\minih264\H264E_persist_t Standard\malloc(persistentSize)
+        scratch :@video\minih264\H264E_scratch_t Standard\malloc(scratchSize)
+        pixels :@uchar Standard\malloc(384)
         Standard\assert(encoder != 0 && scratch != 0 && pixels != 0)
         Standard\memset(pixels 128 384)
         Standard\assert(video\minih264\H264E_init(encoder @config) = Minih264Native\H264E_STATUS_SUCCESS())
-        video\minih264\H264E_io_yuv_t: frame
+        frame :video\minih264\H264E_io_yuv_t
         frame\yuv[0] := pixels
         frame\yuv[1] := @pixels[256]
         frame\yuv[2] := @pixels[320]
@@ -257,7 +257,7 @@ MoreSystemsH264KeyFrame:
         options\desired_frame_bytes := 1000
         options\qp_min := 10
         options\qp_max := 20
-        @uchar: encoded := 0
+        encoded :@uchar 0
         int:
             size := 0
             sps := 0
@@ -265,10 +265,10 @@ MoreSystemsH264KeyFrame:
             idr := 0
         Standard\assert(video\minih264\H264E_encode(encoder scratch @options @frame @encoded @size) = Minih264Native\H264E_STATUS_SUCCESS())
         Standard\assert(encoded != 0 && size > 8)
-        int: i := 0
+        i :int 0
         while: i + 3 < size
             if: encoded[i] = 0 && encoded[i + 1] = 0 && encoded[i + 2] = 1
-                int: kind := encoded[i + 3] & 31
+                kind :int (encoded[i + 3] & 31)
                 sps := sps | (kind = 7)
                 pps := pps | (kind = 8)
                 idr := idr | (kind = 5)

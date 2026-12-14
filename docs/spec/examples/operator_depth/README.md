@@ -26,8 +26,8 @@
 Example:
     return: @
     run:
-        throws: copy(@`+`\throws)
-        [2][2]int: rows := [1 2; 3 4]
+        throws: copy(@(`+`\throws))
+        rows :[2][2]int [1 2; 3 4]
         return: rows + 10
 ```
 
@@ -39,7 +39,7 @@ Example:
 Example:
     return: @
     run:
-        throws: copy(@`:=`\throws)
+        throws: copy(@(`:=`\throws))
         int:
             a := 1
             b := 2
@@ -51,37 +51,41 @@ Example:
 
 ### 003_custom_dynamic_depth.lm3
 
-Два применения одного метода и обычный вызов с явным типом. Выражение глубины вычисляется один раз, depth подаётся последним по имени.
+Операторное применение и обычные вызовы одного метода с автоматическим типом; PrepareDepthOperator\prepare выполняется до трансляции Example\run. Выражение глубины вычисляется один раз, depth подаётся последним по имени.
 
 ```lmx
 DepthProbe:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
-    int: depth
+    T :lmx
+    T: left right
+    depth :int
     required: right depth
     return: int
     apply:
         return: depth
 
 DepthSource:
-    int: calls := 0
+    calls :int 0
     return: int
     get:
-        DepthSource\int\calls += 1
+        DepthSource\calls += 1
         return: 1 + 9
+
+# Invoke preparation before translating the entry that uses the binary form.
+PrepareDepthOperator:
+    prepare:
+        throws: copy(@(FxRegisterOperator\register\throws))
+        FxRegisterOperator\register(@(DepthProbe\apply), @(FxOperatorTemplates\binary))
 
 Example:
     return: @
     run:
-        DepthSource\int\calls := 0
+        DepthSource\calls := 0
         int:
             infix := 5 .(DepthSource\get())DepthProbe\apply 6
-            prefix := (.(1 + 9)DepthProbe\apply 5)
+            prefix := .(1 + 9)DepthProbe\apply(right := 5)
             x := 5
-            receiver := DepthProbe\apply(type(x), x, 6, depth := 10)
-        return: (infix prefix receiver DepthSource\int\calls)
+            receiver := DepthProbe\apply(x, 6, depth := 10)
+        return: (infix prefix receiver DepthSource\calls)
 ```
 
 ### 004_receiver_depth.lm3
@@ -92,8 +96,8 @@ Example:
 Example:
     return: @
     run:
-        throws: copy(@`+`\throws)
-        [2][2]int: rows := [1 2; 3 4]
+        throws: copy(@(`+`\throws))
+        rows :[2][2]int [1 2; 3 4]
         return: `+`(rows, 10, depth := 0)
 ```
 
@@ -103,22 +107,22 @@ Example:
 
 ```lmx
 DepthSource:
-    int: calls := 0
+    calls :int 0
     return: int
     get:
-        DepthSource\int\calls += 1
+        DepthSource\calls += 1
         return: 1
 
 Example:
     return: @
     run:
-        throws: copy(@`+`\throws)
-        DepthSource\int\calls := 0
+        throws: copy(@(`+`\throws))
+        DepthSource\calls := 0
         int:
             conjunction := 0 && (5 .(DepthSource\get())+ 6)
             disjunction := 1 || (5 .(DepthSource\get())+ 6)
             chosen := 1 ? 42 : (5 .(DepthSource\get())+ 6)
-        return: (conjunction disjunction chosen DepthSource\int\calls)
+        return: (conjunction disjunction chosen DepthSource\calls)
 ```
 
 <!-- generated-source-blocks:end -->

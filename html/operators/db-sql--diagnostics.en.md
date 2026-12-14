@@ -10,9 +10,9 @@ Group: `db\sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24937) | Embedded SQL databases, statements, transactions and extension APIs. |
-| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21527) | Additional APR services: encoding, containers, XML and data access. |
-| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L22182) | PostgreSQL connections, SQL queries and result access. |
+| SQLite | [Help](../../docs/core_catalog/bindings/base_sqlite3.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_sqlite3.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L24209) | Embedded SQL databases, statements, transactions and extension APIs. |
+| Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L20878) | Additional APR services: encoding, containers, XML and data access. |
+| libpq | [Help](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2) · [Example](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L21515) | PostgreSQL connections, SQL queries and result access. |
 
 <a id="purpose-diagnostics"></a>
 ## Diagnostics and resources
@@ -28,11 +28,11 @@ Read error codes and messages from the object that performed the operation. Quer
 | `conn`, `db`, `cancelConn`, `errnum`, `errcode`, `zErrMsg` | A connection/cancellation object and operation diagnostics. errbuf with errbufsize provides storage for cancellation-error text. |
 | `op`, `pCurrent`, `pHighwater`, `resetFlag`, `status`, `verbosity`, `show_context` | A metric code, current/peak result locations and a peak-reset flag; verbosity/show_context selects message detail. |
 
-- [`db\sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24389)
+- [`db\sql\PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651)
 
   PQcancelErrorMessage
 
-  **Call shape [`PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24389):**
+  **Call shape [`PQcancelErrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23651):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
@@ -48,17 +48,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-325)
 
-  Source: [fe-cancel.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-318) · [libpq-fe.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-381) · [LMX adapter: db.lm2:24383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24383)
+  Source: [fe-cancel.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-318) · [libpq-fe.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-381) · [LMX adapter: db.lm2:23645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23645)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c6fb27c4eff24317).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelErrorMessage](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L24369)
+- [`db\sql\PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631)
 
   PQcancelStatus
 
-  **Call shape [`PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L24369):**
+  **Call shape [`PQcancelStatus`](../../docs/core_catalog/bindings/db.lm2#L23631):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
@@ -73,13 +73,13 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-302)
 
-  Source: [fe-cancel.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-296) · [libpq-fe.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-379) · [LMX adapter: db.lm2:24363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24363)
+  Source: [fe-cancel.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-296) · [libpq-fe.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-379) · [LMX adapter: db.lm2:23625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23625)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_977960365a229020).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStatus](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24490)
+- [`db\sql\PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752)
 
   **Upstream usage excerpt:**
 
@@ -101,7 +101,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Supply PostgreSQL connection settings through arguments or PG* environment variables. The default database is postgres. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L24490):**
+  **Call shape [`PQerrorMessage`](../../docs/core_catalog/bindings/db.lm2#L23752):**
 
   ```lm2
   db\sql\postgresql_libpq\PQerrorMessage(input_conn)
@@ -109,15 +109,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7644)
 
-  Source: [libpq-fe.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-414) · [LMX adapter: db.lm2:24479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24479) · [testlibpq.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-46)
+  Source: [libpq-fe.h:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-414) · [LMX adapter: db.lm2:23741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23741) · [testlibpq.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=en#line-46)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_54127c46fd5b2190).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQerrorMessage](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L24417)
+- [`db\sql\PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679)
 
-  **Call shape [`PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L24417):**
+  **Call shape [`PQpipelineStatus`](../../docs/core_catalog/bindings/db.lm2#L23679):**
 
   ```lm2
   db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
@@ -125,15 +125,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7688)
 
-  Source: [libpq-fe.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-417) · [LMX adapter: db.lm2:24412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24412)
+  Source: [libpq-fe.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-417) · [LMX adapter: db.lm2:23674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a1726c6d25f486d3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineStatus](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L22214)
+- [`db\sql\PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764)
 
-  **Call shape [`PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L22214):**
+  **Call shape [`PQresStatus`](../../docs/core_catalog/bindings/db.lm2#L21764):**
 
   ```lm2
   db\sql\postgresql_libpq\PQresStatus(input_status)
@@ -141,17 +141,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3450)
 
-  Source: [libpq-fe.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-583) · [LMX adapter: db.lm2:22209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22209)
+  Source: [libpq-fe.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-583) · [LMX adapter: db.lm2:21759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21759)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_531a7731b7f2a7e5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22849)
+- [`db\sql\PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135)
 
   Set CONTEXT visibility for PQerrorMessage and PQresultErrorMessage
 
-  **Call shape [`PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22849):**
+  **Call shape [`PQsetErrorContextVisibility`](../../docs/core_catalog/bindings/db.lm2#L22135):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_context)
@@ -159,17 +159,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7796)
 
-  Source: [libpq-fe.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-449) · [LMX adapter: db.lm2:22841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22841) · [libpq-fe.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-450) · [LMX adapter: db.lm2:22841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22841)
+  Source: [libpq-fe.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-449) · [LMX adapter: db.lm2:22127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22127) · [libpq-fe.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-450) · [LMX adapter: db.lm2:22127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22127)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d6ef48a0451aaa70).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorContextVisibility](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22894)
+- [`db\sql\PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180)
 
   Set verbosity for PQerrorMessage and PQresultErrorMessage
 
-  **Call shape [`PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22894):**
+  **Call shape [`PQsetErrorVerbosity`](../../docs/core_catalog/bindings/db.lm2#L22180):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
@@ -177,15 +177,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7784)
 
-  Source: [libpq-fe.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-446) · [LMX adapter: db.lm2:22886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22886) · [libpq-fe.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-447) · [LMX adapter: db.lm2:22886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22886)
+  Source: [libpq-fe.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-446) · [LMX adapter: db.lm2:22172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22172) · [libpq-fe.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-447) · [LMX adapter: db.lm2:22172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22172)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07be57f94f2e4840).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetErrorVerbosity](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22908)
+- [`db\sql\PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194)
 
-  **Call shape [`PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22908):**
+  **Call shape [`PQsetNoticeProcessor`](../../docs/core_catalog/bindings/db.lm2#L22194):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
@@ -193,17 +193,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7825)
 
-  Source: [libpq-fe.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-457) · [LMX adapter: db.lm2:22899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22899)
+  Source: [libpq-fe.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-457) · [LMX adapter: db.lm2:22185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22185)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9d0efff01db42379).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeProcessor](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22923)
+- [`db\sql\PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209)
 
   Override default notice handling routines
 
-  **Call shape [`PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22923):**
+  **Call shape [`PQsetNoticeReceiver`](../../docs/core_catalog/bindings/db.lm2#L22209):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
@@ -211,20 +211,20 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-connect.c:7808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7808)
 
-  Source: [libpq-fe.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-453) · [LMX adapter: db.lm2:22913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22913) · [libpq-fe.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-454) · [LMX adapter: db.lm2:22913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22913)
+  Source: [libpq-fe.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-453) · [LMX adapter: db.lm2:22199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22199) · [libpq-fe.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-454) · [LMX adapter: db.lm2:22199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22199)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7052b33d44523309).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetNoticeReceiver](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21768)
+- [`db\sql\dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102)
 
   apr_dbd_error: get current error message (if any)
 
   **Result:** the database current error message, or message for errnum
   (implementation-dependent whether errnum is ignored)
 
-  **Call shape [`apr_dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21768):**
+  **Call shape [`apr_dbd_error`](../../docs/core_catalog/bindings/db.lm2#L21102):**
 
   ```lm2
   db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
@@ -232,17 +232,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [apr_dbd.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-354)
 
-  Source: [apr_dbd.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-344) · [LMX adapter: db.lm2:21756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21756) · [apr_dbd.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-352) · [LMX adapter: db.lm2:21756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21756)
+  Source: [apr_dbd.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-344) · [LMX adapter: db.lm2:21090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21090) · [apr_dbd.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-352) · [LMX adapter: db.lm2:21090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21090)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3deef951a4aaabff).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L29276)
+- [`db\sql\errcode`](../../docs/core_catalog/bindings/db.lm2#L28549)
 
   Error Codes And Messages
 
-  **Call shape [`sqlite3_errcode`](../../docs/core_catalog/bindings/db.lm2#L29276):**
+  **Call shape [`sqlite3_errcode`](../../docs/core_catalog/bindings/db.lm2#L28549):**
 
   ```lm2
   db\sql\sqlite3\errcode(input_db)
@@ -281,17 +281,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191205)
 
-  Source: [sqlite3.c:191201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191201) · [sqlite3.h:4217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4217) · [LMX adapter: db.lm2:29266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29266)
+  Source: [sqlite3.c:191201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191201) · [sqlite3.h:4217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4217) · [LMX adapter: db.lm2:28539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a41c2c7a2bb8ef4).
 
   **Further reading:** [DevDocs: sqlite3_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L29064)
+- [`db\sql\errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337)
 
   * Return UTF-8 encoded English language explanation of the most recent * error.
 
-  **Call shape [`sqlite3_errmsg`](../../docs/core_catalog/bindings/db.lm2#L29064):**
+  **Call shape [`sqlite3_errmsg`](../../docs/core_catalog/bindings/db.lm2#L28337):**
 
   ```lm2
   db\sql\sqlite3\errmsg(input_arg1)
@@ -299,17 +299,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191097)
 
-  Source: [sqlite3.c:191093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191093) · [sqlite3.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4283) · [LMX adapter: db.lm2:29057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29057)
+  Source: [sqlite3.c:191093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191093) · [sqlite3.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4283) · [LMX adapter: db.lm2:28330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28330)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47f0e635e097b535).
 
   **Further reading:** [DevDocs: sqlite3_errmsg](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L29075)
+- [`db\sql\errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348)
 
   * Return UTF-16 encoded English language explanation of the most recent * error.
 
-  **Call shape [`sqlite3_errmsg16`](../../docs/core_catalog/bindings/db.lm2#L29075):**
+  **Call shape [`sqlite3_errmsg16`](../../docs/core_catalog/bindings/db.lm2#L28348):**
 
   ```lm2
   db\sql\sqlite3\errmsg16(input_arg1)
@@ -317,17 +317,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191163)
 
-  Source: [sqlite3.c:191159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191159) · [sqlite3.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4284) · [LMX adapter: db.lm2:29068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29068)
+  Source: [sqlite3.c:191159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191159) · [sqlite3.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4284) · [LMX adapter: db.lm2:28341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d3234185f038b2b5).
 
   **Further reading:** [DevDocs: sqlite3_errmsg16](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errmsg16](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L29283)
+- [`db\sql\error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556)
 
   * Return the byte offset of the most recent error
 
-  **Call shape [`sqlite3_error_offset`](../../docs/core_catalog/bindings/db.lm2#L29283):**
+  **Call shape [`sqlite3_error_offset`](../../docs/core_catalog/bindings/db.lm2#L28556):**
 
   ```lm2
   db\sql\sqlite3\error_offset(input_db)
@@ -335,17 +335,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191146)
 
-  Source: [sqlite3.c:191143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191143) · [sqlite3.h:4286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4286) · [LMX adapter: db.lm2:29266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29266)
+  Source: [sqlite3.c:191143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191143) · [sqlite3.h:4286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4286) · [LMX adapter: db.lm2:28539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f81c9edd8e5ea845).
 
   **Further reading:** [DevDocs: sqlite3_error_offset](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_error_offset](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L25111)
+- [`db\sql\errstr`](../../docs/core_catalog/bindings/db.lm2#L24384)
 
   * Return a string that describes the kind of error specified in the * argument. For now, this simply calls the internal sqlite3ErrStr() * function.
 
-  **Call shape [`sqlite3_errstr`](../../docs/core_catalog/bindings/db.lm2#L25111):**
+  **Call shape [`sqlite3_errstr`](../../docs/core_catalog/bindings/db.lm2#L24384):**
 
   ```lm2
   db\sql\sqlite3\errstr(input_arg1)
@@ -357,23 +357,23 @@ Read error codes and messages from the object that performed the operation. Quer
   Save the address returned by `errstr` and check it before accessing the data.
 
   ```lm2
-  const: @char: address := db\sql\sqlite3\errstr(inputInt1)
-  int: hasAddress := address != 0
+  const: address :@char db\sql\sqlite3\errstr(inputInt1)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [sqlite3.c:191250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191250)
 
-  Source: [sqlite3.c:191245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191245) · [sqlite3.h:4285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4285) · [LMX adapter: db.lm2:25104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25104)
+  Source: [sqlite3.c:191245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191245) · [sqlite3.h:4285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4285) · [LMX adapter: db.lm2:24377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24377)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc0dd4055d49cc95).
 
   **Further reading:** [DevDocs: sqlite3_errstr](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_errstr](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L29289)
+- [`db\sql\extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562)
 
-  **Call shape [`sqlite3_extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L29289):**
+  **Call shape [`sqlite3_extended_errcode`](../../docs/core_catalog/bindings/db.lm2#L28562):**
 
   ```lm2
   db\sql\sqlite3\extended_errcode(input_db)
@@ -381,17 +381,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191220)
 
-  Source: [sqlite3.h:4282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4282) · [LMX adapter: db.lm2:29266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29266) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:29266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29266)
+  Source: [sqlite3.h:4282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4282) · [LMX adapter: db.lm2:28539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28539) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:28539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28539)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185486f46934c531).
 
   **Further reading:** [DevDocs: sqlite3_extended_errcode](https://devdocs.io/sqlite/c3ref/errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_extended_errcode](https://www.sqlite.org/c3ref/errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L27206)
+- [`db\sql\set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479)
 
   Set Error Code And Message
 
-  **Call shape [`sqlite3_set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L27206):**
+  **Call shape [`sqlite3_set_errmsg`](../../docs/core_catalog/bindings/db.lm2#L26479):**
 
   ```lm2
   db\sql\sqlite3\set_errmsg(input_db input_errcode input_zErrMsg)
@@ -420,17 +420,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:191127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191127)
 
-  Source: [sqlite3.c:191120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191120) · [sqlite3.h:4288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4288) · [LMX adapter: db.lm2:27192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27192)
+  Source: [sqlite3.c:191120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191120) · [sqlite3.h:4288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4288) · [LMX adapter: db.lm2:26465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26465)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_203900cc7807ae42).
 
   **Further reading:** [DevDocs: sqlite3_set_errmsg](https://devdocs.io/sqlite/c3ref/set_errmsg) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_errmsg](https://www.sqlite.org/c3ref/set_errmsg.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L25392)
+- [`db\sql\status`](../../docs/core_catalog/bindings/db.lm2#L24665)
 
   SQLite Runtime Status
 
-  **Call shape [`sqlite3_status`](../../docs/core_catalog/bindings/db.lm2#L25392):**
+  **Call shape [`sqlite3_status`](../../docs/core_catalog/bindings/db.lm2#L24665):**
 
   ```lm2
   db\sql\sqlite3\status(input_op input_pCurrent input_pHighwater input_resetFlag)
@@ -455,17 +455,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:25467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25467)
 
-  Source: [sqlite3.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9007) · [LMX adapter: db.lm2:25378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25378) · [sqlite3.h:9033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9033) · [LMX adapter: db.lm2:25378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25378)
+  Source: [sqlite3.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9007) · [LMX adapter: db.lm2:24651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24651) · [sqlite3.h:9033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9033) · [LMX adapter: db.lm2:24651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24651)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38a71dea6fe37e55).
 
   **Further reading:** [DevDocs: sqlite3_status](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L25408)
+- [`db\sql\status64`](../../docs/core_catalog/bindings/db.lm2#L24681)
 
   * Query status information.
 
-  **Call shape [`sqlite3_status64`](../../docs/core_catalog/bindings/db.lm2#L25408):**
+  **Call shape [`sqlite3_status64`](../../docs/core_catalog/bindings/db.lm2#L24681):**
 
   ```lm2
   db\sql\sqlite3\status64(input_op input_pCurrent input_pHighwater input_resetFlag)
@@ -473,17 +473,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:25442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25442)
 
-  Source: [sqlite3.c:25439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25439) · [sqlite3.h:9034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9034) · [LMX adapter: db.lm2:25397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25397)
+  Source: [sqlite3.c:25439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-25439) · [sqlite3.h:9034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9034) · [LMX adapter: db.lm2:24670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24670)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bdc0b2d47500fa6).
 
   **Further reading:** [DevDocs: sqlite3_status64](https://devdocs.io/sqlite/c3ref/status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_status64](https://www.sqlite.org/c3ref/status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29795)
+- [`db\sql\str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068)
 
   Status Of A Dynamic String
 
-  **Call shape [`sqlite3_str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29795):**
+  **Call shape [`sqlite3_str_errcode`](../../docs/core_catalog/bindings/db.lm2#L29068):**
 
   ```lm2
   db\sql\sqlite3\str_errcode(input_arg1)
@@ -508,7 +508,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34107)
 
-  Source: [sqlite3.c:34106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34106) · [sqlite3.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8974) · [LMX adapter: db.lm2:29787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29787)
+  Source: [sqlite3.c:34106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34106) · [sqlite3.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8974) · [LMX adapter: db.lm2:29060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64b99ade2e223050).
 
@@ -521,11 +521,11 @@ Read error codes and messages from the object that performed the operation. Quer
 | `conn` | The open database connection on which the operation runs. |
 | `conn`, `cancelConn`, `cancel`, `errbuf`, `errbufsize` | A connection/cancellation object and operation diagnostics. errbuf with errbufsize provides storage for cancellation-error text. |
 
-- [`db\sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22768)
+- [`db\sql\PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054)
 
   deprecated version of PQcancelBlocking, but one which is signal-safe
 
-  **Call shape [`PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22768):**
+  **Call shape [`PQcancel`](../../docs/core_catalog/bindings/db.lm2#L22054):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancel(input_cancel input_errbuf input_errbufsize)
@@ -558,17 +558,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-548)
 
-  Source: [fe-cancel.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-527) · [libpq-fe.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-392) · [LMX adapter: db.lm2:22758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22758)
+  Source: [fe-cancel.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-527) · [libpq-fe.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-392) · [LMX adapter: db.lm2:22044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22044)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa9c4e69f0a819e8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L24095)
+- [`db\sql\PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357)
 
   issue a blocking cancel request
 
-  **Call shape [`PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L24095):**
+  **Call shape [`PQcancelBlocking`](../../docs/core_catalog/bindings/db.lm2#L23357):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelBlocking(input_cancelConn)
@@ -586,17 +586,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-190)
 
-  Source: [fe-cancel.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-183) · [libpq-fe.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-374) · [LMX adapter: db.lm2:24089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24089)
+  Source: [fe-cancel.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-183) · [libpq-fe.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-374) · [LMX adapter: db.lm2:23351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70eae5f8c63379e6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelBlocking](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L24270)
+- [`db\sql\PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532)
 
   Create a PGcancelConn that's used to cancel a query on the given PGconn
 
-  **Call shape [`PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L24270):**
+  **Call shape [`PQcancelCreate`](../../docs/core_catalog/bindings/db.lm2#L23532):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelCreate(input_conn)
@@ -617,17 +617,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-68)
 
-  Source: [fe-cancel.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-58) · [libpq-fe.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-368) · [LMX adapter: db.lm2:24264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24264)
+  Source: [fe-cancel.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-58) · [libpq-fe.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-368) · [LMX adapter: db.lm2:23526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9f97df9e67db915e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelCreate](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L24110)
+- [`db\sql\PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372)
 
   PQcancelFinish
 
-  **Call shape [`PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L24110):**
+  **Call shape [`PQcancelFinish`](../../docs/core_catalog/bindings/db.lm2#L23372):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
@@ -642,17 +642,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-353)
 
-  Source: [fe-cancel.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-347) · [libpq-fe.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-383) · [LMX adapter: db.lm2:24105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24105)
+  Source: [fe-cancel.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-347) · [libpq-fe.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-383) · [LMX adapter: db.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23367)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3e0829bd7543e63f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelFinish](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L24085)
+- [`db\sql\PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347)
 
   poll a non-blocking cancel request
 
-  **Call shape [`PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L24085):**
+  **Call shape [`PQcancelPoll`](../../docs/core_catalog/bindings/db.lm2#L23347):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelPoll(input_cancelConn)
@@ -669,17 +669,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-226)
 
-  Source: [fe-cancel.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-220) · [libpq-fe.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-377) · [LMX adapter: db.lm2:24079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24079)
+  Source: [fe-cancel.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-220) · [libpq-fe.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-377) · [LMX adapter: db.lm2:23341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23341)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8994332913ba2743).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelPoll](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L24379)
+- [`db\sql\PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641)
 
   PQcancelSocket
 
-  **Call shape [`PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L24379):**
+  **Call shape [`PQcancelSocket`](../../docs/core_catalog/bindings/db.lm2#L23641):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
@@ -694,17 +694,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-313)
 
-  Source: [fe-cancel.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-307) · [libpq-fe.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-380) · [LMX adapter: db.lm2:24373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24373)
+  Source: [fe-cancel.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-307) · [libpq-fe.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-380) · [LMX adapter: db.lm2:23635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23635)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4968037a8dbc9cbd).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelSocket](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L24101)
+- [`db\sql\PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363)
 
   issue a cancel request in a non-blocking manner
 
-  **Call shape [`PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L24101):**
+  **Call shape [`PQcancelStart`](../../docs/core_catalog/bindings/db.lm2#L23363):**
 
   ```lm2
   db\sql\postgresql_libpq\PQcancelStart(input_cancelConn)
@@ -722,13 +722,13 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-204)
 
-  Source: [fe-cancel.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-197) · [libpq-fe.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-371) · [LMX adapter: db.lm2:24089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24089)
+  Source: [fe-cancel.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-197) · [libpq-fe.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-371) · [LMX adapter: db.lm2:23351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa5e0b3a6fa019d3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelStart](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L24152)
+- [`db\sql\PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414)
 
   Consume any available input from the backend 0 return: some kind of trouble 1 return: no problem
 
@@ -752,7 +752,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Send four `NOTIFY TBL2` commands from another PostgreSQL client. The accompanying SQL file shows a rule-based variant. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L24152):**
+  **Call shape [`PQconsumeInput`](../../docs/core_catalog/bindings/db.lm2#L23414):**
 
   ```lm2
   db\sql\postgresql_libpq\PQconsumeInput(input_conn)
@@ -760,17 +760,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2001)
 
-  Source: [fe-exec.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1995) · [libpq-fe.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-534) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-1995) · [libpq-fe.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-534) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_821206aeb06f01c3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconsumeInput](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L24178)
+- [`db\sql\PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440)
 
   Force the write buffer to be written (or at least try)
 
-  **Call shape [`PQflush`](../../docs/core_catalog/bindings/db.lm2#L24178):**
+  **Call shape [`PQflush`](../../docs/core_catalog/bindings/db.lm2#L23440):**
 
   ```lm2
   db\sql\postgresql_libpq\PQflush(input_conn)
@@ -785,17 +785,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4031)
 
-  Source: [fe-exec.c:4029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4029) · [libpq-fe.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-566) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:4029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4029) · [libpq-fe.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-566) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ce7407ccb78bc59e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQflush](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L24074)
+- [`db\sql\PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336)
 
   free a cancel structure
 
-  **Call shape [`PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L24074):**
+  **Call shape [`PQfreeCancel`](../../docs/core_catalog/bindings/db.lm2#L23336):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfreeCancel(input_cancel)
@@ -810,17 +810,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-502)
 
-  Source: [fe-cancel.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-500) · [libpq-fe.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-389) · [LMX adapter: db.lm2:24069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24069)
+  Source: [fe-cancel.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-500) · [libpq-fe.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-389) · [LMX adapter: db.lm2:23331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23331)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_36b664606c5510c8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreeCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L24202)
+- [`db\sql\PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464)
 
   deprecated version of PQcancel; not thread-safe
 
-  **Call shape [`PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L24202):**
+  **Call shape [`PQrequestCancel`](../../docs/core_catalog/bindings/db.lm2#L23464):**
 
   ```lm2
   db\sql\postgresql_libpq\PQrequestCancel(input_conn)
@@ -844,17 +844,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-cancel.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-752)
 
-  Source: [fe-cancel.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-739) · [libpq-fe.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-395) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-cancel.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=en#line-739) · [libpq-fe.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-395) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_24f9f58d02f19d73).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQrequestCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L24215)
+- [`db\sql\PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477)
 
   PQsendFlushRequest Send request for server to flush its buffer. Useful in pipeline mode when a sync point is not desired.
 
-  **Call shape [`PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L24215):**
+  **Call shape [`PQsendFlushRequest`](../../docs/core_catalog/bindings/db.lm2#L23477):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
@@ -862,17 +862,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:3402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3402)
 
-  Source: [fe-exec.c:3396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3396) · [libpq-fe.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-540) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:3396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3396) · [libpq-fe.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-540) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc3d7031404d37d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendFlushRequest](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L29262)
+- [`db\sql\interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535)
 
   Interrupt A Long-Running Query
 
-  **Call shape [`sqlite3_interrupt`](../../docs/core_catalog/bindings/db.lm2#L29262):**
+  **Call shape [`sqlite3_interrupt`](../../docs/core_catalog/bindings/db.lm2#L28535):**
 
   ```lm2
   db\sql\sqlite3\interrupt(input_arg1)
@@ -901,17 +901,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:190283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190283)
 
-  Source: [sqlite3.c:190280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190280) · [sqlite3.h:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2915) · [LMX adapter: db.lm2:29254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29254)
+  Source: [sqlite3.c:190280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190280) · [sqlite3.h:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2915) · [LMX adapter: db.lm2:28527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28527)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e23d23fe7429275d).
 
   **Further reading:** [DevDocs: sqlite3_interrupt](https://devdocs.io/sqlite/c3ref/interrupt) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_interrupt](https://www.sqlite.org/c3ref/interrupt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L29142)
+- [`db\sql\is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415)
 
   * Return true or false depending on whether or not an interrupt is * pending on connection db.
 
-  **Call shape [`sqlite3_is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L29142):**
+  **Call shape [`sqlite3_is_interrupted`](../../docs/core_catalog/bindings/db.lm2#L28415):**
 
   ```lm2
   db\sql\sqlite3\is_interrupted(input_arg1)
@@ -932,7 +932,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:190299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190299)
 
-  Source: [sqlite3.c:190295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190295) · [sqlite3.h:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2955) · [LMX adapter: db.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29079)
+  Source: [sqlite3.c:190295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190295) · [sqlite3.h:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2955) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f89fc10dad26500b).
 
@@ -944,7 +944,7 @@ Read error codes and messages from the object that performed the operation. Quer
 | --- | --- |
 | `arg1`, `arg2`, `arg3`, `varargs`, `arg4`, `ptr`, `resetFlag` | For sqlite3_malloc, arg1 is a size; for free, an address; for realloc, arg1/arg2 is the address and new size. Printf variants use their signature’s format, buffer and value positions. |
 
-- [`db\sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L24064)
+- [`db\sql\PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326)
 
   For freeing other alloc'd results, such as PGnotify structs
 
@@ -968,7 +968,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   Send four `NOTIFY TBL2` commands from another PostgreSQL client. The accompanying SQL file shows a rule-based variant. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L24064):**
+  **Call shape [`PQfreemem`](../../docs/core_catalog/bindings/db.lm2#L23326):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfreemem(input_ptr)
@@ -986,17 +986,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:4063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4063)
 
-  Source: [fe-exec.c:4056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4056) · [libpq-fe.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-625) · [LMX adapter: db.lm2:24059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24059)
+  Source: [fe-exec.c:4056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4056) · [libpq-fe.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-625) · [LMX adapter: db.lm2:23321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23321)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0deeb3a8e58729c6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfreemem](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L29001)
+- [`db\sql\free`](../../docs/core_catalog/bindings/db.lm2#L28274)
 
   * Free memory previously obtained from sqlite3Malloc().
 
-  **Call shape [`sqlite3_free`](../../docs/core_catalog/bindings/db.lm2#L29001):**
+  **Call shape [`sqlite3_free`](../../docs/core_catalog/bindings/db.lm2#L28274):**
 
   ```lm2
   db\sql\sqlite3\free(input_arg1)
@@ -1004,15 +1004,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32217)
 
-  Source: [sqlite3.c:32214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32214) · [sqlite3.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3338) · [LMX adapter: db.lm2:28996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28996)
+  Source: [sqlite3.c:32214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32214) · [sqlite3.h:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3338) · [LMX adapter: db.lm2:28269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fa4c9e1cc5ba41b).
 
   **Further reading:** [DevDocs: sqlite3_free](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L29025)
+- [`db\sql\free_table`](../../docs/core_catalog/bindings/db.lm2#L28298)
 
-  **Call shape [`sqlite3_free_table`](../../docs/core_catalog/bindings/db.lm2#L29025):**
+  **Call shape [`sqlite3_free_table`](../../docs/core_catalog/bindings/db.lm2#L28298):**
 
   ```lm2
   db\sql\sqlite3\free_table(input_result)
@@ -1020,17 +1020,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:158862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-158862)
 
-  Source: [sqlite3.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3212) · [LMX adapter: db.lm2:29021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29021) · [sqlite3.c:158863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-158863)
+  Source: [sqlite3.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3212) · [LMX adapter: db.lm2:28294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28294) · [sqlite3.c:158863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-158863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0008331f4a3a97e8).
 
   **Further reading:** [DevDocs: sqlite3_free_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L25124)
+- [`db\sql\malloc`](../../docs/core_catalog/bindings/db.lm2#L24397)
 
   Memory Allocation Subsystem
 
-  **Call shape [`sqlite3_malloc`](../../docs/core_catalog/bindings/db.lm2#L25124):**
+  **Call shape [`sqlite3_malloc`](../../docs/core_catalog/bindings/db.lm2#L24397):**
 
   ```lm2
   db\sql\sqlite3\malloc(input_arg1)
@@ -1071,15 +1071,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32142)
 
-  Source: [sqlite3.c:32137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32137) · [sqlite3.h:3259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3259) · [LMX adapter: db.lm2:25115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25115)
+  Source: [sqlite3.c:32137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32137) · [sqlite3.h:3259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3259) · [LMX adapter: db.lm2:24388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24388)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_05fedbb2254059fa).
 
   **Further reading:** [DevDocs: sqlite3_malloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L31005)
+- [`db\sql\malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366)
 
-  **Call shape [`sqlite3_malloc64`](../../docs/core_catalog/bindings/db.lm2#L31005):**
+  **Call shape [`sqlite3_malloc64`](../../docs/core_catalog/bindings/db.lm2#L29366):**
 
   ```lm2
   db\sql\sqlite3\malloc64(input_arg1)
@@ -1087,15 +1087,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32148)
 
-  Source: [sqlite3.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3335) · [LMX adapter: db.lm2:31000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-31000) · [sqlite3.c:32148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32148)
+  Source: [sqlite3.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3335) · [LMX adapter: db.lm2:29361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29361) · [sqlite3.c:32148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32148)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_956c26367beba6a0).
 
   **Further reading:** [DevDocs: sqlite3_malloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_malloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28789)
+- [`db\sql\memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062)
 
-  **Call shape [`sqlite3_memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28789):**
+  **Call shape [`sqlite3_memory_alarm`](../../docs/core_catalog/bindings/db.lm2#L28062):**
 
   ```lm2
   db\sql\sqlite3\memory_alarm(input_arg1 input_arg2 input_arg3)
@@ -1103,17 +1103,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:31898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31898)
 
-  Source: [sqlite3.h:6057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6057) · [LMX adapter: db.lm2:28779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28779)
+  Source: [sqlite3.h:6057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6057) · [LMX adapter: db.lm2:28052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28052)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4f3044ac5f1062a1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L25148)
+- [`db\sql\memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421)
 
   * Return the maximum amount of memory that has ever been * checked out since either the beginning of this process * or since the most recent reset.
 
-  **Call shape [`sqlite3_memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L25148):**
+  **Call shape [`sqlite3_memory_highwater`](../../docs/core_catalog/bindings/db.lm2#L24421):**
 
   ```lm2
   db\sql\sqlite3\memory_highwater(input_resetFlag)
@@ -1126,7 +1126,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   ```lm2
   ReadMemoryHighwater:
-      int: resetFlag
+      resetFlag :int
       return: db\sql\sqlite3\sqlite3_int64
       run:
           return: db\sql\sqlite3\memory_highwater(resetFlag)
@@ -1136,17 +1136,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32034)
 
-  Source: [sqlite3.c:32029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32029) · [sqlite3.h:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3365) · [LMX adapter: db.lm2:25141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25141)
+  Source: [sqlite3.c:32029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32029) · [sqlite3.h:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3365) · [LMX adapter: db.lm2:24414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24414)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0b8d7127c8a2e91e).
 
   **Further reading:** [DevDocs: sqlite3_memory_highwater](https://devdocs.io/sqlite/c3ref/memory_highwater) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_memory_highwater](https://www.sqlite.org/c3ref/memory_highwater.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28965)
+- [`db\sql\memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238)
 
   Memory Allocator Statistics
 
-  **Call shape [`sqlite3_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28965):**
+  **Call shape [`sqlite3_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28238):**
 
   ```lm2
   db\sql\sqlite3\memory_used()
@@ -1169,7 +1169,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32023)
 
-  Source: [sqlite3.c:32020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32020) · [sqlite3.h:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3341) · [LMX adapter: db.lm2:28956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28956)
+  Source: [sqlite3.c:32020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32020) · [sqlite3.h:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3341) · [LMX adapter: db.lm2:28229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18e4c749ed01b616).
 
@@ -1208,11 +1208,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **Further reading:** [DevDocs: sqlite3_mprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L25137)
+- [`db\sql\mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410)
 
   Mutexes
 
-  **Call shape [`sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L25137):**
+  **Call shape [`sqlite3_mutex_alloc`](../../docs/core_catalog/bindings/db.lm2#L24410):**
 
   ```lm2
   db\sql\sqlite3\mutex_alloc(input_arg1)
@@ -1274,17 +1274,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30660)
 
-  Source: [sqlite3.c:30657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30657) · [sqlite3.h:8398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8398) · [LMX adapter: db.lm2:25128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25128)
+  Source: [sqlite3.c:30657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30657) · [sqlite3.h:8398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8398) · [LMX adapter: db.lm2:24401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24401)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07e943bfa74782ac).
 
   **Further reading:** [DevDocs: sqlite3_mutex_alloc](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_alloc](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L29496)
+- [`db\sql\mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769)
 
   * Free a dynamic mutex.
 
-  **Call shape [`sqlite3_mutex_free`](../../docs/core_catalog/bindings/db.lm2#L29496):**
+  **Call shape [`sqlite3_mutex_free`](../../docs/core_catalog/bindings/db.lm2#L28769):**
 
   ```lm2
   db\sql\sqlite3\mutex_free(input_arg1)
@@ -1292,17 +1292,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30681)
 
-  Source: [sqlite3.c:30678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30678) · [sqlite3.h:8508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8508) · [LMX adapter: db.lm2:29485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29485)
+  Source: [sqlite3.c:30678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30678) · [sqlite3.h:8508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8508) · [LMX adapter: db.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d944ff9d9ec14f13).
 
   **Further reading:** [DevDocs: sqlite3_mutex_free](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_free](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L25422)
+- [`db\sql\realloc`](../../docs/core_catalog/bindings/db.lm2#L24695)
 
   * The public interface to sqlite3Realloc. Make sure that the memory * subsystem is initialized prior to invoking sqliteRealloc.
 
-  **Call shape [`sqlite3_realloc`](../../docs/core_catalog/bindings/db.lm2#L25422):**
+  **Call shape [`sqlite3_realloc`](../../docs/core_catalog/bindings/db.lm2#L24695):**
 
   ```lm2
   db\sql\sqlite3\realloc(input_arg1 input_arg2)
@@ -1310,15 +1310,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32388)
 
-  Source: [sqlite3.c:32384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32384) · [sqlite3.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3336) · [LMX adapter: db.lm2:25413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25413)
+  Source: [sqlite3.c:32384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32384) · [sqlite3.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3336) · [LMX adapter: db.lm2:24686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24686)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f9bd8c04dbb2111).
 
   **Further reading:** [DevDocs: sqlite3_realloc](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L25434)
+- [`db\sql\realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707)
 
-  **Call shape [`sqlite3_realloc64`](../../docs/core_catalog/bindings/db.lm2#L25434):**
+  **Call shape [`sqlite3_realloc64`](../../docs/core_catalog/bindings/db.lm2#L24707):**
 
   ```lm2
   db\sql\sqlite3\realloc64(input_arg1 input_arg2)
@@ -1326,17 +1326,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32395)
 
-  Source: [sqlite3.h:3337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3337) · [LMX adapter: db.lm2:25427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25427) · [sqlite3.c:32395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32395)
+  Source: [sqlite3.h:3337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3337) · [LMX adapter: db.lm2:24700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24700) · [sqlite3.c:32395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32395)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26a3861a95beba40).
 
   **Further reading:** [DevDocs: sqlite3_realloc64](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_realloc64](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L25091)
+- [`db\sql\release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364)
 
   Attempt To Free Heap Memory
 
-  **Call shape [`sqlite3_release_memory`](../../docs/core_catalog/bindings/db.lm2#L25091):**
+  **Call shape [`sqlite3_release_memory`](../../docs/core_catalog/bindings/db.lm2#L24364):**
 
   ```lm2
   db\sql\sqlite3\release_memory(input_arg1)
@@ -1359,7 +1359,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:31849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31849)
 
-  Source: [sqlite3.c:31844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31844) · [sqlite3.h:7389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7389) · [LMX adapter: db.lm2:25073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25073)
+  Source: [sqlite3.c:31844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-31844) · [sqlite3.h:7389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7389) · [LMX adapter: db.lm2:24346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6078821d134b391c).
 
@@ -1377,11 +1377,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **Further reading:** [DevDocs: sqlite3_snprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29829)
+- [`db\sql\str_free`](../../docs/core_catalog/bindings/db.lm2#L29102)
 
   * Destroy a dynamically allocate sqlite3_str object and all * of its content, all in one call.
 
-  **Call shape [`sqlite3_str_free`](../../docs/core_catalog/bindings/db.lm2#L29829):**
+  **Call shape [`sqlite3_str_free`](../../docs/core_catalog/bindings/db.lm2#L29102):**
 
   ```lm2
   db\sql\sqlite3\str_free(input_arg1)
@@ -1389,17 +1389,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34150)
 
-  Source: [sqlite3.c:34146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34146) · [sqlite3.h:8894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8894) · [LMX adapter: db.lm2:29824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29824)
+  Source: [sqlite3.c:34146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34146) · [sqlite3.h:8894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8894) · [LMX adapter: db.lm2:29097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_67e7d477d35c9e83).
 
   **Further reading:** [DevDocs: sqlite3_str_free](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_free](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L25253)
+- [`db\sql\vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526)
 
   * Print into memory obtained from sqlite3_malloc(). Omit the internal * %-conversion extensions.
 
-  **Call shape [`sqlite3_vmprintf`](../../docs/core_catalog/bindings/db.lm2#L25253):**
+  **Call shape [`sqlite3_vmprintf`](../../docs/core_catalog/bindings/db.lm2#L24526):**
 
   ```lm2
   db\sql\sqlite3\vmprintf(input_arg1 input_arg2)
@@ -1407,17 +1407,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34230)
 
-  Source: [sqlite3.c:34226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34226) · [sqlite3.h:3255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3255) · [LMX adapter: db.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25245)
+  Source: [sqlite3.c:34226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34226) · [sqlite3.h:3255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3255) · [LMX adapter: db.lm2:24518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24518)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a3c58c033aa14f8).
 
   **Further reading:** [DevDocs: sqlite3_vmprintf](https://devdocs.io/sqlite/c3ref/mprintf) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vmprintf](https://www.sqlite.org/c3ref/mprintf.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L25373)
+- [`db\sql\vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646)
 
   * sqlite3_snprintf() works like snprintf() except that it ignores the * current locale settings. This is important for SQLite because we * are not able to use a "," as the decimal point in place of "." as * specified by some locales. * * Oops: The first two arguments of sqlite3_snprintf() are backwards * from the snprintf() standard. Unfortunately, it is too late to change * this without breaking compatibility, so we just have to live with the * mistake. * * sqlite3_vsnprintf() is the varargs version.
 
-  **Call shape [`sqlite3_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L25373):**
+  **Call shape [`sqlite3_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L24646):**
 
   ```lm2
   db\sql\sqlite3\vsnprintf(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -1425,7 +1425,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34279)
 
-  Source: [sqlite3.c:34266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34266) · [sqlite3.h:3257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3257) · [LMX adapter: db.lm2:25358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25358)
+  Source: [sqlite3.c:34266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34266) · [sqlite3.h:3257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3257) · [LMX adapter: db.lm2:24631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24631)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_118ed25e2588b8df).
 
@@ -1437,11 +1437,11 @@ Read error codes and messages from the object that performed the operation. Quer
 | --- | --- |
 | `arg1`, `zDbName`, `op`, `arg4` | For sqlite3_file_control, arg1 is the connection, zDbName the database, op the control operation and arg4 its data. Mutex methods take a mutex as arg1; sqlite3_sleep takes milliseconds. |
 
-- [`db\sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L26221)
+- [`db\sql\file_control`](../../docs/core_catalog/bindings/db.lm2#L25494)
 
   Low-Level Control Of Database Files
 
-  **Call shape [`sqlite3_file_control`](../../docs/core_catalog/bindings/db.lm2#L26221):**
+  **Call shape [`sqlite3_file_control`](../../docs/core_catalog/bindings/db.lm2#L25494):**
 
   ```lm2
   db\sql\sqlite3\file_control(input_arg1 input_zDbName input_op input_arg4)
@@ -1466,17 +1466,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:192575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192575)
 
-  Source: [sqlite3.c:192572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192572) · [sqlite3.h:8668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8668) · [LMX adapter: db.lm2:26205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26205)
+  Source: [sqlite3.c:192572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192572) · [sqlite3.h:8668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8668) · [LMX adapter: db.lm2:25478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25478)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a475eb64559b47d).
 
   **Further reading:** [DevDocs: sqlite3_file_control](https://devdocs.io/sqlite/c3ref/file_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_file_control](https://www.sqlite.org/c3ref/file_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L29490)
+- [`db\sql\mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763)
 
   * Obtain the mutex p. If some other thread already has the mutex, block * until it can be obtained.
 
-  **Call shape [`sqlite3_mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L29490):**
+  **Call shape [`sqlite3_mutex_enter`](../../docs/core_catalog/bindings/db.lm2#L28763):**
 
   ```lm2
   db\sql\sqlite3\mutex_enter(input_arg1)
@@ -1484,17 +1484,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30692)
 
-  Source: [sqlite3.c:30688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30688) · [sqlite3.h:8509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8509) · [LMX adapter: db.lm2:29485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29485)
+  Source: [sqlite3.c:30688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30688) · [sqlite3.h:8509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8509) · [LMX adapter: db.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_525e7e1d3ff5956c).
 
   **Further reading:** [DevDocs: sqlite3_mutex_enter](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_enter](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L29469)
+- [`db\sql\mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742)
 
   Mutex Verification Routines
 
-  **Call shape [`sqlite3_mutex_held`](../../docs/core_catalog/bindings/db.lm2#L29469):**
+  **Call shape [`sqlite3_mutex_held`](../../docs/core_catalog/bindings/db.lm2#L28742):**
 
   ```lm2
   db\sql\sqlite3\mutex_held(input_arg1)
@@ -1523,17 +1523,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30733)
 
-  Source: [sqlite3.c:30726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30726) · [sqlite3.h:8591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8591) · [LMX adapter: db.lm2:29461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29461)
+  Source: [sqlite3.c:30726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30726) · [sqlite3.h:8591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8591) · [LMX adapter: db.lm2:28734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33262f6be9ec88ef).
 
   **Further reading:** [DevDocs: sqlite3_mutex_held](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_held](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L29504)
+- [`db\sql\mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777)
 
   * The sqlite3_mutex_leave() routine exits a mutex that was previously * entered by the same thread. The behavior is undefined if the mutex * is not currently entered. If a NULL pointer is passed as an argument * this function is a no-op.
 
-  **Call shape [`sqlite3_mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L29504):**
+  **Call shape [`sqlite3_mutex_leave`](../../docs/core_catalog/bindings/db.lm2#L28777):**
 
   ```lm2
   db\sql\sqlite3\mutex_leave(input_arg1)
@@ -1541,15 +1541,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30718)
 
-  Source: [sqlite3.c:30712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30712) · [sqlite3.h:8511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8511) · [LMX adapter: db.lm2:29485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29485)
+  Source: [sqlite3.c:30712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30712) · [sqlite3.h:8511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8511) · [LMX adapter: db.lm2:28758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28758)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4c739c9ac7f9538e).
 
   **Further reading:** [DevDocs: sqlite3_mutex_leave](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_leave](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L29474)
+- [`db\sql\mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747)
 
-  **Call shape [`sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L29474):**
+  **Call shape [`sqlite3_mutex_notheld`](../../docs/core_catalog/bindings/db.lm2#L28747):**
 
   ```lm2
   db\sql\sqlite3\mutex_notheld(input_arg1)
@@ -1557,17 +1557,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30742)
 
-  Source: [sqlite3.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8622) · [LMX adapter: db.lm2:29461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29461) · [sqlite3.c:30742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30742)
+  Source: [sqlite3.h:8622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8622) · [LMX adapter: db.lm2:28734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28734) · [sqlite3.c:30742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30742)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f43ff774c78bd957).
 
   **Further reading:** [DevDocs: sqlite3_mutex_notheld](https://devdocs.io/sqlite/c3ref/mutex_held) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_notheld](https://www.sqlite.org/c3ref/mutex_held.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L29481)
+- [`db\sql\mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754)
 
   * Obtain the mutex p. If successful, return SQLITE_OK. Otherwise, if another * thread holds the mutex and it cannot be obtained, return SQLITE_BUSY.
 
-  **Call shape [`sqlite3_mutex_try`](../../docs/core_catalog/bindings/db.lm2#L29481):**
+  **Call shape [`sqlite3_mutex_try`](../../docs/core_catalog/bindings/db.lm2#L28754):**
 
   ```lm2
   db\sql\sqlite3\mutex_try(input_arg1)
@@ -1588,17 +1588,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:30703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30703)
 
-  Source: [sqlite3.c:30699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30699) · [sqlite3.h:8510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8510) · [LMX adapter: db.lm2:29461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29461)
+  Source: [sqlite3.c:30699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-30699) · [sqlite3.h:8510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8510) · [LMX adapter: db.lm2:28734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28734)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef1e98e3456d537).
 
   **Further reading:** [DevDocs: sqlite3_mutex_try](https://devdocs.io/sqlite/c3ref/mutex_alloc) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_mutex_try](https://www.sqlite.org/c3ref/mutex_alloc.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L25100)
+- [`db\sql\sleep`](../../docs/core_catalog/bindings/db.lm2#L24373)
 
   Suspend Execution For A Short Time
 
-  **Call shape [`sqlite3_sleep`](../../docs/core_catalog/bindings/db.lm2#L25100):**
+  **Call shape [`sqlite3_sleep`](../../docs/core_catalog/bindings/db.lm2#L24373):**
 
   ```lm2
   db\sql\sqlite3\sleep(input_arg1)
@@ -1623,7 +1623,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:192546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192546)
 
-  Source: [sqlite3.c:192543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192543) · [sqlite3.h:6840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6840) · [LMX adapter: db.lm2:25073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25073)
+  Source: [sqlite3.c:192543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192543) · [sqlite3.h:6840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6840) · [LMX adapter: db.lm2:24346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24346)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b45cd7caf11ab39b).
 
@@ -1639,11 +1639,11 @@ Read error codes and messages from the object that performed the operation. Quer
 | `res`, `args`, `nrows`, `nargs`, `result_buf`, `result_len`, `result_is_int`, `pazResult` | Query arguments and result storage: affected-row count, result object or a flat SQLite table with its dimensions. |
 | `random` | Prepare flags, row callback and its state; errmsg receives error text. Label names an APR prepared query, and random selects result-row access mode. |
 
-- [`db\sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L23010)
+- [`db\sql\PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296)
 
   PQdescribePortal Obtain information about a previously created portal
 
-  **Call shape [`PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L23010):**
+  **Call shape [`PQdescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22296):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdescribePortal(input_conn input_portal)
@@ -1661,17 +1661,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2491)
 
-  Source: [fe-exec.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2481) · [libpq-fe.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-612) · [LMX adapter: db.lm2:22995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22995)
+  Source: [fe-exec.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2481) · [libpq-fe.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-612) · [LMX adapter: db.lm2:22281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_32b4f45076d1bcd4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdescribePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L23527)
+- [`db\sql\PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813)
 
   "Fast path" interface --- not really recommended for application use
 
-  **Call shape [`PQfn`](../../docs/core_catalog/bindings/db.lm2#L23527):**
+  **Call shape [`PQfn`](../../docs/core_catalog/bindings/db.lm2#L22813):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfn(input_conn input_fnid input_result_buf input_result_len input_result_is_int input_args input_nargs)
@@ -1697,20 +1697,20 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2997)
 
-  Source: [fe-exec.c:2975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2975) · [libpq-fe.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-569) · [LMX adapter: db.lm2:23509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23509)
+  Source: [fe-exec.c:2975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2975) · [libpq-fe.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-569) · [LMX adapter: db.lm2:22795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1ed84f44e7849762).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfn](https://www.postgresql.org/docs/18/libpq-fastpath.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22991)
+- [`db\sql\PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277)
 
   PQsendDescribePortal Submit a Describe Portal command, but don't wait for it to finish
 
   **Result:** 1 if successfully submitted
   0 if error (conn->errorMessage is set)
 
-  **Call shape [`PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22991):**
+  **Call shape [`PQsendDescribePortal`](../../docs/core_catalog/bindings/db.lm2#L22277):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendDescribePortal(input_conn input_portal)
@@ -1731,19 +1731,19 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-exec.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2521)
 
-  Source: [fe-exec.c:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2513) · [libpq-fe.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-614) · [LMX adapter: db.lm2:22974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22974)
+  Source: [fe-exec.c:2513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2513) · [libpq-fe.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-614) · [LMX adapter: db.lm2:22260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5769a7bbf6a50c23).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendDescribePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21994)
+- [`db\sql\dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328)
 
   apr_dbd_pbquery: query using a prepared statement + binary args
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21994):**
+  **Call shape [`apr_dbd_pbquery`](../../docs/core_catalog/bindings/db.lm2#L21328):**
 
   ```lm2
   db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows input_statement input_args)
@@ -1751,19 +1751,19 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [apr_dbd.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-523)
 
-  Source: [apr_dbd.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-466) · [LMX adapter: db.lm2:21977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21977) · [apr_dbd.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-476) · [LMX adapter: db.lm2:21977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21977)
+  Source: [apr_dbd.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-466) · [LMX adapter: db.lm2:21311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21311) · [apr_dbd.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-476) · [LMX adapter: db.lm2:21311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21311)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4da9dde6840d4781).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L22036)
+- [`db\sql\dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370)
 
   apr_dbd_pbselect: select using a prepared statement + binary args
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L22036):**
+  **Call shape [`apr_dbd_pbselect`](../../docs/core_catalog/bindings/db.lm2#L21370):**
 
   ```lm2
   db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res input_statement input_random input_args)
@@ -1771,7 +1771,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [apr_dbd.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-532)
 
-  Source: [apr_dbd.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-481) · [LMX adapter: db.lm2:22017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22017) · [apr_dbd.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-492) · [LMX adapter: db.lm2:22017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22017)
+  Source: [apr_dbd.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-481) · [LMX adapter: db.lm2:21351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21351) · [apr_dbd.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-492) · [LMX adapter: db.lm2:21351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6758ed56751e4344).
 
@@ -1869,13 +1869,13 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L22059)
+- [`db\sql\dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393)
 
   apr_dbd_select: execute an SQL query that returns a result set
 
   **Result:** 0 for success or error code
 
-  **Call shape [`apr_dbd_select`](../../docs/core_catalog/bindings/db.lm2#L22059):**
+  **Call shape [`apr_dbd_select`](../../docs/core_catalog/bindings/db.lm2#L21393):**
 
   ```lm2
   db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_statement input_random)
@@ -1883,17 +1883,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [apr_dbd.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-314)
 
-  Source: [apr_dbd.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-274) · [LMX adapter: db.lm2:22041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22041) · [apr_dbd.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-286) · [LMX adapter: db.lm2:22041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22041)
+  Source: [apr_dbd.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-274) · [LMX adapter: db.lm2:21375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21375) · [apr_dbd.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-286) · [LMX adapter: db.lm2:21375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21375)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_62a68b8865d915f3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24976)
+- [`db\sql\complete`](../../docs/core_catalog/bindings/db.lm2#L24249)
 
   Determine If An SQL Statement Is Complete
 
-  **Call shape [`sqlite3_complete`](../../docs/core_catalog/bindings/db.lm2#L24976):**
+  **Call shape [`sqlite3_complete`](../../docs/core_catalog/bindings/db.lm2#L24249):**
 
   ```lm2
   db\sql\sqlite3\complete(input_sql)
@@ -1924,17 +1924,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:188223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188223)
 
-  Source: [sqlite3.h:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2957) · [LMX adapter: db.lm2:24967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24967) · [sqlite3.h:3005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3005) · [LMX adapter: db.lm2:24967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24967)
+  Source: [sqlite3.h:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-2957) · [LMX adapter: db.lm2:24240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24240) · [sqlite3.h:3005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3005) · [LMX adapter: db.lm2:24240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5057cd117b3f1fc).
 
   **Further reading:** [DevDocs: sqlite3_complete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L25047)
+- [`db\sql\complete16`](../../docs/core_catalog/bindings/db.lm2#L24320)
 
   * This routine is the same as the sqlite3_complete() routine described * above, except that the parameter is required to be UTF-16 encoded, not * UTF-8.
 
-  **Call shape [`sqlite3_complete16`](../../docs/core_catalog/bindings/db.lm2#L25047):**
+  **Call shape [`sqlite3_complete16`](../../docs/core_catalog/bindings/db.lm2#L24320):**
 
   ```lm2
   db\sql\sqlite3\complete16(input_sql)
@@ -1942,17 +1942,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:188233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188233)
 
-  Source: [sqlite3.c:188228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188228) · [sqlite3.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3006) · [LMX adapter: db.lm2:25040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25040)
+  Source: [sqlite3.c:188228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188228) · [sqlite3.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3006) · [LMX adapter: db.lm2:24313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24313)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_45f24887f6ed43a0).
 
   **Further reading:** [DevDocs: sqlite3_complete16](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_complete16](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29782)
+- [`db\sql\expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055)
 
   * Return the SQL associated with a prepared statement with * bound parameters expanded. Space to hold the returned string is * obtained from sqlite3_malloc(). The caller is responsible for * freeing the returned string by passing it to sqlite3_free(). * * The SQLITE_TRACE_SIZE_LIMIT puts an upper bound on the size of * expanded bound parameters.
 
-  **Call shape [`sqlite3_expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29782):**
+  **Call shape [`sqlite3_expanded_sql`](../../docs/core_catalog/bindings/db.lm2#L29055):**
 
   ```lm2
   db\sql\sqlite3\expanded_sql(input_pStmt)
@@ -1960,17 +1960,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:95505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95505)
 
-  Source: [sqlite3.c:95496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95496) · [sqlite3.h:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4731) · [LMX adapter: db.lm2:29772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29772)
+  Source: [sqlite3.c:95496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95496) · [sqlite3.h:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4731) · [LMX adapter: db.lm2:29045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_feeaf216fc5af292).
 
   **Further reading:** [DevDocs: sqlite3_expanded_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_expanded_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L29638)
+- [`db\sql\expired`](../../docs/core_catalog/bindings/db.lm2#L28911)
 
   * Return TRUE (non-zero) of the statement supplied as an argument needs * to be recompiled. A statement needs to be recompiled whenever the * execution environment changes in a way that would alter the program * that sqlite3_prepare() generates. For example, if new functions or * collating sequences are registered or if an authorizer function is * added or changed.
 
-  **Call shape [`sqlite3_expired`](../../docs/core_catalog/bindings/db.lm2#L29638):**
+  **Call shape [`sqlite3_expired`](../../docs/core_catalog/bindings/db.lm2#L28911):**
 
   ```lm2
   db\sql\sqlite3\expired(input_arg1)
@@ -1978,17 +1978,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:93273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93273)
 
-  Source: [sqlite3.c:93265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93265) · [sqlite3.h:6053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6053) · [LMX adapter: db.lm2:29609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29609)
+  Source: [sqlite3.c:93265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-93265) · [sqlite3.h:6053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6053) · [LMX adapter: db.lm2:28882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9ef8928b7940590f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L26432)
+- [`db\sql\get_table`](../../docs/core_catalog/bindings/db.lm2#L25705)
 
   Convenience Routines For Running Queries
 
-  **Call shape [`sqlite3_get_table`](../../docs/core_catalog/bindings/db.lm2#L26432):**
+  **Call shape [`sqlite3_get_table`](../../docs/core_catalog/bindings/db.lm2#L25705):**
 
   ```lm2
   db\sql\sqlite3\get_table(input_db input_zSql input_pazResult input_pnRow input_pnColumn input_pzErrmsg)
@@ -2027,17 +2027,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:158793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-158793)
 
-  Source: [sqlite3.h:3131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3131) · [LMX adapter: db.lm2:26414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26414) · [sqlite3.h:3204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3204) · [LMX adapter: db.lm2:26414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26414)
+  Source: [sqlite3.h:3131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3131) · [LMX adapter: db.lm2:25687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25687) · [sqlite3.h:3204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3204) · [LMX adapter: db.lm2:25687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25687)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e720f9210298225).
 
   **Further reading:** [DevDocs: sqlite3_get_table](https://devdocs.io/sqlite/c3ref/free_table) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_table](https://www.sqlite.org/c3ref/free_table.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24989)
+- [`db\sql\incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262)
 
   * Return zero if the given SQL string is complete - if all comments, * string and blob literals, and quoted identifiers have been closed and * if the entire string ends with ";" and possibly with ";END;" if the * string is a CREATE TRIGGER statement.
 
-  **Call shape [`sqlite3_incomplete`](../../docs/core_catalog/bindings/db.lm2#L24989):**
+  **Call shape [`sqlite3_incomplete`](../../docs/core_catalog/bindings/db.lm2#L24262):**
 
   ```lm2
   db\sql\sqlite3\incomplete(input_sql)
@@ -2052,17 +2052,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:188025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188025)
 
-  Source: [sqlite3.c:187932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187932) · [sqlite3.h:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3007) · [LMX adapter: db.lm2:24980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24980)
+  Source: [sqlite3.c:187932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187932) · [sqlite3.h:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3007) · [LMX adapter: db.lm2:24253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24253)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bf38139f7645ccb5).
 
   **Further reading:** [DevDocs: sqlite3_incomplete](https://devdocs.io/sqlite/c3ref/complete) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_incomplete](https://www.sqlite.org/c3ref/complete.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L29695)
+- [`db\sql\normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968)
 
   * Return the normalized SQL associated with a prepared statement.
 
-  **Call shape [`sqlite3_normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L29695):**
+  **Call shape [`sqlite3_normalized_sql`](../../docs/core_catalog/bindings/db.lm2#L28968):**
 
   ```lm2
   db\sql\sqlite3\normalized_sql(input_pStmt)
@@ -2070,17 +2070,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:95525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95525)
 
-  Source: [sqlite3.c:95522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95522) · [sqlite3.h:4733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4733) · [LMX adapter: db.lm2:29688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29688)
+  Source: [sqlite3.c:95522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95522) · [sqlite3.h:4733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4733) · [LMX adapter: db.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9915dad03d3c7fbb).
 
   **Further reading:** [DevDocs: sqlite3_normalized_sql](https://devdocs.io/sqlite/c3ref/expanded_sql) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_normalized_sql](https://www.sqlite.org/c3ref/expanded_sql.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L29705)
+- [`db\sql\sql`](../../docs/core_catalog/bindings/db.lm2#L28978)
 
   Retrieving Statement SQL
 
-  **Call shape [`sqlite3_sql`](../../docs/core_catalog/bindings/db.lm2#L29705):**
+  **Call shape [`sqlite3_sql`](../../docs/core_catalog/bindings/db.lm2#L28978):**
 
   ```lm2
   db\sql\sqlite3\sql(input_pStmt)
@@ -2109,7 +2109,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:95491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95491)
 
-  Source: [sqlite3.c:95488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95488) · [sqlite3.h:4689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4689) · [LMX adapter: db.lm2:29688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29688)
+  Source: [sqlite3.c:95488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95488) · [sqlite3.h:4689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4689) · [LMX adapter: db.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_63ca093592dff3fb).
 
@@ -2122,11 +2122,11 @@ Read error codes and messages from the object that performed the operation. Quer
 | `arg1`, `encoding`, `s`, `N`, `arg2`, `arg3`, `zIn`, `zFormat` | A string/builder and a format/pattern. In sqlite3_str_append, arg1 is the builder, zIn the appended bytes and N their count; glob/like receives a pattern and tested string. |
 | `res`, `fout`, `fp`, `fillAlign`, `fieldSep`, `printHeader`, `quiet`, `colWidth` | A query result, output file stream and tabular-print settings: separator, header and column width. |
 
-- [`db\sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23947)
+- [`db\sql\PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233)
 
   really old printing routines
 
-  **Call shape [`PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23947):**
+  **Call shape [`PQdisplayTuples`](../../docs/core_catalog/bindings/db.lm2#L23233):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input_fieldSep input_printHeader input_quiet)
@@ -2134,17 +2134,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-print.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-605)
 
-  Source: [libpq-fe.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-668) · [LMX adapter: db.lm2:23933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23933) · [libpq-fe.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-671) · [LMX adapter: db.lm2:23933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23933)
+  Source: [libpq-fe.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-668) · [LMX adapter: db.lm2:23219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23219) · [libpq-fe.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-671) · [LMX adapter: db.lm2:23219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23219)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_edd8067cef09edd5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L22665)
+- [`db\sql\PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951)
 
   Determine display length of multibyte encoded char at *s
 
-  **Call shape [`PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L22665):**
+  **Call shape [`PQdsplen`](../../docs/core_catalog/bindings/db.lm2#L21951):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
@@ -2160,17 +2160,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-misc.c:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1420)
 
-  Source: [fe-misc.c:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1415) · [libpq-fe.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-724) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22657)
+  Source: [fe-misc.c:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1415) · [libpq-fe.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-724) · [LMX adapter: db.lm2:21943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_05556c4ba271a7d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23989)
+- [`db\sql\PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275)
 
   Get encoding id from environment variable PGCLIENTENCODING
 
-  **Call shape [`PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23989):**
+  **Call shape [`PQenv2encoding`](../../docs/core_catalog/bindings/db.lm2#L23275):**
 
   ```lm2
   db\sql\postgresql_libpq\PQenv2encoding()
@@ -2185,17 +2185,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-misc.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1429)
 
-  Source: [fe-misc.c:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1425) · [libpq-fe.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-727) · [LMX adapter: db.lm2:23983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23983)
+  Source: [fe-misc.c:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1425) · [libpq-fe.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-727) · [LMX adapter: db.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_420d04f9146dce18).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L22672)
+- [`db\sql\PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958)
 
   Determine length of multibyte encoded char at *s
 
-  **Call shape [`PQmblen`](../../docs/core_catalog/bindings/db.lm2#L22672):**
+  **Call shape [`PQmblen`](../../docs/core_catalog/bindings/db.lm2#L21958):**
 
   ```lm2
   db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
@@ -2212,17 +2212,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-misc.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1399)
 
-  Source: [fe-misc.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1393) · [libpq-fe.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-718) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22657)
+  Source: [fe-misc.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1393) · [libpq-fe.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-718) · [LMX adapter: db.lm2:21943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L22679)
+- [`db\sql\PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965)
 
   Same, but not more than the distance to the end of string s
 
-  **Call shape [`PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L22679):**
+  **Call shape [`PQmblenBounded`](../../docs/core_catalog/bindings/db.lm2#L21965):**
 
   ```lm2
   db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
@@ -2239,17 +2239,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-misc.c:1410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1410)
 
-  Source: [fe-misc.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1404) · [libpq-fe.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-721) · [LMX adapter: db.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22657)
+  Source: [fe-misc.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-1404) · [libpq-fe.h:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-721) · [LMX adapter: db.lm2:21943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21943)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4f8444466ea33269).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22753)
+- [`db\sql\PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039)
 
   === in fe-print.c ===
 
-  **Call shape [`PQprint`](../../docs/core_catalog/bindings/db.lm2#L22753):**
+  **Call shape [`PQprint`](../../docs/core_catalog/bindings/db.lm2#L22039):**
 
   ```lm2
   db\sql\postgresql_libpq\PQprint(input_fout input_res input_po)
@@ -2274,15 +2274,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-print.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-69)
 
-  Source: [fe-print.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-55) · [libpq-fe.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-662) · [LMX adapter: db.lm2:22743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22743)
+  Source: [fe-print.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-55) · [libpq-fe.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-662) · [LMX adapter: db.lm2:22029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22029)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2014a73354f65f9c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprint](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23962)
+- [`db\sql\PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248)
 
-  **Call shape [`PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23962):**
+  **Call shape [`PQprintTuples`](../../docs/core_catalog/bindings/db.lm2#L23248):**
 
   ```lm2
   db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames input_TerseOutput input_colWidth)
@@ -2290,17 +2290,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [fe-print.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-702)
 
-  Source: [libpq-fe.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-678) · [LMX adapter: db.lm2:23952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23952) · [fe-print.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-704)
+  Source: [libpq-fe.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-678) · [LMX adapter: db.lm2:23238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23238) · [fe-print.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=en#line-704)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_de477fb6bc7fe76f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L22538)
+- [`db\sql\pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824)
 
   === in encnames.c ===
 
-  **Call shape [`pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L22538):**
+  **Call shape [`pg_char_to_encoding`](../../docs/core_catalog/bindings/db.lm2#L21824):**
 
   ```lm2
   db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
@@ -2317,15 +2317,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [encnames.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-552)
 
-  Source: [encnames.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-546) · [libpq-fe.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-819) · [LMX adapter: db.lm2:22532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22532)
+  Source: [encnames.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-546) · [libpq-fe.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-819) · [LMX adapter: db.lm2:21818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b00b64568a124534).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L22603)
+- [`db\sql\pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889)
 
-  **Call shape [`pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L22603):**
+  **Call shape [`pg_encoding_to_char`](../../docs/core_catalog/bindings/db.lm2#L21889):**
 
   ```lm2
   db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
@@ -2333,15 +2333,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [encnames.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-590)
 
-  Source: [libpq-fe.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-822) · [LMX adapter: db.lm2:22598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22598)
+  Source: [libpq-fe.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-822) · [LMX adapter: db.lm2:21884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21884)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8efc0e1eb3dfa629).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L22594)
+- [`db\sql\pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880)
 
-  **Call shape [`pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L22594):**
+  **Call shape [`pg_valid_server_encoding_id`](../../docs/core_catalog/bindings/db.lm2#L21880):**
 
   ```lm2
   db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
@@ -2349,17 +2349,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [encnames.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=en#line-516)
 
-  Source: [libpq-fe.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-823) · [LMX adapter: db.lm2:22589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22589)
+  Source: [libpq-fe.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-823) · [LMX adapter: db.lm2:21875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21875)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3db551cead9666fa).
 
   **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L28600)
+- [`db\sql\str_append`](../../docs/core_catalog/bindings/db.lm2#L27873)
 
   * Append N bytes of text from z to the StrAccum object. Increase the * size of the memory allocation for StrAccum if necessary.
 
-  **Call shape [`sqlite3_str_append`](../../docs/core_catalog/bindings/db.lm2#L28600):**
+  **Call shape [`sqlite3_str_append`](../../docs/core_catalog/bindings/db.lm2#L27873):**
 
   ```lm2
   db\sql\sqlite3\str_append(input_arg1 input_zIn input_N)
@@ -2367,17 +2367,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34029)
 
-  Source: [sqlite3.c:34025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34025) · [sqlite3.h:8968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8968) · [LMX adapter: db.lm2:28590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28590)
+  Source: [sqlite3.c:34025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34025) · [sqlite3.h:8968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8968) · [LMX adapter: db.lm2:27863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27863)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ad943f5f079f01b0).
 
   **Further reading:** [DevDocs: sqlite3_str_append](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_append](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L28585)
+- [`db\sql\str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858)
 
   * Append the complete text of zero-terminated string z[] to the p string.
 
-  **Call shape [`sqlite3_str_appendall`](../../docs/core_catalog/bindings/db.lm2#L28585):**
+  **Call shape [`sqlite3_str_appendall`](../../docs/core_catalog/bindings/db.lm2#L27858):**
 
   ```lm2
   db\sql\sqlite3\str_appendall(input_arg1 input_zIn)
@@ -2385,17 +2385,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34060)
 
-  Source: [sqlite3.c:34057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34057) · [sqlite3.h:8969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8969) · [LMX adapter: db.lm2:28578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28578)
+  Source: [sqlite3.c:34057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34057) · [sqlite3.h:8969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8969) · [LMX adapter: db.lm2:27851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27851)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dc886e4920d8459).
 
   **Further reading:** [DevDocs: sqlite3_str_appendall](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendall](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L28639)
+- [`db\sql\str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912)
 
   * Append N copies of character c to the given string buffer.
 
-  **Call shape [`sqlite3_str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L28639):**
+  **Call shape [`sqlite3_str_appendchar`](../../docs/core_catalog/bindings/db.lm2#L27912):**
 
   ```lm2
   db\sql\sqlite3\str_appendchar(input_arg1 input_N input_C)
@@ -2403,7 +2403,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:33993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-33993)
 
-  Source: [sqlite3.c:33990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-33990) · [sqlite3.h:8970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8970) · [LMX adapter: db.lm2:28630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28630)
+  Source: [sqlite3.c:33990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-33990) · [sqlite3.h:8970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8970) · [LMX adapter: db.lm2:27903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27903)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9cd9a5b19e181814).
 
@@ -2446,11 +2446,11 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **Further reading:** [DevDocs: sqlite3_str_appendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_appendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29814)
+- [`db\sql\str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087)
 
   Finalize A Dynamic String
 
-  **Call shape [`sqlite3_str_finish`](../../docs/core_catalog/bindings/db.lm2#L29814):**
+  **Call shape [`sqlite3_str_finish`](../../docs/core_catalog/bindings/db.lm2#L29087):**
 
   ```lm2
   db\sql\sqlite3\str_finish(input_arg1)
@@ -2471,17 +2471,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34095)
 
-  Source: [sqlite3.c:34093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34093) · [sqlite3.h:8876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8876) · [LMX adapter: db.lm2:29805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29805)
+  Source: [sqlite3.c:34093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34093) · [sqlite3.h:8876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8876) · [LMX adapter: db.lm2:29078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29078)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dbb08f54fc5762e7).
 
   **Further reading:** [DevDocs: sqlite3_str_finish](https://devdocs.io/sqlite/c3ref/str_finish) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_finish](https://www.sqlite.org/c3ref/str_finish.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29801)
+- [`db\sql\str_length`](../../docs/core_catalog/bindings/db.lm2#L29074)
 
   Return the current length of p in bytes
 
-  **Call shape [`sqlite3_str_length`](../../docs/core_catalog/bindings/db.lm2#L29801):**
+  **Call shape [`sqlite3_str_length`](../../docs/core_catalog/bindings/db.lm2#L29074):**
 
   ```lm2
   db\sql\sqlite3\str_length(input_arg1)
@@ -2500,17 +2500,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34112)
 
-  Source: [sqlite3.c:34111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34111) · [sqlite3.h:9004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9004) · [LMX adapter: db.lm2:29787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29787)
+  Source: [sqlite3.c:34111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34111) · [sqlite3.h:9004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9004) · [LMX adapter: db.lm2:29060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3608b178d2c569a1).
 
   **Further reading:** [DevDocs: sqlite3_str_length](https://devdocs.io/sqlite/c3ref/str_errcode) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_length](https://www.sqlite.org/c3ref/str_errcode.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L29222)
+- [`db\sql\str_new`](../../docs/core_catalog/bindings/db.lm2#L28495)
 
   Create A New Dynamic String Object
 
-  **Call shape [`sqlite3_str_new`](../../docs/core_catalog/bindings/db.lm2#L29222):**
+  **Call shape [`sqlite3_str_new`](../../docs/core_catalog/bindings/db.lm2#L28495):**
 
   ```lm2
   db\sql\sqlite3\str_new(input_arg1)
@@ -2533,17 +2533,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34182)
 
-  Source: [sqlite3.c:34181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34181) · [sqlite3.h:8849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8849) · [LMX adapter: db.lm2:29212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29212)
+  Source: [sqlite3.c:34181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34181) · [sqlite3.h:8849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8849) · [LMX adapter: db.lm2:28485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28485)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f65c1ee63409164).
 
   **Further reading:** [DevDocs: sqlite3_str_new](https://devdocs.io/sqlite/c3ref/str_new) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_new](https://www.sqlite.org/c3ref/str_new.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L28625)
+- [`db\sql\str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898)
 
   Truncate the text of the string to be no more than N bytes.
 
-  **Call shape [`sqlite3_str_truncate`](../../docs/core_catalog/bindings/db.lm2#L28625):**
+  **Call shape [`sqlite3_str_truncate`](../../docs/core_catalog/bindings/db.lm2#L27898):**
 
   ```lm2
   db\sql\sqlite3\str_truncate(input_arg1 input_N)
@@ -2551,15 +2551,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:34117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34117)
 
-  Source: [sqlite3.c:34116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34116) · [sqlite3.h:8972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8972) · [LMX adapter: db.lm2:28618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28618)
+  Source: [sqlite3.c:34116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-34116) · [sqlite3.h:8972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8972) · [LMX adapter: db.lm2:27891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27891)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee1d2526dd9feec2).
 
   **Further reading:** [DevDocs: sqlite3_str_truncate](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_truncate](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L28613)
+- [`db\sql\str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886)
 
-  **Call shape [`sqlite3_str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L28613):**
+  **Call shape [`sqlite3_str_vappendf`](../../docs/core_catalog/bindings/db.lm2#L27886):**
 
   ```lm2
   db\sql\sqlite3\str_vappendf(input_arg1 input_zFormat input_arg3)
@@ -2567,17 +2567,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:32937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32937)
 
-  Source: [sqlite3.h:8967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8967) · [LMX adapter: db.lm2:28605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28605) · [sqlite3.c:32938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32938)
+  Source: [sqlite3.h:8967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8967) · [LMX adapter: db.lm2:27878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27878) · [sqlite3.c:32938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32938)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_641e25bec56e7658).
 
   **Further reading:** [DevDocs: sqlite3_str_vappendf](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_vappendf](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L25000)
+- [`db\sql\strglob`](../../docs/core_catalog/bindings/db.lm2#L24273)
 
   String Globbing
 
-  **Call shape [`sqlite3_strglob`](../../docs/core_catalog/bindings/db.lm2#L25000):**
+  **Call shape [`sqlite3_strglob`](../../docs/core_catalog/bindings/db.lm2#L24273):**
 
   ```lm2
   db\sql\sqlite3\strglob(input_zGlob input_zStr)
@@ -2609,17 +2609,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:135138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135138)
 
-  Source: [sqlite3.c:135134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135134) · [sqlite3.h:9980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9980) · [LMX adapter: db.lm2:24993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24993)
+  Source: [sqlite3.c:135134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135134) · [sqlite3.h:9980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9980) · [LMX adapter: db.lm2:24266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24266)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_20ad0f89442680c7).
 
   **Further reading:** [DevDocs: sqlite3_strglob](https://devdocs.io/sqlite/c3ref/strglob) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strglob](https://www.sqlite.org/c3ref/strglob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24949)
+- [`db\sql\stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222)
 
   String Comparison
 
-  **Call shape [`sqlite3_stricmp`](../../docs/core_catalog/bindings/db.lm2#L24949):**
+  **Call shape [`sqlite3_stricmp`](../../docs/core_catalog/bindings/db.lm2#L24222):**
 
   ```lm2
   db\sql\sqlite3\stricmp(input_arg1 input_arg2)
@@ -2645,17 +2645,17 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:37250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37250)
 
-  Source: [sqlite3.c:37240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37240) · [sqlite3.h:9969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9969) · [LMX adapter: db.lm2:24940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24940)
+  Source: [sqlite3.c:37240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37240) · [sqlite3.h:9969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9969) · [LMX adapter: db.lm2:24213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24213)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3e40f2f0ada8ddf6).
 
   **Further reading:** [DevDocs: sqlite3_stricmp](https://devdocs.io/sqlite/c3ref/stricmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stricmp](https://www.sqlite.org/c3ref/stricmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L25195)
+- [`db\sql\strlike`](../../docs/core_catalog/bindings/db.lm2#L24468)
 
   String LIKE Matching
 
-  **Call shape [`sqlite3_strlike`](../../docs/core_catalog/bindings/db.lm2#L25195):**
+  **Call shape [`sqlite3_strlike`](../../docs/core_catalog/bindings/db.lm2#L24468):**
 
   ```lm2
   db\sql\sqlite3\strlike(input_zGlob input_zStr input_cEsc)
@@ -2693,15 +2693,15 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:135152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135152)
 
-  Source: [sqlite3.c:135148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135148) · [sqlite3.h:9997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9997) · [LMX adapter: db.lm2:25186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25186)
+  Source: [sqlite3.c:135148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-135148) · [sqlite3.h:9997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9997) · [LMX adapter: db.lm2:24459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ea04d06b8b29dfa3).
 
   **Further reading:** [DevDocs: sqlite3_strlike](https://devdocs.io/sqlite/c3ref/strlike) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_strlike](https://www.sqlite.org/c3ref/strlike.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L25181)
+- [`db\sql\strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454)
 
-  **Call shape [`sqlite3_strnicmp`](../../docs/core_catalog/bindings/db.lm2#L25181):**
+  **Call shape [`sqlite3_strnicmp`](../../docs/core_catalog/bindings/db.lm2#L24454):**
 
   ```lm2
   db\sql\sqlite3\strnicmp(input_arg1 input_arg2 input_arg3)
@@ -2709,7 +2709,7 @@ Read error codes and messages from the object that performed the operation. Quer
 
   **C implementation:** [sqlite3.c:37277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37277)
 
-  Source: [sqlite3.h:9978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9978) · [LMX adapter: db.lm2:25173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25173) · [sqlite3.c:37277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37277)
+  Source: [sqlite3.h:9978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9978) · [LMX adapter: db.lm2:24446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24446) · [sqlite3.c:37277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-37277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2841b43ff93c2bf7).
 
@@ -2722,16 +2722,16 @@ A C string begins with the euro sign. Specify PostgreSQL encoding `PG_UTF8` (num
 
 ```lm2
 FirstCharacter:
-    const: @char: text
+    const: text :@char
     return: int
     run:
-        int: encoding := 6
+        encoding :int 6
         return: db\sql\postgresql_libpq\PQmblen(text encoding)
 ```
 
 The euro sign occupies 3 bytes. Advance that far in a valid string to reach the next character.
 
-[`PQmblen`](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441) · [Reference inputs](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L60) · [Call check](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L75)
+[`PQmblen`](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_167abcbd36f69441) · [Reference inputs](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L53) · [Call check](../../docs/core_catalog/bindings/postgresql_postgresql_libpq.help.lm2#L67)
 
 **Practical examples**
 
@@ -2745,9 +2745,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `proc`, `data`, `hook`, `xPreUpdate`, `xProfile`, `xAuth`, `xTrace`, `xCallback` | An event handler and its user state. The callback receives update, authorization, tracing or unlock information according to the selected hook. |
 | `arg1`, `arg3`, `arg2`, `arg4`, `N`, `flags`, `uMask`, `debug_port` | In SQLite hook operations, arg1 is the connection and later positions hold a callback and its state. flags/uMask selects events; N sets the progress-handler interval. |
 
-- [`db\sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22617)
+- [`db\sql\PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903)
 
-  **Call shape [`PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22617):**
+  **Call shape [`PQdefaultAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21903):**
 
   ```lm2
   db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
@@ -2755,17 +2755,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-auth.c:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1603)
 
-  Source: [libpq-fe.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-817) · [LMX adapter: db.lm2:22608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22608)
+  Source: [libpq-fe.h:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-817) · [LMX adapter: db.lm2:21894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21894)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa7bfa6a51611c31).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23746)
+- [`db\sql\PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032)
 
   Gets the PGconn instance data for the provided proc.
 
-  **Call shape [`PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23746):**
+  **Call shape [`PQinstanceData`](../../docs/core_catalog/bindings/db.lm2#L23032):**
 
   ```lm2
   db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
@@ -2780,13 +2780,13 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [libpq-events.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-121)
 
-  Source: [libpq-events.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-117) · [libpq-events.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-78) · [LMX adapter: db.lm2:23738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23738)
+  Source: [libpq-events.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-117) · [libpq-events.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-78) · [LMX adapter: db.lm2:23024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23024)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_93f307338fee5218).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L24280)
+- [`db\sql\PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542)
 
   LISTEN/NOTIFY support
 
@@ -2810,7 +2810,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   Send four `NOTIFY TBL2` commands from another PostgreSQL client. The accompanying SQL file shows a rule-based variant. Example license — PostgreSQL AND BSD-3-Clause (SHA1/SHA2/MD5/snprintf support) AND ISC (inet_net_ntop/timingsafe_bcmp).
 
-  **Call shape [`PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L24280):**
+  **Call shape [`PQnotifies`](../../docs/core_catalog/bindings/db.lm2#L23542):**
 
   ```lm2
   db\sql\postgresql_libpq\PQnotifies(input_conn)
@@ -2822,8 +2822,8 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `PQnotifies` and check it before accessing the data.
 
   ```lm2
-  @db\sql\postgresql_libpq\PGnotify: address := db\sql\postgresql_libpq\PQnotifies(conn)
-  int: hasAddress := address != 0
+  address :@db\sql\postgresql_libpq\PGnotify db\sql\postgresql_libpq\PQnotifies(conn)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -2847,17 +2847,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2684)
 
-  Source: [fe-exec.c:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2670) · [libpq-fe.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-543) · [LMX adapter: db.lm2:24274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24274)
+  Source: [fe-exec.c:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2670) · [libpq-fe.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-543) · [LMX adapter: db.lm2:23536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c54b57dc0028e9e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnotifies](https://www.postgresql.org/docs/18/libpq-notify.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22866)
+- [`db\sql\PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152)
 
   Registers an event proc with the given PGconn.
 
-  **Call shape [`PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22866):**
+  **Call shape [`PQregisterEventProc`](../../docs/core_catalog/bindings/db.lm2#L22152):**
 
   ```lm2
   db\sql\postgresql_libpq\PQregisterEventProc(input_conn input_proc input_name input_passThrough)
@@ -2887,15 +2887,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [libpq-events.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-40)
 
-  Source: [libpq-events.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-21) · [libpq-events.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-71) · [LMX adapter: db.lm2:22854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22854)
+  Source: [libpq-events.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-21) · [libpq-events.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-71) · [LMX adapter: db.lm2:22140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22140)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a6ab7031e747b0a8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQregisterEventProc](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22416)
+- [`db\sql\PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774)
 
-  **Call shape [`PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L22416):**
+  **Call shape [`PQsetAuthDataHook`](../../docs/core_catalog/bindings/db.lm2#L21774):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
@@ -2903,17 +2903,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-auth.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1597)
 
-  Source: [libpq-fe.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-815) · [LMX adapter: db.lm2:22411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22411)
+  Source: [libpq-fe.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-815) · [LMX adapter: db.lm2:21769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4862c38c91fee26c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22881)
+- [`db\sql\PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167)
 
   Sets the PGconn instance data for the provided proc to data.
 
-  **Call shape [`PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22881):**
+  **Call shape [`PQsetInstanceData`](../../docs/core_catalog/bindings/db.lm2#L22167):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
@@ -2929,17 +2929,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [libpq-events.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-98)
 
-  Source: [libpq-events.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-93) · [libpq-events.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-75) · [LMX adapter: db.lm2:22871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22871)
+  Source: [libpq-events.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=en#line-93) · [libpq-events.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=en#line-75) · [LMX adapter: db.lm2:22157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22157)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dae8f0e0d686e8d4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L23411)
+- [`db\sql\PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697)
 
   redact portions of some messages, for testing frameworks
 
-  **Call shape [`PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L23411):**
+  **Call shape [`PQsetTraceFlags`](../../docs/core_catalog/bindings/db.lm2#L22697):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
@@ -2954,17 +2954,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-trace.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-64)
 
-  Source: [fe-trace.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-62) · [libpq-fe.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-479) · [LMX adapter: db.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23403)
+  Source: [fe-trace.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-62) · [libpq-fe.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-479) · [LMX adapter: db.lm2:22689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22689)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1c5cd23286110e49).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetTraceFlags](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L23554)
+- [`db\sql\PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840)
 
   === in fe-trace.c ===
 
-  **Call shape [`PQtrace`](../../docs/core_catalog/bindings/db.lm2#L23554):**
+  **Call shape [`PQtrace`](../../docs/core_catalog/bindings/db.lm2#L22840):**
 
   ```lm2
   db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
@@ -2979,17 +2979,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-trace.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-35)
 
-  Source: [fe-trace.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-33) · [libpq-fe.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-472) · [LMX adapter: db.lm2:23547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23547)
+  Source: [fe-trace.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-33) · [libpq-fe.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-472) · [LMX adapter: db.lm2:22833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22833)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9c441e6a6aa680d9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L24322)
+- [`db\sql\PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584)
 
   Disable tracing
 
-  **Call shape [`PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L24322):**
+  **Call shape [`PQuntrace`](../../docs/core_catalog/bindings/db.lm2#L23584):**
 
   ```lm2
   db\sql\postgresql_libpq\PQuntrace(input_conn)
@@ -2997,17 +2997,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-trace.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-49)
 
-  Source: [fe-trace.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-47) · [libpq-fe.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-474) · [LMX adapter: db.lm2:24305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24305)
+  Source: [fe-trace.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=en#line-47) · [libpq-fe.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-474) · [LMX adapter: db.lm2:23567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23567)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b020f1a8a3c32deb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuntrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26900)
+- [`db\sql\get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173)
 
   Function Auxiliary Data
 
-  **Call shape [`sqlite3_get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26900):**
+  **Call shape [`sqlite3_get_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26173):**
 
   ```lm2
   db\sql\sqlite3\get_auxdata(input_arg1 input_N)
@@ -3053,17 +3053,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:94480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94480)
 
-  Source: [sqlite3.c:94470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94470) · [sqlite3.h:6332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6332) · [LMX adapter: db.lm2:26888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26888)
+  Source: [sqlite3.c:94470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94470) · [sqlite3.h:6332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6332) · [LMX adapter: db.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26161)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c787e9bf28572eb1).
 
   **Further reading:** [DevDocs: sqlite3_get_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25928)
+- [`db\sql\get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201)
 
   Database Connection Client Data
 
-  **Call shape [`sqlite3_get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25928):**
+  **Call shape [`sqlite3_get_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25201):**
 
   ```lm2
   db\sql\sqlite3\get_clientdata(input_arg1 input_arg2)
@@ -3102,17 +3102,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:192272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192272)
 
-  Source: [sqlite3.c:192269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192269) · [sqlite3.h:6402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6402) · [LMX adapter: db.lm2:25916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25916)
+  Source: [sqlite3.c:192269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192269) · [sqlite3.h:6402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6402) · [LMX adapter: db.lm2:25189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25189)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bee6be10fc6ea36e).
 
   **Further reading:** [DevDocs: sqlite3_get_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27788)
+- [`db\sql\preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061)
 
   The pre-update hook.
 
-  **Call shape [`sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27788):**
+  **Call shape [`sqlite3_preupdate_hook`](../../docs/core_catalog/bindings/db.lm2#L27061):**
 
   ```lm2
   db\sql\sqlite3\preupdate_hook(input_db input_xPreUpdate input_arg3)
@@ -3153,15 +3153,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190799)
 
-  Source: [sqlite3.h:10890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10890) · [LMX adapter: db.lm2:27772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27772) · [sqlite3.h:10987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10987) · [LMX adapter: db.lm2:27772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27772)
+  Source: [sqlite3.h:10890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10890) · [LMX adapter: db.lm2:27045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27045) · [sqlite3.h:10987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-10987) · [LMX adapter: db.lm2:27045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_57b3f46da3dc78fe).
 
   **Further reading:** [DevDocs: sqlite3_preupdate_hook](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_hook](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27804)
+- [`db\sql\profile`](../../docs/core_catalog/bindings/db.lm2#L27077)
 
-  **Call shape [`sqlite3_profile`](../../docs/core_catalog/bindings/db.lm2#L27804):**
+  **Call shape [`sqlite3_profile`](../../docs/core_catalog/bindings/db.lm2#L27077):**
 
   ```lm2
   db\sql\sqlite3\profile(input_arg1 input_xProfile input_arg3)
@@ -3169,17 +3169,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190693)
 
-  Source: [sqlite3.h:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3611) · [LMX adapter: db.lm2:27793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27793) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:27793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27793)
+  Source: [sqlite3.h:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3611) · [LMX adapter: db.lm2:27066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27066) · [sqlite3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-262) · [LMX adapter: db.lm2:27066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_145a7bd014926cf6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L27408)
+- [`db\sql\progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681)
 
   Query Progress Callbacks
 
-  **Call shape [`sqlite3_progress_handler`](../../docs/core_catalog/bindings/db.lm2#L27408):**
+  **Call shape [`sqlite3_progress_handler`](../../docs/core_catalog/bindings/db.lm2#L26681):**
 
   ```lm2
   db\sql\sqlite3\progress_handler(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3210,17 +3210,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190196)
 
-  Source: [sqlite3.c:190191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190191) · [sqlite3.h:3709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3709) · [LMX adapter: db.lm2:27393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27393)
+  Source: [sqlite3.c:190191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190191) · [sqlite3.h:3709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3709) · [LMX adapter: db.lm2:26666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26666)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1dcf9b2523cf7046).
 
   **Further reading:** [DevDocs: sqlite3_progress_handler](https://devdocs.io/sqlite/c3ref/progress_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_progress_handler](https://www.sqlite.org/c3ref/progress_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L26591)
+- [`db\sql\rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864)
 
   * Register a geometry callback named zGeom that can be used as part of an * R-Tree geometry query as follows: * * SELECT ... FROM <rtree> WHERE <rtree col> MATCH $zGeom(... params ...)
 
-  **Call shape [`sqlite3_rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L26591):**
+  **Call shape [`sqlite3_rtree_geometry_callback`](../../docs/core_catalog/bindings/db.lm2#L25864):**
 
   ```lm2
   db\sql\sqlite3\rtree_geometry_callback(input_db input_zGeom input_xGeom input_pContext)
@@ -3228,17 +3228,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:226027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-226027)
 
-  Source: [sqlite3.h:11503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11503) · [LMX adapter: db.lm2:26576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26576) · [sqlite3.h:11509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11509) · [LMX adapter: db.lm2:26576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26576)
+  Source: [sqlite3.h:11503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11503) · [LMX adapter: db.lm2:25849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25849) · [sqlite3.h:11509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11509) · [LMX adapter: db.lm2:25849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e38ac8e358bae14f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27838)
+- [`db\sql\set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111)
 
   Compile-Time Authorization Callbacks
 
-  **Call shape [`sqlite3_set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27838):**
+  **Call shape [`sqlite3_set_authorizer`](../../docs/core_catalog/bindings/db.lm2#L27111):**
 
   ```lm2
   db\sql\sqlite3\set_authorizer(input_arg1 input_xAuth input_pUserData)
@@ -3325,17 +3325,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:126569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-126569)
 
-  Source: [sqlite3.c:126524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-126524) · [sqlite3.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3390) · [LMX adapter: db.lm2:27823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27823)
+  Source: [sqlite3.c:126524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-126524) · [sqlite3.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3390) · [LMX adapter: db.lm2:27096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27096)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a63dd1bfb65d2ed0).
 
   **Further reading:** [DevDocs: sqlite3_set_authorizer](https://devdocs.io/sqlite/c3ref/set_authorizer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_authorizer](https://www.sqlite.org/c3ref/set_authorizer.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26966)
+- [`db\sql\set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239)
 
   * Set the auxiliary data pointer and delete function, for the iArg'th * argument to the user-function defined by pCtx. Any previous value is * deleted by calling the delete function specified when it was set. * * The left-most argument is 0. * * Undocumented behavior: If iArg is negative then make the data available * to all functions within the current prepared statement using iArg as an * access code.
 
-  **Call shape [`sqlite3_set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26966):**
+  **Call shape [`sqlite3_set_auxdata`](../../docs/core_catalog/bindings/db.lm2#L26239):**
 
   ```lm2
   db\sql\sqlite3\set_auxdata(input_arg1 input_N input_arg3 input_arg4)
@@ -3343,15 +3343,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:94511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94511)
 
-  Source: [sqlite3.c:94500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94500) · [sqlite3.h:6400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6400) · [LMX adapter: db.lm2:26951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26951)
+  Source: [sqlite3.c:94500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94500) · [sqlite3.h:6400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6400) · [LMX adapter: db.lm2:26224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26224)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_11a921a8d8fe752e).
 
   **Further reading:** [DevDocs: sqlite3_set_auxdata](https://devdocs.io/sqlite/c3ref/get_auxdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_auxdata](https://www.sqlite.org/c3ref/get_auxdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L26372)
+- [`db\sql\set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645)
 
-  **Call shape [`sqlite3_set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L26372):**
+  **Call shape [`sqlite3_set_clientdata`](../../docs/core_catalog/bindings/db.lm2#L25645):**
 
   ```lm2
   db\sql\sqlite3\set_clientdata(input_arg1 input_arg2 input_arg3 input_arg4)
@@ -3359,17 +3359,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:192295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192295)
 
-  Source: [sqlite3.h:6461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6461) · [LMX adapter: db.lm2:26361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26361) · [sqlite3.c:192296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192296)
+  Source: [sqlite3.h:6461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6461) · [LMX adapter: db.lm2:25634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25634) · [sqlite3.c:192296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192296)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56147eb3200577f2).
 
   **Further reading:** [DevDocs: sqlite3_set_clientdata](https://devdocs.io/sqlite/c3ref/get_clientdata) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_set_clientdata](https://www.sqlite.org/c3ref/get_clientdata.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27857)
+- [`db\sql\trace`](../../docs/core_catalog/bindings/db.lm2#L27130)
 
   Deprecated Tracing And Profiling Functions DEPRECATED
 
-  **Call shape [`sqlite3_trace`](../../docs/core_catalog/bindings/db.lm2#L27857):**
+  **Call shape [`sqlite3_trace`](../../docs/core_catalog/bindings/db.lm2#L27130):**
 
   ```lm2
   db\sql\sqlite3\trace(input_arg1 input_xTrace input_arg3)
@@ -3401,17 +3401,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190642)
 
-  Source: [sqlite3.c:190633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190633) · [sqlite3.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3577) · [LMX adapter: db.lm2:27843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27843)
+  Source: [sqlite3.c:190633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190633) · [sqlite3.h:3577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3577) · [LMX adapter: db.lm2:27116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27116)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2f75708a205ba65e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L28659)
+- [`db\sql\trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932)
 
   SQL Trace Hook
 
-  **Call shape [`sqlite3_trace_v2`](../../docs/core_catalog/bindings/db.lm2#L28659):**
+  **Call shape [`sqlite3_trace_v2`](../../docs/core_catalog/bindings/db.lm2#L27932):**
 
   ```lm2
   db\sql\sqlite3\trace_v2(input_arg1 input_uMask input_xCallback input_pCtx)
@@ -3436,17 +3436,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190663)
 
-  Source: [sqlite3.h:3671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3671) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28644) · [sqlite3.h:3702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3702) · [LMX adapter: db.lm2:28644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28644)
+  Source: [sqlite3.h:3671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3671) · [LMX adapter: db.lm2:27917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27917) · [sqlite3.h:3702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3702) · [LMX adapter: db.lm2:27917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27917)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81c77d997f16dfd1).
 
   **Further reading:** [DevDocs: sqlite3_trace_v2](https://devdocs.io/sqlite/c3ref/trace_v2) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_trace_v2](https://www.sqlite.org/c3ref/trace_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27875)
+- [`db\sql\unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148)
 
   Unlock Notification
 
-  **Call shape [`sqlite3_unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27875):**
+  **Call shape [`sqlite3_unlock_notify`](../../docs/core_catalog/bindings/db.lm2#L27148):**
 
   ```lm2
   db\sql\sqlite3\unlock_notify(input_pBlocked input_xNotify input_pNotifyArg)
@@ -3499,17 +3499,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:193775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-193775)
 
-  Source: [sqlite3.h:9847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9847) · [LMX adapter: db.lm2:27862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27862) · [sqlite3.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9962) · [LMX adapter: db.lm2:27862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27862)
+  Source: [sqlite3.h:9847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9847) · [LMX adapter: db.lm2:27135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27135) · [sqlite3.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-9962) · [LMX adapter: db.lm2:27135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fd4a7633271393c9).
 
   **Further reading:** [DevDocs: sqlite3_unlock_notify](https://devdocs.io/sqlite/c3ref/unlock_notify) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_unlock_notify](https://www.sqlite.org/c3ref/unlock_notify.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27895)
+- [`db\sql\update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168)
 
   Data Change Notification Callbacks
 
-  **Call shape [`sqlite3_update_hook`](../../docs/core_catalog/bindings/db.lm2#L27895):**
+  **Call shape [`sqlite3_update_hook`](../../docs/core_catalog/bindings/db.lm2#L27168):**
 
   ```lm2
   db\sql\sqlite3\update_hook(input_arg1 input_arg2 input_arg3)
@@ -3544,17 +3544,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190748)
 
-  Source: [sqlite3.h:7280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7280) · [LMX adapter: db.lm2:27880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27880) · [sqlite3.h:7337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7337) · [LMX adapter: db.lm2:27880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27880)
+  Source: [sqlite3.h:7280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7280) · [LMX adapter: db.lm2:27153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27153) · [sqlite3.h:7337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7337) · [LMX adapter: db.lm2:27153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_91317f692dd5b388).
 
   **Further reading:** [DevDocs: sqlite3_update_hook](https://devdocs.io/sqlite/c3ref/update_hook) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_update_hook](https://www.sqlite.org/c3ref/update_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L29405)
+- [`db\sql\user_data`](../../docs/core_catalog/bindings/db.lm2#L28678)
 
   User Data For Functions
 
-  **Call shape [`sqlite3_user_data`](../../docs/core_catalog/bindings/db.lm2#L29405):**
+  **Call shape [`sqlite3_user_data`](../../docs/core_catalog/bindings/db.lm2#L28678):**
 
   ```lm2
   db\sql\sqlite3\user_data(input_arg1)
@@ -3576,7 +3576,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:94278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94278)
 
-  Source: [sqlite3.c:94274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94274) · [sqlite3.h:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6305) · [LMX adapter: db.lm2:29395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29395)
+  Source: [sqlite3.c:94274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-94274) · [sqlite3.h:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6305) · [LMX adapter: db.lm2:28668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28668)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0f5215826561f752).
 
@@ -3589,14 +3589,14 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `conn` | The open database connection on which the operation runs. |
 | `conn`, `res`, `field_num`, `buffer`, `nbytes`, `arg` | A connection and transfer mode; buffer/nbytes supplies a COPY chunk. res/field_num selects a result field to inspect its source table. |
 
-- [`db\sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L24160)
+- [`db\sql\PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422)
 
   PQendcopy After completing the data transfer portion of a copy in/out, the application must call this routine to finish the command protocol.
 
   **Result:** 0 on success
   1 on failure
 
-  **Call shape [`PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L24160):**
+  **Call shape [`PQendcopy`](../../docs/core_catalog/bindings/db.lm2#L23422):**
 
   ```lm2
   db\sql\postgresql_libpq\PQendcopy(input_conn)
@@ -3612,17 +3612,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:2966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2966)
 
-  Source: [fe-exec.c:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2953) · [libpq-fe.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-556) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2953) · [libpq-fe.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-556) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a9b3bd3df47a365c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQendcopy](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L24166)
+- [`db\sql\PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428)
 
   Routines for pipeline mode management
 
-  **Call shape [`PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L24166):**
+  **Call shape [`PQenterPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23428):**
 
   ```lm2
   db\sql\postgresql_libpq\PQenterPipelineMode(input_conn)
@@ -3653,17 +3653,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3073)
 
-  Source: [fe-exec.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3053) · [libpq-fe.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-536) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3053) · [libpq-fe.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-536) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ffdc75db7ebfe1a4).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQenterPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L24172)
+- [`db\sql\PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434)
 
   PQexitPipelineMode End pipeline mode and return to normal command mode.
 
-  **Call shape [`PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L24172):**
+  **Call shape [`PQexitPipelineMode`](../../docs/core_catalog/bindings/db.lm2#L23434):**
 
   ```lm2
   db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
@@ -3682,15 +3682,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3104)
 
-  Source: [fe-exec.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3093) · [libpq-fe.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-538) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3093) · [libpq-fe.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-538) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_70379624e079ade6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexitPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23810)
+- [`db\sql\PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096)
 
-  **Call shape [`PQftable`](../../docs/core_catalog/bindings/db.lm2#L23810):**
+  **Call shape [`PQftable`](../../docs/core_catalog/bindings/db.lm2#L23096):**
 
   ```lm2
   db\sql\postgresql_libpq\PQftable(input_res input_field_num)
@@ -3698,15 +3698,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3717)
 
-  Source: [libpq-fe.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-594) · [LMX adapter: db.lm2:23803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23803)
+  Source: [libpq-fe.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-594) · [LMX adapter: db.lm2:23089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23089)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ab2114117f8cbff1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftable](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23845)
+- [`db\sql\PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131)
 
-  **Call shape [`PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23845):**
+  **Call shape [`PQftablecol`](../../docs/core_catalog/bindings/db.lm2#L23131):**
 
   ```lm2
   db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
@@ -3714,15 +3714,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3728)
 
-  Source: [libpq-fe.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-595) · [LMX adapter: db.lm2:23820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23820)
+  Source: [libpq-fe.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-595) · [LMX adapter: db.lm2:23106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23106)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2c16cd2c65ad2d13).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQftablecol](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24451)
+- [`db\sql\PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713)
 
-  **Call shape [`PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L24451):**
+  **Call shape [`PQfullProtocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23713):**
 
   ```lm2
   db\sql\postgresql_libpq\PQfullProtocolVersion(input_conn)
@@ -3743,17 +3743,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-connect.c:7624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7624)
 
-  Source: [libpq-fe.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-412) · [LMX adapter: db.lm2:24421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24421)
+  Source: [libpq-fe.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-412) · [LMX adapter: db.lm2:23683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_020b185303706717).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfullProtocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L24457)
+- [`db\sql\PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719)
 
   return the blocking status of the database connection true == nonblocking, false == blocking
 
-  **Call shape [`PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L24457):**
+  **Call shape [`PQisnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23719):**
 
   ```lm2
   db\sql\postgresql_libpq\PQisnonblocking(input_conn)
@@ -3761,17 +3761,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:4014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4014)
 
-  Source: [fe-exec.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4009) · [libpq-fe.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-560) · [LMX adapter: db.lm2:24421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24421)
+  Source: [fe-exec.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4009) · [libpq-fe.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-560) · [LMX adapter: db.lm2:23683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a8465bd2557f87b1).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L24196)
+- [`db\sql\PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458)
 
   PQpipelineSync Send a Sync message as part of a pipeline, and flush to server
 
-  **Call shape [`PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L24196):**
+  **Call shape [`PQpipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23458):**
 
   ```lm2
   db\sql\postgresql_libpq\PQpipelineSync(input_conn)
@@ -3779,17 +3779,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3303)
 
-  Source: [fe-exec.c:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3298) · [libpq-fe.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-539) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3298) · [libpq-fe.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-539) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6eba9f66de093279).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L23204)
+- [`db\sql\PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490)
 
   PQputnbytes -- like PQputline, but buffer need not be null-terminated. Returns 0 if OK, EOF if not.
 
-  **Call shape [`PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L23204):**
+  **Call shape [`PQputnbytes`](../../docs/core_catalog/bindings/db.lm2#L22490):**
 
   ```lm2
   db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
@@ -3797,17 +3797,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2945)
 
-  Source: [fe-exec.c:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2940) · [libpq-fe.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-555) · [LMX adapter: db.lm2:23186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23186)
+  Source: [fe-exec.c:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-2940) · [libpq-fe.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-555) · [LMX adapter: db.lm2:22472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22472)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb0dc4c26c535b9a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputnbytes](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L24221)
+- [`db\sql\PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483)
 
   PQsendPipelineSync Send a Sync message as part of a pipeline, without flushing to server
 
-  **Call shape [`PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L24221):**
+  **Call shape [`PQsendPipelineSync`](../../docs/core_catalog/bindings/db.lm2#L23483):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
@@ -3815,17 +3815,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3313)
 
-  Source: [fe-exec.c:3308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3308) · [libpq-fe.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-541) · [LMX adapter: db.lm2:24146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24146)
+  Source: [fe-exec.c:3308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3308) · [libpq-fe.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-541) · [LMX adapter: db.lm2:23408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_500ec2cf085a9f76).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendPipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23356)
+- [`db\sql\PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642)
 
   Set blocking/nonblocking connection to the backend
 
-  **Call shape [`PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L23356):**
+  **Call shape [`PQsetnonblocking`](../../docs/core_catalog/bindings/db.lm2#L22642):**
 
   ```lm2
   db\sql\postgresql_libpq\PQsetnonblocking(input_conn input_arg)
@@ -3844,7 +3844,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:3975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3975)
 
-  Source: [fe-exec.c:3968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3968) · [libpq-fe.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-558) · [LMX adapter: db.lm2:23348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23348)
+  Source: [fe-exec.c:3968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-3968) · [libpq-fe.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-558) · [LMX adapter: db.lm2:22634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22634)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e2ff0b29dce9a641).
 
@@ -3857,11 +3857,11 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `db` | The open database connection on which the operation runs. |
 | `db`, `zSchema`, `type`, `zValue`, `mFlags`, `pData`, `szDb`, `szBuf` | Database schema and its byte representation. szDb is image size, szBuf buffer capacity and piSize receives serialized size; mFlags controls memory use. |
 
-- [`db\sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L27716)
+- [`db\sql\autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989)
 
   Autovacuum Compaction Amount Callback
 
-  **Call shape [`sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L27716):**
+  **Call shape [`sqlite3_autovacuum_pages`](../../docs/core_catalog/bindings/db.lm2#L26989):**
 
   ```lm2
   db\sql\sqlite3\autovacuum_pages(input_db input_arg2 input_arg3 input_arg4)
@@ -3890,17 +3890,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:190825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190825)
 
-  Source: [sqlite3.h:7214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7214) · [LMX adapter: db.lm2:27698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27698) · [sqlite3.h:7272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7272) · [LMX adapter: db.lm2:27698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27698)
+  Source: [sqlite3.h:7214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7214) · [LMX adapter: db.lm2:26971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26971) · [sqlite3.h:7272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7272) · [LMX adapter: db.lm2:26971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a0bd18455d85d0d).
 
   **Further reading:** [DevDocs: sqlite3_autovacuum_pages](https://devdocs.io/sqlite/c3ref/autovacuum_pages) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_autovacuum_pages](https://www.sqlite.org/c3ref/autovacuum_pages.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24963)
+- [`db\sql\database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236)
 
   Database File Corresponding To A Journal
 
-  **Call shape [`sqlite3_database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24963):**
+  **Call shape [`sqlite3_database_file_object`](../../docs/core_catalog/bindings/db.lm2#L24236):**
 
   ```lm2
   db\sql\sqlite3\database_file_object(input_arg1)
@@ -3912,8 +3912,8 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   Save the address returned by `database_file_object` and check it before accessing the data.
 
   ```lm2
-  @db\sql\sqlite3\sqlite3_file: address := db\sql\sqlite3\database_file_object(inputCharPtr1)
-  int: hasAddress := address != 0
+  address :@db\sql\sqlite3\sqlite3_file db\sql\sqlite3\database_file_object(inputCharPtr1)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -3935,17 +3935,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:64111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-64111)
 
-  Source: [sqlite3.c:64106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-64106) · [sqlite3.h:4144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4144) · [LMX adapter: db.lm2:24953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24953)
+  Source: [sqlite3.c:64106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-64106) · [sqlite3.h:4144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-4144) · [LMX adapter: db.lm2:24226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3b728c6261415403).
 
   **Further reading:** [DevDocs: sqlite3_database_file_object](https://devdocs.io/sqlite/c3ref/database_file_object) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_database_file_object](https://www.sqlite.org/c3ref/database_file_object.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L26549)
+- [`db\sql\deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822)
 
   Deserialize a database
 
-  **Call shape [`sqlite3_deserialize`](../../docs/core_catalog/bindings/db.lm2#L26549):**
+  **Call shape [`sqlite3_deserialize`](../../docs/core_catalog/bindings/db.lm2#L25822):**
 
   ```lm2
   db\sql\sqlite3\deserialize(input_db input_zSchema input_pData input_szDb input_szBuf input_mFlags)
@@ -3980,17 +3980,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:55460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-55460)
 
-  Source: [sqlite3.h:11285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11285) · [LMX adapter: db.lm2:26531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26531) · [sqlite3.h:11340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11340) · [LMX adapter: db.lm2:26531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26531)
+  Source: [sqlite3.h:11285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11285) · [LMX adapter: db.lm2:25804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25804) · [sqlite3.h:11340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11340) · [LMX adapter: db.lm2:25804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25804)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_255be25652faa9ad).
 
   **Further reading:** [DevDocs: sqlite3_deserialize](https://devdocs.io/sqlite/c3ref/deserialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_deserialize](https://www.sqlite.org/c3ref/deserialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L26507)
+- [`db\sql\serialize`](../../docs/core_catalog/bindings/db.lm2#L25780)
 
   Serialize a database
 
-  **Call shape [`sqlite3_serialize`](../../docs/core_catalog/bindings/db.lm2#L26507):**
+  **Call shape [`sqlite3_serialize`](../../docs/core_catalog/bindings/db.lm2#L25780):**
 
   ```lm2
   db\sql\sqlite3\serialize(input_db input_zSchema input_piSize input_mFlags)
@@ -4019,17 +4019,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:55369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-55369)
 
-  Source: [sqlite3.h:11218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11218) · [LMX adapter: db.lm2:26493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26493) · [sqlite3.h:11262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11262) · [LMX adapter: db.lm2:26493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26493)
+  Source: [sqlite3.h:11218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11218) · [LMX adapter: db.lm2:25766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25766) · [sqlite3.h:11262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11262) · [LMX adapter: db.lm2:25766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25766)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21963b4fe6f427d7).
 
   **Further reading:** [DevDocs: sqlite3_serialize](https://devdocs.io/sqlite/c3ref/serialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_serialize](https://www.sqlite.org/c3ref/serialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25959)
+- [`db\sql\txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232)
 
   Determine the transaction state of a database
 
-  **Call shape [`sqlite3_txn_state`](../../docs/core_catalog/bindings/db.lm2#L25959):**
+  **Call shape [`sqlite3_txn_state`](../../docs/core_catalog/bindings/db.lm2#L25232):**
 
   ```lm2
   db\sql\sqlite3\txn_state(input_arg1 input_zSchema)
@@ -4055,17 +4055,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:189700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189700)
 
-  Source: [sqlite3.c:189696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189696) · [sqlite3.h:7097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7097) · [LMX adapter: db.lm2:25947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25947)
+  Source: [sqlite3.c:189696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-189696) · [sqlite3.h:7097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-7097) · [LMX adapter: db.lm2:25220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25220)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bb556cbb09b13990).
 
   **Further reading:** [DevDocs: sqlite3_txn_state](https://devdocs.io/sqlite/c3ref/txn_state) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_txn_state](https://www.sqlite.org/c3ref/txn_state.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28872)
+- [`db\sql\win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145)
 
   Win32 Specific Interface
 
-  **Call shape [`sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28872):**
+  **Call shape [`sqlite3_win32_set_directory`](../../docs/core_catalog/bindings/db.lm2#L28145):**
 
   ```lm2
   db\sql\sqlite3\win32_set_directory(input_type input_zValue)
@@ -4086,15 +4086,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:50669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50669)
 
-  Source: [sqlite3.h:6961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6961) · [LMX adapter: db.lm2:28861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28861) · [sqlite3.h:6980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6980) · [LMX adapter: db.lm2:28861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28861)
+  Source: [sqlite3.h:6961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6961) · [LMX adapter: db.lm2:28134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28134) · [sqlite3.h:6980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6980) · [LMX adapter: db.lm2:28134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_da662ed5374069b1).
 
   **Further reading:** [DevDocs: sqlite3_win32_set_directory](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28856)
+- [`db\sql\win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129)
 
-  **Call shape [`sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28856):**
+  **Call shape [`sqlite3_win32_set_directory16`](../../docs/core_catalog/bindings/db.lm2#L28129):**
 
   ```lm2
   db\sql\sqlite3\win32_set_directory16(input_type input_zValue)
@@ -4102,15 +4102,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:50647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50647)
 
-  Source: [sqlite3.h:6985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6985) · [LMX adapter: db.lm2:28849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28849) · [sqlite3.c:50648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50648)
+  Source: [sqlite3.h:6985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6985) · [LMX adapter: db.lm2:28122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28122) · [sqlite3.c:50648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50648)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce2543d7f21944af).
 
   **Further reading:** [DevDocs: sqlite3_win32_set_directory16](https://devdocs.io/sqlite/c3ref/win32_set_directory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_win32_set_directory16](https://www.sqlite.org/c3ref/win32_set_directory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28844)
+- [`db\sql\win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117)
 
-  **Call shape [`sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28844):**
+  **Call shape [`sqlite3_win32_set_directory8`](../../docs/core_catalog/bindings/db.lm2#L28117):**
 
   ```lm2
   db\sql\sqlite3\win32_set_directory8(input_type input_zValue)
@@ -4118,7 +4118,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:50603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50603)
 
-  Source: [sqlite3.h:6984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6984) · [LMX adapter: db.lm2:28837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28837) · [sqlite3.c:50604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50604)
+  Source: [sqlite3.h:6984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6984) · [LMX adapter: db.lm2:28110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28110) · [sqlite3.c:50604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-50604)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_244c77aa1bf150a4).
 
@@ -4131,11 +4131,11 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `conn` | The open database connection on which the operation runs. |
 | `user`, `passwd`, `conn`, `algorithm`, `do_init` | User, password and algorithm for preparing a PostgreSQL password. PQinitSSL uses do_init to control library TLS initialization. |
 
-- [`db\sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L23128)
+- [`db\sql\PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414)
 
   PQchangePassword -- exported routine to change a password
 
-  **Call shape [`PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L23128):**
+  **Call shape [`PQchangePassword`](../../docs/core_catalog/bindings/db.lm2#L22414):**
 
   ```lm2
   db\sql\postgresql_libpq\PQchangePassword(input_conn input_user input_passwd)
@@ -4170,17 +4170,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-auth.c:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1533)
 
-  Source: [fe-auth.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1507) · [libpq-fe.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-812) · [LMX adapter: db.lm2:23119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23119)
+  Source: [fe-auth.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1507) · [libpq-fe.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-812) · [LMX adapter: db.lm2:22405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22405)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e10be9994d432cd9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQchangePassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L22549)
+- [`db\sql\PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835)
 
   PQencryptPassword -- exported routine to encrypt a password with MD5
 
-  **Call shape [`PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L22549):**
+  **Call shape [`PQencryptPassword`](../../docs/core_catalog/bindings/db.lm2#L21835):**
 
   ```lm2
   db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
@@ -4198,17 +4198,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-auth.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1365)
 
-  Source: [fe-auth.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1356) · [libpq-fe.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-810) · [LMX adapter: db.lm2:22542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22542)
+  Source: [fe-auth.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1356) · [libpq-fe.h:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-810) · [LMX adapter: db.lm2:21828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21828)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5023225378f32410).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L23143)
+- [`db\sql\PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429)
 
   PQencryptPasswordConn -- exported routine to encrypt a password
 
-  **Call shape [`PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L23143):**
+  **Call shape [`PQencryptPasswordConn`](../../docs/core_catalog/bindings/db.lm2#L22429):**
 
   ```lm2
   db\sql\postgresql_libpq\PQencryptPasswordConn(input_conn input_passwd input_user input_algorithm)
@@ -4242,17 +4242,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-auth.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1408)
 
-  Source: [fe-auth.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1383) · [libpq-fe.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-811) · [LMX adapter: db.lm2:23133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23133)
+  Source: [fe-auth.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=en#line-1383) · [libpq-fe.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-811) · [LMX adapter: db.lm2:22419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22419)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1d7460c4d5ff70c6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQencryptPasswordConn](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L22575)
+- [`db\sql\PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861)
 
   Tell libpq whether it needs to initialize OpenSSL
 
-  **Call shape [`PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L22575):**
+  **Call shape [`PQinitSSL`](../../docs/core_catalog/bindings/db.lm2#L21861):**
 
   ```lm2
   db\sql\postgresql_libpq\PQinitSSL(input_do_init)
@@ -4283,7 +4283,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-secure.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-117)
 
-  Source: [fe-secure.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-110) · [libpq-fe.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-434) · [LMX adapter: db.lm2:22570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22570)
+  Source: [fe-secure.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=en#line-110) · [libpq-fe.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-434) · [LMX adapter: db.lm2:21856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21856)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6c1fe25e5e449290).
 
@@ -4297,9 +4297,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 | `driver`, `pool` | Driver selects the APR SQL implementation; pool controls the lifetime of newly created APR objects. |
 | `arg1`, `arg2`, `arg3`, `op`, `N`, `P`, `zPassPhrase`, `iErrCode` | Operation-specific support arguments: sqlite3_randomness takes a byte count N and buffer P; keyword_check takes text and length; log takes an error code and format. |
 
-- [`db\sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L24426)
+- [`db\sql\PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688)
 
-  **Call shape [`PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L24426):**
+  **Call shape [`PQbackendPID`](../../docs/core_catalog/bindings/db.lm2#L23688):**
 
   ```lm2
   db\sql\postgresql_libpq\PQbackendPID(input_conn)
@@ -4307,17 +4307,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-connect.c:7680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7680)
 
-  Source: [libpq-fe.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-416) · [LMX adapter: db.lm2:24421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24421)
+  Source: [libpq-fe.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-416) · [LMX adapter: db.lm2:23683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23683)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5107febc49b524a0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQbackendPID](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23995)
+- [`db\sql\PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281)
 
   libpq is thread-safe?
 
-  **Call shape [`PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23995):**
+  **Call shape [`PQisthreadsafe`](../../docs/core_catalog/bindings/db.lm2#L23281):**
 
   ```lm2
   db\sql\postgresql_libpq\PQisthreadsafe()
@@ -4325,17 +4325,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-exec.c:4023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4023)
 
-  Source: [fe-exec.c:4021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4021) · [libpq-fe.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-561) · [LMX adapter: db.lm2:23983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23983)
+  Source: [fe-exec.c:4021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=en#line-4021) · [libpq-fe.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-561) · [LMX adapter: db.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_552ba7505e6ffeff).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisthreadsafe](https://www.postgresql.org/docs/18/libpq-threading.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L24001)
+- [`db\sql\PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287)
 
   Get the version of the libpq library in use
 
-  **Call shape [`PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L24001):**
+  **Call shape [`PQlibVersion`](../../docs/core_catalog/bindings/db.lm2#L23287):**
 
   ```lm2
   db\sql\postgresql_libpq\PQlibVersion()
@@ -4350,15 +4350,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-misc.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-65)
 
-  Source: [fe-misc.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-61) · [libpq-fe.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-708) · [LMX adapter: db.lm2:23983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23983)
+  Source: [fe-misc.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=en#line-61) · [libpq-fe.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-708) · [LMX adapter: db.lm2:23269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23269)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_51a6709113661bd7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQlibVersion](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L24054)
+- [`db\sql\PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316)
 
-  **Call shape [`PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L24054):**
+  **Call shape [`PQregisterThreadLock`](../../docs/core_catalog/bindings/db.lm2#L23316):**
 
   ```lm2
   db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
@@ -4366,13 +4366,13 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [fe-connect.c:8302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-8302)
 
-  Source: [libpq-fe.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-470) · [LMX adapter: db.lm2:24048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24048)
+  Source: [libpq-fe.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=en#line-470) · [LMX adapter: db.lm2:23310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-23310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_972d55051d9c385c).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
 
-- [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L21650)
+- [`db\sql\dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984)
 
   apr_dbd_get_driver: get the driver struct for a name
 
@@ -4381,7 +4381,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
   APR_EDSOOPEN if DSO driver file can't be opened
   APR_ESYMNOTFOUND if the driver file doesn't contain a driver
 
-  **Call shape [`apr_dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L21650):**
+  **Call shape [`apr_dbd_get_driver`](../../docs/core_catalog/bindings/db.lm2#L20984):**
 
   ```lm2
   db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
@@ -4389,19 +4389,19 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [apr_dbd.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-155)
 
-  Source: [apr_dbd.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-95) · [LMX adapter: db.lm2:21638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21638) · [apr_dbd.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-105) · [LMX adapter: db.lm2:21638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21638)
+  Source: [apr_dbd.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-95) · [LMX adapter: db.lm2:20972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20972) · [apr_dbd.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-105) · [LMX adapter: db.lm2:20972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7b3340a9777762f7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21688)
+- [`db\sql\dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022)
 
   apr_dbd_get_name: get an entry name from a result set
 
   **Result:** name of the entry, or NULL if col is out of bounds.
 
-  **Call shape [`apr_dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21688):**
+  **Call shape [`apr_dbd_get_name`](../../docs/core_catalog/bindings/db.lm2#L21022):**
 
   ```lm2
   db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
@@ -4409,17 +4409,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [apr_dbd.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-348)
 
-  Source: [apr_dbd.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-333) · [LMX adapter: db.lm2:21677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21677) · [apr_dbd.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-340) · [LMX adapter: db.lm2:21677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21677)
+  Source: [apr_dbd.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-333) · [LMX adapter: db.lm2:21011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21011) · [apr_dbd.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-340) · [LMX adapter: db.lm2:21011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_68a6a19f0d5a349b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L22111)
+- [`db\sql\dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445)
 
   apr_dbd_init: perform once-only initialisation. Call once only.
 
-  **Call shape [`apr_dbd_init`](../../docs/core_catalog/bindings/db.lm2#L22111):**
+  **Call shape [`apr_dbd_init`](../../docs/core_catalog/bindings/db.lm2#L21445):**
 
   ```lm2
   db\sql\apr_util\dbd_init(input_pool)
@@ -4427,19 +4427,19 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [apr_dbd.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-90)
 
-  Source: [apr_dbd.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-89) · [LMX adapter: db.lm2:22105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22105) · [apr_dbd.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-93) · [LMX adapter: db.lm2:22105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22105)
+  Source: [apr_dbd.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-89) · [LMX adapter: db.lm2:21439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21439) · [apr_dbd.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-93) · [LMX adapter: db.lm2:21439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21439)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b5a20d7783e3a70d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L22123)
+- [`db\sql\dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457)
 
   apr_dbd_name: get the name of the driver
 
   **Result:** - name
 
-  **Call shape [`apr_dbd_name`](../../docs/core_catalog/bindings/db.lm2#L22123):**
+  **Call shape [`apr_dbd_name`](../../docs/core_catalog/bindings/db.lm2#L21457):**
 
   ```lm2
   db\sql\apr_util\dbd_name(input_driver)
@@ -4447,19 +4447,19 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [apr_dbd.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-282)
 
-  Source: [apr_dbd.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-170) · [LMX adapter: db.lm2:22116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22116) · [apr_dbd.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-175) · [LMX adapter: db.lm2:22116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-22116)
+  Source: [apr_dbd.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-170) · [LMX adapter: db.lm2:21450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21450) · [apr_dbd.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-175) · [LMX adapter: db.lm2:21450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21450)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ecdcc3ba5f672b2d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21751)
+- [`db\sql\dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085)
 
   apr_dbd_native_handle: get native database handle of the underlying db
 
   **Result:** - native handle
 
-  **Call shape [`apr_dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21751):**
+  **Call shape [`apr_dbd_native_handle`](../../docs/core_catalog/bindings/db.lm2#L21085):**
 
   ```lm2
   db\sql\apr_util\dbd_native_handle(input_driver input_handle)
@@ -4467,33 +4467,33 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [apr_dbd.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-287)
 
-  Source: [apr_dbd.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-177) · [LMX adapter: db.lm2:21742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21742) · [apr_dbd.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-183) · [LMX adapter: db.lm2:21742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21742)
+  Source: [apr_dbd.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-177) · [LMX adapter: db.lm2:21076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21076) · [apr_dbd.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_dbd.h&lang=en#line-183) · [LMX adapter: db.lm2:21076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-21076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3913aa85c9090c39).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L25022)
+- [`db\sql\activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295)
 
   * Specify the activation key for a CEROD database. Unless * activated, none of the CEROD routines will work.
 
-  **Call shape [`sqlite3_activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L25022):**
+  **Call shape [`sqlite3_activate_cerod`](../../docs/core_catalog/bindings/db.lm2#L24295):**
 
   ```lm2
   db\sql\sqlite3\activate_cerod(input_zPassPhrase)
   ```
 
-  Source: [sqlite3.h:6831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6831) · [LMX adapter: db.lm2:25017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25017) · [sqlite3.h:6835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6835) · [LMX adapter: db.lm2:25017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25017)
+  Source: [sqlite3.h:6831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6831) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24290) · [sqlite3.h:6835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6835) · [LMX adapter: db.lm2:24290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24290)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_26bc3456e01e54cb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28899)
+- [`db\sql\global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172)
 
   * This function is now an anachronism. It used to be used to recover from a * malloc() failure, but SQLite now does this automatically.
 
-  **Call shape [`sqlite3_global_recover`](../../docs/core_catalog/bindings/db.lm2#L28899):**
+  **Call shape [`sqlite3_global_recover`](../../docs/core_catalog/bindings/db.lm2#L28172):**
 
   ```lm2
   db\sql\sqlite3\global_recover()
@@ -4501,17 +4501,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:192343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192343)
 
-  Source: [sqlite3.c:192339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192339) · [sqlite3.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6055) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.c:192339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192339) · [sqlite3.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6055) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_185bb9f6d8abe17a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28908)
+- [`db\sql\initialize`](../../docs/core_catalog/bindings/db.lm2#L28181)
 
   Initialize The SQLite Library
 
-  **Call shape [`sqlite3_initialize`](../../docs/core_catalog/bindings/db.lm2#L28908):**
+  **Call shape [`sqlite3_initialize`](../../docs/core_catalog/bindings/db.lm2#L28181):**
 
   ```lm2
   db\sql\sqlite3\initialize()
@@ -4550,15 +4550,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:188711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188711)
 
-  Source: [sqlite3.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1614) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892) · [sqlite3.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1689) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1614) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165) · [sqlite3.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1689) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_48d7b0e6e0f41b55).
 
   **Further reading:** [DevDocs: sqlite3_initialize](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_initialize](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L25207)
+- [`db\sql\keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480)
 
-  **Call shape [`sqlite3_keyword_check`](../../docs/core_catalog/bindings/db.lm2#L25207):**
+  **Call shape [`sqlite3_keyword_check`](../../docs/core_catalog/bindings/db.lm2#L24480):**
 
   ```lm2
   db\sql\sqlite3\keyword_check(input_arg1 input_arg2)
@@ -4566,17 +4566,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:187122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187122)
 
-  Source: [sqlite3.h:8829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8829) · [LMX adapter: db.lm2:25200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25200) · [sqlite3.c:187122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187122)
+  Source: [sqlite3.h:8829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8829) · [LMX adapter: db.lm2:24473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24473) · [sqlite3.c:187122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_64d03244817062dc).
 
   **Further reading:** [DevDocs: sqlite3_keyword_check](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_check](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28916)
+- [`db\sql\keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189)
 
   SQL Keyword Checking
 
-  **Call shape [`sqlite3_keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28916):**
+  **Call shape [`sqlite3_keyword_count`](../../docs/core_catalog/bindings/db.lm2#L28189):**
 
   ```lm2
   db\sql\sqlite3\keyword_count()
@@ -4608,15 +4608,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:187121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187121)
 
-  Source: [sqlite3.h:8780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8780) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892) · [sqlite3.h:8827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8827) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.h:8780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8780) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165) · [sqlite3.h:8827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8827) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7ade3f57c6a7b376).
 
   **Further reading:** [DevDocs: sqlite3_keyword_count](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_count](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L25280)
+- [`db\sql\keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553)
 
-  **Call shape [`sqlite3_keyword_name`](../../docs/core_catalog/bindings/db.lm2#L25280):**
+  **Call shape [`sqlite3_keyword_name`](../../docs/core_catalog/bindings/db.lm2#L24553):**
 
   ```lm2
   db\sql\sqlite3\keyword_name(input_arg1 input_arg2 input_arg3)
@@ -4624,17 +4624,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:187114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187114)
 
-  Source: [sqlite3.h:8828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8828) · [LMX adapter: db.lm2:25271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25271) · [sqlite3.c:187114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187114)
+  Source: [sqlite3.h:8828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-8828) · [LMX adapter: db.lm2:24544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24544) · [sqlite3.c:187114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-187114)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b196f5b13addebd0).
 
   **Further reading:** [DevDocs: sqlite3_keyword_name](https://devdocs.io/sqlite/c3ref/keyword_check) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_keyword_name](https://www.sqlite.org/c3ref/keyword_check.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28883)
+- [`db\sql\libversion`](../../docs/core_catalog/bindings/db.lm2#L28156)
 
   IMPLEMENTATION-OF: R-53536-42575 The sqlite3_libversion() function returns * a pointer to the to the sqlite3_version[] string constant.
 
-  **Call shape [`sqlite3_libversion`](../../docs/core_catalog/bindings/db.lm2#L28883):**
+  **Call shape [`sqlite3_libversion`](../../docs/core_catalog/bindings/db.lm2#L28156):**
 
   ```lm2
   db\sql\sqlite3\libversion()
@@ -4642,13 +4642,13 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:188449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188449)
 
-  Source: [sqlite3.c:188446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188446) · [sqlite3.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-189) · [LMX adapter: db.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28876)
+  Source: [sqlite3.c:188446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188446) · [sqlite3.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-189) · [LMX adapter: db.lm2:28149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ddd759b981d420d6).
 
   **Further reading:** [DevDocs: sqlite3_libversion](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_libversion](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28923)
+- [`db\sql\libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196)
 
   IMPLEMENTATION-OF: R-35210-63508 The sqlite3_libversion_number() function * returns an integer equal to SQLITE_VERSION_NUMBER.
 
@@ -4660,7 +4660,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   Expected result — `3054001`.
 
-  **Call shape [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28923):**
+  **Call shape [`sqlite3_libversion_number`](../../docs/core_catalog/bindings/db.lm2#L28196):**
 
   ```lm2
   db\sql\sqlite3\libversion_number()
@@ -4668,7 +4668,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:188462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188462)
 
-  Source: [sqlite3.c:188459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188459) · [sqlite3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-191) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.c:188459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188459) · [sqlite3.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-191) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050).
 
@@ -4703,9 +4703,9 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **Further reading:** [DevDocs: sqlite3_log](https://devdocs.io/sqlite/c3ref/log) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_log](https://www.sqlite.org/c3ref/log.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28992)
+- [`db\sql\msize`](../../docs/core_catalog/bindings/db.lm2#L28265)
 
-  **Call shape [`sqlite3_msize`](../../docs/core_catalog/bindings/db.lm2#L28992):**
+  **Call shape [`sqlite3_msize`](../../docs/core_catalog/bindings/db.lm2#L28265):**
 
   ```lm2
   db\sql\sqlite3\msize(input_arg1)
@@ -4718,7 +4718,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   ```lm2
   ReadMsize:
-      @: arg1
+      arg1 :@
       return: db\sql\sqlite3\sqlite3_uint64
       run:
           return: db\sql\sqlite3\msize(arg1)
@@ -4728,17 +4728,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:32208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32208)
 
-  Source: [sqlite3.h:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3339) · [LMX adapter: db.lm2:28987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28987) · [sqlite3.c:32208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32208)
+  Source: [sqlite3.h:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3339) · [LMX adapter: db.lm2:28260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28260) · [sqlite3.c:32208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-32208)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e6a958b8348191a0).
 
   **Further reading:** [DevDocs: sqlite3_msize](https://devdocs.io/sqlite/c3ref/free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_msize](https://www.sqlite.org/c3ref/free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28930)
+- [`db\sql\os_end`](../../docs/core_catalog/bindings/db.lm2#L28203)
 
   * Shutdown the operating system interface. * * Some operating systems might need to do some cleanup in this routine, * to release dynamically allocated objects. But not on unix. * This routine is a no-op for unix.
 
-  **Call shape [`sqlite3_os_end`](../../docs/core_catalog/bindings/db.lm2#L28930):**
+  **Call shape [`sqlite3_os_end`](../../docs/core_catalog/bindings/db.lm2#L28203):**
 
   ```lm2
   db\sql\sqlite3\os_end()
@@ -4746,15 +4746,15 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation — source variants:** [sqlite3.c:40642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-40642) · [sqlite3.c:49235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49235) · [sqlite3.c:54609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-54609)
 
-  Source: [sqlite3.c:49228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49228) · [sqlite3.h:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1692) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.c:49228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49228) · [sqlite3.h:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1692) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ce974760397ae970).
 
   **Further reading:** [DevDocs: sqlite3_os_end](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_end](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28935)
+- [`db\sql\os_init`](../../docs/core_catalog/bindings/db.lm2#L28208)
 
-  **Call shape [`sqlite3_os_init`](../../docs/core_catalog/bindings/db.lm2#L28935):**
+  **Call shape [`sqlite3_os_init`](../../docs/core_catalog/bindings/db.lm2#L28208):**
 
   ```lm2
   db\sql\sqlite3\os_init()
@@ -4762,17 +4762,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation — source variants:** [sqlite3.c:40639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-40639) · [sqlite3.c:49105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-49105) · [sqlite3.c:54482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-54482)
 
-  Source: [sqlite3.h:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1691) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.h:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1691) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d87f4e49e3926c30).
 
   **Further reading:** [DevDocs: sqlite3_os_init](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_os_init](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L29157)
+- [`db\sql\preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430)
 
   * This function is called from within a pre-update callback to retrieve * the number of columns in the row being updated, deleted or inserted.
 
-  **Call shape [`sqlite3_preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L29157):**
+  **Call shape [`sqlite3_preupdate_count`](../../docs/core_catalog/bindings/db.lm2#L28430):**
 
   ```lm2
   db\sql\sqlite3\preupdate_count(input_arg1)
@@ -4780,17 +4780,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:95667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95667)
 
-  Source: [sqlite3.c:95663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95663) · [sqlite3.h:11001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11001) · [LMX adapter: db.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29079)
+  Source: [sqlite3.c:95663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95663) · [sqlite3.h:11001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11001) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_506c032abb7f761c).
 
   **Further reading:** [DevDocs: sqlite3_preupdate_count](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_count](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L29167)
+- [`db\sql\preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440)
 
   * This function is designed to be called from within a pre-update callback * only. It returns zero if the change that caused the callback was made * immediately by a user SQL statement. Or, if the change was made by a * trigger program, it returns the number of trigger programs currently * on the stack (1 for a top-level trigger, 2 for a trigger fired by a * top-level trigger etc.). * * For the purposes of the previous paragraph, a foreign key CASCADE, SET NULL * or SET DEFAULT action is considered a trigger.
 
-  **Call shape [`sqlite3_preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L29167):**
+  **Call shape [`sqlite3_preupdate_depth`](../../docs/core_catalog/bindings/db.lm2#L28440):**
 
   ```lm2
   db\sql\sqlite3\preupdate_depth(input_arg1)
@@ -4798,17 +4798,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:95690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95690)
 
-  Source: [sqlite3.c:95679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95679) · [sqlite3.h:11002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11002) · [LMX adapter: db.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29079)
+  Source: [sqlite3.c:95679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95679) · [sqlite3.h:11002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11002) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6fce9a960dab316).
 
   **Further reading:** [DevDocs: sqlite3_preupdate_depth](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_depth](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L27360)
+- [`db\sql\preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633)
 
   * This function is called from within a pre-update callback to retrieve * a field of the row currently being updated or inserted.
 
-  **Call shape [`sqlite3_preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L27360):**
+  **Call shape [`sqlite3_preupdate_new`](../../docs/core_catalog/bindings/db.lm2#L26633):**
 
   ```lm2
   db\sql\sqlite3\preupdate_new(input_arg1 input_arg2 input_arg3)
@@ -4816,17 +4816,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:95722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95722)
 
-  Source: [sqlite3.c:95718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95718) · [sqlite3.h:11003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11003) · [LMX adapter: db.lm2:27347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27347)
+  Source: [sqlite3.c:95718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95718) · [sqlite3.h:11003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11003) · [LMX adapter: db.lm2:26620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26620)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82bcf2d104be1615).
 
   **Further reading:** [DevDocs: sqlite3_preupdate_new](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_new](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L27371)
+- [`db\sql\preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644)
 
   * This function is called from within a pre-update callback to retrieve * a field of the row currently being updated or deleted.
 
-  **Call shape [`sqlite3_preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L27371):**
+  **Call shape [`sqlite3_preupdate_old`](../../docs/core_catalog/bindings/db.lm2#L26644):**
 
   ```lm2
   db\sql\sqlite3\preupdate_old(input_arg1 input_arg2 input_arg3)
@@ -4834,17 +4834,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:95562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95562)
 
-  Source: [sqlite3.c:95558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95558) · [sqlite3.h:11000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11000) · [LMX adapter: db.lm2:27347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27347)
+  Source: [sqlite3.c:95558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-95558) · [sqlite3.h:11000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11000) · [LMX adapter: db.lm2:26620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-26620)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5732b4aad6daf597).
 
   **Further reading:** [DevDocs: sqlite3_preupdate_old](https://devdocs.io/sqlite/c3ref/preupdate_blobwrite) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_preupdate_old](https://www.sqlite.org/c3ref/preupdate_blobwrite.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L25315)
+- [`db\sql\randomness`](../../docs/core_catalog/bindings/db.lm2#L24588)
 
   Pseudo-Random Number Generator
 
-  **Call shape [`sqlite3_randomness`](../../docs/core_catalog/bindings/db.lm2#L25315):**
+  **Call shape [`sqlite3_randomness`](../../docs/core_catalog/bindings/db.lm2#L24588):**
 
   ```lm2
   db\sql\sqlite3\randomness(input_N input_P)
@@ -4867,17 +4867,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:35861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-35861)
 
-  Source: [sqlite3.c:35858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-35858) · [sqlite3.h:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3367) · [LMX adapter: db.lm2:25305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25305)
+  Source: [sqlite3.c:35858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-35858) · [sqlite3.h:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-3367) · [LMX adapter: db.lm2:24578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-24578)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_94e8ae985ba712ca).
 
   **Further reading:** [DevDocs: sqlite3_randomness](https://devdocs.io/sqlite/c3ref/randomness) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_randomness](https://www.sqlite.org/c3ref/randomness.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28944)
+- [`db\sql\shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217)
 
   * Undo the effects of sqlite3_initialize(). Must not be called while * there are outstanding database connections or memory allocations or * while any part of SQLite is otherwise in use in any thread. This * routine is not threadsafe. But it is safe to invoke this routine * on when SQLite is already shut down. If SQLite is already shut down * when this routine is invoked, then this routine is a harmless no-op.
 
-  **Call shape [`sqlite3_shutdown`](../../docs/core_catalog/bindings/db.lm2#L28944):**
+  **Call shape [`sqlite3_shutdown`](../../docs/core_catalog/bindings/db.lm2#L28217):**
 
   ```lm2
   db\sql\sqlite3\shutdown()
@@ -4885,17 +4885,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:188740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188740)
 
-  Source: [sqlite3.c:188732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188732) · [sqlite3.h:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1690) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.c:188732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188732) · [sqlite3.h:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-1690) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a241bc744d048a90).
 
   **Further reading:** [DevDocs: sqlite3_shutdown](https://devdocs.io/sqlite/c3ref/initialize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_shutdown](https://www.sqlite.org/c3ref/initialize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28889)
+- [`db\sql\sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162)
 
   Return the source-id for this library
 
-  **Call shape [`sqlite3_sourceid`](../../docs/core_catalog/bindings/db.lm2#L28889):**
+  **Call shape [`sqlite3_sourceid`](../../docs/core_catalog/bindings/db.lm2#L28162):**
 
   ```lm2
   db\sql\sqlite3\sourceid()
@@ -4903,17 +4903,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:271129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-271129)
 
-  Source: [sqlite3.c:271128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-271128) · [sqlite3.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-190) · [LMX adapter: db.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28876)
+  Source: [sqlite3.c:271128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-271128) · [sqlite3.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-190) · [LMX adapter: db.lm2:28149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28149)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d1f41cb0d76adb67).
 
   **Further reading:** [DevDocs: sqlite3_sourceid](https://devdocs.io/sqlite/c3ref/libversion) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_sourceid](https://www.sqlite.org/c3ref/libversion.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L29176)
+- [`db\sql\system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449)
 
   Low-level system error code
 
-  **Call shape [`sqlite3_system_errno`](../../docs/core_catalog/bindings/db.lm2#L29176):**
+  **Call shape [`sqlite3_system_errno`](../../docs/core_catalog/bindings/db.lm2#L28449):**
 
   ```lm2
   db\sql\sqlite3\system_errno(input_arg1)
@@ -4930,7 +4930,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:191235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-191235)
 
-  Source: [sqlite3.h:11007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11007) · [LMX adapter: db.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29079) · [sqlite3.h:11018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11018) · [LMX adapter: db.lm2:29079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-29079)
+  Source: [sqlite3.h:11007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11007) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352) · [sqlite3.h:11018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-11018) · [LMX adapter: db.lm2:28352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28352)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be40c48c9e581b5c).
 
@@ -4963,11 +4963,11 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **Further reading:** [DevDocs: sqlite3_test_control](https://devdocs.io/sqlite/c3ref/test_control) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_test_control](https://www.sqlite.org/c3ref/test_control.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28982)
+- [`db\sql\thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255)
 
   * This is a convenience routine that makes sure that all thread-specific * data for this thread has been deallocated. * * SQLite no longer uses thread-specific data so this routine is now a * no-op. It is retained for historical compatibility.
 
-  **Call shape [`sqlite3_thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28982):**
+  **Call shape [`sqlite3_thread_cleanup`](../../docs/core_catalog/bindings/db.lm2#L28255):**
 
   ```lm2
   db\sql\sqlite3\thread_cleanup()
@@ -4975,17 +4975,17 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:192423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192423)
 
-  Source: [sqlite3.c:192416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192416) · [sqlite3.h:6056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6056) · [LMX adapter: db.lm2:28968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28968)
+  Source: [sqlite3.c:192416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-192416) · [sqlite3.h:6056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-6056) · [LMX adapter: db.lm2:28241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28241)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7e5d7b46288fb594).
 
   **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
 
-- [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28953)
+- [`db\sql\threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226)
 
   Test To See If The Library Is Threadsafe
 
-  **Call shape [`sqlite3_threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28953):**
+  **Call shape [`sqlite3_threadsafe`](../../docs/core_catalog/bindings/db.lm2#L28226):**
 
   ```lm2
   db\sql\sqlite3\threadsafe()
@@ -5016,7 +5016,7 @@ The euro sign occupies 3 bytes. Advance that far in a valid string to reach the 
 
   **C implementation:** [sqlite3.c:188468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188468)
 
-  Source: [sqlite3.c:188464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188464) · [sqlite3.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-223) · [LMX adapter: db.lm2:28892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28892)
+  Source: [sqlite3.c:188464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-188464) · [sqlite3.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.h&lang=en#line-223) · [LMX adapter: db.lm2:28165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28165)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a59156859c2773f6).
 
@@ -5031,13 +5031,13 @@ The application requires SQLite 3.54.0 or later. Each lower version field occupi
 HasSqlite354:
     return: int
     run:
-        int: version := db\sql\sqlite3\libversion_number()
+        version :int db\sql\sqlite3\libversion_number()
         return: version >= 3054000
 ```
 
 Release 3.54.1 gives 3054001 and meets the minimum of 3054000.
 
-[`sqlite3_libversion_number`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050) · [Reference inputs](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L49) · [Call check](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L62)
+[`sqlite3_libversion_number`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_606884d65faa1050) · [Reference inputs](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L45) · [Call check](../../docs/core_catalog/bindings/base_sqlite3.help.lm2#L57)
 
 **Practical examples**
 

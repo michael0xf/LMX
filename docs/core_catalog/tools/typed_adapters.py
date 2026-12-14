@@ -10,14 +10,17 @@ import re
 from call_syntax import format_actuals
 from native_bindings import native_call_arguments
 from native_type_table import read_table, split_public_type
+from lmx_declarations import inspection_line
 
 MANIFEST = "help/typed_adapters.json"
 
 
 def _alias_tokens(code, number):
     """Read an inline alias or a member of an indented @Signature block."""
-    line = code[number - 1]
+    line = inspection_line(code[number - 1])
     tokens = line.split()
+    if len(tokens) == 4 and tokens[2] == ":=" and tokens[3].startswith("@(") and tokens[3].endswith(")"):
+        tokens[3] = tokens[3][2:-1]
     if len(tokens) == 3 and tokens[1] == ":=":
         depth = len(line) - len(line.lstrip())
         for previous in reversed(code[:number - 1]):
@@ -30,7 +33,7 @@ def _alias_tokens(code, number):
     return tokens
 
 
-def load_adapters(root, snapshots=None):
+def load_adapters(root, snapshots=None, *, verify_sources=True):
     from build_adapter_drafts import source_locations
 
     root = Path(root).resolve()
@@ -71,6 +74,7 @@ def load_adapters(root, snapshots=None):
         line = loc[body]
         data, returns = [], None
         for raw in code[loc[group]:line-1]:
+            raw = inspection_line(raw)
             if raw.strip().startswith("#") or not raw.strip():
                 continue
             if raw.strip().startswith("return: "):
@@ -96,12 +100,15 @@ def load_adapters(root, snapshots=None):
         native = Path(entry["source"])
         if native.is_absolute() or ".." in native.parts or native.suffix not in (".c", ".h"):
             raise ValueError("Invalid typed adapter implementation: " + str(native))
-        if native not in lines:
-            lines[native] = read(root.parents[1] / native).splitlines()
         n = entry["line"]
-        if not 1 <= n <= len(lines[native]) or not re.search(
-                r"\b" + re.escape(entry["target"]) + r"\b", lines[native][n-1]):
-            raise ValueError("Check implementation link for " + path)
+        if type(n) is not int or n < 1:
+            raise ValueError("Invalid retained implementation line for " + path)
+        if verify_sources:
+            if native not in lines:
+                lines[native] = read(root.parents[1] / native).splitlines()
+            if not n <= len(lines[native]) or not re.search(
+                    r"\b" + re.escape(entry["target"]) + r"\b", lines[native][n-1]):
+                raise ValueError("Check implementation link for " + path)
         result[eid] = dict(entry, adapter_file=source, body_path=body, body_line=line,
                            data_path=group, data_line=loc[group], library_path=namespace,
                            library_line=loc[namespace], data=data, call=call, **{"return": returns})

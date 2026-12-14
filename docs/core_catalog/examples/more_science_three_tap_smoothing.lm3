@@ -7,8 +7,8 @@ ThreeTapSmoothing:
         [3]float:
             weights := [0.25, 0.5, 0.25]
             samples := [2, 4, 6]
-        float: result
-        audio\dsp\liquid_dsp\dotprod_rrrf: filter := audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+        result :float
+        filter :audio\dsp\liquid_dsp\dotprod_rrrf audio\dsp\dotprod_rrrf_create(@weights[0] 3)
         Standard\assert(filter != 0)
         Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
         Standard\assert(result = 4)

@@ -6,14 +6,14 @@ FxFindFirst:
     @: items accepts
     return: @
     findFirst:
-        throws: copy(@FxThrows\predicate)
-        @: heldItems := items
+        throws: copy(@(FxThrows\predicate))
+        heldItems :@ items
         FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
+        count :int length(heldItems)
         if: count = 0
             return: FxNone\none()
-        @: heldAccepts := accepts
-        int: i := 0
+        heldAccepts :@ accepts
+        i :int 0
         while: i < count
             @:
                 value := FxSeqRead\read(heldItems i)
@@ -31,7 +31,7 @@ FxEqualFields:
     @: first second same := 0
     return: int
     equalFields:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         if: length(first) != length(second)
@@ -45,10 +45,10 @@ FxEqualFields:
 
 FxAllOfTypeToken:
     integer:
-        int: value
+        value :int
 
 FxAllOfState:
-    @: predicates := 0
+    predicates :@ 0
 
 FxAllOfEngine:
     @: state frame
@@ -56,15 +56,15 @@ FxAllOfEngine:
     run:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
         @: activeState := state, activeFrame := frame
-        int: i := 0
-        while: i < length(activeState\@\predicates)
+        i :int 0
+        while: i < length(activeState\predicates)
             @:
-                predicate := \activeState\@\predicates[i]
+                predicate := (activeState\predicates[i])@
                 flag := FxApplyPlaces\apply(predicate activeFrame)
             if: FxSeqPredicate\truth(flag) = 0
-                return: (0 FxRecordOperands\record)
+                return: (FxRecordOperands\record(0))
             i += 1
-        return: (1 FxRecordOperands\record)
+        return: (FxRecordOperands\record(1))
 
 # Arbitrary finite count and arity. A written contract is mandatory only for
 # the empty predicate sequence, since there is then no callable to infer from.
@@ -78,7 +78,7 @@ FxAllOf:
         contract := 0
     return: @
     allOf:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             values := FxSeqRecords\make(source := predicates)
             selected := contract
@@ -87,34 +87,34 @@ FxAllOf:
         if: selected = 0
             if: length(values) = 0
                 throw: FxArity()
-            @: first := \values[0], info := FxKernel\signature(first)
+            @: first := values[0]@, info := FxKernel\signature(first)
             selected := FxSignatures\make(info\inputTypes integerType)
             policy := FxFullPolicy\make(first)
         else:
             policy := FxOwnPolicy\make(selected)
-        @: shape := FxKernel\signature(selected)
+        shape :@ FxKernel\signature(selected)
         if: shape\hasResult = 0
             throw: FxTypeToken()
-        if: \shape\resultType != \integerType
+        if: (shape\resultType)@ != integerType@
             throw: FxTypeToken()
-        @: failures := (copy(()))
-        int: i := 0
+        failures :@ (copy(()))
+        i :int 0
         while: i < length(values)
-            @: operation := \values[i], info := FxKernel\signature(operation)
+            @: operation := values[i]@, info := FxKernel\signature(operation)
             if: info\hasResult = 0 || length(info\inputTypes) != length(shape\inputTypes)
                 throw: FxTypeToken()
-            if: \info\resultType != \integerType
+            if: (info\resultType)@ != integerType@
                 throw: FxTypeToken()
-            int: position := 0
+            position :int 0
             while: position < length(shape\inputTypes)
-                if: \info\inputTypes[position] != \shape\inputTypes[position]
+                if: (info\inputTypes[position])@ != (shape\inputTypes[position])@
                     throw: FxTypeToken()
                 position += 1
             failures := FxFailures\union(failures info\throws)
             i += 1
-        @: state := (merge(@FxAllOfState, ()))
-        state\@\predicates := values
-        return: FxWrap\make(selected, @FxAllOfEngine\run, state, failures, policy)
+        state :@ (merge(@FxAllOfState, ()))
+        state\predicates := values
+        return: FxWrap\make(selected, @(FxAllOfEngine\run), state, failures, policy)
 
 # retryPost: asynchronous bounded retry over the existing Message post API.
 # Each job is persistent DATA in its sender Message arena, not a captured frame.
@@ -132,20 +132,20 @@ FxAllOf:
 # These internal bridge failures have the explicitly empty () payload.
 # User failures retain their original name and typed payload in FxOutcome.
 FxRetryEmptyFailure:
-    []char: name
+    name :[]char
     return: @
     make:
-        @: outcome := (merge(@FxOutcome, ()))
-        sys\resize(outcome\[]char\failure, length(name))
-        outcome\[]char\failure := name
-        @: emptyPayload := ()
-        outcome\@\payload := emptyPayload
+        outcome :@ (merge(@FxOutcome, ()))
+        sys.resize(outcome\failure, length(name))
+        outcome\failure := name
+        emptyPayload :@ ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:
-    []char: kind := ""
-    int: attempts := 0
-    @: outcome := 0
+    kind :[]char ""
+    attempts :int 0
+    outcome :@ 0
 
 FxRetryPostJob:
     @:
@@ -153,22 +153,21 @@ FxRetryPostJob:
         retryOn := 0
         delay := 0
         complete := 0
-    int:
-        limit := 0
-        pause := 0
-        maxPause := 0
-        timeoutMs := 0
-        attempts := 0
-        completed := 0
-        pending := 0
-    @: finalResult := 0
-    int: notificationUndelivered := 0
+    limit :int 0
+    pause :int 0
+    maxPause :int 0
+    timeoutMs :int 0
+    attempts :int 0
+    completed :int 0
+    pending :int 0
+    finalResult :@ 0
+    notificationUndelivered :int 0
     dispatch:
-        if: node\completed != 0
+        if: \completed != 0
             return
-        node\attempts += 1
-        node\pending += 1
-        @: request := node\request
+        \attempts += 1
+        \pending += 1
+        request :@ \request
         post:
             ask:
                 request()
@@ -176,7 +175,7 @@ FxRetryPostJob:
                 Replies\accept
             timeout:
                 ms:
-                    int: time := node\timeoutMs
+                    time :int \timeoutMs
             ---
             undelivered:
                 Events\undelivered()
@@ -189,55 +188,55 @@ FxRetryPostJob:
                     Events\failed("FxTypeToken")
     ---
     Events:
-        []char: failure
+        failure :[]char
         failed:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("requestFailure", FxRetryEmptyFailure\make(failure))
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("undelivered" 0)
         unanswered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\Completion\finish("timeout" 0)
     ---
     Control:
         cancel:
-            @: job := parent(node)
-            int: accepted := job\completed = 0
+            job :@ parent(\)
+            accepted :int (job\completed = 0)
             job\Completion\finish("cancelled" 0)
             return: accepted
         return: int
         settled:
-            @: job := parent(node)
+            job :@ parent(\)
             return: job\pending = 0
     ---
     Result:
         return: @
         read:
-            @: job := parent(node)
+            job :@ parent(\)
             return: job\finalResult
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\notificationUndelivered := 1
             return: job\finalResult
     ---
     Completion:
-        []char: kind
-        @: outcome
+        kind :[]char
+        outcome :@
         finish:
-            @: job := parent(node)
+            job :@ parent(\)
             if: job\completed != 0
                 return
-            @: result := (merge(@FxRetryPostResult, ()))
-            sys\resize(result\[]char\kind, length(kind))
-            result\[]char\kind := kind
-            result\int\attempts := job\attempts
-            result\@\outcome := outcome
+            result :@ (merge(@FxRetryPostResult, ()))
+            sys.resize(result\kind, length(kind))
+            result\kind := kind
+            result\attempts := job\attempts
+            result\outcome := outcome
             job\finalResult := result
             job\completed := 1
-            @: complete := job\complete
+            complete :@ job\complete
             post:
                 ask:
                     complete(result)
@@ -245,16 +244,16 @@ FxRetryPostJob:
                     Result\undelivered()
     ---
     Replies:
-        @: outcome
+        outcome :@
         accept:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             if: job\completed != 0
                 return
             if: job\attempts >= job\limit
                 job\Completion\finish("completed" outcome)
                 return
-            @: accepted := FxApply\apply(job\retryOn, FxOne\make(FxRecords\reference(outcome)))
+            accepted :@ FxApply\apply(job\retryOn, FxOne\make(FxRecords\reference(outcome)))
             if: FxSeqPredicate\truth(accepted) = 0
                 job\Completion\finish("completed" outcome)
                 return
@@ -267,7 +266,7 @@ FxRetryPostJob:
                 job\dispatch()
                 return
             job\pending += 1
-            @: delay := job\delay
+            delay :@ job\delay
             post:
                 ask:
                     delay(duration)
@@ -275,7 +274,7 @@ FxRetryPostJob:
                     job\DelayReply\elapsed
                 timeout:
                     ms:
-                        int: time := job\timeoutMs
+                        time :int job\timeoutMs
                 ---
                 unanswered:
                     DelayReply\unanswered()
@@ -283,7 +282,7 @@ FxRetryPostJob:
                     DelayReply\undelivered()
             ---
             catch:
-                @: failure
+                failure :@
                 FxCallFailure:
                     job\Completion\finish("policyFailure" failure)
                 FxKernelFailure:
@@ -298,16 +297,16 @@ FxRetryPostJob:
                     job\Completion\finish("policyFailure", FxRetryEmptyFailure\make("FxRecordArity"))
     ---
     DelayReply:
-        int: acknowledgement
+        acknowledgement :int
         unanswered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\Completion\finish("delayTimeout" 0)
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("delayUndelivered" 0)
         elapsed:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             if: job\completed != 0
                 return
@@ -326,18 +325,18 @@ FxRetryPostJob:
 # The complete LMX worker below adapts that port into ordinary Message replies.
 FxRetryPost:
     @: request retryOn
-    int: attempts
-    @: delay
+    attempts :int
+    delay :@
     int: firstDelay maxDelay timeoutMs
-    @: complete
+    complete :@
     return: @
     retryPost:
         throws: FxIndex
         if: attempts < 1 || firstDelay < 0 || maxDelay < firstDelay || timeoutMs <= maxDelay
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
-        @: job := (merge(@FxRetryPostJob, ()))
-        job := parent(@job\dispatch)
+        job :@ (merge(@FxRetryPostJob, ()))
+        job := parent(@(job\dispatch))
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -357,12 +356,12 @@ FxRetryOperationMessage:
     @: operation arguments := ()
     return: @
     run:
-        throws: copy(@FxThrows\kernel)
+        throws: copy(@(FxThrows\kernel))
         return: FxTry\attempt(operation arguments)
 
 FxRetryDelayMessage:
-    @: wait
-    int: duration
+    wait :@
+    duration :int
     return: int
     elapsed:
         wait(duration)
@@ -377,50 +376,50 @@ PipeLibrary:
     copy: FxPreparedOperands
     return: int
     pipe:
-        @: stage := \right
-        return: stage(\left)
+        stage :@ right@
+        return: stage(left@)
 
 FindLibrary:
     copy: FxPreparedOperands
     return: @
     findById:
         throws: OperandArity
-        @: rows := \left
-        int: id := \right, i := 0
+        rows :@ left@
+        int: id := right@, i := 0
         while: i < length(rows)
-            @: row := rows[i]
+            row :@ rows[i]
             if: row\id = id
                 return: row
             i += 1
-        @: missing := 0
+        missing :@ 0
         return: missing
 
 SpecificationLibrary:
     independent: AndData:
-        @: first := 0, second := 0
+        first :@ 0, second :@ 0
         inputs:
-            int: value
+            value :int
             return: int
             accepts:
-                return: node\first(value) && node\second(value)
+                return: \first(value) && \second(value)
     ---
     Operators:
         copy: FxPreparedOperands
         return: @
         allOf:
             throws: OperandArity
-            @: instance := (merge(AndData, (@: first := \left, second := \right)))
+            instance :@ (merge(AndData, (@: first := left@, second := right@)))
             return: instance\inputs\accepts
 
 MoneyLibrary:
     immutable: Money:
-        int: cents := 100, currency := 840
+        cents :int 100, currency :int 840
     Equality:
         copy: FxPreparedOperands
         return: int
         equals:
             throws: OperandArity
-            @: a := \left, b := \right
+            @: a := left@, b := right@
             return: a\cents = b\cents && a\currency = b\currency
 
 RetryLibrary:
@@ -428,21 +427,21 @@ RetryLibrary:
     return: int
     retry:
         throws: Attempts
-        @: options := \right
+        options :@ right@
         if: length(options) < 1 || length(options) > 2
             throw: Attempts()
-        int: limit := \options[0]
+        limit :int options[0]@
         if: limit < 1 || limit > 31
             throw: Attempts()
-        @: request := \left
+        request :@ left@
         int: attempt := 0, pause := 1
         while: attempt < limit
-            int: status := request()
+            status :int request()
             if: status != 503
                 return: status
             attempt += 1
             if: attempt < limit && length(options) = 2
-                @: wait := \options[1]
+                wait :@ options[1]@
                 wait(pause)
                 pause *= 2
         ---

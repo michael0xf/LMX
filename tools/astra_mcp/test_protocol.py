@@ -283,6 +283,12 @@ class SubprocessTests(unittest.IsolatedAsyncioTestCase):
         exact = found["structuredContent"]
         self.assertEqual(exact["status"], "found")
         self.assertEqual(hashlib.sha256(exact["text"].encode()).hexdigest(), exact["sectionHash"])
+        examples = await self.call(process, "check_doc_examples", {"files": ["html/introduction.en.md"]}, 5)
+        self.assertFalse(examples["isError"])
+        current = examples["structuredContent"]
+        self.assertEqual(current["parser"], "lmx-dev/js-parser")
+        self.assertEqual(current["total"], 2)
+        self.assertEqual(current["execution"], "completed")
         refusal = await self.call(process, "check_docs_edit", {"files": ["tools/astra_mcp/README.md"],
                                   "report_id": "not-a-valid-report-id"}, 4)
         self.assertTrue(refusal["isError"])

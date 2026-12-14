@@ -6,7 +6,7 @@
 
 Обе формы решают полный прикладной сценарий. Процедурная показывает алгоритм циклами и ветвлениями, функциональная использует общие операции; все поля, порядок, ошибки и полезный результат сохраняются.
 
-Фильтрация по limit выполняется после стабильной сортировки. Дополнительная сумма использует настоящее поле width каждой выбранной записи; поле не удалено ради краткости. Функциональная форма берёт sort/take/map/sum из одного общего ядра; процедурная показывает вставки и явный проход выбранного префикса. В записях входного набора LMX поля priority и width находятся в одном блоке int.
+Фильтрация по limit выполняется после стабильной сортировки. Дополнительная сумма использует настоящее поле width каждой выбранной записи; поле не удалено ради краткости. Функциональная форма берёт sort/take/map/sum из одного общего ядра; процедурная показывает вставки и явный проход выбранного префикса. В записях входного набора LMX priority и width — отдельные опубликованные поля: priority :int и width :int.
 
 ## Вход и ожидаемое наблюдение
 
@@ -54,8 +54,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 742 | 1286 | 38 |
-| LMX функциональный | 383 | 511 | 18 |
+| LMX процедурный | 720 | 1260 | 38 |
+| LMX функциональный | 375 | 502 | 18 |
 | Perl | <span style="color:#176233"><u>242</u></span> | 301 | 10 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -64,46 +64,46 @@
 
 ```lmx
 Example:
-    @: items
-    int: limit
+    items :@
+    limit :int
     return: @
     run:
-        throws: copy(@sys\resize\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
+        throws: copy(@(sys.resize\throws)) copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws))
         @:
             info := FxSeqInfo\get(items)
-            out := FxSeqAllocate\make(info\lmx\arrayType, length(items))
-        int: i := 0
+            out := FxSeqAllocate\make(info\arrayType, length(items))
+        i :int 0
         while: i < length(items)
             @:
                 held := FxSeqRead\read(items i)
-                value := \held
-            int: j := i
+                value := held@
+            j :int i
             while: j > 0
                 @:
                     previous := FxSeqRead\read(out, j - 1)
-                    item := \previous
-                if: (item\int\priority > value\int\priority) - (item\int\priority < value\int\priority) <= 0
+                    item := previous@
+                if: (item\priority > value\priority) - (item\priority < value\priority) <= 0
                     break
                 FxSeqStore\write(out j previous)
                 j -= 1
             FxSeqStore\write(out j held)
             i += 1
-        int: count := length(out)
+        count :int length(out)
         if: limit < count
             count := limit
-        int: total := 0
+        total :int 0
         i := 0
         while: i < count
             @:
                 record := FxSeqRead\read(out i)
-                item := \record
-            total += item\int\width
+                item := record@
+            total += item\width
             i += 1
-        sys\resize(out count)
+        sys.resize(out count)
         return: (out; total)
 ```
 
-[Полный исходник](source/lmx/procedural/P08.lm3). 742 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P08.lm3). 720 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -112,25 +112,25 @@ Order:
     @: first second
     return: int
     compare:
-        return: (first\int\priority > second\int\priority) - (first\int\priority < second\int\priority)
+        return: (first\priority > second\priority) - (first\priority < second\priority)
 
 Width:
-    @: item
+    item :@
     return: int
     get:
-        return: item\int\width
+        return: item\width
 
 Example:
-    @: items
-    int: limit
+    items :@
+    limit :int
     return: @
     run:
-        throws: copy(@sort\throws) copy(@take\throws) copy(@map\throws) copy(@sum\throws)
-        @: selected := take(sort(items, @Order\compare), limit)
-        return: (selected; \sum(map(selected, @Width\get)))
+        throws: copy(@(sort\throws)) copy(@(take\throws)) copy(@(map\throws)) copy(@(sum\throws))
+        selected :@ take(sort(items, @(Order\compare)), limit)
+        return: (selected; (sum(map(selected, @(Width\get))))@)
 ```
 
-[Полный исходник](source/lmx/P08.lm3). 383 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P08.lm3). 375 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -13,26 +13,24 @@ The call `operands\example\demo()` returns **20**.
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
+    T :lmx
+    T: left right
     required: left right
     return: T
     add:
         return: left + right
     example:
-        int: n
+        n :int
         return: int
         calculate:
-            return: (n add 3) add n
+            return: add(add(n 3) n)
         demo:
             return: calculate(2) + calculate(5)
 ```
 
 ### Inputs to an operation
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs. The operation declares its own result type. [Expression grouping](../EXPRESSION_GROUPING.md).
 
 
 ## 2. Python
@@ -238,14 +236,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 182 | 314 | 16 | 1.00× |
-| Python | 185 | 247 | 13 | 1.02× |
-| Java | 406 | 540 | 23 | 2.23× |
-| C++ | 312 | 404 | 21 | 1.71× |
-| C# | 379 | 509 | 23 | 2.08× |
-| TypeScript | 324 | 421 | 19 | 1.78× |
-| Go | 286 | 381 | 21 | 1.57× |
-| Rust | 340 | 502 | 24 | 1.87× |
+| LMX | 162 | 281 | 14 | 1.00× |
+| Python | 185 | 247 | 13 | 1.14× |
+| Java | 406 | 540 | 23 | 2.51× |
+| C++ | 312 | 404 | 21 | 1.93× |
+| C# | 379 | 509 | 23 | 2.34× |
+| TypeScript | 324 | 421 | 19 | 2.00× |
+| Go | 286 | 381 | 21 | 1.77× |
+| Rust | 340 | 502 | 24 | 2.10× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

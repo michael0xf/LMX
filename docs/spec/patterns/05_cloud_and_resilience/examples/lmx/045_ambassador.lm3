@@ -1,8 +1,8 @@
 AmbassadorMessage:
-    @: http
+    http :@
     return: int
     read:
-        return: up.@\http\post("https://catalog.example" "/catalog/read")
+        return: \http\post("https://catalog.example" "/catalog/read")
     catalog:
-        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(@read, @Http503\retryOn, 2)
+        throws: copy(@(FxThrows\call)) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(@read, @(Http503\retryOn), 2)

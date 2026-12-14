@@ -14,7 +14,7 @@
 
 ```lmx
 Save:
-    @: db
+    db :@
     int: id version cents
     execute:
         throws: Conflict

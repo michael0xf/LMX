@@ -14,12 +14,12 @@ Identical throughput or a guarantee of parallel readers cannot be claimed. Fairn
 
 ```lmx
 ValueMessage:
-    int: newValue value := 10
+    newValue :int, value :int 10
     return: int
     read:
-        return: up.int\value
+        return: \value
     write:
-        up.int\value := newValue
+        \value := newValue
         return: read()
 ```
 
@@ -75,7 +75,7 @@ This is a functional alternative for consistent scalar reads, not an implementat
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 113 | 8 |
+| LMX | 100 | 8 |
 | Java | 348 | 14 |
 | Rust | 239 | 10 |
 

@@ -14,11 +14,11 @@ An OS-thread affinity promise cannot be transferred to Message. In Java, the val
 
 ```lmx
 CounterMessage:
-    int: count := 0
+    count :int 0
     return: int
     next:
-        up.int\count += 1
-        return: up.int\count
+        \count += 1
+        return: \count
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.
@@ -61,7 +61,7 @@ Message-local state is retained when a turn migrates to a different OS worker. T
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 80 | 6 |
+| LMX | 62 | 6 |
 | Java | 202 | 7 |
 | Rust | 157 | 5 |
 

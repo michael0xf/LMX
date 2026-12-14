@@ -28,8 +28,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 135 | 270 | 13 |
-| LMX функциональный | 110 | 170 | 8 |
+| LMX процедурный | 135 | 269 | 13 |
+| LMX функциональный | 112 | 171 | 8 |
 | Julia | <span style="color:#176233"><u>66</u></span> | 86 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -38,15 +38,15 @@
 
 ```lmx
 Example:
-    []int: xs
-    int: baseline
+    xs :[]int
+    baseline :int
     return: int
     run:
         int:
             total := 0
             i := 0
         while: i < length(xs)
-            int: delta := xs[i] - baseline
+            delta :int (xs[i] - baseline)
             total += delta * delta
             i += 1
         return: total
@@ -58,16 +58,16 @@ Example:
 
 ```lmx
 Example:
-    []int: xs
-    int: baseline
+    xs :[]int
+    baseline :int
     return: int
     run:
-        throws: copy(@sum\throws)
-        @: delta := xs - baseline
-        return: \sum(delta * delta)
+        throws: copy(@(sum\throws))
+        delta :@ (xs - baseline)
+        return: sum(delta * delta)@
 ```
 
-[Полный исходник](source/lmx/J05.lm3). 110 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J05.lm3). 112 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

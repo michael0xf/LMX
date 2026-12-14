@@ -9,18 +9,18 @@ SvgtinyNative:
             return: c.svgtiny_RGB(red, green, blue)
     ---
     RgbCallSignature :: RgbCall
-    @RgbCallSignature: rgb := RgbCall\run
+    rgb :@RgbCallSignature @(RgbCall\run)
     Svgtiny_OKCall:
         return: image\svg\libsvgtiny\svgtiny_code
         run:
             return: c.svgtiny_OK
     ---
     Svgtiny_OKCallSignature :: Svgtiny_OKCall
-    @Svgtiny_OKCallSignature: svgtiny_OK := Svgtiny_OKCall\run
+    svgtiny_OK :@Svgtiny_OKCallSignature @(Svgtiny_OKCall\run)
     Svgtiny_PATH_MOVECall:
         return: int
         run:
             return: c.svgtiny_PATH_MOVE
     ---
     Svgtiny_PATH_MOVECallSignature :: Svgtiny_PATH_MOVECall
-    @Svgtiny_PATH_MOVECallSignature: svgtiny_PATH_MOVE := Svgtiny_PATH_MOVECall\run
+    svgtiny_PATH_MOVE :@Svgtiny_PATH_MOVECallSignature @(Svgtiny_PATH_MOVECall\run)

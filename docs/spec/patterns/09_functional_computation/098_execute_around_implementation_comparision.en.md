@@ -17,7 +17,7 @@ FxAround:
     @: acquire release action arguments := ()
     return: @
     around:
-        throws: copy(@FxThrows\traversal)
+        throws: copy(@(FxThrows\traversal))
         @:
             openResource := acquire
             closeResource := release
@@ -104,7 +104,7 @@ object Around {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 399 | 16 |
+| LMX — shared implementation | 401 | 16 |
 | Haskell | <span style="color:#176233"><u>390</u></span> | 11 |
 | Scala | 836 | 36 |
 

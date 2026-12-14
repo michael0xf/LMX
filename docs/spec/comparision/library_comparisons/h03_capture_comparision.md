@@ -1,6 +1,6 @@
 # Partial application: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [H03](../haskell_comparision/source/lmx/H03.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h03).
+Edition: 2026-12-14. Client: [H03](../haskell_comparision/source/lmx/H03.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h03).
 
 ## Contract
 
@@ -19,7 +19,7 @@ FxPartial:
     @: operation prefix
     return: @
     partial:
-        throws: copy(@FxThrows\capture)
+        throws: copy(@(FxThrows\capture))
         @: target := operation, info := FxKernel\signature(subject := target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
@@ -30,7 +30,7 @@ FxPartial:
             contract := FxSignatures\make(remaining info\resultType)
             policy := FxPrefixPolicy\make(target captured)
             emptyPayload := ()
-        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
+        return: FxWrap\make(contract, @(FxForwardEngine\run), emptyPayload, info\throws, policy)
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -94,8 +94,8 @@ capture binary first = \second -> binary first second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 501 | 16 | 693 |
-| All reachable LMX source roots, counted once | 14558 | 730 | 22082 |
+| LMX entry definitions shown above | 505 | 16 | 697 |
+| All reachable LMX source roots, counted once | 14381 | 726 | 21781 |
 | Complete Haskell comparison module | 699 | 17 | 847 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

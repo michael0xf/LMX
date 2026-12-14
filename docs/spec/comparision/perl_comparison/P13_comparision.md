@@ -43,8 +43,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 875 | 1462 | 43 |
-| LMX функциональный | <span style="color:#176233"><u>107</u></span> | 148 | 6 |
+| LMX процедурный | 853 | 1429 | 43 |
+| LMX функциональный | <span style="color:#176233"><u>111</u></span> | 152 | 6 |
 | Perl | 125 | 173 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -53,26 +53,26 @@
 
 ```lmx
 Example:
-    @: rows
+    rows :@
     return: @
     run:
-        throws: copy(@record\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@sys\resize\throws) SequenceSize
+        throws: copy(@(record\throws)) copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws)) copy(@(sys.resize\throws)) SequenceSize
         FxSeqInfo\get(rows)
-        lmx: kind := []@
-        int: uniform := 1
-        bigint: count := 0
-        @: sizes := FxSeqAllocate\make([]@, length(rows))
-        int: i := 0
+        kind :lmx []@
+        uniform :int 1
+        count :bigint 0
+        sizes :@ FxSeqAllocate\make([]@, length(rows))
+        i :int 0
         while: i < length(rows)
             @:
                 part := FxSeqRead\read(rows i)
                 info := FxSeqInfo\get(part)
             if: i = 0
-                kind := info\lmx\arrayType
-            if: info\int\dense = 0 || info\lmx\arrayType != kind
+                kind := info\arrayType
+            if: info\dense = 0 || info\arrayType != kind
                 uniform := 0
-            int: partSize := length(part)
-            sizes[i] := (partSize record)
+            partSize :int length(part)
+            sizes[i] := (record(partSize))
             count += partSize
             i += 1
         if: uniform = 0
@@ -80,15 +80,15 @@ Example:
         @:
             out := FxSeqAllocate\make(kind 0)
             info := FxSeqInfo\get(out)
-        if: count > info\int\maxLength
+        if: count > info\maxLength
             throw: SequenceSize()
-        int: size := count
-        sys\resize(out size)
-        int: at := 0
+        size :int count
+        sys.resize(out size)
+        at :int 0
         i := 0
         while: i < length(rows)
-            @: part := FxSeqRead\read(rows i)
-            int: j := 0
+            part :@ FxSeqRead\read(rows i)
+            j :int 0
             while: j < length(part)
                 FxSeqStore\write(out, at, FxSeqRead\read(part j))
                 at += 1
@@ -97,20 +97,20 @@ Example:
         return: (out; sizes)
 ```
 
-[Полный исходник](source/lmx/procedural/P13.lm3). 875 непробельных символов; 43 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P13.lm3). 853 непробельных символов; 43 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: rows
+    rows :@
     return: @
     run:
-        throws: copy(@concat\throws) copy(@map\throws)
+        throws: copy(@(concat\throws)) copy(@(map\throws))
         return: (concat(rows); map(rows length))
 ```
 
-[Полный исходник](source/lmx/P13.lm3). 107 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P13.lm3). 111 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

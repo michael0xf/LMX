@@ -12,22 +12,21 @@
 
 ```lmx
 Slots:
-    int:
-        x := 1
-        y := 2
+    x :int 1
+    y :int 2
 
 Replacement:
-    int: z := 9
+    z :int 9
 
 SlotProbe:
     return: int
     run:
-        @: same := @Slots\int
-        same[1] := Replacement\int[0]
-        return: length(@Slots\int) * 100 + Slots\int\z
+        same :@ @Slots
+        same[1] := Replacement[0]
+        return: length(@Slots) * 100 + Slots\z
 ```
 
-[Общий исходник](source/lmx/A01.lm3). Обе формы используют этот текст. 148 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/A01.lm3). Обе формы используют этот текст. 128 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -77,6 +76,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 148 | 12 |
-| LMX — функциональный | 148 | 12 |
+| LMX — процедурный | 128 | 11 |
+| LMX — функциональный | 128 | 11 |
 | Haskell | 486 | 14 |

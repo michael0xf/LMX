@@ -42,8 +42,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use positional state and delta for the visibly ordered Reducer DATA. Reducer invocation, current-store update and the saved intermediate state remain; no helper is hidden.",
-      "before_code": "Reducer:\n    int: state\n    int: delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int: state 0\n    int: delta\n    dispatch:\n        node\\state := Reducer\\reduce(state := node\\state; delta := delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n",
-      "after_code": "Reducer:\n    int: state\n    int: delta\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    int: state 0\n    int: delta\n    dispatch:\n        node\\state := Reducer\\reduce(node\\state; delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        int: previous Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n"
+      "before_code": "Reducer:\n    state :int\n    delta :int\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    state :int 0\n    delta :int\n    dispatch:\n        \\state := Reducer\\reduce(state := \\state; delta := delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        previous :int Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n",
+      "after_code": "Reducer:\n    state :int\n    delta :int\n    return: int\n    reduce:\n        return: state + delta\n\nStore:\n    state :int 0\n    delta :int\n    dispatch:\n        \\state := Reducer\\reduce(\\state; delta)\n\nDemo:\n    return: int\n    run:\n        Store\\state := 0\n        Store\\dispatch(delta := 2)\n        previous :int Store\\state\n        Store\\dispatch(delta := 3)\n        return: previous * 10 + Store\\state\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -53,8 +53,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use positional quantity in Application.total and Presentation.handle; each DATA visibly has that sole input. All three layers and their calls remain in the full listing.",
-      "before_code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    int: quantity\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    int: quantity\n    return: int\n    handle:\n        return: Application\\total(quantity := quantity)\n    demo:\n        return: handle(quantity := 3)\n",
-      "after_code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    int: quantity\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    int: quantity\n    return: int\n    handle:\n        return: Application\\total(quantity)\n    demo:\n        return: handle(3)\n"
+      "before_code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    quantity :int\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    quantity :int\n    return: int\n    handle:\n        return: Application\\total(quantity := quantity)\n    demo:\n        return: handle(quantity := 3)\n",
+      "after_code": "Data:\n    return: int\n    price:\n        return: 10\n\nApplication:\n    quantity :int\n    return: int\n    total:\n        return: quantity * Data\\price()\n\nPresentation:\n    quantity :int\n    return: int\n    handle:\n        return: Application\\total(quantity)\n    demo:\n        return: handle(3)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -64,8 +64,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the visible Core input order quantity, price for both calls. Both distinct adapters and the two quotations remain; a helper or common quantity local is longer than this positional form.",
-      "before_code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(quantity := 2; price := Adapters\\memory) + quote(quantity := 2; price := Adapters\\alternate)\n",
-      "after_code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    int: quantity\n    @: price\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2; Adapters\\memory) + quote(2; Adapters\\alternate)\n"
+      "before_code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    quantity :int\n    price :@\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(quantity := 2; price := Adapters\\memory) + quote(quantity := 2; price := Adapters\\alternate)\n",
+      "after_code": "Adapters:\n    return: int\n    memory:\n        return: 10\n    alternate:\n        return: 12\n\nCore:\n    quantity :int\n    price :@\n    return: int\n    quote:\n        return: quantity * price()\n    demo:\n        return: quote(2; Adapters\\memory) + quote(2; Adapters\\alternate)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -75,8 +75,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use visible input order income, expense for Policy and income, expense, output for UseCase. Keep the external output(decision := ...) contract and both complete Policy/Presenter implementations.",
-      "before_code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income := income; expense := expense))\n    demo:\n        return: execute(income := 100; expense := 60; output := Presenter\\render)\n",
-      "after_code": "Policy:\n    int: income\n    int: expense\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    int: decision\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    int: income\n    int: expense\n    @: output\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; Presenter\\render)\n"
+      "before_code": "Policy:\n    income :int\n    expense :int\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    decision :int\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    income :int\n    expense :int\n    output :@\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income := income; expense := expense))\n    demo:\n        return: execute(income := 100; expense := 60; output := Presenter\\render)\n",
+      "after_code": "Policy:\n    income :int\n    expense :int\n    return: int\n    eligible:\n        return: income - expense >= 30\n\nPresenter:\n    decision :int\n    return: int\n    render:\n        if: decision != 0\n            return: 200\n        return: 422\n\nUseCase:\n    income :int\n    expense :int\n    output :@\n    return: int\n    execute:\n        return: output(decision := Policy\\eligible(income; expense))\n    demo:\n        return: execute(100; 60; Presenter\\render)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -86,8 +86,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the visible submit input order order, save. Keep the named order actual on the saved callback because Repository has last before order; identity and save-before-total behavior remain.",
-      "before_code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(order := Order; save := Repository\\save)\n",
-      "after_code": "Order:\n    int: quantity 3\n    int: price 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    @: last 0\n    @: order\n    save:\n        node\\last := order\n\nApplication:\n    @: order\n    @: save\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(Order; Repository\\save)\n"
+      "before_code": "Order:\n    quantity :int 3\n    price :int 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    last :@ 0\n    order :@\n    save:\n        \\last := order\n\nApplication:\n    order :@\n    save :@\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(order := Order; save := Repository\\save)\n",
+      "after_code": "Order:\n    quantity :int 3\n    price :int 10\n    return: int\n    total:\n        return: quantity * price\n\nRepository:\n    last :@ 0\n    order :@\n    save:\n        \\last := order\n\nApplication:\n    order :@\n    save :@\n    return: int\n    submit:\n        save(order := order)\n        return: order\\total()\n    demo:\n        return: submit(Order; Repository\\save)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -119,8 +119,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Reuse the existing ReadMessage.query method for the apply result. The state write still occurs before the read; query itself remains read-only and cannot dispatch a command.",
-      "before_code": "WriteMessage:\n    int: balance 0\n    int: amount\n    @: transport\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        node\\balance += amount\n        node\\transport\\publish(node\\balance)\n\nReadMessage:\n    int: visible 0\n    int: snapshot\n    return: int\n    apply:\n        node\\visible := snapshot\n        return: node\\visible\n    query:\n        return: node\\visible\n",
-      "after_code": "WriteMessage:\n    int: balance 0\n    int: amount\n    @: transport\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        node\\balance += amount\n        node\\transport\\publish(node\\balance)\n\nReadMessage:\n    int: visible 0\n    int: snapshot\n    return: int\n    apply:\n        node\\visible := snapshot\n        return: query()\n    query:\n        return: node\\visible\n"
+      "before_code": "WriteMessage:\n    balance :int 0\n    amount :int\n    transport :@\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        \\balance += amount\n        \\transport\\publish(\\balance)\n\nReadMessage:\n    visible :int 0\n    snapshot :int\n    return: int\n    apply:\n        \\visible := snapshot\n        return: \\visible\n    query:\n        return: \\visible\n",
+      "after_code": "WriteMessage:\n    balance :int 0\n    amount :int\n    transport :@\n    add:\n        throws: Amount\n        if: amount < 0\n            throw: Amount()\n        \\balance += amount\n        \\transport\\publish(\\balance)\n\nReadMessage:\n    visible :int 0\n    snapshot :int\n    return: int\n    apply:\n        \\visible := snapshot\n        return: query()\n    query:\n        return: \\visible\n"
     },
     {
       "group": "04_events_and_consistency",
@@ -141,8 +141,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the sole visible value position for pipeline(-3). The normalize/double/offset stages and measured PipeLibrary usage remain unchanged.",
-      "before_code": "Filters:\n    int: value\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        import: PipeLibrary\n        return: value pipe normalize double offset\n    demo:\n        return: pipeline(value := -3)\n",
-      "after_code": "Filters:\n    int: value\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        import: PipeLibrary\n        return: value pipe normalize double offset\n    demo:\n        return: pipeline(-3)\n"
+      "before_code": "Filters:\n    value :int\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        import: PipeLibrary\n        return: value pipe normalize double offset\n    demo:\n        return: pipeline(value := -3)\n",
+      "after_code": "Filters:\n    value :int\n    return: int\n    normalize:\n        if: value < 0\n            return: -value\n        return: value\n    double:\n        return: value * 2\n    offset:\n        return: value + 1\n    pipeline:\n        import: PipeLibrary\n        return: value pipe normalize double offset\n    demo:\n        return: pipeline(-3)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -163,8 +163,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Set the demo-local value to 5 once and reuse ordinary autofill for both execute() calls. Kernel.value has no default, Plugins receive the same explicit value, and both install operations and plugin bodies remain.",
-      "before_code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        install(implementation := Plugins\\twice)\n        int: first execute(value := 5)\n        install(implementation := Plugins\\thrice)\n        return: first + execute(value := 5)\n",
-      "after_code": "Plugins:\n    int: value\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    @: extension Plugins\\twice\n    @: implementation\n    int: value\n    return: int\n    install:\n        node\\extension := implementation\n        return: 1\n    execute:\n        return: node\\extension(value := value)\n    demo:\n        int: value 5\n        install(implementation := Plugins\\twice)\n        int: first execute()\n        install(implementation := Plugins\\thrice)\n        return: first + execute()\n"
+      "before_code": "Plugins:\n    value :int\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    extension :@ Plugins\\twice\n    implementation :@\n    value :int\n    return: int\n    install:\n        \\extension := implementation\n        return: 1\n    execute:\n        return: \\extension(value := value)\n    demo:\n        install(implementation := Plugins\\twice)\n        first :int execute(value := 5)\n        install(implementation := Plugins\\thrice)\n        return: first + execute(value := 5)\n",
+      "after_code": "Plugins:\n    value :int\n    return: int\n    twice:\n        return: value * 2\n    thrice:\n        return: value * 3\n\nKernel:\n    extension :@ Plugins\\twice\n    implementation :@\n    value :int\n    return: int\n    install:\n        \\extension := implementation\n        return: 1\n    execute:\n        return: \\extension(value := value)\n    demo:\n        value :int 5\n        install(implementation := Plugins\\twice)\n        first :int execute()\n        install(implementation := Plugins\\thrice)\n        return: first + execute()\n"
     },
     {
       "group": "03_domain_and_persistence",
@@ -350,8 +350,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Resolve the unchanged Money template path once into a local reference money, reused by both copy operations and merge. All cents/currency fields, both independent constructions and the differing currency case remain visible.",
-      "before_code": "Demo:\n    return: int\n    run:\n        throws: OperandArity\n        import: MoneyLibrary\\Equality\n        @: first (copy(MoneyLibrary\\immutable\\Money))\n        @: second (copy(MoneyLibrary\\immutable\\Money))\n        @: third (merge(MoneyLibrary\\immutable\\Money; immutable: (int: currency 978)))\n        return: (first equals second) * 10 + (first equals third)\n",
-      "after_code": "Demo:\n    return: int\n    run:\n        throws: OperandArity\n        import: MoneyLibrary\\Equality\n        @: money MoneyLibrary\\immutable\\Money\n        @: first (copy(money))\n        @: second (copy(money))\n        @: third (merge(money; immutable: (int: currency 978)))\n        return: (first equals second) * 10 + (first equals third)\n"
+      "before_code": "Demo:\n    return: int\n    run:\n        throws: OperandArity\n        import: MoneyLibrary\\Equality\n        first :@ (copy(MoneyLibrary\\immutable\\Money))\n        second :@ (copy(MoneyLibrary\\immutable\\Money))\n        third :@ (merge(MoneyLibrary\\immutable\\Money; immutable: (currency :int 978)))\n        return: (first equals second) * 10 + (first equals third)\n",
+      "after_code": "Demo:\n    return: int\n    run:\n        throws: OperandArity\n        import: MoneyLibrary\\Equality\n        money :@ MoneyLibrary\\immutable\\Money\n        first :@ (copy(money))\n        second :@ (copy(money))\n        third :@ (merge(money; immutable: (currency :int 978)))\n        return: (first equals second) * 10 + (first equals third)\n"
     },
     {
       "group": "03_domain_and_persistence",
@@ -383,8 +383,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the visible Front input order admitted, route in demo. Both authorization and unknown-route branches remain unchanged.",
-      "before_code": "Front:\n    int: admitted\n    int: route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(admitted := 1; route := 1)\n",
-      "after_code": "Front:\n    int: admitted\n    int: route\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1; 1)\n"
+      "before_code": "Front:\n    admitted :int\n    route :int\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(admitted := 1; route := 1)\n",
+      "after_code": "Front:\n    admitted :int\n    route :int\n    return: int\n    handle:\n        if: admitted = 0\n            return: 403\n        if: route = 1\n            return: 200\n        return: 404\n    demo:\n        return: handle(1; 1)\n"
     },
     {
       "group": "01_ui_and_navigation",
@@ -394,8 +394,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the sole visible quantity input in demo. The invalid-quantity branch and subtotal calculation remain unchanged.",
-      "before_code": "OrderPage:\n    int: quantity\n    return: int\n    handle:\n        if: quantity < 1\n            return: 0\n        return: quantity * 10\n    demo:\n        return: handle(quantity := 3)\n",
-      "after_code": "OrderPage:\n    int: quantity\n    return: int\n    handle:\n        if: quantity < 1\n            return: 0\n        return: quantity * 10\n    demo:\n        return: handle(3)\n"
+      "before_code": "OrderPage:\n    quantity :int\n    return: int\n    handle:\n        if: quantity < 1\n            return: 0\n        return: quantity * 10\n    demo:\n        return: handle(quantity := 3)\n",
+      "after_code": "OrderPage:\n    quantity :int\n    return: int\n    handle:\n        if: quantity < 1\n            return: 0\n        return: quantity * 10\n    demo:\n        return: handle(3)\n"
     },
     {
       "group": "01_ui_and_navigation",
@@ -449,8 +449,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Factor the common phase write into the final action != 0 block. Each kind matches at most one transition branch, branch tests have no effects, and every original next phase equals action; phase is still committed before publishing exactly once.",
-      "before_code": "SagaMessage:\n    int: phase 0\n    int: kind\n    int: ok\n    @: transport\n    handle:\n        int: action 0\n        if: kind = 0 && node\\phase = 0\n            node\\phase := 1\n            action := 1\n        if: kind = 1 && node\\phase = 1\n            if: ok\n                node\\phase := 2\n                action := 2\n            else:\n                node\\phase := 4\n                action := 4\n        ---\n        if: kind = 2 && node\\phase = 2\n            if: ok\n                node\\phase := 5\n                action := 5\n            else:\n                node\\phase := 3\n                action := 3\n        ---\n        if: kind = 3 && node\\phase = 3 && ok\n            node\\phase := 4\n            action := 4\n        if: action != 0\n            node\\transport\\publish(action)\n",
-      "after_code": "SagaMessage:\n    int: phase 0\n    int: kind\n    int: ok\n    @: transport\n    handle:\n        int: action 0\n        if: kind = 0 && node\\phase = 0\n            action := 1\n        if: kind = 1 && node\\phase = 1\n            if: ok\n                action := 2\n            else:\n                action := 4\n        ---\n        if: kind = 2 && node\\phase = 2\n            if: ok\n                action := 5\n            else:\n                action := 3\n        ---\n        if: kind = 3 && node\\phase = 3 && ok\n            action := 4\n        if: action != 0\n            node\\phase := action\n            node\\transport\\publish(action)\n"
+      "before_code": "SagaMessage:\n    phase :int 0\n    kind :int\n    ok :int\n    transport :@\n    handle:\n        action :int 0\n        if: kind = 0 && \\phase = 0\n            \\phase := 1\n            action := 1\n        if: kind = 1 && \\phase = 1\n            if: ok\n                \\phase := 2\n                action := 2\n            else:\n                \\phase := 4\n                action := 4\n        ---\n        if: kind = 2 && \\phase = 2\n            if: ok\n                \\phase := 5\n                action := 5\n            else:\n                \\phase := 3\n                action := 3\n        ---\n        if: kind = 3 && \\phase = 3 && ok\n            \\phase := 4\n            action := 4\n        if: action != 0\n            \\transport\\publish(action)\n",
+      "after_code": "SagaMessage:\n    phase :int 0\n    kind :int\n    ok :int\n    transport :@\n    handle:\n        action :int 0\n        if: kind = 0 && \\phase = 0\n            action := 1\n        if: kind = 1 && \\phase = 1\n            if: ok\n                action := 2\n            else:\n                action := 4\n        ---\n        if: kind = 2 && \\phase = 2\n            if: ok\n                action := 5\n            else:\n                action := 3\n        ---\n        if: kind = 3 && \\phase = 3 && ok\n            action := 4\n        if: action != 0\n            \\phase := action\n            \\transport\\publish(action)\n"
     },
     {
       "group": "05_cloud_and_resilience",
@@ -504,8 +504,8 @@
       "decision": "selected_shorter_positional_simplification",
       "mechanism": "positional_simplification",
       "reason": "Use the sole visible quantity input for Checkout.total in demo. Legacy, conversion adapter and checkout remain separate and complete.",
-      "before_code": "Legacy:\n    return: int\n    dollars:\n        return: 12\n\nACL:\n    return: int\n    cents:\n        return: Legacy\\dollars() * 100\n\nCheckout:\n    int: quantity\n    return: int\n    total:\n        return: quantity * ACL\\cents()\n    demo:\n        return: total(quantity := 2)\n",
-      "after_code": "Legacy:\n    return: int\n    dollars:\n        return: 12\n\nACL:\n    return: int\n    cents:\n        return: Legacy\\dollars() * 100\n\nCheckout:\n    int: quantity\n    return: int\n    total:\n        return: quantity * ACL\\cents()\n    demo:\n        return: total(2)\n"
+      "before_code": "Legacy:\n    return: int\n    dollars:\n        return: 12\n\nACL:\n    return: int\n    cents:\n        return: Legacy\\dollars() * 100\n\nCheckout:\n    quantity :int\n    return: int\n    total:\n        return: quantity * ACL\\cents()\n    demo:\n        return: total(quantity := 2)\n",
+      "after_code": "Legacy:\n    return: int\n    dollars:\n        return: 12\n\nACL:\n    return: int\n    cents:\n        return: Legacy\\dollars() * 100\n\nCheckout:\n    quantity :int\n    return: int\n    total:\n        return: quantity * ACL\\cents()\n    demo:\n        return: total(2)\n"
     },
     {
       "group": "02_architecture_and_boundaries",
@@ -515,8 +515,8 @@
       "decision": "selected_shorter_reuse_and_positional_simplification",
       "mechanism": "reuse_and_positional_simplification",
       "reason": "Use the visible Backends.route position, and set demo-local route to 1 once for two handle() calls via autofill. The final route 2 remains explicitly named; migrated state writes and response order remain 101,201,102.",
-      "before_code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\migrated != 0\n            return: Backends\\modern(route := route)\n        return: Backends\\legacy(route := route)\n    demo:\n        node\\migrated := 0\n        int: before handle(route := 1)\n        node\\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
-      "after_code": "Backends:\n    int: route\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    int: migrated 0\n    int: route\n    return: int\n    handle:\n        if: route = 1 && node\\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        int: route 1\n        node\\migrated := 0\n        int: before handle()\n        node\\migrated := 1\n        return: before + handle() + handle(route := 2)\n"
+      "before_code": "Backends:\n    route :int\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    migrated :int 0\n    route :int\n    return: int\n    handle:\n        if: route = 1 && \\migrated != 0\n            return: Backends\\modern(route := route)\n        return: Backends\\legacy(route := route)\n    demo:\n        \\migrated := 0\n        before :int handle(route := 1)\n        \\migrated := 1\n        return: before + handle(route := 1) + handle(route := 2)\n",
+      "after_code": "Backends:\n    route :int\n    return: int\n    legacy:\n        return: 100 + route\n    modern:\n        return: 200 + route\n\nRouter:\n    migrated :int 0\n    route :int\n    return: int\n    handle:\n        if: route = 1 && \\migrated != 0\n            return: Backends\\modern(route)\n        return: Backends\\legacy(route)\n    demo:\n        route :int 1\n        \\migrated := 0\n        before :int handle()\n        \\migrated := 1\n        return: before + handle() + handle(route := 2)\n"
     },
     {
       "group": "04_events_and_consistency",
@@ -548,8 +548,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Reuse the existing query() for both apply return paths. Duplicate detection and Gap rejection remain before mutation, and successful total/last updates complete before query reads the total.",
-      "before_code": "ProjectionMessage:\n    int: total 0\n    int: last 0\n    int: seq\n    int: delta\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= node\\last\n            return: node\\total\n        if: seq != node\\last + 1\n            throw: Gap()\n        node\\total += delta\n        node\\last := seq\n        return: node\\total\n    query:\n        return: node\\total\n",
-      "after_code": "ProjectionMessage:\n    int: total 0\n    int: last 0\n    int: seq\n    int: delta\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= node\\last\n            return: query()\n        if: seq != node\\last + 1\n            throw: Gap()\n        node\\total += delta\n        node\\last := seq\n        return: query()\n    query:\n        return: node\\total\n"
+      "before_code": "ProjectionMessage:\n    total :int 0\n    last :int 0\n    seq :int\n    delta :int\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= \\last\n            return: \\total\n        if: seq != \\last + 1\n            throw: Gap()\n        \\total += delta\n        \\last := seq\n        return: \\total\n    query:\n        return: \\total\n",
+      "after_code": "ProjectionMessage:\n    total :int 0\n    last :int 0\n    seq :int\n    delta :int\n    return: int\n    apply:\n        throws: Gap\n        if: seq <= \\last\n            return: query()\n        if: seq != \\last + 1\n            throw: Gap()\n        \\total += delta\n        \\last := seq\n        return: query()\n    query:\n        return: \\total\n"
     },
     {
       "group": "04_events_and_consistency",
@@ -592,8 +592,8 @@
       "decision": "selected_shorter_reuse_existing_definition_or_place",
       "mechanism": "reuse_existing_definition_or_place",
       "reason": "Reuse WorkerMessage.start() after each successful process(job) instead of repeating its complete post/ask/answer block. The empty sentinel returns before processing or posting; queueOwner and explicit selfAddress continuation remain identical.",
-      "before_code": "JobQueueMessage:\n    @: queue\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    int: job\n    @: queueOwner\n    @: selfAddress\n    @: process\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n",
-      "after_code": "JobQueueMessage:\n    @: queue\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    int: job\n    @: queueOwner\n    @: selfAddress\n    @: process\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        start()\n"
+      "before_code": "JobQueueMessage:\n    queue :@\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    job :int\n    queueOwner :@\n    selfAddress :@\n    process :@\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n",
+      "after_code": "JobQueueMessage:\n    queue :@\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    job :int\n    queueOwner :@\n    selfAddress :@\n    process :@\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        start()\n"
     },
     {
       "group": "04_events_and_consistency",

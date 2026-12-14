@@ -10,8 +10,8 @@ Group: `document\netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L71031) | Reading and writing scientific arrays, dimensions, variables and metadata. |
-| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L80203) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
+| netCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_netcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L69552) | Reading and writing scientific arrays, dimensions, variables and metadata. |
+| PnetCDF | [Help](../../docs/core_catalog/bindings/scientific_formats_pnetcdf.help.lm2) · [Example](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L78687) | Parallel NetCDF exposes scientific-array metadata and I/O through MPI-aware file handles. |
 
 <a id="purpose-files"></a>
 ## Opening, creation and closing
@@ -26,13 +26,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `path`, `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `ncidp`, `mode`, `cmode`, `chunksizehintp`, `initialsz`, `initialsize`, `memory`, `size` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 
-- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L71871)
+- [`document\netcdf\NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379)
 
   Read-only dispatch layers can use these functions to return NC_EPERM to all attempts to modify a file.
 
   **Result:** ::NC_EPERM Cannot create files.
 
-  **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L71871):**
+  **Call shape [`NC_RO_create`](../../docs/core_catalog/bindings/document.lm2#L70379):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
@@ -47,15 +47,15 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dreadonly.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-254)
 
-  Source: [dreadonly.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-237) · [netcdf_dispatch.h.in:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-161) · [LMX adapter: document.lm2:71850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71850)
+  Source: [dreadonly.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-237) · [netcdf_dispatch.h.in:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-161) · [LMX adapter: document.lm2:70358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70358)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_76348b0f03daed75).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L80287)
+- [`document\netcdf\cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762)
 
-  **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L80287):**
+  **Call shape [`cdl_hdr_close`](../../docs/core_catalog/bindings/document.lm2#L78762):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_close(input_hid)
@@ -63,17 +63,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-659)
 
-  Source: [pnetcdf.h.in:4581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4581) · [LMX adapter: document.lm2:80282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80282) · [cdl_header_parser.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-680)
+  Source: [pnetcdf.h.in:4581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4581) · [LMX adapter: document.lm2:78757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78757) · [cdl_header_parser.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-680)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_1a5f665a92754bc1).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L80427)
+- [`document\netcdf\cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902)
 
   Prototypes for CDF file header parser APIs
 
-  **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L80427):**
+  **Call shape [`cdl_hdr_open`](../../docs/core_catalog/bindings/document.lm2#L78902):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
@@ -89,13 +89,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-683)
 
-  Source: [cdl_header_parser.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-680) · [pnetcdf.h.in:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4576) · [LMX adapter: document.lm2:80419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-80419)
+  Source: [cdl_header_parser.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-680) · [pnetcdf.h.in:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4576) · [LMX adapter: document.lm2:78894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78894)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_56867f82b2eaafe5).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L71974)
+- [`document\netcdf\nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482)
 
   Create a netCDF file with some extra parameters controlling classic file caching.
 
@@ -129,7 +129,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
    if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L71974):**
+  **Call shape [`nc__create`](../../docs/core_catalog/bindings/document.lm2#L70482):**
 
   ```lm2
   document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
@@ -147,19 +147,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-500)
 
-  Source: [dfile.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-433) · [netcdf.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-649) · [LMX adapter: document.lm2:71944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71944)
+  Source: [dfile.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-433) · [netcdf.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-649) · [LMX adapter: document.lm2:70452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70452)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_3f15c36ca4a938b3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L71895)
+- [`document\netcdf\nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403)
 
   The following functions were written to accommodate the old Cray systems. Modern HPC systems do not use these functions any more, but use the nc_open_par()/nc_create_par() functions instead. These functions are retained for backward compatibibility. These functions work as advertised, but you can only use "processor element" 0.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L71895):**
+  **Call shape [`nc__create_mp`](../../docs/core_catalog/bindings/document.lm2#L70403):**
 
   ```lm2
   document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
@@ -178,13 +178,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-573)
 
-  Source: [dfile.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-553) · [netcdf.h:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1963) · [LMX adapter: document.lm2:71876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71876)
+  Source: [dfile.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-553) · [netcdf.h:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1963) · [LMX adapter: document.lm2:70384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70384)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_eaf33541d77a35cb).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L71845)
+- [`document\netcdf\nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353)
 
   **Result:** ::NC_NOERR No error.
 
@@ -195,7 +195,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EDIMMETA Error in netCDF-4 dimension metadata. (NetCDF-4
   files only.)
 
-  **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L71845):**
+  **Call shape [`nc__open`](../../docs/core_catalog/bindings/document.lm2#L70353):**
 
   ```lm2
   document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input_ncidp)
@@ -203,19 +203,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-751)
 
-  Source: [dfile.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-699) · [netcdf.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-656) · [LMX adapter: document.lm2:71821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71821)
+  Source: [dfile.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-699) · [netcdf.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-656) · [LMX adapter: document.lm2:70329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70329)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_99ad0d15b4ed6f15).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L71694)
+- [`document\netcdf\nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202)
 
   Open a netCDF file with extra parameters for Cray.
 
   **Result:** ::NC_NOERR
 
-  **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L71694):**
+  **Call shape [`nc__open_mp`](../../docs/core_catalog/bindings/document.lm2#L70202):**
 
   ```lm2
   document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
@@ -232,13 +232,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-904)
 
-  Source: [dfile.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-885) · [netcdf.h:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1977) · [LMX adapter: document.lm2:71680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71680)
+  Source: [dfile.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-885) · [netcdf.h:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1977) · [LMX adapter: document.lm2:70188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70188)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_362da34bf8e407c2).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L71246)
+- [`document\netcdf\nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754)
 
   **Result:** ::NC_NOERR No error.
 
@@ -268,7 +268,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       }
   ```
 
-  **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L71246):**
+  **Call shape [`nc_abort`](../../docs/core_catalog/bindings/document.lm2#L69754):**
 
   ```lm2
   document\netcdf\netcdf\nc_abort(input_ncid)
@@ -276,13 +276,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1277)
 
-  Source: [dfile.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1233) · [netcdf.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1063) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dfile.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1233) · [netcdf.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1063) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ec7e4b862b136104).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L71254)
+- [`document\netcdf\nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762)
 
   **Result:** ::NC_NOERR No error.
 
@@ -313,7 +313,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L71254):**
+  **Call shape [`nc_close`](../../docs/core_catalog/bindings/document.lm2#L69762):**
 
   ```lm2
   document\netcdf\netcdf\nc_close(input_ncid)
@@ -321,13 +321,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1330)
 
-  Source: [dfile.c:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1289) · [netcdf.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1066) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dfile.c:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1289) · [netcdf.h:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1066) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1bbc81e42c605ea).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L71768)
+- [`document\netcdf\nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276)
 
   **Result:** ::NC_NOERR No error.
   ::NC_EEXIST Specifying a file name of a file that exists and also specifying NC_NOCLOBBER.
@@ -352,7 +352,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
        if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L71768):**
+  **Call shape [`nc_create`](../../docs/core_catalog/bindings/document.lm2#L70276):**
 
   ```lm2
   document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
@@ -398,13 +398,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-428)
 
-  Source: [dfile.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-234) · [netcdf.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-653) · [LMX adapter: document.lm2:71721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71721)
+  Source: [dfile.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-234) · [netcdf.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-653) · [LMX adapter: document.lm2:70229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1e904b975530482c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L71939)
+- [`document\netcdf\nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447)
 
   **Result:** ::NC_NOERR No error.
 
@@ -433,7 +433,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L71939):**
+  **Call shape [`nc_create_mem`](../../docs/core_catalog/bindings/document.lm2#L70447):**
 
   ```lm2
   document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize input_ncidp)
@@ -441,17 +441,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-546)
 
-  Source: [dfile.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-507) · [netcdf_mem.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-36) · [LMX adapter: document.lm2:71924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71924)
+  Source: [dfile.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-507) · [netcdf_mem.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-36) · [LMX adapter: document.lm2:70432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8a6d7bbdb15dd32f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L71147)
+- [`document\netcdf\nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655)
 
   Delete a file.
 
-  **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L71147):**
+  **Call shape [`nc_delete`](../../docs/core_catalog/bindings/document.lm2#L69655):**
 
   ```lm2
   document\netcdf\netcdf\nc_delete(input_path)
@@ -459,13 +459,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [nc3internal.c:1687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1687)
 
-  Source: [netcdf.h:1959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1959) · [LMX adapter: document.lm2:71141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71141) · [netcdf.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1961) · [LMX adapter: document.lm2:71141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71141)
+  Source: [netcdf.h:1959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1959) · [LMX adapter: document.lm2:69649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69649) · [netcdf.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1961) · [LMX adapter: document.lm2:69649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69649)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_86c302af97ea08fa).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L71551)
+- [`document\netcdf\nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059)
 
   This is an obsolete form of nc_delete(), supported for backwards compatibility.
 
@@ -473,7 +473,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_EIO Couldn't delete file.
   ::NC_EINVAL Invaliod basepe. Must be 0.
 
-  **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L71551):**
+  **Call shape [`nc_delete_mp`](../../docs/core_catalog/bindings/document.lm2#L70059):**
 
   ```lm2
   document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
@@ -481,13 +481,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [nc3internal.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1661)
 
-  Source: [nc3internal.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1648) · [netcdf.h:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1981) · [LMX adapter: document.lm2:71542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71542)
+  Source: [nc3internal.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1648) · [netcdf.h:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1981) · [LMX adapter: document.lm2:70050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70050)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_5ca74d61fabe8e7b).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L71816)
+- [`document\netcdf\nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324)
 
   Open an existing netCDF file.
 
@@ -515,7 +515,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L71816):**
+  **Call shape [`nc_open`](../../docs/core_catalog/bindings/document.lm2#L70324):**
 
   ```lm2
   document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
@@ -544,13 +544,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-694)
 
-  Source: [dfile.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-580) · [netcdf.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-660) · [LMX adapter: document.lm2:71772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71772)
+  Source: [dfile.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-580) · [netcdf.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-660) · [LMX adapter: document.lm2:70280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70280)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_64d4f869fd1f1cf2).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L71919)
+- [`document\netcdf\nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427)
 
   Treat a memory block as a file; read-only
 
@@ -586,7 +586,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L71919):**
+  **Call shape [`nc_open_mem`](../../docs/core_catalog/bindings/document.lm2#L70427):**
 
   ```lm2
   document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory input_ncidp)
@@ -594,17 +594,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-806)
 
-  Source: [dfile.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-760) · [netcdf_mem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-33) · [LMX adapter: document.lm2:71900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71900)
+  Source: [dfile.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-760) · [netcdf_mem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=en#line-33) · [LMX adapter: document.lm2:70408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20de77c96a571ac0).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L71291)
+- [`document\netcdf\ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L71291):**
+  **Call shape [`ncabort`](../../docs/core_catalog/bindings/document.lm2#L69799):**
 
   ```lm2
   document\netcdf\netcdf\ncabort(input_ncid)
@@ -623,17 +623,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-700)
 
-  Source: [dv2i.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-689) · [netcdf.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2060) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dv2i.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-689) · [netcdf.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2060) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b335966267a3c2e3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L71297)
+- [`document\netcdf\ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L71297):**
+  **Call shape [`ncclose`](../../docs/core_catalog/bindings/document.lm2#L69805):**
 
   ```lm2
   document\netcdf\netcdf\ncclose(input_ncid)
@@ -641,17 +641,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-606)
 
-  Source: [dv2i.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-594) · [netcdf.h:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2063) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dv2i.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-594) · [netcdf.h:2063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2063) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_a8ca283c58604453).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L71563)
+- [`document\netcdf\nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071)
 
   **Result:** the ncid of the created file.
 
-  **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L71563):**
+  **Call shape [`nccreate`](../../docs/core_catalog/bindings/document.lm2#L70071):**
 
   ```lm2
   document\netcdf\netcdf\nccreate(input_path input_cmode)
@@ -659,17 +659,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-511)
 
-  Source: [dv2i.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-498) · [netcdf.h:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2042) · [LMX adapter: document.lm2:71555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71555)
+  Source: [dv2i.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-498) · [netcdf.h:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2042) · [LMX adapter: document.lm2:70063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ab9dd7cc6b30b010).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L71575)
+- [`document\netcdf\ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083)
 
   **Result:** the ncid of the created file.
 
-  **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L71575):**
+  **Call shape [`ncopen`](../../docs/core_catalog/bindings/document.lm2#L70083):**
 
   ```lm2
   document\netcdf\netcdf\ncopen(input_path input_mode)
@@ -677,7 +677,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-536)
 
-  Source: [dv2i.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-523) · [netcdf.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2045) · [LMX adapter: document.lm2:71567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71567)
+  Source: [dv2i.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-523) · [netcdf.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2045) · [LMX adapter: document.lm2:70075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_20b4cd0583b3b357).
 
@@ -690,13 +690,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L78626)
+- [`document\netcdf\NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L78626):**
+  **Call shape [`NC_RO__enddef`](../../docs/core_catalog/bindings/document.lm2#L77134):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -704,19 +704,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dreadonly.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-217)
 
-  Source: [dreadonly.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-204) · [netcdf_dispatch.h.in:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-167) · [LMX adapter: document.lm2:78614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78614)
+  Source: [dreadonly.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-204) · [netcdf_dispatch.h.in:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-167) · [LMX adapter: document.lm2:77122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9d3ee5b5091df00f).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L71232)
+- [`document\netcdf\NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L71232):**
+  **Call shape [`NC_RO_redef`](../../docs/core_catalog/bindings/document.lm2#L69740):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_redef(input_ncid)
@@ -724,19 +724,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dreadonly.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-199)
 
-  Source: [dreadonly.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-190) · [netcdf_dispatch.h.in:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-166) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dreadonly.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-190) · [netcdf_dispatch.h.in:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-166) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a52372ebf3f8af0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76550)
+- [`document\netcdf\NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76550):**
+  **Call shape [`NC_RO_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75058):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
@@ -744,19 +744,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dreadonly.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-185)
 
-  Source: [dreadonly.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-174) · [netcdf_dispatch.h.in:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-184) · [LMX adapter: document.lm2:76540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76540)
+  Source: [dreadonly.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-174) · [netcdf_dispatch.h.in:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-184) · [LMX adapter: document.lm2:75048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_358e8a32148ae5e7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L71239)
+- [`document\netcdf\NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747)
 
   Not allowed for read-only access.
 
   **Result:** ::NC_EPERM Not allowed.
 
-  **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L71239):**
+  **Call shape [`NC_RO_sync`](../../docs/core_catalog/bindings/document.lm2#L69747):**
 
   ```lm2
   document\netcdf\netcdf\NC_RO_sync(input_ncid)
@@ -775,13 +775,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dreadonly.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-232)
 
-  Source: [dreadonly.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-223) · [netcdf_dispatch.h.in:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-169) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dreadonly.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-223) · [netcdf_dispatch.h.in:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-169) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_887618405f44f786).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L78638)
+- [`document\netcdf\nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146)
 
   Is this ever used? Convert to parameter form
 
@@ -795,7 +795,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       nc_enddef(ncid);
   ```
 
-  **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L78638):**
+  **Call shape [`nc__enddef`](../../docs/core_catalog/bindings/document.lm2#L77146):**
 
   ```lm2
   document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
@@ -803,13 +803,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1148)
 
-  Source: [dfile.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1066) · [netcdf.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1051) · [LMX adapter: document.lm2:78614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78614)
+  Source: [dfile.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1066) · [netcdf.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1051) · [LMX adapter: document.lm2:77122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6c066dc0d275b99a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L71263)
+- [`document\netcdf\nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771)
 
   **Result:** ::NC_NOERR no error
 
@@ -837,7 +837,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L71263):**
+  **Call shape [`nc_enddef`](../../docs/core_catalog/bindings/document.lm2#L69771):**
 
   ```lm2
   document\netcdf\netcdf\nc_enddef(input_ncid)
@@ -845,13 +845,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1057)
 
-  Source: [dfile.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1001) · [netcdf.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1057) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dfile.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1001) · [netcdf.h:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1057) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b14bd5db968bd059).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L71272)
+- [`document\netcdf\nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780)
 
   **Result:** ::NC_NOERR No error.
 
@@ -884,7 +884,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L71272):**
+  **Call shape [`nc_redef`](../../docs/core_catalog/bindings/document.lm2#L69780):**
 
   ```lm2
   document\netcdf\netcdf\nc_redef(input_ncid)
@@ -892,13 +892,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-993)
 
-  Source: [dfile.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-944) · [netcdf.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1049) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dfile.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-944) · [netcdf.h:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1049) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c6b88487eb0d176d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76563)
+- [`document\netcdf\nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071)
 
   Set the fill mode (classic or 64-bit offset files only).
 
@@ -936,7 +936,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
       ...    write data with no prefilling
   ```
 
-  **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L76563):**
+  **Call shape [`nc_set_fill`](../../docs/core_catalog/bindings/document.lm2#L75071):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
@@ -944,19 +944,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1504)
 
-  Source: [dfile.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1405) · [netcdf.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1021) · [LMX adapter: document.lm2:76540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76540)
+  Source: [dfile.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1405) · [netcdf.h:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1021) · [LMX adapter: document.lm2:75048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-75048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_575abd1be018824e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L71285)
+- [`document\netcdf\nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793)
 
   **Result:** ::NC_NOERR No error.
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L71285):**
+  **Call shape [`nc_sync`](../../docs/core_catalog/bindings/document.lm2#L69793):**
 
   ```lm2
   document\netcdf\netcdf\nc_sync(input_ncid)
@@ -964,17 +964,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1225)
 
-  Source: [dfile.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1157) · [netcdf.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1060) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dfile.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1157) · [netcdf.h:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1060) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_af9b767d51e2f314).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L71303)
+- [`document\netcdf\ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L71303):**
+  **Call shape [`ncendef`](../../docs/core_catalog/bindings/document.lm2#L69811):**
 
   ```lm2
   document\netcdf\netcdf\ncendef(input_ncid)
@@ -982,17 +982,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-583)
 
-  Source: [dv2i.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-571) · [netcdf.h:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2054) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dv2i.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-571) · [netcdf.h:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2054) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6b48f5eeb584e14c).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L71309)
+- [`document\netcdf\ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L71309):**
+  **Call shape [`ncredef`](../../docs/core_catalog/bindings/document.lm2#L69817):**
 
   ```lm2
   document\netcdf\netcdf\ncredef(input_ncid)
@@ -1000,17 +1000,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-560)
 
-  Source: [dv2i.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-548) · [netcdf.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2051) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dv2i.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-548) · [netcdf.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2051) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_118e895dd40cf210).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L71326)
+- [`document\netcdf\ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L71326):**
+  **Call shape [`ncsetfill`](../../docs/core_catalog/bindings/document.lm2#L69834):**
 
   ```lm2
   document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
@@ -1018,17 +1018,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1636)
 
-  Source: [dv2i.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1623) · [netcdf.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2048) · [LMX adapter: document.lm2:71319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71319)
+  Source: [dv2i.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1623) · [netcdf.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2048) · [LMX adapter: document.lm2:69827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69827)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_b1bc7d42896f665e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L71315)
+- [`document\netcdf\ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L71315):**
+  **Call shape [`ncsync`](../../docs/core_catalog/bindings/document.lm2#L69823):**
 
   ```lm2
   document\netcdf\netcdf\ncsync(input_ncid)
@@ -1036,7 +1036,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-677)
 
-  Source: [dv2i.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-665) · [netcdf.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2057) · [LMX adapter: document.lm2:71225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71225)
+  Source: [dv2i.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-665) · [netcdf.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2057) · [LMX adapter: document.lm2:69733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69733)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0e9b3ce4e55df32).
 
@@ -1051,13 +1051,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `xtypep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `ndimsp`, `nattsp`, `nvarsp`, `formatp`, `unlimdimidp`, `modep`, `xtypep`, `dimidsp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L72299)
+- [`document\netcdf\NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807)
 
   Not implemented for a dispatch table.
 
   **Result:** ::NC_ENOTNC4 Not implemented for a dispatch table.
 
-  **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L72299):**
+  **Call shape [`NC_NOTNC4_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70807):**
 
   ```lm2
   document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
@@ -1065,17 +1065,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dnotnc4.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-576)
 
-  Source: [dnotnc4.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-565) · [netcdf_dispatch.h.in:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-221) · [LMX adapter: document.lm2:72270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-72270)
+  Source: [dnotnc4.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-565) · [netcdf_dispatch.h.in:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=en#line-221) · [LMX adapter: document.lm2:70778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70778)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_2cc33b6dc1943f53).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L95593)
+- [`document\netcdf\cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068)
 
   Returns the format ID of an opened CDL header file ID. 1: classic CDF-1 format 2: classic CDF-2 format 5: classic CDF-5 format
 
-  **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L95593):**
+  **Call shape [`cdl_hdr_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94068):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_format(input_hid input_format)
@@ -1083,17 +1083,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-792)
 
-  Source: [cdl_header_parser.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-787) · [pnetcdf.h.in:4584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4584) · [LMX adapter: document.lm2:95584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-95584)
+  Source: [cdl_header_parser.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-787) · [pnetcdf.h.in:4584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4584) · [LMX adapter: document.lm2:94059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94059)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_bc3cdc8305814780).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L90145)
+- [`document\netcdf\cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620)
 
   Returns the number of attributes of a given variable, specified by its ID, 'varid'.
 
-  **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L90145):**
+  **Call shape [`cdl_hdr_inq_nattrs`](../../docs/core_catalog/bindings/document.lm2#L88620):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_nattrs(input_hid input_varid input_nattrs)
@@ -1101,17 +1101,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-861)
 
-  Source: [cdl_header_parser.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-858) · [pnetcdf.h.in:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4600) · [LMX adapter: document.lm2:90136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-90136)
+  Source: [cdl_header_parser.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-858) · [pnetcdf.h.in:4600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4600) · [LMX adapter: document.lm2:88611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-88611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b4cbbce4d953263).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L95605)
+- [`document\netcdf\cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080)
 
   Returns the number of dimensions defined in the CDL header file.
 
-  **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L95605):**
+  **Call shape [`cdl_hdr_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94080):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_ndims(input_hid input_ndims)
@@ -1119,17 +1119,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-812)
 
-  Source: [cdl_header_parser.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-811) · [pnetcdf.h.in:4587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4587) · [LMX adapter: document.lm2:95597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-95597)
+  Source: [cdl_header_parser.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-811) · [pnetcdf.h.in:4587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4587) · [LMX adapter: document.lm2:94072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94072)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_7541e6cdf6b0aa6e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L95617)
+- [`document\netcdf\cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092)
 
   Returns the number of variables defined in the CDL file, specified by its header ID, 'hid'.
 
-  **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L95617):**
+  **Call shape [`cdl_hdr_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94092):**
 
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_inq_nvars(input_hid input_nvars)
@@ -1137,13 +1137,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [cdl_header_parser.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-936)
 
-  Source: [cdl_header_parser.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-933) · [pnetcdf.h.in:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4593) · [LMX adapter: document.lm2:95609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-95609)
+  Source: [cdl_header_parser.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-933) · [pnetcdf.h.in:4593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=en#line-4593) · [LMX adapter: document.lm2:94084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-94084)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_pnetcdf.md#method-capi_6b9601766babfaa3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: pnetcdf](https://github.com/Parallel-NetCDF/PnetCDF)
 
-- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L78417)
+- [`document\netcdf\nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925)
 
   **Result:** ::NC_NOERR No error.
 
@@ -1168,7 +1168,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
      if (status != NC_NOERR) handle_error(status);
   ```
 
-  **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L78417):**
+  **Call shape [`nc_inq`](../../docs/core_catalog/bindings/document.lm2#L76925):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimidp)
@@ -1176,20 +1176,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1665)
 
-  Source: [dfile.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1620) · [netcdf.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1069) · [LMX adapter: document.lm2:78398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78398)
+  Source: [dfile.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1620) · [netcdf.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1069) · [LMX adapter: document.lm2:76906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76906)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_60a868c8ec5f6d35).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L78167)
+- [`document\netcdf\nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675)
 
   Added in 3.6.1 to return format of netCDF file.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L78167):**
+  **Call shape [`nc_inq_format`](../../docs/core_catalog/bindings/document.lm2#L76675):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
@@ -1197,13 +1197,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1577)
 
-  Source: [dfile.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1559) · [netcdf.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1087) · [LMX adapter: document.lm2:78157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78157)
+  Source: [dfile.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1559) · [netcdf.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1087) · [LMX adapter: document.lm2:76665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76665)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f41b490b149467c2).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L78297)
+- [`document\netcdf\nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805)
 
   Added in 4.3.1 to return additional format info
 
@@ -1211,7 +1211,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   ::NC_EBADID Invalid ncid passed.
 
-  **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L78297):**
+  **Call shape [`nc_inq_format_extended`](../../docs/core_catalog/bindings/document.lm2#L76805):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_modep)
@@ -1219,20 +1219,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1612)
 
-  Source: [dfile.c:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1585) · [netcdf.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1091) · [LMX adapter: document.lm2:78286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78286)
+  Source: [dfile.c:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1585) · [netcdf.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1091) · [LMX adapter: document.lm2:76794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76794)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e8920bac6d220f01).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L79036)
+- [`document\netcdf\nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520)
 
   Return the library version.
 
   **Result:** short string that contains the version information for the
   library.
 
-  **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L79036):**
+  **Call shape [`nc_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L77520):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_libvers()
@@ -1244,21 +1244,21 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_inq_libvers` and check it before accessing the data.
 
   ```lm2
-  const: @char: address := document\netcdf\netcdf\nc_inq_libvers()
-  int: hasAddress := address != 0
+  const: address :@char document\netcdf\netcdf\nc_inq_libvers()
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [derror.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-27)
 
-  Source: [derror.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-20) · [netcdf.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-620) · [LMX adapter: document.lm2:79029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79029)
+  Source: [derror.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-20) · [netcdf.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-620) · [LMX adapter: document.lm2:77513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77513)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9a20060c44cb1494).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L78181)
+- [`document\netcdf\nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689)
 
   nc_inq_natts_example Example
 
@@ -1284,7 +1284,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
      if (natts_in != 0) ERR;
   ```
 
-  **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L78181):**
+  **Call shape [`nc_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L76689):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
@@ -1299,13 +1299,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dattinq.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-300)
 
-  Source: [dattinq.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-263) · [netcdf.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1078) · [LMX adapter: document.lm2:78171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78171)
+  Source: [dattinq.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-263) · [netcdf.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1078) · [LMX adapter: document.lm2:76679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76679)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_1f5b04e95649ad17).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Metadata](https://en.wikipedia.org/wiki/Metadata) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L72347)
+- [`document\netcdf\nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855)
 
   Given an ncid and group name (NULL gets root group), return locid.
 
@@ -1314,7 +1314,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ENOGRP Group not found.
 
-  **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L72347):**
+  **Call shape [`nc_inq_ncid`](../../docs/core_catalog/bindings/document.lm2#L70855):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
@@ -1322,20 +1322,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dgroup.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-58)
 
-  Source: [dgroup.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-46) · [netcdf.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-666) · [LMX adapter: document.lm2:72335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-72335)
+  Source: [dgroup.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-46) · [netcdf.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-666) · [LMX adapter: document.lm2:70843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_abfc6c2d0476f6b6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L78195)
+- [`document\netcdf\nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703)
 
   Find the number of dimensions.
 
   **Result:** ::NC_NOERR  No error.
   ::NC_EBADID Not a valid ID.
 
-  **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L78195):**
+  **Call shape [`nc_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L76703):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
@@ -1355,20 +1355,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [ddim.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-317)
 
-  Source: [ddim.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-294) · [netcdf.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1072) · [LMX adapter: document.lm2:78185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78185)
+  Source: [ddim.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-294) · [netcdf.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1072) · [LMX adapter: document.lm2:76693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76693)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ce1e2b60932617d0).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L78208)
+- [`document\netcdf\nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716)
 
   Learn the number of variables in a file or group.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EBADID Bad ncid.
 
-  **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L78208):**
+  **Call shape [`nc_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L76716):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
@@ -1376,20 +1376,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1684)
 
-  Source: [dfile.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1673) · [netcdf.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1075) · [LMX adapter: document.lm2:78199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78199)
+  Source: [dfile.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1673) · [netcdf.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1075) · [LMX adapter: document.lm2:76707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_39d1e2b9b731cc3e).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Array (data type)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Wikipedia: Array (data structure)](https://en.wikipedia.org/wiki/Array_%28data_structure%29) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L78467)
+- [`document\netcdf\nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975)
 
   Inquire about user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L78467):**
+  **Call shape [`nc_inq_user_format`](../../docs/core_catalog/bindings/document.lm2#L76975):**
 
   ```lm2
   document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -1397,17 +1397,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-216)
 
-  Source: [dfile.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-203) · [netcdf.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-630) · [LMX adapter: document.lm2:78454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78454)
+  Source: [dfile.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-203) · [netcdf.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-630) · [LMX adapter: document.lm2:76962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d24db48542007b5d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L78433)
+- [`document\netcdf\ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941)
 
   **Result:** 0 for success, -1 for failure.
 
-  **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L78433):**
+  **Call shape [`ncinquire`](../../docs/core_catalog/bindings/document.lm2#L76941):**
 
   ```lm2
   document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_nattsp input_unlimdimp)
@@ -1415,17 +1415,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-635)
 
-  Source: [dv2i.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-618) · [netcdf.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2066) · [LMX adapter: document.lm2:78421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78421)
+  Source: [dv2i.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-618) · [netcdf.h:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2066) · [LMX adapter: document.lm2:76929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76929)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_02c910be073afcca).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L78449)
+- [`document\netcdf\ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957)
 
   **Result:** oldmode for success or -1 for failure.
 
-  **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L78449):**
+  **Call shape [`ncrecinq`](../../docs/core_catalog/bindings/document.lm2#L76957):**
 
   ```lm2
   document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp input_recsizesp)
@@ -1433,17 +1433,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1666)
 
-  Source: [dv2i.c:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1651) · [netcdf.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2148) · [LMX adapter: document.lm2:78438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78438)
+  Source: [dv2i.c:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-1651) · [netcdf.h:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2148) · [LMX adapter: document.lm2:76946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_8d3813c95704c0f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L76485)
+- [`document\netcdf\ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993)
 
   **Result:** varid or -1 for failure.
 
-  **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L76485):**
+  **Call shape [`ncvarinq`](../../docs/core_catalog/bindings/document.lm2#L74993):**
 
   ```lm2
   document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
@@ -1451,7 +1451,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dv2i.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-920)
 
-  Source: [dv2i.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-902) · [netcdf.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2111) · [LMX adapter: document.lm2:76456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76456)
+  Source: [dv2i.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=en#line-902) · [netcdf.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2111) · [LMX adapter: document.lm2:74964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74964)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bd9405dc21467ce6).
 
@@ -1464,14 +1464,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
 | `key` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `key`, `value`, `new_level`, `ncerr`, `format`, `old_formatp`, `mode_flag`, `dispatch_table` | A runtime setting, log level or error code; user-format registration supplies mode, dispatch table and identifying initial bytes. |
 
-- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L78067)
+- [`document\netcdf\nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575)
 
   Add handling of user-defined format.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EINVAL Invalid input.
 
-  **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L78067):**
+  **Call shape [`nc_def_user_format`](../../docs/core_catalog/bindings/document.lm2#L76575):**
 
   ```lm2
   document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
@@ -1500,20 +1500,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [dfile.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-166)
 
-  Source: [dfile.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-136) · [netcdf.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-627) · [LMX adapter: document.lm2:78056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78056)
+  Source: [dfile.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-136) · [netcdf.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-627) · [LMX adapter: document.lm2:76564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_4419b7bcba0a89ef).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L79047)
+- [`document\netcdf\nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531)
 
   This function may be called to force the library to cleanup global memory so that memory checkers will not report errors. It is not required, however.
 
   **Result:** ::NC_NOERR No error.
   ::NC_EXXX An error occurred during finalization.
 
-  **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L79047):**
+  **Call shape [`nc_finalize`](../../docs/core_catalog/bindings/document.lm2#L77531):**
 
   ```lm2
   document\netcdf\netcdf\nc_finalize()
@@ -1541,17 +1541,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [nc_initialize.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-170)
 
-  Source: [nc_initialize.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-150) · [netcdf.h:2161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2161) · [LMX adapter: document.lm2:79039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79039)
+  Source: [nc_initialize.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-150) · [netcdf.h:2161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2161) · [LMX adapter: document.lm2:77523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_bcea38f8f8aa2765).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L79053)
+- [`document\netcdf\nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537)
 
   This function may be called to force the library to initialize itself. It is not required, however.
 
-  **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L79053):**
+  **Call shape [`nc_initialize`](../../docs/core_catalog/bindings/document.lm2#L77537):**
 
   ```lm2
   document\netcdf\netcdf\nc_initialize()
@@ -1559,20 +1559,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [nc_initialize.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-102)
 
-  Source: [netcdf.h:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2156) · [LMX adapter: document.lm2:79039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79039) · [netcdf.h:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2159) · [LMX adapter: document.lm2:79039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79039)
+  Source: [netcdf.h:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2156) · [LMX adapter: document.lm2:77523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77523) · [netcdf.h:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2159) · [LMX adapter: document.lm2:77523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77523)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_c0231d51edf9740a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L71125)
+- [`document\netcdf\nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633)
 
   Get the value corresponding to key | return NULL; caller frees result
 
   **Result:** value matching the key -- caller frees
   NULL if no entry of the form key=value exists
 
-  **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L71125):**
+  **Call shape [`nc_rc_get`](../../docs/core_catalog/bindings/document.lm2#L69633):**
 
   ```lm2
   document\netcdf\netcdf\nc_rc_get(input_key)
@@ -1584,8 +1584,8 @@ Creation selects file format and mode. Define dimensions, types and variables in
   Save the address returned by `nc_rc_get` and check it before accessing the data.
 
   ```lm2
-  @char: address := document\netcdf\netcdf\nc_rc_get(key)
-  int: hasAddress := address != 0
+  address :@char document\netcdf\netcdf\nc_rc_get(key)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -1603,20 +1603,20 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [drc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-80)
 
-  Source: [drc.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-67) · [netcdf.h:2169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2169) · [LMX adapter: document.lm2:71118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71118)
+  Source: [drc.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-67) · [netcdf.h:2169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2169) · [LMX adapter: document.lm2:69626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69626)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_d543c83e660c4612).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L71137)
+- [`document\netcdf\nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645)
 
   Set/overwrite the value corresponding to key
 
   **Result:** NC_NOERR if success
   NC_EINVAL if fail
 
-  **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L71137):**
+  **Call shape [`nc_rc_set`](../../docs/core_catalog/bindings/document.lm2#L69645):**
 
   ```lm2
   document\netcdf\netcdf\nc_rc_set(input_key input_value)
@@ -1632,17 +1632,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [drc.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-106)
 
-  Source: [drc.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-96) · [netcdf.h:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2172) · [LMX adapter: document.lm2:71129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71129)
+  Source: [drc.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-96) · [netcdf.h:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-2172) · [LMX adapter: document.lm2:69637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69637)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_6f80f1824e2da9bf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L78153)
+- [`document\netcdf\nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661)
 
   Set the default nc_create format to NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4, or NC_FORMAT_NETCDF4_CLASSIC
 
-  **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L78153):**
+  **Call shape [`nc_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L76661):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
@@ -1650,19 +1650,19 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation — source variants:** [nc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=en#line-120) · [nc3internal.c:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=en#line-1124)
 
-  Source: [netcdf.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1025) · [LMX adapter: document.lm2:78144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78144) · [netcdf.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1028) · [LMX adapter: document.lm2:78144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78144)
+  Source: [netcdf.h:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1025) · [LMX adapter: document.lm2:76652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76652) · [netcdf.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1028) · [LMX adapter: document.lm2:76652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-76652)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_e6289c52e78f81f8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L71508)
+- [`document\netcdf\nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016)
 
   Set the log level. 0 shows only errors, 1 only major messages, etc., to 5, which shows way too much information.
 
   **Result:** ::NC_NOERR No error.
 
-  **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L71508):**
+  **Call shape [`nc_set_log_level`](../../docs/core_catalog/bindings/document.lm2#L70016):**
 
   ```lm2
   document\netcdf\netcdf\nc_set_log_level(input_new_level)
@@ -1682,13 +1682,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation:** [nc4internal.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1816)
 
-  Source: [nc4internal.c:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1802) · [netcdf.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1944) · [LMX adapter: document.lm2:71501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71501)
+  Source: [nc4internal.c:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1802) · [netcdf.h:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-1944) · [LMX adapter: document.lm2:70009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70009)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_f1e5f414577b454d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L71221)
+- [`document\netcdf\nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729)
 
   Given an error number, return an error message.
 
@@ -1711,7 +1711,7 @@ Creation selects file format and mode. Define dimensions, types and variables in
        }
   ```
 
-  **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L71221):**
+  **Call shape [`nc_strerror`](../../docs/core_catalog/bindings/document.lm2#L69729):**
 
   ```lm2
   document\netcdf\netcdf\nc_strerror(input_ncerr)
@@ -1729,23 +1729,23 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   **C implementation — source variants:** [tst_h_mem.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=en#line-20) · [derror.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-87)
 
-  Source: [derror.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-61) · [netcdf.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-623) · [LMX adapter: document.lm2:71212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-71212)
+  Source: [derror.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-61) · [netcdf.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=en#line-623) · [LMX adapter: document.lm2:69720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_9c6330ec89bf90b7).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: NetCDF](https://en.wikipedia.org/wiki/NetCDF) · [Repository: netcdf](https://github.com/Unidata/netcdf-c)
 
-- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L79084)
+- [`document\netcdf\util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568)
 
-  **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L79084):**
+  **Call shape [`util_initialize`](../../docs/core_catalog/bindings/document.lm2#L77568):**
 
   ```lm2
   document\netcdf\netcdf\util_initialize()
   ```
 
-  **Implementation in header:** [netcdf_vutils.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-419) · [LMX adapter: document.lm2:79080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79080)
+  **Implementation in header:** [netcdf_vutils.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-419) · [LMX adapter: document.lm2:77564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77564)
 
-  Source: [netcdf_vutils.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-34) · [LMX adapter: document.lm2:79080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-79080)
+  Source: [netcdf_vutils.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=en#line-34) · [LMX adapter: document.lm2:77564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-77564)
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ff5310808baab0d2).
 

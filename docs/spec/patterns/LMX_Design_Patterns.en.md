@@ -53,25 +53,26 @@ cycles:
             body()
 
 numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: up.int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        up.int\position += 1
-        return: up.int\position
+        \position += 1
+        return: \position
     demo:
-        up.int\position := 0
-        int: total := 0
-        cycles\iterate: int: item := numbers\next()
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
             item *= 2
             total += item
         return: total
 ```
+
 **Call:** `numbers\demo()`. **Expected result: 12.**
 
-`up.int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
+`\int\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
 
 The loop receives the declaration `int: item := numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
 
@@ -91,8 +92,8 @@ Strategy lets the caller choose how a value will be computed.
 
 ```lmx
 strategy:
-    int: value
-    @: selected := @twice
+    value :int
+    selected :@ @twice
     return: int
     twice:
         return: value * 2
@@ -101,10 +102,11 @@ strategy:
     apply:
         return: selected(value)
     demo:
-        int: first := apply(5)
+        first :int apply(5)
         selected := @thrice
         return: first + apply(5)
 ```
+
 **Call:** `strategy\demo()`. **Expected result: 25.**
 
 `apply(5)` receives `value = 5` explicitly and takes the omitted `selected` from the active `demo` frame. Initially `selected(value)` calls `twice`. After `selected := @thrice` the same call produces 15. The first result was 10, giving a total of 25. An independent call of `apply(5)` starts with `@twice`.
@@ -123,26 +125,27 @@ A factory method separates constructing an object from using it.
 
 ```lmx
 Product:
-    int: payload := 0
+    payload :int 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            return: derive(@Product, (int: payload := 10))
+            return: derive(@Product, (payload :int 10))
         large:
-            return: derive(@Product, (int: payload := 20))
+            return: derive(@Product, (payload :int 20))
 
 add1:
-    @: product
+    product :@
     return: int
     execute:
         return: product\read() + 1
     demo:
-        int: first := execute(Product\create\small())
+        first :int execute(Product\create\small())
         return: first + execute(Product\create\large())
 ```
+
 **Call:** `add1\demo()`. **Expected result: 32.**
 
 `derive` collects the result of merging the `Product` prototype with an `int: payload` field. The two products hold 10 and 20 independently. The original `Product\int\payload` remains 0. The consumer `execute` reads each product and adds one.
@@ -178,6 +181,7 @@ adapter:
     demo:
         return: subtract(8 3)
 ```
+
 **Call:** `adapter\demo()`. **Expected result: 5.**
 
 The legacy method declares `right` before `left`. The adapter presents `left` before `right`, retaining two DATA descriptions because the different orders are the interface mismatch being resolved.
@@ -205,7 +209,7 @@ observer:
     int: last := 0, total := 0
     return: int
     events:
-        int: value
+        value :int
         @:
             first := @remember
             second := @accumulate
@@ -221,6 +225,7 @@ observer:
         events\notify(8)
         return: total
 ```
+
 **Call:** `observer\demo()`. **Expected result: 11.**
 
 `events\notify` passes the event value to each of the two handlers. The `events` group declares neither `last` nor `total`. The handlers write to those variables in the active `demo` frame. After event 3 both are 3. After event 8 the last value is 8 and the sum is 11. Both start at zero on the next run.
@@ -239,7 +244,7 @@ A decorator wraps an operation to add a step of its own.
 
 ```lmx
 transform:
-    int: value
+    value :int
     return: int
     base:
         return: value * 2
@@ -250,6 +255,7 @@ transform:
     demo:
         return: with_three(10)
 ```
+
 **Call:** `transform\demo()`. **Expected result: 63.**
 
 The methods share one declaration of `value` and the numeric result. The published statistics count the current full listing, including explicit arguments.
@@ -268,16 +274,16 @@ The chain is fixed in these definitions. Building an arbitrary chain at runtime 
 
 Command gives an action a value that can be stored and passed to an invoker.
 
-Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@actions\twice` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
+Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@(actions\twice)` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
 
 [Compare eight solutions](07_command_comparison.en.md)
 
 ```lmx
 commands:
-    int: value := 0
+    value :int 0
     return: int
     actions:
-        lmx: command := @add_two
+        command :lmx @add_two
         add_two:
             value += 2
         twice:
@@ -286,9 +292,10 @@ commands:
             command()
     demo:
         actions\invoke()
-        actions\invoke(@actions\twice)
+        actions\invoke(@(actions\twice))
         return: value
 ```
+
 **Call:** `commands\demo()`. **Expected result: 4.**
 
 The `actions` header supplies the default command. Neither `add_two` nor `twice` has a `value` of its own. Both update the same lexical variable in the `demo` frame, changing 0 to 2 and then 2 to 4.
@@ -307,7 +314,7 @@ Template Method fixes the order of the steps while allowing the actions at those
 
 ```lmx
 pipeline:
-    int: value
+    value :int
     @: prepare finish
     return: int
     increment:
@@ -320,9 +327,10 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first := execute(4, @increment, @twice)
+        first :int execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
+
 **Call:** `pipeline\demo()`. **Expected result: 35.**
 
 The arithmetic steps, `execute`, and `demo` share one group. The driver passes `increment` and either `twice` or `square` as explicit step arguments.
@@ -357,11 +365,11 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value := 3
+        value :int 3
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_number
+            context: on_number :lmx
             return: on_number()
     ---
     Pair:
@@ -369,19 +377,19 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_pair
+            context: on_pair :lmx
             return: on_pair()
 
 Actions:
     return: int
     on_number:
-        context: int: value
+        context: value :int
         return: value
     on_pair:
         context: int: left right
         return: left + right
     demo:
-        int: result := 0
+        result :int 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:
@@ -390,6 +398,7 @@ Actions:
         ---
         return: result
 ```
+
 **Call:** `Actions\demo()`. **Expected result: 12.**
 
 First, `Number\accept` obtains `on_number` from the context of `Actions\demo`. The selected action then uses `context: int: value` to read the visited node and returns 3. The same two steps in `Pair\accept` select `on_pair` and provide `left = 4` and `right = 5`. The demonstration adds the results to obtain 12.
@@ -431,17 +440,17 @@ The following figures come from all 72 programs in the nine companion files. The
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iterator | 307 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 177 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
-| Factory | 312 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
+| Iterator | 269 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
+| Strategy | 173 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Factory | 304 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
 | Adapter | 153 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
 | Observer | 216 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
-| Command | 169 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
-| Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 484 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Total** | **2203** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Total / LMX** | 1.000× | 1.177× | 1.773× | 1.370× | 1.549× | 1.558× | 1.475× | 1.564× |
+| Command | 167 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
+| Template Method | 245 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
+| Visitor | 480 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Total** | **2145** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Total / LMX** | 1.000× | 1.208× | 1.821× | 1.407× | 1.591× | 1.600× | 1.515× | 1.607× |
 
 These numbers describe the displayed programs. Names are not normalized, Python omits optional annotations, and identical static guarantees are not claimed. The examples compare concrete scenarios: two Observer subscriptions, a fixed Decorator chain, two Visitor visits, and one numeric field in Factory products.
 

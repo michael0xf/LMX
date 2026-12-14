@@ -10,12 +10,12 @@
 
 ```lmx
 TicketCode:
-    []char: candidate
+    candidate :[]char
     return: int
     accepts:
         if: length(candidate) != 5
             return: 0
-        int: i := 0
+        i :int 0
         while: i < 5
             if: i != 2
                 char:
@@ -31,20 +31,20 @@ TicketCode:
         return: candidate[2] = '-'
 ```
 
-[Полный исходник](source/lmx/procedural/V02.lm3). 227 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/V02.lm3). 225 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 TicketCode:
-    []char: candidate
+    candidate :[]char
     return: int
     accepts:
-        throws: copy(@matches\throws)
+        throws: copy(@(matches\throws))
         return: matches(byteText(candidate), (within("A" "Z") times 2) then "-" then (asciiDigit times 2))
 ```
 
-[Полный исходник](source/lmx/V02.lm3). 160 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/V02.lm3). 162 непробельных символов; 6 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -85,6 +85,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 227 | 20 |
-| LMX — функциональный | 160 | 6 |
+| LMX — процедурный | 225 | 20 |
+| LMX — функциональный | 162 | 6 |
 | Haskell | 146 | 7 |

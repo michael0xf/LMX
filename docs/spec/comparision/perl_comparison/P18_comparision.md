@@ -28,8 +28,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 478 | 971 | 31 |
-| LMX функциональный | 385 | 508 | 15 |
+| LMX процедурный | 484 | 974 | 31 |
+| LMX функциональный | 370 | 489 | 15 |
 | Perl | <span style="color:#176233"><u>155</u></span> | 200 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -41,8 +41,8 @@ Example:
     []char: text needle replacement
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []char: out := []
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]char []
         int:
             changed := 0
             i := 0
@@ -58,7 +58,7 @@ Example:
                 changed += 1
                 j := 0
                 while: j < length(replacement)
-                    FxSeqPush\append(out, (replacement[j] record))
+                    FxSeqPush\append(out, (record(replacement[j])))
                     j += 1
                 if: length(needle) != 0
                     i += length(needle)
@@ -66,34 +66,34 @@ Example:
             ---
             if: i = length(text)
                 return: (out; changed)
-            FxSeqPush\append(out, (text[i] record))
+            FxSeqPush\append(out, (record(text[i])))
             i += 1
 ```
 
-[Полный исходник](source/lmx/procedural/P18.lm3). 478 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P18.lm3). 484 непробельных символов; 31 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 CountedReplacement:
-    @: state
-    @Match: matched
+    state :@
+    matched :@Match
     return: []char
     make:
-        state\int\changed += 1
-        return: state\[]char\body
+        state\changed += 1
+        return: state\body
 
 Example:
     []char: text needle replacement
     return: @
     run:
-        throws: copy(@byteText\throws) copy(@replace\throws) copy(@partial\throws)
-        @: state := ([]char: body := replacement; int: changed := 0)
-        []char: out := replace(byteText(text), needle, partial(@CountedReplacement\make, (state)))
-        return: (out; state\int\changed)
+        throws: copy(@(byteText\throws)) copy(@(replace\throws)) copy(@(partial\throws))
+        state :@ (body :[]char replacement; changed :int 0)
+        out :[]char replace(byteText(text), needle, partial(@(CountedReplacement\make), (state)))
+        return: (out; state\changed)
 ```
 
-[Полный исходник](source/lmx/P18.lm3). 385 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P18.lm3). 370 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

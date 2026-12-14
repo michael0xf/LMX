@@ -12,8 +12,8 @@ Cryptographic operations are grouped by task: protect contents, authenticate dat
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2219) | Authenticated encryption, hashing and secure-memory utilities. |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L10101) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| libsodium | [Help](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_libsodium.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Authenticated encryption, hashing and secure-memory utilities. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 | Apache APR-util | [Help](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Example](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Additional APR services: encoding, containers, XML and data access. |
 
 ## Related groups
@@ -57,7 +57,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `ctx` is the CTR-DRBG context that free clears and releases.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23692)
+- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21900)
 
   This function resets CTR_DRBG context to the state immediately after initial call of mbedtls_ctr_drbg_init().
 
@@ -79,7 +79,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L23692):**
+  **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21900):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
@@ -100,7 +100,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ctr_drbg.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-93)
 
-  Source: [ctr_drbg.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-352) · [LMX adapter: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23687) · [ctr_drbg.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-358) · [LMX adapter: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23687)
+  Source: [ctr_drbg.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-352) · [LMX adapter: crypto.lm2:21895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21895) · [ctr_drbg.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-358) · [LMX adapter: crypto.lm2:21895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_455beb97ea308731).
 
@@ -112,7 +112,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `ctx` is storage for a CTR-DRBG context; init prepares it for a subsequent seed call.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23699)
+- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21907)
 
   This function initializes the CTR_DRBG context, and prepares it for mbedtls_ctr_drbg_seed() or mbedtls_ctr_drbg_free().
 
@@ -136,7 +136,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L23699):**
+  **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21907):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
@@ -169,7 +169,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ctr_drbg.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-73)
 
-  Source: [ctr_drbg.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-70) · [ctr_drbg.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-233) · [LMX adapter: crypto.lm2:23687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23687)
+  Source: [ctr_drbg.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-70) · [ctr_drbg.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-233) · [LMX adapter: crypto.lm2:21895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21895)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b8598684b6849903).
 
@@ -186,7 +186,7 @@ The following methods operate on the selected family’s state and data.
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Additional input, seed and personalization use separate buffers and byte lengths. |
 | `path`, `verbose` | Path selects the seed file; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13274)
+- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11854)
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
@@ -212,7 +212,7 @@ The following methods operate on the selected family’s state and data.
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L13274):**
+  **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11854):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
@@ -220,13 +220,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-696)
 
-  Source: [ctr_drbg.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-536) · [LMX adapter: crypto.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13263) · [ctr_drbg.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-546) · [LMX adapter: crypto.lm2:13263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13263)
+  Source: [ctr_drbg.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-536) · [LMX adapter: crypto.lm2:11843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11843) · [ctr_drbg.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-546) · [LMX adapter: crypto.lm2:11843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cb40f2de2dc3a458).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13317)
+- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11897)
 
   This function updates a CTR_DRBG instance with additional data and uses it to generate random data.
 
@@ -234,7 +234,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
   #MBEDTLS_ERR_CTR_DRBG_REQUEST_TOO_BIG on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L13317):**
+  **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11897):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
@@ -274,20 +274,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-609)
 
-  Source: [ctr_drbg.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-590) · [ctr_drbg.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-487) · [LMX adapter: crypto.lm2:13298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13298)
+  Source: [ctr_drbg.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-590) · [ctr_drbg.h:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-487) · [LMX adapter: crypto.lm2:11878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11878)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_67b65cc06449db03).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16394)
+- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L14974)
 
   This function reseeds the CTR_DRBG context, that is extracts data from the entropy source.
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16394):**
+  **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L14974):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
@@ -305,13 +305,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-504)
 
-  Source: [ctr_drbg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-440) · [LMX adapter: crypto.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16382) · [ctr_drbg.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-460) · [LMX adapter: crypto.lm2:16382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16382)
+  Source: [ctr_drbg.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-440) · [LMX adapter: crypto.lm2:14962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14962) · [ctr_drbg.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-460) · [LMX adapter: crypto.lm2:14962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14962)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d9a2dc150e1dbf82).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16443)
+- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15023)
 
   - The `custom` string.
 
@@ -338,7 +338,7 @@ The following methods operate on the selected family’s state and data.
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16443):**
+  **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15023):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
@@ -382,20 +382,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-535)
 
-  Source: [ctr_drbg.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-524) · [ctr_drbg.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-301) · [LMX adapter: crypto.lm2:16422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16422)
+  Source: [ctr_drbg.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-524) · [ctr_drbg.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-301) · [LMX adapter: crypto.lm2:15002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-15002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc8321f9037746a5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10319)
+- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10099)
 
   The CTR_DRBG checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10319):**
+  **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10099):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
@@ -410,13 +410,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-949)
 
-  Source: [ctr_drbg.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-946) · [ctr_drbg.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-582) · [LMX adapter: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10263)
+  Source: [ctr_drbg.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-946) · [ctr_drbg.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-582) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_663ce0def68a6e3f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16378)
+- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L14958)
 
   This function updates the state of the CTR_DRBG context.
 
@@ -424,7 +424,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_CTR_DRBG_INPUT_TOO_BIG if
   An error from the underlying AES cipher on failure.
 
-  **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16378):**
+  **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L14958):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
@@ -458,13 +458,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-411)
 
-  Source: [ctr_drbg.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-399) · [ctr_drbg.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-463) · [LMX adapter: crypto.lm2:16366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16366)
+  Source: [ctr_drbg.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-399) · [ctr_drbg.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-463) · [LMX adapter: crypto.lm2:14946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14946)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e8fd8b71cf39b6f7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16352)
+- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14932)
 
   This function reads and updates a seed file. The seed is added to this instance.
 
@@ -495,7 +495,7 @@ The following methods operate on the selected family’s state and data.
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16352):**
+  **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14932):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
@@ -503,13 +503,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-753)
 
-  Source: [ctr_drbg.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-563) · [LMX adapter: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16341) · [ctr_drbg.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-577) · [LMX adapter: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16341)
+  Source: [ctr_drbg.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-563) · [LMX adapter: crypto.lm2:14921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14921) · [ctr_drbg.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-577) · [LMX adapter: crypto.lm2:14921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fbb736e56d7f8197).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16361)
+- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14941)
 
   This function writes a seed file.
 
@@ -538,7 +538,7 @@ The following methods operate on the selected family’s state and data.
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16361):**
+  **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14941):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
@@ -546,17 +546,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ctr_drbg.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-720)
 
-  Source: [ctr_drbg.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-550) · [LMX adapter: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16341) · [ctr_drbg.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-561) · [LMX adapter: crypto.lm2:16341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16341)
+  Source: [ctr_drbg.h:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-550) · [LMX adapter: crypto.lm2:14921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14921) · [ctr_drbg.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-561) · [LMX adapter: crypto.lm2:14921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14921)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e0a1a9b275276649).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13348)
+- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L11928)
 
   Platform-specific entropy poll callback
 
-  **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L13348):**
+  **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L11928):**
 
   ```lm2
   crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
@@ -564,13 +564,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation — source variants:** [entropy_poll.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=en#line-45) · [entropy_poll.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=en#line-152)
 
-  Source: [entropy.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=en#line-123) · [LMX adapter: crypto.lm2:13335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13335) · [entropy.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=en#line-126) · [LMX adapter: crypto.lm2:13335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13335)
+  Source: [entropy.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=en#line-123) · [LMX adapter: crypto.lm2:11915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11915) · [entropy.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fentropy.h&lang=en#line-126) · [LMX adapter: crypto.lm2:11915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9cfbd6f0266d0cf5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L12162)
+- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L10742)
 
   Inject an initial entropy seed for the random generator into secure storage.
 
@@ -586,7 +586,7 @@ The following methods operate on the selected family’s state and data.
   The library has already been initialized. It is no longer
   possible to call this function.
 
-  **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L12162):**
+  **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L10742):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
@@ -644,13 +644,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8116)
 
-  Source: [crypto_extra.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-283) · [LMX adapter: crypto.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12147) · [crypto_extra.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-352) · [LMX adapter: crypto.lm2:12147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12147)
+  Source: [crypto_extra.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-283) · [LMX adapter: crypto.lm2:10727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10727) · [crypto_extra.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-352) · [LMX adapter: crypto.lm2:10727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10727)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97fc0a479c49ae6a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L22073)
+- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20653)
 
   Generate random bytes.
 
@@ -666,7 +666,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L22073):**
+  **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20653):**
 
   ```lm2
   crypto\mbedtls\psa_generate_random(input_output input_output_size)
@@ -678,8 +678,8 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_random` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_random(output output_size)
-  int: matched := observed = expectedStatus
+  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_random(output output_size)
+  matched :int (observed = expectedStatus)
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -697,13 +697,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8098)
 
-  Source: [crypto.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4172) · [LMX adapter: crypto.lm2:22059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22059) · [crypto.h:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4196) · [LMX adapter: crypto.lm2:22059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22059)
+  Source: [crypto.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4172) · [LMX adapter: crypto.lm2:20639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20639) · [crypto.h:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4196) · [LMX adapter: crypto.lm2:20639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1c3ad50ee95cf3c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22293)
+- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20873)
 
   Force a reseed of the PSA random generator the next time it is used.
 
@@ -716,7 +716,7 @@ The following methods operate on the selected family’s state and data.
   option #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG is enabled. This
   configuration does not support explicit reseeding.
 
-  **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L22293):**
+  **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20873):**
 
   ```lm2
   crypto\mbedtls\psa_random_deplete()
@@ -748,13 +748,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8043)
 
-  Source: [crypto_extra.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-577) · [LMX adapter: crypto.lm2:22273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22273) · [crypto_extra.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-607) · [LMX adapter: crypto.lm2:22273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22273)
+  Source: [crypto_extra.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-577) · [LMX adapter: crypto.lm2:20853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20853) · [crypto_extra.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-607) · [LMX adapter: crypto.lm2:20853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20853)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0aa06343d132812b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Cryptographically secure pseudorandom number generator](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L12143)
+- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L10723)
 
   Force an immediate reseed of the PSA random generator.
 
@@ -769,7 +769,7 @@ The following methods operate on the selected family’s state and data.
   #PSA_ERROR_INSUFFICIENT_ENTROPY
   The entropy source failed.
 
-  **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L12143):**
+  **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L10723):**
 
   ```lm2
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
@@ -829,7 +829,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8021)
 
-  Source: [crypto_extra.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-505) · [LMX adapter: crypto.lm2:12128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12128) · [crypto_extra.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-575) · [LMX adapter: crypto.lm2:12128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12128)
+  Source: [crypto_extra.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-505) · [LMX adapter: crypto.lm2:10708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10708) · [crypto_extra.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-575) · [LMX adapter: crypto.lm2:10708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10708)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_86feaa9e93d6bd2e).
 
@@ -844,11 +844,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `ctx`, `len` | Context selects CTR-DRBG; len sets entropy or nonce length in bytes for the corresponding setter. |
 | `resistance`, `enabled`, `interval` | Prediction resistance enables reseeding before generation; interval specifies requests between automatic reseeds. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16473)
+- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
 
   This function sets the amount of entropy grabbed on each seed or reseed.
 
-  **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16473):**
+  **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15053):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
@@ -876,13 +876,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ctr_drbg.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-121)
 
-  Source: [ctr_drbg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-376) · [LMX adapter: crypto.lm2:16465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16465) · [ctr_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-400) · [LMX adapter: crypto.lm2:16465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16465)
+  Source: [ctr_drbg.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-376) · [LMX adapter: crypto.lm2:15045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-15045) · [ctr_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-400) · [LMX adapter: crypto.lm2:15045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-15045)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a342b96698870ca3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16461)
+- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15041)
 
   This function sets the amount of entropy grabbed as a nonce for the initial seeding.
 
@@ -892,7 +892,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED
   if the initial seeding has already taken place.
 
-  **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L16461):**
+  **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15041):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
@@ -921,13 +921,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ctr_drbg.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-127)
 
-  Source: [ctr_drbg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-403) · [LMX adapter: crypto.lm2:16448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16448) · [ctr_drbg.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-422) · [LMX adapter: crypto.lm2:16448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16448)
+  Source: [ctr_drbg.h:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-403) · [LMX adapter: crypto.lm2:15028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-15028) · [ctr_drbg.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-422) · [LMX adapter: crypto.lm2:15028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-15028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_949a89670e975fe7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16417)
+- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L14997)
 
   This function turns prediction resistance on or off. The default value is off.
 
@@ -951,7 +951,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   The first argument gives the output path. An existing file will be overwritten. Example license — Apache-2.0.
 
-  **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16417):**
+  **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L14997):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
@@ -970,17 +970,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ctr_drbg.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-115)
 
-  Source: [ctr_drbg.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-360) · [LMX adapter: crypto.lm2:16410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16410) · [ctr_drbg.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-373) · [LMX adapter: crypto.lm2:16410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16410)
+  Source: [ctr_drbg.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-360) · [LMX adapter: crypto.lm2:14990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14990) · [ctr_drbg.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-373) · [LMX adapter: crypto.lm2:14990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746ac519950cc840).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16406)
+- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L14986)
 
   This function sets the reseed interval.
 
-  **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16406):**
+  **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L14986):**
 
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
@@ -999,13 +999,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ctr_drbg.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-155)
 
-  Source: [ctr_drbg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-425) · [LMX adapter: crypto.lm2:16399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16399) · [ctr_drbg.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-437) · [LMX adapter: crypto.lm2:16399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16399)
+  Source: [ctr_drbg.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-425) · [LMX adapter: crypto.lm2:14979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14979) · [ctr_drbg.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fctr_drbg.h&lang=en#line-437) · [LMX adapter: crypto.lm2:14979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14979)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_308279c8d539fe6b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24628)
+- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L22788)
 
   Enable or disable prediction resistance in the PSA random generator.
 
@@ -1021,7 +1021,7 @@ Settings control subsequent work; a callback connects an event to an application
   Or, the random generator only has a nonvolatile seed but no entropy
   source, and prediction resistance has been requested.
 
-  **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L24628):**
+  **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L22788):**
 
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
@@ -1063,7 +1063,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [psa_crypto.c:8062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8062)
 
-  Source: [crypto_extra.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-609) · [LMX adapter: crypto.lm2:24617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24617) · [crypto_extra.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-652) · [LMX adapter: crypto.lm2:24617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24617)
+  Source: [crypto_extra.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-609) · [LMX adapter: crypto.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22777) · [crypto_extra.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-652) · [LMX adapter: crypto.lm2:22777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22777)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07f3fe407b0b91ce).
 
@@ -1078,7 +1078,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context`, `p_rng` | Random-source state required by the corresponding PSA/Mbed TLS callback interface. |
 | `output`, `output_size`, `output_length` | The random-byte output buffer, its capacity and an output pointer for actual written length. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19321)
+- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L17901)
 
   External random generator function, implemented by the platform.
 
@@ -1098,7 +1098,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A failure of the random generator hardware that isn't covered
   by #PSA_ERROR_INSUFFICIENT_ENTROPY.
 
-  **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L19321):**
+  **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L17901):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
@@ -1121,13 +1121,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  Source: [crypto_extra.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-461) · [LMX adapter: crypto.lm2:19300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19300) · [crypto_extra.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-500) · [LMX adapter: crypto.lm2:19300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19300)
+  Source: [crypto_extra.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-461) · [LMX adapter: crypto.lm2:17880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17880) · [crypto_extra.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-500) · [LMX adapter: crypto.lm2:17880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17880)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da1c18af70c51ad9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13293)
+- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L11873)
 
   The random generator function for the PSA subsystem.
 
@@ -1137,7 +1137,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   `MBEDTLS_ERR_CTR_DRBG_xxx` or
   `MBEDTLS_ERR_HMAC_DRBG_xxx` on error.
 
-  **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L13293):**
+  **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L11873):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
@@ -1182,7 +1182,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [psa_util.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-348)
 
-  Source: [psa_util.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-342) · [psa_util.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=en#line-26) · [LMX adapter: crypto.lm2:13278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13278)
+  Source: [psa_util.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-342) · [psa_util.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=en#line-26) · [LMX adapter: crypto.lm2:11858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dc98c576d164b73a).
 
@@ -1203,13 +1203,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Outputs receive domain parameters or key-storage details. Data_size is byte capacity, and data_length is the written length. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context f determines available modes/types; an OID is converted to desc. Stats receives PSA statistics. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L336)
+- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L313)
 
   Get a hash table of key modes, keyed by the name of the mode against a pointer to apr_crypto_block_key_mode_t, which in turn begins with an integer.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L336):**
+  **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L313):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
@@ -1217,19 +1217,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [apr_crypto.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-421)
 
-  Source: [apr_crypto.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-285) · [LMX adapter: crypto.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-326) · [apr_crypto.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-294) · [LMX adapter: crypto.lm2:326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-326)
+  Source: [apr_crypto.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-285) · [LMX adapter: crypto.lm2:303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-303) · [apr_crypto.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-294) · [LMX adapter: crypto.lm2:303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1287284031c59b07).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L350)
+- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L327)
 
   Get a hash table of key types, keyed by the name of the type against a pointer to apr_crypto_block_key_type_t, which in turn begins with an integer.
 
   **Result:** APR_SUCCESS for success
 
-  **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L350):**
+  **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L327):**
 
   ```lm2
   crypto\apr_util\crypto_get_block_key_types(input_types input_f)
@@ -1237,19 +1237,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [apr_crypto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-406)
 
-  Source: [apr_crypto.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-273) · [LMX adapter: crypto.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-340) · [apr_crypto.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-282) · [LMX adapter: crypto.lm2:340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-340)
+  Source: [apr_crypto.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-273) · [LMX adapter: crypto.lm2:317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-317) · [apr_crypto.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-282) · [LMX adapter: crypto.lm2:317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-317)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_34fe1c2bd4bccf18).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13428)
+- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L12008)
 
   Translate Extended Key Usage OID into description
 
   **Result:** 0 if successful, or MBEDTLS_ERR_OID_NOT_FOUND
 
-  **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L13428):**
+  **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L12008):**
 
   ```lm2
   crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
@@ -1257,17 +1257,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **Macro-generated implementation:** [oid.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-350) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
 
-  Source: [oid.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-664) · [LMX adapter: crypto.lm2:13411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13411) · [oid.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-672) · [LMX adapter: crypto.lm2:13411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13411)
+  Source: [oid.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-664) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991) · [oid.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=en#line-672) · [LMX adapter: crypto.lm2:11991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11991)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50c33fcb7711d644).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L24209)
+- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L22417)
 
   Get statistics about resource consumption related to the PSA keystore.
 
-  **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L24209):**
+  **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L22417):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
@@ -1284,13 +1284,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [psa_crypto_slot_management.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1097)
 
-  Source: [crypto_extra.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-274) · [LMX adapter: crypto.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24203) · [crypto_extra.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-281) · [LMX adapter: crypto.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24203)
+  Source: [crypto_extra.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-274) · [LMX adapter: crypto.lm2:22411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22411) · [crypto_extra.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-281) · [LMX adapter: crypto.lm2:22411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22411)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b396f17e8d85c3cc).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13027)
+- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L11607)
 
   Platform function to obtain the location and slot number of a built-in key.
 
@@ -1308,7 +1308,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - #PSA_ERROR_NOT_PERMITTED: the key exists but the requested owner
   is not allowed to access it.
 
-  **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L13027):**
+  **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L11607):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
@@ -1331,39 +1331,39 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  Source: [crypto_extra.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-702) · [LMX adapter: crypto.lm2:13007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13007) · [crypto_extra.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-746) · [LMX adapter: crypto.lm2:13007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13007)
+  Source: [crypto_extra.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-702) · [LMX adapter: crypto.lm2:11587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11587) · [crypto_extra.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-746) · [LMX adapter: crypto.lm2:11587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_360db81ae8f258fa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11800)
+- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10464)
 
   Check whether a key identifier is null.
 
   **Result:** Non-zero if the key identifier is null, zero otherwise.
 
-  **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L11800):**
+  **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10464):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
   ```
 
-  **Implementation in header — source variants:** [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2473) · [LMX adapter: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11793) · [crypto_values.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2516) · [LMX adapter: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11793)
+  **Implementation in header — source variants:** [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2473) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457) · [crypto_values.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2516) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457)
 
-  Source: [crypto_values.h:2467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2467) · [LMX adapter: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11793) · [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2473) · [LMX adapter: crypto.lm2:11793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11793)
+  Source: [crypto_values.h:2467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2467) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457) · [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2473) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3a0af4db5208e93b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23335)
+- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21543)
 
   Retrieve the algorithm policy from key attributes.
 
   **Result:** The algorithm stored in the attribute structure.
 
-  **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23335):**
+  **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21543):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
@@ -1378,15 +1378,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-413) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328)
+  **Implementation in header:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-413) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536)
 
-  Source: [crypto.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-293) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328) · [crypto.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-303) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328)
+  Source: [crypto.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-293) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536) · [crypto.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-303) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0008358dd250b106).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12978)
+- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L11558)
 
   Retrieve the attributes of a key.
 
@@ -1423,7 +1423,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12978):**
+  **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L11558):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
@@ -1446,13 +1446,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [psa_crypto.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1430)
 
-  Source: [psa_crypto.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1428) · [crypto.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-365) · [LMX adapter: crypto.lm2:12963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12963)
+  Source: [psa_crypto.c:1428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1428) · [crypto.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-365) · [LMX adapter: crypto.lm2:11543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11543)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_114826106d358049).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23410)
+- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21618)
 
   Retrieve the key size from key attributes.
 
@@ -1478,7 +1478,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L23410):**
+  **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21618):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_bits(input_attributes)
@@ -1493,21 +1493,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-441) · [LMX adapter: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23403)
+  **Implementation in header:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-441) · [LMX adapter: crypto.lm2:21611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21611)
 
-  Source: [crypto.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-353) · [LMX adapter: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23403) · [crypto.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-363) · [LMX adapter: crypto.lm2:23403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23403)
+  Source: [crypto.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-353) · [LMX adapter: crypto.lm2:21611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21611) · [crypto.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-363) · [LMX adapter: crypto.lm2:21611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21611)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3415b31f41f77440).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14910)
+- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13490)
 
   Get domain parameters for a key.
 
   **Result:** #PSA_SUCCESS \emptydescription
 
-  **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L14910):**
+  **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13490):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
@@ -1522,35 +1522,35 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-206) · [LMX adapter: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14897)
+  **Implementation in header:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-206) · [LMX adapter: crypto.lm2:13477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13477)
 
-  Source: [crypto_compat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-192) · [LMX adapter: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14897) · [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-206) · [LMX adapter: crypto.lm2:14897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14897)
+  Source: [crypto_compat.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-192) · [LMX adapter: crypto.lm2:13477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13477) · [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-206) · [LMX adapter: crypto.lm2:13477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13477)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e2aff8b879fbd621).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23342)
+- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21550)
 
   Retrieve the enrollment algorithm policy from key attributes.
 
   **Result:** The enrollment algorithm stored in the attribute structure.
 
-  **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L23342):**
+  **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21550):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
   ```
 
-  **Implementation in header:** [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-100) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328)
+  **Implementation in header:** [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-100) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536)
 
-  Source: [crypto_extra.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-94) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328) · [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-100) · [LMX adapter: crypto.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23328)
+  Source: [crypto_extra.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-94) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536) · [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-100) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_48abba759adff268).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23324)
+- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21532)
 
   Retrieve the key identifier from key attributes.
 
@@ -1558,7 +1558,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   This value is unspecified if the attribute structure declares
   the key as volatile.
 
-  **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L23324):**
+  **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21532):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_id(input_attributes)
@@ -1573,21 +1573,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-350) · [LMX adapter: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23316)
+  **Implementation in header:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-350) · [LMX adapter: crypto.lm2:21524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21524)
 
-  Source: [crypto.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-199) · [LMX adapter: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23316) · [crypto.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-211) · [LMX adapter: crypto.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23316)
+  Source: [crypto.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-199) · [LMX adapter: crypto.lm2:21524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21524) · [crypto.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-211) · [LMX adapter: crypto.lm2:21524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21524)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed98d8deed84af08).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23353)
+- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21561)
 
   Retrieve the lifetime from key attributes.
 
   **Result:** The lifetime value stored in the attribute structure.
 
-  **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L23353):**
+  **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21561):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
@@ -1602,15 +1602,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-377) · [LMX adapter: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23346)
+  **Implementation in header:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-377) · [LMX adapter: crypto.lm2:21554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21554)
 
-  Source: [crypto.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-214) · [LMX adapter: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23346) · [crypto.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-224) · [LMX adapter: crypto.lm2:23346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23346)
+  Source: [crypto.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-214) · [LMX adapter: crypto.lm2:21554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21554) · [crypto.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-224) · [LMX adapter: crypto.lm2:21554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21554)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_380511cdc0eb3f2d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14892)
+- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13472)
 
   Retrieve the slot number where a key is stored.
 
@@ -1623,7 +1623,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #PSA_ERROR_INVALID_ARGUMENT
   The key is not located in a secure element.
 
-  **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L14892):**
+  **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13472):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
@@ -1644,13 +1644,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [psa_crypto.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1456)
 
-  Source: [crypto_extra.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-108) · [LMX adapter: crypto.lm2:14881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14881) · [crypto_extra.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-130) · [LMX adapter: crypto.lm2:14881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14881)
+  Source: [crypto_extra.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-108) · [LMX adapter: crypto.lm2:13461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13461) · [crypto_extra.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-130) · [LMX adapter: crypto.lm2:13461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13461)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97b8b9f83e47237b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23364)
+- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21572)
 
   Retrieve the key type from key attributes.
 
@@ -1676,7 +1676,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L23364):**
+  **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21572):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_type(input_attributes)
@@ -1691,21 +1691,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-425) · [LMX adapter: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23357)
+  **Implementation in header:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-425) · [LMX adapter: crypto.lm2:21565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21565)
 
-  Source: [crypto.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-341) · [LMX adapter: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23357) · [crypto.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-351) · [LMX adapter: crypto.lm2:23357](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23357)
+  Source: [crypto.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-341) · [LMX adapter: crypto.lm2:21565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21565) · [crypto.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-351) · [LMX adapter: crypto.lm2:21565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21565)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e05df7dde1aac9a1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23375)
+- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21583)
 
   Retrieve the usage flags from key attributes.
 
   **Result:** The usage flags stored in the attribute structure.
 
-  **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L23375):**
+  **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21583):**
 
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
@@ -1720,35 +1720,35 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-401) · [LMX adapter: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23368)
+  **Implementation in header:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-401) · [LMX adapter: crypto.lm2:21576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21576)
 
-  Source: [crypto.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-246) · [LMX adapter: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23368) · [crypto.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-256) · [LMX adapter: crypto.lm2:23368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23368)
+  Source: [crypto.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-246) · [LMX adapter: crypto.lm2:21576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21576) · [crypto.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-256) · [LMX adapter: crypto.lm2:21576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0809f35f1fac463b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22585)
+- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L21009)
 
   Check whether a handle is null.
 
   **Result:** Non-zero if the handle is null, zero otherwise.
 
-  **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L22585):**
+  **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L21009):**
 
   ```lm2
   crypto\mbedtls\psa_key_handle_is_null(input_handle)
   ```
 
-  **Implementation in header:** [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-41) · [LMX adapter: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22578)
+  **Implementation in header:** [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-41) · [LMX adapter: crypto.lm2:21002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21002)
 
-  Source: [crypto_compat.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-35) · [LMX adapter: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22578) · [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-41) · [LMX adapter: crypto.lm2:22578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22578)
+  Source: [crypto_compat.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-35) · [LMX adapter: crypto.lm2:21002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21002) · [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-41) · [LMX adapter: crypto.lm2:21002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21002)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_72f6dfe1f4d67421).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22623)
+- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L21035)
 
   Test whether a key identifier belongs to the builtin key range.
 
@@ -1757,7 +1757,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   0
   The key identifier is not a builtin key identifier.
 
-  **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L22623):**
+  **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L21035):**
 
   ```lm2
   crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
@@ -1776,9 +1776,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   After this call the count is 1 for true and 0 for false.
 
-  **Implementation in header:** [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-696) · [LMX adapter: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22616)
+  **Implementation in header:** [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-696) · [LMX adapter: crypto.lm2:21028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21028)
 
-  Source: [crypto_extra.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-687) · [LMX adapter: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22616) · [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-696) · [LMX adapter: crypto.lm2:22616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22616)
+  Source: [crypto_extra.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-687) · [LMX adapter: crypto.lm2:21028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21028) · [crypto_extra.h:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-696) · [LMX adapter: crypto.lm2:21028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21028)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d432b0170e1b2c7).
 
@@ -1796,7 +1796,7 @@ The following methods operate on the selected family’s state and data.
 | `id1`, `id2`, `unused`, `usage_flags` | IDs are compared as key/owner identifiers; usage_flags specifies permitted operations. |
 | APR: `key`, `rec`, `f`, `p` | Rec describes the key to create, f selects a crypto context and p a pool; key receives the APR key object. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L299)
+- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L276)
 
   Create a key from the provided secret or passphrase. The key is cleaned up when the context is cleaned, and may be reused with multiple encryption or decryption operations.
 
@@ -1806,7 +1806,7 @@ The following methods operate on the selected family’s state and data.
   not known. APR_EPADDING if padding was requested but is not supported.
   APR_ENOTIMPL if not implemented.
 
-  **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L299):**
+  **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L276):**
 
   ```lm2
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
@@ -1822,33 +1822,33 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [apr_crypto.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-443)
 
-  Source: [apr_crypto.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-297) · [LMX adapter: crypto.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282) · [apr_crypto.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-313) · [LMX adapter: crypto.lm2:282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-282)
+  Source: [apr_crypto.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-297) · [LMX adapter: crypto.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-259) · [apr_crypto.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=en#line-313) · [LMX adapter: crypto.lm2:259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-259)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e6b57c375184449b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
 
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11052)
+- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10304)
 
   Compare two key owner identifiers.
 
   **Result:** Non-zero if the two key owner identifiers are equal, zero otherwise.
 
-  **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11052):**
+  **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10304):**
 
   ```lm2
   crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
   ```
 
-  **Implementation in header:** [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-57) · [LMX adapter: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11044)
+  **Implementation in header:** [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-57) · [LMX adapter: crypto.lm2:10296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10296)
 
-  Source: [crypto_platform.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-50) · [LMX adapter: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11044) · [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-57) · [LMX adapter: crypto.lm2:11044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11044)
+  Source: [crypto_platform.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-50) · [LMX adapter: crypto.lm2:10296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10296) · [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-57) · [LMX adapter: crypto.lm2:10296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10296)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2856c5b742064b40).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23399)
+- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L21607)
 
   Register a key that is already present in a secure element.
 
@@ -1878,7 +1878,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L23399):**
+  **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L21607):**
 
   ```lm2
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
@@ -1902,55 +1902,55 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:2168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2168)
 
-  Source: [crypto_extra.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-177) · [LMX adapter: crypto.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23379) · [crypto_extra.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-225) · [LMX adapter: crypto.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23379)
+  Source: [crypto_extra.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-177) · [LMX adapter: crypto.lm2:21587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21587) · [crypto_extra.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-225) · [LMX adapter: crypto.lm2:21587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21587)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_17204c5a05764cda).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11789)
+- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10453)
 
   Compare two key identifiers.
 
   **Result:** Non-zero if the two key identifier are equal, zero otherwise.
 
-  **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L11789):**
+  **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10453):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
   ```
 
-  **Implementation in header — source variants:** [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2461) · [LMX adapter: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11781) · [crypto_values.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2503) · [LMX adapter: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11781)
+  **Implementation in header — source variants:** [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2461) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445) · [crypto_values.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2503) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445)
 
-  Source: [crypto_values.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2454) · [LMX adapter: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11781) · [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2461) · [LMX adapter: crypto.lm2:11781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11781)
+  Source: [crypto_values.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2454) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445) · [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2461) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d8d2f0ed911306f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L22151)
+- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20731)
 
   Utility to initialize a key identifier at runtime.
 
-  **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L22151):**
+  **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20731):**
 
   ```lm2
   crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
   ```
 
-  **Implementation in header — source variants:** [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2446) · [LMX adapter: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22143) · [crypto_values.h:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2489) · [LMX adapter: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22143)
+  **Implementation in header — source variants:** [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2446) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723) · [crypto_values.h:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2489) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723)
 
-  Source: [crypto_values.h:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2441) · [LMX adapter: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22143) · [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2446) · [LMX adapter: crypto.lm2:22143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22143)
+  Source: [crypto_values.h:2441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2441) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723) · [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2446) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d339486c2b186c34).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24398)
+- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L22606)
 
   Remove the slot number attribute from a key attribute structure.
 
-  **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L24398):**
+  **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L22606):**
 
   ```lm2
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
@@ -1963,15 +1963,15 @@ The following methods operate on the selected family’s state and data.
 
   </details>
 
-  **Implementation in header:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-171) · [LMX adapter: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24393)
+  **Implementation in header:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-171) · [LMX adapter: crypto.lm2:22601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22601)
 
-  Source: [crypto_extra.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-165) · [LMX adapter: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24393) · [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-171) · [LMX adapter: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24393)
+  Source: [crypto_extra.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-165) · [LMX adapter: crypto.lm2:22601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22601) · [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-171) · [LMX adapter: crypto.lm2:22601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7ba8dea76774ea30).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12935)
+- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11515)
 
   Make a copy of a key.
 
@@ -2000,7 +2000,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L12935):**
+  **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11515):**
 
   ```lm2
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
@@ -2055,13 +2055,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2214)
 
-  Source: [crypto.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-439) · [LMX adapter: crypto.lm2:12908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12908) · [crypto.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-527) · [LMX adapter: crypto.lm2:12908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12908)
+  Source: [crypto.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-439) · [LMX adapter: crypto.lm2:11488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11488) · [crypto.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-527) · [LMX adapter: crypto.lm2:11488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11488)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56379ca82025008b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13054)
+- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L11634)
 
   Export a key in binary format.
 
@@ -2086,7 +2086,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L13054):**
+  **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L11634):**
 
   ```lm2
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
@@ -2155,13 +2155,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1507)
 
-  Source: [crypto.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-668) · [LMX adapter: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13032) · [crypto.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-756) · [LMX adapter: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13032)
+  Source: [crypto.h:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-668) · [LMX adapter: crypto.lm2:11612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11612) · [crypto.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-756) · [LMX adapter: crypto.lm2:11612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_36428e07a814dc8a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13072)
+- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L11652)
 
   Export a public key or the public part of a key pair in binary format.
 
@@ -2186,7 +2186,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L13072):**
+  **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L11652):**
 
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
@@ -2239,29 +2239,29 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1622)
 
-  Source: [crypto.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-761) · [LMX adapter: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13032) · [crypto.h:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-831) · [LMX adapter: crypto.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13032)
+  Source: [crypto.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-761) · [LMX adapter: crypto.lm2:11612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11612) · [crypto.h:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-831) · [LMX adapter: crypto.lm2:11612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11612)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3f32d77fd54bfc62).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24429)
+- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L22637)
 
-  **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L24429):**
+  **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L22637):**
 
   ```lm2
   crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
   ```
 
-  **Implementation in header:** [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-383) · [LMX adapter: crypto.lm2:24424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24424)
+  **Implementation in header:** [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-383) · [LMX adapter: crypto.lm2:22632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22632)
 
-  Source: [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-383) · [LMX adapter: crypto.lm2:24424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24424)
+  Source: [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-383) · [LMX adapter: crypto.lm2:22632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22632)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c6d82173d48f20e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14762)
+- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L13342)
 
   Generate a key or key pair.
 
@@ -2288,7 +2288,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L14762):**
+  **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L13342):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key(input_attributes input_key)
@@ -2300,8 +2300,8 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_generate_key(attributes key)
-  int: matched := observed = expectedStatus
+  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_key(attributes key)
+  matched :int (observed = expectedStatus)
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -2331,13 +2331,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8361)
 
-  Source: [crypto.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4199) · [LMX adapter: crypto.lm2:14743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14743) · [crypto.h:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4247) · [LMX adapter: crypto.lm2:14743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14743)
+  Source: [crypto.h:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4199) · [LMX adapter: crypto.lm2:13323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13323) · [crypto.h:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4247) · [LMX adapter: crypto.lm2:13323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13323)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5eab350cca19aac6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14708)
+- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13288)
 
   Generate a key or key pair using custom production parameters.
 
@@ -2364,7 +2364,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L14708):**
+  **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13288):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
@@ -2389,13 +2389,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8258)
 
-  Source: [crypto.h:4250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4250) · [LMX adapter: crypto.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14681) · [crypto.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4300) · [LMX adapter: crypto.lm2:14681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14681)
+  Source: [crypto.h:4250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4250) · [LMX adapter: crypto.lm2:13261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13261) · [crypto.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4300) · [LMX adapter: crypto.lm2:13261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d3d09de78b4b7f7a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14738)
+- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13318)
 
   Generate a key or key pair using custom production parameters.
 
@@ -2422,7 +2422,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14738):**
+  **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13318):**
 
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
@@ -2443,13 +2443,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:8349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8349)
 
-  Source: [crypto.h:4312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4312) · [LMX adapter: crypto.lm2:14713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14713) · [crypto.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4357) · [LMX adapter: crypto.lm2:14713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14713)
+  Source: [crypto.h:4312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4312) · [LMX adapter: crypto.lm2:13293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13293) · [crypto.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-4357) · [LMX adapter: crypto.lm2:13293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13293)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f6ddab44e2b96875).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14676)
+- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L13256)
 
   Import a key in binary format.
 
@@ -2501,7 +2501,7 @@ The following methods operate on the selected family’s state and data.
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L14676):**
+  **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L13256):**
 
   ```lm2
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
@@ -2538,13 +2538,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2077)
 
-  Source: [crypto.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-590) · [LMX adapter: crypto.lm2:14646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14646) · [crypto.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-661) · [LMX adapter: crypto.lm2:14646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14646)
+  Source: [crypto.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-590) · [LMX adapter: crypto.lm2:13226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13226) · [crypto.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-661) · [LMX adapter: crypto.lm2:13226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-13226)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8a9a7e5029f3f69e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13002)
+- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L11582)
 
   Open a handle to an existing persistent key.
 
@@ -2574,7 +2574,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L13002):**
+  **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L11582):**
 
   ```lm2
   crypto\mbedtls\psa_open_key(input_key input_handle)
@@ -2616,13 +2616,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto_slot_management.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-993)
 
-  Source: [crypto_compat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-46) · [LMX adapter: crypto.lm2:12983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12983) · [crypto_compat.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-106) · [LMX adapter: crypto.lm2:12983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12983)
+  Source: [crypto_compat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-46) · [LMX adapter: crypto.lm2:11563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11563) · [crypto_compat.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-106) · [LMX adapter: crypto.lm2:11563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11563)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_175459306a2ac958).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11831)
+- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L10495)
 
   Remove non-essential copies of key material from memory.
 
@@ -2635,7 +2635,7 @@ The following methods operate on the selected family’s state and data.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L11831):**
+  **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L10495):**
 
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
@@ -2657,7 +2657,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [psa_crypto_slot_management.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1062)
 
-  Source: [crypto.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-416) · [LMX adapter: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11804) · [crypto.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-437) · [LMX adapter: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11804)
+  Source: [crypto.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-416) · [LMX adapter: crypto.lm2:10468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10468) · [crypto.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-437) · [LMX adapter: crypto.lm2:10468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b3272164aee9fc17).
 
@@ -2673,11 +2673,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Algorithms, key width in bits, type and permitted operations use the corresponding PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | Lifetime/slot selects storage; domain parameters use a buffer with a byte length. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20593)
+- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19173)
 
   Set the owner identifier of a key.
 
-  **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L20593):**
+  **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19173):**
 
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
@@ -2697,15 +2697,15 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-357) · [LMX adapter: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20586)
+  **Implementation in header:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-357) · [LMX adapter: crypto.lm2:19166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19166)
 
-  Source: [crypto.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-152) · [LMX adapter: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20586) · [crypto.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-166) · [LMX adapter: crypto.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20586)
+  Source: [crypto.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-152) · [LMX adapter: crypto.lm2:19166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19166) · [crypto.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-166) · [LMX adapter: crypto.lm2:19166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19166)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_921becc629760384).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20630)
+- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19210)
 
   Declare the permitted algorithm policy for a key.
 
@@ -2729,7 +2729,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20630):**
+  **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19210):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
@@ -2765,15 +2765,15 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-407) · [LMX adapter: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20623)
+  **Implementation in header:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-407) · [LMX adapter: crypto.lm2:19203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19203)
 
-  Source: [crypto.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-259) · [LMX adapter: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20623) · [crypto.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-289) · [LMX adapter: crypto.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20623)
+  Source: [crypto.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-259) · [LMX adapter: crypto.lm2:19203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19203) · [crypto.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-289) · [LMX adapter: crypto.lm2:19203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19203)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6308fe37ce21fcce).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20710)
+- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19290)
 
   Declare the size of a key.
 
@@ -2797,7 +2797,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L20710):**
+  **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19290):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
@@ -2814,22 +2814,22 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-431) · [LMX adapter: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20702)
+  **Implementation in header:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-431) · [LMX adapter: crypto.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19282)
 
-  Source: [crypto.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-324) · [LMX adapter: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20702) · [crypto.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-338) · [LMX adapter: crypto.lm2:20702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20702)
+  Source: [crypto.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-324) · [LMX adapter: crypto.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19282) · [crypto.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-338) · [LMX adapter: crypto.lm2:19282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19282)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b1f5095376cf0030).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20685)
+- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19265)
 
   Set domain parameters for a key.
 
   **Result:** #PSA_SUCCESS \emptydescription
   #PSA_ERROR_NOT_SUPPORTED \emptydescription
 
-  **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L20685):**
+  **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19265):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
@@ -2845,19 +2845,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-180) · [LMX adapter: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20672)
+  **Implementation in header:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-180) · [LMX adapter: crypto.lm2:19252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19252)
 
-  Source: [crypto_compat.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-164) · [LMX adapter: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20672) · [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-180) · [LMX adapter: crypto.lm2:20672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20672)
+  Source: [crypto_compat.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-164) · [LMX adapter: crypto.lm2:19252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19252) · [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-180) · [LMX adapter: crypto.lm2:19252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19252)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a8ee265c43da89e3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20619)
+- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19199)
 
   Declare the enrollment algorithm for a key.
 
-  **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L20619):**
+  **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19199):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
@@ -2880,19 +2880,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-87) · [LMX adapter: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20611)
+  **Implementation in header:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-87) · [LMX adapter: crypto.lm2:19191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19191)
 
-  Source: [crypto_extra.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-68) · [LMX adapter: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20611) · [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-87) · [LMX adapter: crypto.lm2:20611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20611)
+  Source: [crypto_extra.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-68) · [LMX adapter: crypto.lm2:19191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19191) · [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-87) · [LMX adapter: crypto.lm2:19191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0c721f788f7ae8d9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20606)
+- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19186)
 
   Declare a key as persistent and set its key identifier.
 
-  **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L20606):**
+  **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19186):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
@@ -2919,19 +2919,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-335) · [LMX adapter: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20598)
+  **Implementation in header:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-335) · [LMX adapter: crypto.lm2:19178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19178)
 
-  Source: [crypto.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-124) · [LMX adapter: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20598) · [crypto.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-148) · [LMX adapter: crypto.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20598)
+  Source: [crypto.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-124) · [LMX adapter: crypto.lm2:19178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19178) · [crypto.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-148) · [LMX adapter: crypto.lm2:19178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ffebab96f87c574).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20643)
+- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19223)
 
   Set the location of a persistent key.
 
-  **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L20643):**
+  **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19223):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
@@ -2960,19 +2960,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-364) · [LMX adapter: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20635)
+  **Implementation in header:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-364) · [LMX adapter: crypto.lm2:19215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19215)
 
-  Source: [crypto.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-170) · [LMX adapter: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20635) · [crypto.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-196) · [LMX adapter: crypto.lm2:20635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20635)
+  Source: [crypto.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-170) · [LMX adapter: crypto.lm2:19215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19215) · [crypto.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-196) · [LMX adapter: crypto.lm2:19215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19215)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_78a813d9f2ede865).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20655)
+- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19235)
 
   Choose the slot number where a key is stored.
 
-  **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L20655):**
+  **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19235):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
@@ -3014,15 +3014,15 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-157) · [LMX adapter: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20648)
+  **Implementation in header:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-157) · [LMX adapter: crypto.lm2:19228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19228)
 
-  Source: [crypto_extra.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-134) · [LMX adapter: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20648) · [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-157) · [LMX adapter: crypto.lm2:20648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20648)
+  Source: [crypto_extra.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-134) · [LMX adapter: crypto.lm2:19228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19228) · [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-157) · [LMX adapter: crypto.lm2:19228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8f3143edf734a7dc).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20667)
+- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19247)
 
   Declare the type of a key.
 
@@ -3046,7 +3046,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L20667):**
+  **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19247):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
@@ -3064,15 +3064,15 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-419) · [LMX adapter: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20660)
+  **Implementation in header:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-419) · [LMX adapter: crypto.lm2:19240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19240)
 
-  Source: [crypto.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-306) · [LMX adapter: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20660) · [crypto.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-320) · [LMX adapter: crypto.lm2:20660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20660)
+  Source: [crypto.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-306) · [LMX adapter: crypto.lm2:19240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19240) · [crypto.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-320) · [LMX adapter: crypto.lm2:19240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19240)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2f72625e999e0a93).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20697)
+- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19277)
 
   Declare usage flags for a key.
 
@@ -3096,7 +3096,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L20697):**
+  **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19277):**
 
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
@@ -3118,9 +3118,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-394) · [LMX adapter: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20690)
+  **Implementation in header:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-394) · [LMX adapter: crypto.lm2:19270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19270)
 
-  Source: [crypto.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-227) · [LMX adapter: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20690) · [crypto.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-243) · [LMX adapter: crypto.lm2:20690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20690)
+  Source: [crypto.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-227) · [LMX adapter: crypto.lm2:19270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19270) · [crypto.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-243) · [LMX adapter: crypto.lm2:19270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-19270)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c563c077f97f186).
 
@@ -3132,7 +3132,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is closed with psa_close_key; `key` is destroyed with psa_destroy_key. These are distinct operations on a handle and the key itself.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22599)
+- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L21023)
 
   Close a key handle.
 
@@ -3145,7 +3145,7 @@ Completion operations close an exchange or release resources owned by an object.
   It is implementation-dependent whether a failure to initialize
   results in this error code.
 
-  **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L22599):**
+  **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L21023):**
 
   ```lm2
   crypto\mbedtls\psa_close_key(input_handle)
@@ -3157,8 +3157,8 @@ Completion operations close an exchange or release resources owned by an object.
   Call `psa_close_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  crypto\mbedtls\psa_status_t: observed := crypto\mbedtls\psa_close_key(handle)
-  int: matched := observed = expectedStatus
+  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_close_key(handle)
+  matched :int (observed = expectedStatus)
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
@@ -3195,13 +3195,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [psa_crypto_slot_management.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1021)
 
-  Source: [crypto_compat.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-109) · [LMX adapter: crypto.lm2:22589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22589) · [crypto_compat.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-147) · [LMX adapter: crypto.lm2:22589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22589)
+  Source: [crypto_compat.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-109) · [LMX adapter: crypto.lm2:21013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21013) · [crypto_compat.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-147) · [LMX adapter: crypto.lm2:21013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfd2c111724eb6f1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11822)
+- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L10486)
 
   Destroy a key.
 
@@ -3251,7 +3251,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   Example license — Apache-2.0.
 
-  **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11822):**
+  **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L10486):**
 
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
@@ -3283,7 +3283,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [psa_crypto.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1280)
 
-  Source: [crypto.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-532) · [LMX adapter: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11804) · [crypto.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-582) · [LMX adapter: crypto.lm2:11804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11804)
+  Source: [crypto.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-532) · [LMX adapter: crypto.lm2:10468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10468) · [crypto.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-582) · [LMX adapter: crypto.lm2:10468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10468)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9d116f3a57e2e9c8).
 
@@ -3295,11 +3295,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Init functions take no arguments and return an empty attributes/policy value. In reset, `attributes` is the mutable object whose properties are cleared.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L22234)
+- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20814)
 
   Return an initial value for a key attributes structure.
 
-  **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L22234):**
+  **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20814):**
 
   ```lm2
   crypto\mbedtls\psa_key_attributes_init()
@@ -3319,35 +3319,35 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   Calling `run` yields a `psa_key_attributes_t` value that another method of the same input type can receive.
 
-  **Implementation in header:** [crypto_struct.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-329) · [LMX adapter: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22228)
+  **Implementation in header:** [crypto_struct.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-329) · [LMX adapter: crypto.lm2:20808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20808)
 
-  Source: [crypto.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-120) · [LMX adapter: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22228) · [crypto.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-122) · [LMX adapter: crypto.lm2:22228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22228)
+  Source: [crypto.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-120) · [LMX adapter: crypto.lm2:20808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20808) · [crypto.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-122) · [LMX adapter: crypto.lm2:20808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20808)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25848a56a473e3c9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22322)
+- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20902)
 
-  **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L22322):**
+  **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20902):**
 
   ```lm2
   crypto\mbedtls\psa_key_policy_init()
   ```
 
-  **Implementation in header:** [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-276) · [LMX adapter: crypto.lm2:22317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22317)
+  **Implementation in header:** [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-276) · [LMX adapter: crypto.lm2:20897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20897)
 
-  Source: [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-276) · [LMX adapter: crypto.lm2:22317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22317)
+  Source: [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-276) · [LMX adapter: crypto.lm2:20897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20897)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_498dc6b67f4b294c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24404)
+- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L22612)
 
   Reset a key attribute structure to a freshly initialized state.
 
-  **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L24404):**
+  **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L22612):**
 
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
@@ -3368,7 +3368,7 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   **C implementation:** [psa_crypto_client.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_client.c&lang=en#line-17)
 
-  Source: [crypto.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-396) · [LMX adapter: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24393) · [crypto.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-408) · [LMX adapter: crypto.lm2:24393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24393)
+  Source: [crypto.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-396) · [LMX adapter: crypto.lm2:22601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22601) · [crypto.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=en#line-408) · [LMX adapter: crypto.lm2:22601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22601)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51fc337a8a649b25).
 
@@ -3388,9 +3388,9 @@ The following methods operate on the selected family’s state and data.
 | `seed` | A seed selects deterministic pair creation or encapsulation; its size depends on the selected variant and operation. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | These queries take no arguments and return byte sizes for their family. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
+- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
 
-  **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560):**
+  **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
 
   ```lm2
   crypto\libsodium\crypto_kem_ciphertextbytes()
@@ -3398,15 +3398,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-16)
 
-  Source: [crypto_kem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_ed5b587a38202c0c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4170)
+- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3815)
 
-  **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L4170):**
+  **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3815):**
 
   ```lm2
   crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
@@ -3414,15 +3414,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-59)
 
-  Source: [crypto_kem.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-62) · [LMX adapter: crypto.lm2:4161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4161)
+  Source: [crypto_kem.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-62) · [LMX adapter: crypto.lm2:3806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-3806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_cf7dc0358fbc897f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5028)
+- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4673)
 
-  **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L5028):**
+  **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4673):**
 
   ```lm2
   crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
@@ -3430,15 +3430,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-53)
 
-  Source: [crypto_kem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-57) · [LMX adapter: crypto.lm2:5019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5019)
+  Source: [crypto_kem.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-57) · [LMX adapter: crypto.lm2:4664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4664)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_2ce5feaa4a4b782f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8664)
+- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8309)
 
-  **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8664):**
+  **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8309):**
 
   ```lm2
   crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
@@ -3446,15 +3446,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-47)
 
-  Source: [crypto_kem.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-53) · [LMX adapter: crypto.lm2:8634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8634)
+  Source: [crypto_kem.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-53) · [LMX adapter: crypto.lm2:8279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-8279)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5de46926a51e1e7f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
+- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
 
-  **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7565):**
+  **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
@@ -3462,15 +3462,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-17)
 
-  Source: [crypto_kem_mlkem768.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_mlkem768.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b748aa34f98f4f3d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
+- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6071)
 
-  **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
+  **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6071):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
@@ -3478,15 +3478,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-60)
 
-  Source: [crypto_kem_mlkem768.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-61) · [LMX adapter: crypto.lm2:6415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6415)
+  Source: [crypto_kem_mlkem768.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-61) · [LMX adapter: crypto.lm2:6060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6060)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_7a6c23682ed7acc3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6366)
+- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6011)
 
-  **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6366):**
+  **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6011):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
@@ -3494,15 +3494,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-47)
 
-  Source: [crypto_kem_mlkem768.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6355)
+  Source: [crypto_kem_mlkem768.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6000)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_73cc8b943eab5831).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6383)
+- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6028)
 
-  **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6383):**
+  **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6028):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -3510,15 +3510,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-53)
 
-  Source: [crypto_kem_mlkem768.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-54) · [LMX adapter: crypto.lm2:6371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6371)
+  Source: [crypto_kem_mlkem768.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-54) · [LMX adapter: crypto.lm2:6016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_103a5f7c66edaf53).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6410)
+- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6055)
 
-  **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6410):**
+  **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6055):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
@@ -3526,15 +3526,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-41)
 
-  Source: [crypto_kem_mlkem768.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6403)
+  Source: [crypto_kem_mlkem768.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6048)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_0fdce1470adf3ae8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
+- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
 
-  **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7570):**
+  **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
@@ -3542,15 +3542,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-5)
 
-  Source: [crypto_kem_mlkem768.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_mlkem768.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5c8c3cd9a31e69ae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
+- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
 
-  **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7575):**
+  **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
@@ -3558,15 +3558,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-11)
 
-  Source: [crypto_kem_mlkem768.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_mlkem768.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b8596708f69e6302).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6398)
+- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6043)
 
-  **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6398):**
+  **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6043):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
@@ -3574,15 +3574,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-35)
 
-  Source: [crypto_kem_mlkem768.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6388)
+  Source: [crypto_kem_mlkem768.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6033)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_f34c612a1c149b22).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
+- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
 
-  **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7580):**
+  **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_seedbytes()
@@ -3590,15 +3590,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-29)
 
-  Source: [crypto_kem_mlkem768.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_mlkem768.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_96bec7459757ed16).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
+- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
 
-  **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7585):**
+  **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
 
   ```lm2
   crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
@@ -3606,15 +3606,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_mlkem768.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-23)
 
-  Source: [crypto_kem_mlkem768.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_mlkem768.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b0608a8673f2283a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6688)
+- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6333)
 
-  **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6688):**
+  **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6333):**
 
   ```lm2
   crypto\libsodium\crypto_kem_primitive()
@@ -3622,15 +3622,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-34)
 
-  Source: [crypto_kem.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-45) · [LMX adapter: crypto.lm2:6658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6658)
+  Source: [crypto_kem.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-45) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6303)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_60c050c7625725ca).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
+- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
 
-  **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7590):**
+  **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
 
   ```lm2
   crypto\libsodium\crypto_kem_publickeybytes()
@@ -3638,15 +3638,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-4)
 
-  Source: [crypto_kem.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_26e1642efecc152f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
+- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
 
-  **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7595):**
+  **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
 
   ```lm2
   crypto\libsodium\crypto_kem_secretkeybytes()
@@ -3654,15 +3654,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-10)
 
-  Source: [crypto_kem.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_b4c08504ed965d12).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5070)
+- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4715)
 
-  **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L5070):**
+  **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4715):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
@@ -3670,15 +3670,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-40)
 
-  Source: [crypto_kem.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-48) · [LMX adapter: crypto.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5032)
+  Source: [crypto_kem.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-48) · [LMX adapter: crypto.lm2:4677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4677)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_4b8e12107d1e6f3b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
+- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
 
-  **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7600):**
+  **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
 
   ```lm2
   crypto\libsodium\crypto_kem_seedbytes()
@@ -3697,15 +3697,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-28)
 
-  Source: [crypto_kem.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-41) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-41) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_baa304d239a9b5b6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
+- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
 
-  **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7605):**
+  **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
 
   ```lm2
   crypto\libsodium\crypto_kem_sharedsecretbytes()
@@ -3713,15 +3713,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [crypto_kem.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-22)
 
-  Source: [crypto_kem.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-37) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=en#line-37) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_386499b5508372e1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
+- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
 
-  **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7610):**
+  **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
@@ -3729,15 +3729,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-66)
 
-  Source: [crypto_kem_xwing.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_xwing.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-25) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_bf8bf6376330ead4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6500)
+- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6145)
 
-  **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6500):**
+  **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6145):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
@@ -3745,15 +3745,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-170)
 
-  Source: [crypto_kem_xwing.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-60) · [LMX adapter: crypto.lm2:6489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6489)
+  Source: [crypto_kem_xwing.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-60) · [LMX adapter: crypto.lm2:6134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_e249b994dbd2e30a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6441)
+- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6086)
 
-  **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6441):**
+  **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6086):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
@@ -3761,15 +3761,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-155)
 
-  Source: [crypto_kem_xwing.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6431)
+  Source: [crypto_kem_xwing.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-47) · [LMX adapter: crypto.lm2:6076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6076)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c14754f4454be148).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6457)
+- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6102)
 
-  **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6457):**
+  **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6102):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
@@ -3777,15 +3777,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-118)
 
-  Source: [crypto_kem_xwing.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-53) · [LMX adapter: crypto.lm2:6446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6446)
+  Source: [crypto_kem_xwing.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-53) · [LMX adapter: crypto.lm2:6091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6091)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_083a3b5cf25a3772).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
+- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6129)
 
-  **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6484):**
+  **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6129):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
@@ -3793,15 +3793,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-105)
 
-  Source: [crypto_kem_xwing.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6477)
+  Source: [crypto_kem_xwing.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-42) · [LMX adapter: crypto.lm2:6122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_955b1af980cf9e49).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
+- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
 
-  **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7615):**
+  **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_publickeybytes()
@@ -3809,15 +3809,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-54)
 
-  Source: [crypto_kem_xwing.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_xwing.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_5f5bcde4486fcaab).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
+- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
 
-  **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7620):**
+  **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_secretkeybytes()
@@ -3825,15 +3825,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-60)
 
-  Source: [crypto_kem_xwing.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_xwing.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_384428c86de8222f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6472)
+- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6117)
 
-  **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6472):**
+  **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6117):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
@@ -3841,15 +3841,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-84)
 
-  Source: [crypto_kem_xwing.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6462)
+  Source: [crypto_kem_xwing.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-36) · [LMX adapter: crypto.lm2:6107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6107)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_c44e11a3866f420b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
+- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
 
-  **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625):**
+  **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_seedbytes()
@@ -3857,15 +3857,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-78)
 
-  Source: [crypto_kem_xwing.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_xwing.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-33) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_93c3381bc75052d7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: NaCl (software)](https://en.wikipedia.org/wiki/NaCl_%28software%29) · [Repository: libsodium](https://github.com/jedisct1/libsodium)
 
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
+- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
 
-  **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630):**
+  **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
 
   ```lm2
   crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
@@ -3873,7 +3873,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [kem_xwing.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-72)
 
-  Source: [crypto_kem_xwing.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6789)
+  Source: [crypto_kem_xwing.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=en#line-29) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6434)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_libsodium.md#method-capi_39ab17741e8e32c1).
 
@@ -3891,11 +3891,11 @@ Key wrapping protects key material for storage or transfer under another key.
 | `output`, `out_size`, `out_len` | The output buffer has out_size bytes; out_len receives the size of the recovered key material or wrapped result. |
 | `verbose` | A nonzero value enables detailed self-test output. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L24086)
+- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L22294)
 
   This function releases and clears the specified key wrapping context and underlying cipher sub-context.
 
-  **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L24086):**
+  **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L22294):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
@@ -3910,17 +3910,17 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-103)
 
-  Source: [nist_kw.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-100) · [nist_kw.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-91) · [LMX adapter: crypto.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24081)
+  Source: [nist_kw.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-100) · [nist_kw.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-91) · [LMX adapter: crypto.lm2:22289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fec3a4431fd517da).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L24093)
+- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L22301)
 
   This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
 
-  **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L24093):**
+  **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L22301):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
@@ -3935,20 +3935,20 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-46)
 
-  Source: [nist_kw.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-43) · [nist_kw.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-59) · [LMX adapter: crypto.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24081)
+  Source: [nist_kw.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-43) · [nist_kw.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-59) · [LMX adapter: crypto.lm2:22289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22289)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4348fb2694c57fc2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10382)
+- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10162)
 
   The key wrapping checkup routine.
 
   **Result:** `0` on success.
   `1` on failure.
 
-  **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10382):**
+  **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10162):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
@@ -3970,13 +3970,13 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-584)
 
-  Source: [nist_kw.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-153) · [LMX adapter: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10263) · [nist_kw.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-159) · [LMX adapter: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10263)
+  Source: [nist_kw.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-153) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043) · [nist_kw.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-159) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e823aa7929f9da55).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18823)
+- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17403)
 
   This function initializes the key wrapping context set in the ctx parameter and sets the encryption key.
 
@@ -3986,7 +3986,7 @@ Key wrapping protects key material for storage or transfer under another key.
   which are not supported.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L18823):**
+  **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17403):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
@@ -3994,13 +3994,13 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-51)
 
-  Source: [nist_kw.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-69) · [LMX adapter: crypto.lm2:18806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18806) · [nist_kw.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-85) · [LMX adapter: crypto.lm2:18806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18806)
+  Source: [nist_kw.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-69) · [LMX adapter: crypto.lm2:17386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17386) · [nist_kw.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-85) · [LMX adapter: crypto.lm2:17386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17386)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_829d6f6424cb7fd6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18853)
+- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17433)
 
   This function decrypts a buffer using key wrapping.
 
@@ -4009,7 +4009,7 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_AUTH_FAILED` for verification failure of the ciphertext.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L18853):**
+  **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17433):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -4025,13 +4025,13 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-323)
 
-  Source: [nist_kw.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-319) · [nist_kw.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-124) · [LMX adapter: crypto.lm2:18828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18828)
+  Source: [nist_kw.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-319) · [nist_kw.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-124) · [LMX adapter: crypto.lm2:17408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ca0270b9300e4117).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18871)
+- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17451)
 
   This function encrypts a buffer using key wrapping.
 
@@ -4039,7 +4039,7 @@ Key wrapping protects key material for storage or transfer under another key.
   `MBEDTLS_ERR_CIPHER_BAD_INPUT_DATA` for invalid input length.
   cipher-specific error code on failure of the underlying cipher.
 
-  **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L18871):**
+  **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17451):**
 
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
@@ -4055,7 +4055,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   **C implementation:** [nist_kw.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-129)
 
-  Source: [nist_kw.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-125) · [nist_kw.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-99) · [LMX adapter: crypto.lm2:18828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18828)
+  Source: [nist_kw.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-125) · [nist_kw.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fnist_kw.h&lang=en#line-99) · [LMX adapter: crypto.lm2:17408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17408)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d87a0427be11e322).
 
@@ -4079,7 +4079,7 @@ The following methods operate on the selected family’s state and data.
 | `swap`, `r`, `ret`, `verbose` | Swap controls conditional swapping; r/ret receives specific check results, and verbose enables self-test output. |
 | `count`, `p`, `fout` | `count` is the MPI shift distance in bits. For `write_file`, `p` is the prefix and `fout` the output stream; `fout = NULL` selects standard output. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18518)
+- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17098)
 
   Perform an unsigned addition of MPIs: X = |A| + |B|
 
@@ -4087,7 +4087,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18518):**
+  **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17098):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
@@ -4102,13 +4102,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1005)
 
-  Source: [bignum.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1002) · [bignum.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-685) · [LMX adapter: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18507)
+  Source: [bignum.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1002) · [bignum.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-685) · [LMX adapter: crypto.lm2:17087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fcea906db8a0f111).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18443)
+- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17023)
 
   Perform a signed addition of an MPI and an integer: X = A + b
 
@@ -4116,7 +4116,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L18443):**
+  **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17023):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
@@ -4131,13 +4131,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1166)
 
-  Source: [bignum.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1163) · [bignum.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-742) · [LMX adapter: crypto.lm2:18431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18431)
+  Source: [bignum.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1163) · [bignum.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-742) · [LMX adapter: crypto.lm2:17011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_748c10f26a48f6fa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18528)
+- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17108)
 
   Perform a signed addition of MPIs: X = A + B
 
@@ -4145,7 +4145,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18528):**
+  **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17108):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
@@ -4160,20 +4160,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1150)
 
-  Source: [bignum.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1147) · [bignum.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-714) · [LMX adapter: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18507)
+  Source: [bignum.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1147) · [bignum.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-714) · [LMX adapter: crypto.lm2:17087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1373396492825af).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23180)
+- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21388)
 
   Return the number of bits up to and including the most significant bit of value `1.`
 
   **Result:** The number of bits up to and including the most
   significant bit of value `1.`
 
-  **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L23180):**
+  **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21388):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
@@ -4185,8 +4185,8 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `mbedtls_mpi_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed := crypto\mbedtls\mbedtls_mpi_bitlen(X)
-  int: matches := observed = expected
+  observed :size_t crypto\mbedtls\mbedtls_mpi_bitlen(X)
+  matches :int (observed = expected)
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -4203,13 +4203,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-478)
 
-  Source: [bignum.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-475) · [bignum.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-430) · [LMX adapter: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23173)
+  Source: [bignum.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-475) · [bignum.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-430) · [LMX adapter: crypto.lm2:21381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5feb1e07ff2962e4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L23161)
+- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L21369)
 
   Compare the absolute values of two MPIs.
 
@@ -4217,7 +4217,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `|X|` is lesser than `|Y|`.
   `0` if `|X|` is equal to `|Y|`.
 
-  **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L23161):**
+  **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L21369):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
@@ -4232,13 +4232,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-899)
 
-  Source: [bignum.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-896) · [bignum.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-631) · [LMX adapter: crypto.lm2:23153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23153)
+  Source: [bignum.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-896) · [bignum.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-631) · [LMX adapter: crypto.lm2:21361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_355462bba370480f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L14197)
+- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L12777)
 
   Compare an MPI with an integer.
 
@@ -4246,7 +4246,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `z.`
   `0` if `X` is equal to `z.`
 
-  **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L14197):**
+  **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L12777):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
@@ -4261,13 +4261,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-989)
 
-  Source: [bignum.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-986) · [bignum.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-673) · [LMX adapter: crypto.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14188)
+  Source: [bignum.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-986) · [bignum.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-673) · [LMX adapter: crypto.lm2:12768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12768)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7a36eed3e5225042).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L23169)
+- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L21377)
 
   Compare two MPIs.
 
@@ -4275,7 +4275,7 @@ The following methods operate on the selected family’s state and data.
   \c -1 if `X` is lesser than `Y.`
   `0` if `X` is equal to `Y.`
 
-  **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L23169):**
+  **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L21377):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
@@ -4290,13 +4290,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-940)
 
-  Source: [bignum.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-937) · [bignum.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-643) · [LMX adapter: crypto.lm2:23153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23153)
+  Source: [bignum.c:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-937) · [bignum.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-643) · [LMX adapter: crypto.lm2:21361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21361)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_11dec85cdef97aea).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18426)
+- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17006)
 
   Make a copy of an MPI.
 
@@ -4304,7 +4304,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18426):**
+  **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17006):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
@@ -4327,13 +4327,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-307)
 
-  Source: [bignum.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-299) · [bignum.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-293) · [LMX adapter: crypto.lm2:18416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18416)
+  Source: [bignum.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-299) · [bignum.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-293) · [LMX adapter: crypto.lm2:16996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16996)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d339b68b0049f6d8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18640)
+- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17220)
 
   Perform a division with remainder of an MPI by an integer: A = Q * b + R
 
@@ -4342,7 +4342,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `b` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L18640):**
+  **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17220):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
@@ -4357,13 +4357,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1521)
 
-  Source: [bignum.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1518) · [bignum.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-823) · [LMX adapter: crypto.lm2:18625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18625)
+  Source: [bignum.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1518) · [bignum.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-823) · [LMX adapter: crypto.lm2:17205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0aa474c5b82a2387).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18659)
+- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17239)
 
   Perform a division with remainder of two MPIs: A = Q * B + R
 
@@ -4372,7 +4372,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_DIVISION_BY_ZERO if `B` equals zero.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18659):**
+  **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17239):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
@@ -4387,13 +4387,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1398)
 
-  Source: [bignum.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1395) · [bignum.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-802) · [LMX adapter: crypto.lm2:18645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18645)
+  Source: [bignum.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1395) · [bignum.h:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-802) · [LMX adapter: crypto.lm2:17225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17225)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95c298c7455e792f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18602)
+- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17182)
 
   Perform a modular exponentiation: X = A^E mod N
 
@@ -4403,7 +4403,7 @@ The following methods operate on the selected family’s state and data.
   even, or if `E` is negative.
   Another negative error code on different kinds of failures.
 
-  **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18602):**
+  **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17182):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
@@ -4411,13 +4411,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1737)
 
-  Source: [bignum.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-883) · [LMX adapter: crypto.lm2:18582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18582) · [bignum.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-910) · [LMX adapter: crypto.lm2:18582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18582)
+  Source: [bignum.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-883) · [LMX adapter: crypto.lm2:17162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17162) · [bignum.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-910) · [LMX adapter: crypto.lm2:17162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17162)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfe2b618e3f3969d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18766)
+- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17346)
 
   Fill an MPI with a number of random bytes.
 
@@ -4425,7 +4425,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L18766):**
+  **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17346):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
@@ -4444,13 +4444,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1881)
 
-  Source: [bignum.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-914) · [LMX adapter: crypto.lm2:18752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18752) · [bignum.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-931) · [LMX adapter: crypto.lm2:18752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18752)
+  Source: [bignum.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-914) · [LMX adapter: crypto.lm2:17332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17332) · [bignum.h:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-931) · [LMX adapter: crypto.lm2:17332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f937120edb841216).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18487)
+- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17067)
 
   Compute the greatest common divisor: G = gcd(A, B)
 
@@ -4458,7 +4458,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L18487):**
+  **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17067):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
@@ -4474,13 +4474,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1825)
 
-  Source: [bignum.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1821) · [bignum.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-973) · [LMX adapter: crypto.lm2:18475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18475)
+  Source: [bignum.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1821) · [bignum.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-973) · [LMX adapter: crypto.lm2:17055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17055)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d0883fb0a8ea18b6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18747)
+- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17327)
 
   Generate a prime number.
 
@@ -4489,7 +4489,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   #MBEDTLS_ERR_MPI_BAD_INPUT_DATA if `nbits` is not between
 
-  **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L18747):**
+  **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17327):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
@@ -4504,13 +4504,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2278)
 
-  Source: [bignum.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1050) · [LMX adapter: crypto.lm2:18729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18729) · [bignum.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1069) · [LMX adapter: crypto.lm2:18729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18729)
+  Source: [bignum.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1050) · [LMX adapter: crypto.lm2:17309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17309) · [bignum.h:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1069) · [LMX adapter: crypto.lm2:17309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35b605587a604d9c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18715)
+- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17295)
 
   Enlarge an MPI to the specified number of limbs.
 
@@ -4518,7 +4518,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L18715):**
+  **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17295):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
@@ -4536,13 +4536,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-209)
 
-  Source: [bignum.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-206) · [bignum.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-261) · [LMX adapter: crypto.lm2:18705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18705)
+  Source: [bignum.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-206) · [bignum.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-261) · [LMX adapter: crypto.lm2:17285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e415d9c160193b5d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18577)
+- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17157)
 
   Compute the modular inverse: X = A^-1 mod N
 
@@ -4553,7 +4553,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `A` has no modular
   inverse with respect to `N.`
 
-  **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L18577):**
+  **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17157):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
@@ -4570,20 +4570,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2042)
 
-  Source: [bignum.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2037) · [bignum.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-988) · [LMX adapter: crypto.lm2:18562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18562)
+  Source: [bignum.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2037) · [bignum.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-988) · [LMX adapter: crypto.lm2:17142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17142)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_39abd6dfe857908b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L23187)
+- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L21395)
 
   Return the number of bits of value `0` before the least significant bit of value `1.`
 
   **Result:** The number of bits of value `0` before the least significant
   bit of value `1` in `X.`
 
-  **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L23187):**
+  **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L21395):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
@@ -4601,13 +4601,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-462)
 
-  Source: [bignum.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-459) · [bignum.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-416) · [LMX adapter: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23173)
+  Source: [bignum.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-459) · [bignum.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-416) · [LMX adapter: crypto.lm2:21381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_402fde8346fad707).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14215)
+- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L12795)
 
   Check if an MPI is less than the other in constant time.
 
@@ -4615,7 +4615,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_MPI_BAD_INPUT_DATA if the allocated length of
   the two input MPIs is not the same.
 
-  **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L14215):**
+  **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L12795):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
@@ -4633,13 +4633,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-57)
 
-  Source: [bignum.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-54) · [bignum.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-655) · [LMX adapter: crypto.lm2:14202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14202)
+  Source: [bignum.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-54) · [bignum.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-655) · [LMX adapter: crypto.lm2:12782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12782)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e81ccefa0a9816b7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
+- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17381)
 
   Perform a modular reduction with respect to an integer. r = A mod b
 
@@ -4649,7 +4649,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `b` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L18801):**
+  **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17381):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
@@ -4664,13 +4664,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1565)
 
-  Source: [bignum.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1562) · [bignum.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-864) · [LMX adapter: crypto.lm2:18788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18788)
+  Source: [bignum.c:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1562) · [bignum.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-864) · [LMX adapter: crypto.lm2:17368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17368)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3e41074092fd2a68).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18503)
+- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17083)
 
   Perform a modular reduction. R = A mod B
 
@@ -4680,7 +4680,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is negative.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18503):**
+  **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17083):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
@@ -4695,13 +4695,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1539)
 
-  Source: [bignum.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1536) · [bignum.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-844) · [LMX adapter: crypto.lm2:18491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18491)
+  Source: [bignum.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1536) · [bignum.h:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-844) · [LMX adapter: crypto.lm2:17071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17071)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69b8f440943f256d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18470)
+- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17050)
 
   Perform a multiplication of an MPI with an unsigned integer: X = A * b
 
@@ -4709,7 +4709,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L18470):**
+  **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17050):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
@@ -4724,13 +4724,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1258)
 
-  Source: [bignum.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1255) · [bignum.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-786) · [LMX adapter: crypto.lm2:18458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18458)
+  Source: [bignum.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1255) · [bignum.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-786) · [LMX adapter: crypto.lm2:17038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7ea1952a7d2e5e40).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18538)
+- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17118)
 
   Perform a multiplication of two MPIs: X = A * B
 
@@ -4738,7 +4738,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18538):**
+  **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17118):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
@@ -4753,13 +4753,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1198)
 
-  Source: [bignum.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1195) · [bignum.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-771) · [LMX adapter: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18507)
+  Source: [bignum.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1195) · [bignum.h:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-771) · [LMX adapter: crypto.lm2:17087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f5c3a1b797c2bb96).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18411)
+- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L16991)
 
   Generate a random number uniformly in a range.
 
@@ -4774,7 +4774,7 @@ The following methods operate on the selected family’s state and data.
   for all usual cryptographic applications.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L18411):**
+  **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L16991):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
@@ -4800,13 +4800,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1900)
 
-  Source: [bignum.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-935) · [LMX adapter: crypto.lm2:18391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18391) · [bignum.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-967) · [LMX adapter: crypto.lm2:18391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18391)
+  Source: [bignum.h:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-935) · [LMX adapter: crypto.lm2:16971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16971) · [bignum.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-967) · [LMX adapter: crypto.lm2:16971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16971)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d0004d38eab3071).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18328)
+- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L16908)
 
   Import an MPI from unsigned big endian binary data.
 
@@ -4814,7 +4814,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L18328):**
+  **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L16908):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
@@ -4834,13 +4834,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-825)
 
-  Source: [bignum.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-819) · [bignum.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-539) · [LMX adapter: crypto.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18316)
+  Source: [bignum.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-819) · [bignum.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-539) · [LMX adapter: crypto.lm2:16896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c99ded3319ba39eb).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18338)
+- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L16918)
 
   Import X from unsigned binary data, little endian
 
@@ -4848,7 +4848,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L18338):**
+  **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L16918):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
@@ -4868,13 +4868,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-798)
 
-  Source: [bignum.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-792) · [bignum.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-554) · [LMX adapter: crypto.lm2:18316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18316)
+  Source: [bignum.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-792) · [bignum.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-554) · [LMX adapter: crypto.lm2:16896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16896)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c41d10f3b4b15ba4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18371)
+- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L16951)
 
   Read an MPI from a line in an opened file.
 
@@ -4883,7 +4883,7 @@ The following methods operate on the selected family’s state and data.
   is too small.
   Another negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L18371):**
+  **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L16951):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
@@ -4906,20 +4906,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-705)
 
-  Source: [bignum.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-702) · [bignum.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-497) · [LMX adapter: crypto.lm2:18359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18359)
+  Source: [bignum.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-702) · [bignum.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-497) · [LMX adapter: crypto.lm2:16939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16939)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f1d0d0f622aa706d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18354)
+- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16934)
 
   Import an MPI from an ASCII string.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L18354):**
+  **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16934):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
@@ -4934,13 +4934,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-518)
 
-  Source: [bignum.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-515) · [bignum.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-459) · [LMX adapter: crypto.lm2:18343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18343)
+  Source: [bignum.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-515) · [bignum.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-459) · [LMX adapter: crypto.lm2:16923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16923)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_eda49634a1978efa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18676)
+- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17256)
 
   Perform a safe conditional swap which doesn't reveal whether the condition was true or not.
 
@@ -4948,7 +4948,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L18676):**
+  **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17256):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
@@ -4977,19 +4977,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-149)
 
-  Source: [bignum.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-143) · [bignum.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-346) · [LMX adapter: crypto.lm2:18664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18664)
+  Source: [bignum.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-143) · [bignum.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-346) · [LMX adapter: crypto.lm2:17244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6df9453e93f4c975).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10375)
+- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10155)
 
   Checkup routine
 
   **Result:** 0 if successful, or 1 if the test failed
 
-  **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10375):**
+  **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10155):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
@@ -4997,13 +4997,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2412)
 
-  Source: [bignum.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2409) · [bignum.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1075) · [LMX adapter: crypto.lm2:10263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10263)
+  Source: [bignum.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2409) · [bignum.h:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1075) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10043)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b1aae2e1518969bf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18692)
+- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17272)
 
   Perform a left-shift on an MPI: X <<= count
 
@@ -5011,7 +5011,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L18692):**
+  **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17272):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
@@ -5026,13 +5026,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-866)
 
-  Source: [bignum.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-863) · [bignum.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-605) · [LMX adapter: crypto.lm2:18681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18681)
+  Source: [bignum.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-863) · [bignum.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-605) · [LMX adapter: crypto.lm2:17261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a92c77cf6ad3d8c6).
 
   **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18701)
+- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17281)
 
   Perform a right-shift on an MPI: X >>= count
 
@@ -5040,7 +5040,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L18701):**
+  **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17281):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
@@ -5055,13 +5055,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-888)
 
-  Source: [bignum.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-885) · [bignum.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-619) · [LMX adapter: crypto.lm2:18681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18681)
+  Source: [bignum.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-885) · [bignum.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-619) · [LMX adapter: crypto.lm2:17261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17261)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_03df24a06517df84).
 
   **Further reading:** [DevDocs: Arithmetic and bitwise operators (related C reference)](https://devdocs.io/c/language/operator_arithmetic) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18724)
+- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17304)
 
   This function resizes an MPI downwards, keeping at least the specified number of limbs.
 
@@ -5070,7 +5070,7 @@ The following methods operate on the selected family’s state and data.
   (this can only happen when resizing up).
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L18724):**
+  **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17304):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
@@ -5089,13 +5089,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-240)
 
-  Source: [bignum.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-236) · [bignum.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-276) · [LMX adapter: crypto.lm2:18705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18705)
+  Source: [bignum.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-236) · [bignum.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-276) · [LMX adapter: crypto.lm2:17285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91bb33584b4ca1fd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18548)
+- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17128)
 
   Perform an unsigned subtraction of MPIs: X = |A| - |B|
 
@@ -5103,7 +5103,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_NEGATIVE_VALUE if `B` is greater than `A.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L18548):**
+  **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17128):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
@@ -5118,13 +5118,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1066)
 
-  Source: [bignum.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1063) · [bignum.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-699) · [LMX adapter: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18507)
+  Source: [bignum.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1063) · [bignum.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-699) · [LMX adapter: crypto.lm2:17087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_12bf815d3a417183).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18453)
+- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17033)
 
   Perform a signed subtraction of an MPI and an integer: X = A - b
 
@@ -5132,7 +5132,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L18453):**
+  **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17033):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
@@ -5147,13 +5147,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1182)
 
-  Source: [bignum.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1179) · [bignum.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-756) · [LMX adapter: crypto.lm2:18431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18431)
+  Source: [bignum.c:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1179) · [bignum.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-756) · [LMX adapter: crypto.lm2:17011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17011)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45056d62ff61be83).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18558)
+- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17138)
 
   Perform a signed subtraction of MPIs: X = A - B
 
@@ -5161,7 +5161,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if a memory allocation failed.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L18558):**
+  **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17138):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
@@ -5176,17 +5176,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1158)
 
-  Source: [bignum.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1155) · [bignum.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-728) · [LMX adapter: crypto.lm2:18507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18507)
+  Source: [bignum.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1155) · [bignum.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-728) · [LMX adapter: crypto.lm2:17087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4cf3d2014a6af0f9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24060)
+- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L22268)
 
   Swap the contents of two MPIs.
 
-  **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L24060):**
+  **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L22268):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
@@ -5201,13 +5201,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-349)
 
-  Source: [bignum.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-346) · [bignum.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-308) · [LMX adapter: crypto.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24054)
+  Source: [bignum.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-346) · [bignum.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-308) · [LMX adapter: crypto.lm2:22262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22262)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_495c914916ec23a3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14233)
+- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12813)
 
   Export X into unsigned binary data, big endian. Always fills the whole buffer, which will start with zeros if the number is smaller.
 
@@ -5216,7 +5216,7 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L14233):**
+  **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12813):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
@@ -5233,13 +5233,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-857)
 
-  Source: [bignum.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-854) · [bignum.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-569) · [LMX adapter: crypto.lm2:14220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14220)
+  Source: [bignum.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-854) · [bignum.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-569) · [LMX adapter: crypto.lm2:12800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3eee7ac833f79937).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L14244)
+- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L12824)
 
   Export X into unsigned binary data, little endian. Always fills the whole buffer, which will end with zeros if the number is smaller.
 
@@ -5248,7 +5248,7 @@ The following methods operate on the selected family’s state and data.
   large enough to hold the value of `X.`
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L14244):**
+  **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L12824):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
@@ -5265,20 +5265,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-848)
 
-  Source: [bignum.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-845) · [bignum.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-587) · [LMX adapter: crypto.lm2:14220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14220)
+  Source: [bignum.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-845) · [bignum.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-587) · [LMX adapter: crypto.lm2:12800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12800)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_04ff0c35135e84d1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11960)
+- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10540)
 
   Export an MPI into an opened file.
 
   **Result:** `0` if successful.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L11960):**
+  **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10540):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
@@ -5293,13 +5293,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-750)
 
-  Source: [bignum.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-747) · [bignum.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-520) · [LMX adapter: crypto.lm2:11946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-11946)
+  Source: [bignum.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-747) · [bignum.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-520) · [LMX adapter: crypto.lm2:10526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10526)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_93d7c3d5d675dfa3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L14161)
+- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L12741)
 
   Export an MPI to an ASCII string.
 
@@ -5310,7 +5310,7 @@ The following methods operate on the selected family’s state and data.
   size of `buf` required for a successful call.
   Another negative error code on different kinds of failure.
 
-  **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L14161):**
+  **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L12741):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
@@ -5328,7 +5328,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [bignum.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-620)
 
-  Source: [bignum.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-617) · [bignum.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-471) · [LMX adapter: crypto.lm2:14143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14143)
+  Source: [bignum.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-617) · [bignum.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-471) · [LMX adapter: crypto.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f8b6b4045787fa3d).
 
@@ -5340,11 +5340,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `X` is the MPI object whose storage is released by mbedtls_mpi_free.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24070)
+- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
 
   This function frees the components of an MPI context.
 
-  **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L24070):**
+  **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L22278):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_free(input_X)
@@ -5372,7 +5372,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [bignum.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-191)
 
-  Source: [bignum.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-188) · [bignum.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-252) · [LMX adapter: crypto.lm2:24064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24064)
+  Source: [bignum.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-188) · [bignum.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-252) · [LMX adapter: crypto.lm2:22272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45da6e3acb2b9ed0).
 
@@ -5387,7 +5387,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `X`, `pos` | X is the integer to inspect; get_bit returns the bit numbered pos, and size returns binary-representation size in bytes. |
 | `rounds`, `f_rng`, `p_rng` | Primality testing uses the supplied round count and an RNG with its state. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L14259)
+- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12839)
 
   Get a specific bit from an MPI.
 
@@ -5395,7 +5395,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   of `X` is unset or set.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L14259):**
+  **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12839):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
@@ -5410,13 +5410,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [bignum.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-395)
 
-  Source: [bignum.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-392) · [bignum.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-387) · [LMX adapter: crypto.lm2:14249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14249)
+  Source: [bignum.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-392) · [bignum.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-387) · [LMX adapter: crypto.lm2:12829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12829)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e4d914bf8d041c59).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14183)
+- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12763)
 
   Miller-Rabin primality test.
 
@@ -5425,7 +5425,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_MPI_NOT_ACCEPTABLE if `X` is not prime.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14183):**
+  **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12763):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
@@ -5448,20 +5448,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [bignum.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2240)
 
-  Source: [bignum.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1009) · [LMX adapter: crypto.lm2:14166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14166) · [bignum.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1036) · [LMX adapter: crypto.lm2:14166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-14166)
+  Source: [bignum.h:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1009) · [LMX adapter: crypto.lm2:12746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12746) · [bignum.h:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-1036) · [LMX adapter: crypto.lm2:12746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-12746)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_59541f0c106566e3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L23194)
+- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L21402)
 
   Return the total size of an MPI value in bytes.
 
   **Result:** The least number of bytes capable of storing
   the absolute value of `X.`
 
-  **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L23194):**
+  **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L21402):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_size(input_X)
@@ -5473,8 +5473,8 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_mpi_size` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed := crypto\mbedtls\mbedtls_mpi_size(X)
-  int: matches := observed = expected
+  observed :size_t crypto\mbedtls\mbedtls_mpi_size(X)
+  matches :int (observed = expected)
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -5493,7 +5493,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [bignum.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-486)
 
-  Source: [bignum.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-483) · [bignum.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-444) · [LMX adapter: crypto.lm2:23173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-23173)
+  Source: [bignum.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-483) · [bignum.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-444) · [LMX adapter: crypto.lm2:21381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21381)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_565d48b2b8aca765).
 
@@ -5505,11 +5505,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `X` is storage for an MPI object; init prepares an empty integer.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24076)
+- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L22284)
 
   Initialize an MPI context.
 
-  **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L24076):**
+  **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L22284):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_init(input_X)
@@ -5540,7 +5540,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [bignum.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-181)
 
-  Source: [bignum.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-178) · [bignum.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-242) · [LMX adapter: crypto.lm2:24064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-24064)
+  Source: [bignum.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-178) · [bignum.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-242) · [LMX adapter: crypto.lm2:22272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c25b4836965862f6).
 
@@ -5555,7 +5555,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `X`, `z` | Lset writes integer value z to MPI X. |
 | `pos`, `val` | Set_bit sets the bit of X numbered pos; val is 0 or 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18386)
+- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L16966)
 
   Store integer value in MPI.
 
@@ -5563,7 +5563,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L18386):**
+  **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L16966):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
@@ -5589,13 +5589,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [bignum.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-377)
 
-  Source: [bignum.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-374) · [bignum.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-375) · [LMX adapter: crypto.lm2:18376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18376)
+  Source: [bignum.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-374) · [bignum.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-375) · [LMX adapter: crypto.lm2:16956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-16956)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9ebac3da49ab2a5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18783)
+- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17363)
 
   Modify a specific bit in an MPI.
 
@@ -5603,7 +5603,7 @@ Settings control subsequent work; a callback connects an event to an application
   #MBEDTLS_ERR_MPI_ALLOC_FAILED if memory allocation failed.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L18783):**
+  **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17363):**
 
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
@@ -5622,7 +5622,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [bignum.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-407)
 
-  Source: [bignum.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-404) · [bignum.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-399) · [LMX adapter: crypto.lm2:18771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-18771)
+  Source: [bignum.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-404) · [bignum.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fbignum.h&lang=en#line-399) · [LMX adapter: crypto.lm2:17351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-17351)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2ace67c2b0a3affe).
 
@@ -5633,11 +5633,11 @@ Settings control subsequent work; a callback connects an event to an application
 
 To compare two TLS session IDs, read their lengths first. Pass the address of `session` to `session_id_bytes` to access the bytes. Copy the ID before closing the session if you need it later.
 
-- [`crypto\mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L21)
+- [`crypto\mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20)
 
   Returns the first byte address of the TLS session identifier. The session owns the buffer. Copy only as many bytes as `mbedtls_ssl_session_get_id_len` reports.
 
-  **Call shape [`session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L21):**
+  **Call shape [`session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20):**
 
   ```lm2
   crypto\mbedtls\session_id_bytes(input_session)
@@ -5649,7 +5649,7 @@ To compare two TLS session IDs, read their lengths first. Pass the address of `s
   How many hexadecimal digits do we need for this session identifier?
 
   ```lm2
-  const: @uchar: data := crypto\mbedtls\session_id_bytes(session)
+  const: data :@uchar crypto\mbedtls\session_id_bytes(session)
   size_t:
       used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
       digits := used * 2
@@ -5657,7 +5657,7 @@ To compare two TLS session IDs, read their lengths first. Pass the address of `s
 
   The buffer holds 32 bytes but may be only partly filled. A 12-byte identifier takes 24 digits. When the length is zero, leave `data` unread.
 
-  **C implementation** [session_id.h:8 (lmx_session_id_bytes)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=en#line-8) · [LMX adapter: session.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=en#line-18)
+  **C implementation** [session_id.h:8 (lmx_session_id_bytes)](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession_id.h&lang=en#line-8) · [LMX adapter: session.lm2:17](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftyped%2Fsession.lm2&lang=en#line-17)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_217fa96c0d098830).
 

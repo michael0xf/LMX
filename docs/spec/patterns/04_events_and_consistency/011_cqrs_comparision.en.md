@@ -14,27 +14,25 @@ The example has one writer and FIFO delivery without losses or duplicates. A dur
 
 ```lmx
 WriteMessage:
-    int:
-        balance := 0
-        amount
-    @: transport
+    balance :int 0
+    amount :int
+    transport :@
     add:
         throws: Amount
         if: amount < 0
             throw: Amount()
-        up.int\balance += amount
-        up.@\transport\publish(up.int\balance)
+        \balance += amount
+        \transport\publish(\balance)
 
 ReadMessage:
-    int:
-        visible := 0
-        snapshot
+    visible :int 0
+    snapshot :int
     return: int
     apply:
-        up.int\visible := snapshot
+        \visible := snapshot
         return: query()
     query:
-        return: up.int\visible
+        return: \visible
 ```
 
 WriteMessage and ReadMessage are templates of two separate executable Messages. transport.publish(snapshot) is an explicit adapter to post/Message with a single projection recipient. It can use HTTP §32 with application/lmx and correlation; this is not a capability missing from LMX.
@@ -91,7 +89,7 @@ All listings show handlers for two sequential owners and a delivery port; startu
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 271 | 21 |
+| LMX | 237 | 19 |
 | Java | 395 | 16 |
 | Go | 347 | 12 |
 

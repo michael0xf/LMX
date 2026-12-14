@@ -81,8 +81,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 320 | 574 | 21 |
-| LMX — функциональный | 296 | 398 | 13 |
+| LMX — процедурный | 318 | 570 | 21 |
+| LMX — функциональный | 302 | 403 | 13 |
 | Common Lisp / SBCL | 165 | 207 | 4 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -91,29 +91,29 @@
 
 ```lmx
 Example:
-    []int: items
-    int: limit
+    items :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []int: accepted := []
-        sys\resize(accepted, length(items))
+        throws: copy(@(sys.resize\throws))
+        accepted :[]int []
+        sys.resize(accepted, length(items))
         int:
             used := 0
             total := 0
             i := 0
         while: i < length(items)
-            int: value := items[i]
+            value :int items[i]
             if: value > 0 && value <= limit
                 accepted[used] := value
                 used += 1
                 total += value
             i += 1
-        sys\resize(accepted used)
+        sys.resize(accepted used)
         return: (accepted; total; length(items) - used)
 ```
 
-[Полный исходник](source/lmx/procedural/S02.lm3). 320 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S02.lm3). 318 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -125,16 +125,16 @@ Eligible:
         return: value > 0 && value <= limit
 
 Example:
-    []int: items
-    int: limit
+    items :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@filter\throws) copy(@sum\throws)
-        @: accepted := (filter items partial(@Eligible\accepts, (limit)))
-        return: (accepted; \(sum accepted); length(items) - length(accepted))
+        throws: copy(@(partial\throws)) copy(@(filter\throws)) copy(@(sum\throws))
+        accepted :@ (filter items partial(@(Eligible\accepts), (limit)))
+        return: (accepted; (sum accepted)@; length(items) - length(accepted))
 ```
 
-[Полный исходник](source/lmx/S02.lm3). 296 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S02.lm3). 302 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

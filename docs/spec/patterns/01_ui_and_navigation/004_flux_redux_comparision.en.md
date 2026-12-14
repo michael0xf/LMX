@@ -20,20 +20,19 @@ Reducer:
         return: state + delta
 
 Store:
-    int:
-        state := 0
-        delta
+    state :int 0
+    delta :int
     dispatch:
-        up.int\state := Reducer\reduce(up.int\state delta)
+        \state := Reducer\reduce(\state delta)
 
 Demo:
     return: int
     run:
-        Store\int\state := 0
+        Store\state := 0
         Store\dispatch(delta := 2)
-        int: previous := Store\int\state
+        previous :int Store\state
         Store\dispatch(delta := 3)
-        return: previous * 10 + Store\int\state
+        return: previous * 10 + Store\state
 ```
 
 Call `Demo\run()`. The reducer is pure in this example; only the store's reference/value changes. The state is a scalar, so ordinary copying retains the old value.
@@ -94,7 +93,7 @@ TypeScript uses an action object, C# a value record, and LMX a structural call w
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 288 | 19 |
+| LMX | 260 | 18 |
 | TypeScript | 402 | 14 |
 | C# | 366 | 14 |
 

@@ -2,6 +2,6 @@ FuseContraction:
     []: values factors
     return: @
     run:
-        throws: copy(@fuse\throws) copy(@`[*]`\throws) copy(@`:=`\throws)
+        throws: copy(@(fuse\throws)) copy(@(`[*]`\throws)) copy(@(`:=`\throws))
         values := fuse(values [*] factors)
         return: values

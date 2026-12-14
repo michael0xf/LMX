@@ -14,16 +14,16 @@ Clients: [082. Monad](082_monad_comparision.en.md). One core body serves both fo
 
 ```lmx
 FxMaybe:
-    int: present := 0
-    @: value := 0
+    present :int 0
+    value :@ 0
 
 FxSome:
-    @: value
+    value :@
     return: @FxMaybe
     some:
-        @: result := (merge(@FxMaybe, ()))
-        result\int\present := 1
-        result\@\value := value
+        result :@ (merge(@FxMaybe, ()))
+        result\present := 1
+        result\value := value
         return: result
 
 FxNone:
@@ -32,15 +32,15 @@ FxNone:
         return: (merge(@FxMaybe, ()))
 
 FxBind:
-    @FxMaybe: input
-    @: next
+    input :@FxMaybe
+    next :@
     return: @FxMaybe
     bind:
-        throws: copy(@FxThrows\call)
-        if: input\int\present = 0
+        throws: copy(@(FxThrows\call))
+        if: input\present = 0
             return: input
-        @: record := FxApply\apply(next, FxOne\make(input\@\value))
-        @FxMaybe: result := \record
+        record :@ FxApply\apply(next, FxOne\make(input\value))
+        result :@FxMaybe record@
         return: result
 ```
 
@@ -94,7 +94,7 @@ object MaybeValue {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 405 | 26 |
+| LMX — shared implementation | 385 | 26 |
 | Haskell | 271 | 10 |
 | Scala | <span style="color:#176233"><u>265</u></span> | 12 |
 

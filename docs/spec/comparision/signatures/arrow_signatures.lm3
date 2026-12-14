@@ -1,5 +1,5 @@
 Model:
-    int: key value
+    key :int, value :int
 
 readValue :: `->`(int)
 readValues :: `->`([]int)

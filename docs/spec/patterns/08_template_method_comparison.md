@@ -12,7 +12,7 @@
 
 ```lmx
 pipeline:
-    int: value
+    value :int
     @: prepare finish
     return: int
     increment:
@@ -25,7 +25,7 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first := execute(4, @increment, @twice)
+        first :int execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
 
@@ -271,14 +271,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 247 | 377 | 16 | 1.00× |
-| Python | 305 | 398 | 19 | 1.23× |
-| Java | 543 | 773 | 29 | 2.20× |
-| C++ | 376 | 495 | 26 | 1.52× |
-| C# | 458 | 693 | 29 | 1.85× |
-| TypeScript | 478 | 606 | 26 | 1.94× |
-| Go | 397 | 519 | 28 | 1.61× |
-| Rust | 381 | 510 | 26 | 1.54× |
+| LMX | 245 | 374 | 16 | 1.00× |
+| Python | 305 | 398 | 19 | 1.24× |
+| Java | 543 | 773 | 29 | 2.22× |
+| C++ | 376 | 495 | 26 | 1.53× |
+| C# | 458 | 693 | 29 | 1.87× |
+| TypeScript | 478 | 606 | 26 | 1.95× |
+| Go | 397 | 519 | 28 | 1.62× |
+| Rust | 381 | 510 | 26 | 1.56× |
 
 ## Источники
 

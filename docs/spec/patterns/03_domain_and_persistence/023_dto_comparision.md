@@ -14,10 +14,10 @@
 
 ```lmx
 Export:
-    @: account
+    account :@
     return: @
     dto:
-        return: (int: id := account\int\id, cents := account\int\cents)
+        return: (id :int account\id; cents :int account\cents)
 ```
 
 `dto` создаёт запись из двух целых значений. У неё нет ссылки на исходный счёт, его токена и методов.
@@ -58,7 +58,7 @@ public static class Export {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 84 | 5 |
+| LMX | 76 | 5 |
 | Python | 145 | 7 |
 | C# | 197 | 5 |
 

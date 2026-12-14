@@ -24,47 +24,46 @@ Input arrays are independent of internal storage after creation and `reset`. A `
 
 ```lmx
 CachedMaximum:
-    @: values := 0
-    int:
-        dirty := 1
-        cached := 0
-        rebuilds := 0
+    values :@ 0
+    dirty :int 1
+    cached :int 0
+    rebuilds :int 0
 
 CacheMake:
-    []int: values
+    values :[]int
     return: @
     make:
-        @: state := (merge(@CachedMaximum, ()))
+        state :@ (merge(@CachedMaximum, ()))
         return: CacheWrite\reset(state values)
 
 CacheWrite:
-    @CachedMaximum: state
-    []int: values
+    state :@CachedMaximum
+    values :[]int
     int: index value
     return: @
     reset:
-        []int: owned := [copy(values)]
-        state\@\values := @owned
-        state\int\dirty := 1
+        owned :[]int [copy(values)]
+        state\values := @owned
+        state\dirty := 1
         return: state
     set:
         throws: InvalidIndex
-        if: index < 0 || index >= length(state\@\values)
+        if: index < 0 || index >= length(state\values)
             throw: InvalidIndex()
-        state\@\values[index] := value
-        state\int\dirty := 1
+        state\values[index] := value
+        state\dirty := 1
         return: state
 
 CacheRead:
-    @CachedMaximum: state
+    state :@CachedMaximum
     return: int
     get:
-        throws: copy(@Maximum\calculate\throws)
-        if: state\int\dirty != 0
-            state\int\cached := Maximum\calculate(state\@\values)
-            state\int\dirty := 0
-            state\int\rebuilds += 1
-        return: state\int\cached
+        throws: copy(@(Maximum\calculate\throws))
+        if: state\dirty != 0
+            state\cached := Maximum\calculate(state\values)
+            state\dirty := 0
+            state\rebuilds += 1
+        return: state\cached
 ```
 
 [Shared source](examples/lmx/shared/107_dirty_flag.lm3).
@@ -73,7 +72,7 @@ CacheRead:
 
 ```lmx
 Maximum:
-    []int: values
+    values :[]int
     return: int
     calculate:
         throws:
@@ -93,13 +92,13 @@ Maximum:
 
 ```lmx
 Maximum:
-    []int: values
+    values :[]int
     return: int
     calculate:
-        throws: copy(@maximum\throws)
+        throws: copy(@(maximum\throws))
         if: length(values) = 0
             return: 0
-        return: \maximum(values)
+        return: maximum(values)@
 ```
 
 [Functional client](examples/lmx/107_dirty_flag.lm3) + [shared part](examples/lmx/shared/107_dirty_flag.lm3).
@@ -201,8 +200,8 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 846 | 52 |
-| LMX — functional | 789 | 47 |
+| LMX — procedural | 808 | 51 |
+| LMX — functional | 753 | 46 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 

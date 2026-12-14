@@ -22,14 +22,14 @@ The main metric counts non-whitespace characters in each main application progra
 
 | Language | Total non-whitespace characters, 19–23 | Relative to LMX |
 | --- | ---: | ---: |
-| LMX | 1468 | 1.00× |
-| Python | 1627 | 1.11× |
-| Java | 1970 | 1.34× |
-| C++ | 1778 | 1.21× |
-| C# | 2144 | 1.46× |
-| TypeScript | 1957 | 1.33× |
-| Go | 1848 | 1.26× |
-| Rust | 2165 | 1.47× |
+| LMX | 1372 | 1.00× |
+| Python | 1627 | 1.19× |
+| Java | 1970 | 1.44× |
+| C++ | 1778 | 1.30× |
+| C# | 2144 | 1.56× |
+| TypeScript | 1957 | 1.43× |
+| Go | 1848 | 1.35× |
+| Rust | 2165 | 1.58× |
 
 ## 19. Singleton
 
@@ -43,7 +43,7 @@ One provider repeatedly returns references to the same settings object.
 
 ```lmx
 Settings:
-    int: value := 0
+    value :int 0
     return: @
     get:
         return: @Settings
@@ -54,9 +54,10 @@ Demo:
         @:
             first := Settings\get()
             second := Settings\get()
-        first\int\value := 7
-        return: second\int\value
+        first\value := 7
+        return: second\value
 ```
+
 **Invocation:** `Demo\run()`. **Expected result: 7.**
 
 Both get calls return the same Settings. The direct write through first changes its field, so second reads 7. Each demo explicitly writes 7, making repeated runs deterministic. An additional check writes through the second reference and reads through the first.
@@ -65,7 +66,7 @@ This scenario provides one object within one serial execution context; in LMX, t
 
 The Rust comparison uses `thread_local` for the same scope. Cloning `Rc` creates another reference to the settings, while `Cell` permits changes to the numeric field without locking in this serial scenario.
 
-**LMX: 154** non-whitespace characters. [Eight-language comparison](19_singleton_comparison.md).
+**LMX: 144** non-whitespace characters. [Eight-language comparison](19_singleton_comparison.md).
 
 [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton) · [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)
 
@@ -82,30 +83,30 @@ One consumer obtains two matching products from the selected factory family.
 <!-- counted-lmx: primary -->
 ```lmx
 Button:
-    int: value
+    value :int
     return: int
     render:
         return: value
 
 Frame:
-    int: value
-    @: button
+    value :int
+    button :@
     return: int
     render:
         return: value + button\render()
 
 Light:
-    int: theme := 1
+    theme :int 1
     return: @
     button:
-        return: derive(@Button, (int: value := theme))
+        return: derive(@Button, (value :int theme))
     frame:
-        return: derive(@Frame, (int: value := theme * 10))
+        return: derive(@Frame, (value :int (theme * 10)))
 
-Dark: merge(@Light, (int: theme := 2))
+Dark: merge(@Light, (theme :int 2))
 
 Client:
-    @: factory
+    factory :@
     return: int
     render:
         @: button := factory\button(), frame := factory\frame()
@@ -113,6 +114,7 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
+
 `derive` creates a product from the chosen prototype and its configuration fields. The button and frame each receive their own `value`; the factory data is used to calculate these values.
 
 **Invocation:** `Client\demo()`. **Expected result: 33.**
@@ -123,7 +125,7 @@ The construction process keeps the family consistent: the consumer obtains both 
 
 The comparison therefore focuses on selecting a family while the program runs. In C++, two function pointers represent the factory interface and serve the same roles as the LMX methods `button` and `frame`.
 
-**LMX: 444** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
+**LMX: 438** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
@@ -134,14 +136,14 @@ The form below expresses the same construction through `merge`: it combines a pr
 <!-- uncounted-lmx: alternative -->
 ```lmx
 Button:
-    int: value
+    value :int
     return: int
     render:
         return: value
 
 Frame:
-    int: value
-    @: button
+    value :int
+    button :@
     return: int
     render:
         return: value + button\render()
@@ -149,19 +151,19 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(@Button, (int: value := 1)))
+        return: (merge(@Button, (value :int 1)))
     frame:
-        return: (merge(@Frame, (int: value := 10)))
+        return: (merge(@Frame, (value :int 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(@Button, (int: value := 2)))
+        return: (merge(@Button, (value :int 2)))
     frame:
-        return: (merge(@Frame, (int: value := 20)))
+        return: (merge(@Frame, (value :int 20)))
 
 Client:
-    @: factory
+    factory :@
     return: int
     render:
         @: button := factory\button(), frame := factory\frame()
@@ -169,6 +171,7 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
+
 ## 21. Flyweight
 
 Flyweight lets many objects share the part of their data that stays the same.
@@ -182,20 +185,20 @@ Repeated requests for a kind return one shared object; each use supplies its own
 <!-- counted-lmx: primary -->
 ```lmx
 glyphs:
-    int: kind
+    kind :int
     return: @
-    immutable: thin: int: width := 2
-    immutable: thick: int: width := 3
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
     get:
         if: kind = 0
             return: @thin
         return: @thick
     drawing:
-        @: glyph
-        int: position
+        glyph :@
+        position :int
         return: int
         render:
-            return: glyph\int\width * 10 + position
+            return: glyph\width * 10 + position
         demo:
             @:
                 first := get(0)
@@ -203,6 +206,7 @@ glyphs:
                 third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
+
 **Invocation:** `glyphs\drawing\demo()`. **Expected result: 81.**
 
 `first` and `second` refer to the same `thin`; `third` refers to the distinct `thick` object. `render` reads the named `width` field and receives a separate position: `23 + 27 + 31 = 81`. Python uses the same named-field model through `@dataclass(frozen=True)` with `width: int`, replacing the one-element tuple.
@@ -211,7 +215,7 @@ glyphs:
 
 `immutable` protects the shared width from changes; a const binding alone does not make its contents immutable. All eight versions use two prebuilt flyweights, without dynamic caching or eviction. The `width` field stands for a potentially larger set of shared properties. This demonstrates state sharing and identity, rather than a measured memory saving. In Go, keeping shared data unchanged remains an API contract.
 
-**LMX: 293**, **Python: 309** non-whitespace characters. [Eight-language comparison](21_flyweight_comparison.md).
+**LMX: 285**, **Python: 309** non-whitespace characters. [Eight-language comparison](21_flyweight_comparison.md).
 
 [Refactoring.Guru — Flyweight in Python, conceptual example](https://refactoring.guru/design-patterns/flyweight/python/example)
 
@@ -222,27 +226,27 @@ The final return now belongs to demo CODE. Its previous indentation placed it in
 <!-- uncounted-lmx: procedural -->
 ```lmx
 glyphs:
-    int: kind
+    kind :int
     return: @
-    immutable: thin: int: width := 2
-    immutable: thick: int: width := 3
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
     get:
         if: kind = 0
             return: thin
         return: thick
     drawing:
-        @: glyph
-        int: position
+        glyph :@
+        position :int
         return: int
         render:
             return: glyph\width * 10 + position
         demo:
-            @:
-                first := get(0)
-                second := get(0)
-                third := get(1)
+            first :@ get(0)
+            second :@ get(0)
+            third :@ get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
+
 ## 22. Mediator
 
 A mediator coordinates objects that report their actions to it.
@@ -256,40 +260,41 @@ Two components report their actions to a mediator; only the mediator determines 
 ```lmx
 Room:
     control:
-        int: enabled := 0
+        enabled :int 0
         toggle:
-            up.int\enabled := 1 - up.int\enabled
+            \enabled := 1 - \enabled
             notify(event := 1)
     ---
     fan:
-        int: running := 0
+        running :int 0
         stop:
-            up.int\running := 0
+            \running := 0
             notify(event := 2)
     ---
-    int: event
+    event :int
     notify:
         if: event = 1
-            fan\int\running := control\int\enabled
+            fan\running := control\enabled
         if: event = 2
-            control\int\enabled := 0
+            control\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room := (merge(@Room, ()))
+        room :@ (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\int\running
+        first :int room\fan\running
         room\fan\stop()
-        return: first * 10 + room\control\int\enabled
+        return: first * 10 + room\control\enabled
 ```
+
 **Invocation:** `Demo\run()`. **Expected result: 10.**
 
 After toggle, both flags equal 1, so first = 1. Calling stop clears running and makes the mediator clear enabled. The result is 1 × 10 + 0 = 10. The reverse reaction demonstrates coordination in both directions through the mediator.
 
 This synchronous example has two fixed components and two events. Each event identifies its sender, so no general subscriber registry is needed. The mediator’s direct writes do not raise further events and cannot create a notification loop. Rust uses a local mediator closure and Cell for the same links without cyclic ownership. Copying an already wired C++ Room and moving components between mediators are outside the scenario.
 
-**LMX: 395** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
+**LMX: 343** non-whitespace characters. [Eight-language comparison](22_mediator_comparison.md).
 
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
@@ -308,30 +313,29 @@ One retained expression, `(x + 3) + x`, is evaluated with two values of its vari
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
+    T :lmx
+    T: left right
     required: left right
     return: T
     add:
         return: left + right
     example:
-        int: n
+        n :int
         return: int
         calculate:
-            return: (n add 3) add n
+            return: add(add(n 3) n)
         demo:
             return: calculate(2) + calculate(5)
 ```
+
 **Invocation:** `operands\example\demo()`. **Expected result: 20.** The external invocation is excluded from the count.
 
 `calculate(2)` evaluates `(2 + 3) + 2 = 7`; `calculate(5)` evaluates `(5 + 3) + 5 = 13`; `demo` adds the results. Both methods use the nested `example` group as DATA. That group sees `add` lexically, so no separate import is needed. The DATA of `add` itself is `operands`.
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.
 
 A whole group can be an argument: in `(a b) op (c d)`, the operator receives two groups and decides how to read them. Occurrences are selected before their demanded values are evaluated. This also allows an operation to receive a writable place or an unevaluated form. [Operator rules](../EXPRESSION_GROUPING.md).
 
-**LMX: 182** non-whitespace characters, 314 characters including whitespace and line endings, 16 lines. **Python: 185** non-whitespace characters. [Eight-language comparison](23_interpreter_comparison.en.md).
+**LMX: 162** non-whitespace characters, 314 characters including whitespace and line endings, 16 lines. **Python: 185** non-whitespace characters. [Eight-language comparison](23_interpreter_comparison.en.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)

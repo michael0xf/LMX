@@ -20,7 +20,7 @@ Candidate:
 SignatureProbe:
     return: int
     run:
-        @PairOperation: selected := @Candidate\encode
+        selected :@PairOperation @(Candidate\encode)
         int:
             first := selected(a := 2, b := 7)
             second := Candidate\encode(a := 2, b := 7)
@@ -43,7 +43,7 @@ Candidate:
 SignatureProbe:
     return: int
     run:
-        @PairOperation: selected := @Candidate\encode
+        selected :@PairOperation @(Candidate\encode)
         return: selected(a := 2, b := 7) * 100 + Candidate\encode(a := 2, b := 7)
 ```
 

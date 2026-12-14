@@ -8,39 +8,39 @@ SoftFloatNative:
             return: c.softfloat_roundingMode
     ---
     RoundingModeCallSignature :: RoundingModeCall
-    @RoundingModeCallSignature: roundingMode := RoundingModeCall\run
+    roundingMode :@RoundingModeCallSignature @(RoundingModeCall\run)
     ExceptionFlagsCall:
         return: uint_fast8_t
         run:
             return: c.softfloat_exceptionFlags
     ---
     ExceptionFlagsCallSignature :: ExceptionFlagsCall
-    @ExceptionFlagsCallSignature: exceptionFlags := ExceptionFlagsCall\run
+    exceptionFlags :@ExceptionFlagsCallSignature @(ExceptionFlagsCall\run)
     RoundToNearestEvenCall:
         return: uint_fast8_t
         run:
             return: c.softfloat_round_near_even
     ---
     RoundToNearestEvenCallSignature :: RoundToNearestEvenCall
-    @RoundToNearestEvenCallSignature: roundToNearestEven := RoundToNearestEvenCall\run
+    roundToNearestEven :@RoundToNearestEvenCallSignature @(RoundToNearestEvenCall\run)
     InexactFlagCall:
         return: uint_fast8_t
         run:
             return: c.softfloat_flag_inexact
     ---
     InexactFlagCallSignature :: InexactFlagCall
-    @InexactFlagCallSignature: inexactFlag := InexactFlagCall\run
+    inexactFlag :@InexactFlagCallSignature @(InexactFlagCall\run)
     SetRoundingModeCall:
-        uint_fast8_t: value
+        value :uint_fast8_t
         run:
             c.softfloat_roundingMode := value
     ---
     SetRoundingModeCallSignature :: SetRoundingModeCall
-    @SetRoundingModeCallSignature: setRoundingMode := SetRoundingModeCall\run
+    setRoundingMode :@SetRoundingModeCallSignature @(SetRoundingModeCall\run)
     SetExceptionFlagsCall:
-        uint_fast8_t: value
+        value :uint_fast8_t
         run:
             c.softfloat_exceptionFlags := value
     ---
     SetExceptionFlagsCallSignature :: SetExceptionFlagsCall
-    @SetExceptionFlagsCallSignature: setExceptionFlags := SetExceptionFlagsCall\run
+    setExceptionFlags :@SetExceptionFlagsCallSignature @(SetExceptionFlagsCall\run)

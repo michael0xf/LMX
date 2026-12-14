@@ -4,13 +4,13 @@
 
 | ID | Сценарий | LMX | TypeScript | C# | Слой |
 | --- | --- | --- | --- | --- | --- |
-| 001 | [MVC (Model-View-Controller)](001_mvc_comparision.md) | <span style="color:#176233"><u>228</u></span> | 302 | 422 | Сценарий |
-| 002 | [MVP (Model-View-Presenter)](002_mvp_comparision.md) | <span style="color:#176233"><u>281</u></span> | 390 | 478 | Сценарий |
-| 003 | [MVVM (Model-View-ViewModel)](003_mvvm_comparision.md) | <span style="color:#176233"><u>222</u></span> | 268 | 463 | Сценарий |
-| 004 | [Flux / Redux](004_flux_redux_comparision.md) | <span style="color:#176233"><u>288</u></span> | 402 | 366 | Сценарий |
+| 001 | [MVC (Model-View-Controller)](001_mvc_comparision.md) | <span style="color:#176233"><u>206</u></span> | 302 | 422 | Сценарий |
+| 002 | [MVP (Model-View-Presenter)](002_mvp_comparision.md) | <span style="color:#176233"><u>253</u></span> | 390 | 478 | Сценарий |
+| 003 | [MVVM (Model-View-ViewModel)](003_mvvm_comparision.md) | <span style="color:#176233"><u>198</u></span> | 268 | 463 | Сценарий |
+| 004 | [Flux / Redux](004_flux_redux_comparision.md) | <span style="color:#176233"><u>260</u></span> | 402 | 366 | Сценарий |
 | 035 | [Front Controller](035_front_controller_comparision.md) | <span style="color:#176233"><u>115</u></span> | 147 | 153 | Сценарий |
 | 036 | [Page Controller](036_page_controller_comparision.md) | <span style="color:#176233"><u>99</u></span> | 128 | 160 | Сценарий |
-| 037 | [Application Controller](037_application_controller_comparision.md) | <span style="color:#176233"><u>162</u></span> | 165 | 177 | Сценарий |
+| 037 | [Application Controller](037_application_controller_comparision.md) | <span style="color:#176233"><u>132</u></span> | 165 | 177 | Сценарий |
 
 TypeScript показывает типичный браузерный стиль с функциями и объектами; C# — явные контракты и стандартные уведомления .NET. Оба языка допускают UI без привязки сравнения к конкретному toolkit.
 

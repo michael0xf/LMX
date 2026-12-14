@@ -33,10 +33,10 @@ TOOLS = [
          "SpecIndex. Ambiguous topics return candidates; large sections require an explicit larger max_chars.",
          {"topic": field("string", required=True), "max_chars": NUMBER(2600),
           "include_history": field("boolean", False)}, ["topic"]),
-    tool("check_file", "Check source without executing its body/tests or compiling machine code. The existing "
-         "worker chooses the Python-bootstrap or configured legacy route, validates entry/closure and preserves "
-         "its locks, permits and receipts. syntax parses; static checks the supported subset; translate emits "
-         "derived C/L1. This is not full normative sys\\check. No entry or compiler permission is invented.",
+    tool("check_file", "Check source without execution or machine-code compilation. syntax without an explicit "
+         "entry/closure uses the restored lmx-dev/js-parser for the current repair and distinguishes unsupported "
+         "forms from spelling errors. Other phases and explicit producer selections retain the existing worker "
+         "gates. This is not full semantic or runtime admission.",
          {"file": field("string", required=True), "phase": PHASE, "closure": TEXT(), "entry": TEXT()}, ["file"]),
     tool("bootstrap", "Explicitly run the existing smoke or full selfHost build; target programs execute. "
          "Never automatic. Existing backend permits, pins and shared locks remain mandatory; this adapter "
@@ -55,8 +55,9 @@ TOOLS = [
          "SELECT. Existing authorizer, timeout, stale-file checks and pagination apply; no arbitrary SQL writes.",
          {"query": TEXT(), "parameters": {"type": ["object", "null"], "default": None}, "sql": TEXT(),
           **PAGE, "timeout_ms": NUMBER(1000)}),
-    tool("check_doc_examples", "Parse LMX Markdown fences with the existing bootstrap syntax parser and "
-         "its exact invalid-example exceptions. No execution. Parsing is not a claim of semantic/runtime correctness.",
+    tool("check_doc_examples", "Inspect LMX Markdown fences or source files with the restored current JS parser, "
+         "independent of lmx-dev/old. Report source structure, spelling errors and unsupported forms separately. "
+         "Nearby negative-example prose is marked for review, not hidden. No execution or semantic proof.",
          {"files": deepcopy(FILES), **PAGE}, ["files"]),
     tool("graph_diff", "Compare source graphs from two Git revisions through the existing backend, without "
          "checkout or program execution. Uses its parser and shared lock; source hashes and diagnostics are retained.",

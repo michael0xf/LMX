@@ -6,10 +6,10 @@ Adapters:
         return: 12
 
 Core:
-    int: quantity
-    @: price
+    quantity :int
+    price :@
     return: int
     quote:
         return: quantity * price()
     demo:
-        return: quote(2, @Adapters\memory) + quote(2, @Adapters\alternate)
+        return: quote(2, @(Adapters\memory)) + quote(2, @(Adapters\alternate))

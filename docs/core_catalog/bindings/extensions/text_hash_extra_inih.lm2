@@ -3,20 +3,19 @@ include: "<assert.h>" "<stdio.h>" "ini.h" "../../examples/more_data_ini_handler.
 
 InihNative:
     Settings:
-        []char:
-            lmxType := "Settings"
-            cType := "more_data_settings"
-            cRole := "any"
-            header := "../../examples/more_data_ini_handler.h"
-            binding := "native_alias"
-            component := "text_hash_extra:inih"
-            target := "LMX::inih"
-            source := "docs/core_catalog/examples/more_data_ini_handler.h"
-            status := "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
+        lmxType :[]char "Settings"
+        cType :[]char "more_data_settings"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_data_ini_handler.h"
+        binding :[]char "native_alias"
+        component :[]char "text_hash_extra:inih"
+        target :[]char "LMX::inih"
+        source :[]char "docs/core_catalog/examples/more_data_ini_handler.h"
+        status :[]char "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"
     SettingsCallbackCall:
         return: document\config\inih\ini_handler
         run:
             return: c.more_data_ini
     ---
     SettingsCallbackCallSignature :: SettingsCallbackCall
-    @SettingsCallbackCallSignature: settingsCallback := SettingsCallbackCall\run
+    settingsCallback :@SettingsCallbackCallSignature @(SettingsCallbackCall\run)

@@ -1,5 +1,5 @@
 Scope:
-    int: x := 5
+    x :int 5
     return: int
     C:
         return: x
@@ -22,22 +22,22 @@ Scope:
         return: x
     ExplicitMain:
         x := 9
-        int: supplied := C(2)
+        supplied :int C(2)
         return: supplied * 10 + x
     change:
-        int: before := x
+        before :int x
         x := 10
         return: before
     Omitted:
         x := 9
-        int: before := change()
+        before :int change()
         return: before * 10 + x
     Supplied:
         x := 9
-        int: before := change(7)
+        before :int change(7)
         return: before * 10 + x
     Shadow:
-        int: x
+        x :int
         return: int
         change:
             x := 10

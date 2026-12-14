@@ -4,75 +4,68 @@ include: "canard.h"
 
 CanardNative:
     Bus:
-        []char:
-            lmxType := "Bus"
-            cType := "more_systems_can_bus"
-            cRole := "any"
-            header := "../../examples/more_systems_can_callbacks.h"
-            binding := "native_alias"
+        lmxType :[]char "Bus"
+        cType :[]char "more_systems_can_bus"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_systems_can_callbacks.h"
+        binding :[]char "native_alias"
     Allocator:
-        []char:
-            lmxType := "Allocator"
-            cType := "canard_mem_vtable_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Allocator"
+        cType :[]char "canard_mem_vtable_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     Memory:
-        []char:
-            lmxType := "Memory"
-            cType := "canard_mem_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Memory"
+        cType :[]char "canard_mem_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     Resources:
-        []char:
-            lmxType := "Resources"
-            cType := "canard_mem_set_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Resources"
+        cType :[]char "canard_mem_set_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     Callbacks:
-        []char:
-            lmxType := "Callbacks"
-            cType := "canard_vtable_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Callbacks"
+        cType :[]char "canard_vtable_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     Node:
-        []char:
-            lmxType := "Node"
-            cType := "canard_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Node"
+        cType :[]char "canard_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     Payload:
-        []char:
-            lmxType := "Payload"
-            cType := "canard_bytes_chain_t"
-            cRole := "any"
-            header := "canard.h"
-            binding := "native_alias"
+        lmxType :[]char "Payload"
+        cType :[]char "canard_bytes_chain_t"
+        cRole :[]char "any"
+        header :[]char "canard.h"
+        binding :[]char "native_alias"
     configureAllocatorCall:
-        @Allocator: allocator
+        allocator :@Allocator
         run:
             allocator\free := c.more_systems_can_free
             allocator\alloc := c.more_systems_can_alloc
     ---
     configureAllocatorCallSignature :: configureAllocatorCall
-    @configureAllocatorCallSignature: configureAllocator := configureAllocatorCall\run
+    configureAllocator :@configureAllocatorCallSignature @(configureAllocatorCall\run)
     configureCallbacksCall:
-        @Callbacks: callbacks
+        callbacks :@Callbacks
         run:
             callbacks\now := c.more_systems_can_now
             callbacks\tx := c.more_systems_can_send
             callbacks\filter := 0
     ---
     configureCallbacksCallSignature :: configureCallbacksCall
-    @configureCallbacksCallSignature: configureCallbacks := configureCallbacksCall\run
+    configureCallbacks :@configureCallbacksCallSignature @(configureCallbacksCall\run)
     canard_prio_nominalCall:
         return: c.canard_prio_t
         run:
             return: c.canard_prio_nominal
     ---
     canard_prio_nominalCallSignature :: canard_prio_nominalCall
-    @canard_prio_nominalCallSignature: canard_prio_nominal := canard_prio_nominalCall\run
+    canard_prio_nominal :@canard_prio_nominalCallSignature @(canard_prio_nominalCall\run)

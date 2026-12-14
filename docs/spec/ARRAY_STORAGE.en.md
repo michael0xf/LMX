@@ -9,21 +9,16 @@ A declaration creates a **descriptor**, a record describing one particular array
 ## 1. Repeated prefixes and Array declaration
 
 ```lmx
-[]int: line
-[][]int: plane
-[][][]int: arr
+line :[]int
+plane :[][]int
+arr :[][][]int
 ```
 
 Each consecutive `[]` or `[extent-expression]` prefix describes one axis
 of one Array, in outer-to-inner order. Thus N empty `[]` prefixes describe
 N axes whose sizes are not constrained by the written type. Dense int storage is
 one contiguous C block, with the last coordinate varying fastest. Rows and
-layers are not separately allocated graph objects. Every Array declaration,
-including one without an initializer, immediately creates the instance's primary
-`Lmx(parent/length/storage)` in the record's `value`. Its `type` points to the
-shared canonical Array TYPE description. Missing initialization does not produce
-`uninit:Array`; creation of the descriptor does not promise zero-filled primitive
-elements. Fixed and dynamic allocation follow [the rules below](#fixed-and-dynamic).
+layers are not separately allocated graph objects. Array places are filled by the ordinary argument/default rules. A supplied argument skips the default; an unfilled required place is an error. Constructing an Array value creates its primary `Lmx(parent/length/storage)` descriptor; even an explicit empty Array has one. Its `type` addresses the complete requirement: a shared description for a permanent type, or the frame-local description of a computed type. Creating a descriptor does not promise zero-filled primitive elements. Fixed and dynamic allocation follow [the rules below](#fixed-and-dynamic).
 
 The earlier description of `[][]int` as a separate array-of-arrays kind is
 superseded. `[]@[]int` remains an ordinary composition of reference and Array
@@ -35,7 +30,7 @@ through their existing values.
 
 The element-type base may be omitted. In TYPE, `[]` is an Array of void,
 with no element-type requirement. It is not shorthand for `[]@`, whose elements
-are references: `[]: anyArray` accepts any Array, whereas `[]@: references`
+are references: `anyArray :[]` accepts any Array, whereas `references :[]@`
 requires a reference Array. A received value keeps its actual TypeRef and
 element-storage contract.
 
@@ -47,13 +42,11 @@ element-storage contract.
 
 ```lmx
 [](1)int: [1 2 3 4]
-@(2)int: ptr_to_ptr
+ptr_to_ptr :@(2)int
 ```
 
 The first line has rank 1 and length 4; N sets neither length nor capacity.
-The second declares an uninitialized depth-two pointer place without allocating
-a chain of objects. By contrast, `[](3)int: arr` immediately creates a dynamic
-Array descriptor even without an initializer; its three axis lengths remain unspecified.
+The second declares a depth-two pointer input without allocating a chain of pointees. Both pointer and Array places follow ordinary argument/default filling. An explicit empty value supplied to a rank-three Array creates its descriptor without inventing three concrete axis lengths.
 
 N is an ordinary expression yielding a positive finite integer. The TYPE consumer
 obtains it once when consuming the complete requirement. Zero or negative counts
@@ -66,21 +59,19 @@ and `[]([2 3])Model` is `[2][3]Model`. A group is never a description of the bas
 (the author's clarification of 2026-12-01).
 
 The explicit base is optional here too: `[](3)` is an Array of void with three
-axes. The group specifies rank, not an element type or a length. The declaration
-`[](3): volume` immediately creates a dynamic Array descriptor without inventing
-axis lengths. Omitting the element base does not turn it into a reference Array.
+axes. The group specifies rank, not an element type or a length. The input `volume :[](3)` receives a value by ordinary filling; constructing an empty Array value does not invent axis lengths. Omitting the element base does not turn it into a reference Array.
 
 This shorthand changes no storage contract: written rank/axis constraints
-belong to the canonical type description. Dynamic instances have capacity, whose
+belong to the complete type description. Dynamic instances have capacity, whose
 extra entry is optional; fixed instances have no capacity. Pointers gain no new Lmx fields. Composition order
 and the distinction from compact declarations are specified in the
 [complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix).
 
 In `[](sizes)T`, the expression may yield a nonempty one-dimensional Array of
 exact axis sizes, ordered from outermost to innermost. Given
-`[]int: sizes := [2 2 3 3]`, the place `[](sizes)T: customTypeArray` has the same
-type as `[2][2][3][3]T: customTypeArray`. The TYPE consumer obtains `sizes`
-once and stores its values in the canonical type description.
+`sizes :[]int [2 2 3 3]`, the place `[](sizes)T: customTypeArray` has the same
+type as `customTypeArray :[2][2][3][3]T`. The TYPE consumer obtains `sizes`
+once per frame activation and stores its values in that frame's local type description.
 [Axis-size Array contract](TYPE_DECLARATION_FORMS.md#extent-vector-prefix).
 
 <a id="sized-postfix"></a>
@@ -93,19 +84,19 @@ produce the same length 6 and ordered values `[1,2,3,4,5,6]`, but their
 different left requirements do not all describe the same type:
 
 ```lmx
-[][3]int: var := [1 2 3    4 5 6]
+var :[][3]int [1 2 3    4 5 6]
 ```
 
 ```lmx
-[][]int: var := [1 2 3;    4 5 6]
+var :[][]int [1 2 3;    4 5 6]
 ```
 
 ```lmx
-[][]int: var := [[1 2 3]  [4 5 6]]
+var :[][]int [[1 2 3]  [4 5 6]]
 ```
 
 ```lmx
-[][3]int: var := [1 2 3
+var :[][3]int [1 2 3
               4 5 6]
 ```
 
@@ -134,8 +125,8 @@ the notation does not copy their fields or introduce a new container kind.
 
 ```lmx
 [2]Struct: [a b]
-[2]Struct: var := [a b]
-[]Struct: var := [a b]
+var :[2]Struct [a b]
+var :[]Struct [a b]
 ```
 
 `[2]Struct` denotes the abstract requirement “Array of Struct elements, length
@@ -145,16 +136,14 @@ form. The third constructs the same two-element value with an unconstrained
 axis in its declared requirement. A size is an exact axis constraint. If some
 axes remain unspecified, the reserve is proportional to the explicitly supplied
 axes without fixing an unspecified-axis factor. With all axes specified,
-`[2][5]int: var` immediately allocates the instance descriptor and storage for ten
-elements even without an initializer. This fixed Array has no capacity and its
-length cannot change. Allocation does not itself initialize primitive elements to zero.
+A constructed `var :[2][5]int` has a descriptor and storage for ten elements. This fixed Array has no capacity and cannot change length. A supplied argument skips its default; a required place without a source value fails under the common filling rule.
 
 The contents of every nonempty size region are parsed by the full common P0
 and evaluated through its ordinary expression contract. A size is not restricted
 to a numeral, identifier, or special constant-expression sublanguage:
 
 ```lmx
-int: N := 3
+N :int 3
 [][N]int: [1 2 3    4 5 6]
 [][N + 0]int: [1 2 3    4 5 6]
 ```
@@ -163,7 +152,7 @@ Calls and nested VALUE indexing are parsed completely as well:
 
 ```lmx
 []int: row := [1 2 3], sizes := [2 3]
-int: axis := 1
+axis :int 1
 [][length(row)]int: [1 2 3 4 5 6]
 [][sizes[axis]]int: [1 2 3 4 5 6]
 ```
@@ -181,9 +170,9 @@ integer/size contract. A negative, noninteger, unavailable, or unsupported size
 is diagnosed without truncation or wraparound. An axis size may be zero;
 the positive count R in `[](R)T` or `@(R)T` has a different role.
 
-The obtained sizes belong to the complete ordinary type requirement. Reuse of that requirement does not reevaluate its source expressions or read later changes to N. Its implementation preserves those constraints through existing type normalization, comparison, admission, copying, and serialization; it does not add a new TYPE-record field or a second type registry. The canonical description is addressed directly by TypeRef.
+The obtained sizes belong to the resolved type requirement of that activation. The source expressions retain their lexical bindings and are evaluated again for a new frame; the concrete description is created in the local type descriptor each time. Comparisons and admission use the ordinary structural/type rules, not address equality with a shared permanent descriptor. Within one resolved value, accessing its type does not reevaluate its source expressions.
 
-Runtime dimensions are obtained only from that written normalized requirement and length where sufficient; initializer boundaries are not retained as instance metadata. The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the first unconstrained and the second of size 3. Pointer composition retains its order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int` is a length-two Array of int references.
+Runtime dimensions are obtained only from the resolved requirement of the current frame and length where sufficient; initializer boundaries are not retained as instance metadata. The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the first unconstrained and the second of size 3. Pointer composition retains its order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int` is a length-two Array of int references.
 
 `[2]T` refines `[]T`: the more general requirement accepts the more specific
 type, not the reverse. The required extent must follow from the actual type.
@@ -198,11 +187,13 @@ The receiving role and complete syntax distinguish a type extent from an index:
 
 ```lmx
 [2]Struct: [a b]
-Struct[2]:= [a b]
+Struct[2] := [a b]
 ```
 
 The first has the declaration's `:` and a sized TYPE head. The second contains
-the single assignment operand `:=`, exactly as `Struct[2] := [a b]` does. It
+the binary assignment operator `:=`, with whitespace on both sides.
+`Struct[2]:= [a b]` is invalid. A computed type keeps its full written head;
+its resolved extent does not rename that head. The assignment
 selects index 2 of an existing VALUE named Struct. If that place is an Array,
 `[a b]` supplies elements to its existing storage under the ordinary exact-shape
 and admission rules; the target descriptor is not replaced. It neither declares a type nor
@@ -269,21 +260,19 @@ Ordinary Structure construction and deep merge build the correct derived parent.
 
 ```lmx
 ArrayViewFields:
-    @:
-        source := 0
-        owner := 0
-        sourceRegion := 0
-        shape := 0
-        strides := 0
-    int: offset := 0, writable := 0
-    []char:
-        addressUnit := "element"
-        lifetime := "retained"
-        reallocation := "reject"
-    @: read := 0
+    source :@ 0
+    owner :@ 0
+    sourceRegion :@ 0
+    shape :@ 0
+    strides :@ 0
+    offset :int 0, writable :int 0
+    addressUnit :[]char "element"
+    lifetime :[]char "retained"
+    reallocation :[]char "reject"
+    read :@ 0
 ```
 
-The initialized null pointer fields provide ready pointer payloads for the builder to replace. The three `[]char` fields already have Array instances from their declarations; they are not null pointer slots. An omitted initializer may leave a scalar/pointer input uninitialized, but never an Array input.
+The initialized null pointer fields provide ready pointer payloads for the builder to replace. The three `[]char` fields already have Array instances from their declarations; they are not null pointer slots. Omitting a written initializer leaves filling to the ordinary argument/default rules; it does not invent an empty Array or bypass a required-input error.
 
 This is ordinary DATA. The [complete context builder](TENSOR_EXPRESSIONS.md#view-context) uses merge and actual references; the Array constructor places its result in system parent. Field presence does not implement reading, owner retention or rights checking. The executor must actually consume these fields and call the admitted methods. Missing support is diagnosed rather than advertised as implemented.
 
@@ -294,37 +283,25 @@ Affine offset and signed strides use element units. A derived map is checked fir
 Repeated reads are allowed. Repeated physical write addresses require an explicitly selected deterministic scatter/reduce rule, otherwise they are rejected. Ordinary assignment retains RHS values before stores. Merely selecting fuse does not weaken this snapshot contract. The full normative rules are [tensor geometry and context](TENSOR_EXPRESSIONS.md#geometry-and-parent).
 
 <a id="array-profiles"></a>
-### 2.1. One canonical TypeRef per normalized left requirement
+### 2.1. Permanent and computed type descriptions
 
-The complete normalized left requirement determines the type of a newly constructed Array. Equal complete Array requirements share one canonical descriptor. Primitives and pointers also use shared descriptors. A user Structure serves as its own type.
+The complete left requirement determines the declared type of an Array. Equal permanent primitive, pointer and Array types use a shared description. A user Structure serves as its own type. A computed requirement retains its source graph and is resolved anew in a frame-local type descriptor; equal computed contents need not have one shared address.
 
 <a id="type-materialization"></a>
 #### Materialization of an Array TYPE
 
-Every consumed Array TYPE expression creates or finds the shared canonical
-description, even when it occurs only as a pointer target such as `@[]int` or
-`@[2][3]int`. A pointer TYPE description refers to that target Array description;
-the pointer record's `type` refers to the pointer TYPE. A pointer-only declaration
-creates no target Array instance. Its pointer payload may remain uninitialized
-under the ordinary pointer rule, while both TYPE descriptions already exist.
-An actual Array declaration additionally creates its own instance descriptor in
-`value`. TYPE materialization and instance allocation must not be conflated.
+A permanent Array requirement such as `[]int` or `[2][3]int` has a shared description, also when used as a pointer target. A computed requirement creates its concrete description locally after its expressions have been evaluated in the current frame. The description is an ordinary Structure and participates in `satisfies`. A pointer type refers to its target requirement without constructing a target Array. An Array value additionally has its own instance descriptor in `value`. TYPE materialization and instance allocation remain separate.
 
 | Declarations or type expressions | Type identity |
 | --- | --- |
-| `[]int: var := [1 2]` and `[]int: vr2 := [1 2 3]` | Same TypeRef. The initializer lengths do not specialize the type. |
+| `var :[]int [1 2]` and `vr2 :[]int [1 2 3]` | Same TypeRef. The initializer lengths do not specialize the type. |
 | `[][]int` and `[](2)int` | Same TypeRef: two axes without specified sizes. |
 | `[][3]int` and `[](1)[3]int` | Same TypeRef: two axes, with the last constrained to 3. |
 | `[2][3]int` and `[3][2]int` | Different types: the ordered written constraints differ. |
 | `[5]int` and `[]int` | Different complete requirements. |
-| `[N]int` after N resolves to 5 and `[5]int` | Same normalized requirement and canonical TypeRef. Evaluation does not force a fresh type. |
+| `[N]int` after N resolves to 5 and `[5]int` | Equivalent resolved requirements; the computed description is new and local to the frame, while `[5]int` has its permanent shared description. |
 
-Names, capacity, initializer lengths, row boundaries, and unused backing storage
-are not interning-key parameters. The type constructor evaluates a dynamic
-written size once under the ordinary contract and interns the resolved left
-requirement. There is no initializer-derived actual type, reserved-capacity type
-transition, or second type registry. The former compact/reserved *type-profile*
-scheme is superseded; those words can describe capacity storage conditions only.
+Names, capacity, initializer lengths, row boundaries and unused backing storage do not specialize the type. A runtime size is obtained once per required evaluation and kept in the local resolved description. No initializer-derived actual type or capacity-based type transition is introduced. The former compact/reserved type-profile scheme is superseded; those words describe storage conditions only.
 
 An Array created by `[][]int` retains two unspecified axes even when its
 initializer used rectangular rows of lengths 3 and 3. Those boundaries validate
@@ -333,8 +310,8 @@ persist per-value extents, or authorize rereading the original initializer to
 recover shape later. To retain the explicit shape, write the corresponding type:
 
 ```lmx
-[2][3]int: var23 := [[1 2 3] [4 5 6]]
-[3][2]int: var32 := [[1 2] [3 4] [5 6]]
+var23 :[2][3]int [[1 2 3] [4 5 6]]
+var32 :[3][2]int [[1 2] [3 4] [5 6]]
 ```
 
 Available shape is obtained from TYPE plus length. One unconstrained axis can
@@ -369,20 +346,20 @@ TypeRef, length and storage pointer. Type compatibility alone is not permission
 to resize, retag, or replace that destination. The source remains its own instance.
 
 ```lmx
-[]int: destination := [1 2 3]
-[3]int: source := [8 13 21]
-lmx: savedType := type(destination)
+destination :[]int [1 2 3]
+source :[3]int [8 13 21]
+savedType :lmx type(destination)
 destination := source
 ```
 
 This writes `[8 13 21]` into the existing destination. Its TYPE remains `[]int`;
 it stays dynamic even if capacity equals length. Source remains a fixed `[3]int`
 without capacity. Passing the original object by reference instead uses a pointer,
-for example `@[]int: reference := @source`; it does not copy Array elements or create
+for example `reference :@[]int @source`; it does not copy Array elements or create
 a new target descriptor. Array DATA actuals are still admitted under their normal
 receiving contract; an Array write is element copying, not implicit pointer passing.
 
-`type(destination)` returns an `lmx` reference to the declared type of the place. Reserve and admitted resize preserve that type. For `@[]int: reference := @source`, `type(reference)` gives `@[]int` and `type@(reference)` gives `[3]int`. Dereferencing follows the whole chain and returns `nil` on a null pointer. See [general admission](LMX_semantics.en.md#admission).
+`type(destination)` returns an `lmx` reference to the declared type of the place. Reserve and admitted resize preserve that type. For `reference :@[]int @source`, `type(reference)` gives `@[]int` and `type@(reference)` gives `[3]int`. Dereferencing follows the whole chain and returns `nil` on a null pointer. See [general admission](LMX_semantics.en.md#admission).
 
 For an actual graph payload at address p, one pointer-width load from
 `p - LMX_POINTER_SIZE` obtains its TYPE description. `LMX_POINTER_SIZE` is the
@@ -391,34 +368,24 @@ in the C projection. The field stores one TypeRef pointer, not an additional siz
 or integer type code. `size_t` remains the size/length type; equality of its own
 width with `LMX_POINTER_SIZE` is not required.
 Dense Array elements have no
-individual prefix. The zero-payload uninitialized-record rule applies to eligible
-scalar/pointer places, not to an Array declaration, whose `value` already contains
-its instance descriptor. [Typed-record ABI](L2_spec_en.md#value-record).
+individual prefix. Once filled, an Array record's `value` contains its instance descriptor. Before filling, omission follows the same argument/default and required-input rules as other declarations; it is not an automatically constructed empty Array. [Typed-record ABI](L2_spec_en.md#value-record).
 
 <a id="type-descriptor"></a>
 ### 2.3. The system Structure itself: `sys.descriptor(type(obj))`
 
-TypeRef already addresses the canonical system description. The existing
-receiver's TypeRef overload returns **that same canonical immutable Structure**;
-it does not look up an integer code, allocate a wrapper, or copy metadata for
-each call or Array. This rule applies to primitive and dynamically derived types.
+TypeRef already addresses the relevant type description. The receiver's TYPE-reference overload returns that same Structure, without an integer-code lookup or a wrapper. A permanent description is shared; a computed one belongs to its frame-local type descriptor. The query does not globalize a local type.
 
 | Argument supplied to `sys.descriptor` | Result |
 | --- | --- |
-| A canonical system TypeRef, including `type(obj)` | That same system type-description Structure. |
+| A TYPE reference, including `type(obj)` | That same type-description Structure, with its existing lifetime. |
 | An ordinary Array or Structure value | The existing Structure of three live primary-field addresses: parent, length, storage. |
 | No argument | The previous current-DATA selection and instance-field-address contract. |
 
-A type description is itself a Structure, so the more specific canonical
-system-TYPE contract takes precedence for that object. Canonical status is
-established by the common type system, not by matching a user field layout,
-name, or integer value. Arbitrary ints are not retained as type-code aliases
-and are never interpreted as descriptor addresses. Invalid or unavailable TYPE
-references receive the ordinary type refusal and lifetime rules.
+A type description is itself a Structure. The receiving TYPE-reference contract selects the description itself; ordinary object inspection selects live instance fields. Arbitrary integers are not descriptor-address aliases. Invalid references follow ordinary type and lifetime rules; no runtime string-name test identifies a descriptor.
 
 ```lmx
-[]int: arr := [1 2 3]
-lmx: savedType := type(arr)
+arr :[]int [1 2 3]
+savedType :lmx type(arr)
 @:
     instanceFields := sys.descriptor(arr)
     typeInfo := sys.descriptor(savedType)
@@ -441,7 +408,7 @@ For a dynamic Array, `sys.capacity(obj)` reads the optional reserve entry or
 returns length when the entry is absent. A fixed Array has no capacity. No new public field names or large mandatory
 metadata schema are required.
 
-The canonical description is system-owned and read-only. Reserve and admitted
+A permanent description is system-owned and read-only; a computed description retains the lifetime of its local descriptor. Reserve and admitted
 resize do not replace it. A saved TypeRef continues to identify that same type
 under ordinary ownership/lifetime rules. The query creates no secondary Array
 descriptor even for compact multidimensional values. A TYPE description's own
@@ -471,7 +438,7 @@ that Structure Array; it is neither a newly allocated pointer Array nor a copied
 `parent/length/storage` header. The conversion table admits `lmx` to `[]@` under
 the declared receiving/admission contract. Writing an existing `[]@` Array
 copies admitted pointer elements into its storage; it does not replace its descriptor.
-`lmx: entries := myArray` stores the address of `myArray` itself. Its elements
+`entries :lmx myArray` stores the address of `myArray` itself. Its elements
 keep their type. Reading a raw address as a Structure link requires checking the target.
 
 Names identify **storage-slot addresses**, not the record addresses currently
@@ -510,16 +477,10 @@ Zero is admitted by this same address contract and resets the pointer; it is not
 
 A nonpointer, nonnumeric Array RHS instead copies elements into the existing target Array storage. Never dereference a pointer RHS to find another assignment interpretation or obtain RHS twice.
 
-Repeated pointer depth preserves the full receiving requirement. An absent/null target cannot supply a write-through place. `lmx-link` has a distinct TYPE and translation contract; use explicit `@link` for the target address supplied to an ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Repeated pointer depth preserves the full receiving requirement. An absent/null target cannot supply a write-through place. `lmx-link` has a distinct TYPE and translation contract; `@link` addresses the link variable and `@Struct` addresses a named Structure. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 `lmx` is the distinct **lmx-link** TYPE, not the target Array and not an ordinary
-pointer TYPE. In code, link and `@link` carry the same target-Structure address;
-TYPE and translation distinguish them. `@link` produces an ordinary pointer to
-that target, without another descriptor or pointer level. It does not address
-the link cell. Ordinary `@p` still addresses p's cell when p is an ordinary
-pointer variable. Generic pointer RHS dispatch therefore requires explicit
-`@link`; it does not classify a bare link as an ordinary pointer. See
-[ordinary pointer assignment](LMX_semantics.en.md#pointer-assignment).
+pointer TYPE. The value of link holds the target Structure address. `@link` addresses the link variable under the common rule; `(@link)@` restores its value. The receiver admits the actual pointer type without a special removed level for lmx.
 
 In an Expression, a nonoperator `lmx` link preserves the boundary of its target array. An index selects one element. `@Struct` passes an ordinary pointer to the entire structure. An explicit consumer of an `lmx` value can copy the link itself.
 
@@ -584,7 +545,7 @@ requires pointer elements; the graph representation alone does not supply that
 type to every square value.
 
 ```lmx
-[]int: arr2 := [10 20]
+arr2 :[]int [10 20]
 @:
     whole := [arr2]
     empty := []
@@ -611,7 +572,7 @@ introduced. The rank-three examples may receive a ready Array with complete
 extents `[2,2,2]`.
 
 In a typed initializer the receiver supplies the element requirement.
-Written numeric literals initialize those places directly: `[2][2]double: a := [2 0; 0 4]` does not first construct an int Array and convert it. A ready
+Written numeric literals initialize those places directly: `a :[2][2]double [2 0; 0 4]` does not first construct an int Array and convert it. A ready
 source value instead retains its actual type and follows ordinary admission.
 [Literal and place types](TYPE_DECLARATION_FORMS.md#initializer-literals).
 
@@ -670,7 +631,7 @@ Preparation uses common P0 and the ordinary initializer contract:
 3. Obtain each element once in source order and admit it under T. An ordinary
    Array VALUE does not implicitly become a stream. Explicit copy/merge streams
    retain the existing initialization contract.
-4. Fill one flat storage with the left requirement's canonical TypeRef. Do not
+4. Fill one flat storage with the left requirement's resolved TypeRef. Do not
    retain initializer-derived dimensions in the type or an instance-side record. Do not rewrite
    source text or the live graph into a different graph of row objects.
 
@@ -709,7 +670,7 @@ ordinary reference identity/admission; checking it does not copy or reshape it.
 1. Normalize the complete left requirement. Each `[]` contributes an unspecified
    extent; each `[E]` contributes its once-evaluated checked nonnegative size;
    `[](R)` contributes R unspecified axes. Pointer composition keeps its ordinary
-   boundaries. Intern that complete requirement as a canonical TypeRef.
+   boundaries. Use the shared description for a permanent requirement, or create the computed description in the current frame's local type descriptor.
 2. At rank one, open the initializer's anonymous Structures into one stream
    in source order. At a higher rank, a list of child Structures supplies one
    axis. Siblings must describe compatible shapes. Apply the remaining axis
@@ -773,8 +734,8 @@ existing storage of Array `destination` under the ordinary shape and element adm
 rules. Obtain and retain the needed RHS values before the first store, including
 when source and destination overlap. Preserve the destination descriptor, parent,
 TypeRef, length and storage pointer. This operation does not rebind a reference,
-resize the Array or transplant the source header. A field declared `lmx: entries` receives a pointer to the Array itself.
-A field declared `[]@: entries` receives a copy of the elements in its own storage. Indexed and explicit slice writes use the same admitted element
+resize the Array or transplant the source header. A field declared `entries :lmx` receives a pointer to the Array itself.
+A field declared `entries :[]@` receives a copy of the elements in its own storage. Indexed and explicit slice writes use the same admitted element
 places; `.:` retains its separate selected-slice broadcasting contract.
 
 If allocating storage for an Array copy fails, the operation raises the system failure `OutOfMemory()` with no arguments. During call preparation this happens before the argument is written to DATA. The caller handles `OutOfMemory` with an ordinary `catch` or declares it in its own `throws` to propagate it. [Failure handling](LMX_semantics.en.md#exceptions)

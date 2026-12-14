@@ -2,7 +2,7 @@
 
 Updated **13 December 2026**. [Русская версия](about_languages_comparision.ru.md).
 
-**In this collection, LMX is shorter than Python in 19 of 23 examples**, with **11.72%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
+**In this collection, LMX is shorter than Python in 21 of 23 examples**, with **15.33%** less application source overall. The model combines compact notation with typing, actor-style concurrency, low-level operations, and interpretation or native execution. These figures describe the current programs and the stated application/kernel counting boundary.
 
 The discussion concerns the model and the cost of its operations. Native performance comparable to optimized JVM execution is an architectural possibility: typed calculations and known calls can lower to ordinary C, while an external compiler performs machine-code optimization.
 
@@ -36,12 +36,12 @@ LMX was reviewed against the model and its results are expectations. All 161 lis
 
 | Examples | LMX | Python | Overall LMX reduction | LMX shorter than Python |
 | --- | ---: | ---: | ---: | --- |
-| 1–9 | 2203 | 2592 | 15.01% | 8 of 9 |
-| 10–18 | 2394 | 2651 | 9.69% | 7 of 9 |
-| 19–23 | 1468 | 1627 | 9.77% | 4 of 5 |
-| All 1–23 | 6065 | 6870 | 11.72% | 19 of 23 |
+| 1–9 | 2145 | 2592 | 17.25% | 9 of 9 |
+| 10–18 | 2300 | 2651 | 13.24% | 8 of 9 |
+| 19–23 | 1372 | 1627 | 15.67% | 4 of 5 |
+| All 1–23 | 5817 | 6870 | 15.33% | 21 of 23 |
 
-The first 18 examples total **4597 versus 5243**, a **12.32%** reduction. LMX is shorter than Python in 15 of 18 cases and shortest among eight languages in 13. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
+The first 18 examples total **4445 versus 5243**, a **15.22%** reduction. LMX is shorter than Python in 17 of 18 cases and shortest among eight languages in 15. Python has the smallest total among the other seven; C++ is shorter than Python for Factory, Builder, Prototype and Memento. In Factory, C++ is also shorter than LMX: **297 versus 306**.
 
 LMX has the minimum among eight languages in 11 of 23 cases. Among the seven controls Python has the minimum in 17 cases.
 
@@ -55,11 +55,11 @@ The following LMX listings are longer than the corresponding Python listings. Th
 | Command | 224 | 185 | 21.08% |
 | State | 291 | 250 | 16.40% |
 | Chain of Responsibility | 317 | 297 | 6.73% |
-| Composite | 311 | 295 | 5.42% |
+| Composite | 305 | 295 | 3.39% |
 | Proxy | 183 | 181 | 1.10% |
 | Facade | 205 | 204 | 0.49% |
 | Bridge | 321 | 320 | 0.31% |
-| Singleton | 154 | 127 | 21.26% |
+| Singleton | 144 | 127 | 13.39% |
 
 ## Flyweight and Interpreter
 
@@ -67,7 +67,7 @@ The following LMX listings are longer than the corresponding Python listings. Th
 
 [Interpreter](23_interpreter_comparison.md) retains `(x + 3) + x` and evaluates it at 2 and 5. Python assembles closures; LMX retains the expression in calculate’s graph. Both demonstrations return 20. The short LMX listing shows this repeated evaluation without a separate universal API for constructing arbitrary trees at runtime.
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.
 
 Interpreter uses 182 non-whitespace characters in LMX and 185 in Python. Including spaces and line endings gives 314 and 247 respectively.
 
@@ -93,6 +93,7 @@ For example, with a shared `int: value` declaration and an `int` result:
 with_one:
     return: base() + 1
 ```
+
 An explicit `value` argument can be expressed as an ordinary C parameter:
 
 ```c
@@ -100,6 +101,7 @@ int with_one(int value) {
     return base(value) + 1;
 }
 ```
+
 This illustrates value transport; service ABI parameters are omitted from the incomplete fragment. A mutable caller place is transported as its cell’s address while retaining the variable’s own type in LMX. The [executor-binding semantics](../LMX_semantics.en.md#binding-executors) distinguish that transport from the user-visible type.
 
 The external C compiler can then perform inlining, constant propagation, removal of redundant computations and loop optimization. Such passes are among [GCC’s ordinary optimization facilities](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html). The LMX translator must express operations and binding while retaining the information that the C compiler needs. “Without a complex optimizer of its own” thus has a concrete technical meaning.

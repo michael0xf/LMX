@@ -14,42 +14,41 @@ Clients: [083. Trampoline](083_trampoline_comparision.en.md). One core body serv
 
 ```lmx
 FxBounce:
-    int: done := 0
-    @:
-        value := 0
-        next := 0
+    done :int 0
+    value :@ 0
+    next :@ 0
 
 FxDone:
-    @: value
+    value :@
     return: @FxBounce
     done:
-        @: result := (merge(@FxBounce, ()))
-        result\int\done := 1
-        result\@\value := value
+        result :@ (merge(@FxBounce, ()))
+        result\done := 1
+        result\value := value
         return: result
 
 FxMore:
-    @: thunk
+    thunk :@
     return: @
     more:
         throws: FxArity FxKernelFailure FxTypeToken
-        @: shape := FxKernel\signature(subject := thunk)
+        shape :@ FxKernel\signature(subject := thunk)
         if: length(shape\inputTypes) != 0
             throw: FxArity()
-        @: result := (merge(@FxBounce, ()))
-        result\@\next := thunk
+        result :@ (merge(@FxBounce, ()))
+        result\next := thunk
         return: result
 
 FxTrampoline:
-    @FxBounce: current
+    current :@FxBounce
     return: @
     trampoline:
-        throws: copy(@FxThrows\call)
-        @: empty := (copy(()))
-        while: current\int\done = 0
-            @: record := FxApply\apply(current\@\next empty)
-            current := \record
-        return: current\@\value
+        throws: copy(@(FxThrows\call))
+        empty :@ (copy(()))
+        while: current\done = 0
+            record :@ FxApply\apply(current\next empty)
+            current := record@
+        return: current\value
 ```
 
 [Source](examples/lmx/092_trampoline_container_and_runner_implementation.lm3)
@@ -102,7 +101,7 @@ object Bounce {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 575 | 34 |
+| LMX — shared implementation | 547 | 33 |
 | Haskell | <span style="color:#176233"><u>198</u></span> | 9 |
 | Scala | 303 | 13 |
 

@@ -6,7 +6,7 @@
 
 Обе формы сохраняют один наблюдаемый договор; процедурная запись показывает управление и изменение данных, функциональная использует общие операции ядра.
 
-После общей группировки map меняет только внешний формат наблюдения; группы и все поля событий сохраняются, без второго самописного цикла. Во входных записях LMX поле kind помещено в блок int. У FxGroup для key и items один общий блок @.
+После общей группировки map меняет только внешний формат наблюдения; группы и все поля событий сохраняются, без второго самописного цикла. Во входных записях kind :int — отдельное опубликованное поле. FxGroup публикует key и items отдельными полями.
 
 ## Вход и ожидаемое наблюдение
 
@@ -65,8 +65,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 446 | 775 | 24 |
-| LMX функциональный | 237 | 337 | 16 |
+| LMX процедурный | 448 | 772 | 24 |
+| LMX функциональный | 239 | 339 | 16 |
 | Perl | <span style="color:#176233"><u>218</u></span> | 305 | 12 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -75,57 +75,57 @@
 
 ```lmx
 Example:
-    @: items
+    items :@
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
         FxSeqInfo\get(items)
-        []@: out := []
-        int: i := 0
+        out :[]@ []
+        i :int 0
         while: i < length(items)
             @:
                 held := FxSeqRead\read(items i)
-                event := \held
+                event := held@
             int:
-                key := event\int\kind
+                key := event\kind
                 j := 0
-            while: j < length(out) && \out[j]\[0] != key
+            while: j < length(out) && (out[j]\[0])@ != key
                 j += 1
             if: j = length(out)
-                @: group := (copy(()))
-                FxSeqPush\append(out, ((key; group) record))
-            @: group := \out[j]\[1]
+                group :@ (copy(()))
+                FxSeqPush\append(out, (record((key; group))))
+            group :@ (out[j]\[1])@
             FxSeqPush\append(group held)
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P11.lm3). 446 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P11.lm3). 448 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Key:
-    @: event
+    event :@
     return: int
     get:
-        return: event\int\kind
+        return: event\kind
 
 GroupRow:
-    @FxGroup: group
+    group :@FxGroup
     return: @
     row:
-        return: (\group\@\key; group\@\items)
+        return: ((group\key)@; group\items)
 
 Example:
-    @: items
+    items :@
     return: @
     run:
-        throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items, @Key\get), @GroupRow\row)
+        throws: copy(@(map\throws)) copy(@(groupBy\throws))
+        return: map(groupBy(items, @(Key\get)), @(GroupRow\row))
 ```
 
-[Полный исходник](source/lmx/P11.lm3). 237 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P11.lm3). 239 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

@@ -1,18 +1,18 @@
 Counter:
-    int: value := 0
+    value :int 0
     Add:
-        int: delta
+        delta :int
         return: int
         add:
-            @: owner := parent()
-            owner\int\value += delta
-            return: owner\int\value
+            owner :@ parent()
+            owner\value += delta
+            return: owner\value
 
 Example:
-    int: initial
+    initial :int
     return: @
     run:
         @:
-            first := (merge(@Counter, (int: value := initial)))
-            second := (merge(@Counter, (int: value := 100)))
+            first := (merge(@Counter, (value :int initial)))
+            second := (merge(@Counter, (value :int 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))

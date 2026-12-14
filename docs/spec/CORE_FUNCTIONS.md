@@ -68,9 +68,13 @@ Canonical families and complete implementation designs are specified in
 
 `f :: (int -> (int int))` describes two int inputs and an int result. The infix arrow has one left TYPE and one right group consumed by its TYPE contract; the public order is inputs first, result last. `int -> (int -> int)` has one callable result, and `` `->`(tokens := (int)) `` is nullary. A present empty group is not an omitted result.
 
-:: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `int: x := f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
+:: consumes DATA and extracts frame-variable requirements and the result. Variable names and initializers do not affect signature identity; an ordinary structure definition adds no input. `x :int f()` still contributes int without executing f. No method is selected by alternative readings of actuals; same-named structures require explicit indexed selection.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. Grouping selects occurrences without execution.
+User operators are explicitly registered in `sys.operators`. Registration describes a prefix, suffix or two-sided form and, for a unary form, the attachment side. A unary operator adjoins its operand; a two-sided operator is separated by spaces. The translator reads these registered descriptions. User operators have the highest expression-precedence class. DATA field names do not determine registration, and an `operatorPriority` marker is not used. Each side consumes at most one occurrence; an Array or group may occupy that occurrence. The same ordinary method can be called directly.
+
+A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
+
+Determine the common operation type by the ordinary rules, including contextual literal types, and supply its descriptor to the method’s type input. This automatic type argument also applies to an ordinary generic call. Supply each present operand in its own position; on every operator use reset a missing declared side to `nil` and mark it unsupplied. A written numeric zero is supplied. Pass `depth := val` last only when depth is explicit, evaluating it once in its source context. Conversion, admission and consumption follow ordinary calls. DATA `required` checks supply before entry; CODE `required` checks the current invocation when reached. There is no `isArgument` operation.
 
 
 
@@ -84,7 +88,7 @@ The first `lmx` input receives the common operation type. The `operatorPriority`
 | `flip(operation)` | swap first two positions of N>=2 with full input types | [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx) |
 | `compose(outer inner)` | inner arbitrary arity; outer consumes its one result; exact final R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `pipe(value stages)` | Apply stages to a whole typed value; preserve the last stage's exact result. `FxPipeBuild\make(inputType stages)` publishes the prepared exact `T → R` signature. `compose` constructs a callable instead | [coreGenericOperations.lmx](patterns/LMX_Fn_Receivers/src/coreGenericOperations.lmx) |
-| `identity(T arg)` | Return arg directly with declared type T, supplied as the first lmx input | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
+| `identity(arg)` | Return arg with declared type T; ordinary call preparation automatically supplies the inferred descriptor to the first lmx input | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `memoize(operation sameKey)` | any arity/R; explicit key-vector equality, Message-local linear cache | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `fix(operation)` | F(self, T0..Tn)->R becomes T0..Tn->R | [generic_combinators.lmx](patterns/LMX_Fn_Receivers/src/generic_combinators.lmx) |
 | `lazy(operation)` | typed nullary thunk, first successful result cached | [generic_wrappers.lmx](patterns/LMX_Fn_Receivers/src/generic_wrappers.lmx) |
@@ -214,7 +218,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 
 | Function / operand | Contract | LMX source |
 | --- | --- | --- |
-| `between(left right)` | prepared operand for inclusive ordered bounds; one right group containing exactly two bound values, ordinary actual comparison types and the priority of <= | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
+| `between(left right)` | prepared operand for inclusive ordered bounds; one right group containing exactly two bound values, ordinary actual comparison types and an explicitly registered user-operator form | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
 | `iterateUntilStop(iteration body)` | execute accepted declaration DATA and associated body in their receiving activation; source Stop terminates, other declared exits retain name/payload in FxCallFailure; requires AE01 | [coreComparisonExamples.lmx](patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx) |
 
 ### Stable ordering and distinct values
@@ -294,7 +298,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `setProperty(properties, key, value, same=0)` | Update first matching value, otherwise append a key/value pair; return same target Array. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `removeProperty(properties, key, same=0)` | Remove first matching key/value pair; return int 1 if found, otherwise 0. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `getProperties(properties, indicators, same=0)` | First property whose key matches any indicator; Maybe of key/value/index; Array index is explicit, not a Lisp cons tail. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
-| `asOperand(operation priority)` | Generate one template with the selected priority, source result and failures. Require the right position and also the left for two or more logical inputs. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
+| `asOperand(operation template)` | Register a suitable ordinary method directly, or use the shared adapter when side repacking or explicit depth transport is required; retain source result and failures. Template describes prefix/suffix/binary sides. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `mismatch(first, second, same=0)` | Maybe of first differing index, or shared-prefix length when only lengths differ; no difference yields none. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `searchSequence(items, pattern, same=0, start=0)` | Maybe of first full subsequence start at or after start; empty pattern matches start; shared default or explicit equality. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `substitute(items, oldValue, newValue, same=0)` | Fresh same-profile Array, replacing every equivalent element; source unchanged and referenced targets shared. | [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
@@ -345,8 +349,7 @@ materialized as `matchedValue` / `captureValue` / `captureValues`.
 | `lowerBound(items needleRecord less)` | First index where `less(element, needle)` is false, or the input length. The finite input must have a stable true prefix and false suffix. Generic elements and search values; no equality call, input mutation or callback on empty input. | [`FxLowerBound\lowerBound`](patterns/LMX_Fn_Receivers/src/lowerBound.lmx) |
 | `last(items count)` | Last min(count, length) Array elements in original order, preserving profile and references; negative count raises SequenceSize. Whole Array semantics; no implicit Unicode decoding. | [`FxSeqLast\last`](patterns/LMX_Fn_Receivers/src/last.lmx) |
 
-The operand forms `target fill valueRecord` and `items lowerBound needleRecord less`
-share those exact bodies through the existing `asOperand` publication path.
+The operand forms `target fill valueRecord` and `items lowerBound (needleRecord less)` share those bodies. A directly suitable method needs only registration; repacking the two values of the right group uses the common adapter.
 Their complete contracts, provenance and failure boundaries are recorded in
 [the algorithm operations note](patterns/LMX_Fn_Receivers/ALGORITHM_OPERATIONS.md).
 No new provider hook, type specialization or execution model is introduced.
@@ -373,7 +376,11 @@ use common Map, indexed reduction and snapshot/write mechanisms.
 
 The common depth transport accepts a signed integer and preserves absence. A custom method may interpret it as another setting and need no Map. Zero-as-maximum, nonnegative depth and the d<=Array-rank check belong to the selected standard Array traversal profile; they are not universal syntax or transport restrictions.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. An omitted declared side receives `nil` for this application and stays unsupplied. An explicit depth is the final named input. The adapter passes only logical arguments to its source.
+User operators are explicitly registered in `sys.operators`. Registration describes a prefix, suffix or two-sided form and, for a unary form, the attachment side. A unary operator adjoins its operand; a two-sided operator is separated by spaces. The translator reads these registered descriptions. User operators have the highest expression-precedence class. DATA field names do not determine registration, and an `operatorPriority` marker is not used. Each side consumes at most one occurrence; an Array or group may occupy that occurrence. The same ordinary method can be called directly.
+
+A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
+
+Determine the common operation type by the ordinary rules, including contextual literal types, and supply its descriptor to the method’s type input. This automatic type argument also applies to an ordinary generic call. Supply each present operand in its own position; on every operator use reset a missing declared side to `nil` and mark it unsupplied. A written numeric zero is supplied. Pass `depth := val` last only when depth is explicit, evaluating it once in its source context. Conversion, admission and consumption follow ordinary calls. DATA `required` checks supply before entry; CODE `required` checks the current invocation when reached. There is no `isArgument` operation.
 
 The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys.fromLmx`.
 
@@ -381,8 +388,13 @@ The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis 
 
 Call and operand forms refer to the same explicitly selected method. Same-named structures are selected by index or qualification. Pattern adapters preserve whole source units and the encoding and coordinate rules of their profile. Numeric and range methods preserve their declared order, exact division, advancement, and overflow behavior.
 
-The adapter implementations use the ordinary graph, DATA ownership, argument preparation, and interpreter/native dispatch. Their kernel interfaces are described in the [adapter requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The catalogue preserves public names, operand priorities, and declared failures; `replaceRange`, `splice`, and text `replace` have distinct contracts.
+The adapter implementations use the ordinary graph, DATA ownership, argument preparation, and interpreter/native dispatch. Their kernel interfaces are described in the [adapter requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The catalogue preserves public names, registered operand forms and declared failures; `replaceRange`, `splice`, and text `replace` have distinct contracts.
 
 Package checks are described in the [acceptance cases](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md). Catalogue maintenance uses `python3 patterns/LMX_Fn_Receivers/tools/rebuild_catalog.py`, followed by `python3 patterns/LMX_Fn_Receivers/tools/rebuild_core_inventory.py`, so exports, this inventory, and examples share the same names.
 
 [Расширенная подборка: 28 коротких примеров с `->`](ARROW_EXAMPLES.md) показывает нульарные профили, массивы, ссылки, входные callable и callable-результаты, а также границы групп.
+
+
+### Operator registration data
+
+The ordinary library helper `FxRegisterOperator\register(operation template)` appends a record to `sys.operators` and returns the same method address. `FxOperatorRegistration` has fields `operation :@` and `template :lmx`; the form Structures `FxOperatorTemplates\prefix`, `FxOperatorTemplates\suffix` and `FxOperatorTemplates\binary` contain `left :int` / `right :int` values 0/1, 1/0 and 1/1. These library names are not reserved syntax. A zero/zero form is not an operator. A method may be registered in several forms, and automatic type/depth arguments do not count as sides. [Source](patterns/LMX_Fn_Receivers/src/operator_registration.lmx) · [Registration contract](patterns/LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md).

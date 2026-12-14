@@ -1,13 +1,13 @@
 ValuesProducer:
     return: @
     make:
-        []int: values := [20 30 10]
+        values :[]int [20 30 10]
         return: values
 
 ReturnedArray:
     return: @
     run:
-        throws: copy(@`:=`\throws)
+        throws: copy(@(`:=`\throws))
         int:
             a := 1
             b := 2

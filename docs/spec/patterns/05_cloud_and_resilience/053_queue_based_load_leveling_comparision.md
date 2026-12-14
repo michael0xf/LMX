@@ -14,13 +14,13 @@
 
 ```lmx
 BufferMessage:
-    int: job
+    job :int
     @: queue process
     accept:
         queue\push(job)
     tick:
         if: queue\size() > 0
-            int: next := queue\pop()
+            next :int queue\pop()
             process(next)
 ```
 
@@ -65,7 +65,7 @@ LMX inbox служит доставке, а прикладной буфер и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 113 | 9 |
+| LMX | 111 | 9 |
 | Go | 189 | 6 |
 | C# | 202 | 7 |
 

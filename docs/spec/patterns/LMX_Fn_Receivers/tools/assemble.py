@@ -9,6 +9,7 @@ PARTS = [
     'src/reflection.lmx',
     'src/adapter_frames.lmx',
     'src/generic_functions.lmx',
+    'src/operator_registration.lmx',
     'src/fn_operand.lmx',
     'src/operation_forms.lmx',
     'src/generic_runtime.lmx',
@@ -47,6 +48,7 @@ PARTS = [
     'src/sequence_profiles.lmx',
     'src/public_operands.lmx',
     'src/public_families.lmx',
+    'src/public_registrations.lmx',
     'src/public.lmx',
     'examples/generic_callable_examples.lmx',
     'examples/structure_examples.lmx',
@@ -59,9 +61,9 @@ PARTS = [
 ]
 
 HEADER = '''# LMX: ОБЩИЕ ПРЯМЫЕ РЕСИВЕРЫ И КОНТЕЙНЕРЫ
-# Редакция 2026-12-13, единый шаблон оператора, локальные входы каждого вызова. Собрано из src/ и явно запускаемых examples/.
+# Редакция 2026-12-14, явная регистрация унарных и двусторонних операторов, локальные входы каждого вызова. Собрано из src/ и явно запускаемых examples/.
 # DATA-описания ядра; старые Int-специализации сюда не входят.
-# {public_count} вызовных имён и отдельно готовые Pattern/config/type значения. lmx-link references an existing Structure; @link is a pointer to that same target; []@ is a raw pointer array.
+# {public_count} вызовных имён и отдельно готовые Pattern/config/type значения. lmx is a typed pointer; prefix @ takes an address and suffix @ dereferences; []@ is a raw pointer array.
 # FxKernel: 8 исходных границ + 5 фаз вызова + 4 доступа к Array + AE01 + AR01 + PD01.
 # Это проект интеграции; реальное ядро и LMX-fixtures здесь не исполнялись.
 # Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры с call.

@@ -28,8 +28,8 @@ make_counter — определение предметного объекта п
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 544 | 820 | 27 |
-| LMX функциональный | 306 | 473 | 17 |
+| LMX процедурный | 536 | 802 | 27 |
+| LMX функциональный | 290 | 453 | 17 |
 | Perl | <span style="color:#176233"><u>224</u></span> | 288 | 12 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -38,61 +38,61 @@ make_counter — определение предметного объекта п
 
 ```lmx
 Counter:
-    int: value := 0
+    value :int 0
     Add:
-        int: delta
+        delta :int
         return: int
         add:
-            @: owner := parent()
-            owner\int\value += delta
-            return: owner\int\value
+            owner :@ parent()
+            owner\value += delta
+            return: owner\value
 
 Example:
-    int: initial
+    initial :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
         @:
-            first := (merge(@Counter, (int: value := initial)))
-            second := (merge(@Counter, (int: value := 100)))
-        []@: out := []
-        int: value := first\Add\add(1)
-        FxSeqPush\append(out, (value record))
+            first := (merge(@Counter, (value :int initial)))
+            second := (merge(@Counter, (value :int 100)))
+        out :[]@ []
+        value :int first\Add\add(1)
+        FxSeqPush\append(out, (record(value)))
         value := first\Add\add(3)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         value := second\Add\add(2)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         value := first\Add\add(-2)
-        FxSeqPush\append(out, (value record))
+        FxSeqPush\append(out, (record(value)))
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P22.lm3). 544 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P22.lm3). 536 непробельных символов; 27 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Counter:
-    int: value := 0
+    value :int 0
     Add:
-        int: delta
+        delta :int
         return: int
         add:
-            @: owner := parent()
-            owner\int\value += delta
-            return: owner\int\value
+            owner :@ parent()
+            owner\value += delta
+            return: owner\value
 
 Example:
-    int: initial
+    initial :int
     return: @
     run:
         @:
-            first := (merge(@Counter, (int: value := initial)))
-            second := (merge(@Counter, (int: value := 100)))
+            first := (merge(@Counter, (value :int initial)))
+            second := (merge(@Counter, (value :int 100)))
         return: (first\Add\add(1); first\Add\add(3); second\Add\add(2); first\Add\add(-2))
 ```
 
-[Полный исходник](source/lmx/P22.lm3). 306 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P22.lm3). 290 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

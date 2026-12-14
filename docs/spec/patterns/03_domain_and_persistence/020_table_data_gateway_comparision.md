@@ -14,7 +14,7 @@
 
 ```lmx
 Accounts:
-    @: db
+    db :@
     int: id cents
     return: int
     balance:

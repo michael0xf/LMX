@@ -16,7 +16,7 @@ callable composition is `compose`.
 | Canonical `bind` | Maybe and Result use typed short-circuit wrappers over `FxBindChain`; Array delegates to `FxSeqBind`; no legacy callable aliases |
 | `type` and `->` | `FxValueType` observes the record type; `FxToTypes`/`FxToTokens` place the result TYPE last and use one signature-construction body |
 | Receiver and operand forms | Every catalog variant records both targets, roles, source declarations, required fields, exact result and declared finite throws |
-| Prepared operand DATA | `FxPreparedOperands` supplies two required sides separated by `operatorPriority` after a common `lmx` input |
+| Prepared operand DATA | `FxPreparedOperands` supplies ordinary DATA; unary/binary registration remains an explicit integration step |
 | Value pipelines, projection equality and result retry | `coreGenericOperations.lmx`; `FxPipeBuild` and `FxRetryBuild` publish exact R through the existing `FxWrap` engine protocol |
 | Generic Pattern sources | `RxPreparedSource` plus explicit `ArrayView` and text profiles; the same Pattern/cursor/backtracking/capture engine consumes actual units |
 | Pattern builders and extraction | Generic literal/element/members/within/predicate/boundary/then/sameAs and source-domain slices; text encoding remains an explicit profile |
@@ -65,7 +65,7 @@ The source-only `tools/sync_effects.py --check` run on this snapshot reports
 **421 records**, 397 explicit declarations and 20 shared lists; it does not
 execute LMX or validate DOT syntax.
 The historical [array example](examples/array_storage_revision.lmx) writes
-`sys\resize\throws`; the current service-path spelling is `sys.resize\throws`.
+`sys.resize\throws`; the current service-path spelling is `sys.resize\throws`.
 The source fixture and its report retain their original bytes and are not a DOT
 execution result. The report keeps this path separate from known failure names.
 Add `--require-resolved` to require every definition locally.

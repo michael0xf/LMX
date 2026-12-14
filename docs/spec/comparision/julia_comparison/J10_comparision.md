@@ -36,8 +36,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 306 | 487 | 16 |
-| LMX функциональный | 224 | 318 | 10 |
+| LMX процедурный | 308 | 485 | 16 |
+| LMX функциональный | 226 | 319 | 10 |
 | Julia | <span style="color:#176233"><u>149</u></span> | 183 | 5 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,40 +47,40 @@
 ```lmx
 Example:
     []int: left right
-    int: limit
+    limit :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws) SequenceSize
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws)) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
-        []int: out := []
-        int: i := 0
+        out :[]int []
+        i :int 0
         while: i < length(left)
-            int: score := 2 * left[i] + right[i] * right[i]
+            score :int (2 * left[i] + right[i] * right[i])
             if: score >= limit
-                FxSeqPush\append(out, (score record))
+                FxSeqPush\append(out, (record(score)))
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J10.lm3). 306 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J10.lm3). 308 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
     []int: left right
-    int: limit
+    limit :int
     return: @
     run:
-        throws: copy(@compress\throws) copy(@fuse\throws) SequenceSize
+        throws: copy(@(compress\throws)) copy(@(fuse\throws)) SequenceSize
         if: length(left) != length(right)
             throw: SequenceSize()
-        @: scores := fuse(2 * left + right * right)
+        scores :@ fuse(2 * left + right * right)
         return: compress(scores, scores >= limit)
 ```
 
-[Полный исходник](source/lmx/J10.lm3). 224 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J10.lm3). 226 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

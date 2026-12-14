@@ -8,18 +8,18 @@ LibTess2Native:
             return: c.TESS_POLYGONS
     ---
     PolygonElementsCallSignature :: PolygonElementsCall
-    @PolygonElementsCallSignature: polygonElements := PolygonElementsCall\run
+    polygonElements :@PolygonElementsCallSignature @(PolygonElementsCall\run)
     UndefinedIndexCall:
         return: int
         run:
             return: c.TESS_UNDEF
     ---
     UndefinedIndexCallSignature :: UndefinedIndexCall
-    @UndefinedIndexCallSignature: undefinedIndex := UndefinedIndexCall\run
+    undefinedIndex :@UndefinedIndexCallSignature @(UndefinedIndexCall\run)
     OddWindingCall:
         return: int
         run:
             return: c.TESS_WINDING_ODD
     ---
     OddWindingCallSignature :: OddWindingCall
-    @OddWindingCallSignature: oddWinding := OddWindingCall\run
+    oddWinding :@OddWindingCallSignature @(OddWindingCall\run)

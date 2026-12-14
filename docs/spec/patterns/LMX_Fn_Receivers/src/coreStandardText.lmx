@@ -5,10 +5,10 @@
 FxSequenceSearch:
     @: text part
     int: start backwards
-    @: same := 0
+    same :@ 0
     return: int
     search:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         FxSeqInfo\get(text)
         FxSeqInfo\get(part)
         if: length(part) > length(text)
@@ -39,32 +39,32 @@ FxSequenceSearch:
 
 FxIndexOf:
     @: text part
-    int: start := 0
-    @: same := 0
+    start :int 0
+    same :@ 0
     return: int
     indexOf:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         return: FxSequenceSearch\search(text part start 0 same)
 
 FxLastIndexOf:
     @: text part
-    int: start := length(text)
-    @: same := 0
+    start :int length(text)
+    same :@ 0
     return: int
     lastIndexOf:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         return: FxSequenceSearch\search(text part start 1 same)
 
 FxValueOrder:
     @: first second order := 0
     return: int
     compare:
-        throws: copy(@FxThrows\call)
+        throws: copy(@(FxThrows\call))
         if: order != 0
-            @: record := FxApply\apply(order, FxTwo\make(first second))
-            int: result := \record
+            record :@ FxApply\apply(order, FxTwo\make(first second))
+            result :int record@
             return: (result > 0) - (result < 0)
-        return: (\first > \second) - (\first < \second)
+        return: (first@ > second@) - (first@ < second@)
 
 FxByteOrder:
     char: first second
@@ -81,16 +81,16 @@ FxCompare:
     @: first second order := 0
     return: int
     compare:
-        throws: copy(@FxThrows\traversal)
+        throws: copy(@(FxThrows\traversal))
         @:
             a := FxSeqInfo\get(first)
             b := FxSeqInfo\get(second)
             selected := order
-        if: selected = 0 && a\lmx\elementType = char && b\lmx\elementType = char
+        if: selected = 0 && a\elementType = char && b\elementType = char
             selected := FxByteOrder\compare
-        int: i := 0
+        i :int 0
         while: i < length(first) && i < length(second)
-            int: compared := FxValueOrder\compare(FxSeqRead\read(first i), FxSeqRead\read(second i), selected)
+            compared :int FxValueOrder\compare(FxSeqRead\read(first i), FxSeqRead\read(second i), selected)
             if: compared != 0
                 return: compared
             i += 1
@@ -104,18 +104,18 @@ FxTrimMember:
         same := 0
     return: int
     test:
-        throws: copy(@FxThrows\predicate) FxShape
+        throws: copy(@(FxThrows\predicate)) FxShape
         if: predicate != 0
             return: FxSeqPredicate\truth(FxApply\apply(predicate, FxOne\make(item)))
         return: FxKeyIndex\find(members item same) >= 0
 
 FxSequenceTrim:
     @: text members
-    int: side
+    side :int
     @: predicate := 0, same := 0
     return: @
     trim:
-        throws: copy(@FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(members)
         int: begin := 0, end := length(text)
@@ -144,34 +144,34 @@ FxTrimInputs:
 FxTrim:
     copy: FxTrimInputs
     trim:
-        throws: copy(@FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceSize
         return: FxSequenceTrim\trim(text chars 0 predicate same)
 
 FxTrimStart:
     copy: FxTrimInputs
     trim:
-        throws: copy(@FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceSize
         return: FxSequenceTrim\trim(text chars 1 predicate same)
 
 FxTrimEnd:
     copy: FxTrimInputs
     trim:
-        throws: copy(@FxThrows\predicate) FxShape SequenceSize
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceSize
         return: FxSequenceTrim\trim(text chars 2 predicate same)
 
 FxSequencePad:
-    @: text
-    int: width
-    @: fill
-    int: right
+    text :@
+    width :int
+    fill :@
+    right :int
     return: @
     pad:
-        throws: copy(@FxThrows\sequence)
+        throws: copy(@(FxThrows\sequence))
         FxSeqInfo\get(text)
         FxSeqInfo\get(fill)
         if: width <= length(text)
             return: FxSeqSlice\slice(text, 0, length(text))
-        int: missing := width - length(text)
+        missing :int (width - length(text))
         if: length(fill) = 0
             throw: SequenceSize()
         int: count := missing / length(fill), rest := missing % length(fill)
@@ -184,37 +184,37 @@ FxSequencePad:
         return: FxSeqConcat\concat((extra; text))
 
 FxPadInputs:
-    @: text
-    int: width
-    @: fill
+    text :@
+    width :int
+    fill :@
     return: @
 
 FxPadLeft:
     copy: FxPadInputs
     pad:
-        throws: copy(@FxThrows\sequence)
+        throws: copy(@(FxThrows\sequence))
         return: FxSequencePad\pad(text width fill 0)
 
 FxPadRight:
     copy: FxPadInputs
     pad:
-        throws: copy(@FxThrows\sequence)
+        throws: copy(@(FxThrows\sequence))
         return: FxSequencePad\pad(text width fill 1)
 
 FxTranslate:
     @: text from to same := 0
     return: @
     translate:
-        throws: copy(@FxThrows\predicate) FxShape SequenceElement SequenceSize
+        throws: copy(@(FxThrows\predicate)) FxShape SequenceElement SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(from)
         FxSeqInfo\get(to)
         if: length(from) != length(to)
             throw: SequenceSize()
-        @: out := FxSeqSlice\slice(text, 0, length(text))
-        int: i := 0
+        out :@ FxSeqSlice\slice(text, 0, length(text))
+        i :int 0
         while: i < length(text)
-            int: found := FxKeyIndex\find(from, FxSeqRead\read(text i), same)
+            found :int FxKeyIndex\find(from, FxSeqRead\read(text i), same)
             if: found >= 0
                 FxSeqStore\write(out, i, FxSeqRead\read(to found))
             i += 1
@@ -222,11 +222,11 @@ FxTranslate:
 
 FxRemoveAffix:
     @: text affix
-    int: suffix
-    @: same := 0
+    suffix :int
+    same :@ 0
     return: @
     remove:
-        throws: copy(@FxThrows\predicate) SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceSize
         FxSeqInfo\get(text)
         FxSeqInfo\get(affix)
         int:
@@ -251,67 +251,67 @@ FxAffixInputs:
 FxRemovePrefix:
     copy: FxAffixInputs
     remove:
-        throws: copy(@FxThrows\predicate) SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceSize
         return: FxRemoveAffix\remove(text affix 0 same)
 
 FxRemoveSuffix:
     copy: FxAffixInputs
     remove:
-        throws: copy(@FxThrows\predicate) SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceSize
         return: FxRemoveAffix\remove(text affix 1 same)
 
 # Exact integer encoding is one explicit format/parse profile.
 
 FxFormat:
-    bigint: value
-    int: base := 10
+    value :bigint
+    base :int 10
     return: []char
     format:
-        throws: copy(@FxThrows\selection)
+        throws: copy(@(FxThrows\selection))
         if: base < 2 || base > 36
             throw: FxIndex()
-        []char: digits := "0123456789abcdefghijklmnopqrstuvwxyz"
-        bigint: magnitude := value
-        int: negative := value < 0
+        digits :[]char "0123456789abcdefghijklmnopqrstuvwxyz"
+        magnitude :bigint value
+        negative :int (value < 0)
         if: negative != 0
             magnitude := -magnitude
-        []char: out := []
-        @: info := FxSeqInfo\get(out)
+        out :[]char []
+        info :@ FxSeqInfo\get(out)
         while: 1
             int: digit := magnitude % base, at := length(out)
-            sys\resize(out, FxSeqSize\sum(at 1 info\int\maxLength))
+            sys.resize(out, FxSeqSize\sum(at 1 info\maxLength))
             out[at] := digits[digit]
             magnitude := magnitude / base
             if: magnitude = 0
                 break
         ---
         if: negative != 0
-            int: at := length(out)
-            sys\resize(out, FxSeqSize\sum(at 1 info\int\maxLength))
+            at :int length(out)
+            sys.resize(out, FxSeqSize\sum(at 1 info\maxLength))
             out[at] := '-'
-        return: \FxSeqReverse\reverse(out)
+        return: (FxSeqReverse\reverse(out))@
 
 FxParse:
-    []char: text
-    int: base := 10
+    text :[]char
+    base :int 10
     return: bigint
     parse:
-        throws: NumericDomain copy(@FxThrows\predicate) FxShape FxRecordArity
+        throws: NumericDomain copy(@(FxThrows\predicate)) FxShape FxRecordArity
         if: base < 2 || base > 36 || length(text) = 0
             throw: NumericDomain()
-        []char: digits := "0123456789abcdefghijklmnopqrstuvwxyz"
+        digits :[]char "0123456789abcdefghijklmnopqrstuvwxyz"
         int: at := 0, negative := 0
         if: text[0] = '-' || text[0] = '+'
             negative := text[0] = '-'
             at := 1
         if: at = length(text)
             throw: NumericDomain()
-        bigint: result := 0
+        result :bigint 0
         while: at < length(text)
-            char: value := text[at]
+            value :char text[at]
             if: value >= 'A' && value <= 'Z'
                 value := value - 'A' + 'a'
-            int: digit := FxKeyIndex\find(digits, (value FxRecordOperands\record))
+            digit :int FxKeyIndex\find(digits, (FxRecordOperands\record(value)))
             if: digit < 0 || digit >= base
                 throw: NumericDomain()
             result := result * base + digit

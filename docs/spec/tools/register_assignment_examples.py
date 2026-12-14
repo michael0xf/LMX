@@ -21,7 +21,7 @@ def expected_files():
     negatives = len(cases) - positives
     readme = f"""# Присваивание и запись в срез
 
-Операция `=` сравнивает значения. Запись `int: x := 1` задаёт начальное значение нового `x`.
+Операция `=` сравнивает значения. Запись `x :int 1` задаёт начальное значение нового `x`.
 Последующее `x := 2` меняет эту же переменную. При присваивании группе мест `:=` вычисляет всю правую часть
 и проверяет места назначения. Поэтому при обмене значениями ни одно из них не теряется.
 Если слева одно поле ссылочного типа `@`, оно получает одну ссылку.
@@ -115,7 +115,7 @@ def expected_files():
         f"- [{Path(case['source']).name}]({Path(case['source']).name}): {case['title']}.\n"
         for case in cases if case["negative"]
     )
-    outputs[SPEC / "validation/assignment_forms_examples_20261213.json"] = json.dumps({
+    outputs[SPEC / ("validation/assignment_forms_examples_" + metadata["revision"].replace("-", "") + ".json")] = json.dumps({
         "revision": metadata["revision"], "status": "SOURCE_MD_SYNC_PASS",
         "historical_reports": ["validation/assignment_forms_examples_20261202_v5.json", "validation/assignment_forms_examples_20261127.json"],
         "scope": "Additive assignment_forms cohort; no production execution",

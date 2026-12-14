@@ -21,7 +21,7 @@ Services:
         return: 0
 
 Locator:
-    int: key
+    key :int
     return: @
     resolve:
         if: key = 1
@@ -29,7 +29,7 @@ Locator:
         return: Services\fallback
 
 Client:
-    @: locator := @Locator
+    locator :@ @Locator
     return: int
     demo:
         return: locator\resolve(1)()
@@ -82,7 +82,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 205 | 18 |
+| LMX | 203 | 18 |
 | Java | 238 | 8 |
 | Python | 151 | 7 |
 

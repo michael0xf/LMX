@@ -1132,7 +1132,7 @@
         }
       ],
       "required_profile": [
-        "A leading lmx input receives the common type. operatorPriority sets addition precedence and separates the required left and right operands."
+        "Ordinary calls receive the automatic type descriptor and the declared operands. Operator notation additionally requires a unary/binary registration in sys.operators and has user-operator precedence."
       ],
       "lmx_sources": {
         "procedural": "haskell_comparision/source/lmx/R07.lm3",

@@ -9,10 +9,10 @@
 
 ```lm2
 LinearOutput:
-    const: @ml\genann\genann: network
+    const: network :@ml\genann\genann
     return: double
     run:
-        double: signal := 3.25
+        signal :double 3.25
         return: ml\genann\genann_act_linear(network signal)
 ```
 
@@ -55,7 +55,7 @@ double genann_act_linear ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_linear`](../ml.lm2#L318):**
+**Форма вызова [`genann_act_linear`](../ml.lm2#L298):**
 
 ```lm2
 ml\genann\genann_act_linear(input_ann input_a)
@@ -63,9 +63,9 @@ ml\genann\genann_act_linear(input_ann input_a)
 
 **Реализация C:** [genann.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88)
 
-Источник: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:101 (genann: genann_act_linear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:101 (genann: genann_act_linear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_2d8e8e01ac4b3902"></a>
@@ -86,7 +86,7 @@ double genann_act_relu ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_relu`](../ml.lm2#L324):**
+**Форма вызова [`genann_act_relu`](../ml.lm2#L304):**
 
 ```lm2
 ml\genann\genann_act_relu(input_ann input_a)
@@ -94,9 +94,9 @@ ml\genann\genann_act_relu(input_ann input_a)
 
 **Реализация C:** [genann.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-100)
 
-Источник: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: genann.h:103 (genann: genann_act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: genann.h:103 (genann: genann_act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_4d937a0997541b3b"></a>
@@ -117,7 +117,7 @@ double genann_act_sigmoid ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_sigmoid`](../ml.lm2#L330):**
+**Форма вызова [`genann_act_sigmoid`](../ml.lm2#L310):**
 
 ```lm2
 ml\genann\genann_act_sigmoid(input_ann input_a)
@@ -125,9 +125,9 @@ ml\genann\genann_act_sigmoid(input_ann input_a)
 
 **Реализация C:** [genann.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-58)
 
-Источник: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:98 (genann: genann_act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:98 (genann: genann_act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_bb1da0ca84abfe93"></a>
@@ -148,7 +148,7 @@ double genann_act_sigmoid_cached ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_sigmoid_cached`](../ml.lm2#L336):**
+**Форма вызова [`genann_act_sigmoid_cached`](../ml.lm2#L316):**
 
 ```lm2
 ml\genann\genann_act_sigmoid_cached(input_ann input_a)
@@ -156,9 +156,9 @@ ml\genann\genann_act_sigmoid_cached(input_ann input_a)
 
 **Реализация C:** [genann.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-74)
 
-Источник: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:99 (genann: genann_act_sigmoid_cached)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:99 (genann: genann_act_sigmoid_cached)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_6160f40b0554ee01"></a>
@@ -179,7 +179,7 @@ double genann_act_tanh ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_tanh`](../ml.lm2#L342):**
+**Форма вызова [`genann_act_tanh`](../ml.lm2#L322):**
 
 ```lm2
 ml\genann\genann_act_tanh(input_ann input_a)
@@ -187,9 +187,9 @@ ml\genann\genann_act_tanh(input_ann input_a)
 
 **Реализация C:** [genann.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-96)
 
-Источник: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:102 (genann: genann_act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:102 (genann: genann_act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_e22b8ec1b9ecb5b1"></a>
@@ -210,7 +210,7 @@ double genann_act_threshold ( const genann * ann , double a )
 
 **Нативный результат:** `double`.
 
-**Форма вызова [`genann_act_threshold`](../ml.lm2#L348):**
+**Форма вызова [`genann_act_threshold`](../ml.lm2#L328):**
 
 ```lm2
 ml\genann\genann_act_threshold(input_ann input_a)
@@ -218,9 +218,9 @@ ml\genann\genann_act_threshold(input_ann input_a)
 
 **Реализация C:** [genann.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-92)
 
-Источник: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+Источник: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:100 (genann: genann_act_threshold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-311)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:100 (genann: genann_act_threshold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
 
 <a id="method-capi_2abeb2ab6b304ac7"></a>
@@ -242,7 +242,7 @@ genann * genann_copy ( genann const * ann )
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_copy`](../ml.lm2#L435):**
+**Форма вызова [`genann_copy`](../ml.lm2#L415):**
 
 ```lm2
 ml\genann\genann_copy(input_ann)
@@ -250,9 +250,9 @@ ml\genann\genann_copy(input_ann)
 
 **Реализация C:** [genann.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-181)
 
-Источник: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-429) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-429)
+Источник: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:83 (genann: genann_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-429)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:83 (genann: genann_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409)
 
 <a id="scenario-genann-independent-copy"></a>
 **Независимая копия нейросети**
@@ -267,20 +267,20 @@ include: "../bindings/extensions/genann.lm2"
 GenannIndependentCopy:
     return: int
     run:
-        @ml\genann\genann: original := ml\genann_init(1 0 0 1)
+        original :@ml\genann\genann ml\genann_init(1 0 0 1)
         Standard\assert(original != 0)
         GenannNative\useLinearOutput(original)
         original\weight[0] := -1.0
         original\weight[1] := 2.0
-        @ml\genann\genann: copied := ml\genann_copy(original)
+        copied :@ml\genann\genann ml\genann_copy(original)
         Standard\assert(copied != 0)
         Standard\assert(copied\weight != original\weight)
         copied\weight[1] := 3.0
-        [1]double: input := [3.0]
-        const: @double: originalResult := ml\genann_run(original @input[0])
-        double: first := originalResult[0]
-        const: @double: copiedResult := ml\genann_run(copied @input[0])
-        double: second := copiedResult[0]
+        input :[1]double [3.0]
+        const: originalResult :@double ml\genann_run(original @input[0])
+        first :double originalResult[0]
+        const: copiedResult :@double ml\genann_run(copied @input[0])
+        second :double copiedResult[0]
         Standard\assert(first = 7.0)
         Standard\assert(second = 10.0)
         Standard\assert(original\weight[1] = 2.0)
@@ -312,7 +312,7 @@ void genann_free ( genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_free`](../ml.lm2#L418):**
+**Форма вызова [`genann_free`](../ml.lm2#L398):**
 
 ```lm2
 ml\genann\genann_free(input_ann)
@@ -333,9 +333,9 @@ if: releasePending
 
 **Реализация C:** [genann.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-207)
 
-Источник: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413)
+Источник: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:86 (genann: genann_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413)
+**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:86 (genann: genann_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
 
 <a id="method-capi_43af6dcbdac5233e"></a>
@@ -360,7 +360,7 @@ genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_init`](../ml.lm2#L306):**
+**Форма вызова [`genann_init`](../ml.lm2#L286):**
 
 ```lm2
 ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_outputs)
@@ -368,9 +368,9 @@ ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_output
 
 **Реализация C:** [genann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-104)
 
-Источник: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-297) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-297)
+Источник: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:74 (genann: genann_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-297)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:74 (genann: genann_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277)
 
 
 <a id="method-capi_8a2901250e3e59f5"></a>
@@ -388,7 +388,7 @@ void genann_init_sigmoid_lookup ( const genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_init_sigmoid_lookup`](../ml.lm2#L408):**
+**Форма вызова [`genann_init_sigmoid_lookup`](../ml.lm2#L388):**
 
 ```lm2
 ml\genann\genann_init_sigmoid_lookup(input_ann)
@@ -396,9 +396,9 @@ ml\genann\genann_init_sigmoid_lookup(input_ann)
 
 **Реализация C:** [genann.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-64)
 
-Источник: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-404)
+Источник: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-384)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:97 (genann: genann_init_sigmoid_lookup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-404)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:97 (genann: genann_init_sigmoid_lookup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-384)
 
 
 <a id="method-capi_2b9e20c496f495a8"></a>
@@ -418,7 +418,7 @@ void genann_randomize ( genann * ann )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_randomize`](../ml.lm2#L424):**
+**Форма вызова [`genann_randomize`](../ml.lm2#L404):**
 
 ```lm2
 ml\genann\genann_randomize(input_ann)
@@ -426,9 +426,9 @@ ml\genann\genann_randomize(input_ann)
 
 **Реализация C:** [genann.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-197)
 
-Источник: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413)
+Источник: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:80 (genann: genann_randomize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-413)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:80 (genann: genann_randomize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
 
 <a id="method-capi_1065de2c0e707572"></a>
@@ -450,7 +450,7 @@ genann * genann_read ( FILE * in )
 
 **Нативный результат:** `genann *`.
 
-**Форма вызова [`genann_read`](../ml.lm2#L399):**
+**Форма вызова [`genann_read`](../ml.lm2#L379):**
 
 ```lm2
 ml\genann\genann_read(input_in)
@@ -462,17 +462,17 @@ ml\genann\genann_read(input_in)
 Сохраним адрес, возвращённый `genann_read`, и проверим его перед обращением к данным.
 
 ```lm2
-@ml\genann\genann: address := ml\genann\genann_read(in)
-int: hasAddress := address != 0
+address :@ml\genann\genann ml\genann\genann_read(in)
+hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [genann.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-151)
 
-Источник: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+Источник: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:77 (genann: genann_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:77 (genann: genann_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373)
 
 
 <a id="method-capi_572c79736224574c"></a>
@@ -495,7 +495,7 @@ double const * genann_run ( genann const * ann , double const * inputs )
 
 **Нативный результат:** `double const *`.
 
-**Форма вызова [`genann_run`](../ml.lm2#L361):**
+**Форма вызова [`genann_run`](../ml.lm2#L341):**
 
 ```lm2
 ml\genann\genann_run(input_ann input_inputs)
@@ -503,9 +503,9 @@ ml\genann\genann_run(input_ann input_inputs)
 
 **Реализация C:** [genann.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-213)
 
-Источник: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [Адаптер LMX: ml.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-353) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-353)
+Источник: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [Адаптер LMX: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:89 (genann: genann_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:353](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-353)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:89 (genann: genann_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333)
 
 
 <a id="method-capi_eccad1895adfca02"></a>
@@ -528,7 +528,7 @@ void genann_train ( genann const * ann , double const * inputs , double const * 
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_train`](../ml.lm2#L376):**
+**Форма вызова [`genann_train`](../ml.lm2#L356):**
 
 ```lm2
 ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learning_rate)
@@ -536,9 +536,9 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 
 **Реализация C:** [genann.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-291)
 
-Источник: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [Адаптер LMX: ml.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-366) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-366)
+Источник: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [Адаптер LMX: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:92 (genann: genann_train)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-366)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Метод обратного распространения ошибки](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%BE%D0%B4_%D0%BE%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%BE%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B5%D0%BD%D0%B8%D1%8F_%D0%BE%D1%88%D0%B8%D0%B1%D0%BA%D0%B8) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:92 (genann: genann_train)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346)
 
 <a id="scenario-genann-one-learning-step"></a>
 **Один шаг обучения линейного нейрона**
@@ -554,7 +554,7 @@ include: "../bindings/extensions/genann.lm2"
 GenannOneLearningStep:
     return: int
     run:
-        @ml\genann\genann: network := ml\genann_init(1 0 0 1)
+        network :@ml\genann\genann ml\genann_init(1 0 0 1)
         Standard\assert(network != 0)
         GenannNative\useLinearOutput(network)
         network\weight[0] := 0.0
@@ -562,14 +562,14 @@ GenannOneLearningStep:
         [1]double:
             input := [2.0]
             desired := [4.0]
-        @double: prediction := ml\genann_run(network @input[0])
-        double: before := prediction[0]
+        prediction :@double ml\genann_run(network @input[0])
+        before :double prediction[0]
         ml\genann_train(network @input[0] @desired[0] 0.1)
         prediction := ml\genann_run(network @input[0])
-        double: after := prediction[0]
+        after :double prediction[0]
         Standard\assert(before = 0.0)
-        Standard\assert(math.fabs(after - 2.0) < 1e-12)
-        Standard\assert(math.fabs(desired[0] - after) < math.fabs(desired[0] - before))
+        Standard\assert(math\fabs(after - 2.0) < 1e-12)
+        Standard\assert(math\fabs(desired[0] - after) < math\fabs(desired[0] - before))
         ml\genann_free(network)
         Standard\puts("prediction: 0 -> 2; absolute error: 4 -> 2")
         return: 0
@@ -598,7 +598,7 @@ void genann_write ( genann const * ann , FILE * out )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`genann_write`](../ml.lm2#L388):**
+**Форма вызова [`genann_write`](../ml.lm2#L368):**
 
 ```lm2
 ml\genann\genann_write(input_ann input_out)
@@ -606,6 +606,6 @@ ml\genann\genann_write(input_ann input_out)
 
 **Реализация C:** [genann.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-408)
 
-Источник: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [Адаптер LMX: ml.lm2:381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-381) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-381)
+Источник: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [Адаптер LMX: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:95 (genann: genann_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-381)
+**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: genann.h:95 (genann: genann_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361)

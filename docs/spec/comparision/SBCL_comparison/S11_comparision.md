@@ -79,7 +79,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 262 | 452 | 20 |
-| LMX — функциональный | 158 | 242 | 9 |
+| LMX — функциональный | 176 | 266 | 10 |
 | Common Lisp / SBCL | 146 | 182 | 4 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -88,7 +88,7 @@
 
 ```lmx
 Total:
-    []int: items
+    items :[]int
     return: int
     sum:
         int:
@@ -100,7 +100,7 @@ Total:
         return: result
 
 Example:
-    int: opening
+    opening :int
     []int: charges credits
     return: @
     run:
@@ -116,17 +116,18 @@ Example:
 
 ```lmx
 Example:
-    int: opening
+    opening :int
     []int: charges credits
     return: @
     run:
+        throws: copy(@(sum\throws))
         int:
-            charged := (+ 0 copy(charges))
-            credited := (+ 0 copy(credits))
+            charged := sum(charges)@
+            credited := sum(credits)@
         return: (charged; credited; opening + charged - credited)
 ```
 
-[Полный исходник](source/lmx/S11.lm3). 158 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S11.lm3). 176 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

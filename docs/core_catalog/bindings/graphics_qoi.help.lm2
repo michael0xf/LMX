@@ -1,128 +1,113 @@
 C99Help_graphics_qoi:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "graphics:qoi"
-        revision := "2026-12-06"
-        adapterFile := "image.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/graphics_qoi.lmx"
-        methodGuide := "help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "graphics:qoi"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/graphics_qoi.lmx"
+    methodGuide :[]char "help/graphics_qoi.md#method-capi_3d56ff4bdb00c6eb"
     Brief:
-        []char:
-            title := "QOI image validation"
-            summary := "Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer."
-            operation := "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
-            nativeSymbol := "qoi_decode"
-            cDeclaration := "void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )"
-            nativeResult := "void *"
-            resultModel := "@"
-            adapterResult := "@"
-            version := "ffb2d2cb74a1"
-            license := "MIT"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "QOI image validation"
+        summary :[]char "Encode and decode Quite OK Image data; successful decoding returns an owned pixel buffer."
+        operation :[]char "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
+        nativeSymbol :[]char "qoi_decode"
+        cDeclaration :[]char "void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )"
+        nativeResult :[]char "void *"
+        resultModel :[]char "@"
+        adapterResult :[]char "@"
+        version :[]char "ffb2d2cb74a1"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "Проверка QOI-изображения"
-                summary := "Кодирование и декодирование Quite OK Image. Успешное декодирование возвращает выделенный буфер пикселей."
-                operation := "Отклонение 22 нулевых байтов как неверного заголовка QOI до выделения памяти под пиксели."
+            title :[]char "Проверка QOI-изображения"
+            summary :[]char "Кодирование и декодирование Quite OK Image. Успешное декодирование возвращает выделенный буфер пикселей."
+            operation :[]char "Отклонение 22 нулевых байтов как неверного заголовка QOI до выделения памяти под пиксели."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char:
-            entry := "capi_3d56ff4bdb00c6eb"
-            adapter := "image\\qoi_decode"
-            call := "image\\qoi_decode"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_3d56ff4bdb00c6eb"
+        adapter :[]char "image\\qoi_decode"
+        call :[]char "image\\qoi_decode"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "data"
-                meaning := "Exactly 22 readable bytes, all zero."
+            name :[]char "data"
+            meaning :[]char "Exactly 22 readable bytes, all zero."
         argument01:
-            []char:
-                name := "size"
-                meaning := "Actual byte length of data."
-                valueNotation := "22"
+            name :[]char "size"
+            meaning :[]char "Actual byte length of data."
+            valueNotation :[]char "22"
         argument02:
-            []char:
-                name := "desc"
-                meaning := "Writable live qoi_desc; its fields are not trusted after the rejected header."
+            name :[]char "desc"
+            meaning :[]char "Writable live qoi_desc; its fields are not trusted after the rejected header."
         argument03:
-            []char:
-                name := "channels"
-                meaning := "Request RGBA if input were valid."
-                valueNotation := "4"
+            name :[]char "channels"
+            meaning :[]char "Request RGBA if input were valid."
+            valueNotation :[]char "4"
     ---
     Examples:
         usage:
-            const: @: data
-            int: size
-            @image\qoi\qoi_desc: desc
-            int: channels
+            const: data :@
+            size :int
+            desc :@image\qoi\qoi_desc
+            channels :int
             return: @
             run:
                 return: image\qoi_decode(data size desc channels)
     ---
     Tests:
-        []char:
-            file := "graphics_qoi.help.lm2"
-            entry := "C99Help_graphics_qoi\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_graphics_qoi\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
+        file :[]char "graphics_qoi.help.lm2"
+        entry :[]char "C99Help_graphics_qoi\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_graphics_qoi\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Reject a 22-byte all-zero input as an invalid QOI header before allocating pixels."
         behavior:
-            const: @: data
-            int: size
-            @image\qoi\qoi_desc: desc
-            int: channels
+            const: data :@
+            size :int
+            desc :@image\qoi\qoi_desc
+            channels :int
             return: int
             check:
-                const: @: input00_00 := data
-                int: input00_01 := size
-                @image\qoi\qoi_desc: input00_02 := desc
-                int: input00_03 := channels
-                @: actual00 := C99Help_graphics_qoi\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                const: input00_00 :@ data
+                input00_01 :int size
+                input00_02 :@image\qoi\qoi_desc desc
+                input00_03 :int channels
+                actual00 :@ C99Help_graphics_qoi\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != 0
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
-            int: line := 497
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "The size must cover the header and padding before header fields are read."
-                sha256 := "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 497
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The size must cover the header and padding before header fields are read."
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
-            int: line := 513
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Invalid dimensions, channels or magic return a null native pointer before pixel allocation."
-                sha256 := "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 513
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Invalid dimensions, channels or magic return a null native pointer before pixel allocation."
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
         upstream000:
-            []char:
-                url := "https://codeload.github.com/phoboslab/qoi/tar.gz/ffb2d2cb74a1de60819b21b939f7209aa53e91c1"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/phoboslab/qoi/tar.gz/ffb2d2cb74a1de60819b21b939f7209aa53e91c1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://github.com/phoboslab/qoi"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/phoboslab/qoi"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
-            int: line := 488
-            []char:
-                kind := "header_implementation"
-                symbol := "qoi_decode"
-                sha256 := "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-488"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/qoi/qoi.h"
+            line :int 488
+            kind :[]char "header_implementation"
+            symbol :[]char "qoi_decode"
+            sha256 :[]char "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-488"

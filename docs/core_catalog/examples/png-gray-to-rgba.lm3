@@ -5,11 +5,11 @@ include: "../bindings/extensions/lodepng.lm2"
 PngGrayToRgba:
     return: int
     run:
-        []uchar: gray := [0 85 170 255]
+        gray :[]uchar [0 85 170 255]
         @uchar:
             png := 0
             rgba := 0
-        size_t: size := 0
+        size :size_t 0
         uint:
             width := 0
             height := 0
@@ -17,7 +17,7 @@ PngGrayToRgba:
         if: error != 0
             Standard\free(png)
             return: 1
-        image\lodepng\LodePNGState: state
+        state :image\lodepng\LodePNGState
         image\lodepng_state_init(@state)
         error := image\lodepng_inspect(@width @height @state png size)
         image\lodepng_state_cleanup(@state)
@@ -29,8 +29,8 @@ PngGrayToRgba:
         if: error != 0
             Standard\free(rgba)
             return: 1
-        int: ok := width = 4 && height = 1
-        uint: i := 0
+        ok :int (width = 4 && height = 1)
+        i :uint 0
         while: i < 4
             if: rgba[4 * i] != gray[i] || rgba[4 * i + 1] != gray[i] || rgba[4 * i + 2] != gray[i] || rgba[4 * i + 3] != 255
                 ok := 0

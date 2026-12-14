@@ -14,23 +14,22 @@ This is an in-memory-only projection that can be rebuilt by replay. For persiste
 
 ```lmx
 ProjectionMessage:
-    int:
-        total := 0
-        last := 0
-        seq
-        delta
+    total :int 0
+    last :int 0
+    seq :int
+    delta :int
     return: int
     apply:
         throws: Gap
-        if: seq <= up.int\last
+        if: seq <= \last
             return: query()
-        if: seq != up.int\last + 1
+        if: seq != \last + 1
             throw: Gap()
-        up.int\total += delta
-        up.int\last := seq
+        \total += delta
+        \last := seq
         return: query()
     query:
-        return: up.int\total
+        return: \total
 ```
 
 One Message owns total/last. The seq/delta parameters arrive through Message or HTTP intake; apply modifies only its own graph. Returning query does not scan the source log.
@@ -81,7 +80,7 @@ All three variants store the sum and checkpoint separately from the event source
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 220 | 18 |
+| LMX | 188 | 17 |
 | Java | 205 | 11 |
 | Go | 269 | 11 |
 

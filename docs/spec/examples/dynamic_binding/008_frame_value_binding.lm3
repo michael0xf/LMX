@@ -1,11 +1,11 @@
 FrameValueReader:
-    context: int: value
+    context: value :int
     return: int
     read:
         return: value
 
 FrameValueCaller:
-    int: value
+    value :int
     return: int
     run:
         value := 7
@@ -15,7 +15,7 @@ FrameValueCaller:
         return: bound * 10 + direct
 
 LexicalFrameValue:
-    int: value
+    value :int
     return: int
     read:
         return: value

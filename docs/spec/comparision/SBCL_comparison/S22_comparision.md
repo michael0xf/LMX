@@ -62,8 +62,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 527 | 863 | 36 |
-| LMX — функциональный | 830 | 1257 | 49 |
+| LMX — процедурный | 493 | 799 | 34 |
+| LMX — функциональный | 806 | 1200 | 47 |
 | Common Lisp / SBCL | 532 | 881 | 19 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -72,108 +72,104 @@
 
 ```lmx
 Resource:
-    int:
-        value := 42
-        width := 8
+    value :int 42
+    width :int 8
 
 Event:
-    int:
-        phase
-        failed
-        events := 0
+    phase :int
+    failed :int
+    events :int 0
     run:
         throws: ResourceFailure
-        node\int\events := node\int\events * 10 + phase
+        \events := \events * 10 + phase
         if: failed
             throw: ResourceFailure(phase)
 
 Work:
-    int: mode
+    mode :int
     return: int
     use:
         throws: ResourceFailure
         Event\run(1, mode = 2)
-        @: resource := @Resource
+        resource :@ @Resource
         finally:
             Event\run(3, mode = 3 || mode = 4)
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\int\value + resource\int\width
+        return: resource\value + resource\width
 
 Example:
-    int: mode
+    mode :int
     return: @
     run:
-        Event\int\events := 0
-        int: result := Work\use(mode)
-        return: (result; Event\int\events)
+        Event\events := 0
+        result :int Work\use(mode)
+        return: (result; Event\events)
         catch:
-            int: phase
+            phase :int
             ResourceFailure:
-                return: (-phase; Event\int\events)
+                return: (-phase; Event\events)
 ```
 
-[Полный исходник](source/lmx/procedural/S22.lm3). 527 непробельных символов; 36 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S22.lm3). 493 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Resource:
-    int:
-        value := 42
-        width := 8
+    value :int 42
+    width :int 8
 
 Event:
-    int:
-        phase
-        failed
-        events := 0
-        failure := 0
+    phase :int
+    failed :int
+    events :int 0
+    failure :int 0
     run:
         throws: ResourceFailure
-        node\int\events := node\int\events * 10 + phase
+        \events := \events * 10 + phase
         if: failed
-            node\int\failure := phase
+            \failure := phase
             throw: ResourceFailure(phase)
 
 Acquire:
-    int: mode
+    mode :int
     return: @
     open:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(1, mode = 2)
         return: Resource
 
 Action:
-    int: mode
-    @: resource
+    mode :int
+    resource :@
     return: int
     use:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\int\value + resource\int\width
+        return: resource\value + resource\width
 
 Release:
-    int: mode
-    @: resource
+    mode :int
+    resource :@
     close:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(3, mode = 3 || mode = 4)
 
 Example:
-    int: mode
+    mode :int
     return: @
     run:
-        throws: copy(@bracket\throws) copy(@partial\throws)
-        Event\int\events := 0
-        int: result := \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
-        return: (result; Event\int\events)
+        throws: copy(@(bracket\throws)) copy(@(partial\throws))
+        Event\events := 0
+        result :int (bracket(partial(@(Acquire\open), (mode)), partial(@(Release\close), (mode)), partial(@(Action\use), (mode))))@
+        return: (result; Event\events)
         catch:
-            @: outcome
+            outcome :@
             FxCallFailure:
-                return: (-Event\int\failure; Event\int\events)
+                return: (-Event\failure; Event\events)
 ```
 
-[Полный исходник](source/lmx/S22.lm3). 830 непробельных символов; 49 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S22.lm3). 806 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

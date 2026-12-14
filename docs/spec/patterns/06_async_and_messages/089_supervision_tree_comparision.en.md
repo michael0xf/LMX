@@ -14,16 +14,16 @@ Budget policies differ: LMX/Go allow one restart over the lifetime of the exampl
 
 ```lmx
 SupervisorMessage:
-    int: failed restarts := 0
-    @: template lifecycle child := 0
+    failed :int, restarts :int 0
+    template :@, lifecycle :@, child :@ 0
     stopped:
         if: failed = 0
             return
-        if: up.int\restarts >= 1
+        if: \restarts >= 1
             lifecycle\reportExhausted()
             return
-        up.int\restarts += 1
-        up.@\child := lifecycle\startChild(template)
+        \restarts += 1
+        \child := lifecycle\startChild(template)
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -74,7 +74,7 @@ LMX uses the standard direct-parent relationship; the restart strategy remains a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 211 | 11 |
+| LMX | 196 | 11 |
 | Go | 181 | 10 |
 | Erlang | 269 | 6 |
 

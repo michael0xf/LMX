@@ -5,6 +5,6 @@ Parts:
     asciiDigit
 
 @: first := literal("cat"), second := literal("dog")
-[]: assigned := [first second]
-@: referred := [first second]
+assigned :[] [first second]
+referred :@ [first second]
 (matches(utf8Text("catdog"), then(patterns := ([]: [first second]))); matches(utf8Text("dog"), choice(patterns := assigned)); matches(utf8Text("catdog"), then(patterns := referred)); matches(utf8Text("a5"), then(patterns := @Parts)))

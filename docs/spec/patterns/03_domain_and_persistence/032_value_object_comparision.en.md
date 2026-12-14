@@ -18,25 +18,24 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 
 ```lmx
 immutable: Money:
-    int:
-        cents := 100
-        currency := 840
+    cents :int 100
+    currency :int 840
 
 MoneyFields:
-    @: value
+    value :@
     return: @
     select:
-        return: (value\int\cents; value\int\currency)
+        return: (value\cents; value\currency)
 
 Demo:
     return: int
     run:
-        throws: copy(@FxThrows\predicate) FxRecordArity
+        throws: copy(@(FxThrows\predicate)) FxRecordArity
         @:
             first := (copy(@Money))
             second := (copy(@Money))
             third := (immutable: (int: cents := 100, currency := 978))
-        return: equals(first, second, @MoneyFields\select) * 10 + equals(first, third, @MoneyFields\select)
+        return: equals(first, second, @(MoneyFields\select)) * 10 + equals(first, third, @(MoneyFields\select))
 ```
 
 Two instances receive the same fields from `Money`. The third has a different currency code. The shared `equals` compares the pair selected by `MoneyFields\select`, so `Demo\run()` yields 10.
@@ -86,7 +85,7 @@ The amount is the same in both pairs. Changing the currency changes the second a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 368 | 18 |
+| LMX | 366 | 17 |
 | Python | 213 | 8 |
 | C# | 203 | 7 |
 

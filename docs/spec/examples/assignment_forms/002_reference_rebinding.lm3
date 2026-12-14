@@ -1,7 +1,7 @@
 ReferenceRebinding:
     return: @
     run:
-        throws: copy(@`:=`\throws) ReceiverIndex
+        throws: copy(@(`:=`\throws)) ReceiverIndex
         []int: source := [1 2 3], other := [7 8 9]
         @: selected := @source, original := selected
         selected := @other

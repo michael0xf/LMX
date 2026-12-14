@@ -18,7 +18,7 @@ def main():
         cases.append({'id':e['id'],'variants':{style:{'source':e['lmx_variants'][style]['source_file'],
             'metrics':e['lmx_variants'][style]['metrics'],'core_functions':e['lmx_variants'][style].get('core_functions',[])} for style in STYLES},
             'style_relation':e['style_relation'],'reason':e['style_note'],'runtime_execution':'NOT_RUN'})
-    report={'lmx_runtime':'NOT_RUN','principle':'Both procedural and functional styles remain complete primary comparisons. A leading lmx input and operatorPriority separate at most one operand per side. No per-client adapter or size-based style selection is required.',
+    report={'lmx_runtime':'NOT_RUN','principle':'Both procedural and functional styles remain complete primary comparisons. Explicit unary/binary registrations in sys.operators select at most one occurrence per side; automatic T follows ordinary call roles. No per-client adapter or size-based style selection is required.',
         'cases':cases,'example':{'source':'source/lmx/Expression_examples.lm3','metrics':metrics(code),'expected':[15,15]},
         'asOperand':{'source':'../../patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx','primary':metrics(available['FxAsOperand']['code']),
             'unique_dependency_count':len(needed),'unique_dependency_metrics':metrics(dependency_code),
@@ -40,7 +40,7 @@ def main():
         f"| Иллюстрация, настройка включена | {m['characters_nonwhitespace']} |",
         f"| Единственное тело asOperand | {am['characters_nonwhitespace']} |",
         f"| Уникальное замыкание ({len(needed)} определений) | {dm['characters_nonwhitespace']} |",'',
-        'В стандартной публикации обе формы подготавливает общий actor/translator контекст. Граница этой явной фабрики не превращается в обязательную клиентскую обвязку. Одно ядровое тело не размножается по стилям и строкам.','',
+        'Example\\prepare заполняет sys.operators до трансляции Example\\run. В стандартной публикации формы подготавливает общий actor/translator контекст. Граница этой явной фабрики не превращается в обязательную клиентскую обвязку. Одно ядровое тело не размножается по стилям и строкам.','',
         'Скалярные и Array-выражения не открывают готовые значения рекурсивно: где нужен поток полей, он указан явным `copy`. S03 использует настоящий левый foldl для последовательного бюджета: предварительная сумма не заменяет решения о принятии заявок. S04 сохраняет остановку по меньшей длине и возвращает число непарных позиций. S05 сохраняет два независимых счётчика короткого замыкания. S22 сохраняет все пять путей finally/ошибок. S24 остаётся протокольной аналогией с тем же owning Message/FIFO-профилем.','',
         'Основания: [общие формы](../../OPERATION_FORMS.md), [Expression](../../LMX_semantics.en.md#assignment-inside-expression), [prepared values](../../LMX_semantics.en.md#prepared-operands), [явный stream](../../LMX_semantics.en.md#stream-or-group), [публикация](../../patterns/LMX_Fn_Receivers/PUBLICATION_CONTRACT.md).']
     (ROOT/'EXPRESSION_REVIEW.md').write_text('\n'.join(lines)+'\n')

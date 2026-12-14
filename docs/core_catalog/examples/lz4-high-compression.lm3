@@ -4,10 +4,10 @@ include: "../bindings/archive.lm2"
 Lz4HighCompression:
     return: int
     run:
-        [4096]char: input
+        input :[4096]char
         [4200]char: fast dense
-        [4096]char: restored
-        int: i := 0
+        restored :[4096]char
+        i :int 0
         while: i < 4096
             input[i] := i % 37
             i += 1

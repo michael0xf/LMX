@@ -9,11 +9,11 @@
 
 ```lm2
 BetweenLetters:
-    const: @char: language
+    const: language :@char
     return: int
     run:
-        text\unicode\libunibreak\utf32_t: left := 97
-        text\unicode\libunibreak\utf32_t: right := 98
+        left :text\unicode\libunibreak\utf32_t 97
+        right :text\unicode\libunibreak\utf32_t 98
         return: text\unicode\libunibreak\is_line_breakable(left right language)
 ```
 
@@ -48,7 +48,7 @@ void init_graphemebreak ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`init_graphemebreak`](../text.lm2#L11249):**
+**Форма вызова [`init_graphemebreak`](../text.lm2#L10962):**
 
 ```lm2
 text\unicode\libunibreak\init_graphemebreak()
@@ -56,7 +56,7 @@ text\unicode\libunibreak\init_graphemebreak()
 
 **Реализация C:** [graphemebreak.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-77)
 
-Источник: [graphemebreak.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-73) · [graphemebreak.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:11244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11244)
+Источник: [graphemebreak.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-73) · [graphemebreak.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10957)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Графема](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B5%D0%BC%D0%B0) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak](https://github.com/adah1972/libunibreak)
 
@@ -76,7 +76,7 @@ void init_linebreak ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`init_linebreak`](../text.lm2#L11255):**
+**Форма вызова [`init_linebreak`](../text.lm2#L10968):**
 
 ```lm2
 text\unicode\libunibreak\init_linebreak()
@@ -84,9 +84,9 @@ text\unicode\libunibreak\init_linebreak()
 
 **Реализация C:** [linebreak.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-548)
 
-Источник: [linebreak.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-545) · [linebreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11244)
+Источник: [linebreak.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-545) · [linebreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10957)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:65 (libunibreak: init_linebreak)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11244)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:65 (libunibreak: init_linebreak)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10957)
 
 
 <a id="method-capi_4de5968266451706"></a>
@@ -104,7 +104,7 @@ void init_wordbreak ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`init_wordbreak`](../text.lm2#L11261):**
+**Форма вызова [`init_wordbreak`](../text.lm2#L10974):**
 
 ```lm2
 text\unicode\libunibreak\init_wordbreak()
@@ -112,9 +112,9 @@ text\unicode\libunibreak\init_wordbreak()
 
 **Реализация C:** [wordbreak.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-63)
 
-Источник: [wordbreak.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-59) · [wordbreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:11244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11244)
+Источник: [wordbreak.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-59) · [wordbreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10957)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:64 (libunibreak: init_wordbreak)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:11244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11244)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:64 (libunibreak: init_wordbreak)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:10957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10957)
 
 
 <a id="method-capi_2478e5bc67112c89"></a>
@@ -139,7 +139,7 @@ int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
 
-**Форма вызова [`is_line_breakable`](../text.lm2#L11240):**
+**Форма вызова [`is_line_breakable`](../text.lm2#L10953):**
 
 ```lm2
 text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
@@ -147,9 +147,9 @@ text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 
 **Реализация C:** [linebreak.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1656)
 
-Источник: [linebreak.c:1643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1643) · [linebreak.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-76) · [Адаптер LMX: text.lm2:11228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11228)
+Источник: [linebreak.c:1643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1643) · [linebreak.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-76) · [Адаптер LMX: text.lm2:10941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10941)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:76 (libunibreak: is_line_breakable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-76) · [Адаптер LMX: text.lm2:11228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11228)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:76 (libunibreak: is_line_breakable)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-76) · [Адаптер LMX: text.lm2:10941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10941)
 
 
 <a id="method-capi_bb669dd7d9c42054"></a>
@@ -172,7 +172,7 @@ void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * la
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L11094):**
+**Форма вызова [`set_graphemebreaks_utf16`](../text.lm2#L10807):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
@@ -180,7 +180,7 @@ text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang i
 
 **Реализация C:** [graphemebreak.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-348)
 
-Источник: [graphemebreak.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-335) · [graphemebreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11081)
+Источник: [graphemebreak.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-335) · [graphemebreak.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-64) · [Адаптер LMX: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10794)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Графема](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B5%D0%BC%D0%B0) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak](https://github.com/adah1972/libunibreak)
 
@@ -205,7 +205,7 @@ void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * la
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L11132):**
+**Форма вызова [`set_graphemebreaks_utf32`](../text.lm2#L10845):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
@@ -213,7 +213,7 @@ text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang i
 
 **Реализация C:** [graphemebreak.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-369)
 
-Источник: [graphemebreak.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-356) · [graphemebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11119)
+Источник: [graphemebreak.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-356) · [graphemebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10832)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Графема](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B5%D0%BC%D0%B0) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak](https://github.com/adah1972/libunibreak)
 
@@ -238,7 +238,7 @@ void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L11188):**
+**Форма вызова [`set_graphemebreaks_utf8`](../text.lm2#L10901):**
 
 ```lm2
 text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
@@ -246,7 +246,7 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 
 **Реализация C:** [graphemebreak.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-327)
 
-Источник: [graphemebreak.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-314) · [graphemebreak.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:11175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11175)
+Источник: [graphemebreak.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=ru#line-314) · [graphemebreak.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10888)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Графема](https://ru.wikipedia.org/wiki/%D0%93%D1%80%D0%B0%D1%84%D0%B5%D0%BC%D0%B0) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Репозиторий: libunibreak](https://github.com/adah1972/libunibreak)
 
@@ -263,8 +263,8 @@ include: "../bindings/extensions/text_hash_extra_libunibreak.lm2"
 UnibreakGraphemes:
     return: int
     run:
-        [4]uint8_t: characters := ['a', 0xcc, 0x81, 'b']
-        [4]char: marks
+        characters :[4]uint8_t ['a', 0xcc, 0x81, 'b']
+        marks :[4]char
         text\unicode\init_graphemebreak()
         text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
         Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
@@ -298,7 +298,7 @@ void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_linebreaks_utf16`](../text.lm2#L11104):**
+**Форма вызова [`set_linebreaks_utf16`](../text.lm2#L10817):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
@@ -313,9 +313,9 @@ text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input
 
 **Реализация C:** [linebreak.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1589)
 
-Источник: [linebreak.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1578) · [linebreak.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-68) · [Адаптер LMX: text.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11081)
+Источник: [linebreak.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1578) · [linebreak.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-68) · [Адаптер LMX: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10794)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:68 (libunibreak: set_linebreaks_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-68) · [Адаптер LMX: text.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11081)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:68 (libunibreak: set_linebreaks_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-68) · [Адаптер LMX: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10794)
 
 
 <a id="method-capi_f8eac6bcfe9283d7"></a>
@@ -340,7 +340,7 @@ size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , co
 
 **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-**Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L11077):**
+**Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L10790):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
@@ -355,9 +355,9 @@ text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len i
 
 **Реализация C:** [linebreak.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1612)
 
-Источник: [linebreak.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1599) · [linebreak.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:11063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11063)
+Источник: [linebreak.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1599) · [linebreak.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:10776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10776)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:74 (libunibreak: set_linebreaks_utf16_per_code_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:11063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11063)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:74 (libunibreak: set_linebreaks_utf16_per_code_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-74) · [Адаптер LMX: text.lm2:10776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10776)
 
 
 <a id="method-capi_064a12979df5095d"></a>
@@ -380,7 +380,7 @@ void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_linebreaks_utf32`](../text.lm2#L11142):**
+**Форма вызова [`set_linebreaks_utf32`](../text.lm2#L10855):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
@@ -395,9 +395,9 @@ text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input
 
 **Реализация C:** [linebreak.c:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1633)
 
-Источник: [linebreak.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1622) · [linebreak.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-70) · [Адаптер LMX: text.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11119)
+Источник: [linebreak.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1622) · [linebreak.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-70) · [Адаптер LMX: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10832)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:70 (libunibreak: set_linebreaks_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-70) · [Адаптер LMX: text.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11119)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:70 (libunibreak: set_linebreaks_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-70) · [Адаптер LMX: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10832)
 
 
 <a id="method-capi_ca52386c878ed1f0"></a>
@@ -420,7 +420,7 @@ void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_linebreaks_utf8`](../text.lm2#L11198):**
+**Форма вызова [`set_linebreaks_utf8`](../text.lm2#L10911):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
@@ -435,9 +435,9 @@ text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_
 
 **Реализация C:** [linebreak.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1545)
 
-Источник: [linebreak.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1534) · [linebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:11175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11175)
+Источник: [linebreak.c:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1534) · [linebreak.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10888)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:66 (libunibreak: set_linebreaks_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:11175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11175)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:66 (libunibreak: set_linebreaks_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-66) · [Адаптер LMX: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10888)
 
 
 <a id="method-capi_db82fc500e67e2c2"></a>
@@ -462,7 +462,7 @@ size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , cons
 
 **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
 
-**Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L11171):**
+**Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L10884):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
@@ -477,9 +477,9 @@ text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len in
 
 **Реализация C:** [linebreak.c:1568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1568)
 
-Источник: [linebreak.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1555) · [linebreak.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-72) · [Адаптер LMX: text.lm2:11157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11157)
+Источник: [linebreak.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1555) · [linebreak.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-72) · [Адаптер LMX: text.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10870)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:72 (libunibreak: set_linebreaks_utf8_per_code_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-72) · [Адаптер LMX: text.lm2:11157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11157)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: linebreak.h:72 (libunibreak: set_linebreaks_utf8_per_code_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.h&lang=ru#line-72) · [Адаптер LMX: text.lm2:10870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10870)
 
 
 <a id="method-capi_cb2d23e092c29375"></a>
@@ -502,7 +502,7 @@ void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L11114):**
+**Форма вызова [`set_wordbreaks_utf16`](../text.lm2#L10827):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
@@ -510,9 +510,9 @@ text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input
 
 **Реализация C:** [wordbreak.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-497)
 
-Источник: [wordbreak.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-487) · [wordbreak.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11081)
+Источник: [wordbreak.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-487) · [wordbreak.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10794)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:67 (libunibreak: set_wordbreaks_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:11081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11081)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:67 (libunibreak: set_wordbreaks_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-67) · [Адаптер LMX: text.lm2:10794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10794)
 
 
 <a id="method-capi_7f28fbd1caf64b93"></a>
@@ -535,7 +535,7 @@ void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L11152):**
+**Форма вызова [`set_wordbreaks_utf32`](../text.lm2#L10865):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
@@ -543,9 +543,9 @@ text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input
 
 **Реализация C:** [wordbreak.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-517)
 
-Источник: [wordbreak.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-507) · [wordbreak.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11119)
+Источник: [wordbreak.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-507) · [wordbreak.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10832)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:69 (libunibreak: set_wordbreaks_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:11119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11119)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:69 (libunibreak: set_wordbreaks_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-69) · [Адаптер LMX: text.lm2:10832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10832)
 
 
 <a id="method-capi_970608ec0995ecb6"></a>
@@ -568,7 +568,7 @@ void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , c
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L11208):**
+**Форма вызова [`set_wordbreaks_utf8`](../text.lm2#L10921):**
 
 ```lm2
 text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
@@ -576,9 +576,9 @@ text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_
 
 **Реализация C:** [wordbreak.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-477)
 
-Источник: [wordbreak.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-467) · [wordbreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11175)
+Источник: [wordbreak.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=ru#line-467) · [wordbreak.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10888)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:65 (libunibreak: set_wordbreaks_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11175)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: wordbreak.h:65 (libunibreak: set_wordbreaks_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10888)
 
 
 <a id="method-capi_1e391efbb488d9ac"></a>
@@ -601,17 +601,17 @@ inline const void * ub_bsearch ( utf32_t ch , const void * ptr , size_t count , 
 
 **Нативный результат:** `const void *`.
 
-**Форма вызова [`ub_bsearch`](../text.lm2#L11223):**
+**Форма вызова [`ub_bsearch`](../text.lm2#L10936):**
 
 ```lm2
 text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```
 
-**Реализация в заголовке:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11213)
+**Реализация в заголовке:** [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
 
-Источник: [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11213)
+Источник: [unibreakdef.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:65 (libunibreak: ub_bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:11213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11213)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:65 (libunibreak: ub_bsearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-65) · [Адаптер LMX: text.lm2:10926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10926)
 
 
 <a id="method-capi_2853df539df9a409"></a>
@@ -636,7 +636,7 @@ utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L11040):**
+**Форма вызова [`ub_get_next_char_utf16`](../text.lm2#L10753):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
@@ -644,9 +644,9 @@ text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 
 **Реализация C:** [unibreakdef.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-119)
 
-Источник: [unibreakdef.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-108) · [unibreakdef.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+Источник: [unibreakdef.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-108) · [unibreakdef.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:62 (libunibreak: ub_get_next_char_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-16](https://ru.wikipedia.org/wiki/UTF-16) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:62 (libunibreak: ub_get_next_char_utf16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-62) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)
 
 
 <a id="method-capi_72611734c5fad56d"></a>
@@ -671,7 +671,7 @@ utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L11049):**
+**Форма вызова [`ub_get_next_char_utf32`](../text.lm2#L10762):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
@@ -679,9 +679,9 @@ text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 
 **Реализация C:** [unibreakdef.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-161)
 
-Источник: [unibreakdef.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-151) · [unibreakdef.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-63) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+Источник: [unibreakdef.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-151) · [unibreakdef.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-63) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:63 (libunibreak: ub_get_next_char_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-63) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:63 (libunibreak: ub_get_next_char_utf32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-63) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)
 
 
 <a id="method-capi_32e149b3ccd1c48f"></a>
@@ -706,7 +706,7 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
-**Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L11058):**
+**Форма вызова [`ub_get_next_char_utf8`](../text.lm2#L10771):**
 
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
@@ -721,6 +721,6 @@ text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 
 **Реализация C:** [unibreakdef.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-50)
 
-Источник: [unibreakdef.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-39) · [unibreakdef.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-60) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028) · [unibreakdef.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+Источник: [unibreakdef.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-39) · [unibreakdef.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-60) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741) · [unibreakdef.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:61 (libunibreak: ub_get_next_char_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:11028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11028)
+**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: UTF-8](https://ru.wikipedia.org/wiki/UTF-8) · [Википедия: Wrapping (text) (англ.)](https://en.wikipedia.org/wiki/Wrapping_%28text%29) · [Википедия: Юникод](https://ru.wikipedia.org/wiki/%D0%AE%D0%BD%D0%B8%D0%BA%D0%BE%D0%B4) · [Исходник C: unibreakdef.h:61 (libunibreak: ub_get_next_char_utf8)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=ru#line-61) · [Адаптер LMX: text.lm2:10741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-10741)

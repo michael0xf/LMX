@@ -32,8 +32,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 309 | 639 | 21 |
-| LMX функциональный | 282 | 390 | 16 |
+| LMX процедурный | 307 | 631 | 21 |
+| LMX функциональный | 292 | 400 | 16 |
 | Julia | <span style="color:#176233"><u>110</u></span> | 131 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -42,54 +42,54 @@
 
 ```lmx
 Example:
-    []int: xs
+    xs :[]int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        i :int 0
         while: i < length(xs)
-            int: offset := -1
+            offset :int -1
             while: offset <= 1
-                int: value := xs[i] + offset
+                value :int (xs[i] + offset)
                 if: value >= 0
-                    int: j := 0
-                    while: j < length(out) && \out[j] != value
+                    j :int 0
+                    while: j < length(out) && out[j]@ != value
                         j += 1
                     if: j = length(out)
-                        FxSeqPush\append(out, (value record))
+                        FxSeqPush\append(out, (record(value)))
                 ---
                 offset += 1
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J11.lm3). 309 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J11.lm3). 307 непробельных символов; 21 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Neighborhood:
-    int: x
+    x :int
     return: @
     expand:
         return: (x - 1; x; x + 1)
 
 Nonnegative:
-    int: value
+    value :int
     return: int
     accepts:
         return: value >= 0
 
 Example:
-    []int: xs
+    xs :[]int
     return: @
     run:
-        throws: copy(@FxListBind\bind\throws) copy(@filter\throws) copy(@unique\throws)
-        return: unique(filter(bind(xs, @Neighborhood\expand), @Nonnegative\accepts))
+        throws: copy(@(FxListBind\bind\throws)) copy(@(filter\throws)) copy(@(unique\throws))
+        return: unique(filter(bind(xs, @(Neighborhood\expand)), @(Nonnegative\accepts)))
 ```
 
-[Полный исходник](source/lmx/J11.lm3). 282 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J11.lm3). 292 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

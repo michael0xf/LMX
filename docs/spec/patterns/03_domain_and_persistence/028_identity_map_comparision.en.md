@@ -15,7 +15,7 @@ A single sequential owner; a concurrent miss requires coordination. The applicat
 ```lmx
 Session:
     @: cache load
-    int: id
+    id :int
     return: @
     get:
         if: !cache\has(id)

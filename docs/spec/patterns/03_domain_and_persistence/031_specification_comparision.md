@@ -16,7 +16,7 @@
 
 ```lmx
 Predicates:
-    int: value
+    value :int
     return: int
     nonnegative:
         return: value >= 0
@@ -26,8 +26,8 @@ Predicates:
 SpecificationExample:
     return: @
     build:
-        throws: copy(@FxThrows\adapter)
-        return: allOf((@Predicates\nonnegative; @Predicates\below100))
+        throws: copy(@(FxThrows\adapter))
+        return: allOf((@(Predicates\nonnegative); @(Predicates\below100)))
 ```
 
 allOf строит общий callable с фактической сигнатурой предикатов и коротким замыканием. Обход, проверка сигнатур и построение узла находятся в ядре; локального both нет. В примере используются два int-предиката, но построитель допускает произвольное конечное число совместимых предикатов. Пустому набору требуется явно переданный контракт. build не исполняет тела предикатов.
@@ -75,7 +75,7 @@ public static class Specifications {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 207 | 12 |
+| LMX | 213 | 12 |
 | Python | 140 | 4 |
 | C# | 274 | 10 |
 

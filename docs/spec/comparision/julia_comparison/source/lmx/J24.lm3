@@ -5,17 +5,17 @@ Pair:
         return: (x; y)
 
 Row:
-    []int: right
+    right :[]int
     int: budget x
     return: @
     expand:
-        throws: copy(@map\throws) copy(@compress\throws) copy(@partial\throws)
-        return: map(compress(right, x + right <= budget), partial(@Pair\make, (x)))
+        throws: copy(@(map\throws)) copy(@(compress\throws)) copy(@(partial\throws))
+        return: map(compress(right, x + right <= budget), partial(@(Pair\make), (x)))
 
 Example:
     []int: left right
-    int: budget
+    budget :int
     return: @
     run:
-        throws: copy(@FxListBind\bind\throws) copy(@Row\expand\throws) copy(@partial\throws)
-        return: bind(left, partial(@Row\expand, (right; budget)))
+        throws: copy(@(FxListBind\bind\throws)) copy(@(Row\expand\throws)) copy(@(partial\throws))
+        return: bind(left, partial(@(Row\expand), (right; budget)))

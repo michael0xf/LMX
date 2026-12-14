@@ -2,14 +2,14 @@ FxSeqAny:
     @: items accepts
     return: int
     any:
-        throws: copy(@FxThrows\predicate)
-        @: sourceItems := items
+        throws: copy(@(FxThrows\predicate))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 0
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
@@ -23,14 +23,14 @@ FxSeqAll:
     @: items accepts
     return: int
     all:
-        throws: copy(@FxThrows\predicate)
-        @: sourceItems := items
+        throws: copy(@(FxThrows\predicate))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 1
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
@@ -45,42 +45,40 @@ FxSeqIndex:
     return: @
     index:
         throws: FxCallFailure FxKernelFailure FxPredicate FxRecordArity FxTypeToken ReceiverIndex
-        @: sourceItems := items
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: FxNone\none()
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
                 value := FxApply\apply(callback, FxOne\make(item))
             if: FxSeqPredicate\truth(value) != 0
-                return: FxSome\some(value := (i FxRecordOperands\record))
+                return: FxSome\some(value := (FxRecordOperands\record(i)))
             i += 1
         return: FxNone\none()
 
 FxRecordOperands:
-    lmx: T
-    @: left
-    operatorPriority: "+"
+    left :@
     required: left
     return: @
     record:
         return: left
 
 FxMaybe:
-    int: present := 0
-    @: value := 0
+    present :int 0
+    value :@ 0
 
 FxSome:
-    @: value
+    value :@
     return: @FxMaybe
     some:
-        @: result := (merge(@FxMaybe, ()))
-        result\int\present := 1
-        result\@\value := value
+        result :@ (merge(@FxMaybe, ()))
+        result\present := 1
+        result\value := value
         return: result
 
 FxNone:

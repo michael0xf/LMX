@@ -6,9 +6,33 @@ A package keeps its adapters in one file. For example, [math.lm2](bindings/math.
 
 ## Shared declarations
 
-DATA describes what a method receives and returns. In SDL, square root and arctangent both take one argument `x` of type `double` and return a `double`. Both methods therefore share the declaration at `math\sdl\double\x`.
+DATA describes what a method receives and returns. In SDL, square root and arctangent both take one argument `x` of type `double` and return a `double`. Both methods therefore share the declaration at `math\sdl\case\double\x`.
 
-`SDL_double_x :: math\sdl\double\x` gives that declaration a name. The references `sqrt` and `atan` point to two distinct method bodies under the same parent. Other methods in the library can share this parent only if their argument names, types, order and result declaration all match.
+`SDL_double_x :: math\sdl\case\double\x` gives that declaration a name. The references `sqrt` and `atan` point to two distinct method bodies under the same parent. Other methods in the library can share this parent only if their argument names, types, order and result declaration all match.
+
+```lm2
+math:
+    sdl:
+        case:
+            double:
+                x:
+                    x :double
+                    return: double
+                    sqrt:
+                        return: c.SDL_sqrt(x)
+                    ---
+                    atan:
+                        return: c.SDL_atan(x)
+        ---
+        SDL_double_x :: math\sdl\case\double\x
+        sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)
+        atan :@SDL_double_x @(math\sdl\case\double\x\atan)
+    ---
+    sqrt :@math\sdl\SDL_double_x @(math\sdl\case\double\x\sqrt)
+    atan :@math\sdl\SDL_double_x @(math\sdl\case\double\x\atan)
+```
+
+`case` modifies its immediate children only: `double` is a branch structure, while the deeper `x :double` is an ordinary formal. Its parent `x:` remains the shared DATA owner. Published references use single declarations, so their paths have no intermediate type step. `@(full\path)` takes the selected method's address under the new prefix-`@` precedence.
 
 ## Calls and library selection
 
@@ -19,15 +43,15 @@ copy: math
 sqrt(81.0)
 ```
 
-The copied reference preserves its actual CODE parent and DATA. The library reference `math\sdl\sqrt(81.0)` and the full body path `math\sdl\double\x\sqrt(81.0)` also select that method. Cephes remains available as `math\cephes\sqrt(81.0)`.
+The copied reference preserves its actual CODE parent and DATA. The library reference `math\sdl\sqrt(81.0)` and the full body path `math\sdl\case\double\x\sqrt(81.0)` also select that method. Cephes remains available as `math\cephes\sqrt(81.0)`.
 
 The common `math\sqrt` and `math\atan` references currently select SDL. [bindings/defaults.lmx](bindings/defaults.lmx) records conflicting-name choices as pairs of public and library paths. Changing a choice preserves all library-specific paths. A public callable that conflicts with a subpackage or library node receives the `_call` suffix.
 
 ## Arguments and binding
 
-In `sqrt(81.0)` the value 81 fills this call’s own formal `x`. A call to `atan` has its own `x` under the same header. Explicit supply and lexical autofill both preserve this separation. The actual adapter bodies have full paths `math\sdl\double\x\sqrt` and `math\sdl\float\x\sqrtf`. The teaching example with identically named methods uses `choose(T)` to select a branch before selecting its method.
+In `sqrt(81.0)` the value 81 fills this call’s own formal `x`. A call to `atan` has its own `x` under the same header. Explicit supply and lexical autofill both preserve this separation. The actual adapter bodies have full paths `math\sdl\case\double\x\sqrt` and `math\sdl\case\float\x\sqrtf`. The teaching example with identically named methods uses the computed step `\(choose(T))` to select the first matching branch inside `case` before selecting its method.
 
-A receiver uses `dynamic` to allow a value from another caller namespace. Marking a field `required` means the argument must be explicitly supplied on that call, even when the field already has a value. See [argument binding](../spec/LMX_semantics.en.md#required-receiver).
+A receiver uses `context` to allow a value from another caller namespace. Marking a field `required` means the argument must be explicitly supplied on that call, even when the field already has a value. See [argument binding](../spec/LMX_semantics.en.md#required-receiver).
 
 ## Native types and C calls
 
@@ -41,7 +65,7 @@ Each library reference opens with a worked example and continues with individual
 
 One libcurl function, `curl_easy_getinfo`, answers several questions. Its second argument determines the answer type. To query the server response code, pass the address of a `long` as the third argument. Elapsed time requires the address of a `double`.
 
-LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net\curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L488) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
+LMX provides a separate method for each question. The [HTTP example](bindings/help/base_curl.md#worked-capi_cf6f10ba3fefb776) passes a handle and the address of `response`. The body of [`net\curl\curl_easy_getinfo_response_code`](bindings/typed/curl.lm2#L449) inserts `CURLINFO_RESPONSE_CODE` between them, fixing the output type before the call.
 
 These methods in `bindings/typed/` share the [LMX type registry](types/README.en.md#type-registry). For instance, `@long` is the address of a long integer. Look up library-specific types such as `CURLcode` at the beginning of the library’s adapter file.
 
@@ -70,3 +94,5 @@ python3 tests/doc_examples/tools/author/merge_doc_examples.py . --site
 ```
 
 The C declaration inventory lives in `bindings/source/`. Method paths and line numbers are in `bindings/index.json.gz`. Use `--refresh-adapter-links` to update source links alone. The [help format](help/FORMAT.md) explains how examples, inputs and checks fit together.
+
+The `--bindings-only` mode checks retained identities, original signatures and parameter mappings before rebuilding the LMX representation. It reuses the recorded explanations and C implementation index; it does not recheck source headers or ABI. Its report states `RETAINED_SOURCE_FACTS_NOT_RESCANNED`. A fresh C-source check requires the pinned `third_party/lmx_c99_compact` tree; its absence does not prove those sources unchanged.

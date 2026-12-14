@@ -66,7 +66,7 @@ Reading:
             return: value * scale
 
 Bound:
-    int: scale
+    scale :int
     return: int
     read:
         return: Reading\Eval\read()

@@ -1,6 +1,6 @@
 ComputedInput:
-    lmx: T
-    context: T: x
+    T :lmx
+    context: x :T
     return: T
     read:
         return: x + 1
@@ -8,11 +8,11 @@ ComputedInput:
 RunComputedActual:
     return: int
     run:
-        int: x := 100
+        x :int 100
         return: ComputedInput\read(type(x) 7)
 
 RunComputedSource:
     return: int
     run:
-        int: x := 12
+        x :int 12
         return: ComputedInput\read(type(x))

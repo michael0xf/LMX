@@ -4,7 +4,7 @@ Command gives an action a value that can be stored and passed to an invoker.
 
 ## How the example works
 
-Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@actions\twice` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
+Each call of `demo` starts with `value = 0`. The first `actions\invoke()` runs the default command and adds 2. The second call passes `@(actions\twice)` and doubles the same value. The two commands share the variable in the active `demo` frame, just like `nonlocal value` in Python.
 
 The call `commands\demo()` returns **4**.
 
@@ -12,10 +12,10 @@ The call `commands\demo()` returns **4**.
 
 ```lmx
 commands:
-    int: value := 0
+    value :int 0
     return: int
     actions:
-        lmx: command := @add_two
+        command :lmx @add_two
         add_two:
             value += 2
         twice:
@@ -24,7 +24,7 @@ commands:
             command()
     demo:
         actions\invoke()
-        actions\invoke(@actions\twice)
+        actions\invoke(@(actions\twice))
         return: value
 ```
 
@@ -218,14 +218,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 169 | 304 | 15 | 1.00× |
-| Python | 185 | 283 | 17 | 1.09× |
-| Java | 317 | 543 | 28 | 1.88× |
-| C++ | 252 | 371 | 18 | 1.49× |
-| C# | 250 | 437 | 20 | 1.48× |
-| TypeScript | 210 | 318 | 15 | 1.24× |
-| Go | 214 | 353 | 20 | 1.27× |
-| Rust | 281 | 361 | 13 | 1.66× |
+| LMX | 167 | 300 | 15 | 1.00× |
+| Python | 185 | 283 | 17 | 1.11× |
+| Java | 317 | 543 | 28 | 1.90× |
+| C++ | 252 | 371 | 18 | 1.51× |
+| C# | 250 | 437 | 20 | 1.50× |
+| TypeScript | 210 | 318 | 15 | 1.26× |
+| Go | 214 | 353 | 20 | 1.28× |
+| Rust | 281 | 361 | 13 | 1.68× |
 
 ## Sources
 

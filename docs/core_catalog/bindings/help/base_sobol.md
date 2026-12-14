@@ -11,7 +11,7 @@ How many binary digits are needed for 1024? Positions start at 1 for the least s
 BitWidth:
     return: int
     run:
-        int: number := 1024
+        number :int 1024
         return: random\sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
@@ -60,7 +60,7 @@ random\sobol\lmx_sobol_i4_bit_hi1(1024)
 
 Expected result — `11`.
 
-**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3308):**
+**Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3251):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_hi1(input_n)
@@ -68,7 +68,7 @@ random\sobol\lmx_sobol_i4_bit_hi1(input_n)
 
 **C implementation:** [sobol_c99.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36)
 
-Source: [lmx_sobol.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-8) · [LMX adapter: random.lm2:3302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3302) · [sobol_c99.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-84)
+Source: [lmx_sobol.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-8) · [LMX adapter: random.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3245) · [sobol_c99.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-84)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -90,7 +90,7 @@ int lmx_sobol_i4_bit_lo0 ( int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3313):**
+**Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3256):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_bit_lo0(input_n)
@@ -98,7 +98,7 @@ random\sobol\lmx_sobol_i4_bit_lo0(input_n)
 
 **C implementation:** [sobol_c99.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-105)
 
-Source: [lmx_sobol.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-9) · [LMX adapter: random.lm2:3302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3302) · [sobol_c99.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-153)
+Source: [lmx_sobol.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-9) · [LMX adapter: random.lm2:3245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3245) · [sobol_c99.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-153)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -120,7 +120,7 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3385):**
+**Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3328):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
@@ -128,7 +128,7 @@ random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 
 **C implementation:** [sobol_c99.c:28523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28523)
 
-Source: [lmx_sobol.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-10) · [LMX adapter: random.lm2:3376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3376)
+Source: [lmx_sobol.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-10) · [LMX adapter: random.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3319)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -144,10 +144,10 @@ include: "../bindings/random.lm2"
 SobolSquareSamples:
     return: int
     run:
-        int: seed := 0
-        [2]float: point
-        [8]float: expected := [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
-        int: i := 0
+        seed :int 0
+        point :[2]float
+        expected :[8]float [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
+        i :int 0
         while: i < 4
             random\lmx_sobol_i4_sobol(2 @seed @point[0])
             Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
@@ -181,7 +181,7 @@ float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `float *`.
 
-**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3298):**
+**Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3241):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
@@ -193,15 +193,15 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 Save the address returned by `lmx_sobol_i4_sobol_generate` and check it before accessing the data.
 
 ```lm2
-@float: address := random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
-int: hasAddress := address != 0
+address :@float random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+hasAddress :int (address != 0)
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
 **C implementation:** [sobol_c99.c:28537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28537)
 
-Source: [lmx_sobol.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-11) · [LMX adapter: random.lm2:3291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3291)
+Source: [lmx_sobol.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-11) · [LMX adapter: random.lm2:3234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3234)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -225,7 +225,7 @@ int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3371):**
+**Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3314):**
 
 ```lm2
 random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
@@ -233,7 +233,7 @@ random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 
 **C implementation:** [sobol_c99.c:13893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13893)
 
-Source: [lmx_sobol.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-12) · [LMX adapter: random.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3363) · [sobol_c99.c:13944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13944) · [sobol_c99.c:13946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13946)
+Source: [lmx_sobol.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-12) · [LMX adapter: random.lm2:3306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3306) · [sobol_c99.c:13944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13944) · [sobol_c99.c:13946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13946)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -255,7 +255,7 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3339):**
+**Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3282):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_hi1(input_n)
@@ -263,7 +263,7 @@ random\sobol\lmx_sobol_i8_bit_hi1(input_n)
 
 **C implementation:** [sobol_c99.c:13991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13991)
 
-Source: [lmx_sobol.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-14) · [LMX adapter: random.lm2:3334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3334)
+Source: [lmx_sobol.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-14) · [LMX adapter: random.lm2:3277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3277)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -285,7 +285,7 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3344):**
+**Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3287):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_bit_lo0(input_n)
@@ -293,7 +293,7 @@ random\sobol\lmx_sobol_i8_bit_lo0(input_n)
 
 **C implementation:** [sobol_c99.c:14060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-14060)
 
-Source: [lmx_sobol.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-15) · [LMX adapter: random.lm2:3334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3334)
+Source: [lmx_sobol.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-15) · [LMX adapter: random.lm2:3277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3277)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -316,7 +316,7 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_max`](../random.lm2#L3324):**
+**Call shape [`lmx_sobol_i8_max`](../random.lm2#L3267):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
@@ -324,7 +324,7 @@ random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
 
 **C implementation:** [sobol_c99.c:27858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27858)
 
-Source: [lmx_sobol.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-16) · [LMX adapter: random.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3318)
+Source: [lmx_sobol.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-16) · [LMX adapter: random.lm2:3261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3261)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -347,7 +347,7 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_min`](../random.lm2#L3330):**
+**Call shape [`lmx_sobol_i8_min`](../random.lm2#L3273):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
@@ -355,7 +355,7 @@ random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
 
 **C implementation:** [sobol_c99.c:27897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27897)
 
-Source: [lmx_sobol.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-17) · [LMX adapter: random.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3318)
+Source: [lmx_sobol.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-17) · [LMX adapter: random.lm2:3261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3261)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -377,7 +377,7 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3399):**
+**Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3342):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
@@ -385,7 +385,7 @@ random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 
 **C implementation:** [sobol_c99.c:28530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28530)
 
-Source: [lmx_sobol.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-18) · [LMX adapter: random.lm2:3390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3390)
+Source: [lmx_sobol.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-18) · [LMX adapter: random.lm2:3333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3333)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -409,7 +409,7 @@ double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 
 **Native result:** `double *`.
 
-**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3287):**
+**Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3230):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
@@ -417,7 +417,7 @@ random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 
 **C implementation:** [sobol_c99.c:28546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28546)
 
-Source: [lmx_sobol.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-19) · [LMX adapter: random.lm2:3280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3280)
+Source: [lmx_sobol.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-19) · [LMX adapter: random.lm2:3223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3223)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -441,7 +441,7 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 
 **Native result:** `long long int`.
 
-**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3414):**
+**Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3357):**
 
 ```lm2
 random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
@@ -449,7 +449,7 @@ random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 
 **C implementation:** [sobol_c99.c:27936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27936)
 
-Source: [lmx_sobol.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-20) · [LMX adapter: random.lm2:3404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3404) · [sobol_c99.c:27989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27989)
+Source: [lmx_sobol.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-20) · [LMX adapter: random.lm2:3347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3347) · [sobol_c99.c:27989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27989)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -471,7 +471,7 @@ int lmx_sobol_r4_nint ( float x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3266):**
+**Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3209):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_nint(input_x)
@@ -479,7 +479,7 @@ random\sobol\lmx_sobol_r4_nint(input_x)
 
 **C implementation:** [sobol_c99.c:28034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28034)
 
-Source: [lmx_sobol.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-22) · [LMX adapter: random.lm2:3261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3261) · [sobol_c99.c:28069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28069)
+Source: [lmx_sobol.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-22) · [LMX adapter: random.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3204) · [sobol_c99.c:28069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28069)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -501,7 +501,7 @@ float lmx_sobol_r4_uniform_01 ( int * seed )
 
 **Native result:** `float`.
 
-**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3435):**
+**Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3378):**
 
 ```lm2
 random\sobol\lmx_sobol_r4_uniform_01(input_seed)
@@ -509,7 +509,7 @@ random\sobol\lmx_sobol_r4_uniform_01(input_seed)
 
 **C implementation:** [sobol_c99.c:28089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28089)
 
-Source: [lmx_sobol.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-23) · [LMX adapter: random.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3429) · [sobol_c99.c:28154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28154)
+Source: [lmx_sobol.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-23) · [LMX adapter: random.lm2:3372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3372) · [sobol_c99.c:28154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28154)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -531,7 +531,7 @@ int lmx_sobol_r8_nint ( double x )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3256):**
+**Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3199):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_nint(input_x)
@@ -539,7 +539,7 @@ random\sobol\lmx_sobol_r8_nint(input_x)
 
 **C implementation:** [sobol_c99.c:28190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28190)
 
-Source: [lmx_sobol.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-25) · [LMX adapter: random.lm2:3251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3251) · [sobol_c99.c:28225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28225)
+Source: [lmx_sobol.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-25) · [LMX adapter: random.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3194) · [sobol_c99.c:28225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28225)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -561,7 +561,7 @@ double lmx_sobol_r8_uniform_01 ( int * seed )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3425):**
+**Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3368):**
 
 ```lm2
 random\sobol\lmx_sobol_r8_uniform_01(input_seed)
@@ -569,7 +569,7 @@ random\sobol\lmx_sobol_r8_uniform_01(input_seed)
 
 **C implementation:** [sobol_c99.c:28245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28245)
 
-Source: [lmx_sobol.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-26) · [LMX adapter: random.lm2:3419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3419) · [sobol_c99.c:28310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28310)
+Source: [lmx_sobol.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-26) · [LMX adapter: random.lm2:3362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3362) · [sobol_c99.c:28310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28310)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -592,7 +592,7 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 
 **Native result:** `void`.
 
-**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3358):**
+**Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3301):**
 
 ```lm2
 random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
@@ -600,7 +600,7 @@ random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_t
 
 **C implementation:** [sobol_c99.c:28346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28346)
 
-Source: [lmx_sobol.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-28) · [LMX adapter: random.lm2:3349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3349) · [sobol_c99.c:28374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28374) · [sobol_c99.c:28376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28376) · [sobol_c99.c:28372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28372) · [sobol_c99.c:28378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28378)
+Source: [lmx_sobol.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-28) · [LMX adapter: random.lm2:3292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3292) · [sobol_c99.c:28374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28374) · [sobol_c99.c:28376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28376) · [sobol_c99.c:28372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28372) · [sobol_c99.c:28378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28378)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)
 
@@ -622,7 +622,7 @@ int lmx_sobol_tau_sobol ( int dim_num )
 
 **Native result:** `int`.
 
-**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3276):**
+**Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3219):**
 
 ```lm2
 random\sobol\lmx_sobol_tau_sobol(input_dim_num)
@@ -630,6 +630,6 @@ random\sobol\lmx_sobol_tau_sobol(input_dim_num)
 
 **C implementation:** [sobol_c99.c:28398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28398)
 
-Source: [lmx_sobol.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-30) · [LMX adapter: random.lm2:3271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3271) · [sobol_c99.c:28468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28468)
+Source: [lmx_sobol.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_sobol.h&lang=en#line-30) · [LMX adapter: random.lm2:3214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3214) · [sobol_c99.c:28468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28468)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Sobol sequence](https://en.wikipedia.org/wiki/Sobol_sequence) · [Wikipedia: Low-discrepancy sequence](https://en.wikipedia.org/wiki/Low-discrepancy_sequence) · [Author's source: sobol](https://people.sc.fsu.edu/~jburkardt/cpp_src/sobol/sobol.html)

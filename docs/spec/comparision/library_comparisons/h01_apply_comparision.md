@@ -1,6 +1,6 @@
 # Apply: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [H01](../haskell_comparision/source/lmx/H01.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h01).
+Edition: 2026-12-14. Client: [H01](../haskell_comparision/source/lmx/H01.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h01).
 
 ## Contract
 
@@ -19,11 +19,11 @@ FxApply:
     @: operation args
     return: @
     apply:
-        throws: copy(@FxThrows\call)
-        @: outcome := FxTry\attempt(operation := operation, args := args)
-        if: outcome\int\ok = 0
+        throws: copy(@(FxThrows\call))
+        outcome :@ FxTry\attempt(operation := operation, args := args)
+        if: outcome\ok = 0
             throw: FxCallFailure(outcome)
-        return: outcome\@\value
+        return: outcome\value
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -50,8 +50,8 @@ apply operation value = operation value
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 190 | 9 | 272 |
-| All reachable LMX source roots, counted once | 2057 | 163 | 3431 |
+| LMX entry definitions shown above | 184 | 9 | 265 |
+| All reachable LMX source roots, counted once | 2051 | 163 | 3423 |
 | Complete Haskell comparison module | 79 | 3 | 99 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

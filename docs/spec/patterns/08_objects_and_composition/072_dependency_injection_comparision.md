@@ -21,12 +21,12 @@ Sources:
         return: 7
 
 Client:
-    @: read
+    read :@
     return: int
     execute:
         return: read() * 2
     demo:
-        return: execute(@Sources\first) + execute(@Sources\second)
+        return: execute(@(Sources\first)) + execute(@(Sources\second))
 ```
 
 `Client\demo()` передаёт адрес источника первым аргументом каждого вызова `execute`. Источники возвращают 5 и 7.
@@ -76,7 +76,7 @@ LMX показывает injection при вызове, Java/Python — чере
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 153 | 13 |
+| LMX | 157 | 13 |
 | Java | 246 | 9 |
 | Python | 154 | 7 |
 

@@ -30,80 +30,85 @@ def main():
     def body(name):
         return roots.get(name, ('', ''))[1]
 
-    expected = r'lmx: T\s+@: left\s+operatorPriority: "[^"]+"\s+@: right\s+required: left right'
+    ordinary = r'@: left right\s+required: left right'
     for name in ['FxPreparedOperands', 'FxBetween', 'RxThenOperand', 'RxRepeatOperands']:
-        require(name + ' input order', re.search(expected, body(name)), roots.get(name, ('MISSING',))[0])
-    require('bind tail separates typed left and right',
-            re.search(r'operatorPriority: "\+"\s+@: right\s+required: left right',
-                      body('FxBindOperandTail')) and
-            all(re.search(r'lmx: T\s+@@\w+: left\s+copy: FxBindOperandTail', body(name))
-                for name in ['FxMaybeBindOperand', 'FxResultBindOperand']),
-            'src/monadic_forms.lmx')
-    require('the two forms of type share an implementation',
-            re.search(r'lmx: T\s+T: value\s+operatorPriority: "\+"\s+required: T value\s+return: lmx\s+type:\s+return: type\(value\)',body('FxValueType'))
+        require(name + ' ordinary binary inputs', re.search(ordinary, body(name)), roots.get(name, ('MISSING',))[0])
+    for name in ['FxPreparedOperands', 'FxRecordOperands', 'FxBetween',
+                 'FxMaybeBindOperand', 'FxResultBindOperand', 'RxThenOperand',
+                 'RxRepeatOperands', 'RxOptionalOperand']:
+        require(name + ' has no fictitious generic input',
+                bool(body(name)) and not re.search(r'(?m)^    (?:T :lmx\b|lmx: T\b)', body(name)),
+                'Registration supplies no type slot to this ordinary DATA')
+    require('bind shares ordinary tail and typed left input',
+            re.search(r'right :@\s+required: left right', body('FxBindOperandTail')) and
+            all(re.search(r'left :@@\w+\s+copy: FxBindOperandTail', body(name))
+                for name in ['FxMaybeBindOperand', 'FxResultBindOperand']), 'src/monadic_forms.lmx')
+    require('type forms share the ordinary method and automatic T',
+            re.search(r'T :lmx\s+value :T\s+required: T value\s+return: lmx\s+type:\s+return: type\(value\)', body('FxValueType'))
             and 'FxTypeOperand' not in roots, 'src/operation_forms.lmx')
-    require('pattern combinations reuse the ordinary algorithms',
+    require('identity retains its actual generic type contract',
+            re.search(r'T :lmx\s+arg :T\s+return: T\s+identity:\s+return: arg', body('FxIdentity')),
+            'src/generic_combinators.lmx; removing an unused adapter input does not remove real generic inputs')
+    require('pattern combinations reuse ordinary algorithms',
             r'RxSequence\then(patterns := FxTwo\make(left right))' in body('RxThenOperand')
             and body('RxRepeatOperands').count(r'RxRepeated\repeated(') == 3
-            and r'RxRepeated\repeated(' in body('RxOptionalOperand')
-            and r'RxChoice\choice(patterns := FxTwo\make(left right))' in body('RxAlternativeDispatch'),
-            'src/regex/operands.lmx')
-    require('bind delegates to the normal methods',
-            r'FxBind\bind(' in body('FxMaybeBindOperand')
-            and r'FxBindResult\bind(' in body('FxResultBindOperand'), 'src/monadic_forms.lmx')
-    builder = body('FxAsOperand')
-    require('builder separates sides and places optional depth last',
-            '(lmx: T)' in builder and '(lmx: T; @: left)' in builder and
-            '(@: right; int: depth; required: right)' in builder and
-            '(@: right; int: depth; required: left right)' in builder and
-            '"operatorPriority: "' in builder and
-            re.search(r'copy\(before\)\s+copy\(readyProperties\)\s+copy\(after\)', builder),
-            'src/coreStandardLisp.lmx')
-    require('source result remains exact', 'source\\resultType' in builder and
-            'FxWrap\\make(@Operand, @FxOperandValueEngine\\run,' in builder,
-            'FxWrap projects the selected public R/void, engine @ is internal transport')
-    require('dependent result policy is explicit',
-            'operandDepthSource := operation' in builder,
-            'PD01 integration contract; this check does not implement the provider')
-    engine = body('FxOperandValueEngine')
-    require('type first, then declared sides, then depth',
-            all(part in engine for part in ['int: depthIndex := 2, rightIndex := 1',
-                                            'depthIndex := 3', 'rightIndex := 2',
-                                            'FxFrameRead\\read(heldFrame 1)']),
-            'Right/depth indexes 1/2 or left/right/depth indexes 1/2/3')
-    require('right is one occurrence, consumed by arity',
-            'FxFrameRead\\read(heldFrame rightIndex)' in engine and
-            '@: tail := \\right' in engine and 'heldState\\int\\count = 2' in engine,
-            'Only the selected adapter consumes a group for a multi-input source')
-    require('ordinary source never receives depth',
-            all(name in engine for name in (r'FxOne\make(right)', r'FxTwo\make(left right)',
-                                           r'FxAppend\append(FxOne\make(left) tail)')) and
-            engine.count(r'FxFrameRead\read(heldFrame 1)') == 1 and
-            engine.count(r'FxFrameRead\read(heldFrame rightIndex)') == 1 and
-            engine.index(r'FxFrameRead\read(heldFrame 1)') < engine.index(r'FxFrameRead\read(heldFrame rightIndex)') and
-            'FxApply\\apply(heldState\\@\\target args)' in engine,
-            'Only logical args reach the original callable')
-    require('explicit depth including zero shares Array executor',
-            'FxKernel\\operandDepthContext(heldFrame args)' in engine and
-            'FxArrayDepth\\apply(context depth args)' in engine,
-            'One lifting body, no per-dot aliases')
+            and r'RxRepeated\repeated(' in body('RxOptionalOperand'), 'src/regex/operands.lmx')
+    require('bind delegates to normal methods',
+            r'FxBind\bind(' in body('FxMaybeBindOperand') and
+            r'FxBindResult\bind(' in body('FxResultBindOperand'), 'src/monadic_forms.lmx')
+    templates = body('FxOperatorTemplates')
+    for name, left, right in [('prefix', 0, 1), ('suffix', 1, 0), ('binary', 1, 1)]:
+        require(name + ' template sides',
+                re.search(r'    ' + name + r':\s+left :int ' + str(left) + r'\s+right :int ' + str(right), templates),
+                'src/operator_registration.lmx')
+    registration = body('FxRegisterOperator')
+    require('ordinary registration writes the open table by method address',
+            all(part in registration for part in [r'registration\operation := operation',
+                r'registration\template := template', 'sys.resize(sys.operators, at + 1)',
+                'sys.operators[at] := registration', 'return: operation']),
+            'src/operator_registration.lmx; preparation before translation, not a native name lookup')
+    builder, engine = body('FxAsOperand'), body('FxOperandValueEngine')
+    require('source public arity comes from ordinary query roles',
+            'source\\explicitArity' in builder and 'length(source\\inputTypes)' not in builder,
+            'Physical inputTypes/declarations/frameSlot order remains intact')
+    require('builder starts empty and adds only explicit sides and optional depth',
+            all(part in builder for part in ['inputs :@ (copy(()))', 'left :@; required: left',
+                'right :@; required: right', 'depth :int; copy(output)']) and
+            '(T :lmx)' not in builder,
+            'src/coreStandardLisp.lmx; the target uses its own ordinary generic-call rules')
+    require('source result remains exact and actual callable is registered',
+            'source\\resultType' in builder and
+            'FxWrap\\make(@Operand, @(FxOperandValueEngine\\run),' in builder and
+            'FxRegisterOperator\\register(operand template)' in builder,
+            'No registration of the source factory or text marker')
+    require('dependent result policy is explicit', 'operandDepthSource :@ operation' in builder,
+            'PD01 integration contract; source checks do not implement the provider')
+    require('one or two sides preserve real frame order',
+            all(part in engine for part in ['depthIndex :int heldState\\sides',
+                'FxFrameRead\\read(heldFrame 0)', 'FxFrameRead\\read(heldFrame 1)']) and
+            'FxFrameRead\\read(heldFrame 2)' not in engine,
+            'Only this synthetic DATA has sides in slots 0/1 and depth at sides; other frame indexes are unchanged')
+    require('nullary source consumes an explicit empty unary group',
+            'heldState\\count = 0' in engine and 'length(first@) != 0' in engine and 'throw: FxArity()' in engine,
+            'There is no 0/0 template')
+    require('only adapter opens an explicitly supplied group',
+            'args := first@' in engine and 'FxAppend\\append(FxOne\\make(first) second@)' in engine,
+            'The grouper retains one occurrence per declared side')
+    require('ordinary source receives logical arguments, not depth',
+            'FxApply\\apply(heldState\\target args)' in engine and 'FxKernel\\operandDepthContext(heldFrame args)' in engine,
+            'Selected depth uses the common Array executor')
+    require('optional depth presence is tested before demanding it',
+            'depthSlot\\supplied = 0' in engine and
+            engine.index('depthSlot\\supplied = 0') < engine.index('depth :int (FxFrameRead\\read(heldFrame depthIndex))@'),
+            'Missing modifier differs from explicitly supplied zero')
+    require('explicit depth shares Array executor',
+            'FxArrayDepth\\apply(context depth args)' in engine and 'if: depth = 0' not in body('FxArrayDepth'),
+            'Explicit zero selects maximum scalar depth without a whole-call bypass')
     for name in ['FxRecordOperands', 'RxOptionalOperand']:
-        require(name + ' left side only',
-                re.search(r'lmx: T\s+\S+: left\s+operatorPriority: "[^"]+"\s+required: left',
-                          body(name)) and
-                not re.search(r'(?m)^\s+\S+:\s+right', body(name)),
-                'The common type precedes the only operand')
-    require('empty TYPE right group is diagnosed',
-            'length(tail) = 0' in body('FxToOperand') and
-            'throw: FxArity()' in body('FxToOperand'), 'src/fn_operand.lmx')
-    for name in ['FxRecordOperands', 'FxSignatureOperand', 'FxToOperand', 'FxValueType',
-                 'FxMaybeBindOperand', 'FxResultBindOperand', 'RxThenOperand',
-                 'RxRepeatOperands', 'FxBetween', 'PipeLibrary', 'FindLibrary',
-                 'SpecificationLibrary', 'MoneyLibrary', 'RetryLibrary']:
-        text = body(name)
-        require(name + ' no invented depth exception',
-                'FxOperandWhole\\check(depth)' not in text and 'FxDepth' not in text,
-                roots.get(name, ('MISSING',))[0])
+        require(name + ' ordinary unary input',
+                re.search(r'left :@\s+required: left', body(name)) and
+                not re.search(r'(?m)^\s+right :', body(name)),
+                'The same ordinary method receives its one real side, without an invented generic input')
     definitions = json.loads((ROOT / 'operation_definitions.json').read_text())
     operations = {item['name']: item for item in definitions['operations']}
     require('catalogue uses the same type method and no fictitious right input',
@@ -112,15 +117,14 @@ def main():
             all(operations[name]['signature'] == name+'(left)' for name in ('optional','record')),
             'operation_definitions.json')
     contract = definitions['operand_contract']
-    require('metadata input order and priority separator',
-            contract['input_order'] == ['T', 'left', 'right', 'depth'] and
-            contract['ready_properties'] == ['operatorPriority'],
+    require('metadata uses explicit registry and no priority marker',
+            contract['input_order'] == ['left?', 'right?', 'depth?'] and
+            contract['ready_properties'] == [] and 'sys.operators' in json.dumps(contract),
             'operation_definitions.json')
-    require('one template with a singular right and fresh omission',
-            'matching_order' not in contract and 'forms' not in contract and
-            'one selected occurrence' in contract['right'] and
-            'nil' in contract['missing'] and 'required' in contract['uses'],
-            'operation_definitions.json')
+    require('metadata confines automatic type supply to actual generic contracts',
+            contract.get('generic_type') ==
+            'Automatic only when required by the actual generic contract; ordinary call rules, never the field name T',
+            'No universal T slot is created or counted by operator registration')
     require('explicit depth uses round modifier syntax',
             set(definitions['operand_contract']['depth_syntax']) ==
             {'op', '.(expression)op'} and
@@ -135,27 +139,13 @@ def main():
             axis.get('flat_matrix_shape_2x2', {}).get('plain [*]') == 'whole matrix multiplication' and
             axis.get('flat_matrix_shape_2x2', {}).get('depth 1 [*]') == 'corresponding row-vector dot products',
             'Positive d counts leading axes, zero is maximum; selected base does not implicitly remap')
-    require('Structure participates and reference indexing stays ordinary',
-            'lmx-link references an existing LMX structure' in axis.get('structure', '')
-            and '@link is an ordinary pointer with the same target address' in axis.get('structure', '') and
-            r'struct[i]\[j]' in axis.get('structure', ''),
-            'lmx-link, its target pointer and direct typed array payloads retain distinct roles')
-    require('optional depth tested before demand',
-            'depthSlot\\supplied = 0' in engine and
-            engine.index('depthSlot\\supplied = 0') < engine.index('int: depth := \\FxFrameRead\\read(heldFrame depthIndex)') and
-            'required: depth right' not in builder,
-            'Missing modifier is not unconditional zero or dynamic autofill')
-    require('zero depth has no whole-call bypass',
-            'if: depth = 0' not in body('FxArrayDepth'),
-            'Explicit zero selects scalar cells')
     indexed = body('FxArrayIndexedCell')
-    require('stop precedes the next term evaluation',
-            'heldContext\\hasStop' in indexed and
-            indexed.index('heldContext\\hasStop') < indexed.index('@: term'),
+    require('stop precedes next term evaluation',
+            'heldContext\\hasStop' in indexed and indexed.index('heldContext\\hasStop') < indexed.index('term :@'),
             'A stopped reduction must not invoke later kernels')
     require('minimal fuse has no implicit streaming store',
             'FxFuseIntoPrepared' not in roots and 'FxFusePrepared' in roots,
-            'External assignment follows the fresh final result')
+            'External assignment follows fresh final result')
     for row in definitions['operations']:
         for variant in row['variants']:
             route = variant['operand']['route']
@@ -166,7 +156,7 @@ def main():
             require(row['name'] + '/' + variant['family'] + ' policy',
                     policy == expected_policy, 'operation_definitions.json')
     source = '\n'.join(texts.values())
-    require('no fabricated system template object', 'sys\\OPERANDS_TEMPLATE' not in source,
+    require('no fabricated template or old priority marker', 'sys\\OPERANDS_TEMPLATE' not in source and 'operatorPriority:' not in source,
             'Actual DATA fields are supplied by ordinary source composition')
     require('no generated dotted operation aliases',
             not re.search(r'(?m)^\s+(?:@:\s+)?`?\.\.?\w', texts['src/public_operands.lmx']),

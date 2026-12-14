@@ -22,8 +22,8 @@ Point:
     demo:
         throws: ReceiverParent
         @:
-            original := bindFields(@Point\score, (int: x := 7))
-            replica := bindFields(original, (int: y := 9))
+            original := bindFields(@(Point\score), (x :int 7))
+            replica := bindFields(original, (y :int 9))
         return: original() + replica()
 ```
 
@@ -32,19 +32,18 @@ Point:
 <!-- uncounted-lmx: procedural -->
 ```lmx
 Point:
-    int:
-        x := 3
-        y := 4
+    x :int 3
+    y :int 4
     return: int
     score:
         return: x * 10 + y
     demo:
-        @: original := (merge(@Point, ()))
+        original :@ (merge(@Point, ()))
         original := parent(original\score)
-        original\int\x := 7
-        @: replica := (merge(original, ()))
+        original\x := 7
+        replica :@ (merge(original, ()))
         replica := parent(replica\score)
-        replica\int\y := 9
+        replica\y := 9
         return: original\score() + replica\score()
 ```
 
@@ -59,11 +58,11 @@ RxComposeData:
     return: @
     composeData:
         throws: ReceiverParent
-        @: data := parent(code)
+        data :@ parent(code)
         if: data = 0
             throw: ReceiverParent()
-        int: bodyIndex := sys.indexof(code data)
-        @: composed := (merge(data overlay))
+        bodyIndex :int sys.indexof(code data)
+        composed :@ (merge(data overlay))
         return: composed[bodyIndex]
 
 RxBindFields:
@@ -261,14 +260,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 187 | 314 | 13 | 1.00× |
-| Python | 209 | 304 | 16 | 1.12× |
-| Java | 280 | 507 | 24 | 1.50× |
-| C++ | 165 | 249 | 15 | 0.88× |
-| C# | 273 | 457 | 21 | 1.46× |
-| TypeScript | 219 | 311 | 16 | 1.17× |
-| Go | 199 | 275 | 17 | 1.06× |
-| Rust | 225 | 327 | 19 | 1.20× |
+| LMX | 185 | 310 | 13 | 1.00× |
+| Python | 209 | 304 | 16 | 1.13× |
+| Java | 280 | 507 | 24 | 1.51× |
+| C++ | 165 | 249 | 15 | 0.89× |
+| C# | 273 | 457 | 21 | 1.48× |
+| TypeScript | 219 | 311 | 16 | 1.18× |
+| Go | 199 | 275 | 17 | 1.08× |
+| Rust | 225 | 327 | 19 | 1.22× |
 
 Общая таблица серии доступна в [Excel](LMX_Comparison_10-18.xlsx) и [PDF](LMX_Comparison_10-18.pdf).
 

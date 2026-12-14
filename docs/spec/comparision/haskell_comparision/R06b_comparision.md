@@ -12,19 +12,19 @@
 
 ```lmx
 Ring:
-    int: value := 3
-    @: self := 0
+    value :int 3
+    self :@ 0
 
 CycleProbe:
     return: int
     run:
-        Ring\@\self := @Ring
-        @: copied := (merge(@Ring, ()))
-        copied\@\self\int\value := 8
-        return: copied\@\self\int\value * 10 + Ring\int\value
+        Ring\self := @Ring
+        copied :@ (merge(@Ring, ()))
+        copied\self\value := 8
+        return: copied\self\value * 10 + Ring\value
 ```
 
-[Общий исходник](source/lmx/R06b.lm3). Обе формы используют этот текст. 170 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/R06b.lm3). Обе формы используют этот текст. 146 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -72,6 +72,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 170 | 10 |
-| LMX — функциональный | 170 | 10 |
+| LMX — процедурный | 146 | 10 |
+| LMX — функциональный | 146 | 10 |
 | Haskell | 911 | 31 |

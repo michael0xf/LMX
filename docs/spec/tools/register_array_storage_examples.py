@@ -10,8 +10,8 @@ SPEC = Path(__file__).resolve().parents[1]
 DOCS = SPEC.parent
 EXAMPLES = SPEC / "examples/array_storage"
 CATALOG = EXAMPLES / "doc_examples"
-REVISION = "2026-12-13"
-REPORT = SPEC / "validation/array_storage_examples_20261213.json"
+REVISION = "2026-12-14"
+REPORT = SPEC / "validation/array_storage_examples_20261214.json"
 BEGIN = "<!-- generated-source-blocks:start -->"
 END = "<!-- generated-source-blocks:end -->"
 

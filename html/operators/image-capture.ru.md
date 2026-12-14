@@ -10,7 +10,7 @@
 
 | Библиотека | Справка | Адаптеры | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1467) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1432) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -32,13 +32,13 @@
 | `timestampNS` | Выходная временная метка кадра в наносекундах. |
 | `frame` | Поверхность кадра, полученная через AcquireCameraFrame. |
 
-- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1665)
+- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615)
 
   Приобретите рамку.
 
   **Результат:** новый frame видео об успехе, NULL, если он в данный момент недоступен.
 
-  **Форма вызова [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1665):**
+  **Форма вызова [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615):**
 
   ```lm2
   image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
@@ -50,8 +50,8 @@
   Сохраним адрес, возвращённый `AcquireCameraFrame`, и проверим его перед обращением к данным.
 
   ```lm2
-  @image\capture\sdl\SDL_Surface: address := image\capture\sdl\AcquireCameraFrame(camera timestampNS)
-  int: hasAddress := address != 0
+  address :@image\capture\sdl\SDL_Surface image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+  hasAddress :int (address != 0)
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
@@ -81,17 +81,17 @@
 
   **Реализация C:** [SDL_camera.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1274)
 
-  Источник: [SDL_camera.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1656) · [SDL_camera.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-484) · [Адаптер LMX: image.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1656)
+  Источник: [SDL_camera.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:1606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1606) · [SDL_camera.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-484) · [Адаптер LMX: image.lm2:1606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bcd0b3f8791c65b).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_AcquireCameraFrame](https://wiki.libsdl.org/SDL3/SDL_AcquireCameraFrame) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1651)
+- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601)
 
   Выпустите frame видео, полученного с камеры.
 
-  **Форма вызова [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1651):**
+  **Форма вызова [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601):**
 
   ```lm2
   image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
@@ -118,7 +118,7 @@
 
   **Реализация C:** [SDL_camera.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1321)
 
-  Источник: [SDL_camera.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-486) · [Адаптер LMX: image.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1644) · [SDL_camera.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-512) · [Адаптер LMX: image.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1644)
+  Источник: [SDL_camera.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-486) · [Адаптер LMX: image.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1594) · [SDL_camera.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-512) · [Адаптер LMX: image.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_69de6077883963b4).
 
@@ -138,11 +138,11 @@
 | `count` | Место для количества найденных устройств или режимов. |
 | `index` | Индекс драйвера в перечисляемом списке. |
 
-- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1731)
+- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681)
 
   Используйте эту function, чтобы выключить обработку камеры и закрыть устройство камеры.
 
-  **Форма вызова [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1731):**
+  **Форма вызова [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681):**
 
   ```lm2
   image\capture\sdl\CloseCamera(input_camera)
@@ -161,19 +161,19 @@
 
   **Реализация C:** [SDL_camera.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-663)
 
-  Источник: [SDL_camera.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-514) · [Адаптер LMX: image.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1726) · [SDL_camera.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-527) · [Адаптер LMX: image.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1726)
+  Источник: [SDL_camera.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-514) · [Адаптер LMX: image.lm2:1676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1676) · [SDL_camera.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-527) · [Адаптер LMX: image.lm2:1676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30b61ed041e7f448).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_CloseCamera](https://wiki.libsdl.org/SDL3/SDL_CloseCamera) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1596)
+- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546)
 
   Используйте эту function, чтобы получить имя встроенного драйвера камеры.
 
   **Результат:** имя драйвера камеры по запрошенному index или NULL, если указан неверный index.
 
-  **Форма вызова [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1596):**
+  **Форма вызова [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546):**
 
   ```lm2
   image\capture\sdl\GetCameraDriver(input_index)
@@ -197,19 +197,19 @@
 
   **Реализация C:** [SDL_camera.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-70)
 
-  Источник: [SDL_camera.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:1589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1589) · [SDL_camera.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-199) · [Адаптер LMX: image.lm2:1589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1589)
+  Источник: [SDL_camera.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1539) · [SDL_camera.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-199) · [Адаптер LMX: image.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8bfea0071e53dcef).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraDriver](https://wiki.libsdl.org/SDL3/SDL_GetCameraDriver) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1639)
+- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589)
 
   Получите спецификацию, которую камера использует при создании изображений.
 
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
-  **Форма вызова [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1639):**
+  **Форма вызова [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589):**
 
   ```lm2
   image\capture\sdl\GetCameraFormat(input_camera input_spec)
@@ -232,19 +232,19 @@
 
   **Реализация C:** [SDL_camera.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-669)
 
-  Источник: [SDL_camera.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-417) · [Адаптер LMX: image.lm2:1630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1630) · [SDL_camera.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-441) · [Адаптер LMX: image.lm2:1630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1630)
+  Источник: [SDL_camera.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-417) · [Адаптер LMX: image.lm2:1580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1580) · [SDL_camera.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-441) · [Адаптер LMX: image.lm2:1580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_34a04da49b26cb75).
 
   **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraFormat](https://wiki.libsdl.org/SDL3/SDL_GetCameraFormat) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1699)
+- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649)
 
   Получите instance ID открытой камеры.
 
   **Результат:** instance ID указанной камеры в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1699):**
+  **Форма вызова [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649):**
 
   ```lm2
   image\capture\sdl\GetCameraID(input_camera)
@@ -263,19 +263,19 @@
 
   **Реализация C:** [SDL_camera.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1363)
 
-  Источник: [SDL_camera.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-389) · [Адаптер LMX: image.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1691) · [SDL_camera.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-402) · [Адаптер LMX: image.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1691)
+  Источник: [SDL_camera.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-389) · [Адаптер LMX: image.lm2:1641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1641) · [SDL_camera.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-402) · [Адаптер LMX: image.lm2:1641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5342cdf96d03741).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraID](https://wiki.libsdl.org/SDL3/SDL_GetCameraID) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1512)
+- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534)
 
   Получите удобочитаемое имя устройства для камеры.
 
   **Результат:** удобочитаемое имя устройства или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1512):**
+  **Форма вызова [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534):**
 
   ```lm2
   image\capture\sdl\GetCameraName(input_instance_id)
@@ -294,19 +294,19 @@
 
   **Реализация C:** [SDL_camera.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-694)
 
-  Источник: [SDL_camera.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1505) · [SDL_camera.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-286) · [Адаптер LMX: image.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1505)
+  Источник: [SDL_camera.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1527) · [SDL_camera.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-286) · [Адаптер LMX: image.lm2:1527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1527)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d69a0dd7bddd2857).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraName](https://wiki.libsdl.org/SDL3/SDL_GetCameraName) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1711)
+- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661)
 
   Запросить, разрешен ли доступ к камере пользователем.
 
   **Результат:** значение SDL_CameraPermissionState, указывающее, предоставлен ли доступ, или `SDL_CAMERA_PERMISSION_STATE_PENDING`, если решение еще не принято.
 
-  **Форма вызова [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1711):**
+  **Форма вызова [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661):**
 
   ```lm2
   image\capture\sdl\GetCameraPermissionState(input_camera)
@@ -334,19 +334,19 @@
 
   **Реализация C:** [SDL_camera.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1400)
 
-  Источник: [SDL_camera.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:1703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1703) · [SDL_camera.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:1703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1703)
+  Источник: [SDL_camera.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1653) · [SDL_camera.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:1653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f384d518dfc1d80f).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraPermissionState](https://wiki.libsdl.org/SDL3/SDL_GetCameraPermissionState) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1501)
+- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523)
 
   Получите положение камеры относительно системы.
 
   **Результат:** положение камеры на аппаратном обеспечении системы.
 
-  **Форма вызова [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1501):**
+  **Форма вызова [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523):**
 
   ```lm2
   image\capture\sdl\GetCameraPosition(input_instance_id)
@@ -367,19 +367,19 @@
 
   **Реализация C:** [SDL_camera.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-705)
 
-  Источник: [SDL_camera.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-288) · [Адаптер LMX: image.lm2:1494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1494) · [SDL_camera.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-305) · [Адаптер LMX: image.lm2:1494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1494)
+  Источник: [SDL_camera.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-288) · [Адаптер LMX: image.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1516) · [SDL_camera.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-305) · [Адаптер LMX: image.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1516)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_31594885ba8bebe8).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraPosition](https://wiki.libsdl.org/SDL3/SDL_GetCameraPosition) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1722)
+- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672)
 
   Получите свойства, связанные с открытой камерой.
 
   **Результат:** допустимое свойство ID в случае успеха или 0 в случае неудачи; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1722):**
+  **Форма вызова [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672):**
 
   ```lm2
   image\capture\sdl\GetCameraProperties(input_camera)
@@ -396,19 +396,19 @@
 
   **Реализация C:** [SDL_camera.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1380)
 
-  Источник: [SDL_camera.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-404) · [Адаптер LMX: image.lm2:1715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1715) · [SDL_camera.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:1715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1715)
+  Источник: [SDL_camera.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-404) · [Адаптер LMX: image.lm2:1665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1665) · [SDL_camera.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:1665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c36804611d811084).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraProperties](https://wiki.libsdl.org/SDL3/SDL_GetCameraProperties) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1625)
+- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575)
 
   Получите список собственных format/размеров, которые поддерживает камера.
 
   **Результат:** завершающийся array pointer NULL на SDL_CameraSpec или NULL в случае сбоя; вызовите SDL_GetError() для получения дополнительной информации. Это единственное выделение, которое следует освободить с помощью SDL_free(), когда оно больше не нужно.
 
-  **Форма вызова [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1625):**
+  **Форма вызова [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575):**
 
   ```lm2
   image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
@@ -436,19 +436,19 @@
 
   **Реализация C:** [SDL_camera.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-763)
 
-  Источник: [SDL_camera.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-234) · [Адаптер LMX: image.lm2:1615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1615) · [SDL_camera.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-271) · [Адаптер LMX: image.lm2:1615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1615)
+  Источник: [SDL_camera.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-234) · [Адаптер LMX: image.lm2:1565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1565) · [SDL_camera.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-271) · [Адаптер LMX: image.lm2:1565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8978671d92507780).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameraSupportedFormats](https://wiki.libsdl.org/SDL3/SDL_GetCameraSupportedFormats) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1744)
+- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694)
 
   Получите список подключенных в данный момент устройств камер.
 
   **Результат:** Array ID camera instance, завершающийся 0, либо NULL при ошибке; для подробностей вызовите SDL_GetError(). Когда array больше не нужен, освободите его с помощью SDL_free().
 
-  **Форма вызова [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1744):**
+  **Форма вызова [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694):**
 
   ```lm2
   image\capture\sdl\GetCameras(input_count)
@@ -467,19 +467,19 @@
 
   **Реализация C:** [SDL_camera.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-730)
 
-  Источник: [SDL_camera.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1736) · [SDL_camera.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-232) · [Адаптер LMX: image.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1736)
+  Источник: [SDL_camera.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1686) · [SDL_camera.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-232) · [Адаптер LMX: image.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee89de84fe64548e).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCameras](https://wiki.libsdl.org/SDL3/SDL_GetCameras) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1676)
+- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626)
 
   Получите имя текущего драйвера камеры.
 
   **Результат:** имя текущего драйвера камеры или NULL, если драйвер не был инициализирован.
 
-  **Форма вызова [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1676):**
+  **Форма вызова [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626):**
 
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
@@ -499,19 +499,19 @@
 
   **Реализация C:** [SDL_camera.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-79)
 
-  Источник: [SDL_camera.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-201) · [Адаптер LMX: image.lm2:1669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1669) · [SDL_camera.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-215) · [Адаптер LMX: image.lm2:1669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1669)
+  Источник: [SDL_camera.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-201) · [Адаптер LMX: image.lm2:1619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1619) · [SDL_camera.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-215) · [Адаптер LMX: image.lm2:1619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4f96e13cd3f95bdc).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetCurrentCameraDriver](https://wiki.libsdl.org/SDL3/SDL_GetCurrentCameraDriver) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1686)
+- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636)
 
   Используйте эту function, чтобы получить количество встроенных драйверов камеры.
 
   **Результат:** количество встроенных драйверов камеры.
 
-  **Форма вызова [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1686):**
+  **Форма вызова [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636):**
 
   ```lm2
   image\capture\sdl\GetNumCameraDrivers()
@@ -545,19 +545,19 @@
 
   **Реализация C:** [SDL_camera.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-65)
 
-  Источник: [SDL_camera.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-154) · [Адаптер LMX: image.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1679) · [SDL_camera.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1679)
+  Источник: [SDL_camera.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-154) · [Адаптер LMX: image.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1629) · [SDL_camera.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-175) · [Адаптер LMX: image.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0f15ddd576f7c122).
 
   **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_GetNumCameraDrivers](https://wiki.libsdl.org/SDL3/SDL_GetNumCameraDrivers) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1610)
+- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560)
 
   Откройте устройство видеозаписи ("camera").
 
   **Результат:** object SDL_Camera или NULL в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
-  **Форма вызова [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1610):**
+  **Форма вызова [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560):**
 
   ```lm2
   image\capture\sdl\OpenCamera(input_instance_id input_spec)
@@ -589,7 +589,7 @@
 
   **Реализация C:** [SDL_camera.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=ru#line-1202)
 
-  Источник: [SDL_camera.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-307) · [Адаптер LMX: image.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1601) · [SDL_camera.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-352) · [Адаптер LMX: image.lm2:1601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1601)
+  Источник: [SDL_camera.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-307) · [Адаптер LMX: image.lm2:1551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1551) · [SDL_camera.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_camera.h&lang=ru#line-352) · [Адаптер LMX: image.lm2:1551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ba6d0446f4450605).
 

@@ -20,7 +20,7 @@ UnavailableSensor:
         return: 0
 
 FailureCheck:
-    @: candidate
+    candidate :@
     return: int
     check:
         candidate()

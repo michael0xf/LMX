@@ -9,14 +9,14 @@
 
 ```lm2
 MeanVector:
-    const: @ml\embedding\static_embeddings\lmx_embedding_table: table
-    const: @uint32_t: ids
-    @float: output
+    const: table :@ml\embedding\static_embeddings\lmx_embedding_table
+    const: ids :@uint32_t
+    output :@float
     return: ml\embedding\static_embeddings\lmx_embedding_status
     run:
-        size_t: count := 2
-        int: normalize := 0
-        size_t: capacity := 2
+        count :size_t 2
+        normalize :int 0
+        capacity :size_t 2
         return: ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(table ids count normalize output capacity)
 ```
 
@@ -57,7 +57,7 @@ const char * lmx_embedding_status_string ( lmx_embedding_status status )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L238):**
+**Форма вызова [`lmx_embedding_status_string`](../ml.lm2#L221):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
@@ -69,15 +69,15 @@ ml\embedding\static_embeddings\lmx_embedding_status_string(input_status)
 Сохраним адрес, возвращённый `lmx_embedding_status_string`, и проверим его перед обращением к данным.
 
 ```lm2
-const: @char: address := ml\embedding\static_embeddings\lmx_embedding_status_string(status)
-int: hasAddress := address != 0
+const: address :@char ml\embedding\static_embeddings\lmx_embedding_status_string(status)
+hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
 **Реализация C:** [lmx_static_embeddings.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-64)
 
-Источник: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-233)
+Источник: [lmx_static_embeddings.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-216)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2) · [Репозиторий: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -106,7 +106,7 @@ lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_tabl
 
 **Нативный результат:** `lmx_embedding_status`.
 
-**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L273):**
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L244):**
 
 ```lm2
 ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
@@ -127,7 +127,7 @@ output_count должен быть не меньше table->dimensions; лишн
 
 **Реализация C:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 
-Источник: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [Адаптер LMX: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-255) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-255)
+Источник: [lmx_static_embeddings.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-27) · [Адаптер LMX: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226) · [lmx_static_embeddings.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Finclude%2Flmx_static_embeddings.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-226)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Векторное представление слов](https://ru.wikipedia.org/wiki/%D0%92%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%B5%D0%B4%D1%81%D1%82%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81%D0%BB%D0%BE%D0%B2) · [Репозиторий: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
 
@@ -144,19 +144,19 @@ include: "../bindings/extensions/embeddings_static_embeddings.lm2"
 MeanTokenVector:
     return: int
     run:
-        [4]float: values := [3, 0, 0, 3]
-        [2]uint32_t: ids := [0, 1]
+        values :[4]float [3, 0, 0, 3]
+        ids :[2]uint32_t [0, 1]
         # Vocabulary table with two vectors, each containing two coordinates.
         StaticEmbeddingsNative\Table: table
         table\values := @values[0]
         table\value_count := 4
         table\vocabulary_size := 2
         table\dimensions := 2
-        [2]float: out
+        out :[2]float
         Standard\assert(ml\embedding\lmx_static_embeddings_encode_ids(@table @ids[0] 2 1 @out[0] 2) = StaticEmbeddingsNative\okay())
-        Standard\assert(math.fabsf(out[0] - 0.7071067811865475) < 1e-6)
-        Standard\assert(math.fabsf(out[1] - out[0]) < 1e-6)
-        Standard\assert(math.fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
+        Standard\assert(math\fabsf(out[0] - 0.7071067811865475) < 1e-6)
+        Standard\assert(math\fabsf(out[1] - out[0]) < 1e-6)
+        Standard\assert(math\fabsf(out[0] * out[0] + out[1] * out[1] - 1) < 1e-6)
         Standard\puts("normalized mean = [1/sqrt(2), 1/sqrt(2)]")
         return: 0
 ```

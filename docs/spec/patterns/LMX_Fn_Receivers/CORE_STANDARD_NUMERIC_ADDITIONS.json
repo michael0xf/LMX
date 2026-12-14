@@ -7,11 +7,11 @@
       "name": "sum",
       "api": "FxSum\\sum",
       "source": "coreStandardNumeric",
-      "arguments": "items; initial=(0 record)",
+      "arguments": "items; initial=record(0)",
       "scope": "Common (+ initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxSum",
-      "characters": 127,
-      "sha256": "415f24f5aa69ff86c2e1d186ffa12d11773b8c9632f9e3fd21480a7df0012a0f",
+      "characters": 131,
+      "sha256": "dbb63011c74a6b21e9ea606b15c4519c7ef2577dd7a50c6f607bdb60d03ca1a5",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -28,18 +28,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\sum",
+        "target": "StandardOperands\\const\\sum",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
           "@: items",
-          "@: initial := (0 record)"
+          "@: initial := (record(0))"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -53,18 +54,18 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSum:\n    @: items initial := (0 record)\n    return: @"
+        "source_declaration": "FxSum:\n    @: items initial := (record(0))\n    return: @"
       }
     },
     {
       "name": "product",
       "api": "FxProduct\\product",
       "source": "coreStandardNumeric",
-      "arguments": "items; initial=(1 record)",
+      "arguments": "items; initial=record(1)",
       "scope": "Common (* initial copy(items)) Expression over actual ready numeric fields; empty input returns the initial value record.",
       "definition": "FxProduct",
-      "characters": 135,
-      "sha256": "4a03e0cb60608a8f36104c6cadc403009ba971f99397c0e995e6a64008012e67",
+      "characters": 139,
+      "sha256": "49e15697c6ddc0d84bacd530b8268b9de45446b5c68838d42a2e5388015d5cfd",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -81,18 +82,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\product",
+        "target": "StandardOperands\\const\\product",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
           "@: items",
-          "@: initial := (1 record)"
+          "@: initial := (record(1))"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -106,7 +108,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxProduct:\n    @: items initial := (1 record)\n    return: @"
+        "source_declaration": "FxProduct:\n    @: items initial := (record(1))\n    return: @"
       }
     },
     {
@@ -117,7 +119,7 @@
       "scope": "First least ordered numeric value as its original typed record; empty input raises SequenceSize.",
       "definition": "FxMinimum",
       "characters": 132,
-      "sha256": "a76c2bfc155508ecf9f83e702b0c8547ec8030b1e84bc545e6094ad4646478e5",
+      "sha256": "7c1e34e6cfae71442d816d9470e6dd09b1b84990fabd6c193b999a29a1c3a3f9",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -134,17 +136,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\minimum",
+        "target": "StandardOperands\\const\\minimum",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: items"
+          "items :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -158,7 +161,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMinimum:\n    @: items\n    return: @"
+        "source_declaration": "FxMinimum:\n    items :@\n    return: @"
       }
     },
     {
@@ -169,7 +172,7 @@
       "scope": "First greatest ordered numeric value as its original typed record; empty input raises SequenceSize.",
       "definition": "FxMaximum",
       "characters": 132,
-      "sha256": "9d4a870a9f67f5d06cb3da80339ba04da08b00cb551dde6cdf6f15986a304a7a",
+      "sha256": "1521a6657261fddf3de2d53d64f79f9e94aaf45cce59d08cd0c2b6d620e4eec3",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -186,17 +189,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\maximum",
+        "target": "StandardOperands\\const\\maximum",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: items"
+          "items :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -210,7 +214,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMaximum:\n    @: items\n    return: @"
+        "source_declaration": "FxMaximum:\n    items :@\n    return: @"
       }
     },
     {
@@ -221,7 +225,7 @@
       "scope": "Zero-based first index of the least ordered numeric value, using the same extremum loop.",
       "definition": "FxArgMin",
       "characters": 133,
-      "sha256": "b1a243421d464af7018ac6c98282a94b8f6a4009c840d16e557791e03fa1a5f1",
+      "sha256": "f6003f31f503225ac86a259bfe81db409e721a4338b242e4afc12dd6d8330961",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -238,17 +242,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\argMin",
+        "target": "StandardOperands\\const\\argMin",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: items"
+          "items :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -262,7 +267,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxArgMin:\n    @: items\n    return: int"
+        "source_declaration": "FxArgMin:\n    items :@\n    return: int"
       }
     },
     {
@@ -273,7 +278,7 @@
       "scope": "Zero-based first index of the greatest ordered numeric value, using the same extremum loop.",
       "definition": "FxArgMax",
       "characters": 133,
-      "sha256": "41fd99a1036d1ab90b65e2e6d664331412c40bb67a112c997091a982f65281a3",
+      "sha256": "dd47c48550828904e96e4e0e8f1d2d81528c8e6fd7e50a5d17efb4f339df2aee",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -290,17 +295,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\argMax",
+        "target": "StandardOperands\\const\\argMax",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: items"
+          "items :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -314,7 +320,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxArgMax:\n    @: items\n    return: int"
+        "source_declaration": "FxArgMax:\n    items :@\n    return: int"
       }
     },
     {
@@ -324,8 +330,8 @@
       "arguments": "items",
       "scope": "Pair of original minimum and maximum records; delegates to the two existing extremum directions.",
       "definition": "FxExtrema",
-      "characters": 145,
-      "sha256": "4f783b8561847eea8ffc33cd6c915604d3af3e08983bd07675d507f2859b08e8",
+      "characters": 147,
+      "sha256": "8fccb2030af4f8829cda8659c117ac5fd432d54e683b3fc0a9ad1d92681967f4",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -342,17 +348,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\extrema",
+        "target": "StandardOperands\\const\\extrema",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: items"
+          "items :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -366,7 +373,7 @@
           "SequenceSize"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxExtrema:\n    @: items\n    return: @"
+        "source_declaration": "FxExtrema:\n    items :@\n    return: @"
       }
     },
     {
@@ -394,12 +401,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\min",
+        "target": "StandardOperands\\const\\min",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -441,12 +449,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\max",
+        "target": "StandardOperands\\const\\max",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -471,7 +480,7 @@
       "scope": "Both original records in nondecreasing order; ties preserve input order and both identities.",
       "definition": "FxMinMax",
       "characters": 114,
-      "sha256": "f3c3a8151ca3c3fa5a9e3a7b97e776c6e8956239fea1ac03e2dd2e28247856e2",
+      "sha256": "e6ff275b20726f7c13cd74d9fc64b3c07f8342d2c009e7af819ff085ab4c3174",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -488,12 +497,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\minMax",
+        "target": "StandardOperands\\const\\minMax",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -518,7 +528,7 @@
       "scope": "Closed ordered interval through shared min/max; reversed bounds raise NumericDomain.",
       "definition": "FxClamp",
       "characters": 141,
-      "sha256": "76e6858385d4a7877b539236a266ccd78c34d8d2e5c31d05ac65fc4ee2b3e3e0",
+      "sha256": "00cda38137d59e08100b738a7493647a74dadcc878336b239f3ba62d7f769743",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -535,12 +545,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\clamp",
+        "target": "StandardOperands\\const\\clamp",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -568,7 +579,7 @@
       "scope": "Int -1/0/1 for ordered numeric values; no IEEE NaN or complex sign contract is claimed.",
       "definition": "FxSign",
       "characters": 57,
-      "sha256": "70f126139397cd9d0bd742a6ab21a8fc10ff462a1f74518e7c6f6423a050eef9",
+      "sha256": "0300cf513b2acdaf03789db54f5dfde2f42c5d34848ec1d44fa6c87c1e286340",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -585,17 +596,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\sign",
+        "target": "StandardOperands\\const\\sign",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
         "declared_inputs": [
-          "@: value"
+          "value :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -603,7 +615,7 @@
         "result_declaration": "int",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxSign:\n    @: value\n    return: int"
+        "source_declaration": "FxSign:\n    value :@\n    return: int"
       }
     },
     {
@@ -614,7 +626,7 @@
       "scope": "Exact nonnegative bigint Euclidean GCD, including gcd(0 0)=0.",
       "definition": "FxGcd",
       "characters": 167,
-      "sha256": "aacfba61b78c5f2ac86e9c5ffd107a1178a663ff99eb86c33bae032e252ce0bc",
+      "sha256": "a0e309f7b984a8815f8e109d9e7da5fa67f3bc4c85a7541909cd9b8478281a4d",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -631,12 +643,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\gcd",
+        "target": "StandardOperands\\const\\gcd",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -661,7 +674,7 @@
       "scope": "Exact nonnegative bigint LCM through gcd; any zero input yields zero.",
       "definition": "FxLcm",
       "characters": 160,
-      "sha256": "a1734689362cbe94b138d739017613e001711fa28a2987564ffd278212508dc5",
+      "sha256": "810caadf67e549b82afd325e2e4d167c4fbacf6e8ded8448d86746e313fa1ac4",
       "source_urls": [
         "https://docs.julialang.org/en/v1/base/math/",
         "https://docs.python.org/3/library/functions.html#divmod",
@@ -678,12 +691,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\lcm",
+        "target": "StandardOperands\\const\\lcm",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -725,12 +739,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\divMod",
+        "target": "StandardOperands\\const\\divMod",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardNumeric.lmx",
@@ -752,7 +767,7 @@
   ],
   "new_kernel_primitives": [],
   "lmx_executed": false,
-  "source_sha256": "4632197a3a77bb40189a9b75df35618478a69284ea59ba2b1520a9da848bad7d",
+  "source_sha256": "0d768cb681addc8e0357618417f1031885f6eeaf7c93442d3cbeec2c6db14a54",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

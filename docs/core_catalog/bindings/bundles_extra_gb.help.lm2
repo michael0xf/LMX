@@ -1,69 +1,62 @@
 C99Help_bundles_extra_gb:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "bundles_extra:gb"
-        revision := "2026-12-06"
-        adapterFile := "os.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/bundles_extra_gb.lmx"
-        methodGuide := "help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:gb"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_gb.lmx"
+    methodGuide :[]char "help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0"
     Brief:
-        []char:
-            title := "gb utility library"
-            summary := "C utilities covering memory, strings, containers and platform services. Use the exact platform profile and each returned allocation owner."
-            operation := "Convert the ASCII letter A to its lowercase code point."
-            nativeSymbol := "gb_char_to_lower"
-            cDeclaration := "GB_DEF char gb_char_to_lower ( char c )"
-            nativeResult := "char"
-            resultModel := "char"
-            adapterResult := "char"
-            version := "gb.h 0.33 + gb_ini.h 0.93"
-            license := "Public domain"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "gb utility library"
+        summary :[]char "C utilities covering memory, strings, containers and platform services. Use the exact platform profile and each returned allocation owner."
+        operation :[]char "Convert the ASCII letter A to its lowercase code point."
+        nativeSymbol :[]char "gb_char_to_lower"
+        cDeclaration :[]char "GB_DEF char gb_char_to_lower ( char c )"
+        nativeResult :[]char "char"
+        resultModel :[]char "char"
+        adapterResult :[]char "char"
+        version :[]char "gb.h 0.33 + gb_ini.h 0.93"
+        license :[]char "Public domain"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "gb — утилиты"
-                summary := "C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области."
-                operation := "Преобразование ASCII-буквы A в код строчной буквы."
+            title :[]char "gb — утилиты"
+            summary :[]char "C-утилиты памяти, строк, контейнеров и платформенных служб. Учитываются точный профиль платформы и владелец каждой выделенной области."
+            operation :[]char "Преобразование ASCII-буквы A в код строчной буквы."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "This fixture uses the ASCII execution character set of the supported build profile."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "This fixture uses the ASCII execution character set of the supported build profile."
     ---
     Fixture:
-        []char:
-            entry := "capi_c74dca6e262e96e0"
-            adapter := "os\\char_to_lower"
-            call := "os\\char_to_lower"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_c74dca6e262e96e0"
+        adapter :[]char "os\\char_to_lower"
+        call :[]char "os\\char_to_lower"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "c"
-                meaning := "The native char value 65, ASCII A."
-                valueNotation := "65"
+            name :[]char "c"
+            meaning :[]char "The native char value 65, ASCII A."
+            valueNotation :[]char "65"
     ---
     Examples:
         usage:
-            char: c
+            c :char
             return: char
             run:
                 return: os\char_to_lower(c)
     ---
     Tests:
-        []char:
-            file := "bundles_extra_gb.help.lm2"
-            entry := "C99Help_bundles_extra_gb\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_bundles_extra_gb\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Convert the ASCII letter A to its lowercase code point."
+        file :[]char "bundles_extra_gb.help.lm2"
+        entry :[]char "C99Help_bundles_extra_gb\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_gb\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Convert the ASCII letter A to its lowercase code point."
         behavior:
-            char: c
+            c :char
             return: int
             check:
                 char:
@@ -75,27 +68,23 @@ C99Help_bundles_extra_gb:
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
-            int: line := 6003
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "For A..Z returns a+(c-A), hence 65 maps 97 on the selected ASCII platform profile."
-                sha256 := "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
+            line :int 6003
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "For A..Z returns a+(c-A), hence 65 maps 97 on the selected ASCII platform profile."
+            sha256 :[]char "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
         upstream000:
-            []char:
-                url := "https://github.com/gingerBill/gb/tree/52a3a542ef6d398d541d5083aa878598189425ef"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/gingerBill/gb/tree/52a3a542ef6d398d541d5083aa878598189425ef"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://codeload.github.com/gingerBill/gb/tar.gz/52a3a542ef6d398d541d5083aa878598189425ef"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/gingerBill/gb/tar.gz/52a3a542ef6d398d541d5083aa878598189425ef"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
-            int: line := 6003
-            []char:
-                kind := "header_inline"
-                symbol := "gb_char_to_lower"
-                sha256 := "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/gb/gb.h"
+            line :int 6003
+            kind :[]char "header_inline"
+            symbol :[]char "gb_char_to_lower"
+            sha256 :[]char "dd69c3d4a726349f36a0273087eabf22be0e36ea5a427f53de1d82346465513c"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003"

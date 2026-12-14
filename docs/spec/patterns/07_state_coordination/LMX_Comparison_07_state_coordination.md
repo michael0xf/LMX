@@ -4,12 +4,12 @@
 
 | ID | Сценарий | LMX | Java | Rust | Слой |
 | --- | --- | --- | --- | --- | --- |
-| 065 | [Read-Write Lock](065_read_write_lock_comparision.md) | <span style="color:#176233"><u>113</u></span> | 348 | 239 | Сценарий |
-| 066 | [Double-Checked Locking](066_double_checked_locking_comparision.md) | <span style="color:#176233"><u>133</u></span> | 292 | 179 | Сценарий |
-| 067 | [Guarded Suspension](067_guarded_suspension_comparision.md) | 258 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
-| 068 | [Balking](068_balking_comparision.md) | <span style="color:#176233"><u>120</u></span> | 211 | 296 | Сценарий |
-| 069 | [Thread-Local Storage](069_thread_local_storage_comparision.md) | <span style="color:#176233"><u>80</u></span> | 202 | 157 | Сценарий |
-| 070 | [Monitor Object](070_monitor_object_comparision.md) | <span style="color:#176233"><u>149</u></span> | 184 | 299 | Сценарий |
+| 065 | [Read-Write Lock](065_read_write_lock_comparision.md) | <span style="color:#176233"><u>100</u></span> | 348 | 239 | Сценарий |
+| 066 | [Double-Checked Locking](066_double_checked_locking_comparision.md) | <span style="color:#176233"><u>101</u></span> | 292 | 179 | Сценарий |
+| 067 | [Guarded Suspension](067_guarded_suspension_comparision.md) | 234 | <span style="color:#176233"><u>208</u></span> | 386 | Сценарий |
+| 068 | [Balking](068_balking_comparision.md) | <span style="color:#176233"><u>94</u></span> | 211 | 296 | Сценарий |
+| 069 | [Thread-Local Storage](069_thread_local_storage_comparision.md) | <span style="color:#176233"><u>62</u></span> | 202 | 157 | Сценарий |
+| 070 | [Monitor Object](070_monitor_object_comparision.md) | <span style="color:#176233"><u>136</u></span> | 184 | 299 | Сценарий |
 
 Java показывает мониторы, volatile и TLS; Rust — Mutex/RwLock, OnceLock и безопасные области доступа. Они делают видимыми свойства, которые у LMX заменяются владением Message, а не исчезают бесплатно.
 

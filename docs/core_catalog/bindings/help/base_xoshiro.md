@@ -9,7 +9,7 @@ Start the xoshiro generator with the four state words `[1, 2, 3, 4]`. Request th
 
 ```lm2
 FirstDraw:
-    @random\xoshiro\lmx_rng: generator
+    generator :@random\xoshiro\lmx_rng
     return: uint64_t
     run:
         return: random\xoshiro\lmx_rng_next(generator)
@@ -50,15 +50,15 @@ static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3537):**
+**Call shape [`c99_gsl_rng_uniform`](../random.lm2#L3466):**
 
 ```lm2
 random\xoshiro\c99_gsl_rng_uniform(input_rng)
 ```
 
-**Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3529)
+**Implementation in header:** [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
 
-Source: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-27) · [LMX adapter: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3529) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3529)
+Source: [c99_gsl.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-27) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [c99_gsl.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=en#line-34) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -78,7 +78,7 @@ void lmx_rng_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump`](../random.lm2#L3563):**
+**Call shape [`lmx_rng_jump`](../random.lm2#L3492):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump(input_rng)
@@ -86,7 +86,7 @@ random\xoshiro\lmx_rng_jump(input_rng)
 
 **C implementation:** [scientific_rng.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-61)
 
-Source: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-12) · [LMX adapter: random.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3558)
+Source: [lmx_rng.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-12) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -108,7 +108,7 @@ void lmx_rng_jump_ce ( lmx_rng * rng , uint64_t c , uint32_t e )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump_ce`](../random.lm2#L3524):**
+**Call shape [`lmx_rng_jump_ce`](../random.lm2#L3453):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
@@ -116,7 +116,7 @@ random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
 
 **C implementation:** [scientific_rng.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-164)
 
-Source: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-14) · [LMX adapter: random.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3515)
+Source: [lmx_rng.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-14) · [LMX adapter: random.lm2:3444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3444)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -137,7 +137,7 @@ void lmx_rng_jump_n ( lmx_rng * rng , const uint64_t jump [ 4 ] )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_jump_n`](../random.lm2#L3497):**
+**Call shape [`lmx_rng_jump_n`](../random.lm2#L3426):**
 
 ```lm2
 random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
@@ -145,7 +145,7 @@ random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
 
 **C implementation:** [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
-Source: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-15) · [LMX adapter: random.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3489) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
+Source: [lmx_rng.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-15) · [LMX adapter: random.lm2:3418](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3418) · [scientific_rng.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-176)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -165,7 +165,7 @@ void lmx_rng_long_jump ( lmx_rng * rng )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_long_jump`](../random.lm2#L3569):**
+**Call shape [`lmx_rng_long_jump`](../random.lm2#L3498):**
 
 ```lm2
 random\xoshiro\lmx_rng_long_jump(input_rng)
@@ -173,7 +173,7 @@ random\xoshiro\lmx_rng_long_jump(input_rng)
 
 **C implementation:** [scientific_rng.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-93)
 
-Source: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-13) · [LMX adapter: random.lm2:3558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3558)
+Source: [lmx_rng.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-13) · [LMX adapter: random.lm2:3487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3487)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -195,7 +195,7 @@ uint64_t lmx_rng_next ( lmx_rng * rng )
 
 **Native result:** `uint64_t`.
 
-**Call shape [`lmx_rng_next`](../random.lm2#L3554):**
+**Call shape [`lmx_rng_next`](../random.lm2#L3483):**
 
 ```lm2
 random\xoshiro\lmx_rng_next(input_rng)
@@ -203,7 +203,7 @@ random\xoshiro\lmx_rng_next(input_rng)
 
 **C implementation:** [scientific_rng.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-38)
 
-Source: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-11) · [LMX adapter: random.lm2:3548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3548)
+Source: [lmx_rng.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-11) · [LMX adapter: random.lm2:3477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3477)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -226,7 +226,7 @@ void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 
 **Native result:** `void`.
 
-**Call shape [`lmx_rng_seed`](../random.lm2#L3510):**
+**Call shape [`lmx_rng_seed`](../random.lm2#L3439):**
 
 ```lm2
 random\xoshiro\lmx_rng_seed(input_rng input_seed)
@@ -234,7 +234,7 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 
 **C implementation:** [scientific_rng.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-228)
 
-Source: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-9) · [LMX adapter: random.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3502) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-10) · [LMX adapter: random.lm2:3502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3502)
+Source: [lmx_rng.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-9) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431) · [lmx_rng.h:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-10) · [LMX adapter: random.lm2:3431](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3431)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -258,7 +258,7 @@ double lmx_rng_uniform ( lmx_rng * rng )
 
 **Native result:** `double`.
 
-**Call shape [`lmx_rng_uniform`](../random.lm2#L3544):**
+**Call shape [`lmx_rng_uniform`](../random.lm2#L3473):**
 
 ```lm2
 random\xoshiro\lmx_rng_uniform(input_rng)
@@ -266,7 +266,7 @@ random\xoshiro\lmx_rng_uniform(input_rng)
 
 **C implementation:** [scientific_rng.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=en#line-232)
 
-Source: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-16) · [LMX adapter: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3529) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-17) · [LMX adapter: random.lm2:3529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3529)
+Source: [lmx_rng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-16) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458) · [lmx_rng.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_rng.h&lang=en#line-17) · [LMX adapter: random.lm2:3458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-3458)
 
 **Further reading:** [DevDocs: Pseudo-random numbers (related C reference)](https://devdocs.io/c/numeric/random) · [Wikipedia: Continuous uniform distribution](https://en.wikipedia.org/wiki/Continuous_uniform_distribution) · [Wikipedia: Xorshift](https://en.wikipedia.org/wiki/Xorshift) · [Author's source: xoshiro](https://prng.di.unimi.it/)
 
@@ -285,8 +285,8 @@ RepeatableUniform:
         random\xoshiro\lmx_rng: a b
         random\lmx_rng_seed(@a 2026)
         random\lmx_rng_seed(@b 2026)
-        double: first := 0
-        int: i := 0
+        first :double 0
+        i :int 0
         while: i < 8
             double:
                 x := random\lmx_rng_uniform(@a)

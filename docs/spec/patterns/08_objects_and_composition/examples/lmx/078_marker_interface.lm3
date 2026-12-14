@@ -5,10 +5,10 @@ Marked:
     auditable:
 
 Unmarked:
-    int: value := 7
+    value :int 7
 
 Check:
-    @: item
+    item :@
     return: int
     accepts:
         return: satisfies(item, @Marker) != 0

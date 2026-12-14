@@ -14,20 +14,19 @@
 
 ```lmx
 Navigation:
-    int:
-        screen := 1
-        valid
+    screen :int 1
+    valid :int
     return: int
     submit:
-        if: up.int\screen = 1 && valid != 0
-            up.int\screen := 2
-        return: up.int\screen
+        if: \screen = 1 && valid != 0
+            \screen := 2
+        return: \screen
     demo:
-        up.int\screen := 1
+        \screen := 1
         return: submit(valid := 1)
 ```
 
-Вызов `Navigation\demo()`. up.screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
+Вызов `Navigation\demo()`. \screen хранит состояние конкретного владельца навигации; в многопользовательском сервисе это отдельный session Message, не глобальная переменная.
 
 [Отдельный листинг](examples/lmx/037_application_controller.lm3)
 
@@ -75,7 +74,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 162 | 12 |
+| LMX | 132 | 11 |
 | TypeScript | 165 | 8 |
 | C# | 177 | 10 |
 

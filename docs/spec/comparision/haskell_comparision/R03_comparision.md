@@ -12,7 +12,7 @@
 
 ```lmx
 Provider:
-    int: value := 7
+    value :int 7
     return: int
     read:
         return: value
@@ -26,12 +26,12 @@ ImportProbe:
             original := read()
         @:
             copied := (merge(@Provider, ()))
-            copiedOwner := parent(@copied\read)
-        copiedOwner\int\value := 12
+            copiedOwner := parent(@(copied\read))
+        copiedOwner\value := 12
         return: original * 100 + copied\read()
 ```
 
-[Общий исходник](source/lmx/R03.lm3). Обе формы используют этот текст. 240 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/R03.lm3). Обе формы используют этот текст. 236 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -87,6 +87,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 240 | 17 |
-| LMX — функциональный | 240 | 17 |
+| LMX — процедурный | 236 | 17 |
+| LMX — функциональный | 236 | 17 |
 | Haskell | 568 | 19 |

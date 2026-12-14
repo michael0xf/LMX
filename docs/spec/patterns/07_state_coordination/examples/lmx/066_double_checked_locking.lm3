@@ -1,11 +1,10 @@
 LazyMessage:
-    @: build
-    int:
-        ready := 0
-        value := 0
+    build :@
+    ready :int 0
+    value :int 0
     return: int
     get:
-        if: up.int\ready = 0
-            up.int\value := build()
-            up.int\ready := 1
-        return: up.int\value
+        if: \ready = 0
+            \value := build()
+            \ready := 1
+        return: \value

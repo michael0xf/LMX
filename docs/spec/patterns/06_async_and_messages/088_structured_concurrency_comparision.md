@@ -18,24 +18,24 @@ Parent-child hierarchy сама по себе не вычисляет join ре�
 # OCC occurrence selection requires new P0 support; not yet validated.
 ScopeMessage:
     int: childId ok value
-    []int: seen := [0 0]
+    seen :[]int [0 0]
     int:
         remaining := 2
         failed := 0
         total := 0
     @: lifecycle result
     stopped:
-        if: up.[]int\seen[childId] = 1
+        if: \seen[childId] = 1
             return
-        up.[]int\seen[childId] := 1
+        \seen[childId] := 1
         if: ok = 0
-            up.(1)int\failed := 1
+            \(1)int\failed := 1
             lifecycle\requestStopChildren()
         if: ok = 1
-            up.(1)int\total += value
-        up.(1)int\remaining -= 1
-        if: up.(1)int\remaining = 0
-            result\finish(1 - up.(1)int\failed, up.(1)int\total)
+            \(1)int\total += value
+        \(1)int\remaining -= 1
+        if: \(1)int\remaining = 0
+            result\finish(1 - \(1)int\failed, \(1)int\total)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -112,7 +112,7 @@ LMX использует уже описанную иерархию Message и �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 420 | 21 |
+| LMX | 374 | 21 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

@@ -1,133 +1,118 @@
 C99Help_bundles_extra_cute_sync:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "bundles_extra:cute_sync"
-        revision := "2026-12-06"
-        adapterFile := "os.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/bundles_extra_cute_sync.lmx"
-        methodGuide := "help/bundles_extra_cute_sync.md#method-capi_1485a27592554898"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "bundles_extra:cute_sync"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/bundles_extra_cute_sync.lmx"
+    methodGuide :[]char "help/bundles_extra_cute_sync.md#method-capi_1485a27592554898"
     Brief:
-        []char:
-            title := "cute_sync native concurrency"
-            summary := "Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. These C primitives are distinct from the LMX Message model."
-            operation := "Read an isolated native atomic integer initialized to 42."
-            nativeSymbol := "cute_atomic_get"
-            cDeclaration := "int cute_atomic_get ( cute_atomic_int_t * atomic )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "1.02"
-            license := "zlib (selected alternative; public-domain alternative also retained)"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "cute_sync native concurrency"
+        summary :[]char "Native atomic, mutex, semaphore and thread-pool primitives for low-level integration. These C primitives are distinct from the LMX Message model."
+        operation :[]char "Read an isolated native atomic integer initialized to 42."
+        nativeSymbol :[]char "cute_atomic_get"
+        cDeclaration :[]char "int cute_atomic_get ( cute_atomic_int_t * atomic )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.02"
+        license :[]char "zlib (selected alternative; public-domain alternative also retained)"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "cute_sync — нативные примитивы многопоточности"
-                summary := "Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. Эти примитивы C не относятся к модели Message в LMX."
-                operation := "Чтение изолированного атомарного целого, инициализированного значением 42."
+            title :[]char "cute_sync — нативные примитивы многопоточности"
+            summary :[]char "Нативные атомарные операции, мьютексы, семафоры и пулы потоков для низкоуровневой интеграции. Эти примитивы C не относятся к модели Message в LMX."
+            operation :[]char "Чтение изолированного атомарного целого, инициализированного значением 42."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "Use the selected platform atomic implementation; this value test intentionally starts no threads and acquires no locks."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Use the selected platform atomic implementation; this value test intentionally starts no threads and acquires no locks."
     ---
     Fixture:
-        []char:
-            entry := "capi_1485a27592554898"
-            adapter := "os\\thread\\cute_atomic_get"
-            call := "os\\thread\\cute_atomic_get"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_1485a27592554898"
+        adapter :[]char "os\\thread\\cute_atomic_get"
+        call :[]char "os\\thread\\cute_atomic_get"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "atomic"
-                meaning := "A correctly aligned cute_atomic_int_t initialized by cute_atomic_set to 42; no other thread changes it during this test."
+            name :[]char "atomic"
+            meaning :[]char "A correctly aligned cute_atomic_int_t initialized by cute_atomic_set to 42; no other thread changes it during this test."
     ---
     Examples:
         usage:
-            @os\thread\cute_sync\cute_atomic_int_t: atomic
+            atomic :@os\thread\cute_sync\cute_atomic_int_t
             return: int
             run:
                 return: os\thread\cute_atomic_get(atomic)
     ---
     Tests:
-        []char:
-            file := "bundles_extra_cute_sync.help.lm2"
-            entry := "C99Help_bundles_extra_cute_sync\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_bundles_extra_cute_sync\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Read an isolated native atomic integer initialized to 42."
+        file :[]char "bundles_extra_cute_sync.help.lm2"
+        entry :[]char "C99Help_bundles_extra_cute_sync\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_bundles_extra_cute_sync\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Read an isolated native atomic integer initialized to 42."
         behavior:
-            @os\thread\cute_sync\cute_atomic_int_t: atomic
+            atomic :@os\thread\cute_sync\cute_atomic_int_t
             return: int
             check:
-                @os\thread\cute_sync\cute_atomic_int_t: input00_00 := atomic
-                int: actual00 := C99Help_bundles_extra_cute_sync\Examples\usage\run(input00_00)
+                input00_00 :@os\thread\cute_sync\cute_atomic_int_t atomic
+                actual00 :int C99Help_bundles_extra_cute_sync\Examples\usage\run(input00_00)
                 if: actual00 != (42)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 409
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "SDL branch reads its atomic value."
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 409
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "SDL branch reads its atomic value."
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 446
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Windows branch reads with compare-exchange without changing the value."
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 446
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Windows branch reads with compare-exchange without changing the value."
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
         local002:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 499
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "GCC branch fetch-adds zero and returns the current value."
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 499
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "GCC branch fetch-adds zero and returns the current value."
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
         upstream000:
-            []char:
-                url := "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/RandyGaul/cute_headers/tree/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/RandyGaul/cute_headers/tar.gz/476d688d8cdcaf1c3890a106a6421849a29ed988"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 409
-            []char:
-                kind := "header_implementation"
-                symbol := "cute_atomic_get"
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-409"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-409"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 409
+            kind :[]char "header_implementation"
+            symbol :[]char "cute_atomic_get"
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-409"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-409"
         nativeImplementation001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 446
-            []char:
-                kind := "header_implementation"
-                symbol := "cute_atomic_get"
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-446"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-446"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 446
+            kind :[]char "header_implementation"
+            symbol :[]char "cute_atomic_get"
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-446"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-446"
         nativeImplementation002:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
-            int: line := 499
-            []char:
-                kind := "header_implementation"
-                symbol := "cute_atomic_get"
-                sha256 := "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-499"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-499"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cute_headers/cute_sync.h"
+            line :int 499
+            kind :[]char "header_implementation"
+            symbol :[]char "cute_atomic_get"
+            sha256 :[]char "8fe24410cf17b56bdbc77f3434baaefc08a9ee77d6ad6a6340619e85196b97d5"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-499"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-499"

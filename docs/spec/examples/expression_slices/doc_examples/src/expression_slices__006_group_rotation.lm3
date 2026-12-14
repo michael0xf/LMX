@@ -1,7 +1,7 @@
 GroupRotation:
     return: @
     run:
-        throws: copy(@`:=`\throws)
+        throws: copy(@(`:=`\throws))
         int:
             a := 1
             b := 2

@@ -14,20 +14,19 @@ TTL, external writers, a cache stampede across different owners, and a failure b
 
 ```lmx
 CacheMessage:
-    @: store
-    int:
-        value
-        ready := 0
-        cached := 0
+    store :@
+    value :int
+    ready :int 0
+    cached :int 0
     return: int
     get:
-        if: up.int\ready = 0
-            up.int\cached := store\read()
-            up.int\ready := 1
-        return: up.int\cached
+        if: \ready = 0
+            \cached := store\read()
+            \ready := 1
+        return: \cached
     put:
         store\write(value)
-        up.int\ready := 0
+        \ready := 0
         return: value
 ```
 
@@ -79,7 +78,7 @@ LMX keeps the cache with a Message owner that controls get and put. The referenc
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 198 | 16 |
+| LMX | 162 | 15 |
 | Go | 234 | 7 |
 | C# | 222 | 9 |
 

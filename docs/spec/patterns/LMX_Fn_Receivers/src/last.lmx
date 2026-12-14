@@ -1,9 +1,9 @@
 FxSeqLast:
-    @: items
-    int: count
+    items :@
+    count :int
     return: @
     last:
-        throws: copy(@FxStdCut\drop\throws)
+        throws: copy(@(FxStdCut\drop\throws))
         FxSeqInfo\get(items)
         if: count < 0
             throw: SequenceSize()

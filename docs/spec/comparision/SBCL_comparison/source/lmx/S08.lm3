@@ -2,7 +2,7 @@ Example:
     []int: items completed
     return: @
     run:
-        throws: copy(@unique\throws) copy(@difference\throws)
+        throws: copy(@(unique\throws)) copy(@(difference\throws))
         @:
             distinct := (unique items)
             pending := (difference distinct completed)

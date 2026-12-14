@@ -34,8 +34,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 334 | 567 | 19 |
-| LMX функциональный | 213 | 277 | 7 |
+| LMX процедурный | 336 | 568 | 19 |
+| LMX функциональный | 221 | 284 | 7 |
 | Julia | <span style="color:#176233"><u>93</u></span> | 117 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,24 +47,24 @@ Example:
     @: xs gain bias limit
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@sys\resize\throws)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(sys.resize\throws))
         @:
             info := FxSeqInfo\get(xs)
-            out := FxSeqAllocate\make(info\lmx\arrayType, length(xs))
+            out := FxSeqAllocate\make(info\arrayType, length(xs))
         int:
             used := 0
             i := 0
         while: i < length(xs)
-            @: value := gain * xs[i] + bias
+            value :@ (gain * xs[i] + bias)
             if: value >= limit
                 out[used] := value
                 used += 1
             i += 1
-        sys\resize(out used)
+        sys.resize(out used)
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J25.lm3). 334 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J25.lm3). 336 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -73,12 +73,12 @@ Example:
     @: xs gain bias limit
     return: @
     run:
-        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws) copy(@`>=`\throws) copy(@compress\throws)
-        @: calibrated := fuse(gain * xs + bias)
+        throws: copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws)) copy(@(`>=`\throws)) copy(@(compress\throws))
+        calibrated :@ fuse(gain * xs + bias)
         return: compress(calibrated, calibrated >= limit)
 ```
 
-[Полный исходник](source/lmx/J25.lm3). 213 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J25.lm3). 221 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

@@ -26,47 +26,46 @@ C++ характерен для кэшей производных данных �
 
 ```lmx
 CachedMaximum:
-    @: values := 0
-    int:
-        dirty := 1
-        cached := 0
-        rebuilds := 0
+    values :@ 0
+    dirty :int 1
+    cached :int 0
+    rebuilds :int 0
 
 CacheMake:
-    []int: values
+    values :[]int
     return: @
     make:
-        @: state := (merge(@CachedMaximum, ()))
+        state :@ (merge(@CachedMaximum, ()))
         return: CacheWrite\reset(state values)
 
 CacheWrite:
-    @CachedMaximum: state
-    []int: values
+    state :@CachedMaximum
+    values :[]int
     int: index value
     return: @
     reset:
-        []int: owned := [copy(values)]
-        state\@\values := @owned
-        state\int\dirty := 1
+        owned :[]int [copy(values)]
+        state\values := @owned
+        state\dirty := 1
         return: state
     set:
         throws: InvalidIndex
-        if: index < 0 || index >= length(state\@\values)
+        if: index < 0 || index >= length(state\values)
             throw: InvalidIndex()
-        state\@\values[index] := value
-        state\int\dirty := 1
+        state\values[index] := value
+        state\dirty := 1
         return: state
 
 CacheRead:
-    @CachedMaximum: state
+    state :@CachedMaximum
     return: int
     get:
-        throws: copy(@Maximum\calculate\throws)
-        if: state\int\dirty != 0
-            state\int\cached := Maximum\calculate(state\@\values)
-            state\int\dirty := 0
-            state\int\rebuilds += 1
-        return: state\int\cached
+        throws: copy(@(Maximum\calculate\throws))
+        if: state\dirty != 0
+            state\cached := Maximum\calculate(state\values)
+            state\dirty := 0
+            state\rebuilds += 1
+        return: state\cached
 ```
 
 [Общий исходник](examples/lmx/shared/107_dirty_flag.lm3).
@@ -75,7 +74,7 @@ CacheRead:
 
 ```lmx
 Maximum:
-    []int: values
+    values :[]int
     return: int
     calculate:
         throws:
@@ -95,13 +94,13 @@ Maximum:
 
 ```lmx
 Maximum:
-    []int: values
+    values :[]int
     return: int
     calculate:
-        throws: copy(@maximum\throws)
+        throws: copy(@(maximum\throws))
         if: length(values) = 0
             return: 0
-        return: \maximum(values)
+        return: maximum(values)@
 ```
 
 [Функциональный клиент](examples/lmx/107_dirty_flag.lm3) + [общая часть](examples/lmx/shared/107_dirty_flag.lm3).
@@ -205,9 +204,9 @@ export class CachedMaximum {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 846 | 52 |
-| LMX — функциональный | 789 | 47 |
+| LMX — процедурный | 808 | 51 |
+| LMX — функциональный | 753 | 46 |
 | C++ | 555 | 28 |
 | JavaScript | <span style="color:#176233"><u>438</u></span> | 26 |
 
-Размер каждой версии включает общую часть, её собственный код и объявления возможных отказов. [Как считать размер](../COMPARISON_METHODOLOGY.ru.md).
+Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.

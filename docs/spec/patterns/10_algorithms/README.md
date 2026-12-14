@@ -27,13 +27,13 @@
 
 ```lmx
 AlgorithmArray:
-    @: arrayType
-    int: size
-    @: value
+    arrayType :@
+    size :int
+    value :@
     return: @
     make:
-        throws: copy(@FxSeqAllocate\make\throws) copy(@FxArrayFill\fill\throws)
-        @: out := FxSeqAllocate\make(arrayType size)
+        throws: copy(@(FxSeqAllocate\make\throws)) copy(@(FxArrayFill\fill\throws))
+        out :@ FxSeqAllocate\make(arrayType size)
         return: FxArrayFill\fill(out value)
 ```
 

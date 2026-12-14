@@ -1,14 +1,13 @@
 Slots:
-    int:
-        x := 1
-        y := 2
+    x :int 1
+    y :int 2
 
 Replacement:
-    int: z := 9
+    z :int 9
 
 SlotProbe:
     return: int
     run:
-        @: same := @Slots\int
-        same[1] := Replacement\int[0]
-        return: length(@Slots\int) * 100 + Slots\int\z
+        same :@ @Slots
+        same[1] := Replacement[0]
+        return: length(@Slots) * 100 + Slots\z

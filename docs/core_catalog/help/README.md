@@ -54,7 +54,7 @@ Inside a method, the final `return` in this fragment is a sibling of `if` and
 `else`, so it executes after either selected branch:
 
 ```lmx
-@size_t: place := reserve_query\find(arena item)
+place :@size_t reserve_query\find(arena item)
 if: place = 0
     \result := length(item)
 else:
@@ -73,7 +73,7 @@ The result description and executable return are separate written forms:
 
 ```lmx
 SquareData:
-    int: x
+    x :int
     return: int
     square:
         return: x * x

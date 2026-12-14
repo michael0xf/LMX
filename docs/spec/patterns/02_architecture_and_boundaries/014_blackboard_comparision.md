@@ -14,31 +14,30 @@
 
 ```lmx
 Board:
-    int:
-        raw := 4
-        normalized := 0
-        result := 0
+    raw :int 4
+    normalized :int 0
+    result :int 0
 
 Experts:
-    @: board := @Board
+    board :@ @Board
     return: int
     normalize:
-        if: board\int\normalized = 0
-            board\int\normalized := board\int\raw + 1
+        if: board\normalized = 0
+            board\normalized := board\raw + 1
             return: 1
         return: 0
     derive:
-        if: board\int\normalized != 0 && board\int\result = 0
-            board\int\result := board\int\normalized * 2
+        if: board\normalized != 0 && board\result = 0
+            board\result := board\normalized * 2
             return: 1
         return: 0
     demo:
-        board\int\normalized := 0
-        board\int\result := 0
-        int: changed := 1
+        board\normalized := 0
+        board\result := 0
+        changed :int 1
         while: changed != 0
             changed := derive() + normalize()
-        return: board\int\result
+        return: board\result
 ```
 
 Вызов `Experts\demo()`. Доска и источники знаний живут в одном Message; общий граф меняет только его последовательный исполнитель.
@@ -103,7 +102,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 397 | 25 |
+| LMX | 355 | 24 |
 | Java | 351 | 18 |
 | Go | 325 | 18 |
 

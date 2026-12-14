@@ -18,16 +18,16 @@ All clients in this narrow pair use the fully displayed shared component from th
 
 ```lmx
 AmbassadorMessage:
-    @: http
+    http :@
     return: int
     read:
-        return: up.@\http\post("https://catalog.example" "/catalog/read")
+        return: \http\post("https://catalog.example" "/catalog/read")
     catalog:
-        throws: copy(@FxThrows\call) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(@read, @Http503\retryOn, 2)
+        throws: copy(@(FxThrows\call)) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(@read, @(Http503\retryOn), 2)
 ```
 
-`read` holds the service address and request path. It accesses the installed HTTP provider through `up.http`, so intermediate calls use the same dependency.
+`read` holds the service address and request path. It accesses the installed HTTP provider through `\http`, so intermediate calls use the same dependency.
 
 `catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.
 
@@ -75,7 +75,7 @@ A later reply message is covered by the [asynchronous example](extended_comparis
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 221 | 8 |
+| LMX | 219 | 8 |
 | Go | 177 | 5 |
 | C# | 167 | 5 |
 

@@ -1,6 +1,6 @@
 # Lazy and evaluation modes: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [H07](../haskell_comparision/source/lmx/H07.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h07).
+Edition: 2026-12-14. Client: [H07](../haskell_comparision/source/lmx/H07.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h07).
 
 ## Contract
 
@@ -16,10 +16,9 @@ Complete entry definitions, with no omitted branch:
 
 ```lmx
 FxLazyState:
-    @:
-        operation := 0
-        value := 0
-    int: status := 0
+    operation :@ 0
+    value :@ 0
+    status :int 0
 
 FxLazyEngine:
     @: state frame
@@ -27,42 +26,42 @@ FxLazyEngine:
     run:
         throws: FxCallFailure FxKernelFailure FxLazyCycle FxTypeToken
         @: activeState := state, activeFrame := frame
-        if: activeState\int\status = 2
-            return: activeState\@\value
-        if: activeState\int\status = 1
+        if: activeState\status = 2
+            return: activeState\value
+        if: activeState\status = 1
             throw: FxLazyCycle()
-        int: completed := 0
+        completed :int 0
         finally:
             if: completed = 0
-                activeState\int\status := 0
+                activeState\status := 0
         ---
-        activeState\int\status := 1
-        @: result := FxFrameApply\apply(activeFrame)
-        activeState\@\value := result
-        activeState\int\status := 2
+        activeState\status := 1
+        result :@ FxFrameApply\apply(activeFrame)
+        activeState\value := result
+        activeState\status := 2
         completed := 1
         return: result
 
 FxOnce:
-    @: operation
+    operation :@
     return: @
     once:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             info := FxKernel\signature(subject := operation)
             contract := FxSignatures\make(info\inputTypes info\resultType)
             state := (merge(@FxLazyState, ()))
-        state\@\operation := operation
-        @: failures := FxFailures\union(info\throws, ("FxLazyCycle"))
-        return: FxWrap\make(contract, @FxLazyEngine\run, state, failures, FxFullPolicy\make(operation))
+        state\operation := operation
+        failures :@ FxFailures\union(info\throws, ("FxLazyCycle"))
+        return: FxWrap\make(contract, @(FxLazyEngine\run), state, failures, FxFullPolicy\make(operation))
 
 FxLazy:
-    @: operation
+    operation :@
     return: @
     lazy:
-        throws: copy(@FxThrows\adapter)
-        @: info := FxKernel\signature(subject := operation)
-        if: length(info\inputTypes) != 0
+        throws: copy(@(FxThrows\adapter))
+        info :@ FxKernel\signature(subject := operation)
+        if: info\explicitArity != 0
             throw: FxArity()
         return: FxOnce\once(operation := operation)
 ```
@@ -138,24 +137,20 @@ These test operands deliberately use numeric addition; they test evaluation coun
 
 ```lmx
 PreparedOps:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    T :lmx
+    @: left right
     required: left right
     return: int
     twice:
-        return: \left + \left
+        return: left@ + left@
 
 RawOps:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    T :lmx
+    @: left right
     required: left right
     return: int
     twice:
-        return: sys\eval(left) + sys\eval(left)
+        return: sys.eval(left) + sys.eval(left)
 ```
 
 ```haskell
@@ -231,8 +226,8 @@ separate interruption models. All runtime statuses remain NOT_RUN.
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 1051 | 47 | 1524 |
-| All reachable LMX source roots, counted once | 14056 | 716 | 21459 |
+| LMX entry definitions shown above | 1014 | 46 | 1469 |
+| All reachable LMX source roots, counted once | 13836 | 711 | 21102 |
 | Complete Haskell comparison module | 1309 | 35 | 1639 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

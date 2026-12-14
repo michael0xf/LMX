@@ -5,8 +5,8 @@ include: "../bindings/extensions/media_h264bsd.lm2"
 MoreSystemsH264Golomb:
     return: int
     run:
-        []uchar: bytes := [0xa6]
-        video\h264bsd\strmData_t: stream
+        bytes :[]uchar [0xa6]
+        stream :video\h264bsd\strmData_t
         stream\pStrmBuffStart := @bytes[0]
         stream\pStrmCurrPos := @bytes[0]
         stream\bitPosInWord := 0

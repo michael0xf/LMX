@@ -35,42 +35,41 @@ Python и JavaScript выбирают минимум вызовом функци
 
 ```lmx
 EditState:
-    @:
-        left := 0
-        right := 0
-        same := 0
-        previous := 0
-        current := 0
-    int: i := 0
+    left :@ 0
+    right :@ 0
+    same :@ 0
+    previous :@ 0
+    current :@ 0
+    i :int 0
 
 EditPrepare:
     @: left right same
     return: @
     make:
-        @: state := (merge(@EditState, ()))
-        state\@\left := left
-        state\@\right := right
-        state\@\same := same
+        state :@ (merge(@EditState, ()))
+        state\left := left
+        state\right := right
+        state\same := same
         return: state
 
 EditCell:
-    @: state
+    state :@
     int: west j
     return: int
     value:
-        throws: copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
+        throws: copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws)) ReceiverIndex
         @:
-            first := FxSeqRead\read(state\@\left, state\int\i - 1)
-            second := FxSeqRead\read(state\@\right, j - 1)
-            flag := FxApply\apply(state\@\same, FxTwo\make(first second))
-        int: cost := 1
+            first := FxSeqRead\read(state\left, state\i - 1)
+            second := FxSeqRead\read(state\right, j - 1)
+            flag := FxApply\apply(state\same, FxTwo\make(first second))
+        cost :int 1
         if: FxSeqPredicate\truth(flag) != 0
             cost := 0
-        int: best := state\@\previous[j] + 1
+        best :int (state\previous[j] + 1)
         if: west + 1 < best
             best := west + 1
-        if: state\@\previous[j - 1] + cost < best
-            best := state\@\previous[j - 1] + cost
+        if: state\previous[j - 1] + cost < best
+            best := state\previous[j - 1] + cost
         return: best
 ```
 
@@ -83,27 +82,27 @@ EditDistance:
     @: left right same
     return: int
     run:
-        throws: copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxApply\apply\throws) copy(@FxSeqPredicate\truth\throws) ReceiverIndex
-        int: m := length(right)
-        @: previous := FxSeqAllocate\make([]int, m + 1)
-        int: j := 0
+        throws: copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxApply\apply\throws)) copy(@(FxSeqPredicate\truth\throws)) ReceiverIndex
+        m :int length(right)
+        previous :@ FxSeqAllocate\make([]int, m + 1)
+        j :int 0
         while: j <= m
             previous[j] := j
             j += 1
-        int: i := 1
+        i :int 1
         while: i <= length(left)
-            @: current := FxSeqAllocate\make([]int, m + 1)
+            current :@ FxSeqAllocate\make([]int, m + 1)
             current[0] := i
-            @: first := FxSeqRead\read(left, i - 1)
+            first :@ FxSeqRead\read(left, i - 1)
             j := 1
             while: j <= m
                 @:
                     second := FxSeqRead\read(right, j - 1)
                     flag := FxApply\apply(same, FxTwo\make(first second))
-                int: cost := 1
+                cost :int 1
                 if: FxSeqPredicate\truth(flag)
                     cost := 0
-                int: best := previous[j] + 1
+                best :int (previous[j] + 1)
                 if: current[j - 1] + 1 < best
                     best := current[j - 1] + 1
                 if: previous[j - 1] + cost < best
@@ -121,36 +120,36 @@ EditDistance:
 
 ```lmx
 EditWrite:
-    @: state
+    state :@
     int: west j
     return: int
     cell:
-        throws: copy(@EditCell\value\throws)
-        state\@\current[j] := EditCell\value(state west j)
-        return: state\@\current[j]
+        throws: copy(@(EditCell\value\throws))
+        state\current[j] := EditCell\value(state west j)
+        return: state\current[j]
 
 EditRow:
     @: state previous
-    int: i
+    i :int
     return: @
     build:
-        throws: copy(@FxSeqAllocate\make\throws) copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
-        state\@\previous := previous
-        state\int\i := i
-        state\@\current := FxSeqAllocate\make([]int, length(state\@\right) + 1)
-        state\@\current[0] := i
-        foldl(range(1, length(state\@\right) + 1), (i record), partial(@EditWrite\cell, (state)))
-        return: state\@\current
+        throws: copy(@(FxSeqAllocate\make\throws)) copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex
+        state\previous := previous
+        state\i := i
+        state\current := FxSeqAllocate\make([]int, length(state\right) + 1)
+        state\current[0] := i
+        foldl(range(1, length(state\right) + 1), (record(i)), partial(@(EditWrite\cell), (state)))
+        return: state\current
 
 EditDistance:
     @: left right same
     return: int
     run:
-        throws: copy(@range\throws) copy(@foldl\throws) copy(@partial\throws) ReceiverIndex
+        throws: copy(@(range\throws)) copy(@(foldl\throws)) copy(@(partial\throws)) ReceiverIndex
         @:
             state := EditPrepare\make(left right same)
             initial := range(0, length(right) + 1)
-            previous := \foldl(range(1, length(left) + 1), (initial record), partial(@EditRow\build, (state)))
+            previous := (foldl(range(1, length(left) + 1), (record(initial)), partial(@(EditRow\build), (state))))@
         return: previous[length(right)]
 ```
 
@@ -212,9 +211,9 @@ module.exports = {editDistance};
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 714 | 34 |
-| LMX — функциональный | 1529 | 66 |
+| LMX — процедурный | 708 | 34 |
+| LMX — функциональный | 1511 | 65 |
 | Python | <span style="color:#176233"><u>296</u></span> | 11 |
 | JavaScript | 388 | 14 |
 
-Для каждой версии учтены все используемые ею фрагменты кода, включая объявления возможных ошибок.
+Для каждой LMX-формы считаются все её source_files, включая общие определения ровно один раз. Все объявления и Throws входят в размер. Зелёным подчёркнут минимум полного сопоставимого листинга; равные минимумы выделены вместе.

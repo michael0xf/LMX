@@ -418,6 +418,7 @@ def describe(entry, plan, project=None):
 
 def facts_text(component, records):
     """Human-readable declaration facts, owned by the corresponding bindings."""
+    from lmx_declarations import single
     q = lambda s: json.dumps(s, ensure_ascii=False)
     aliases = OrderedDict()
     for record in records:
@@ -425,9 +426,9 @@ def facts_text(component, records):
             previous = aliases.setdefault(alias["name"], alias)
             if previous != alias:
                 raise ValueError("native alias collision")
-    lines = ["C99Native_" + identifier(component) + ":", "    []char: component " + q(component), "    Types:"]
+    lines = ["C99Native_" + identifier(component) + ":", "    " + single("component", "[]char", q(component)), "    Types:"]
     for name, alias in sorted(aliases.items()):
-        lines += ["        " + name + ":", "            []char: source " + q(alias["source"]), "            []char: role " + q(alias["role"])]
+        lines += ["        " + name + ":", "            " + single("source", "[]char", q(alias["source"])), "            " + single("role", "[]char", q(alias["role"]))]
     lines += ["    Entries:"]
     for record in records:
         lines += ["        " + record["id"] + ":"]
@@ -445,8 +446,8 @@ def facts_text(component, records):
                          implementation_signature=implementation["signature"])
         if record.get("native_prototype"):
             facts["prototype"] = record["native_prototype"]
-        lines += ["            []char: " + key + " " + q(value) for key, value in facts.items()]
-        lines += ["            size_t: line " + str(record["source"]["line"])]
+        lines += ["            " + single(key, "[]char", q(value)) for key, value in facts.items()]
+        lines += ["            " + single("line", "size_t", str(record["source"]["line"]))]
         for label, values in (("Aliases", [a["name"] for a in record["native_aliases"]]),
                               ("Conditions", record["conditions"]), ("Targets", record["targets"]),
                               ("Requirements", record.get("requirements", [])),
@@ -454,14 +455,20 @@ def facts_text(component, records):
                               ("ImplementationConditions", implementation["conditions"] if implementation else [])):
             if values:
                 lines.append("            " + label + ":")
-                lines += ["                []char: item" + str(i) + " " + q(value) for i, value in enumerate(values)]
+                lines += ["                " + single("item" + str(i), "[]char", q(value)) for i, value in enumerate(values)]
     return "\n".join(lines) + "\n"
 
 
 def read_facts(path):
+    from lmx_declarations import inspection_line
     result = {"Types": {}, "Entries": {}}
     table = row = subtable = None
     for line in Path(path).read_text(encoding="utf-8").splitlines():
+        # Read the generated named-leaf spelling and retained source facts.
+        # This metadata reader never evaluates an LMX declaration.
+        normalized = inspection_line(line)
+        if normalized != line:
+            line = normalized.replace(" := ", " ", 1)
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         if re.fullmatch(r"C99Native_\w+:", line):

@@ -12,8 +12,8 @@
       "scope": "Map one present payload to a new Maybe; absent input skips transform; Some(null) stays present.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapOption",
-      "characters": 207,
-      "sha256": "a03566b32b39c91ddbb8360ca43df601d947d3e466e7114e47d13bfe2f6b8b5e",
+      "characters": 201,
+      "sha256": "3a021e2b3b4e82dedfa9bef4b6d614bdc123af16713544631090798dd12ae06c",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -24,18 +24,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\mapOption",
+        "target": "StandardOperands\\const\\mapOption",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
-          "@: transform"
+          "input :@FxMaybe",
+          "transform :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -47,7 +48,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapOption:\n    @FxMaybe: input\n    @: transform\n    return: @"
+        "source_declaration": "FxMapOption:\n    input :@FxMaybe\n    transform :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -59,8 +60,8 @@
       "scope": "Retain the same present container when an int predicate accepts its payload; absent or rejected input yields absence.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFilterOption",
-      "characters": 286,
-      "sha256": "ccfff0e93b0dcb24a3e3e970a602135010bb1c82bda296f0525c927f894ed22e",
+      "characters": 278,
+      "sha256": "4fb00e7adf404351c829b8b7b892b5647079fd6a78af58e1f3753a77aaf4c4ed",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -71,18 +72,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\filterOption",
+        "target": "StandardOperands\\const\\filterOption",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
-          "@: accepts"
+          "input :@FxMaybe",
+          "accepts :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -96,7 +98,7 @@
           "ReceiverIndex"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFilterOption:\n    @FxMaybe: input\n    @: accepts\n    return: @"
+        "source_declaration": "FxFilterOption:\n    input :@FxMaybe\n    accepts :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -108,8 +110,8 @@
       "scope": "Return the existing payload record or an already evaluated fallback record; result is not a Maybe.",
       "status": "BODY",
       "definition": "FxOrElse",
-      "characters": 106,
-      "sha256": "06c4c457fc153c9bc4316da6da3a2812a3bbb44a784a721b58935dbd9fee495d",
+      "characters": 100,
+      "sha256": "bb4cf88f80ac751c16dfc9f170a95130a1b3b80a6a7478de50727dddccefa5d9",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -120,18 +122,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\orElse",
+        "target": "StandardOperands\\const\\orElse",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
-          "@: fallback"
+          "input :@FxMaybe",
+          "fallback :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -139,7 +142,7 @@
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElse:\n    @FxMaybe: input\n    @: fallback\n    return: @"
+        "source_declaration": "FxOrElse:\n    input :@FxMaybe\n    fallback :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -151,8 +154,8 @@
       "scope": "Return the payload record; invoke a nullary fallback only when absent.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseGet",
-      "characters": 157,
-      "sha256": "c09bda535ff3effcbecd595e09def81b126b66b1c375eb72ac27270e0b241650",
+      "characters": 153,
+      "sha256": "5f74ac23ff810e3b6d08c9e31dba6a448199d0e0747036768d896858ed10590c",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -163,18 +166,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\orElseGet",
+        "target": "StandardOperands\\const\\orElseGet",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
-          "@: fallback"
+          "input :@FxMaybe",
+          "fallback :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -186,7 +190,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseGet:\n    @FxMaybe: input\n    @: fallback\n    return: @"
+        "source_declaration": "FxOrElseGet:\n    input :@FxMaybe\n    fallback :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -198,8 +202,8 @@
       "scope": "Return the original present Maybe, or call the nullary fallback once and return its Maybe unchanged.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseOption",
-      "characters": 194,
-      "sha256": "3662df665e19c67f9d764525be5670d4a56b35c5f9509cca9d4de3a28d1447da",
+      "characters": 188,
+      "sha256": "5b31ef333c490b41a5ebd9f0c88bdd4e3dd632873044e71c4a96147ef64070d6",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -210,18 +214,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\orElseOption",
+        "target": "StandardOperands\\const\\orElseOption",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
-          "@: fallback"
+          "input :@FxMaybe",
+          "fallback :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -233,7 +238,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseOption:\n    @FxMaybe: input\n    @: fallback\n    return: @"
+        "source_declaration": "FxOrElseOption:\n    input :@FxMaybe\n    fallback :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -246,7 +251,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldOption",
       "characters": 189,
-      "sha256": "da28a015d9e7cbdfd25b674eacb691675f1988a8020f8e15f61b08ce6fa5baf6",
+      "sha256": "e8bdeff26200eac6a94dcb438c7252b5dfc3c62c792270b1acdf07ab7f8825f9",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -257,17 +262,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\foldOption",
+        "target": "StandardOperands\\const\\foldOption",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input",
+          "input :@FxMaybe",
           "@: whenEmpty",
           "@: whenPresent"
         ],
@@ -281,7 +287,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFoldOption:\n    @FxMaybe: input\n    @: whenEmpty whenPresent\n    return: @"
+        "source_declaration": "FxFoldOption:\n    input :@FxMaybe\n    @: whenEmpty whenPresent\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -293,8 +299,8 @@
       "scope": "Flatten one Maybe-of-Maybe level, retaining the nested container identity; absent outer input skips payload access.",
       "status": "BODY",
       "definition": "FxFlattenOption",
-      "characters": 129,
-      "sha256": "61ef103160817d3751d30249bd210b8d00548cfc67d54a71f0f18bb0bfb68c7f",
+      "characters": 121,
+      "sha256": "b194eb3c7dac0faa408393b891cfc7cfec8f9cb1ad62a1e39d319f1c8db2b978",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -305,17 +311,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\flattenOption",
+        "target": "StandardOperands\\const\\flattenOption",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxMaybe: input"
+          "input :@FxMaybe"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -323,7 +330,7 @@
         "result_declaration": "@",
         "declared_throws": [],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFlattenOption:\n    @FxMaybe: input\n    return: @"
+        "source_declaration": "FxFlattenOption:\n    input :@FxMaybe\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -335,8 +342,8 @@
       "scope": "Map only success payload into a fresh ok result; retain the existing error container without invoking transform.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapResult",
-      "characters": 199,
-      "sha256": "29f7350893f711f140260e9529b17472e9d8eb538df5093a3f6a509f2ae44f53",
+      "characters": 193,
+      "sha256": "72037bfd917b926d289fcc391e60de7cd83b15e24a139920b73797d5aa625162",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -347,18 +354,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\mapResult",
+        "target": "StandardOperands\\const\\mapResult",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxResult: input",
-          "@: transform"
+          "input :@FxResult",
+          "transform :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -370,7 +378,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapResult:\n    @FxResult: input\n    @: transform\n    return: @"
+        "source_declaration": "FxMapResult:\n    input :@FxResult\n    transform :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -382,8 +390,8 @@
       "scope": "Map only error payload into a fresh err result; retain the existing success container without invoking transform.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxMapErr",
-      "characters": 200,
-      "sha256": "3513ccc4fb2952469ce72d2fcfe37a382208826a60a78874a06492652b9cb5f5",
+      "characters": 194,
+      "sha256": "6a2f05ec5059f603647e628cd1e9a32850b91ee838330b55d14ef7c0caf1484c",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -394,18 +402,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\mapErr",
+        "target": "StandardOperands\\const\\mapErr",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxResult: input",
-          "@: transform"
+          "input :@FxResult",
+          "transform :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -417,7 +426,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxMapErr:\n    @FxResult: input\n    @: transform\n    return: @"
+        "source_declaration": "FxMapErr:\n    input :@FxResult\n    transform :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -429,8 +438,8 @@
       "scope": "Invoke one error-to-Result continuation only on err; return its Result without nesting; success identity retained.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxOrElseResult",
-      "characters": 215,
-      "sha256": "5fd5395ea3bbd7ee8a97c46738d19eb75fbfe405fbad2150e3e79f23758dd1e5",
+      "characters": 207,
+      "sha256": "f90b84730ddd8fb1d69f251b708f781b984d340d180683b2b204b34af19b4ab6",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -441,18 +450,19 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\orElseResult",
+        "target": "StandardOperands\\const\\orElseResult",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxResult: input",
-          "@: fallback"
+          "input :@FxResult",
+          "fallback :@"
         ],
         "computed_type_inputs": [],
         "declaration_copies": [],
@@ -464,7 +474,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxOrElseResult:\n    @FxResult: input\n    @: fallback\n    return: @"
+        "source_declaration": "FxOrElseResult:\n    input :@FxResult\n    fallback :@\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -476,8 +486,8 @@
       "scope": "Invoke exactly one unary branch with the corresponding typed payload; return its result record.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFoldResult",
-      "characters": 259,
-      "sha256": "5e5766cfdc257006ee7ded281ca110dea884e399df88ac177e19e48047563aeb",
+      "characters": 253,
+      "sha256": "2c0d40734caad5ac0e04bf0515f379c7c99755ae674d50b7fb5f6f9fc9069f8f",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -488,17 +498,18 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\foldResult",
+        "target": "StandardOperands\\const\\foldResult",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
         "declared_inputs": [
-          "@FxResult: input",
+          "input :@FxResult",
           "@: onError",
           "@: onSuccess"
         ],
@@ -512,7 +523,7 @@
           "FxTypeToken"
         ],
         "throws_scope": "explicit source declaration only; publication adds reached adapter/target failures",
-        "source_declaration": "FxFoldResult:\n    @FxResult: input\n    @: onError onSuccess\n    return: @"
+        "source_declaration": "FxFoldResult:\n    input :@FxResult\n    @: onError onSuccess\n    return: @"
       },
       "runtime_status": "NOT_RUN"
     },
@@ -524,8 +535,8 @@
       "scope": "Invoke through existing FxTry; return ok(result record) or err(typed reference record to full original FxOutcome); kernel/admission failures propagate.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxAttemptResult",
-      "characters": 260,
-      "sha256": "220c70ca750d2f13d9a43dbb948a3f1487cacdb9e661e3e64b670e109a892f80",
+      "characters": 252,
+      "sha256": "4c003c37d69ce630334cf4507e3f911d886ac510388ef31f7eae972a97e0b390",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -536,12 +547,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\attempt",
+        "target": "StandardOperands\\const\\attempt",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
@@ -572,7 +584,7 @@
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxTap",
       "characters": 135,
-      "sha256": "becd8cc07d54a1ff18d5b29fccd1f0a9e91d90214c87a9e40f63a8aab6d4523e",
+      "sha256": "65b829c1bf35098994f684ebfd82f300f3485033c6f954ce3c2bc58eddb4bd07",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -583,12 +595,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\tap",
+        "target": "StandardOperands\\const\\tap",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
@@ -618,8 +631,8 @@
       "scope": "Maybe of the selected physical field record; required zero-based occurrence counts equal ready names only; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxFindField",
-      "characters": 387,
-      "sha256": "5cb27bf1dce6210f69ffa98d7ef6e7b17dc54e98a0d5f1b5f98120599fd123df",
+      "characters": 385,
+      "sha256": "9f1411cc75fd08f2ac666e063588d59e5c4b07b84058d01d3316e6987454c73e",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -630,12 +643,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\findField",
+        "target": "StandardOperands\\const\\findField",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
@@ -666,8 +680,8 @@
       "scope": "Whether that physical named occurrence exists; named uninitialized payloads count as present; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxHasField",
-      "characters": 175,
-      "sha256": "f1a0d977b141612836fb2de4b96a63e0c6bee99bace0a494599ef5b647971842",
+      "characters": 171,
+      "sha256": "5c0b965eac48e55b541c757953ea7089cefefb40ad97ab9a6adcf002f8a723e1",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -678,12 +692,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\hasField",
+        "target": "StandardOperands\\const\\hasField",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
@@ -714,8 +729,8 @@
       "scope": "Return the existing selected field record; missing or negative occurrence raises FxIndex; no payload evaluation.",
       "status": "BODY_WITH_BRIDGE",
       "definition": "FxGetField",
-      "characters": 206,
-      "sha256": "d03db849de1a41c8847e254147a41a9a17a692546828c12dab9d6eed90e4a68d",
+      "characters": 200,
+      "sha256": "b0fb36c7544fe1fdbf41c42eced71bd6e12e51fe379eb9d8048faf1c90d8c982",
       "source_file": "src/coreStandardObjects.lmx",
       "family": "default",
       "call": {
@@ -726,12 +741,13 @@
         ]
       },
       "operand": {
-        "target": "StandardOperands\\const\\@\\getField",
+        "target": "StandardOperands\\const\\getField",
         "route": "asOperand",
         "argument_roles": [
           "DECLARED_INPUT_ROLES"
         ],
-        "depth_policy": "explicit-depth-value"
+        "depth_policy": "explicit-depth-value",
+        "registration_phase": "library_initialization_before_translation"
       },
       "implementation_contract": {
         "source": "src/coreStandardObjects.lmx",
@@ -762,14 +778,14 @@
       "definition": "FxFieldArguments",
       "purpose": "One ordinary copied input contract shared by findField/hasField/getField",
       "characters": 51,
-      "sha256": "bd05ee2094ac68ada775ab3be11d08a16b62d55c0dcd241ba46f7362cb491865",
+      "sha256": "ba7a9bb3b58e8fa214254f1ee27f171007dbd930719aeccd1985467d548a802d",
       "source_file": "src/coreStandardObjects.lmx"
     }
   ],
-  "definitions_nonwhitespace_characters": 3355,
-  "complete_source_nonwhitespace_characters": 4736,
+  "definitions_nonwhitespace_characters": 3271,
+  "complete_source_nonwhitespace_characters": 4652,
   "record_contract": "Ordinary true-result admission follows FxBind/FxBindResult. No unconditional dereference of container results and no mandatory extra @ box.",
-  "source_sha256": "71de8d73ed72abdd21406e079e89ed66a5dac428455981b38912b57070f1e225",
+  "source_sha256": "c230c6542b9fc24d0649dfc3904bdec5ec2713e8f6aea9d73b5df5f462686792",
   "canonical_inventory": "catalog.json",
   "canonical_migration": "CANONICAL_MIGRATION.json",
   "runtime_executed": false

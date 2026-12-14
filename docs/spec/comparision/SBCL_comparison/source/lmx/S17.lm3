@@ -1,7 +1,8 @@
 Example:
-    []int: items
+    items :[]int
     return: int
     run:
-        throws: copy(@compress\throws)
-        []int: odd := compress(items, items % 2 != 0)
-        return: (+ 0 copy(odd * odd))
+        throws: copy(@(sum\throws))
+        throws: copy(@(compress\throws))
+        odd :[]int compress(items, items % 2 != 0)
+        return: sum(odd * odd)@

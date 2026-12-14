@@ -1,5 +1,5 @@
 Checked:
-    int: value
+    value :int
     return: int
     checked:
         throws: InputFailure
@@ -8,7 +8,7 @@ Checked:
         return: value * 2
 
 Example:
-    int: value
+    value :int
     return: int
     run:
         return: Checked\checked(value)

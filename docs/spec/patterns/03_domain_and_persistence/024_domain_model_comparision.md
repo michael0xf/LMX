@@ -14,19 +14,18 @@
 
 ```lmx
 Account:
-    int:
-        balance := 100
-        amount
+    balance :int 100
+    amount :int
     return: int
     debit:
         throws: Funds
-        if: amount < 0 || amount > up.int\balance
+        if: amount < 0 || amount > \balance
             throw: Funds()
-        up.int\balance -= amount
-        return: up.int\balance
+        \balance -= amount
+        return: \balance
 ```
 
-up.balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.
+\balance — явное доменное состояние выбранного экземпляра. Обычное balance := ... изменяло бы локальное место вызова.
 
 [Отдельный листинг](examples/lmx/024_domain_model.lm3)
 
@@ -67,7 +66,7 @@ public sealed class Account(int balance=100) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 154 | 11 |
+| LMX | 132 | 10 |
 | Python | 179 | 6 |
 | C# | 224 | 9 |
 

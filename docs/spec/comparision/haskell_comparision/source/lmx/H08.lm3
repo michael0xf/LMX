@@ -1,18 +1,18 @@
 Context:
-    context: int: y
+    context: y :int
     Free:
         step:
             y += 3
     ---
     Own:
-        context: int: y
+        context: y :int
         step:
             Free\step()
 
 StateProbe:
-    @: action
+    action :@
     return: int
     run:
-        context: int: y := 0
+        context: y :int 0
         action()
         return: y

@@ -39,21 +39,21 @@ same language and cannot appear twice.
 
 ```lmx
 Help:
-    []char: language := "en"
+    language :[]char "en"
     Brief:
-        []char:
-            title := "JSON values"
-            summary := "Parse, build and serialize JSON."
-            operation := "Compare the library version."
-            nativeSymbol := "jansson_version_cmp"
+        title :[]char "JSON values"
+        summary :[]char "Parse, build and serialize JSON."
+        operation :[]char "Compare the library version."
+        nativeSymbol :[]char "jansson_version_cmp"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "Значения JSON"
-                summary := "Разбор, создание и сериализация JSON."
-                operation := "Сравнение версии библиотеки."
+            title :[]char "Значения JSON"
+            summary :[]char "Разбор, создание и сериализация JSON."
+            operation :[]char "Сравнение версии библиотеки."
 ```
+
+These are published named leaves: `Help\Brief\title` selects the title directly. A same-type series used as a formal group elsewhere may retain its grouped declaration; metadata fields do not add an intervening `[]char` path step.
 
 A translation contains `title`, `summary`, `operation` and every `upstreamNoteNN`
 or `resultNote` present in the original. Technical fields such as `nativeSymbol`,

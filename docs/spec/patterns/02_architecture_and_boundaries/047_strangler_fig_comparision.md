@@ -14,7 +14,7 @@
 
 ```lmx
 Backends:
-    int: route
+    route :int
     return: int
     legacy:
         return: 100 + route
@@ -22,18 +22,17 @@ Backends:
         return: 200 + route
 
 Router:
-    int:
-        migrated := 0
-        route
+    migrated :int 0
+    route :int
     return: int
     handle:
-        if: route = 1 && up.int\migrated != 0
+        if: route = 1 && \migrated != 0
             return: Backends\modern(route)
         return: Backends\legacy(route)
     demo:
-        up.int\migrated := 0
-        int: before := handle(route := 1)
-        up.int\migrated := 1
+        \migrated := 0
+        before :int handle(route := 1)
+        \migrated := 1
         return: before + handle(route := 1) + handle(route := 2)
 ```
 
@@ -90,7 +89,7 @@ func demo() int {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 328 | 21 |
+| LMX | 304 | 20 |
 | Java | 309 | 15 |
 | Go | 227 | 12 |
 

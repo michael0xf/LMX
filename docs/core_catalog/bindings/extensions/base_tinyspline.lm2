@@ -8,11 +8,11 @@ TinySplineNative:
             return: c.TS_CLAMPED
     ---
     ClampedSplineCallSignature :: ClampedSplineCall
-    @ClampedSplineCallSignature: clampedSpline := ClampedSplineCall\run
+    clampedSpline :@ClampedSplineCallSignature @(ClampedSplineCall\run)
     SuccessCall:
         return: math\spline\tinyspline\tsError
         run:
             return: c.TS_SUCCESS
     ---
     SuccessCallSignature :: SuccessCall
-    @SuccessCallSignature: success := SuccessCall\run
+    success :@SuccessCallSignature @(SuccessCall\run)

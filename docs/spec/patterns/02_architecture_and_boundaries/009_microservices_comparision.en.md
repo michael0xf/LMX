@@ -14,14 +14,14 @@ Two separately launched services, an HTTP provider, codec/admission, and respons
 
 ```lmx
 Catalog:
-    int: quantity
+    quantity :int
     return: int
     quote:
         return: quantity * 10
 
 Checkout:
-    int: quantity
-    @: exchange
+    quantity :int
+    exchange :@
     return: int
     buy:
         return: exchange(endpoint := "https://catalog.example", route := "/quote", quantity := quantity)

@@ -5,30 +5,30 @@
 # Production kernel/runtime validation remains NOT_RUN.
 
 RxTypesInto:
-    @: source
-    @[]lmx: output
+    source :@
+    output :@[]lmx
     return: []lmx
     types:
-        sys\resize(output, length(source))
-        int: i := 0
+        sys.resize(output, length(source))
+        i :int 0
         while: i < length(source)
-            output[i] := type(\source[i])
+            output[i] := type(source[i]@)
             i += 1
-        return: \output
+        return: output@
 
 # The public allocation form shares the same observation loop with the explicit
 # output-buffer profile. No descriptor body is copied or turned into an int.
 RxTypes:
-    @: source
+    source :@
     return: []lmx
     types:
-        []lmx: output := []
+        output :[]lmx []
         return: RxTypesInto\types(source, @output)
 
 # Internal physical-field fixture delegates to the same canonical algorithm.
 # It is not a separate public callable alias or a scalar-signature analyzer.
 RxPhysicalTypes:
-    @: source
+    source :@
     return: []lmx
     typesRecords:
         return: RxTypes\types(source)

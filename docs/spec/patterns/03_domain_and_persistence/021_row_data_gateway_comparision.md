@@ -14,16 +14,15 @@
 
 ```lmx
 Row:
-    @: db
-    int:
-        id := 7
-        cents := 150
+    db :@
+    id :int 7
+    cents :int 150
     return: int
     update:
-        return: up.@\db\execute("UPDATE account SET cents = ? WHERE id = ?" up.int\cents up.int\id)
+        return: \db\execute("UPDATE account SET cents = ? WHERE id = ?" \cents \id)
 ```
 
-`up.` выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
+node выбирает хранимые id/cents шлюза. Внешний код может явным присваиванием изменить поле перед update.
 
 [Отдельный листинг](examples/lmx/021_row_data_gateway.lm3)
 
@@ -59,7 +58,7 @@ public sealed class RowGateway(IDb db,int id,int cents) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 129 | 8 |
+| LMX | 107 | 7 |
 | Python | 176 | 5 |
 | C# | 214 | 5 |
 

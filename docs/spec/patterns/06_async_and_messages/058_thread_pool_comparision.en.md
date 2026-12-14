@@ -14,20 +14,20 @@ A task pool is shown, not proof of two OS threads. Mailbox/buffer size and fairn
 
 ```lmx
 PoolMessage:
-    int: job next := 0
+    job :int, next :int 0
     @: worker0 worker1
     submit:
-        @: selected := worker0
-        if: up.int\next = 1
+        selected :@ worker0
+        if: \next = 1
             selected := worker1
-        up.int\next := 1 - up.int\next
+        \next := 1 - \next
         post:
             ask:
                 selected\work(job := job)
 
 WorkerMessage:
-    int: job
-    @: collector
+    job :int
+    collector :@
     work:
         post:
             ask:
@@ -91,7 +91,7 @@ LMX limits the number of logical workers; their mapping to OS threads is determi
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 243 | 18 |
+| LMX | 220 | 18 |
 | Go | 290 | 11 |
 | Erlang | 322 | 14 |
 

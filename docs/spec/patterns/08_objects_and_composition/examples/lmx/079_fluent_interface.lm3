@@ -1,15 +1,15 @@
 Options:
-    int: value count price
+    value :int, count :int, price :int
     return: @
     withCount:
-        up.int\count := value
-        return: @up.
+        \count := value
+        return: @\
     withPrice:
-        up.int\price := value
-        return: @up.
+        \price := value
+        return: @\
 
 Demo:
     return: int
     run:
-        @: options := Options\withCount(3)\withPrice(7)
-        return: options\int\count * options\int\price
+        options :@ Options\withCount(3)\withPrice(7)
+        return: options\count * options\price

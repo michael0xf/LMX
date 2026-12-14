@@ -29,7 +29,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 131 | 281 | 14 |
-| LMX функциональный | 228 | 346 | 15 |
+| LMX функциональный | 238 | 354 | 15 |
 | Julia | <span style="color:#176233"><u>95</u></span> | 117 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -38,8 +38,8 @@
 
 ```lmx
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: int
     run:
         int:
@@ -62,21 +62,21 @@ BudgetStep:
     int: balance amount
     return: int
     apply:
-        int: next := balance - amount
+        next :int (balance - amount)
         if: next < 0
             return: 0
         return: next
 
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: int
     run:
-        throws: copy(@foldl\throws) copy(@record\throws)
-        return: \foldl(xs, (seed record), @BudgetStep\apply)
+        throws: copy(@(foldl\throws)) copy(@(record\throws))
+        return: (foldl(xs, (record(seed)), @(BudgetStep\apply)))@
 ```
 
-[Полный исходник](source/lmx/J07.lm3). 228 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J07.lm3). 238 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

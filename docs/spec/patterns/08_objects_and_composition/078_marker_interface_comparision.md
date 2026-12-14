@@ -20,10 +20,10 @@ Marked:
     auditable:
 
 Unmarked:
-    int: value := 7
+    value :int 7
 
 Check:
-    @: item
+    item :@
     return: int
     accepts:
         return: satisfies(item, @Marker) != 0
@@ -82,7 +82,7 @@ Java и Python проверяют номинальную принадлежно�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 180 | 13 |
+| LMX | 178 | 13 |
 | Java | 238 | 7 |
 | Python | 177 | 10 |
 

@@ -10,26 +10,27 @@
 
 ```lmx
 CatalogOperation:
-    @: http
+    http :@
     return: int
     read:
         return: http\post("https://catalog.example" "/catalog/read")
 
 AmbassadorPolicy:
-    @: outcome
+    outcome :@
     return: int
     unavailable:
         if: outcome\ok = 0
             return: 0
-        return: \outcome\value = 503
+        return: (outcome\value)@ = 503
 
 AmbassadorMessage:
     @: catalogWorker clock sink
     return: @
     catalog:
         throws: FxIndex
-        return: retryPost(catalogWorker\run, @AmbassadorPolicy\unavailable, 2, clock\elapsed, 0, 0, 1000, sink\complete)
+        return: retryPost(catalogWorker\run, @(AmbassadorPolicy\unavailable), 2, clock\elapsed, 0, 0, 1000, sink\complete)
 ```
+
 [Исходник](source/lmx/045_ambassador_async.lm3)
 
 catalogWorker вызывает существующий HTTP provider для https://catalog.example /catalog/read и оформляет FxOutcome. Две попытки, без задержки; шаблон worker полностью дан в097. Host помещает CatalogOperation и HTTP-reference в ту же арену receiving worker Message, что и FxRetryOperationMessage; чужой raw pointer прямо не вызывается.
@@ -55,6 +56,7 @@ func Ambassador(ctx context.Context, post func(context.Context,string,string) (i
     return value,err
 }
 ```
+
 [Исходник](source/go/045_ambassador_async.go)
 
 Реальный backoff; provider post остаётся явно переданным HTTP портом сценария.
@@ -77,6 +79,7 @@ public static class Example {
     }
 }
 ```
+
 [Исходник](source/csharp/045_ambassador_async.cs)
 
 Настоящий Polly; один повтор после первой попытки, без задержки.

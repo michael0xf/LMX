@@ -8,4 +8,4 @@ QoiNative:
             return: c.QOI_SRGB
     ---
     QOI_SRGBCallSignature :: QOI_SRGBCall
-    @QOI_SRGBCallSignature: QOI_SRGB := QOI_SRGBCall\run
+    QOI_SRGB :@QOI_SRGBCallSignature @(QOI_SRGBCall\run)

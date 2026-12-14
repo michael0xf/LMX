@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/xlsxio_minizip.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [archive](../bindings/archive.lm2#L10971).
+Адаптеры: [archive](../bindings/archive.lm2#L10619).
 
 Версия: `classic MiniZip 1.1 Zip64 as shipped in zlib 1.4`.
 Записей: **77**; кандидатов вызова: **60**; scalar prototypes: **0**.

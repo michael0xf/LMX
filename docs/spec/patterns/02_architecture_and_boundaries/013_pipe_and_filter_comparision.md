@@ -16,7 +16,7 @@
 
 ```lmx
 Filters:
-    int: value
+    value :int
     return: int
     normalize:
         if: value < 0
@@ -27,10 +27,10 @@ Filters:
     offset:
         return: value + 1
     pipeline:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: value pipe (@normalize @double @offset)
     demo:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: pipeline(-3)
 ```
 
@@ -81,7 +81,7 @@ func demo() int { return pipeline(-3) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 309 | 17 |
+| LMX | 313 | 17 |
 | Java | 374 | 11 |
 | Go | 246 | 6 |
 

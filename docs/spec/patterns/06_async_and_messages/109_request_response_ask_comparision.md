@@ -15,58 +15,57 @@
 Таймер посылает `expire(token)` отдельным сообщением. Ответ службы попадает в `received`. Оба обработчика сверяют номер с активным запросом. В `finished` код 0 означает успех, 1 — истечение срока. Во втором случае поле значения читать не нужно.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 # Handle one pending business request. Ordinary post owns transport correlation.
 AskReply:
-    i64: token := 0
-    int: value := 0
+    token :i64 0
+    value :int 0
 
 AskClientMessage:
-    int: value
-    i64: token
-    @AskReply: response
+    value :int
+    token :i64
+    response :@AskReply
     @: service timer selfAddress events
-    int: active := 0
-    i64:
-        next := 0
-        current := 0
+    active :int 0
+    next :i64 0
+    current :i64 0
     start:
-        if: up.(1)int\active = 1
+        if: \active = 1
             events\rejected(1)
             return
-        if: up.(1)i64\next = 9223372036854775807
+        if: \next = 9223372036854775807
             events\rejected(2)
             return
-        up.(1)i64\next += 1
-        up.(1)i64\current := up.(1)i64\next
-        up.(1)int\active := 1
-        timer\schedule(up.(1)i64\current selfAddress)
+        \next += 1
+        \current := \next
+        \active := 1
+        timer\schedule(\current selfAddress)
         post:
             ask:
-                service\compute(token := up.(1)i64\current, value := value)
+                service\compute(token := \current, value := value)
             answer:
                 selfAddress\received
     received:
-        if: up.(1)int\active = 0 || response\i64\token != up.(1)i64\current
+        if: \active = 0 || response\token != \current
             return
-        up.(1)int\active := 0
-        events\finished(response\i64\token 0 response\int\value)
+        \active := 0
+        events\finished(response\token 0 response\value)
     expire:
-        if: up.(1)int\active = 0 || token != up.(1)i64\current
+        if: \active = 0 || token != \current
             return
-        up.(1)int\active := 0
+        \active := 0
         events\finished(token 1 0)
     query:
-        events\status(up.(1)int\active up.(1)i64\current)
+        events\status(\active \current)
 
 AskServiceMessage:
-    i64: token
-    int: value
+    token :i64
+    value :int
     return: @AskReply
     compute:
-        @AskReply: result := (i64: token := 0; int: value := 0)
-        result\i64\token := token
-        result\int\value := value * 2
+        result :@AskReply (token :i64 0; value :int 0)
+        result\token := token
+        result\value := value * 2
         return: result
 ```
 
@@ -167,7 +166,7 @@ ask_service() ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1099 | 51 |
+| LMX | 897 | 50 |
 | Go | 799 | 38 |
 | Erlang | 1024 | 33 |
 

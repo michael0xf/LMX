@@ -41,6 +41,20 @@ class TypedAdapterTypeTests(unittest.TestCase):
             self.assertEqual(result["return"], "const: @char")
             self.assertEqual(result["call"], "c.consume(resource, text, sys\\storage(values))")
             valid = source.read_text()
+            # The published form uses named primitive leaves. Their full TYPE
+            # and the address of the method body must survive inspection.
+            current = (valid
+                .replace('[]char: cType := "Thing"', 'cType :[]char "Thing"')
+                .replace('const: @Thing: resource', 'const: resource :@Thing')
+                .replace('const: @@@char: text', 'const: text :@@@char')
+                .replace('@[]char: values', 'values :@[]char')
+                .replace('@Signature: consume := api\\demo\\Args\\consume',
+                         'consume :@Signature @(api\\demo\\Args\\consume)'))
+            source.write_text(current)
+            parsed_current = load_adapters(root)["fixture"]
+            self.assertEqual(parsed_current["data"], result["data"])
+            self.assertEqual(parsed_current["return"], result["return"])
+            self.assertEqual(parsed_current["call"], result["call"])
             grouped = valid.replace("resource\n            const: @@@char: text", "resource text").replace(
                 "@Signature: consume :=", "@Signature:\n            consume :=")
             source.write_text(grouped)

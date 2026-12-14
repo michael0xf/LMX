@@ -10,18 +10,18 @@ Cycles:
             body()
 
 Numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        \position += 1
+        return: \position
     demo:
-        node\int\position := 0
-        int: total := 0
-        Cycles\iterate: int: item := Numbers\next()
+        \position := 0
+        total :int 0
+        Cycles\iterate: item :int Numbers\next()
             item *= 2
             total += item
         return: total

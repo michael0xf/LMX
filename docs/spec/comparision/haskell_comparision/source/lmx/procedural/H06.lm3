@@ -1,5 +1,5 @@
 Functions:
-    int: x
+    x :int
     return: int
     twice:
         return: x * 2
@@ -9,8 +9,8 @@ Functions:
 CompositionProbe:
     return: int
     run:
-        int: first := Functions\twice(4)
+        first :int Functions\twice(4)
         first := Functions\next(first)
-        int: second := Functions\next(4)
+        second :int Functions\next(4)
         second := Functions\twice(second)
         return: first * 100 + second

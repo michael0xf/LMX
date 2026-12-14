@@ -14,7 +14,7 @@ Dynamic DLL/JAR loading, sandboxing, ABI/version negotiation, and module unloadi
 
 ```lmx
 Plugins:
-    int: value
+    value :int
     return: int
     twice:
         return: value * 2
@@ -22,20 +22,19 @@ Plugins:
         return: value * 3
 
 Kernel:
-    @:
-        extension := @Plugins\twice
-        implementation
-    int: value
+    extension :@ @(Plugins\twice)
+    implementation :@
+    value :int
     return: int
     install:
-        up.@\extension := implementation
+        \extension := implementation
         return: 1
     execute:
-        return: up.@\extension(value)
+        return: \extension(value)
     demo:
-        install(implementation := @Plugins\twice)
-        int: first := execute(value := 5)
-        install(implementation := @Plugins\thrice)
+        install(implementation := @(Plugins\twice))
+        first :int execute(value := 5)
+        install(implementation := @(Plugins\thrice))
         return: first + execute(value := 5)
 ```
 
@@ -89,7 +88,7 @@ The comparison covers a minimal extension point; a registry of multiple names an
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 363 | 23 |
+| LMX | 355 | 22 |
 | Java | 356 | 14 |
 | Go | 326 | 10 |
 

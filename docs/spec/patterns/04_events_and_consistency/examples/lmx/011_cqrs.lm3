@@ -1,22 +1,20 @@
 WriteMessage:
-    int:
-        balance := 0
-        amount
-    @: transport
+    balance :int 0
+    amount :int
+    transport :@
     add:
         throws: Amount
         if: amount < 0
             throw: Amount()
-        up.int\balance += amount
-        up.@\transport\publish(up.int\balance)
+        \balance += amount
+        \transport\publish(\balance)
 
 ReadMessage:
-    int:
-        visible := 0
-        snapshot
+    visible :int 0
+    snapshot :int
     return: int
     apply:
-        up.int\visible := snapshot
+        \visible := snapshot
         return: query()
     query:
-        return: up.int\visible
+        return: \visible

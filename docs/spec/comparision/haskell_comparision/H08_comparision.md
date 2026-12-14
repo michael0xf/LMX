@@ -14,26 +14,26 @@
 
 ```lmx
 Context:
-    context: int: y
+    context: y :int
     Free:
         step:
             y += 3
     ---
     Own:
-        context: int: y
+        context: y :int
         step:
             Free\step()
 
 StateProbe:
-    @: action
+    action :@
     return: int
     run:
-        context: int: y := 0
+        context: y :int 0
         action()
         return: y
 ```
 
-[Общий исходник](source/lmx/H08.lm3). Обе формы используют этот текст. 136 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/H08.lm3). Обе формы используют этот текст. 134 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -78,6 +78,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 136 | 17 |
-| LMX — функциональный | 136 | 17 |
+| LMX — процедурный | 134 | 17 |
+| LMX — функциональный | 134 | 17 |
 | Haskell | 285 | 10 |

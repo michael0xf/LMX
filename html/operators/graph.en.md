@@ -18,7 +18,7 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `graph\asOperand` | `asOperand(operation, priority)` | Prepare a method as an operator with the supplied precedence and original result contract. |
+| `graph\asOperand` | `asOperand(operation template)` | Registers the same method in `sys.operators` with a prefix, suffix or binary template; no separate priority argument is accepted. |
 | `graph\assoc` | `assoc(rows, key, same, keyIndex)` | Find the first row with a matching key and return it in Maybe. Defaults: `same` — `0`, `keyIndex` — `0`. |
 | `graph\getProperties` | `getProperties(properties, indicators, same)` | Find the first property matching a supplied key and return its key, value and index. Defaults: `same` — `0`. |
 | `graph\getProperty` | `getProperty(properties, key, same)` | Find the first property value for a key and return it in Maybe. Defaults: `same` — `0`. |
@@ -74,7 +74,7 @@ A graph consists of structures, fields and links. These methods locate and compa
 
 | Form | Action |
 | --- | --- |
-| `object\field` | Select a field by name. For `int: x := 5` in `S` the full path is `S\int\x`. |
+| `object\field` | Select a field by name. For single `x :int 5` in `S` use `S\x`; a multi-variable `int:` group retains the type step. |
 | `object\(n)field` | Select zero-based occurrence `n` of `field`. The name immediately follows `)`. |
 
 [Paths](../LMX_semantics.en.md#references)
@@ -91,23 +91,22 @@ A graph consists of structures, fields and links. These methods locate and compa
 | `length(value)` | Obtain the number of immediate Structure fields or Array elements. |
 | `type(var)` | Read the declared type of a frame variable as an `lmx` reference. |
 | `type@(p)` | Follow the entire pointer chain and return the final target type. A null pointer gives `nil`. |
-| `choose(T)` | Select the owner’s branch by the exact full type of its head. `choose(T)(args)` invokes it. |
+| `choose(T)` | Select the first matching direct `case` branch and return its pointer: structural `satisfies` or primitive base-type agreement. |
 | `type(a b)` | Return one group of complete types in argument order. |
-| `choose(type(a) type(b))`, `choose(type(a b))` | Follow nested branches by the same ordered keys. The first call to `choose` has two arguments and the second has one. |
+| `choose(type(a) type(b))`, `choose(type(a b))` | Accept scalar or array type values in their preserved order. |
 | `moveField` | Move an existing field, updating placement and parent while retaining its name. |
 
 Without an argument, `parent()` and `length()` use the current call’s DATA. The path `S\int\length` selects the field `length` inside `int`.
 
-Primitives, Arrays and pointers have shared descriptors. A user Structure is its own type. `type(@double)` gives `@double` while `type@(@double)` gives `double`. `math.T` names the literal field `T`. `math.choose(T)` selects a branch by the value of `T`. Write `math.choose(type(x))\sqrt(x)` to call a method.
+Permanent primitive, Array and pointer types have shared descriptions; computed descriptions are frame-local. A user Structure is its own type. `type(@double)` gives `@double` and `type@(@double)` gives `double`. `S\T` names field T. `S\(choose(T))\method(args)` obtains a branch pointer; choose resolves in the current frame. `switch(names)` selects by names. `dispatch(methods, code, args)` returns the invoked method's result. These selectors preserve single values and arrays of values.
 
 ```lmx
 Original:
-    int:
-        x := 5
-        y := 8
+    x :int 5
+    y :int 8
 
 Copied:
-    copy(@Original\int)
+    copy(@(Original\int))
 ```
 
 `Copied` has new slots containing the addresses of `Original`'s records. Their target objects remain shared.

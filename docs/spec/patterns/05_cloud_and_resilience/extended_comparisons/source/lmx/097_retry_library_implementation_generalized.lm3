@@ -1,18 +1,18 @@
 FxRetryEmptyFailure:
-    []char: name
+    name :[]char
     return: @
     make:
-        @: outcome := (merge(@FxOutcome, ()))
-        sys.resize(outcome\[]char\failure, length(name))
-        outcome\[]char\failure := name
-        @: emptyPayload := ()
-        outcome\@\payload := emptyPayload
+        outcome :@ (merge(@FxOutcome, ()))
+        sys.resize(outcome\failure, length(name))
+        outcome\failure := name
+        emptyPayload :@ ()
+        outcome\payload := emptyPayload
         return: outcome
 
 FxRetryPostResult:
-    []char: kind := ""
-    int: attempts := 0
-    @: outcome := 0
+    kind :[]char ""
+    attempts :int 0
+    outcome :@ 0
 
 FxRetryPostJob:
     @:
@@ -20,22 +20,21 @@ FxRetryPostJob:
         retryOn := 0
         delay := 0
         complete := 0
-    int:
-        limit := 0
-        pause := 0
-        maxPause := 0
-        timeoutMs := 0
-        attempts := 0
-        completed := 0
-        pending := 0
-    @: finalResult := 0
-    int: notificationUndelivered := 0
+    limit :int 0
+    pause :int 0
+    maxPause :int 0
+    timeoutMs :int 0
+    attempts :int 0
+    completed :int 0
+    pending :int 0
+    finalResult :@ 0
+    notificationUndelivered :int 0
     dispatch:
-        if: up.completed != 0
+        if: \completed != 0
             return
-        up.attempts += 1
-        up.pending += 1
-        @: request := up.request
+        \attempts += 1
+        \pending += 1
+        request :@ \request
         post:
             ask:
                 request()
@@ -43,7 +42,7 @@ FxRetryPostJob:
                 Replies\accept
             timeout:
                 ms:
-                    int: time := up.timeoutMs
+                    time :int \timeoutMs
             ---
             undelivered:
                 Events\undelivered()
@@ -56,55 +55,55 @@ FxRetryPostJob:
                     Events\failed("FxTypeToken")
     ---
     Events:
-        []char: failure
+        failure :[]char
         failed:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("requestFailure", FxRetryEmptyFailure\make(failure))
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("undelivered" 0)
         unanswered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\Completion\finish("timeout" 0)
     ---
     Control:
         cancel:
-            @: job := parent(node)
-            int: accepted := job\completed = 0
+            job :@ parent(\)
+            accepted :int (job\completed = 0)
             job\Completion\finish("cancelled" 0)
             return: accepted
         return: int
         settled:
-            @: job := parent(node)
+            job :@ parent(\)
             return: job\pending = 0
     ---
     Result:
         return: @
         read:
-            @: job := parent(node)
+            job :@ parent(\)
             return: job\finalResult
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\notificationUndelivered := 1
             return: job\finalResult
     ---
     Completion:
-        []char: kind
-        @: outcome
+        kind :[]char
+        outcome :@
         finish:
-            @: job := parent(node)
+            job :@ parent(\)
             if: job\completed != 0
                 return
-            @: result := (merge(@FxRetryPostResult, ()))
-            sys.resize(result\[]char\kind, length(kind))
-            result\[]char\kind := kind
-            result\int\attempts := job\attempts
-            result\@\outcome := outcome
+            result :@ (merge(@FxRetryPostResult, ()))
+            sys.resize(result\kind, length(kind))
+            result\kind := kind
+            result\attempts := job\attempts
+            result\outcome := outcome
             job\finalResult := result
             job\completed := 1
-            @: complete := job\complete
+            complete :@ job\complete
             post:
                 ask:
                     complete(result)
@@ -112,16 +111,16 @@ FxRetryPostJob:
                     Result\undelivered()
     ---
     Replies:
-        @: outcome
+        outcome :@
         accept:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             if: job\completed != 0
                 return
             if: job\attempts >= job\limit
                 job\Completion\finish("completed" outcome)
                 return
-            @: accepted := FxApply\apply(job\retryOn, FxOne\make(FxRecords\reference(outcome)))
+            accepted :@ FxApply\apply(job\retryOn, FxOne\make(FxRecords\reference(outcome)))
             if: FxSeqPredicate\truth(accepted) = 0
                 job\Completion\finish("completed" outcome)
                 return
@@ -134,7 +133,7 @@ FxRetryPostJob:
                 job\dispatch()
                 return
             job\pending += 1
-            @: delay := job\delay
+            delay :@ job\delay
             post:
                 ask:
                     delay(duration)
@@ -142,7 +141,7 @@ FxRetryPostJob:
                     job\DelayReply\elapsed
                 timeout:
                     ms:
-                        int: time := job\timeoutMs
+                        time :int job\timeoutMs
                 ---
                 unanswered:
                     DelayReply\unanswered()
@@ -150,7 +149,7 @@ FxRetryPostJob:
                     DelayReply\undelivered()
             ---
             catch:
-                @: failure
+                failure :@
                 FxCallFailure:
                     job\Completion\finish("policyFailure" failure)
                 FxKernelFailure:
@@ -165,16 +164,16 @@ FxRetryPostJob:
                     job\Completion\finish("policyFailure", FxRetryEmptyFailure\make("FxRecordArity"))
     ---
     DelayReply:
-        int: acknowledgement
+        acknowledgement :int
         unanswered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\Completion\finish("delayTimeout" 0)
         undelivered:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             job\Completion\finish("delayUndelivered" 0)
         elapsed:
-            @: job := parent(node)
+            job :@ parent(\)
             job\pending -= 1
             if: job\completed != 0
                 return
@@ -185,18 +184,18 @@ FxRetryPostJob:
 
 FxRetryPost:
     @: request retryOn
-    int: attempts
-    @: delay
+    attempts :int
+    delay :@
     int: firstDelay maxDelay timeoutMs
-    @: complete
+    complete :@
     return: @
     retryPost:
         throws: FxIndex
         if: attempts < 1 || firstDelay < 0 || maxDelay < firstDelay || timeoutMs <= maxDelay
             throw: FxIndex()
         # Deep merge constructs the real job owner before external refs.
-        @: job := (merge(@FxRetryPostJob, ()))
-        job := parent(@job\dispatch)
+        job :@ (merge(@FxRetryPostJob, ()))
+        job := parent(@(job\dispatch))
         job\request := request
         job\retryOn := retryOn
         job\limit := attempts
@@ -212,12 +211,12 @@ FxRetryOperationMessage:
     @: operation arguments := ()
     return: @
     run:
-        throws: copy(@FxThrows\kernel)
+        throws: copy(@(FxThrows\kernel))
         return: FxTry\attempt(operation arguments)
 
 FxRetryDelayMessage:
-    @: wait
-    int: duration
+    wait :@
+    duration :int
     return: int
     elapsed:
         wait(duration)

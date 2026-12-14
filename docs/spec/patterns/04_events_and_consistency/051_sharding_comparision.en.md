@@ -14,15 +14,15 @@ The shard count is fixed and greater than zero; id>=0. Changing N moves keys, so
 
 ```lmx
 RouterMessage:
-    []@: targets
-    @: transport
-    int: id
+    targets :[]@
+    transport :@
+    id :int
     return: @
     get:
         throws: Shard
         if: id < 0 || length(targets) = 0
             throw: Shard()
-        int: index := id % length(targets)
+        index :int (id % length(targets))
         return: transport\get(targets[index], id)
 ```
 

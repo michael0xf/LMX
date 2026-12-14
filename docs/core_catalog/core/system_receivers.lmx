@@ -2,412 +2,152 @@
 # Current documentation takes precedence over historical selfbuild.
 SystemReceivers:
     entry0001:
-        []char:
-            name := "check"
-            package := "sys"
-            target := "sys\\check"
-            signature := "check(S)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 203
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "type"
+        package :[]char "graph"
+        target :[]char "type"
+        signature :[]char "type(var)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2883
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0002:
-        []char:
-            name := "checkL3"
-            package := "sys"
-            target := "sys\\checkL3"
-            signature := "checkL3(S)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 207
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "type@"
+        package :[]char "graph"
+        target :[]char "type@"
+        signature :[]char "type@(ptr)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 2883
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0003:
-        []char:
-            name := "translate"
-            package := "sys"
-            target := "sys\\translate"
-            signature := "translate(S)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 208
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-        []char: description := "S is one Array of entrypoint addresses"
+        name :[]char "choose"
+        package :[]char "graph"
+        target :[]char "choose"
+        signature :[]char "choose(T)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 895
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0004:
-        []char:
-            name := "compile"
-            package := "sys"
-            target := "sys\\compile"
-            signature := "compile(S)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 208
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-        []char: description := "S is one Array of entrypoint addresses"
+        name :[]char "parent"
+        package :[]char "graph"
+        target :[]char "parent"
+        signature :[]char "parent(S=current DATA)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 246
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0005:
-        []char:
-            name := "native"
-            package := "sys"
-            target := "sys\\native"
-            signature := "native(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 208
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "length"
+        package :[]char "graph"
+        target :[]char "length"
+        signature :[]char "length(S=current DATA)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 246
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0006:
-        []char:
-            name := "endturn"
-            package := "sys"
-            target := "sys\\endturn"
-            signature := "endturn()"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 208
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "moveField"
+        package :[]char "graph"
+        target :[]char "moveField"
+        signature :[]char "see governing source"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 241
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0007:
-        []char:
-            name := "storage"
-            package := "sys"
-            target := "sys\\storage"
-            signature := "storage(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 209
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "copy"
+        package :[]char "graph"
+        target :[]char "copy"
+        signature :[]char "copy(source)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3014
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0008:
-        []char:
-            name := "descriptor"
-            package := "sys"
-            target := "sys\\descriptor"
-            signature := "descriptor(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 209
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "merge"
+        package :[]char "graph"
+        target :[]char "merge"
+        signature :[]char "merge(first second ...)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3014
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0009:
-        []char:
-            name := "indexof"
-            package := "sys"
-            target := "sys\\indexof"
-            signature := "indexof(field parent) / indexof(field occurrence parent)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 209
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "import"
+        package :[]char "graph"
+        target :[]char "import"
+        signature :[]char "import(source ...)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3146
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0010:
-        []char:
-            name := "changeParent"
-            package := "sys"
-            target := "sys\\changeParent"
-            signature := "see governing source"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 209
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "call"
+        package :[]char "call"
+        target :[]char "call"
+        signature :[]char "call(code) / call(args code)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 1483
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0011:
-        []char:
-            name := "capacity"
-            package := "sys"
-            target := "sys\\capacity"
-            signature := "capacity(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 210
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "satisfies"
+        package :[]char "graph"
+        target :[]char "satisfies"
+        signature :[]char "satisfies(candidate, requirement, consumer?)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 492
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0012:
-        []char:
-            name := "resize"
-            package := "sys"
-            target := "sys\\resize"
-            signature := "resize(S length)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 210
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "post"
+        package :[]char "message"
+        target :[]char "post"
+        signature :[]char "post(exchangeDescription)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3321
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0013:
-        []char:
-            name := "reserve"
-            package := "sys"
-            target := "sys\\reserve"
-            signature := "reserve(S capacity)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 210
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "send"
+        package :[]char "message"
+        target :[]char "send"
+        signature :[]char "send(public transport form)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3321
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0014:
-        []char:
-            name := "toLmx"
-            package := "sys"
-            target := "sys\\toLmx"
-            signature := "toLmx(S)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 211
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "receive"
+        package :[]char "message"
+        target :[]char "receive"
+        signature :[]char "receive(public transport form)"
+        source :[]char "docs/spec/LMX_semantics.en.md"
+        sourceLine :int 3321
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0
     entry0015:
-        []char:
-            name := "fromLmx"
-            package := "sys"
-            target := "sys\\fromLmx"
-            signature := "fromLmx(text)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 211
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-    entry0016:
-        []char:
-            name := "name"
-            package := "sys"
-            target := "sys\\name"
-            signature := "name(NAME)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 212
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-    entry0017:
-        []char:
-            name := "priority"
-            package := "sys"
-            target := "sys\\priority"
-            signature := "priority(nameText)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 212
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-    entry0018:
-        []char:
-            name := "eval"
-            package := "sys"
-            target := "sys\\eval"
-            signature := "eval(rawOccurrence)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 212
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-    entry0019:
-        []char:
-            name := "assert"
-            package := "sys"
-            target := "sys\\assert"
-            signature := "assert(condition)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 212
-        []char:
-            status := "NORMATIVE_SYSTEM_CONTRACT; IMPLEMENTATION_NOT_VERIFIED"
-            cSymbol := ""
-        int: executed := 0
-    entry0020:
-        []char:
-            name := "type"
-            package := "graph"
-            target := "type"
-            signature := "type(var)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2909
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0021:
-        []char:
-            name := "type@"
-            package := "graph"
-            target := "type@"
-            signature := "type@(ptr)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 2909
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0022:
-        []char:
-            name := "choose"
-            package := "graph"
-            target := "choose"
-            signature := "choose(T)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 903
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0023:
-        []char:
-            name := "parent"
-            package := "graph"
-            target := "parent"
-            signature := "parent(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 246
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0024:
-        []char:
-            name := "length"
-            package := "graph"
-            target := "length"
-            signature := "length(S=current DATA)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 246
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0025:
-        []char:
-            name := "moveField"
-            package := "graph"
-            target := "moveField"
-            signature := "see governing source"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 241
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0026:
-        []char:
-            name := "copy"
-            package := "graph"
-            target := "copy"
-            signature := "copy(source)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3041
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0027:
-        []char:
-            name := "merge"
-            package := "graph"
-            target := "merge"
-            signature := "merge(first second ...)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3041
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0028:
-        []char:
-            name := "import"
-            package := "graph"
-            target := "import"
-            signature := "import(source ...)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3173
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0029:
-        []char:
-            name := "call"
-            package := "call"
-            target := "call"
-            signature := "call(code) / call(args code)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 1488
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0030:
-        []char:
-            name := "satisfies"
-            package := "graph"
-            target := "satisfies"
-            signature := "satisfies(candidate, requirement, consumer?)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 492
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0031:
-        []char:
-            name := "post"
-            package := "message"
-            target := "post"
-            signature := "post(exchangeDescription)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3348
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0032:
-        []char:
-            name := "send"
-            package := "message"
-            target := "send"
-            signature := "send(public transport form)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3348
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0033:
-        []char:
-            name := "receive"
-            package := "message"
-            target := "receive"
-            signature := "receive(public transport form)"
-            source := "docs/spec/LMX_semantics.en.md"
-        int: sourceLine := 3348
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
-    entry0034:
-        []char:
-            name := "synchronized"
-            package := "message"
-            target := "synchronized"
-            signature := "synchronized(protected expression)"
-            source := "docs/spec/L2_spec_en.md"
-        int: sourceLine := 1085
-        []char:
-            status := "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "synchronized"
+        package :[]char "message"
+        target :[]char "synchronized"
+        signature :[]char "synchronized(protected expression)"
+        source :[]char "docs/spec/L2_spec_en.md"
+        sourceLine :int 1059
+        status :[]char "EXISTING_LANGUAGE_RECEIVER; RETAIN_CURRENT_ROLE"
+        cSymbol :[]char ""
+        executed :int 0

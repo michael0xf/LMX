@@ -18,11 +18,11 @@ an Array with its declared character element type.
 In an Expression, a reference to an Array used as data retains its group boundary, including after computation. Every group is an LMX Structure and Array. With `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions whose results form a two-element group. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. `@Struct` explicitly passes a whole address. Each operation obtains values, places or unevaluated expressions under its own contract.
 
 The existing Array object retains `parent/length/storage`; a `lmx` value stores
-the address of that object as a link value, with no duplicated header. TypeRef points directly to a canonical immutable type description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
+the address of that object as a link value, with no duplicated header. TypeRef addresses a shared permanent description or the current frame's local computed description. The complete normalized left declaration determines that type: `[2][3]int` retains shape `(2,3)`, whereas `[][]int` retains two unspecified extents. Initializer rows validate rectangularity and flatten data without silently specializing `[][]int`. An operation obtains dimensions from the actual type, uniquely derivable information and its available instance access context; missing required dimensions cause a diagnostic. Flat operations remain valid when they do not need those dimensions.
 
 The instance descriptor itself is in the Array's value. The system parent can provide the instance access/lifetime context, including a View's source and access map when needed. That context is constructed with ordinary Structure templates and deep merge; copy only transfers ready field addresses and shares their targets. No extra LMX header field or second type system is introduced. For a dynamic Array, equality of length and capacity removes the need for extra reserve information; a fixed Array has no capacity; it does not forbid a parent context needed for lifetime or access. [Storage](ARRAY_STORAGE.en.md) distinguishes type, capacity and instance context.
 
-Stored references and ordinary graph identity are preserved. `struct[i]\[j]` is ordinary indexed path traversal, not evidence of another flat axis. A Structure containing Arrays can be consumed by methods that accept those values, but a rectangular tensor extent is not inferred from arbitrary nested fields or the first element. Extra backslashes in a Structure path dereference the result of the selected right-hand step, including its index, without changing ordinary Array indexing. Thus `s\\p[i]` dereferences after selecting the indexed step, while `(s\\p)[i]` indexes after dereferencing `p`; `a[i][j]` remains two coordinates into one flat Array. See [path-step dereferencing](LMX_grammar.en.md#paths).
+Stored references and ordinary graph identity are preserved. `struct[i]\[j]` is ordinary indexed path traversal, not evidence of another flat axis. A Structure containing Arrays can be consumed by methods that accept those values, but a rectangular tensor extent is not inferred from arbitrary nested fields or the first element. Dereferencing uses attached postfix `@`. `(s\p)@` dereferences the entire selected result, while `s\p@` applies the stronger postfix sign to the right-hand path operand. `a[i][j]` remains two coordinates of one flat Array. A whole path is one Structure `\`; computation slots must yield pointers. See [paths and dereferencing](LMX_grammar.en.md#paths).
 
 A result is assembled under its complete declared/evaluated requirement. A dense result with persistent output extents must retain those extents through that requirement or an explicitly defined access context. Variable-shaped results may be ordinary Structures. Empty results use the declared result contract; the implementation does not invoke a made-up first cell to guess a type.
 
@@ -42,11 +42,11 @@ Iterated Array shapes/frames match exactly. Scalars contribute no axes and can b
 
 ```lmx
 [2][2]int: A := [1 2; 3 4], B := [5 6; 7 8]
-@: components := A * B
+components :@ (A * B)
 # [5 12; 21 32]
-@: matrices := A [*] B
+matrices :@ (A [*] B)
 # [19 22; 43 50]
-@: mask := A > 2
+mask :@ (A > 2)
 # [0 0; 1 1]
 ```
 
@@ -69,7 +69,7 @@ int:
     a := 1
     b := 2
     d := 4
-@: result := a + b + [10 20] + d
+result :@ (a + b + [10 20] + d)
 # [17 27], with grouping ((a + b) + [10 20]) + d.
 
 @:
@@ -95,19 +95,19 @@ A custom operand receives the declared int depth and may define its own meaning.
 Absent depth remains absent and selects the method's default. Ordinary arithmetic defaults to maximum pointwise application. A whole matrix method without a modifier gets its whole inputs; explicit zero instead requests maximum depth. The two cases must not be globally conflated.
 
 ```lmx
-@: cells := A .(0)* B
+cells :@ (A .(0)* B)
 # [5 12; 21 32]
-@: explicitCells := A .(2)* B
+explicitCells :@ (A .(2)* B)
 # [5 12; 21 32]
-@: rowDots := A .(1)[*] B
+rowDots :@ (A .(1)[*] B)
 # [17 53]
-@: wholeProduct := A [*] B
+wholeProduct :@ (A [*] B)
 # [19 22; 43 50]
 ```
 
 These examples use the rank-two A and B above. After selecting cells, the wrapper calls the **base handler without re-entering automatic Map**. `A .(1)* B` therefore does not silently map the row inputs again or reinterpret them as dot products: a scalar base `*` diagnoses them unless it has a separately admitted whole-cell contract. `A .(3)* B` fails because three outer axes do not exist. `A .(0)[*] B` likewise needs a base-product contract accepting scalar cells; absence of the modifier is the normal whole-product form.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
+User unary and binary forms are explicitly registered in `sys.operators`. Registration specifies the side of unary attachment; a binary form receives one operand on each side. Method authors choose argument names and types. User operations have the highest expression-operator priority. A generic contract obtains `T` automatically in ordinary calls as well. Explicit depth is passed as named `depth := value`; without a modifier the argument is not added.
 
 Only an explicit modifier supplies `depth` as the last named argument. Its expression is obtained once on demand in its original context. Each omitted declared side receives `nil` afresh and stays unsupplied for `required`.
 
@@ -143,18 +143,18 @@ Absent rules select the named method's default; present empty rules select no li
 Unary arithmetic is distinct from the geometry-only `[*]` forms:
 
 ```lmx
-[2][3]int: M := [1 2 3; 4 5 6]
-@: rowSums := [+: 1:] M
+M :[2][3]int [1 2 3; 4 5 6]
+rowSums :@ ([+: 1:] M)
 # [6 15]
-@: rowProducts := [*: 1:] M
+rowProducts :@ ([*: 1:] M)
 # [6 120]
-@: traceValue := [+: 0:1] A
+traceValue :@ ([+: 0:1] A)
 # 5
-@: diagonalProduct := [*: 0:1] A
+diagonalProduct :@ ([*: 0:1] A)
 # 4
-@: diagonal := [*: 0=1] A
+diagonal :@ ([*: 0=1] A)
 # [1 4]
-@: transposed := [*: -> 1, 0] M
+transposed :@ ([*: -> 1, 0] M)
 # [1 4; 2 5; 3 6]
 ```
 
@@ -219,9 +219,9 @@ elements does not become several outer actuals; Expression evaluation removes ou
 `slice .: source` broadcasts the RHS to the already selected destination shape. Align source axes to the right, pad missing leading axes with one, and require each source extent to equal its target extent or be one. Extent 1 may expand to zero; extent zero cannot expand to a positive length. The destination is not resized.
 
 ```lmx
-[2][3]int: matrix := [0 0 0; 0 0 0]
-[3]int: row := [10 20 30]
-[2][1]int: column := [100; 200]
+matrix :[2][3]int [0 0 0; 0 0 0]
+row :[3]int [10 20 30]
+column :[2][1]int [100; 200]
 
 matrix[:][:] .: row
 # [10 20 30; 10 20 30]

@@ -4,7 +4,7 @@ include: "../bindings/extensions/numeric_extra_libbf.lm2"
 RetainTinyIncrement:
     return: int
     run:
-        number\real\libbf\bf_context_t: context
+        context :number\real\libbf\bf_context_t
         number\real\libbf\bf_t: one epsilon sum difference
         number\real\context_init(@context LibBfNative\reallocator() 0)
         number\real\init(@context @one)

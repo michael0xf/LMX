@@ -12,7 +12,7 @@ The call `transform\demo()` returns **63**.
 
 ```lmx
 transform:
-    int: value
+    value :int
     return: int
     base:
         return: value * 2

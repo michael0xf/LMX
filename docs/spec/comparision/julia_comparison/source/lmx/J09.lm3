@@ -2,7 +2,7 @@ Shortage:
     int: required available
     return: int
     value:
-        int: gap := required - available
+        gap :int (required - available)
         if: gap > 0
             return: gap
         return: 0
@@ -11,5 +11,5 @@ Example:
     []int: left right
     return: int
     run:
-        throws: copy(@zipWith\throws) copy(@sum\throws)
-        return: \sum(zipWith(left, right, @Shortage\value))
+        throws: copy(@(zipWith\throws)) copy(@(sum\throws))
+        return: (sum(zipWith(left, right, @(Shortage\value))))@

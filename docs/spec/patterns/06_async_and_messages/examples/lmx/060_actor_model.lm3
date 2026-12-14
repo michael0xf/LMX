@@ -1,8 +1,8 @@
 CounterMessage:
-    int: delta total := 0
+    delta :int, total :int 0
     return: int
     add:
-        up.int\total += delta
+        \total += delta
         return: read()
     read:
-        return: up.int\total
+        return: \total

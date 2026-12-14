@@ -2,7 +2,7 @@
 # Expected result: (1, 1, 1, 0, 1).
 # hasPrefix accepts a tail; hasSuffix accepts an unmatched beginning.
 # matches requires the whole input, and contains searches at any position.
-@: view := utf8Text("abc")
+view :@ utf8Text("abc")
 int:
     prefix := hasPrefix(view "ab")
     suffix := hasSuffix(view "bc")

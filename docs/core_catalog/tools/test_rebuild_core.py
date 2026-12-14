@@ -12,14 +12,14 @@ CORE = ROOT / "docs/core_catalog/core"
 
 
 class CoreCatalogueTests(unittest.TestCase):
-    def test_identity_keeps_both_inputs_and_returns_the_value(self):
+    def test_identity_keeps_automatic_type_and_returns_the_explicit_value(self):
         rows = project_records(CORE / "inventory.lmx")
         self.assertEqual(rows, json.loads((CORE / "inventory.json").read_text()))
         identity, = (row for row in rows if row["path"] == "call\\identity")
-        self.assertEqual(identity["signature"], "identity(T arg)")
-        self.assertEqual(identity["declaredInputs"], ["lmx: T", "T: arg"])
-        self.assertEqual(identity["computedTypeInputs"], ["T: arg"])
-        self.assertEqual(identity["argumentRoles"], ["TYPE", "VALUE"])
+        self.assertEqual(identity["signature"], "identity(arg)")
+        self.assertEqual(identity["declaredInputs"], ["T :lmx", "arg :T"])
+        self.assertEqual(identity["computedTypeInputs"], ["arg :T"])
+        self.assertEqual(identity["argumentRoles"], ["AUTOMATIC_TYPE", "VALUE"])
         self.assertEqual(identity["result"], "T")
         self.assertEqual(identity["declaredThrows"], [])
         self.assertEqual(identity["target"], "FxIdentity\\identity")
@@ -34,7 +34,7 @@ class CoreCatalogueTests(unittest.TestCase):
         summary = json.loads((CORE / "summary.json").read_text())
         self.assertEqual(summary["computed_type_input_declarations"],
                          sum(len(row["computedTypeInputs"]) for row in rows))
-        self.assertIn("`identity(T arg)`", (CORE / "README.ru.md").read_text())
+        self.assertIn("`identity(arg)`", (CORE / "README.ru.md").read_text())
 
 
 if __name__ == "__main__":

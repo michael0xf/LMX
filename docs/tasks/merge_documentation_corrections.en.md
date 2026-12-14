@@ -1,5 +1,7 @@
 # Composition: distinct copy and merge contracts
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 **Reconciled on 1 December 2026.** The author's final clarification separates shallow copy from deep merge, removes W/E call selection, and forbids distinct same-level variable redeclarations. Merge retains its graph-copying map. The previous text is retained in the baseline Git snapshot; it is not an implementation requirement for the current edition.
 
 Copy copies addresses held in storage slots into distinct receiving slots. It does not clone typed records or change target parents. Merge retains model-slot replacement within one operation; the receiving namespace is not an implicit model. Its resulting graph is deeply copied under the shared-map contract below. Independent mutable records can be built explicitly or produced by that admitted merge construction. Arena relocation under the independent/ownership protocol remains a separate operation.

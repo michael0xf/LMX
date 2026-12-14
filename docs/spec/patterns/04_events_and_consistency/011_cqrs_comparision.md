@@ -14,27 +14,25 @@ WriteMessage принимает add(5). Пока событие не доста�
 
 ```lmx
 WriteMessage:
-    int:
-        balance := 0
-        amount
-    @: transport
+    balance :int 0
+    amount :int
+    transport :@
     add:
         throws: Amount
         if: amount < 0
             throw: Amount()
-        up.int\balance += amount
-        up.@\transport\publish(up.int\balance)
+        \balance += amount
+        \transport\publish(\balance)
 
 ReadMessage:
-    int:
-        visible := 0
-        snapshot
+    visible :int 0
+    snapshot :int
     return: int
     apply:
-        up.int\visible := snapshot
+        \visible := snapshot
         return: query()
     query:
-        return: up.int\visible
+        return: \visible
 ```
 
 WriteMessage и ReadMessage — шаблоны двух отдельных исполняемых Message. transport.publish(snapshot) — явный адаптер к post/Message, с единственным получателем проекции. Он может использовать HTTP §32 с application/lmx и корреляцией; это не отсутствующая в LMX возможность.
@@ -91,7 +89,7 @@ func (r *ReadModel) Query() int { return r.Visible }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 271 | 21 |
+| LMX | 237 | 19 |
 | Java | 395 | 16 |
 | Go | 347 | 12 |
 

@@ -1,77 +1,75 @@
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
-    int: childId
-    i64: epoch
-    int: ok
+    childId :int
+    epoch :i64
+    ok :int
     @: first second lifecycle events
-    i64: generation := 1
-    int:
-        phase := 0
-        failed := 0
-        pendingDrain := 2
-        pendingStop := 2
-    []int:
-        drainedSeen := [0 0]
-        stoppedSeen := [0 0]
+    generation :i64 1
+    phase :int 0
+    failed :int 0
+    pendingDrain :int 2
+    pendingStop :int 2
+    drainedSeen :[]int [0 0]
+    stoppedSeen :[]int [0 0]
     beginStop:
-        if: up.(2)int\phase != 0
+        if: \phase != 0
             return
-        up.(2)int\phase := 1
+        \phase := 1
         post:
             ask:
-                first\drain(epoch := up.(1)i64\generation)
-                second\drain(epoch := up.(1)i64\generation)
+                first\drain(epoch := \generation)
+                second\drain(epoch := \generation)
     drained:
-        if: up.(2)int\phase != 1 || epoch != up.(1)i64\generation || childId < 0 || childId > 1
+        if: \phase != 1 || epoch != \generation || childId < 0 || childId > 1
             return
-        if: up.[]int\drainedSeen[childId] = 1
+        if: \drainedSeen[childId] = 1
             return
-        up.[]int\drainedSeen[childId] := 1
+        \drainedSeen[childId] := 1
         if: ok != 1
-            up.(2)int\failed := 1
-        up.(2)int\pendingDrain -= 1
-        if: up.(2)int\pendingDrain = 0
-            up.(2)int\phase := 2
-            lifecycle\requestChildrenClose(up.(1)i64\generation)
+            \failed := 1
+        \pendingDrain -= 1
+        if: \pendingDrain = 0
+            \phase := 2
+            lifecycle\requestChildrenClose(\generation)
     stopped:
-        if: up.(2)int\phase != 2 || epoch != up.(1)i64\generation || childId < 0 || childId > 1
+        if: \phase != 2 || epoch != \generation || childId < 0 || childId > 1
             return
-        if: up.[]int\stoppedSeen[childId] = 1
+        if: \stoppedSeen[childId] = 1
             return
-        up.[]int\stoppedSeen[childId] := 1
-        up.(2)int\pendingStop -= 1
-        if: up.(2)int\pendingStop = 0
-            up.(2)int\phase := 3
-            events\finished(1 - up.(2)int\failed)
+        \stoppedSeen[childId] := 1
+        \pendingStop -= 1
+        if: \pendingStop = 0
+            \phase := 3
+            events\finished(1 - \failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(up.(2)int\phase up.(2)int\pendingDrain up.(2)int\pendingStop)
+        events\status(\phase \pendingDrain \pendingStop)
 
 PhasedChildMessage:
-    i64: epoch
+    epoch :i64
     int: ok value
     @: parentAddress selfAddress native events
-    int: childId
-    i64: generation := 1
-    int: phase := 0
+    childId :int
+    generation :i64 1
+    phase :int 0
     work:
-        if: up.(2)int\phase != 0
+        if: \phase != 0
             events\rejected()
             return
         events\value(value * 2)
     drain:
-        if: up.(2)int\phase != 0 || epoch != up.(1)i64\generation
+        if: \phase != 0 || epoch != \generation
             return
-        up.(2)int\phase := 1
-        native\beginFlush(up.(1)i64\generation selfAddress)
+        \phase := 1
+        native\beginFlush(\generation selfAddress)
     flushed:
-        if: up.(2)int\phase != 1 || epoch != up.(1)i64\generation
+        if: \phase != 1 || epoch != \generation
             return
         native\releaseCompleted()
-        up.(2)int\phase := 2
+        \phase := 2
         post:
             ask:
-                parentAddress\drained(childId := up.(1)int\childId, epoch := up.(1)i64\generation, ok := ok)
+                parentAddress\drained(childId := \childId, epoch := \generation, ok := ok)
     query:
-        events\childStatus(up.(1)int\childId up.(2)int\phase)
+        events\childStatus(\childId \phase)

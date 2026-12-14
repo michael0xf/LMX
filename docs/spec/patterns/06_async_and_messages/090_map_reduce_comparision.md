@@ -14,10 +14,10 @@
 
 ```lmx
 MapperMessage:
-    int: value
+    value :int
     @: even odd barrier
     map:
-        @: reducer := even
+        reducer :@ even
         if: value % 2 = 1
             reducer := odd
         post:
@@ -27,13 +27,13 @@ MapperMessage:
                 barrier\accepted
 
 ReducerMessage:
-    int: count := 0
+    count :int 0
     return: int
     add:
-        up.int\count += 1
+        \count += 1
         return: read()
     read:
-        return: up.int\count
+        return: \count
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -87,7 +87,7 @@ LMX выражает shuffle явным выбором Message-владельц�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 224 | 20 |
+| LMX | 204 | 20 |
 | Go | 290 | 16 |
 | Erlang | 267 | 7 |
 

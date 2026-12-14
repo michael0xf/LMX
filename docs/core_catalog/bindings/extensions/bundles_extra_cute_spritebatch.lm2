@@ -3,14 +3,13 @@ include: "../../examples/more_systems_sprite_callbacks.h"
 
 SpritebatchNative:
     Counters:
-        []char:
-            lmxType := "Counters"
-            cType := "more_systems_sprite_state"
-            cRole := "any"
-            header := "../../examples/more_systems_sprite_callbacks.h"
-            binding := "native_alias"
+        lmxType :[]char "Counters"
+        cType :[]char "more_systems_sprite_state"
+        cRole :[]char "any"
+        header :[]char "../../examples/more_systems_sprite_callbacks.h"
+        binding :[]char "native_alias"
     configureCallbacksCall:
-        @image\sprite\cute_spritebatch\spritebatch_config_t: config
+        config :@image\sprite\cute_spritebatch\spritebatch_config_t
         run:
             config\batch_callback := c.more_systems_sprite_submit
             config\get_pixels_callback := c.more_systems_sprite_pixels
@@ -18,4 +17,4 @@ SpritebatchNative:
             config\delete_texture_callback := c.more_systems_sprite_delete
     ---
     configureCallbacksCallSignature :: configureCallbacksCall
-    @configureCallbacksCallSignature: configureCallbacks := configureCallbacksCall\run
+    configureCallbacks :@configureCallbacksCallSignature @(configureCallbacksCall\run)

@@ -4,4 +4,4 @@
     present := wholeMatch(utf8Text(""), then(patterns := (capture("x" "") sameAs("x"))))
     absent := wholeMatch(utf8Text(""), sameAs("x"))
     last := lastCapture(present\value "x")
-(present\@\present; absent\@\present; last\@\present; last\value\begin; last\value\end)
+(present\present; absent\present; last\present; last\value\begin; last\value\end)

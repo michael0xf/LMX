@@ -17,7 +17,7 @@ FxEqualFields:
     @: first second same := 0
     return: int
     equalFields:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         if: length(first) != length(second)
@@ -102,7 +102,7 @@ public readonly struct Money : IEquatable<Money> {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 264 |
+| LMX | 266 |
 | Python | 637 |
 | C# | 1037 |
 

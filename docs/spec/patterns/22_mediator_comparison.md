@@ -13,32 +13,32 @@
 ```lmx
 Room:
     control:
-        int: enabled := 0
+        enabled :int 0
         toggle:
-            up.int\enabled := 1 - up.int\enabled
+            \enabled := 1 - \enabled
             notify(event := 1)
     ---
     fan:
-        int: running := 0
+        running :int 0
         stop:
-            up.int\running := 0
+            \running := 0
             notify(event := 2)
     ---
-    int: event
+    event :int
     notify:
         if: event = 1
-            fan\int\running := control\int\enabled
+            fan\running := control\enabled
         if: event = 2
-            control\int\enabled := 0
+            control\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room := (merge(@Room, ()))
+        room :@ (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\int\running
+        first :int room\fan\running
         room\fan\stop()
-        return: first * 10 + room\control\int\enabled
+        return: first * 10 + room\control\enabled
 ```
 
 ## 2. Python
@@ -356,14 +356,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 395 | 655 | 28 | 1.00× |
-| Python | 538 | 787 | 35 | 1.36× |
-| Java | 406 | 687 | 33 | 1.03× |
-| C++ | 529 | 744 | 36 | 1.34× |
-| C# | 610 | 909 | 41 | 1.54× |
-| TypeScript | 425 | 661 | 30 | 1.08× |
-| Go | 513 | 697 | 41 | 1.30× |
-| Rust | 625 | 862 | 40 | 1.58× |
+| LMX | 343 | 599 | 28 | 1.00× |
+| Python | 538 | 787 | 35 | 1.57× |
+| Java | 406 | 687 | 33 | 1.18× |
+| C++ | 529 | 744 | 36 | 1.54× |
+| C# | 610 | 909 | 41 | 1.78× |
+| TypeScript | 425 | 661 | 30 | 1.24× |
+| Go | 513 | 697 | 41 | 1.50× |
+| Rust | 625 | 862 | 40 | 1.82× |
 
 Общая таблица этой пятёрки доступна в [Excel](LMX_Comparison_19-23.xlsx) и [PDF](LMX_Comparison_19-23.pdf).
 

@@ -1,12 +1,12 @@
 LexicalSource:
-    int: x := 10
+    x :int 10
     Reader:
         return: int
         read:
             return: x
 
 WithDefault:
-    context: int: x := 7
+    context: x :int 7
     return: int
     read:
         return: x
@@ -14,17 +14,17 @@ WithDefault:
 RunLexical:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: LexicalSource\Reader\read()
 
 RunDefault:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: WithDefault\read()
 
 RunDefaultActual:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: WithDefault\read(20)

@@ -3,9 +3,9 @@ include: "genann.h"
 
 GenannNative:
     LinearOutput:
-        @ml\genann\genann: network
+        network :@ml\genann\genann
         select:
             network\activation_output := c.genann_act_linear
     ---
     LinearOutputSignature :: LinearOutput
-    @LinearOutputSignature: useLinearOutput := LinearOutput\select
+    useLinearOutput :@LinearOutputSignature @(LinearOutput\select)

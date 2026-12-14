@@ -1,29 +1,25 @@
 PreparedOps:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    T :lmx
+    @: left right
     required: left right
     return: int
     twice:
-        return: \left + \left
+        return: left@ + left@
 
 RawOps:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    T :lmx
+    @: left right
     required: left right
     return: int
     twice:
-        return: sys\eval(left) + sys\eval(left)
+        return: sys.eval(left) + sys.eval(left)
 
 Meter:
-    int: calls := 0
+    calls :int 0
     return: int
     next:
-        node\int\calls += 1
-        return: node\int\calls
+        \calls += 1
+        return: \calls
 
 Evaluation:
     return: int

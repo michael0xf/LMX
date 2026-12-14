@@ -14,11 +14,11 @@
 
 ```lmx
 CounterMessage:
-    int: count := 0
+    count :int 0
     return: int
     next:
-        up.int\count += 1
-        return: up.int\count
+        \count += 1
+        return: \count
 ```
 
 В LMX изменять данные может только их владелец. Он принимает [сообщения](../MESSAGE_HTTP_PROFILE.md) с запросами и обрабатывает их по очереди.
@@ -61,7 +61,7 @@ Message-local state сохраняется при миграции turn на д�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 80 | 6 |
+| LMX | 62 | 6 |
 | Java | 202 | 7 |
 | Rust | 157 | 5 |
 

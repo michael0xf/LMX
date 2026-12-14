@@ -19,14 +19,14 @@ FxFindFirst:
     @: items accepts
     return: @
     findFirst:
-        throws: copy(@FxThrows\predicate)
-        @: heldItems := items
+        throws: copy(@(FxThrows\predicate))
+        heldItems :@ items
         FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
+        count :int length(heldItems)
         if: count = 0
             return: FxNone\none()
-        @: heldAccepts := accepts
-        int: i := 0
+        heldAccepts :@ accepts
+        i :int 0
         while: i < count
             @:
                 value := FxSeqRead\read(heldItems i)
@@ -89,7 +89,7 @@ All three languages implement their own loop, id comparison, early return, and a
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 400 | 20 |
+| LMX | 394 | 20 |
 | Python | 68 | 5 |
 | C# | 266 | 13 |
 

@@ -10,45 +10,41 @@
 
 ```lmx
 RecordModel:
-    int:
-        width := 2
-        height := 3
+    width :int 2
+    height :int 3
 
 RecordPatch:
-    int:
-        height := 5
-        depth := 7
+    height :int 5
+    depth :int 7
 
 MergeProbe:
     return: int
     run:
-        @: result := (merge(@RecordModel, @RecordPatch))
-        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
+        result :@ (merge(@RecordModel, @RecordPatch))
+        return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](source/lmx/procedural/R01.lm3). 200 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/R01.lm3). 186 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 RecordModel:
-    int:
-        width := 2
-        height := 3
+    width :int 2
+    height :int 3
 
 RecordPatch:
-    int:
-        height := 5
-        depth := 7
+    height :int 5
+    depth :int 7
 
 MergeProbe:
     return: int
     run:
-        @: result := derive(@RecordModel, @RecordPatch)
-        return: result\int\width * 100 + result\int\height * 10 + result\int\depth
+        result :@ derive(@RecordModel, @RecordPatch)
+        return: result\width * 100 + result\height * 10 + result\depth
 ```
 
-[Полный исходник](source/lmx/R01.lm3). 199 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/R01.lm3). 185 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -92,6 +88,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 200 | 13 |
-| LMX — функциональный | 199 | 13 |
+| LMX — процедурный | 186 | 11 |
+| LMX — функциональный | 185 | 11 |
 | Haskell | 293 | 9 |

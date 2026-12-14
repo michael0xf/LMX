@@ -8,7 +8,7 @@
   "operand_shapes": "signature_operand_shapes.json",
   "architecture": {
     "grouper": "Select one occurrence on each supplied side without execution; preserve groups and original context.",
-    "application_adapter": "The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.",
+    "application_adapter": "The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.",
     "consumer": "The selected operation consumes value/place/unevaluated source and may inspect one whole group under its own contract.",
     "lmx": "Any obtained nonoperator lmx expands at the current position, including computed results; resume first inserted element, with no replay. Anonymous groups are not lmx.",
     "target": "Choose same-named structures explicitly by index; never choose a target by alternative actual readings.",

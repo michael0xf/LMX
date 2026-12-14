@@ -5,7 +5,7 @@ include: "../bindings/extensions/systems_dyad.lm2"
 MoreSystemsDyadListenerLifetime:
     return: int
     run:
-        int: destroyed := 0
+        destroyed :int 0
         net\dyad\dyad_init()
         net\dyad\dyad_setUpdateTimeout(0)
         @net\dyad\dyad_Stream:

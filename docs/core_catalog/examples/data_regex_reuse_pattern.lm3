@@ -10,8 +10,8 @@ RegexReusePattern:
             secondCode := "ZX-009\0"
             lowercaseCode := "ab-123\0"
             extendedCode := "AB-123x\0"
-        text\tiny_regex_c\re_t: pattern := text\re_compile(@codePattern[0])
-        int: length := 0
+        pattern :text\tiny_regex_c\re_t text\re_compile(@codePattern[0])
+        length :int 0
         Standard\assert(pattern != 0)
         Standard\assert(text\re_matchp(pattern, @firstCode[0], @length) = 0 && length = 6)
         Standard\assert(text\re_matchp(pattern, @secondCode[0], @length) = 0 && length = 6)

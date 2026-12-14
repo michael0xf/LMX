@@ -23,24 +23,24 @@ cycles:
             body()
 
 numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: up.int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        up.int\position += 1
-        return: up.int\position
+        \position += 1
+        return: \position
     demo:
-        up.int\position := 0
-        int: total := 0
-        cycles\iterate: int: item := numbers\next()
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
             item *= 2
             total += item
         return: total
 ```
 
-`up.int\position` обозначает поле, которое сохраняется между вызовами `next`. Перед обходом `demo` обнуляет позицию. Обработчик `Stop` завершит цикл и в том случае, если об окончании сообщит тело цикла.
+`\int\position` обозначает поле, которое сохраняется между вызовами `next`. Перед обходом `demo` обнуляет позицию. Обработчик `Stop` завершит цикл и в том случае, если об окончании сообщит тело цикла.
 
 ## 2. Python
 
@@ -341,14 +341,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 307 | 579 | 27 | 1.00× |
-| Python | 363 | 579 | 33 | 1.18× |
-| Java | 524 | 858 | 36 | 1.71× |
-| C++ | 375 | 595 | 34 | 1.22× |
-| C# | 389 | 731 | 36 | 1.27× |
-| TypeScript | 413 | 687 | 35 | 1.35× |
-| Go | 391 | 592 | 33 | 1.27× |
-| Rust | 424 | 665 | 33 | 1.38× |
+| LMX | 269 | 538 | 27 | 1.00× |
+| Python | 363 | 579 | 33 | 1.35× |
+| Java | 524 | 858 | 36 | 1.95× |
+| C++ | 375 | 595 | 34 | 1.39× |
+| C# | 389 | 731 | 36 | 1.45× |
+| TypeScript | 413 | 687 | 35 | 1.54× |
+| Go | 391 | 592 | 33 | 1.45× |
+| Rust | 424 | 665 | 33 | 1.58× |
 
 ## Источники
 

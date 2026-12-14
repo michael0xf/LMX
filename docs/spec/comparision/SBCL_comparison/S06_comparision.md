@@ -78,8 +78,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 297 | 532 | 20 |
-| LMX — функциональный | 326 | 509 | 19 |
+| LMX — процедурный | 297 | 531 | 20 |
+| LMX — функциональный | 324 | 505 | 19 |
 | Common Lisp / SBCL | 161 | 202 | 4 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -88,12 +88,12 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []int: accepted := []
-        sys\resize(accepted, length(items))
+        throws: copy(@(sys.resize\throws))
+        accepted :[]int []
+        sys.resize(accepted, length(items))
         int:
             total := 0
             used := 0
@@ -105,7 +105,7 @@ Example:
             accepted[used] := items[used]
             total += items[used]
             used += 1
-        sys\resize(accepted used)
+        sys.resize(accepted used)
         return: (accepted; total; bad)
 ```
 
@@ -115,28 +115,28 @@ Example:
 
 ```lmx
 Negative:
-    int: value
+    value :int
     return: int
     accepts:
         return: value < 0
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@index\throws) copy(@take\throws) copy(@sum\throws)
-        @: found := (index items Negative\accepts)
+        throws: copy(@(index\throws)) copy(@(take\throws)) copy(@(sum\throws))
+        found :@ (index items Negative\accepts)
         int:
             bad := -1
             count := length(items)
-        if: found\int\present != 0
-            bad := \found\@\value
+        if: found\present != 0
+            bad := (found\value)@
             count := bad
-        @: accepted := (take items count)
-        return: (accepted; \(sum accepted); bad)
+        accepted :@ (take items count)
+        return: (accepted; (sum accepted)@; bad)
 ```
 
-[Полный исходник](source/lmx/S06.lm3). 326 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S06.lm3). 324 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

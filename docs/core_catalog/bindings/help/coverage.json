@@ -1,24 +1,53 @@
 {
+  "format": "lmx.native-method-help.v1",
+  "methods": 33256,
   "components": 181,
   "counts": {
-    "arguments": 87776,
-    "arguments_with_inferred_meaning": 37077,
-    "arguments_with_lmx_types": 87776,
-    "arguments_with_meaning": 87776,
-    "arguments_with_reviewed_meaning": 64028,
-    "arguments_with_source_prose": 50699,
-    "arguments_without_meaning": 0,
-    "available": 32776,
-    "declaration_comment": 17120,
     "declaration_only": 16061,
-    "reviewed_supplement": 6,
-    "typed_adapter": 69,
-    "unavailable": 480,
+    "available": 32776,
+    "arguments": 87776,
+    "arguments_with_meaning": 87776,
+    "arguments_with_inferred_meaning": 37077,
+    "arguments_with_source_prose": 50699,
+    "arguments_with_lmx_types": 87776,
+    "arguments_with_reviewed_meaning": 64028,
     "upstream_examples": 114,
     "upstream_usage_excerpts": 649,
-    "written_examples": 30
+    "written_examples": 30,
+    "declaration_comment": 17120,
+    "unavailable": 480,
+    "typed_adapter": 69,
+    "reviewed_supplement": 6,
+    "arguments_without_meaning": 0
   },
-  "definition": "Meaning coverage includes retained source prose, reviewed source-based explanations and explicitly marked interpretations from names, types and function context. Inferred meanings are counted separately and excluded from source-prose coverage. Prepared-object contents describe the information held by a value; pointer type alone does not establish ownership or direction. Generated call shapes are not argument meanings.",
+  "meaning_kinds": {
+    "declaration_documentation": 23596,
+    "explicit_async_argument_role": 94,
+    "explicit_async_callsite_role": 184,
+    "inferred_catalog_artifact": 20,
+    "inferred_data_network_role": 4021,
+    "inferred_definition_role": 1869,
+    "inferred_graphics_definition_role": 244,
+    "inferred_graphics_native_contract_role": 3,
+    "inferred_graphics_operation_role": 4389,
+    "inferred_miniaudio_api_role": 1226,
+    "inferred_native_type_role": 7863,
+    "inferred_operation_role": 16155,
+    "inferred_parameter_role": 1229,
+    "inferred_reviewed_operation_role": 58,
+    "khronos_reference": 4768,
+    "khronos_registry_parameter_role": 1912,
+    "pinned_source_documentation": 7869,
+    "prepared_object_content": 3099,
+    "reviewed_operation_role": 719,
+    "reviewed_preprocessed_operation_role": 903,
+    "reviewed_unnamed_parameter_role": 14,
+    "typed_adapter": 152,
+    "verified_family": 6694,
+    "versioned_doxygen_alias_role": 695
+  },
+  "execution": "NOT_RUN",
+  "source_revision": "43981fc237f54a0f3aba678fe2af357a6956b472",
   "evidence_issues": [
     {
       "actual_sha256": "8608699e573fde6e6bfdb0115304e36f95ea95b378b6d2b76ef7daa6e130609c",
@@ -45,21 +74,7 @@
       "status": "modified_retained_example_not_used_as_upstream"
     }
   ],
-  "execution": "NOT_RUN",
-  "external_references": {
-    "english_wikipedia_fallbacks": 6149,
-    "links": 122752,
-    "methods": 33256,
-    "methods_with_links": 33256,
-    "providers": {
-      "devdocs": 33256,
-      "official": 1989,
-      "upstream": 33256,
-      "wikipedia": 54251
-    },
-    "russian_wikipedia_links": 48102
-  },
-  "format": "lmx.native-method-help.v1",
+  "definition": "Meaning coverage includes retained source prose, reviewed source-based explanations and explicitly marked interpretations from names, types and function context. Inferred meanings are counted separately and excluded from source-prose coverage. Prepared-object contents describe the information held by a value; pointer type alone does not establish ownership or direction. Generated call shapes are not argument meanings.",
   "gaps": [
     "capi_0000e6895c02782f",
     "capi_0003c362653ff32c",
@@ -16123,6 +16138,19 @@
     "capi_fff4421576ecd1d0",
     "capi_fff52be508d1f2a4"
   ],
+  "external_references": {
+    "methods": 33256,
+    "methods_with_links": 33256,
+    "links": 122752,
+    "russian_wikipedia_links": 48102,
+    "english_wikipedia_fallbacks": 6149,
+    "providers": {
+      "devdocs": 33256,
+      "official": 1989,
+      "upstream": 33256,
+      "wikipedia": 54251
+    }
+  },
   "implementations": {
     "counts": {
       "locations": 31098,
@@ -20882,32 +20910,5 @@
       "capi_fff52be508d1f2a4"
     ]
   },
-  "meaning_kinds": {
-    "declaration_documentation": 23596,
-    "explicit_async_argument_role": 94,
-    "explicit_async_callsite_role": 184,
-    "inferred_catalog_artifact": 20,
-    "inferred_data_network_role": 4021,
-    "inferred_definition_role": 1869,
-    "inferred_graphics_definition_role": 244,
-    "inferred_graphics_native_contract_role": 3,
-    "inferred_graphics_operation_role": 4389,
-    "inferred_miniaudio_api_role": 1226,
-    "inferred_native_type_role": 7863,
-    "inferred_operation_role": 16155,
-    "inferred_parameter_role": 1229,
-    "inferred_reviewed_operation_role": 58,
-    "khronos_reference": 4768,
-    "khronos_registry_parameter_role": 1912,
-    "pinned_source_documentation": 7869,
-    "prepared_object_content": 3099,
-    "reviewed_operation_role": 719,
-    "reviewed_preprocessed_operation_role": 903,
-    "reviewed_unnamed_parameter_role": 14,
-    "typed_adapter": 152,
-    "verified_family": 6694,
-    "versioned_doxygen_alias_role": 695
-  },
-  "methods": 33256,
-  "source_revision": "43981fc237f54a0f3aba678fe2af357a6956b472"
+  "source_validation": "RETAINED_SOURCE_FACTS_NOT_RESCANNED"
 }

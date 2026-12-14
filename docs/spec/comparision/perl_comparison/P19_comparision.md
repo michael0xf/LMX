@@ -23,8 +23,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 394 | 757 | 30 |
-| LMX функциональный | 318 | 405 | 12 |
+| LMX процедурный | 388 | 747 | 30 |
+| LMX функциональный | 322 | 409 | 12 |
 | Perl | <span style="color:#176233"><u>88</u></span> | 114 | 6 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -33,30 +33,30 @@
 
 ```lmx
 Mask:
-    @[]char: target
+    target :@[]char
     int: begin end
     apply:
-        int: i := begin
+        i :int begin
         while: i < end
             target[i] := '*'
             i += 1
 
 
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@sys\resize\throws)
-        []char: out := []
-        sys\resize(out, length(text))
-        int: i := 0
+        throws: copy(@(sys.resize\throws))
+        out :[]char []
+        sys.resize(out, length(text))
+        i :int 0
         while: i < length(text)
             out[i] := text[i]
             i += 1
         i := 0
         while: i < length(text)
             if: text[i] >= '0' && text[i] <= '9'
-                int: begin := i
+                begin :int i
                 while: i < length(text) && text[i] >= '0' && text[i] <= '9'
                     i += 1
                 Mask\apply(out begin i)
@@ -66,27 +66,27 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P19.lm3). 394 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P19.lm3). 388 непробельных символов; 30 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Mask:
-    @Match: matched
+    matched :@Match
     return: []char
     make:
-        throws: copy(@FxTextCycle\cycle\throws)
-        return: cycle("*", matched\int\end - matched\int\begin)
+        throws: copy(@(FxTextCycle\cycle\throws))
+        return: cycle("*", matched\end - matched\begin)
 
 Example:
-    []char: text
+    text :[]char
     return: []char
     run:
-        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@replace\throws) copy(@Mask\make\throws)
-        return: replace(byteText(text), (asciiDigit atLeast 1), @Mask\make)
+        throws: copy(@(byteText\throws)) copy(@(atLeast\throws)) copy(@(replace\throws)) copy(@(Mask\make\throws))
+        return: replace(byteText(text), (asciiDigit atLeast 1), @(Mask\make))
 ```
 
-[Полный исходник](source/lmx/P19.lm3). 318 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P19.lm3). 322 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

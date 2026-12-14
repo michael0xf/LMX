@@ -15,13 +15,13 @@ The internal election/lease library is excluded from the code metric. acquire mu
 ```lmx
 CandidateMessage:
     @: coordinator resource
-    int: id
+    id :int
     return: int
     attempt:
-        int: token := coordinator\acquire(id)
+        token :int coordinator\acquire(id)
         if: token = 0
             return: 0
-        int: result := resource\writeIfCurrent(token id)
+        result :int resource\writeIfCurrent(token id)
         coordinator\release(id token)
         return: result
 ```
@@ -76,7 +76,7 @@ The listings compare the client protocol for using an elected leader, not Raft/P
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 199 | 11 |
+| LMX | 195 | 11 |
 | Java | 319 | 14 |
 | Go | 278 | 10 |
 

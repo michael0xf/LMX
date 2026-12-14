@@ -14,20 +14,19 @@ Two screens and one event. History, session restoration, back navigation, and tr
 
 ```lmx
 Navigation:
-    int:
-        screen := 1
-        valid
+    screen :int 1
+    valid :int
     return: int
     submit:
-        if: up.int\screen = 1 && valid != 0
-            up.int\screen := 2
-        return: up.int\screen
+        if: \screen = 1 && valid != 0
+            \screen := 2
+        return: \screen
     demo:
-        up.int\screen := 1
+        \screen := 1
         return: submit(valid := 1)
 ```
 
-Call `Navigation\demo()`. up.screen holds the state of a particular navigation owner; in a multi-user service, this is a separate session Message, rather than a global variable.
+Call `Navigation\demo()`. \screen holds the state of a particular navigation owner; in a multi-user service, this is a separate session Message, rather than a global variable.
 
 [Separate listing](examples/lmx/037_application_controller.lm3)
 
@@ -75,7 +74,7 @@ The purpose of the pattern is to concentrate transition rules. None of the three
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 162 | 12 |
+| LMX | 132 | 11 |
 | TypeScript | 165 | 8 |
 | C# | 177 | 10 |
 

@@ -12,7 +12,7 @@ The call `Demo\run()` returns **7**.
 
 ```lmx
 Settings:
-    int: value := 0
+    value :int 0
     return: @
     get:
         return: @Settings
@@ -23,8 +23,8 @@ Demo:
         @:
             first := Settings\get()
             second := Settings\get()
-        first\int\value := 7
-        return: second\int\value
+        first\value := 7
+        return: second\value
 ```
 
 ## 2. Python
@@ -205,14 +205,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 154 | 257 | 14 | 1.00× |
-| Python | 127 | 179 | 13 | 0.82× |
-| Java | 213 | 335 | 18 | 1.38× |
-| C++ | 155 | 215 | 16 | 1.01× |
-| C# | 224 | 349 | 18 | 1.45× |
-| TypeScript | 181 | 245 | 16 | 1.18× |
-| Go | 164 | 227 | 18 | 1.06× |
-| Rust | 274 | 351 | 20 | 1.78× |
+| LMX | 144 | 246 | 14 | 1.00× |
+| Python | 127 | 179 | 13 | 0.88× |
+| Java | 213 | 335 | 18 | 1.48× |
+| C++ | 155 | 215 | 16 | 1.08× |
+| C# | 224 | 349 | 18 | 1.56× |
+| TypeScript | 181 | 245 | 16 | 1.26× |
+| Go | 164 | 227 | 18 | 1.14× |
+| Rust | 274 | 351 | 20 | 1.90× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

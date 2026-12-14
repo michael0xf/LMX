@@ -305,12 +305,12 @@
       "protocols_preserved": true,
       "runtime_executed": false,
       "measured_rejected_candidate": {
-        "code": "CacheMessage:\n    @: store\n    int: value\n    @: cached 0\n    return: int\n    get:\n        throws:\n            FxArity\n            FxIndex\n            FxRecordArity\n            FxTypeToken\n            FxKernelFailure\n            FxLazyCycle\n        if: node\\cached = 0\n            node\\cached := lazy(store\\read)\n        @: pending node\\cached\n        return: pending()\n    put:\n        store\\write(value)\n        node\\cached := 0\n        return: value\n",
+        "code": "CacheMessage:\n    store :@\n    value :int\n    cached :@ 0\n    return: int\n    get:\n        throws:\n            FxArity\n            FxIndex\n            FxRecordArity\n            FxTypeToken\n            FxKernelFailure\n            FxLazyCycle\n        if: \\cached = 0\n            \\cached := lazy(store\\read)\n        pending :@ \\cached\n        return: pending()\n    put:\n        store\\write(value)\n        \\cached := 0\n        return: value\n",
         "metrics": {
-          "characters": 252,
+          "characters": 236,
           "nonblank_lines": 21,
-          "utf8_bytes": 453,
-          "sha256": "d8d18c143c520ce9456b86e465e663648c54d6a46db6110582a3f20d79587696"
+          "utf8_bytes": 437,
+          "sha256": "f4e71322d7cc45cfaf8aaf11a21df8d04b00caa40278c28d9e803a1ea675ed8e"
         },
         "assumptions": [
           "Callback has a truly nullary signature, no implicit DATA inputs/defaults to fill.",
@@ -861,12 +861,12 @@
       "protocols_preserved": true,
       "runtime_executed": false,
       "measured_rejected_candidate": {
-        "code": "LazyMessage:\n    @: build\n    @: cached 0\n    return: int\n    get:\n        throws:\n            FxArity\n            FxIndex\n            FxRecordArity\n            FxTypeToken\n            FxKernelFailure\n            FxLazyCycle\n        if: node\\cached = 0\n            node\\cached := lazy(build)\n        @: pending node\\cached\n        return: pending()\n",
+        "code": "LazyMessage:\n    build :@\n    cached :@ 0\n    return: int\n    get:\n        throws:\n            FxArity\n            FxIndex\n            FxRecordArity\n            FxTypeToken\n            FxKernelFailure\n            FxLazyCycle\n        if: \\cached = 0\n            \\cached := lazy(build)\n        pending :@ \\cached\n        return: pending()\n",
         "metrics": {
-          "characters": 189,
+          "characters": 177,
           "nonblank_lines": 16,
-          "utf8_bytes": 349,
-          "sha256": "90e10c1f35414a97c952e140e2d85b70891421ecf5f22a2facbce47490e7c5f2"
+          "utf8_bytes": 337,
+          "sha256": "8bbbdcda0fee9f5fb5e771068a7a051628bf111a88cf691022cafc362db865ca"
         },
         "assumptions": [
           "Callback has a truly nullary signature, no implicit DATA inputs/defaults to fill.",

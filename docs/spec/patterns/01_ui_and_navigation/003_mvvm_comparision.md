@@ -14,26 +14,24 @@
 
 ```lmx
 Screen:
-    int:
-        shown := 0
-        value
+    shown :int 0
+    value :int
     show:
-        up.int\shown := value
+        \shown := value
 
 ViewModel:
-    int:
-        count := 0
-        value
-    @: changed := @Screen\show
+    count :int 0
+    value :int
+    changed :@ @(Screen\show)
     set:
-        up.int\count := value
-        changed(value := up.int\count * 2)
+        \count := value
+        changed(value := \count * 2)
 
 Demo:
     return: int
     run:
         ViewModel\set(value := 6)
-        return: Screen\int\shown
+        return: Screen\shown
 ```
 
 Вызов `Demo\run()`. changed — явно передаваемая связь, а не встроенное автоматическое наблюдение произвольного графа.
@@ -102,7 +100,7 @@ LMX и TypeScript показывают одну связь уведомлени�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 222 | 19 |
+| LMX | 198 | 17 |
 | TypeScript | 268 | 16 |
 | C# | 463 | 20 |
 

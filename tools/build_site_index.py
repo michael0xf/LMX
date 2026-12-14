@@ -104,12 +104,17 @@ def method_help_document(relative, language):
     return path.with_name(stem + (".ru.md" if language == "ru" else ".md"))
 
 
+@lru_cache(maxsize=8)
+def html_document_names(directory):
+    """Snapshot the reader's directory once per publication pass."""
+    return frozenset(p.name for p in directory.iterdir() if p.is_file()) if directory.is_dir() else frozenset()
+
+
 def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
-    html_directory = ROOT / "html"
-    html_aliases = {p.name for p in html_directory.iterdir() if p.is_file()} if html_directory.is_dir() else set()
+    html_aliases = html_document_names(ROOT / "html")
     if doc.startswith(("../", "./", "operators/")) or doc in html_aliases:
         # Legacy html-relative values such as ../docs/... or operators/....md.
         doc = urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
@@ -676,6 +681,7 @@ def adapter_source_links(base, refresh=False):
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
     index = reader_bindings(catalogue, index)
+    from lmx_declarations import single_from_old
     from render_type_table import expected_catalogue_sections, validated_catalogue_span
     type_catalogues = expected_catalogue_sections(ROOT)
     for page in type_catalogues:
@@ -727,7 +733,8 @@ def adapter_source_links(base, refresh=False):
                     if field["type"] != first["type"]:
                         break
                     parameters.append(field["name"])
-                if sources[source][declaration_line - 1].strip() != first["type"] + ": " + " ".join(parameters):
+                expected = single_from_old(first["type"], " ".join(parameters))
+                if sources[source][declaration_line - 1].strip() != expected:
                     raise ValueError(f"Regenerate the first adapter parameter: {source}#L{declaration_line}")
                 paired_adapter_lines[source].add(declaration_line)
         libraries[source, component][row["package"]] = row["library_line"]
@@ -834,7 +841,9 @@ def adapter_source_links(base, refresh=False):
             current = href + "#" + old_anchor
             wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
             display_label = match[1]
-            if eid and (eid in migrated_ids or row.get("typed")) and label in row.get("old_routes", ()):
+            if eid and label in row.get("document_routes", {}):
+                display_label = "`" + row["document_routes"][label] + "`"
+            elif eid and (eid in migrated_ids or row.get("typed")) and label in row.get("old_routes", ()):
                 display_label = "`" + row["public_path"] + "`"
             if current != wanted or display_label != match[1]:
                 if refresh:
@@ -842,9 +851,12 @@ def adapter_source_links(base, refresh=False):
                 else:
                     errors.append(f"{relative_page}: [{label}]({current}) must use [{display_label}]({wanted})")
         if replacements:
-            for start, end, replacement in reversed(replacements):
-                text = text[:start] + replacement + text[end:]
-            outputs[path] = text
+            fragments, cursor = [], 0
+            for start, end, replacement in replacements:
+                fragments.extend((text[cursor:start], replacement))
+                cursor = end
+            fragments.append(text[cursor:])
+            outputs[path] = "".join(fragments)
             result["updated_links"] += len(replacements)
     if errors:
         details = "\n".join("  " + error for error in errors[:20])
@@ -1287,6 +1299,7 @@ def stage_site(target, docs, search_inputs):
 
 
 def main():
+    html_document_names.cache_clear()
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--publish-to", type=Path)

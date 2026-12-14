@@ -28,8 +28,8 @@ merge задаёт limit в модельном слоте отдельного �
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 390 | 678 | 25 |
-| LMX функциональный | 259 | 462 | 19 |
+| LMX процедурный | 380 | 660 | 25 |
+| LMX функциональный | 247 | 445 | 19 |
 | Perl | <span style="color:#176233"><u>242</u></span> | 346 | 16 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -38,61 +38,61 @@ merge задаёт limit в модельном слоте отдельного �
 
 ```lmx
 Squares:
-    int: limit := 0
+    limit :int 0
     Next:
         return: int
         next:
             throws: Stop
-            @: owner := parent()
-            int: i := 0
-            while: i < owner\int\limit
+            owner :@ parent()
+            i :int 0
+            while: i < owner\limit
                 yield: i * i
                 i += 1
             throw: Stop()
 
 Example:
-    int: limit
+    limit :int
     return: @
     run:
-        throws: copy(@Squares\Next\next\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        @: source := (merge(@Squares, (int: limit := limit)))
-        []@: out := []
+        throws: copy(@(Squares\Next\next\throws)) copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        source :@ (merge(@Squares, (limit :int limit)))
+        out :[]@ []
         while: 1
-            int: value := source\Next\next()
-            FxSeqPush\append(out, (value record))
+            value :int source\Next\next()
+            FxSeqPush\append(out, (record(value)))
         catch:
             Stop:
                 return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P23.lm3). 390 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P23.lm3). 380 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Squares:
-    int: limit := 0
+    limit :int 0
     Next:
         return: int
         next:
             throws: Stop
-            @: owner := parent()
-            int: i := 0
-            while: i < owner\int\limit
+            owner :@ parent()
+            i :int 0
+            while: i < owner\limit
                 yield: i * i
                 i += 1
             throw: Stop()
 
 Example:
-    int: limit
+    limit :int
     return: @
     run:
-        throws: copy(@collect\throws)
-        @: source := (merge(@Squares, (int: limit := limit)))
+        throws: copy(@(collect\throws))
+        source :@ (merge(@Squares, (limit :int limit)))
         return: collect(source\Next\next)
 ```
 
-[Полный исходник](source/lmx/P23.lm3). 259 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P23.lm3). 247 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

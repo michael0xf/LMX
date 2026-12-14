@@ -1,0 +1,262 @@
+{
+  "revision": "2026-12-14",
+  "status": "SOURCE_MD_SYNC_PASS",
+  "historical_reports": [
+    "validation/expression_slices_examples_20261202_v5.json",
+    "validation/expression_slices_examples_20261127.json"
+  ],
+  "scope": "Additive expression_slices cohort; no production execution",
+  "examples": 10,
+  "places": 20,
+  "normalization": "LF and exactly one final LF; all other bytes retained",
+  "cases": [
+    {
+      "id": "expression_slices__001_author_slices",
+      "source": "spec/examples/expression_slices/001_author_slices.lm3",
+      "sha256": "b20f51dca61670c83cb1ed9fead25f0c674b26acdcfdf0bc1ac9d45f91db939d",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 1,
+      "line": 40,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": [
+          [
+            0,
+            2,
+            4,
+            6
+          ],
+          [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          [
+            5,
+            4,
+            3,
+            2
+          ]
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__002_slice_omission",
+      "source": "spec/examples/expression_slices/002_slice_omission.lm3",
+      "sha256": "b733261312e5fc70bf8da920b7512cf4a09607562929966f794867ecf937c63f",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 2,
+      "line": 51,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": [
+          [
+            6,
+            5,
+            4,
+            3,
+            2,
+            1,
+            0
+          ],
+          [],
+          [
+            6,
+            4,
+            2,
+            0
+          ]
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__003_lazy_conditional",
+      "source": "spec/examples/expression_slices/003_lazy_conditional.lm3",
+      "sha256": "eae32b019ac7adf7558d2d75d903ce1cec0930640b913ad28d77f25c63be71f9",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 3,
+      "line": 62,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": 42,
+        "unused_arm_calls": 0
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__004_conditional_receiver",
+      "source": "spec/examples/expression_slices/004_conditional_receiver.lm3",
+      "sha256": "65084eeab1d26064f835da909a93ab23869848ed7e0b6b677314e750de8a6061",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 4,
+      "line": 78,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": 42,
+        "unused_arm_calls": 0
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__005_overlap_reverse",
+      "source": "spec/examples/expression_slices/005_overlap_reverse.lm3",
+      "sha256": "90e74a1ec633185fe6195bc358672ea7ce82ab02ce0be367327999e8af835a75",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 5,
+      "line": 94,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": [
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__006_group_rotation",
+      "source": "spec/examples/expression_slices/006_group_rotation.lm3",
+      "sha256": "19aae1c3b6ff1199afaa638d14b56b1a6d76adf574874ea62c2f3f8ef31920ba",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 6,
+      "line": 106,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": [
+          2,
+          3,
+          1
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__007_pointer_neighbor",
+      "source": "spec/examples/expression_slices/007_pointer_neighbor.lm3",
+      "sha256": "a6460de8d4e3a366f9de2d3735279a41804c5763d2da79d3b71b792eac4318db",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 7,
+      "line": 121,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "value": 10
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__008_nested_conditional",
+      "source": "spec/examples/expression_slices/008_nested_conditional.lm3",
+      "sha256": "dc0953f3549f929f227a47e0b8020ca5ece191a80375a886a748c718159337ee",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 8,
+      "line": 133,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "inputs": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "values": [
+          10,
+          20,
+          30
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__009_conditional_bound",
+      "source": "spec/examples/expression_slices/009_conditional_bound.lm3",
+      "sha256": "87e939abbaae7e24fc77f629588cd0d91b242bc9fa968460aaa99649984859e9",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 9,
+      "line": 143,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "inputs": [
+          1,
+          0
+        ],
+        "values": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            2,
+            4
+          ]
+        ]
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    },
+    {
+      "id": "expression_slices__010_slice_zero_step",
+      "source": "spec/examples/expression_slices/010_slice_zero_step.lm3",
+      "sha256": "92c93466d37d5a1cd093d66fdda8a4182515579a3fa2fa2fb47a361653ababdb",
+      "markdown": "spec/examples/expression_slices/README.md",
+      "block": 10,
+      "line": 155,
+      "source_markdown_sync": "PASS",
+      "expected": {
+        "failure": "SequenceStep",
+        "source_unchanged": true
+      },
+      "production_p0": "NOT_RUN",
+      "production_translator": "NOT_RUN",
+      "lmx_runtime": "NOT_RUN"
+    }
+  ]
+}

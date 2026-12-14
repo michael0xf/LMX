@@ -1,5 +1,7 @@
 # Working state without load/cache/dirty publication
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Historical notes · 27 November 2026.** The withdrawn load/cache/dirty, flush and local-publication models are historical, as is the use of `implements` in §4. The single-graph and actual-place requirements remain in force. [Current references](README.md#standalone-status)
 
 **Status:** applied documentation requirement, updated in English through 2026-11-21.

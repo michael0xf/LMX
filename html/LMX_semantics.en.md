@@ -122,7 +122,7 @@ If a method expects a type description (TYPE), data (DATA) or a whole object (WH
 `None` is defined by the receiving type. A type without a definition of `None` does not admit it. There is no universal missing-value encoding, and `0` remains numeric zero and logical false. For example, a Boolean profile may use the range −1…1 with `None = −1`, false = 0, and true = 1; that profile does not determine other types' representations.
 
 <a id="uninit-zero-payload"></a>
-An uninitialized primitive is represented by a record of a distinct absence type. For example, `int: x` retains the `int` requirement, but its graph record contains only a TypeRef to the canonical description of an absent `int` value and **zero value bytes**. It contains neither an unspecified integer nor a reserved cell for a future `int`. Initialized `0`, initialized null pointer `0`, and uninitialized absence are three different cases. This distinction matters when writing a local variable of a call and when addressing the source graph directly.
+An uninitialized primitive is represented by a record of a distinct absence type. For example, `x :int` retains the `int` requirement, but its graph record contains only a TypeRef to the canonical description of an absent `int` value and **zero value bytes**. It contains neither an unspecified integer nor a reserved cell for a future `int`. Initialized `0`, initialized null pointer `0`, and uninitialized absence are three different cases. This distinction matters when writing a local variable of a call and when addressing the source graph directly.
 
 <a id="type-reference-layout"></a>
 ### 2.3. Where a value's type is stored
@@ -138,7 +138,7 @@ LMX_POINTER_SIZE      = sizeof(TypeRef)
 
 The formula describes the record layout in memory. `LMX_POINTER_SIZE` is the platform size of a pointer to a type description; this is not LMX address-operation syntax.
 
-An explicit ready field address such as `@S\int\x` can identify that payload address. Bare `S\int\x` normally supplies a value. An absence record has no payload address from which to step backward. Dense Array elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.
+An explicit ready field address such as `@(S\x)` can identify that payload address. Bare `S\x` normally supplies a value. An absence record has no payload address from which to step backward. Dense Array elements and arbitrary native locals do not acquire individual TypeRef prefixes: their container or place already supplies the type contract.
 
 Within one context, references retain ordinary ownership and lifetime. Restoration in another context finds or creates shared canonical type descriptions and relocates the references to them. Native modules use the same TypeRef representation.
 
@@ -164,14 +164,14 @@ Text, images, decimal notation and machine words become graph values when the ap
 double:
     x := 1.5
     pending
-[3]double: margin := [1.5 2.5 3.5]
+margin :[3]double [1.5 2.5 3.5]
 ```
 
 The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`. This state is called typed absence.
 
 The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. In LMX a number written in the source is an untyped constant. Such constants have special TYPE descriptions. For example, `5` denotes a value. The declaration specifies the type of the place that will hold it.
 
-In `[2][2]double: a := [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly. No intermediate int Array is built for later conversion. This rule applies to the written initializer; an already computed numeric value retains its own type.
+In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly. No intermediate int Array is built for later conversion. This rule applies to the written initializer; an already computed numeric value retains its own type.
 
 <a id="primitive-graph-values"></a>
 #### Finished primitive values throughout the tree
@@ -180,11 +180,11 @@ For every assignment, initializer and supplied argument the graph builder stores
 
 | Written form | Graph contents | Work left for execution |
 |---|---|---|
-| `int: x := 2 + 2` | A leaf `x` with record `{int 4}` inside `int` | Use the value when consuming the declaration |
+| `x :int (2 + 2)` | A directly named leaf `x` with record `{int 4}` | Use the value when consuming the declaration |
 | `x := 2 + 2` | An assignment with a finished right operand `4` | Write to the selected place when the assignment is reached |
 | `send(2 + 2)` | A call with one finished argument `4` | Pass the argument and call `send` |
 | `return: x + (2 + 2)` | A return adding `x` and `4` | Read `x`, add and return the result |
-| `[2 + 2]int: y` | The requirement `[4]int` | Apply the ordinary Array declaration contract |
+| `y :[2 + 2]int` | Source head `[2 + 2]int`, computed extent 4 | Apply the ordinary Array declaration contract |
 
 A numeric constant under `const` with a finished record is also known to the builder. A variable, user call or user operator leaves the part of the expression that depends on it in the graph. For example, `f() + (2 + 2)` retains the call and addition of `4`. Grouping alone executes no user code and makes no write to a destination. Effect order, conditional evaluation and argument group boundaries are preserved. A side effect cannot run at graph construction and an undefined result cannot be assigned an invented value.
 
@@ -196,7 +196,7 @@ The parser's intermediate `literal_spelling` record holds a pointer to the text 
 
 A standalone occurrence of a number has its own name, the full literal spelling including radix notation and suffix. The common slot-address-to-name table preserves this binding when the numeric value replaces the intermediate record. The spellings `7` and `0x7` are distinct keys even when their numeric values coincide. A [string key](#field-name-keys) such as `"0x7"` can supply a name. In `Numbers: 7 7` two slots have the same name `7`. The ordinary `(i)name` rule distinguishes occurrences. Their positions `Numbers[0]` and `Numbers[1]` also select them.
 
-For a standalone number obtained by computation the canonical spelling of the result supplies the name. Thus `2 + 2` gives the name `4`. A leaf with an explicit declaration keeps its name. For `int: x := 2 + 2` in `S` the path `S\int\x` selects the record `{int 4}` named `x`. Accessing a literal by name declares no frame variable. Dense Array elements retain the Array storage contract.
+For a standalone number obtained by computation the canonical spelling of the result supplies the name. Thus `2 + 2` gives the name `4`. A leaf with an explicit declaration keeps its name. For `x :int (2 + 2)` in `S` the path `S\x` selects the record `{int 4}` named `x`. Accessing a literal by name declares no frame variable. Dense Array elements retain the Array storage contract.
 
 ### 2.6. Selecting a conversion
 
@@ -222,7 +222,7 @@ A user Structure serves as its own type in its graph. It has no entry in the pro
 
 Each actor has its own conversion policy. A child inherits it. A message uses the recipient’s policy. See [external runtimes](#external-runtimes).
 
-`lmx: T` declares an ordinary call input. Several inputs and the result may use its value as a type. Each call supplies its own `T`. Structural admission checks the fields and operations the consumer uses.
+`T :lmx` declares an ordinary call input. Several inputs and the result may use its value as a type. Each call supplies its own `T`. Structural admission checks the fields and operations the consumer uses.
 
 To convert a primitive, a method uses a permitted route from its actor’s conversion table. Without such a route, the conversion is rejected. An argument is converted to the input type before the body executes; the result is converted separately to the receiving place’s type. A cached route must retain the same selection.
 
@@ -255,7 +255,7 @@ A written identifier's key contains its length and every original token byte. Ca
 
 Built-in, user and imported names use the same comparison rules. **Interning** stores equal spellings as one shared string in the name table.
 
-The slot-address-to-name table stores graph field names. For example, a free literal `0x7` has the name `0x7`, while the field in `int: x := 7` has the name `x`. The [rule for numbers](#primitive-graph-values) also applies inside expressions. A namespace determines which place a name denotes during the current traversal. The table does not store these resolution results. A graph transfer interns the spellings in the receiving context. Anonymous fields remain anonymous.
+The slot-address-to-name table stores graph field names. For example, a free literal `0x7` has the name `0x7`, while the field in `x :int 7` has the name `x`. The [rule for numbers](#primitive-graph-values) also applies inside expressions. A namespace determines which place a name denotes during the current traversal. The table does not store these resolution results. A graph transfer interns the spellings in the receiving context. Anonymous fields remain anonymous.
 
 <a id="field-name-keys"></a>
 ### 3.4. String keys
@@ -265,13 +265,15 @@ Some system operations select an object by a name supplied as a string. For exam
 When an operation accepts one name, the entire string value forms one key: for example, `"A\\B"` supplies a name containing a backslash. A byte with code 0 (NUL) is invalid in such a key and is rejected before lookup or registration. A zero-length name, a name consisting of two backticks and absence of a name have distinct representations. These rules belong to name operations; ordinary string data retain their own type and contents.
 
 <a id="primitive-declaration-is-the-element"></a>
-### 3.5. Compact primitive records
+### 3.5. Single records and declaration groups
 
-Given a known type and value, the graph builder creates a **terminal primitive record**. In `int: value := 5` the slot `value` inside `int` holds the address of `{int 5}`. Its TypeRef points to the `int` description. The full path inside `S` is `S\int\value`.
+A single `S: x :int 10` stores the named record `{int 10}` directly under S; the value path is `S\x`. The name `x` is in the common `address → name` table. S's `storage` holds a pointer to the value; there is no intermediate `int` field.
 
-The builder folds `int: i := 2 * 3` to `{int 6}`. It keeps the computation in `int: x := f()` or `int: value := other` where `other` is a frame variable. Reading `S\int\x` in the source graph does not call `f`. A [call frame](#data-code-roles) needs an input initializer only when filling the place from that source.
+The group `S: int: x := 10, y := 20` remains a named `int` field containing a dense `[2]int`. Its values are contiguous, and element names come from the same common table. The paths are `S\int\x` and `S\int\y`. Repeated type groups use ordinary occurrence selection, for example `S\(1)int\x`.
 
-An uninitialized primitive has no value bytes. Its TypeRef describes the absence of a value. Paths retain every written level, including `S\context\int\x` and `D\if\int\y`. A slot update preserves the name and the size of the Structure.
+The complete computation in `x :int f()` is retained. Reading its source record through an [explicit path](#path-reads-no-execution) does not itself run `f()`. An actual argument suppresses the default when a call place is filled. If the common rules cannot fill a required place, the call fails; a formal record without a default is not a finished value.
+
+Modifiers and control forms retain their written nesting, so paths through `context:` or `if:` include those Structures. Source restoration distinguishes a single record from a declaration group rather than inserting a type head between every owner and field.
 
 <a id="construction"></a>
 ## 4. Written forms and their boundaries
@@ -285,9 +287,9 @@ A semicolon follows its common rule inside a bounded body: `(1; 2)` and the body
 ### 4.1. What the source graph contains
 
 <a id="complete-source-graph"></a>
-The source graph holds Structures, their fields and retained comments. The role of a Structure determines whether it is read as data, a declaration, a method call or an expression. For example, `int: x := calculate()` lets a reader inspect the call `calculate()` itself. Neither building the graph nor following the path to the call runs the method.
+The source graph holds Structures, their fields and retained comments. The role of a Structure determines whether it is read as data, a declaration, a method call or an expression. For example, `x :int calculate()` lets a reader inspect the call `calculate()` itself. Neither building the graph nor following the path to the call runs the method.
 
-A terminal primitive record has a compact representation. In `int: count := 7`, the containing slot refers to the arena record for the initialized `int` value, and the name table associates `count` with the slot. Thus `S\int\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.
+A terminal primitive record has a compact representation. In `count :int 7`, the containing slot refers to the arena record for the initialized `int` value, and the name table associates `count` with the slot. Thus `S\count` selects the value itself. Ready pointer values have the same primitive treatment. Their declared pointer type and stored address remain distinguishable from the address of the pointer variable.
 
 Forms used as calls, modifiers, `import`, `copy` and `merge` remain written Structures after their results have been obtained. Execution changes working places or produces explicit result values while preserving the program’s source graph.
 
@@ -304,7 +306,7 @@ First identify the operation. It determines the role of each field.
 
 | Form | What the name means |
 | --- | --- |
-| `int: x := 5` | Declare a variable `x` with initial value `5` |
+| `x :int 5` | Declare a variable `x` with initial value `5` |
 | `x := calculate()` | Select the existing place `x` and store the result of `calculate()` there |
 | `Signature :: description` | Name a description of inputs and result `Signature` |
 | `catch` with a failure name | Identify the failure to handle |
@@ -362,9 +364,9 @@ A standalone anonymous CODE block runs in the current activation with nested vis
 Holder:
     return: int
     anon:
-        int: r := 0
+        r :int 0
         ---
-            int: q := 4
+            q :int 4
             r := q
         return: r
 ```
@@ -372,29 +374,54 @@ Holder:
 `Holder\anon()` returns 4: the nested block updates r in the same call. A standalone empty group does nothing. A group on the left of assignment specifies multiple destination places.
 
 <a id="receiver-args-only"></a>
-### 5.5. Declaring a variable
+### 5.5. Single declarations and type groups
 
-The current Structure gives an unknown atom its type. This applies equally to `int`, `double`, Arrays, pointers and user Structures. Declarations require no separate operator. Write `:=` for a named initializer.
+The single form `a :int 5` declares a named place requiring `int` with value `5`. The colon adjoins the type; spaces separate the name and value. `a :T b` uses a previously obtained descriptor T. In an ordinary stream, `a T b` remain three values. Declaration operators are valid in DATA and CODE; in CODE they create local places of the current call.
 
 ```lmx
-int:
-    x
-    a := 1
-    b := a
-Struct:
-    first := other
-    second := first
+count :int 1
+limit :int 12
 ```
 
-Here `x` is an uninitialized `int`. Both `a` and `b` have type `int`. Both `first` and `second` have type `Struct` even if `other` has a different type. The value must pass ordinary admission. `[]int: items` constructs an Array even without an initializer. To supply initial values write `[]int: items := [1 2 3]`.
+These are direct storage fields: `Object\count` has no intermediate type step. Use this form for published fields and for a single declaration. A formal without its own default is written `arg :int`; the call contract determines actual data and ordinary filling sources. Failure to fill a required place is an error.
 
-A known name keeps its meaning. Inside `int`, `for` is still a control form and assignment to a bound name writes its selected place. Call namespace traversal visits declarations and modifiers. A frame sees the short name `x` while the graph path includes `int`. An ambiguous name at that level requires the occurrence prefix `(i)`. Equal graph names do not merge Structures automatically.
+```lmx
+Object:
+    int:
+        count := 1
+        limit := 12
+    return: int
+    remaining:
+        return: limit - count
+```
 
-**Computed head.** Declaring `lmx: T` allows the value of `T` to serve as a type.
+A type group remains a dense `[2]int` under the name `int`: values are contiguous, and element names come from `address → name`. Its explicit element path is `Object\int\count`. The traversal exposes `count` and `limit` to the frame under the common visibility rules through types and modifiers. Groups of two or more variables remain grouped when each field does not need a direct published name.
+
+```lmx
+int: a b c := 1
+```
+
+The grouper separates `a`, `b` and `(c := 1)`: the value `1` belongs only to c. Two initializers may use `int: a := 1, b := 2`. Supplied arguments suppress their corresponding defaults; computed types and values materialize under the common frame-filling rules.
+
+Ordinary `Struct:` declares a user Structure in DATA and does not turn unknown atoms into variables of type Struct. Variables holding structured values use `lmx` or typed pointers. Assignment preserves an existing place's type. Repeated declarations do not merge: once another same-name declaration appears at the same level, selection uses an explicit occurrence number.
+
+<a id="computed-type-head"></a>
+#### Computed declaration types
+
+```lmx
+Identity:
+    T :lmx
+    arg :T
+    return: T
+    identity:
+        return: arg
+```
+
+T's value describes the type of arg and the result. An ordinary generic call substitutes the descriptor under the common operation-type rules. `return: T` does not mean an `lmx` result. An independent `T2 :lmx` can be declared; no `any` type is introduced. `context` separately enables context binding and requires a stated type.
 
 ```lmx
 Arithmetic:
-    lmx: T
+    T :lmx
     T:
         a
         b
@@ -404,61 +431,55 @@ Arithmetic:
         return: a * b + c
 ```
 
-Binding `T` first gives the three inputs and the result one computed type for one algorithm. Independent inputs `lmx: T` and `lmx: T2` are also possible. Both `type(sample): arg` and `return: type(sample)` compute a whole type. In `[](n)int` and `@(n)int` only a constructor parameter is computed. A generic algorithm needs no dynamic binding. See [§ 13.1](#references) for choosing among algorithms.
+Here T resolves as a descriptor variable, so `T:` is a `[3]T` declaration group. It does not redeclare the user Structure referenced by T. The concrete type and dense storage are created after the required values become available in the frame.
 
-| Form | Declaration |
-| --- | --- |
-| `int: x := 5` | An int variable initialized to 5 |
-| `int: x` | An int variable without a value |
-| `@: p := @Object` | A universal pointer with Object's address |
-| `@Model: p := @Object` | A pointer whose target must satisfy Model |
-| `@int: p` | A pointer to int without a value |
-| `[]int: values := [1 2 3]` | An Array of int elements |
-| `[2][5]Model: values` | An Array with fixed dimensions and a Model requirement on its elements |
+```lmx
+LikeSample:
+    sample :double
+    arg :type(sample)
+    return: type(sample)
+    identity:
+        return: arg
+```
 
-Variables, heads and methods may share a name at one lexical level. A reference requires an `(i)` prefix when the applicable set has more than one declaration of that name. Executing the same written declaration again in a loop or another call is allowed. A nested declaration can shadow an outer one. A form containing a value itself, such as `int: 54554878477838734`, checks whether it is admissible as int and returns the value or fails.
-
-Without an initializer, a primitive has typed absence: it can be written as `nil: int`, or `nil` where the type is known. This also applies to pointers; `@: p := 0` already contains a value, the null address. Comparison with nil checks absence. An input without an explicit argument can receive a value under the binding rules or remain absent. `required` demands an explicit argument on every call. See [binding](#context) and [qualifiers](#qualification).
-
-Executing an Array declaration always creates its descriptor; individual elements may remain uninitialized. `[]: pending` and `[]T: pending` create dynamic Arrays, while fully fixed extents allocate storage without capacity. Without an element type, `[]` stores bytes. Named and anonymous initializers check elements alike: `[]int: [1 2 3]` creates an anonymous Array, and `[]Model: [@Model @Model]` preserves reference identities. See [Arrays](#arrays).
-
-In a type position `[5]T` specifies an Array and `@T` a pointer. In an expression `T[5]` indexes a value and `@x` takes an address. `[n]T: args` declares an Array while `T[n]: args` calls the target selected by indexing. `S\(5)T` selects occurrence 5 of the named field. In a type head `@(2)T` means `@@T`. In a result expression `@(x + 1)` gives the address of a computed value.
+A computed description preserves its source expressions and lexical bindings. Each execution produces a concrete type in the frame's local type descriptor. That descriptor is itself a Structure subject to `satisfies`; it does not automatically become a process-wide shared type.
 
 <a id="colon-declares"></a>
-#### 5.5.1. A Structure and a variable
+#### 5.5.1. Structures and variables
 
-In DATA, `Name: tail` creates a Structure with the specified contents. `timeout: ms: int: time := 500` defines the path `timeout\ms\int\time`; `i: int: 5` creates Structure i containing an int form. A variable i is declared as `int: i := 5`. In CODE, `i: 5` calls i; a numeric variable is changed with `i := 5`.
+In DATA `Name: tail` creates an ordinary Structure with its written content. `timeout: ms: time :int 500` gives the path `timeout\ms\time`: a single declaration inserts no `int` level. The operator `i :int 5` declares a variable; an ordinary `Model:` does not impose its type on every unknown atom inside. In CODE `i := 5` writes an existing place, while call syntax requires a callable target.
 
 ```lmx
 Model:
-    int: a := 1
+    a :int 1
 Holder:
-    Model: x
+    model :@Model @Model
 ```
 
-In `Holder` the known Structure `Model` gives `x` its type. Its path is `Holder\Model\x`. Write `@Model: p` for a pointer with a `Model` requirement.
+Here `Holder\model` is a pointer variable with the `Model` requirement. An ordinary nested `Model:` remains a Structure; its head alone declares no variable of type Model. Typed pointers and `lmx` provide variables for structured values.
 
-`Struct1: Struct2` retains a reference to the existing Struct2 with its parent; fields are not copied. `Struct1: (Struct2 a b c)` retains one anonymous group: its a differs from a field reached through Struct2. An unresolved B in `A: B` does not become a reference when B is declared later; forward and cyclic relationships use available bases and explicit paths.
+`Struct1: Struct2` stores a reference to existing Struct2 and preserves the target’s parent; it copies no fields. `Struct1: (Struct2 a b c)` contains one anonymous group. An unresolved B in `A: B` does not become a reference merely because B is declared later; available bases and explicit paths construct forward and cyclic links.
 
-Group boundaries are preserved:
+Group boundaries remain intact:
 
-| DATA form | Content of A |
+| DATA form | Contents of A |
 | --- | --- |
 | `A()` | No fields |
 | `A: ()` | One empty anonymous Structure |
-| `A(int: x := 1)` | Structure `int` with field `x` |
-| `A: (int: x := 1)` | An anonymous group containing Structure `int` with field `x` |
+| `A(x :int 1)` | The directly named primitive leaf `x` |
+| `A: (x :int 1)` | One anonymous group containing leaf `x` |
+| `A: int: x := 1, y := 2` | Group `int`, a dense `[2]int` Array |
 
-Repeating a Structure declaration, even an empty one, creates another occurrence; select the required one by index. A Structure's name is a permanent binding, so `Struct1 := Struct2` cannot rebind it. Use a pointer variable for a target that can change.
+A repeated Structure declaration, even an empty one, creates another occurrence. Once a same-named place appears on the same level, an ambiguous reference requires `(number)name`. An ordinary Structure’s name is permanently bound; a pointer variable provides a mutable target.
 
 <a id="ordinary-var"></a>
 #### 5.5.2. Names and retained bodies
 
-`data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. The name does not automatically denote the current call's DATA. `data := p` is valid for a mutable variable. `D\int\x` addresses the selected D, while [`up.int\x`](#node-context) addresses the method's lexical environment.
+`data` is an ordinary valid name. In DATA, `data(...)` retains a Structure; in CODE, it calls it. The name does not automatically denote the current call's DATA. `data := p` is valid for a mutable variable. `D\x` addresses the selected D, while [`\x`](#node-context) addresses the method's lexical environment.
 
 ```lmx
 Context:
-    int: n
+    n :int
     return: int
     put:
         return: n
@@ -472,12 +493,12 @@ In CODE, `x: j` requires a callable target x. A later `return: x` or a same-name
 <a id="forms-declare-or-call"></a>
 #### 5.5.3. Declaration, assignment and call
 
-`int: x := 5` initializes an unknown `x`, `x := 5` updates a resolved place and `f(5)` calls `f`. Inputs and locals bind to the working places of the call. The source graph gains no hidden fields.
+`x :int 5` initializes an unknown `x`, `x := 5` updates a resolved place and `f(5)` calls `f`. Inputs and locals bind to the working places of the call. The source graph gains no hidden fields.
 
 <a id="assignment-inside-expression"></a>
 ## 6. Expressions and operations
 
-An expression (**Expression**) is an LMX Structure used as executable code to obtain a value or perform operations. The [grammar](LMX_grammar.en.md#expression) describes its four structural written forms.
+An atom stream is LMX storage, an Array of pointers, and is not itself an expression. It may contain values and individual expressions. An expression relates an operation to its operands: a unary operation is a Structure with one operand, a two-sided operation with two, and the head name denotes the operator. The [grammar](LMX_grammar.en.md#expression) defines their structural spelling.
 
 Within an expression, parentheses, short form and block form are **fully equivalent**: they group the same contents. Square brackets hold Array operations in the same structural LMX representation; their contents recursively admit every written form, including nested square brackets.
 
@@ -495,6 +516,9 @@ LMX precedence extends C: every operation with a C counterpart keeps that operat
 
 | Family | Operations | Association |
 | --- | --- | --- |
+| User operators | Explicitly registered `sys.operators` forms | Highest precedence class |
+| Place address | Prefix `@` | Before dereferencing |
+| Dereferencing | Postfix `@` | Before path `\` |
 | Postfix | Calls, indexing/slicing, field access, postfix updates | Left |
 | Prefix | Unary `+`, `-`, `!`, `~`, updates and address operations | Right; power has the directional rule below |
 | Multiplicative | `*`, `/`, `%` | Left |
@@ -559,20 +583,14 @@ A declaration executed inside an expression follows ordinary declaration and typ
 <a id="operand-receiver"></a>
 ### 6.2. User operations and grouping
 
-Built-in and user-defined operators follow the same grouping rules. In both cases precedence helps determine which arguments belong to an operation. Computing the result also requires knowing what the operation does.
+A user operation is registered in `sys.operators`. Registration describes a unary or two-sided form, including the attachment side for a unary form. The translator uses the registered descriptions. An `operatorPriority` field in DATA no longer makes a method an operator. User operations occupy the highest expression-precedence group; address, dereference, call and path attachment retain their structural rules.
 
-The graph builder knows all **built-in kernel operators**, including those spelled with letters. It [folds finished primitive values](#primitive-graph-values) throughout the tree. For example, `send(2 + 2)` retains the call with argument `4`. A name bound to a known numeric constant under `const` participates in folding just like the number itself.
-
-A **user-defined operator** is implemented by a program method. The builder can determine its precedence but does not run the method. An expression with such an operator therefore remains in the graph until execution even if both operands are numeric literals.
-
-A user operator has one template. Its DATA starts with an `lmx` input for the common operation type. The `operatorPriority` marker sets precedence and separates the two sides. At most one left operand may appear between that input and the marker and one right operand after it. The names are arbitrary. Operand and result types follow ordinary declaration rules.
+A storage record in `sys.operators` contains `operation :@`, the ordinary method’s address, and `template :lmx`, a reference to its form Structure. Template fields `left :int` and `right :int` describe the sides: 0/1 is prefix, 1/0 suffix, and 1/1 two-sided; 0/0 is not an operator. One method may have several registrations. Automatic type and depth arguments are not operand sides. The translator obtains registration addresses before execution; native L2 does not look them up by string names.
 
 ```lmx
 operators:
-    lmx: T
-    T: left
-    operatorPriority: "*"
-    T: right
+    T :lmx
+    T: left right
     return: T
     acceleration:
         if: left = nil
@@ -582,20 +600,13 @@ operators:
             return: left * 2
 ```
 
-Here `"*"` specifies multiplication precedence. At each use, an absent declared side receives `nil` and counts as unsupplied. No previous value fills it. A written numeric zero has a record with an address. Thus `acceleration 8` gives 4, `8 acceleration` and `8 acceleration 3` give 16, and `0 acceleration 8` gives 0. Execution checks `required: right` only on entering the first branch.
+This is one ordinary body with the common argument and result rules. Ordinary calls and explicitly registered operator forms may use it. Registration associates operand sides with inputs; argument names are unrestricted. Operator notation alone requires no duplicate body or signature.
 
-With both sides declared, each use determines the form subject to the requirements in DATA.
+The grouper selects occurrences without executing them. The common type is determined from available operands by the ordinary rules, including contextual literal conversion. Its descriptor is automatically substituted into the corresponding generic-method input for ordinary call notation as well. An explicit depth is passed as the ordinary final `depth := val` argument; its expression is evaluated once in the original frame.
 
-| Requirement | Admitted forms |
-| --- | --- |
-| None | Prefix, suffix, infix |
-| `required: left` | Suffix, infix |
-| `required: right` | Prefix, infix |
-| `required: left right` | Infix |
+In an admitted registered form, an omitted side receives `nil` and remains unsupplied for `required`; an old value does not replace the missing side. A written numeric `0` is a supplied value. `required` retains its call-time check and its executable CODE check. No separate `isArgument` is introduced.
 
-Grouping binds at most one occurrence on either available side according to precedence. A multi-field group occupies one position. This step does not execute the method body. The available operands determine one common operation type using ordinary conversions, including those for numeric literals. Both orders of `int` and `double` give `double`. Passing a single `lmx` reference to this type first sets the internal left count to 1 while the external count is still 0. Operand binding then follows ordinary call rules. Only an explicitly supplied depth adds a final named argument `depth := n`. The first argument `someLmx` consumes no left operand from the stream. Omitting the left side still puts the right operand in its own place. The depth expression is evaluated once in its original context. Omitting the modifier supplies no `depth := 0`.
-
-The selected operation determines each occurrence's role: VALUE, PLACE, DATA or a retained expression. Grouping selects the occurrences, and the operation obtains their contents according to those roles: a numeric VALUE supplies a number, while a PLACE denotes a writable location.
+Unary notation adjoins its operand, while two-sided notation has spaces. For example, with the corresponding exact names registered for the body above, `` `acceleration`8 `` yields 4, `` 8`acceleration` `` yields 16, and `` 8 `acceleration` 3 `` yields 16. These are uses after registration, not a new spelling for the registration API.
 
 <a id="expression-structural-grouping"></a>
 #### 6.2.1. Expression and array boundaries
@@ -643,7 +654,7 @@ The values are 14 and 20 respectively. This is a change in grouping order, not a
 
 At runtime the method determines each argument’s role. It obtains a VALUE once on demand, selects a destination for PLACE and reads data or declarations for DATA. To execute a retained body the method uses the common evaluator `sys.eval`. This leaves the other arguments unevaluated.
 
-Reading a template or signature as DATA does not execute bodies, initializers or conversions. For example, `int: x := f()` describes an int input without calling f. Checking with `satisfies` is a separate operation: it runs any `test` under the [type-checking rules](#admission).
+Reading a template or signature as DATA does not execute bodies, initializers or conversions. For example, `x :int f()` describes an int input without calling f. Checking with `satisfies` is a separate operation: it runs any `test` under the [type-checking rules](#admission).
 
 Grouping and reference transport retain the original `{type value}` records, their identities, types and parent. Array elements retain their ordinary representation; `[]@` and lmx remain distinct types.
 
@@ -667,7 +678,7 @@ The traversed axis extents of Arrays must match; the receiving method checks the
 ### 6.3. Looking up an operation priority
 
 <a id="expression-priority"></a>
-`sys.priority(name)` accepts one LMX string and returns the ready priority of the available built-in or structurally discovered user operation. Its signature can be described as `PrioritySignature :: ([]char: name; return: int)`. The source call uses `sys.priority`. Declaring that signature creates no implementation.
+`sys.priority(name)` accepts one LMX string and returns the ready priority of the available built-in or structurally discovered user operation. Its signature can be described as `PrioritySignature :: (name :[]char; return: int)`. The source call uses `sys.priority`. Declaring that signature creates no implementation.
 
 To find the operation, the method compares the supplied string's length and bytes. Thus `"+"` denotes ordinary addition, while a string containing backtick-plus-backtick supplies a different key. Two equal strings give the same answer even when stored at different addresses. Unary or postfix use in the surrounding expression does not by itself change the priority returned for that key.
 
@@ -787,7 +798,7 @@ MatrixPowerValues:
     return: @
     run:
         throws: copy(@`[**]`\throws)
-        [2][2]int: a := [2 1 0 3]
+        a :[2][2]int [2 1 0 3]
         return: (a [**] 0, a [**] 1, a [**] 2, a [**] 3, a [**] 5)
 ```
 
@@ -831,7 +842,7 @@ A declaration introduces a name; a use does not. DATA declarations become visibl
 
 Distinct same-name declarations retain separate places in DATA and CODE. A frame reference, path step, call target or named actual uses `(i)name` when more than one declaration of that name is applicable. A nested declaration can shadow an outer one. Executing one original declaration again is ordinary repeated execution.
 
-With DATA `int: a / int: b`, CODE `int: fresh := 5` declares a new head with field fresh. With DATA `int: x := 3`, reaching CODE `int: x := touch()` creates a second place at the same frame level. After the declaration, `(0)x` and `(1)x` identify separate places. `return: int` describes the shared TYPE of two int heads. The path `S\(i)int\x` selects the physical head occurrence.
+With DATA `int: a b`, CODE `fresh :int 5` introduces a separate local fresh. With DATA `x :int 3`, reaching CODE `x :int touch()` creates a second place at the same frame level; `(0)x` and `(1)x` then select different places, while bare x is ambiguous. `return: int` describes the result type. Single same-named graph fields are selected by `S\(i)x`; paths retain a group head only where that group is actually written.
 
 A method described earlier in DATA can use a later sibling after that DATA has been completed before the method's execution. This does not permit an earlier direct DATA atom to refer forward to a declaration not yet visible, nor make a future CODE local available before its declaration is reached.
 
@@ -858,8 +869,8 @@ One Structure can store several same-name fields and supply several input places
 
 ```lmx
 Model:
-    int: x := 5
-    int: x := 8
+    x :int 5
+    x :int 8
     return: int
     read:
         return: (1)x
@@ -871,7 +882,7 @@ Model:
 | `Model\read(5,8)` | Supply two values by position and return 8. |
 | `Model\read((0)x := 5, (1)x := 8)` | Supply both values to explicitly selected named positions. |
 
-In the body, `return: x` would be ambiguous. In `Model\read(x := 5)`, the receiving name is ambiguous. Using `(0)x := …` twice is duplicate supply to one position. Likewise, `int: a := 1` and `int: a := 2` declare distinct places, and a later `(1)a := 9` writes to the selected place.
+In the body, `return: x` would be ambiguous. In `Model\read(x := 5)`, the receiving name is ambiguous. Using `(0)x := …` twice is duplicate supply to one position. Likewise, `a :int 1` and `a :int 2` declare distinct places, and a later `(1)a := 9` writes to the selected place.
 
 <a id="call-receivers"></a>
 <a id="structural-call"></a>
@@ -894,21 +905,21 @@ The following example combines two DATA definitions with three subsequent CODE c
 
 ```lmx
 Counter:
-    int: steps := 0
+    steps :int 0
 
 Step:
-    int: x := 5
+    x :int 5
     add:
-        Counter\int\steps := Counter\int\steps + x
+        Counter\steps := Counter\steps + x
 
 Step\add()
 Step\add(x := 2)
-call(@Step\add)
+call(@(Step\add))
 ```
 
 These three independent calls leave Counter's steps equal to 12: they use 5, 2 and 5. Between these calls the preceding Step DATA activation has ended, so the later call starts from its ordinary source. `Step()` would execute Step itself. It would not select add automatically.
 
-A whole-value read of a callable invokes nothing. An explicit path reads the selected field, including the record of a computed declaration, without executing it. A bare input x in an active call reads the selected logical place; `D\int\x` addresses the original graph. Equal initial values do not make those the same place.
+A whole-value read of a callable invokes nothing. An explicit path reads the selected field, including the record of a computed declaration, without executing it. A bare input x in an active call reads the selected logical place; `D\x` addresses the original graph. Equal initial values do not make those the same place.
 
 <a id="data-root-declaration-execution"></a>
 #### 7.2.3. Declarations under modifiers and explicit paths
@@ -933,7 +944,7 @@ The later Call can find Inner by its bare name, but it cannot obtain a result fr
 | `D\Inner()` | Fail field selection: D has no direct physical Inner field. |
 | `D\const\Inner()` | Find the same Inner by path; no result is available for the same reason. |
 
-A pointer call to that Inner and `call(@D\const\Inner)` use the same actual parent and cannot supply a result either. The failure occurs before Inner's body runs. Obtaining or storing its address never changes its parent.
+A pointer call to that Inner and `call(@(D\const\Inner))` use the same actual parent and cannot supply a result either. The failure occurs before Inner's body runs. Obtaining or storing its address never changes its parent.
 
 Without const, Inner is a direct child of D. Its DATA then contains `return: int`, so `D\Call()` can obtain 7 from `Inner()`. The declared name is permanently bound in the frame in both versions. Frame modifiers do not apply to direct graph access through `\`. [The guide](LMX_semantics_guide.en.md#data-name-and-explicit-path) shows both complete forms.
 
@@ -943,10 +954,10 @@ Preparing declarations does not run all stored operations. `import`, `copy` and 
 
 The [frame model](#retained-data-frame) distinguishes an owned input place from the place of an outer lexical variable. An omitted input may obtain its value from an active frame. Writing the input leaves the source place unchanged.
 
-A signature describes input requirements; it does not execute their declarations as a body. `int: x := compute()` contributes the int requirement, with a retained default, but reading the signature does not run compute. A nonprimitive formal uses a reference requirement such as `@Model: p` and ordinary admission; transport itself performs neither an implicit merge nor C aggregate copying.
+A signature describes input requirements; it does not execute their declarations as a body. `x :int compute()` contributes the int requirement, with a retained default, but reading the signature does not run compute. A nonprimitive formal uses a reference requirement such as `p :@Model` and ordinary admission; transport itself performs neither an implicit merge nor C aggregate copying.
 
 <a id="removed-builtins"></a>
-Call forms express these relationships directly: data is an ordinary user name, `up.` denotes the executing method’s lexical scope, and call accepts a target and optional actual material. A callable is defined by an ordinary Structure, while `::` declares a named contract for its type.
+Call forms express these relationships directly: data is an ordinary user name, `\` denotes the executing method’s lexical scope, and call accepts a target and optional actual material. A callable is defined by an ordinary Structure, while `::` declares a named contract for its type.
 
 <a id="fn-signature"></a>
 ### 7.4. Named positional signatures
@@ -961,12 +972,12 @@ In the following three examples, the description is written directly to the righ
 ```lmx
 SumSignature :: (int: a b; return: int)
 SameSignature :: (int: first := 7, second := computeDefault(); return: int)
-WithHelper :: (int: x := computeDefault(); Helper(int: internal := 3), return: int)
+WithHelper :: (x :int computeDefault(); Helper(internal :int 3), return: int)
 ```
 
 SumSignature and SameSignature have the same signature type: two int inputs and an int result. The names a, b and first, second may differ, as may the written defaults. Matching depends on the type requirements and their order. All parts of an Array, pointer or qualified type requirement are preserved.
 
-Reading a description extracts requirements from its declarations. For example, `int: x := computeDefault()` describes one int input, while the computeDefault call remains unexecuted in the source description. WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this signature.
+Reading a description extracts requirements from its declarations. For example, `x :int computeDefault()` describes one int input, while the computeDefault call remains unexecuted in the source description. WithHelper also has one int input and an int result: Helper is a nested Structure definition, so its internal field does not become an input of this signature.
 
 **Fourth example: a description in a separate Structure.** This is another way to write the first example:
 
@@ -1001,7 +1012,7 @@ SumContext:
     sum:
         return: a + b
 
-@SumSignature: sumPtr := @SumContext\sum
+sumPtr :@SumSignature @(SumContext\sum)
 ```
 
 `sumPtr(a := 2, b := 3)` calls SumContext\sum and yields 5. SumSignature describes its input and result requirements; execution uses the body of the method that sumPtr points to. Defaults, argument requiredness, `context` permissions and declared failures also belong to that method. Using the signature preserves its ordinary execution behavior.
@@ -1013,24 +1024,24 @@ To check a callable Structure C against a signature, `satisfies` reads its input
 
 Names, initializer values and body trees are not signature match criteria. Positions are not rearranged by names. The fact that a particular call could convert actual values does not permit skipping or permuting declared signature positions. Hidden native arguments, external names and CODE locals are not additional explicit inputs.
 
-After `lmx: T`, `context: T: x` occupies an ordinary input position in DATA. A signature or partial call preserves the type expression and its environment. Substitution supplies the type required for `x`.
+After `T :lmx`, `context: x :T` occupies an ordinary input position in DATA. A signature or partial call preserves the type expression and its environment. Substitution supplies the type required for `x`.
 
 A structural model specifies field names and types. With a Consumer, `satisfies` checks the fields that Consumer uses; without one, the model supplies the requirements. A `return` field or a name ending in Signature does not turn a model into a positional signature. For example, an input-and-result model can be written as follows:
 
 ```lmx
 PrioritiesTemplate:
-    []char: name
+    name :[]char
     return: int
 
 Priorities:
-    []char: name
+    name :[]char
     return: int
     lookup:
         return: sys.priority(name)
 
 PrioritySignature :: @PrioritiesTemplate
-@PrioritiesTemplate: priorities_data := @Priorities
-@PrioritySignature: priority_fn := @Priorities\lookup
+priorities_data :@PrioritiesTemplate @Priorities
+priority_fn :@PrioritySignature @(Priorities\lookup)
 ```
 
 The structural template requires no lookup field. When checking the full Priorities with a Consumer, the fields used by that Consumer are checked. PrioritySignature compares the callable's ordered input and result types; its inputs belong to its parent, not to fields physically inside lookup. A merge composition preserves the copied method's corresponding parent through its shared map without executing lookup when reading the source.
@@ -1041,16 +1052,16 @@ The structural template requires no lookup field. When checking the full Priorit
 A **public label** is an input name in the signature description. In a call through a pointer constrained by that signature, the label first selects a signature position and then the implementation's input at the same position. The implementation's input names may therefore differ. A direct call uses those implementation names; a call through the signature does not treat them as fallback names for its public labels.
 
 ```lmx
-SelectSignature :: (int: count; []char: text; return: int)
+SelectSignature :: (count :int; text :[]char; return: int)
 
 First:
-    int: n
-    []char: s
+    n :int
+    s :[]char
     return: int
     select:
         return: n
 
-@SelectSignature: chosen := @First\select
+chosen :@SelectSignature @(First\select)
 ```
 
 `chosen(text := "x", count := 3)` maps text to First's second input s and count to its first input n, yielding 3. The actual expressions still run in written order. Direct `First\select(s := "x", n := 3)` uses the implementation labels. The public call cannot use n unless that label is also declared by its signature.
@@ -1147,7 +1158,7 @@ An admitted explicit argument sets the input value; its original initializer is 
 
 Omission follows the [frame filling rules](#retained-data-frame). A value from an active lexical frame is available even if the source declaration lacks an initializer.
 
-The selected implementation supplies the initial value for a new place of its own. For example, `int: i := 2 * 3` already holds `6` by the time of the call. In `int: j := f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed.
+The selected implementation supplies the initial value for a new place of its own. For example, `i :int (2 * 3)` already holds `6` by the time of the call. In `j :int f()` the graph retains the call `f()`. Entering the method does not trigger it. It runs in the frame if the initial value of `j` is needed.
 
 The caller’s locals do not override this source. When the place has neither a ready value nor an initializer, dynamic filling may be available if permitted. Without an admissible source the place remains uninitialized.
 
@@ -1156,17 +1167,17 @@ An input's `required` checks explicit supply during call selection. In CODE, it 
 <a id="declaration-arguments"></a>
 ### 7.7. Passing a declaration for later execution
 
-A declaration Structure supplied as an actual is **a DATA Structure**. The supplied value is the complete form, including its internal name and initializer. Passing it does not execute the initializer. This applies equally to `int: item := expression` and `int(item := expression)`. An ordinary `Producer()` actual remains a CODE call, and an anonymous Structure is passed under its actual receiving contract rather than called merely because it is a Structure.
+A declaration Structure supplied as an actual is **a DATA Structure**. The supplied value is the complete form, including its internal name and initializer. Passing it does not execute the initializer. This applies equally to `item :int expression` and `int(item := expression)`. An ordinary `Producer()` actual remains a CODE call, and an anonymous Structure is passed under its actual receiving contract rather than called merely because it is a Structure.
 
 The ordinary outer positional/name mapping selects the receiving variable. The declaration's internal name is never searched for in the callee's inputs.
 
 | Actual | Selected input | Preserved value |
 | --- | --- | --- |
-| `int: item := producer()` | Next positional input | The complete declaration Structure |
-| `step := int: item := producer()` | The outer label step | The same complete form, still declaring item |
+| `item :int producer()` | Next positional input | The complete declaration Structure |
+| `step := item :int producer()` | The outer label step | The same complete form, still declaring item |
 | `step := @S` | The same outer label step | The whole pointer under step's requirement |
 
-For reference inputs a and then b, `g(int: b := producer())` supplies the declaration to a. Its internal name remains b, but producer has not run. To supply it to b, write `g(b := int: b := producer())`. Renaming the inner declaration changes the stored form. The receiving input and the argument order stay the same. Through a signature-constrained reference, only the outer label uses the public-label map.
+For reference inputs a and then b, `g(b :int producer())` supplies the declaration to a. Its internal name remains b, but producer has not run. To supply it to b, write `g(b := b :int producer())`. Renaming the inner declaration changes the stored form. The receiving input and the argument order stay the same. Through a signature-constrained reference, only the outer label uses the public-label map.
 
 The formal keeps its requirement: `satisfies` checks the supplied declaration Structure against it. The initializer result does not replace that Structure, its internal type does not replace the formal's type, and the argument is not remapped to another position. For a target with no inputs, one declaration is an excess argument and is rejected without running its initializer. An applicable conversion converts the supplied Structure rather than executing its stored initializer.
 
@@ -1191,26 +1202,26 @@ cycles:
             body()
 
 numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: up.int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        up.int\position += 1
-        return: up.int\position
+        \position += 1
+        return: \position
     demo:
-        up.int\position := 0
-        int: total := 0
-        cycles\iterate: int: item := numbers\next()
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
             item *= 2
             total += item
         return: total
 ```
 
-The call is `numbers\demo()`. Both next and demo take their result description from numbers. The explicit `up.int\position` accesses its persistent graph field, and demo resets it to zero. Cycles is declared before numbers refers to it.
+The call is `numbers\demo()`. Both next and demo take their result description from numbers. The explicit `\position` accesses its persistent graph field, and demo resets it to zero. Cycles is declared before numbers refers to it.
 
-The first argument of iterate is the whole `int: item := numbers\next()` declaration, assigned by position to iteration. The second is the associated body, assigned to body. These input names do not select same-named parts inside the supplied Structures. `iteration()` explicitly calls next once and establishes or updates item. `body()` doubles that same item and directly changes the original live total from demo.
+The first argument of iterate is the whole `item :int numbers\next()` declaration, assigned by position to iteration. The second is the associated body, assigned to body. These input names do not select same-named parts inside the supplied Structures. `iteration()` explicitly calls next once and establishes or updates item. `body()` doubles that same item and directly changes the original live total from demo.
 
 | Attempt | next outcome | item after body | Original total |
 | --- | --- | ---: | ---: |
@@ -1225,7 +1236,7 @@ The named equivalent supplies the same two arguments:
 
 ```lmx
 cycles\iterate(
-    iteration := int(item := numbers\next()),
+    iteration := (item :int numbers\next()),
     body := (
         item *= 2
         total += item
@@ -1266,16 +1277,16 @@ The method increments a counter and returns a value from the selected branch:
 
 ```lmx
 stream:
-    int: reads := 0
+    reads :int 0
     return: int
     next:
-        up.int\reads += 1
-        if: up.int\reads <= 3
-            return: up.int\reads * 5
+        \reads += 1
+        if: \reads <= 3
+            return: \reads * 5
         return: -1
 ```
 
-Four successive calls to `stream\next()` from the initial state shown return `5`, `10`, `15`, `-1`. In the first three calls, `return` inside `if` ends the entire `next` call. In the fourth, the condition is false and the final `return: -1` executes. Each return preserves the counter increment; after four calls, `stream\int\reads = 4`. The [loop-reading example](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#op12--a-while-condition-repeats-evaluation-not-a-cached-first-result) uses this method.
+Four successive calls to `stream\next()` from the initial state shown return `5`, `10`, `15`, `-1`. In the first three calls, `return` inside `if` ends the entire `next` call. In the fourth, the condition is false and the final `return: -1` executes. Each return preserves the counter increment; after four calls, `stream\reads = 4`. The [loop-reading example](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#op12--a-while-condition-repeats-evaluation-not-a-cached-first-result) uses this method.
 
 <a id="completion-semantics"></a>
 ### 8.2. Block levels, return and end
@@ -1285,15 +1296,15 @@ Follow indentation to see which method returns. Returning to an earlier indentat
 Here `if`, `else` and `return` are at the same level. Follow each path to the last line.
 
 ```lmx
-@size_t: place := reserve_query\find(arena item)
+place :@size_t reserve_query\find(arena item)
 if: place = 0
-    \result := item\length
+    result@ := item\length
 else:
-    \result := \place
+    result@ := place@
 return: 0
 ```
 
-When `place = 0`, `\result` receives the length of the item. Otherwise it receives `\place`. Both branches reach the same `return: 0`. It ends the method containing the fragment. In DATA a `return` field would describe the result instead.
+When `place = 0`, `result@` receives the length of the item. Otherwise it receives `place@`. Both branches reach the same `return: 0`. It ends the method containing the fragment. In DATA a `return` field would describe the result instead.
 
 The meaning of optional `end: head` depends on the complete head, source position and context of use. Stored data may retain end as an ordinary field; a Mix document applies the Mix rules to it. These cases use the same parser.
 
@@ -1324,7 +1335,7 @@ Unused fields remain graph data. A specified `test` checks field contents and me
 <a id="three-argument-satisfies"></a>
 #### 9.1.2. `satisfies(candidate, requirement, Consumer)`
 
-`candidate` is the value being checked. `requirement` describes what the receiving place requires: in the declaration `@A: p`, `A` supplies that description. `Consumer` is the expression that uses the supplied value.
+`candidate` is the value being checked. `requirement` describes what the receiving place requires: in the declaration `p :@A`, `A` supplies that description. `Consumer` is the expression that uses the supplied value.
 
 A structural model specifies field names and types. Consumer determines which of those fields its accesses require. The candidate supplies their actual values and memory locations. Field order may differ between the model and the candidate.
 
@@ -1335,26 +1346,24 @@ A structural model specifies field names and types. Consumer determines which of
 
 ```lmx
 CoordinateModel:
-    int:
-        x
-        y
+    x :int
+    y :int
 
 Scrambled:
-    int:
-        y := 7
-        extra := 91
-        x := 4
+    y :int 7
+    extra :int 91
+    x :int 4
 
 CoordinateProbe:
     return: int
     run:
         # view refers to Scrambled under the CoordinateModel requirement.
-        @CoordinateModel: view := @Scrambled
+        view :@CoordinateModel @Scrambled
         # x = 4, y = 7, so before = 47.
-        int: before := view\int\x * 10 + view\int\y
+        before :int (view\x * 10 + view\y)
         # Change x in Scrambled.
-        view\int\x := 9
-        return: before * 100 + view\int\x * 10 + view\int\y
+        view\x := 9
+        return: before * 100 + view\x * 10 + view\y
 ```
 
 The three roles in this example are:
@@ -1362,10 +1371,10 @@ The three roles in this example are:
 | Argument | Corresponding part of the example |
 | --- | --- |
 | `candidate` | `Scrambled`, the actual Structure whose address is passed to `view` |
-| `requirement` | `CoordinateModel`, the model in the declaration `@CoordinateModel: view` |
+| `requirement` | `CoordinateModel`, the model in the declaration `view :@CoordinateModel` |
 | `Consumer` | The code in `run` that uses `view`: it reads `x` and `y` and writes `x` |
 
-The model's `x` field is matched to `Scrambled\int\x`, and `y` to `Scrambled\int\y`. Although `x` is first in the model and third in the candidate, `view\int\x` selects the field named `x`. `view` refers to the same `Scrambled`, so writing through `view` changes the original Structure.
+The model's `x` field is matched to `Scrambled\x`, and `y` to `Scrambled\y`. Although `x` is first in the model and third in the candidate, `view\x` selects the field named `x`. `view` refers to the same `Scrambled`, so writing through `view` changes the original Structure.
 
 Call it from executable code:
 
@@ -1377,22 +1386,22 @@ From the initial state shown, it returns **4797**:
 
 1. `view` receives the address of `Scrambled` under the `CoordinateModel` requirement.
 2. `before` receives `4 * 10 + 7 = 47`.
-3. `view\int\x := 9` writes 9 to `Scrambled\int\x`.
+3. `view\x := 9` writes 9 to `Scrambled\x`.
 4. The returned value is `47 * 100 + 9 * 10 + 7 = 4797`.
 
 After the call:
 
 | Field | Value |
 | --- | --- |
-| `Scrambled\int\x` | 9 |
-| `Scrambled\int\y` | 7 |
-| `Scrambled\int\extra` | 91 |
+| `Scrambled\x` | 9 |
+| `Scrambled\y` | 7 |
+| `Scrambled\extra` | 91 |
 
 The full source example and its verification conditions are given in [T01](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#t01--a-models-physical-field-order-need-not-match-the-candidates).
 
 ##### Which requirements are checked
 
-If Consumer reads only `view\int\x`, the used field `x` is checked against the model's requirement. For a model with a nested field `position\int\x`, an access to `p\position\int\x` requires the corresponding steps `position`, `int` and `x` in the candidate. The check thus covers the used fields at every nesting level explicitly accessed by Consumer. Primitive compatibility follows the actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
+If Consumer reads only `view\x`, the used field `x` is checked against the model's requirement. For a model with a nested field `position\x`, an access to `p\position\x` requires the corresponding steps `position`, `int` and `x` in the candidate. The check thus covers the used fields at every nesting level explicitly accessed by Consumer. Primitive compatibility follows the actor's conversion table. For a callable field, the check covers the arguments, names, defaults, result and declared failures of that particular call.
 
 Matching retains the actual candidate field addresses. Reads, writes and `@` then use those addresses without another name lookup. Matching reads field descriptions; a converter runs when a value is converted, and a specified `test` checks behavior under [§9.1.5](#graph-tests). The [execution mode](#argument-compatibility-stage) determines when `satisfies` runs.
 
@@ -1403,7 +1412,7 @@ Instead of a structural model, `requirement` can specify a [named signature](#fn
 
 A completed `satisfies` result is cached. Checks made during compilation are already in the cache. Type compatibility records the direction, complete requirement, and type and conversion context. An unfinished recursive check is not a successful result.
 
-The address mapping refers to particular fields. It does not track graph changes. Writes keep their own rules: `S\int\x := value` preserves the declared field's type, `x := value` writes a working place, and `slots[n] := p` through `[]@` replaces a slot address. See [graph assignment](#graph-fragment-assignment).
+The address mapping refers to particular fields. It does not track graph changes. Writes keep their own rules: `S\x := value` preserves the declared field's type, `x := value` writes a working place, and `slots[n] := p` through `[]@` replaces a slot address. See [graph assignment](#graph-fragment-assignment).
 
 <a id="argument-compatibility-stage"></a>
 #### 9.1.4. When checks run
@@ -1419,7 +1428,7 @@ The address mapping refers to particular fields. It does not track graph changes
 For AOT, the `test` phase follows L1/C generation and precedes machine compilation. It starts in the interpreter; nested calls choose native execution or interpretation normally. A required `test` returning 0 stops the build.
 
 <a id="native-l2-addresses"></a>
-**Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: int: a := 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
+**Native L2.** The translator resolves names, applies declaration modifiers and checks known requirements before emitting code. Once compiled, L2 operates on addresses, offsets and ready values. It performs no runtime name lookup, modifier handling or automatic checks. For `const: a :int 5` it can use `5` directly in a computation. No graph read is needed for `a` or its `const` modifier.
 
 An explicit graph read or write in the program becomes the corresponding memory operation. Native L2 tracks neither reads nor writes. Field names remain graph data. An updated implementation takes effect after [explicit compilation](#explicit-compilation) and `endturn`.
 
@@ -1523,7 +1532,7 @@ The resource wrapper checks its lifetime and access rights. The descriptor type 
 | `immutable` | Protects the value through every reference |
 | `independent` | Sets a new root's parent to 0 |
 
-Modifiers apply when the corresponding form executes. Parsing and graph inspection retain the form as data. The compiler checks its use in compiled CODE.
+For each modifier the arena stores only marked addresses, meaning true; absence means false. Modifiers do not extend TypeRef or create combinations of types. Their written forms remain in the graph, and the translator consumes the marks when preparing code. Native L2 neither reads them automatically nor tracks graph reads or writes. `const` and `case` apply only to direct children of their group. A direct `case` child with a type head is a branch, not a declaration; nested declarations retain their ordinary role.
 
 #### 9.3.1. `const`
 
@@ -1535,7 +1544,7 @@ For a pointer, `const` prevents pointer replacement; `immutable` protects its ta
 
 `immutable` applies to a primitive, a selected Structure tree, or an Array with its descriptor and elements. Protection covers the whole constructed value, including its type description. All references preserve its identity; qualification does not create a copy. An immutable external-resource descriptor does not prevent changes to the external resource itself.
 
-A new value receives its immutable TypeRef before publication, when it becomes accessible to the rest of the program. Each base type has its own immutable type description. An existing immutable value is retained; `immutable: Existing` rejects an existing mutable Structure.
+A new value receives its immutable mark before publication, after the ordinary preflight. Its base TypeRef is retained; no separate immutable description is created for each base type. An existing immutable value retains protection; `immutable: Existing` does not make a published mutable Structure immutable merely by changing a mark.
 
 Before publication, the whole constructed immutable tree is checked. This is an immutable-construction rule, separate from checking used fields through `satisfies`:
 
@@ -1564,9 +1573,9 @@ A method inside an independent Structure accesses its fields through internal li
 
 A modifier receives a value or declaration. Its position and grouping determine the argument: a declaration tail, returned expression or `merge` argument follows the corresponding method's contract.
 
-With several arguments, the modifier applies to each in order. `const(int: a := 1; int: b := 2)` processes two declarations. `const: (int: a := 1; int: b := 2)` supplies one anonymous Structure as DATA. The same rule applies to `context` and `required`.
+With several arguments, the modifier applies to each in order. `const(a :int 1; b :int 2)` processes two declarations. `const: (a :int 1; b :int 2)` supplies one anonymous Structure as DATA. The same rule applies to `context` and `required`.
 
-The result's TypeRef describes its qualified type. `independent` also changes the new root's parent. The [eternal](#eternal) section describes lifetimes with these modifiers.
+The result’s TypeRef describes its base requirement; modifiers are separate address marks. `independent` also sets the new root’s parent. The [eternal](#eternal) section describes the lifetime rules.
 
 <a id="branches"></a>
 ## 10. Branches, loops and failures
@@ -1624,7 +1633,7 @@ Unselected:
 LazyConditional:
     return: int
     run:
-        throws: copy(@Unselected\fail\throws)
+        throws: copy(@(Unselected\fail\throws))
         return: 1 ? 42 : Unselected\fail()
 ```
 
@@ -1659,9 +1668,9 @@ SharedFailures:
 
 A consumer writes `throws: copy(@SharedFailures)`. The copied fields become its failure description; the written `copy` record remains in the graph. A stored reference alone and an explicit group around copied fields retain their own structural form, so they are not substitutes for this field-stream composition.
 
-Qualify a list that would otherwise collide with the receiving name: `throws: copy(@Steps\throws)`. Sharing a list neither inherits a handler nor removes the caller's obligations. A failure handled on every relevant path need not propagate outward; a rethrow or an uncovered path does.
+Qualify a list that would otherwise collide with the receiving name: `throws: copy(@(Steps\throws))`. Sharing a list neither inherits a handler nor removes the caller's obligations. A failure handled on every relevant path need not propagate outward; a rethrow or an uncovered path does.
 
-Every selected operation exposes its finite list of recoverable failures at `target\throws`, including operators and system methods. For example, `throws: copy(@sys.resize\throws)` uses the actual resize operation’s failure list without calling it. If the program explicitly chooses among several operations, its failure description uses the selected target or the union of all reachable targets’ lists. An adapter’s own failures also belong to its public contract. Translation diagnostics remain outside the recoverable-failure list.
+Every selected operation exposes its finite list of recoverable failures at `target\throws`, including operators and system methods. For example, `throws: copy(@(sys.resize\throws))` uses the actual resize operation’s failure list without calling it. If the program explicitly chooses among several operations, its failure description uses the selected target or the union of all reachable targets’ lists. An adapter’s own failures also belong to its public contract. Translation diagnostics remain outside the recoverable-failure list.
 
 #### 10.3.2. Throwing and handling
 
@@ -1702,7 +1711,7 @@ GreetingFailures:
     SkipGreeting
 
 Greeting:
-    int: value
+    value :int
     return: int
     checkedGreeting:
         throws: copy(@GreetingFailures)
@@ -1728,9 +1737,9 @@ Hello:
             ---
             Greeting\checkedGreeting(second)
         catch:
-            int: badValue
+            badValue :int
             SkipGreeting:
-                int: observed := badValue
+                observed :int badValue
 ```
 
 Each zero-valued call reaches its block's RetryGreeting handler. That handler changes the relevant local and continues to the following call, which starts again with its new actual. A negative value delivers an int payload to the outer `badValue` and continues after that outer handler. The two RetryGreeting handlers have distinct scopes and do not compete.
@@ -1769,21 +1778,22 @@ Producer inputs are fixed when that activation begins. A later caller of `next` 
 
 A value and the place holding it are different objects of an operation. Reading a place obtains its value; taking its address identifies that place under the selected type and execution-level rules. A reference to a Structure also differs from a reference to the cell that stores that reference.
 
-The lmx link has one deliberate address rule: `@link` returns the ordinary pointer to its target Structure. For an ordinary pointer variable p, `@p` still addresses p's own selected cell. The following rules keep these cases distinct.
+Prefix `@` takes the selected place address of a variable of any pointer type, including `lmx`. For a directly named Structure, `@Struct` gives the Structure’s address. Adjacent postfix `@` dereferences, so `@ptr@` gives ptr’s value and `@int_value@` gives int_value’s value. Address taking binds before dereferencing, which binds before a `\` transition.
 
 ### 11.1. The `lmx` link
 
-The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted link copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `lmx: x := @S` is checked link initialization, not a general cast from any address.
+The type `lmx` is a link to the Array that represents an LMX Structure. It is distinct both from that Array and from an ordinary pointer type. In its `{type value}` record, `type` refers to the `lmx` description and `value` contains the target address. Copying an admitted link copies that address and preserves the target's parent. It creates neither another target header nor an extra level of indirection. `x :lmx @S` is checked link initialization, not a general cast from any address.
 
 The distinction matters when passing a structure to an expression:
 
 | Form | Meaning |
 | --- | --- |
 | Bare `link`, or an expression returning `lmx` | An operator follows its template; the linked Array's contents are grouped within their own region, with the ordinary simplification of single-element Expression wrappers. |
-| `@link` | An ordinary pointer to the target Structure, with the same address bits but a different type and translation. It passes the target whole. |
+| `@link` | The link variable’s place address, with no special lmx exception. |
+| `@Struct` | The directly named Structure’s address. |
 | `@p`, where `p` is an ordinary pointer variable | The address of `p`'s selected pointer cell. |
 
-Thus `@link` addresses the target rather than the link cell and is not a pointer to a pointer. To rebind an ordinary pointer to the link's target, write `p := @link`. Bare `p := link` groups the RHS value and applies the selected assignment contract.
+The link value and its place address are distinct. A directly supplied pointer retains its value; `@link` passes the place address, and `@link@` returns the link stored there. `p := link` consumes its right side under the ordinary contract; adding `@` does not silently replace the value’s meaning.
 
 A bare visible Structure name denotes an `lmx` link; obtaining it does not invoke the Structure. In DATA, `S: Other` retains the reference to `Other` with its original parent. A whole-object consumer can follow it according to its own contract. Named and anonymous groups are LMX Arrays. During evaluation, the grouper removes single-element Expression wrappers while retaining an empty or multi-field group as one occurrence. Adjacent expressions do not join, and the link's target and source graph stay unchanged.
 
@@ -1809,13 +1819,13 @@ An assignment first resolves its destination and obtains the required right-hand
 | Pointer to Array and Array value | Copy elements into the target Array's existing storage. |
 | Array place and Array value | Copy elements into its existing storage. Preserve its descriptor, parent, TypeRef, length, and storage pointer. |
 
-For `@int: p`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell. A failed address check does not change that interpretation. Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use its explicit dereferenced place, for example `\p := 16384`.
+For `p :@int`, the assignment `p := 16384` checks address 16384; it does not store the integer into the pointed-to cell. A failed address check does not change that interpretation. Address zero is admitted as null through the same mechanism, so `p := 0` needs no special assignment rule. To write the selected scalar target, use its explicit dereferenced place, for example `p@ := 16384`.
 
 Assignment to a typed Array checks the type, shape and length and saves the required source values before writing. Resizing is a separate operation. The call owns its input place. Passing a pointer allows a shared target.
 
-The declaration `@: held := (group)`, including `@: held := ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `@: replacement := (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
+The declaration `held :@ (group)`, including `held :@ ()`, creates a pointer to the written anonymous Structure. To redirect another pointer to a newly constructed group, first write `replacement :@ (copy(@Source))`, then `p := replacement`. The second line has an ordinary pointer value on the right, so pointer assignment applies.
 
-Executing an Array declaration creates an instance descriptor even without an initializer; primitive element values may remain uninitialized. Consuming an Array requirement as TYPE, including a pointer’s target type, obtains its shared immutable type description. Consuming a pointer-only declaration obtains that type description without constructing a target instance.
+An Array instance arises under the common place-filling rules. A supplied actual replaces its own default; an unused default is not evaluated. A computed type first receives a description in the frame’s local type descriptor. A missing required value source gives the ordinary argument error. An explicitly empty Array is a value; a materialized Array has its own descriptor in `value`, not an `uninit:Array` payload. Declaring a pointer creates its place and required type descriptions, not a target Array instance. Ready static primitive, pointer and Array descriptions are shared across the process. A computed description retains the complete source expression and its lexical context, and each evaluation creates it in the frame’s local type descriptor. It is itself a Structure checked through `satisfies`; equal computed extents do not require equal local-description addresses. A user Structure is its own type description.
 
 <a id="array-copy-reference-example"></a>
 #### Example. Copying elements and passing a pointer
@@ -1827,10 +1837,10 @@ ArrayCopyProbe:
     return: @
     run:
         throws: copy(@`:=`\throws) ReceiverIndex
-        []int: destination := [1 2 3]
-        [3]int: source := [8 13 21]
+        destination :[]int [1 2 3]
+        source :[3]int [8 13 21]
         destination := source
-        @[]int: reference := @source
+        reference :@[]int @source
         reference[0] := 99
         return: (destination[0] source[0] reference[0])
 ```
@@ -1842,9 +1852,9 @@ ArrayCopyProbe:
 <a id="method-reference-assignment"></a>
 ### 11.4. References, copying and local places
 
-`@: p := @method` declares a pointer to the known method Structure without calling it. `p := @otherMethod` changes its target when the types are compatible; `p := 0` sets null. Another pointer holding the desired address is supplied by its value. Adding `@` to it instead takes the address of its own cell.
+`p :@ @method` declares a pointer to the known method Structure without calling it. `p := @otherMethod` changes its target when the types are compatible; `p := 0` sets null. Another pointer holding the desired address is supplied by its value. Adding `@` to it instead takes the address of its own cell.
 
-A stored callable pointer b is explicitly called by `b(args)`, `b: args` or `(\b)(args)`. Under ordinary precedence, `\b(args)` dereferences the call's result. Pointer levels are not removed to make an argument fit. A bare Structure reference and the address of a variable holding it remain different values.
+A stored callable pointer `b` is called explicitly as `b(args)` or `b: args`. `(b@)(args)` dereferences first and then calls the obtained target; `b(args)@` reads the call’s result. Pointer levels are not removed merely to fit an argument type. A bare reference does not itself perform a call.
 
 For an owned input or CODE local, `@x` addresses the working place of `x`. Writing it leaves the initial source unchanged. With explicit transparent binding, reads, writes and `@x` operate directly on the caller place without copying back.
 
@@ -1852,13 +1862,13 @@ Storage for any returned local value is provided automatically. This covers the 
 
 ```lmx
 Half:
-    @int: right
+    right :@int
     return: @int
     half:
-        return: @(\right / 2)
+        return: @(right@ / 2)
 ```
 
-Here `\right / 2` is evaluated once. After `half` returns, the address still refers to the result. This requires neither `new` nor a graph write. References to the same returned place retain their shared target. The rule does not prolong the lifetime of arbitrary external memory. If `right` addressed 8, the caller reads 4. A `return: @x` preserves a valid address of the selected place, while `return: x` passes the result under its ordinary contract.
+Here `right@ / 2` is evaluated once. After `half` returns, the address still refers to the result. This requires neither `new` nor a graph write. References to the same returned place retain their shared target. The rule does not prolong the lifetime of arbitrary external memory. If `right` addressed 8, the caller reads 4. A `return: @x` preserves a valid address of the selected place, while `return: x` passes the result under its ordinary contract.
 
 <a id="arrays"></a>
 ## 12. Arrays, storage and indexing
@@ -1869,34 +1879,34 @@ An Array has a stable descriptor and separate element storage. Its type specifie
 
 An Array has a stable instance descriptor with `parent`, `length`, and `storage`. Its elements occupy one contiguous block. A rectangular multidimensional Array does not allocate a separate graph object for each row. For shape `[d0, …, dN−1]`, its total length is the product of the extents, with the last index varying fastest.
 
-An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. An `lmx` link can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@link` gives an ordinary pointer to that target.
+An ordinary `[]T` stores values of T directly. `[]@` instead stores raw void-pointer addresses; those addresses do not automatically designate typed graph records. An `lmx` link can be admitted to the raw structural-address view, while an arbitrary `[]@` is not implicitly narrowed to `lmx`. Copying an lmx value retains its target address and does not copy the target's header. `@link` gives the link variable’s place address.
 
 #### 12.1.1. Constructing an Array
 
-Executing an Array declaration always creates its descriptor, even when no initializer is supplied. The values of individual primitive elements may remain uninitialized. In the `{type value}` record, `value` contains the instance descriptor:
+An Array receives its own descriptor in `value` when its place is filled. A supplied actual skips the default, and a computed type is first evaluated in the frame’s local type descriptor. A missing required value source is a filling error. An explicit empty `[]` is a value. Declaring a pointer to an Array does not create a target instance.
 
 | Form | Construction |
 | --- | --- |
-| `[]int: arr` | An empty dynamic int Array. |
-| `[3]int: arr` | A fixed descriptor and storage for three elements. |
+| `arr :[]int` | An empty dynamic int Array. |
+| `arr :[3]int` | A fixed descriptor and storage for three elements. |
 | `[]T: [values]` | An anonymous initialized instance. |
-| `[]T: arr := [values]` | A named initialized instance. |
-| `@[]int: p` | A pointer place and its type descriptions, without constructing the pointed Array. |
+| `arr :[]T [values]` | A named initialized instance. |
+| `p :@[]int` | A pointer place and its type descriptions, without constructing the pointed Array. |
 
 Constructing the descriptor does not guarantee zero-filled storage. A supplied initializer is consumed by the initial construction contract. A structural element is nested under its Array; a primitive element occupies storage without acquiring a separate parent field. Written method and initializer records remain in the clean graph, and inspecting TYPE does not execute them.
 
-When a call requires the type of an Array or the target type of a pointer to an Array, it uses a shared immutable description, the [type descriptor](#get-type-descriptor). Each instance has its own descriptor. The current length and storage reserve thus belong to the Array itself.
+When a call requires the type of an Array or the target type of a pointer to an Array, it uses the [type descriptor](#get-type-descriptor): shared for a constant type or local for a computed type. Each instance has its own descriptor. The current length and storage reserve thus belong to the Array itself.
 
 <a id="sized-array-requirements"></a>
 #### 12.1.2. Axis requirements
 
-Each `[]` or `[extent]` adds one axis, from outermost to innermost. Empty brackets leave the size unspecified. The complete normalized requirement determines the TypeRef.
+Each `[]` or `[extent]` adds one axis, from outermost to innermost. Empty brackets leave the size unspecified. The complete requirement determines the TypeRef: shared for a constant type and local for a computed type.
 
 ```lmx
-[][3]int: values := [1 2 3 4 5 6]
-[][]int: values := [1 2 3; 4 5 6]
-[][]int: values := [[1 2 3] [4 5 6]]
-[][3]int: values := [1 2 3
+values :[][3]int [1 2 3 4 5 6]
+values :[][]int [1 2 3; 4 5 6]
+values :[][]int [[1 2 3] [4 5 6]]
+values :[][3]int [1 2 3
                  4 5 6]
 ```
 
@@ -1921,7 +1931,7 @@ The meaning of each count depends on the brackets or parentheses around it.
 | `@(N)T` for positive integer N | N pointer levels. |
 | `[](sizes)T` for a nonempty one-dimensional integer Array | Exact outer-to-inner extents supplied by its elements; zero extents are permitted. |
 
-Given `[]int: sizes := [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`. An individual extent may be zero. The number of axes and the pointer depth must be positive.
+Given `sizes :[]int [2 2 3 3]`, reading `sizes` in `[](sizes)T` yields the same concrete type as `[2][2][3][3]T`. An individual extent may be zero. The number of axes and the pointer depth must be positive.
 
 If `N` is a variable, both `@(N)T` and `[N]T` require a number from the frame. In `[]T` there is no expression to evaluate. The extent is unspecified, so the Array length can change. A pointer always has a definite depth.
 
@@ -1936,7 +1946,7 @@ The same omitted-element form supports axis requirements: `[](3)` requires three
 
 For typed Arrays, assignment copies admitted elements into existing destination storage. It preserves descriptor, parent, TypeRef, length, and storage pointer. The current exact-shape requirement is checked, and required RHS values are saved before the first store. Resizing is separate.
 
-Suppose `[]int: u := [1 2 3]` and `[3]int: b := [0 0 0]` are declared separately. In `u := b`, b's three elements can be copied into u, which retains its own storage and type `[]int`. For the reverse `b := u`, equal current lengths alone are insufficient. The supplied value's type must establish b's fixed-size requirement of 3.
+Suppose `u :[]int [1 2 3]` and `b :[3]int [0 0 0]` are declared separately. In `u := b`, b's three elements can be copied into u, which retains its own storage and type `[]int`. For the reverse `b := u`, equal current lengths alone are insufficient. The supplied value's type must establish b's fixed-size requirement of 3.
 
 To retain an existing Array’s identity, pass a compatible pointer such as `@b` to an `@[]int` input. Constructing an Array for the new call differs from assigning to an established Array. The latter copies elements after checking shape.
 
@@ -1945,24 +1955,23 @@ An actual Array copy has separate backing. Reference transport and returning a r
 <a id="array-capacity"></a>
 #### 12.1.4. Canonical type and capacity
 
-One type may have several spellings. The system normalizes equivalent spellings to the shortest form to obtain the **canonical type**. Comparison takes account of the element type and storage, pointer levels, the number and order of axes, extent constraints and qualifiers. The variable name, initializer values and row layout, current length and reserve do not affect the type.
+Equivalent spellings of a ready static type may share one description. Its requirement includes element type and storage, pointer levels, axis count and order, and explicit extents. Modifiers are separate address marks. A variable’s name, initializer rows, current length and reserve add no TYPE requirements.
 
-Constant counts are compared by numeric value. Types with runtime counts are compared by **template**. They are identical exactly when the base, sequence of prefixes, constant parts and positions of runtime counts match. The expressions themselves are absent from the template. In the table, `a`, `b`, `c`, `d` and `n` denote variables.
+A computed type retains its source head and the structure of its expressions. `[n]int` remains `[n]int`, while `[e + 1]\(i + 2)@(j + 1)` preserves the entire spelling. There is no `[n0]` or `[e0]` substitution. Each evaluation runs in its own lexical context and creates a description in the frame’s local type descriptor.
 
-| Requirements | Type identity |
+| Requirements | Relationship |
 | --- | --- |
-| `[]int` at lengths 2 and 3 | The same TypeRef. |
-| `[][]int` and `[](2)int` | The same normalized type. |
-| `[2][3]int` and `[3][2]int` | Different ordered constraints. |
-| `[5]int` and `[]int` | Different fixed/unspecified requirements. |
-| `[2 * 3]int` and `[6]int` | One type with extent 6. |
-| `[a]@(b)T` and `[c]@(d)T` | One template `[n0]@(n1)T`. |
-| `[a]@(3)T` and `[a]@(4)T` | Different pointer depths. |
-| `[n]int` and `[]int` | The first extent is computed, the second unspecified. |
+| `[]int` at lengths 2 and 3 | One static TypeRef; length belongs to the instance |
+| `[][]int` and `[](2)int` | One static requirement |
+| `[2][3]int` and `[3][2]int` | Different ordered axis constraints |
+| `[5]int` and `[]int` | Fixed and unspecified extents |
+| `[2 * 3]int` and `[6]int` | One final extent; the computed source head is retained |
+| `[a]@(b)T` and `[c]@(d)T` | Different source expressions; the frame determines their results |
+| `[n]int` with `n = 4` | A local result description with extent 4 |
 
-**From a general type to a concrete type.** The general type has its own descriptor containing the template name. For `[n]int` this name is `[n0]int`. When `n = 4`, the program obtains the concrete type `[4]int`. Its descriptor only needs the extent. When `m = 4`, the form `[m]int` yields the same type. When `m = 5`, the template stays the same but the concrete type is `[5]int`.
+**Materialization.** Dense storage appears under the ordinary place-filling rules after the type and required values are known. A supplied actual skips its own default. A missing required value source gives the ordinary argument error. The local description is not automatically interned into the shared table, even if another frame obtained equal extents; the description is itself a Structure subject to `satisfies`.
 
-**Compatibility.** Equal TypeRefs identify one type. The `satisfies` check also admits distinct types when they are compatible. A general requirement accepts a matching concrete type. In the other direction the parameter values must be checked. If a method expects `[5]int`, then `[n]int` is accepted when `n = 5`. When `n = 6`, the call is rejected.
+**Compatibility.** Equal TypeRefs identify one type; different local-description addresses do not prove incompatibility. `satisfies` checks the complete receiving requirement. An input `[5]int` admits an evaluated `[n]int` when `n = 5` and rejects it when `n = 6`.
 
 Compatibility when passing a pointer does not guarantee that the Arrays can be assigned to each other. A parameter of type `@[]int` can point to a `[2][3]int` Array, which retains both axes. Assignment checks the destination shape. The length of a flat six-element Array alone does not imply the shape `[2][3]`.
 
@@ -1993,7 +2002,7 @@ Adjacent `matrix[i][j]` indices use one flat Array and known strides. `a[i]\[j]`
 
 In `array[-1:]`, the number `-1` specifies the [start of a slice](#array-operations). For a nonempty array this slice contains the last element. In `array[-1]`, the same number is a scalar index, which cannot count from the end.
 
-Negative relative pointer offsets, such as `\(p - 1)`, follow the pointer's allocation and lifetime rules. Reads, writes, and address-taking share the same address calculation.
+Negative relative pointer offsets, such as `(p - 1)@`, follow the pointer's allocation and lifetime rules. Reads, writes, and address-taking share the same address calculation.
 
 A raw storage-address write uses the `[]@` view:
 
@@ -2002,7 +2011,7 @@ A raw storage-address write uses the `[]@` view:
 destination[0] := source[0]
 ```
 
-This replaces the address stored in destination slot 0. The slot's own address and name stay unchanged; the pointed record is shared, not cloned or reparented. Subsequent named lookup follows the destination's original slot-name binding to its current target. This differs from `S\int\x := value`, which writes a declared value place while preserving its type.
+This replaces the address stored in destination slot 0. The slot's own address and name stay unchanged; the pointed record is shared, not cloned or reparented. Subsequent named lookup follows the destination's original slot-name binding to its current target. This differs from `S\x := value`, which writes a declared value place while preserving its type.
 
 `S\(N)field` selects the Nth occurrence of that name. Index brackets and an explicit call of the exact method `` `[]` `` share preparation and select the same operation. The exact key bytes are `60 5B 5D 60`. Ordinary dense elements hold their declared T values.
 
@@ -2014,13 +2023,13 @@ This replaces the address stored in destination slot 0. The slot's own address a
 
 In `type@(p)` the `@` touches `type`. The operation follows the entire pointer chain to the final target and returns its type. A null pointer at any step yields `nil`. For example, `type(@double)` gives `@double` and `type@(@double)` gives `double`. To name the known type simply write `double`.
 
-Given `point` declared as `Point` and `lmx: T := type(point)`, compare three independent declarations for a compatible `ColoredPoint`.
+Given `point` declared as `Point` and `T :lmx type(point)`, compare three independent declarations for a compatible `ColoredPoint`.
 
 | Form | Outcome |
 | --- | --- |
-| `T: v := @ColoredPoint` | `type(v)` gives `Point`, `type@(v)` gives `ColoredPoint` |
-| `@Point: p := @ColoredPoint` | The structural requirement is satisfied |
-| `@T: p := @ColoredPoint` | Rejected because a pointer to the variable `T` is required |
+| `v :T @ColoredPoint` | `type(v)` gives `Point`, `type@(v)` gives `ColoredPoint` |
+| `p :@Point @ColoredPoint` | The structural requirement is satisfied |
+| `p :@T @ColoredPoint` | Rejected because a pointer to the variable `T` is required |
 
 For Structures, `satisfies` applies the common structural admission algorithm. Primitives and Arrays each follow their respective rules.
 
@@ -2045,8 +2054,8 @@ For an ordinary Structure or Array instance, `sys.descriptor` returns the addres
 Resemblance in names or fields does not turn a user Structure into a system primitive, pointer or Array descriptor.
 
 ```lmx
-[]int: obj := [1 2 3]
-lmx: savedType := type(obj)
+obj :[]int [1 2 3]
+savedType :lmx type(obj)
 @:
     valueFields := sys.descriptor(obj)
     typeInfo := sys.descriptor(savedType)
@@ -2065,45 +2074,61 @@ An explicit path selects fields or indexed elements in the graph. A bare lexical
 
 ### 13.1. Following a path
 
-`object\field\nested` follows fields of selected graph objects. `a\[i]` selects an unnamed indexed Array element. `a[i][j]` indexes dimensions of one rectangular Array; `struct[i]\[j]` follows objects in the graph. Each step is checked under the selected object's ordinary type, bounds, access, and execution-mode rules.
-
-`struct\(i)field` selects one field named `field` at that level. Numbering starts at zero. Where several same-name occurrences exist, the occurrence number is required.
-
-The number selects a physical occurrence among fields with the same name and owner. Field kind, TYPE and callability are checked after selection. A write to an already selected place adds no occurrence. P0 keeps the original index as an editable field of the [system head](LMX_grammar.en.md#field-paths-and-updates).
-
-After a left operand that admits a path, the first `\` opens a right-hand step. Additional separators dereference its result before the next transition. `s\\field := 5` writes to the pointer's target. Reads, writes and address taking obey the ordinary access and TYPE checks.
-
-In `s\\p[i]`, the index belongs to the right-hand step. In `s\(\p)[i]`, it applies to the group's result, where `p` is selected from `s`. Evaluate the base, index and call once. After binding, execution uses the selected place's address.
-
-References select a specific occurrence wherever names repeat. This applies to the graph, frame places, written call targets and named actuals. See the [DATA and call examples](#graph-data-and-call-validation).
-
-A path reflects written nesting. In `D` with `if: int: y` the path goes through `D\if\int\y`. Namespace traversal visits modifiers while preserving the graph.
-
-**Overload selection.** `choose(T)` selects a branch in the current owner by the exact complete type of its head. Matching distinguishes `@Point`, `@Matrix`, `[]double` and `@[]double` without string names or a compatibility search. The same type in different owners can select different Structures. `choose(T)()` and `choose(T)(a b)` invoke the selected branch. The type descriptor itself is never called.
-
-**Ordered branch selection.** `type(a b)` returns the group `(t1 t2)`. `choose` applies the keys in order, each within the branch selected by the preceding key.
+The whole path `object\field\nested` is one LMX Structure headed by `\`. Its `storage` holds the steps in source order. An ordinary step holds a ready pointer. If a slot contains a computation Structure, that Structure executes in the current frame and must return the pointer for the next transition. The graph has no parallel table of paths or runtime names for native L2.
 
 ```lmx
-struct\choose(type(a))\choose(type(b))\field
-struct\choose(type(a) type(b))\field
-struct\choose(type(a b))\field
+light\(choose(type(pixel)))\white()
 ```
 
-For the same Structure, keys and unambiguous branches, all three forms select the same place `field`. The group is consumed by `choose`. An ordinary call retains its argument boundaries.
+A computed slot receives the current path Structure as its selection context. The operation name `choose` and names inside its arguments resolve in the current frame. Parentheses show a computation in source; the graph uses the type of the slot content. An ordinary `object\choose` transition still selects the literal field named `choose`.
+
+The `\` separator adjoins both parts of a path. Indexing `a[i]` selects an array element; successive LMX transitions may traverse ragged nested arrays and named fields. That does not turn the path into coordinate indexing of one rectangular array.
+
+A same-name occurrence is selected by a parenthesized expression before the name: `struct\(index)field` or `(index)field`. The closing `)` adjoins the name. The index counts all same-name physical fields of the owner in storage order, without first filtering by the expected type or callability. Neither the first nor the last occurrence is chosen implicitly.
+
+The form `(exp)name` retains its complete written head and contains the expression `exp` and the name `name`; for a call, the second part is the Structure `name(args)`. Expressions are not replaced by `n0` or other template numbers in the name. Computed type forms such as `[n]T` and `[n]@(m)T` likewise preserve their complete form and lexical bindings.
+
+Dereferencing uses postfix `@`: `ptr@`. Prefix `@` takes the address of a variable's place, or the address of a directly named Structure itself. Address taking binds more strongly than dereferencing, which binds more strongly than the `\` transition. Thus `@ptr@` returns the original pointer value, and `@int_value@` the original integer value. The base, index and each call are evaluated once. Repeated backslashes do not specify dereference depth.
+
+The graph distinguishes occurrences even when their names and finished values coincide. Repeated declarations are allowed. In CODE, once another declaration appears at the same level, selecting that name requires `(i)`. A nested declaration retains its ordinary lexical scope. Written streams and grouping determine argument boundaries; arity is not guessed to fit a signature.
+
+A nested form retains its position in the source tree. An `if:` inside DATA Structure D is reached through `D\if`. Declarations encountered inside type and modifier forms are visible to the current frame under the common rules, but frame visibility does not flatten the source graph.
+
+<a id="choose-type-branch"></a>
+#### `case` branches and implementation selection
 
 ```lmx
 math:
-    T:
-        return: int
-        id:
-            return: 1
-    double:
-        return: int
-        id:
-            return: 2
+    case:
+        double:
+            x :double
+            return: double
+            sqrt:
+                return: c.sqrt(x)
+        float:
+            x :float
+            return: float
+            sqrt:
+                return: c.sqrtf(x)
 ```
 
-Suppose the caller declares `double: x := 4.0` and `lmx: T := type(x)`. The literal path `math.T\id()` gives 1. Both `math.choose(T)\id()` and `math.choose(type(x))\id()` give 2. The path needs no `up.` prefix.
+The `case` modifier applies only to its direct children: `double:` and `float:` here are ordinary branch Structures, not variable groups. Their nested `x :double` and `x :float` remain argument declarations. `choose` considers only `case` branches in order and selects the first match: `satisfies` for Structures, or the base type for primitives.
+
+```lmx
+T :lmx type(x)
+math\(choose(T))\sqrt(x)
+math\(choose(type(x)))\sqrt(x)
+```
+
+`choose` returns a pointer for the next transition. It receives the current path Structure implicitly, while the name `choose` resolves in the current frame. Different owners have their own branches. The literal field path remains `math\T`; a shared type descriptor is not itself invoked. Direct `choose(T)(args)` invokes the selected target where its selection context is already established.
+
+`type`, `choose` and `switch` accept a single value or an array of values. `switch(name)` and `switch(names)` select by branch names; `choose` uses type admission. Ordinary actual boundaries remain intact. Separate computed path steps and one call with an array are not substituted for each other during parsing.
+
+```lmx
+dispatch(methods, code, args)
+```
+
+For repeated `case` groups with same-name method `code`, `dispatch` selects a variant using the supplied data, invokes it and returns the call result. `code` is passed as the selected method name and `args` in the DATA role. A `dispatch` result is not a transition index and is not inserted in a path to obtain a variant pointer.
 
 <a id="graph-field-occurrences"></a>
 #### 13.1.1. Counting named occurrences
@@ -2111,33 +2136,32 @@ Suppose the caller declares `double: x := 4.0` and `lmx: T := type(x)`. The lite
 The index counts fields with the selected name. Two fields named `7` leave the numbering of the `int` fields unchanged.
 
 ```lmx
-@: S := (
-    int: field := 10
+S :@ (
+    field :int 10
     7
-    int: field := 20
+    field :int 20
     7
 )
-size_t: i := 1
-int: selected := S\(i)int\field
+i :size_t 1
+selected :int S\(i)field
 ```
 
-`S` holds two fields named `int` and two named `7`. Each sequence starts at zero. `S\(0)int\field` gives 10 and `S\(i)int\field` gives 20 for `i = 1`. With the author's DATA `float: i / int: a / int: b / int: a`, reaching CODE `int: i := 5` introduces a second `i` of type int. `(0)i` has type float, `b := (1)i` gives 5, and `b := i` is ambiguous. The expected type of `b` does not select which place to read. A write by an ambiguous name also needs a prefix.
+S has two fields named field and two named `7`. Each name’s occurrences are counted separately from zero. `S\(0)field` gives 10; `S\(i)field` gives 20 at i = 1. After DATA declarations `i :float`, `a :int`, `b :int`, `a :int`, reaching CODE `i :int 5` creates a second i place. `(0)i` is float, `b := (1)i` gives 5, and `b := i` is ambiguous. Expected type and writing do not select an occurrence without a number.
 
 <a id="node-context"></a>
-### 13.2. `up.` and the active namespace
+### 13.2. Lexical scope and the current call
 
-A path beginning with `up.` selects its first step in the lexical scope above the current method. That scope stays fixed throughout the activation, including nested control bodies. In the same block, `up := math + sys` can add two ordinary variables and assign the result to a third. Then `up.var := up` writes the result to the field in the lexical scope. The old name `node` is available for ordinary declarations. An exact name after `up.` keeps its bytes. With no following step, `up.` denotes the lexical scope itself. `copy: math.` refers to the whole standard group. In `f(math. other)`, the space separates the next argument.
+A leading `\` selects the lexical scope above the running method: `\field`. It remains the same throughout the call, including nested control bodies. The names `node` and `up` themselves are ordinary user names.
 
-For `int: field`, the path `up.int\field` selects the graph field. Bare `field` uses the place selected by the activation's binding rules. The latter may be an own working place, a retained outer DATA place, or an admitted caller place; writing it does not automatically publish into the source graph. Taking an address uses that same selected place.
+Plain `field := value` addresses the place selected by the [binding rules](#binding-places). A declaration owned by the current call belongs to its frame; a name not declared there may refer to a lexically bound place in an outer frame. Writing a nested call's own argument does not rewrite the caller's argument merely because the methods share a header.
 
-| Name or role | Meaning |
-| --- | --- |
-| `up.field` | A path to a field in the executing method’s lexical scope. |
-| DATA | The input/result-description role of an executable Structure's parent. The ordinary user name `data` has no special reference meaning. |
-| `code` | A parameter name of the call method for the selected executable Structure, not an Lmx header field. |
-| `parent` | An actual structural link, read by the ordinary method; paths still select written user fields. |
+An explicit path `\field := value` changes the selected graph place under the operation's contract. Filling or changing an ordinary local frame does not publish it into the graph. See [assignment to frames and the graph](#frame-and-graph-assignment).
 
-CODE locals belong to their activation and its nested control blocks. They do not become fields of source DATA. The [frame rules](#retained-data-frame) govern access to outer names.
+Ordinary `parent(S)` reads S's structural parent. It is not a path pseudo-field and does not replace the lexical root `\`. The DATA of an executed Structure C is `parent(C)`; `data` and `code` name roles and create no hidden header fields.
+
+Every call owns its inputs, local places and result. [Accepted declaration forms](#declaration-arguments) and attached bodies use the receiving call's places; a nested control body does not itself create another activation.
+
+Repeated execution of one source record is allowed. Different declarations at the same level remain distinct occurrences. A genuinely nested declaration owns its place and shadows an outer one; root preparation does not raise branch declarations into the source DATA. [Declaration levels](#shadowing-levels).
 
 <a id="header-receivers"></a>
 <a id="parent-receiver"></a>
@@ -2155,14 +2179,14 @@ A Structure, including an Array, has the primary header `parent/length/storage`.
 
 Here S denotes a supplied Array value or an already obtained Structure reference, and D is the current launch's DATA. Nested control bodies do not substitute another default DATA, and an explicit-argument `call` does not replace it. The program’s root entry, R0, has no DATA from which to supply a default D. A query on CODE needs an explicit reference to that code.
 
-These are method calls, not header pseudo-fields in a path. `D\int\length`, `D\parent`, and `D\storage` select written user fields with those names. Repeated names use ordinary occurrence selection. The path `up.field` starts in the method’s lexical scope.
+These are method calls, not header pseudo-fields in a path. `D\length`, `D\parent`, and `D\storage` select written user fields with those names. Repeated names use ordinary occurrence selection. The path `\field` starts in the method’s lexical scope.
 
 <a id="get-descriptor"></a>
 ### 13.4. Addresses of an instance header
 
 For an ordinary Array/Structure `S`, `sys.descriptor(S)` returns a Structure holding addresses of S's three actual header fields, in the order `parent`, `length`, `storage`. Their machine address types are `Lmx **`, `size_t *`, and `void **`. The colon spelling has the same contract; omission selects current DATA.
 
-If the result is `d`, `\(d\length) := n` writes S's actual length field, whereas `d\length := p` changes the pointer stored in d. The returned addresses are live addresses, not copies or proxies. They do not extend S's lifetime or transfer ownership. A direct length write does not allocate element storage or relax a fixed Array's size invariants; coordinated dynamic changes use `sys.resize`.
+If the result is `d`, `(d\length)@ := n` writes S's actual length field, whereas `d\length := p` changes the pointer stored in d. The returned addresses are live addresses, not copies or proxies. They do not extend S's lifetime or transfer ownership. A direct length write does not allocate element storage or relax a fixed Array's size invariants; coordinated dynamic changes use `sys.resize`.
 
 The result covers only the three primary fields. It exposes neither type/shape metadata nor capacity and native-table entries, and does not allocate another Array descriptor.
 
@@ -2188,7 +2212,7 @@ Lexical links and field order are stored in the graph itself. Changing `parent` 
 
 A system method can obtain a name from a known slot address through the slot-address-to-name table. Reverse lookup needs a scope because one name can occur in different parts of a tree. Compilation adds the graph to a catalogue whose name search returns every match. [Graph catalogue](#edit-api-catalogue).
 
-A pointer to a Structure holds the address of its body. When printing `@Struct: ptr := @Struct`, the serializer uses the known slot or searches the specified owner's slots for the occurrence. Two slots with different names can share a target. If the owner is unknown or several slots match, the body address alone cannot identify a name.
+A pointer to a Structure holds the address of its body. When printing `ptr :@Struct @Struct`, the serializer uses the known slot or searches the specified owner's slots for the occurrence. Two slots with different names can share a target. If the owner is unknown or several slots match, the body address alone cannot identify a name.
 
 Writing `struct[5] := @newField` replaces the address stored in a slot. The slot keeps its name and the target retains its `parent`. The method `sys.changeParent` changes the parent separately. Moving a field with `moveField` carries its name over to the new slot.
 
@@ -2227,17 +2251,17 @@ Three destinations need separate treatment:
 | Destination | Effect |
 | --- | --- |
 | Bare frame variable `x` | Change the selected execution place under its binding and modifiers |
-| Initialized named graph field `S\int\x` | Change the value in that existing typed source record |
+| Initialized named graph field `S\x` | Change the value in that existing typed source record |
 | `slots[n]` through an admitted `[]@` view of S | Replace the address held in a physical slot |
 
-For example, with `@[]@: slots := @S`, `slots[n] := replacementAddress` changes the held address, while the slot's name stays attached to its slot address. To keep S usable as an LMX graph, the replacement must address an admitted arena record. An arbitrary raw pointer or null is not automatically valid graph material.
+For example, with `slots :@[]@ @S`, `slots[n] := replacementAddress` changes the held address, while the slot's name stays attached to its slot address. To keep S usable as an LMX graph, the replacement must address an admitted arena record. An arbitrary raw pointer or null is not automatically valid graph material.
 
-A direct named graph store applies ordinary type admission. It does not apply execution-binding `const` merely because a const method occurs on the written path: `D\const\int\value := 8` can update an initialized int graph value, while bare `value := 8` is refused for a const frame binding. Immutable value protection remains a separate guarantee. Native L2 does not add the automatic type or bounds checks of the interpreter and native L3.
+A direct named graph store applies ordinary type admission. It does not apply execution-binding `const` merely because a const method occurs on the written path: `D\const\value := 8` can update an initialized int graph value, while bare `value := 8` is refused for a const frame binding. Immutable value protection remains a separate guarantee. Native L2 does not add the automatic type or bounds checks of the interpreter and native L3.
 
 <a id="frame-and-graph-assignment"></a>
-A source declaration `int: novalue` has no initialized payload to receive a graph store. Executing local `novalue := 5` fills the frame place and leaves the source absence record unchanged. `S\int\novalue := 5` cannot write a missing payload or change its absence type to int and is rejected by the translator and interpreter.
+A source declaration `novalue :int` has no initialized payload to receive a graph store. Executing local `novalue := 5` fills the frame place and leaves the source absence record unchanged. `S\novalue := 5` cannot write a missing payload or change its absence type to int and is rejected by the translator and interpreter.
 
-Given `int: i := -1` in the graph, `S\int\i := 0` updates the record. A separate slot operation can replace the address of an absence record with that of another valid record. For `int: i := f()` the path `S\int\i` reaches the retained computation. It has no ready integer payload to update.
+Given `i :int -1` in the graph, `S\i := 0` updates the record. A separate slot operation can replace the address of an absence record with that of another valid record. For `i :int f()` the path `S\i` reaches the retained computation. It has no ready integer payload to update.
 
 Graph editing does not automatically refresh native methods. Where changed source needs new machine code, explicit compilation and the [endturn boundary](#explicit-compilation) apply. Frame writes remain unpublished unless an explicit operation writes the graph.
 
@@ -2301,12 +2325,11 @@ Copy transfers the address held in each source slot. It neither transfers the so
 
 ```lmx
 Original:
-    int:
-        x := 5
-        y := 8
+    x :int 5
+    y :int 8
 
 Copied:
-    copy(@Original\int)
+    copy(@Original)
 ```
 
 Copied receives new slots that initially hold Original's addresses. The original value records and structural parents remain the same. The `copy` syntax stays in the source graph; the surrounding namespace consumes the operation's result when its role requires it. Inspecting the source or parsing it does not perform the operation.
@@ -2320,22 +2343,21 @@ Both fields of `SharedPair` refer to `SharedValue`. Copying preserves that share
 
 ```lmx
 SharedValue:
-    int: value := 7
+    value :int 7
 
 SharedPair:
-    @:
-        left := @SharedValue
-        right := @SharedValue
+    left :@ @SharedValue
+    right :@ @SharedValue
 
 SharingProbe:
     return: int
     run:
-        @: copied := (copy(@SharedPair\@))
-        copied\left\int\value := 21
-        return: copied\right\int\value * 100 + SharedValue\int\value
+        copied :@ (copy(@SharedPair))
+        copied\left\value := 21
+        return: copied\right\value * 100 + SharedValue\value
 ```
 
-`SharingProbe\run()` returns **2121**. `copied` has new slots, but both retain their original target addresses. Writing through `copied\left` changes `SharedValue\int\value`; reading through `copied\right` or directly through `SharedValue` gives the same 21. [Full explanation of shared targets](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses).
+`SharingProbe\run()` returns **2121**. `copied` has new slots, but both retain their original target addresses. Writing through `copied\left` changes `SharedValue\value`; reading through `copied\right` or directly through `SharedValue` gives the same 21. [Full explanation of shared targets](../docs/spec/patterns/LMX_regression_examples.to_fable.en.md#g03--copy-preserves-the-stored-target-addresses).
 
 <a id="stream-or-group"></a>
 #### 14.3.2. A merge's model and result order
@@ -2344,9 +2366,9 @@ The first source of one merge supplies the model layout. A later compatible name
 
 ```lmx
 Replacement:
-    int: y := 9
+    y :int 9
 Combined:
-    merge(@Original\int @Replacement\int)
+    merge(@Original @Replacement)
 ```
 
 This replaces the model's y within one composition. Repeated named fields may coexist in the surrounding graph, including an occurrence outside the merge. An ambiguous reference uses an explicit occurrence prefix.
@@ -2619,7 +2641,7 @@ A wrapper follows the [usual binding order](#binding-autofill). An explicit argu
 
 Explicit zero, `nil`, a null pointer, an empty Structure and an uninitialized value all differ from omission. Thus `required` checks that an argument was actually supplied to this call. DATA checks on entry and CODE checks when execution reaches the operation.
 
-Building an adapter, reflecting its signature, checking satisfies, or preparing an unused branch does not run deferred defaults. A wrapper does not read an unused optional input merely to fill a universal vector. Default origin includes lexical references, the scope reached by `up.`, actual DATA, and other places of the same target activation. For F(x, y), where y's default uses x, `partial(F, prefix := (5))` preserves x=5 in that target activation even though the residual public interface no longer lists x. The factory's same-named locals are irrelevant.
+Building an adapter, reflecting its signature, checking satisfies, or preparing an unused branch does not run deferred defaults. A wrapper does not read an unused optional input merely to fill a universal vector. Default origin includes lexical references, the scope reached by `\`, actual DATA, and other places of the same target activation. For F(x, y), where y's default uses x, `partial(F, prefix := (5))` preserves x=5 in that target activation even though the residual public interface no longer lists x. The factory's same-named locals are irrelevant.
 
 Declaration actuals preserve their complete Structure and ordinary namespace substitution where admitted. A ready primitive prefix is accepted by value; a reference prefix retains its target. Neither requires deep-copying referenced objects or prematurely evaluating stored declarations.
 
@@ -2719,14 +2741,14 @@ An ordinary user Structure's name is intrinsically constant: it is not an assign
 
 ```lmx
 Library:
-    const: int: limit := 10
-    int: counter := 0
+    const: limit :int 10
+    counter :int 0
     Settings:
-        int: width := 2
+        width :int 2
 
 Other:
     Tool:
-        int: value := 3
+        value :int 3
 
 Use:
     import: @Library @Other
@@ -2742,16 +2764,16 @@ A model, its signature, and an implementation can be exposed together:
 ```lmx
 Library:
     PrioritiesTemplate:
-        []char: name
+        name :[]char
         return: int
     PrioritySignature :: @PrioritiesTemplate
     Priorities:
-        []char: name
+        name :[]char
         return: int
         lookup:
             return: sys.priority(name)
     end: Priorities
-    @PrioritySignature: selected := @Priorities\lookup
+    selected :@PrioritySignature @(Priorities\lookup)
 
 Use:
     import: @Library
@@ -2759,7 +2781,7 @@ Use:
 
 The three imported root names are `PrioritiesTemplate`, `PrioritySignature`, and `Priorities`. The mutable reference `selected` is not imported. The nested `name`, `return`, and `lookup` remain inside Priorities, whose DATA still belongs to `Priorities\lookup`.
 
-Here `PrioritiesTemplate` is the minimal structural model, `PrioritySignature` is the call signature, and `@PrioritySignature` is the requirement for pointer `selected`. That pointer targets `Priorities\lookup`. By comparison, `@: p := @Model` creates an ordinary void pointer to Structure Model: the address is taken explicitly, without a named-signature match.
+Here `PrioritiesTemplate` is the minimal structural model, `PrioritySignature` is the call signature, and `@PrioritySignature` is the requirement for pointer `selected`. That pointer targets `Priorities\lookup`. By comparison, `p :@ @Model` creates an ordinary void pointer to Structure Model: the address is taken explicitly, without a named-signature match.
 
 Sources are consumed in their explicit order. `import(@A @B)` supplies two whole sources. Demanded producers run once. Import reads computed lmx values and written anonymous groups as whole sources under its field contract. Repeated named fields remain distinct occurrences. An ambiguous reference needs a prefix. Import has no merge-overlay rule.
 
@@ -2785,7 +2807,7 @@ The result is an ordinary value: it can immediately be inspected, composed, edit
 
 Restoring a graph after a restart on the same platform does not require retranslating the entire program. Saved native descriptors bind to ready binary modules and named entries for a compatible machine interface; old machine addresses are not copied. Stored L1/C paths do not replace that module-and-entry reference.
 
-Restoration preserves the value and its full normalized type requirement. Equivalent TYPE descriptions are interned in the receiving context and TypeRefs are relocated; process addresses are not persistent type IDs. Fixed Arrays retain their absence of capacity. Dynamic Arrays may restore capacity equal to length or a permitted larger reserve. Written extents remain, and missing dimensions are not guessed. Same-context attachment preserves existing references subject to their ownership and lifetime.
+Restoration preserves the value and its full type requirement. Constant descriptions are matched to the receiving process's shared descriptions; computed types retain their source Structure and the local description of their frame. References are relocated according to type category; process addresses are not persistent type IDs. Fixed Arrays retain their absence of capacity. Dynamic Arrays may restore capacity equal to length or a permitted larger reserve. Written extents remain, and missing dimensions are not guessed. Same-context attachment preserves existing references subject to their ownership and lifetime.
 
 ### 15.4. Messages and serial execution
 
@@ -2964,7 +2986,7 @@ Before sending, arguments, signatures, result routes to answer and declared exit
 
 The timeout starts when the original letter is sent. Expiry alone neither cancels work, deletes routes, suppresses a late answer, nor releases a live arena. Subsequent action is user policy. A deliberate no-result call is not unanswered merely because no reply exists. Delivery-state inspection uses the mail API, and diagnostics do not reevaluate original argument expressions.
 
-In DATA, `timeout: ms: int: time := 500` gives the path `timeout\ms\int\time`. In CODE the same headed form calls `timeout`. Nested descriptions follow ordinary admission and binding rules. A handler’s input `time` and the setting `timeout\ms\int\time` remain distinct sources.
+In DATA, `timeout: ms: time :int 500` gives the path `timeout\ms\time`. In CODE the same headed form calls `timeout`. Nested descriptions follow ordinary admission and binding rules. A handler’s input `time` and the setting `timeout\ms\time` remain distinct sources.
 
 #### 15.11.3. One mail mechanism
 
@@ -3088,7 +3110,7 @@ Insert takes exact source text, a target and explicit context. Ordinary language
 ```text
 insert:
 . target: workPlace
-. source: "PlusOne:\n    int: x\n    return: int\n    apply:\n        return: x + 1"
+. source: "PlusOne:\n    x :int\n    return: int\n    apply:\n        return: x + 1"
 end: insert
 ```
 
@@ -3370,7 +3392,7 @@ The call maps arguments, establishes bindings and checks `required`. Admission d
 
 ```lmx
 Example:
-    int: x := 1
+    x :int 1
     return: int
     change:
         x := 10
@@ -3387,7 +3409,7 @@ Move `change` into a separate branch with no input `x`.
 
 ```lmx
 Example:
-    int: x := 1
+    x :int 1
     return: int
     inner1:
         return: int
@@ -3400,7 +3422,7 @@ Example:
         return: x
 ```
 
-Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `outer` is **10** and `Example\int\x` in the graph is still **1**. Adding `int: x` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
+Now `x` in `change` is a free name bound to `Example`. The active frame of `outer` supplies the place. A write updates it immediately. The result of `outer` is **10** and `Example\x` in the graph is still **1**. Adding `x :int` to `inner1` would shadow the outer declaration and bring the result of `outer` back to **5**.
 
 Free names follow lexical links at any depth without activating skipped intermediate branches. An unrelated caller’s CODE local of the same name does not suffice. In the absence of an active owner the usual value source rules apply. Permission for contextual lookup and permission to write directly are checked separately.
 
@@ -3432,8 +3454,8 @@ Ordinary unmarked names use their lexical declarations. A receiving declaration 
 
 | Declaration | Meaning |
 | --- | --- |
-| `context: int: x` | Declare an `int` place and permit contextual filling or binding. |
-| `context: T: x` | Use the type from an earlier `lmx: T` and allow the caller to supply the value. |
+| `context: x :int` | Declare an `int` place and permit contextual filling or binding. |
+| `context: x :T` | Use the type from an earlier `T :lmx` and allow the caller to supply the value. |
 | `context: type(sample): x` | Use the declared type of `sample` and allow the caller to supply the value. |
 | `context: int: x y` | Apply the rule separately to both `int` inputs. |
 
@@ -3443,7 +3465,7 @@ For reading or filling, only the receiving declaration needs `context`. The supp
 
 The declaration determines the type of the place. Passing its address internally keeps the declared type `T`. Reading `x`, assigning `x := value` and taking `@x` refer to the same place.
 
-The graph keeps the written modifier records. A field wrapped by `context:` is reached through that record, for example `S\context\int\x`. Explicit paths, `up.int\x`, reference paths, and indexing keep their direct meanings; contextual lookup does not rewrite those paths or change physical parents.
+The graph keeps the written modifier records. A field wrapped by `context:` is reached through that record, for example `S\context\x`. Explicit paths, `\x`, reference paths, and indexing keep their direct meanings; contextual lookup does not rewrite those paths or change physical parents.
 
 <a id="binding-omitted-actual"></a>
 <a id="binding-autofill"></a>
@@ -3464,18 +3486,18 @@ Taking a value from an [active frame](#retained-data-frame) preserves the owners
 ```lmx
 Caller:
     run:
-        int: x := 5
+        x :int 5
         Callee\work()
 
 Callee:
-    context: int: x
+    context: x :int
     work:
         x := 9
 ```
 
-Here `work` receives 5 in its own input place, then changes that place to 9. The caller's local remains 5. With plain `int: x`, the caller does not fill the input implicitly. With `context: int: x := 7`, the own default takes priority; an explicit actual can replace it.
+Here `work` receives 5 in its own input place, then changes that place to 9. The caller's local remains 5. With plain `x :int`, the caller does not fill the input implicitly. With `context: x :int 7`, the own default takes priority; an explicit actual can replace it.
 
-The same mechanism can supply a value without an explicit actual. An active lexical DATA value needs no `context` modifier. A value from another caller namespace requires `context` on the receiving declaration. For example, the graph may still contain an uninitialized `int: value`, while the active frame already holds 7 after `value := 7`. An allowed binding reads that frame value. It does not publish 7 into the graph or make a previously uninitialized graph record writable.
+The same mechanism can supply a value without an explicit actual. An active lexical DATA value needs no `context` modifier. A value from another caller namespace requires `context` on the receiving declaration. For example, the graph may still contain an uninitialized `value :int`, while the active frame already holds 7 after `value := 7`. An allowed binding reads that frame value. It does not publish 7 into the graph or make a previously uninitialized graph record writable.
 
 Input `required` demands a fresh explicit actual on every call before CODE, regardless of available defaults or bindings. An ordinary input may obtain a value from the active frame for the same declaration. Each call owns its input place.
 
@@ -3486,20 +3508,20 @@ A declaration in a lexical ancestor above the selected body's actual DATA can re
 
 ```lmx
 Context:
-    context: int: x
+    context: x :int
     Worker:
         work:
             x := 9
 
 Caller:
     run:
-        context: int: x := 5
+        context: x :int 5
         Context\Worker\work()
 ```
 
 The DATA of `work` is `Worker`; the declaration of `x` is farther out, in `Context`. The dynamic binding therefore selects the caller's existing `x`. Its source declaration also permits dynamic writing, so the assignment changes that place to 9 under ordinary admission and write rules.
 
-If the caller declares plain `int: x := 5`, the selected place can still be read, but a direct dynamic write is refused. The lookup keeps that nearest place: it does not search farther for a writable name or turn the binding into a private copy. Moving the receiving declaration into `Worker` or `work` instead makes it an own input or local, with the filling behavior of the previous section.
+If the caller declares plain `x :int 5`, the selected place can still be read, but a direct dynamic write is refused. The lookup keeps that nearest place: it does not search farther for a writable name or turn the binding into a private copy. Moving the receiving declaration into `Worker` or `work` instead makes it an own input or local, with the filling behavior of the previous section.
 
 `@x` addresses the selected caller cell. Other aliases and nested calls observe admitted writes immediately, including a change from uninitialized to initialized state. Reassigning a reference variable changes its cell; the referenced target retains its own constraints. Taking an address never extends the place's lifetime.
 
@@ -3523,29 +3545,29 @@ The selected binding remains stable within its scope. Replacing the source graph
 <a id="context-binding"></a>
 #### 17.3.5. Computed types and execution modes
 
-In `context: type(sample): x`, the expression `type(sample)` supplies the type. In `context: T: x`, an earlier `lmx` value `T` supplies it. The same requirement applies to an explicit argument and a value from the caller. The modifier alone supplies no type.
+In `context: type(sample): x`, the expression `type(sample)` supplies the type. In `context: x :T`, an earlier `lmx` value `T` supplies it. The same requirement applies to an explicit argument and a value from the caller. The modifier alone supplies no type.
 
 Translation binds each name to a place or call input. [Native L2](#native-l2-addresses) receives addresses. In the example both reads have type `int`.
 
 ```lmx
 Library:
-    int: x := 10
+    x :int 10
     Reader:
         return: int
         lexical:
             return: x
         fromCaller:
-            context: int: x
+            context: x :int
             return: x
 
 Run:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: Library\Reader\lexical() + Library\Reader\fromCaller()
 ```
 
-The lexical read contributes 10; the local declared with `context` receives the caller's 21. The sum is 31. The caller needs no modifier for supplying a read. An explicit `Library\int\x` still selects the lexical graph field.
+The lexical read contributes 10; the local declared with `context` receives the caller's 21. The sum is 31. The caller needs no modifier for supplying a read. An explicit `Library\x` still selects the lexical graph field.
 
 <a id="dynamic-write-permission"></a>
 <a id="context-write-permission"></a>
@@ -3574,12 +3596,12 @@ Repeated named fields remain distinct occurrences. For example, `S\(1)func()` ca
 ```lmx
 Worker:
     work:
-        int: x := 5
+        x :int 5
         if: x = 5
             int: missing seen := missing
 ```
 
-The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption when initializing seen. `int: missing := 9` permits the use and leaves outer x at 5. When an initialized active DATA place exists, binding uses its value even if the graph declaration is empty. The [frame-value example](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) shows this read without an explicit argument.
+The name missing has no available lexical or permitted dynamic source in this example. Its new place retains the distinct `uninit:int` type; ordinary int admission rejects consumption when initializing seen. `missing :int 9` permits the use and leaves outer x at 5. When an initialized active DATA place exists, binding uses its value even if the graph declaration is empty. The [frame-value example](../docs/spec/examples/dynamic_binding/008_frame_value_binding.lm3) shows this read without an explicit argument.
 
 <a id="binding-decisions"></a>
 <a id="binding-observations"></a>
@@ -3589,7 +3611,7 @@ The following cases summarize which value and address an expression observes.
 
 | Situation | Result |
 | --- | --- |
-| An input `context: int: x` receives 5 from the caller and the method writes 9 to it | The method now has 9 and the caller still has 5. |
+| An input `context: x :int` receives 5 from the caller and the method writes 9 to it | The method now has 9 and the caller still has 5. |
 | An external declaration with `context` selects a writable place in the caller | An admitted write changes that place immediately. |
 | Fallback retains an own working value | A bare write changes the working value; the graph source remains separate. |
 | `@x` in these cases | Addresses the own place or the selected caller place respectively. |
@@ -3609,19 +3631,18 @@ A call selects one target, applies Expression grouping and performs each needed 
 This fragment defines callable bodies as data. An already running program or handler can call `Main()`; the name itself has no startup role.
 
 ```lmx
-int:
-    seen := 0
-    x := 5
+seen :int 0
+x :int 5
 C:
-    up.int\seen := x
+    \seen := x
 Main:
     x := 9
     C()
 ```
 
-`Main` sets its own `x` to 9. In `C()` this value fills the input `x` of `C`. The explicit write to `up.int\seen` stores 9 in the graph. Using `C(x := 12)` would store 12 in `seen`. In either case `Main` still sees 9 in its `x` on return and the graph still holds 5 in `x`.
+`Main` sets its own `x` to 9. In `C()` this value fills the input `x` of `C`. The explicit write to `\seen` stores 9 in the graph. Using `C(x := 12)` would store 12 in `seen`. In either case `Main` still sees 9 in its `x` on return and the graph still holds 5 in `x`.
 
-An explicit `up.int\x` write instead changes the source graph slot. A later independent execution, after the active DATA frame has ended, starts from its ordinary current sources. A root declaration alone creates no permanent process-global frame.
+An explicit `\x` write instead changes the source graph slot. A later independent execution, after the active DATA frame has ended, starts from its ordinary current sources. A root declaration alone creates no permanent process-global frame.
 
 <a id="required-receiver"></a>
 #### 17.3.10. An explicit actual on every call: `required`
@@ -3636,17 +3657,17 @@ Even if an earlier call received a number explicitly, a nested or repeated call 
 
 A CODE local has no incoming argument. The type check on use detects an uninitialized `uninit:T` value. Using `required` on a local cannot establish that it is ready to read.
 
-The forms `required: int: a`, `required: a` and `required: a b` follow normal visibility rules. Checking an outer input does not force every nested method to take an argument with that name. A wrapper preserving the method contract must also preserve an omission.
+The forms `required: a :int`, `required: a` and `required: a b` follow normal visibility rules. Checking an outer input does not force every nested method to take an argument with that name. A wrapper preserving the method contract must also preserve an omission.
 
 ```lmx
 F:
-    required: int: a := 5
+    required: a :int 5
     return: int
     f:
         return: a
 
 G:
-    int: a := 5
+    a :int 5
     return: int
     g:
         required: a
@@ -3671,15 +3692,15 @@ Inputs without `required` are optional. They can use explicit arguments, values 
 <a id="computed-field-address"></a>
 #### 17.3.11. Initializers, names, and explicit paths
 
-Call entry supplies arguments to the selected DATA places. It has no separate pass that executes every initializer or gathers future CODE locals. The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `int: y := makeValue()`, `mark()` precedes `makeValue()`.
+Call entry supplies arguments to the selected DATA places. It has no separate pass that executes every initializer or gathers future CODE locals. The first reached CODE instruction executes first. If `mark()` is followed on the next line at the same level by `y :int makeValue()`, `mark()` precedes `makeValue()`.
 
 A ready primitive declaration is already a typed value record. A computed declaration retains its written expression. An unused computed input does not execute. When an own computed place is first demanded by a bare name—or by `@x`—its written expression obtains the value for that logical place. Subsequent reads use its current value. This local state remains separate from the graph.
 
-Explicit paths inspect the written record. Given `int: field := 5`, `D\int\field` yields the stored int value. Given `int: field := f()`, the graph retains the `int` Structure with its fields: `D\int` returns that record and does not call f. Likewise, `D\S` for `S: merge: A B` reads the written Structure without performing merge. Evaluating a path's base, index, occurrence, or slice bounds remains ordinary expression work; it does not execute the selected record.
+Explicit paths inspect the written record. Given `field :int 5`, `D\field` yields the stored int value. Given `field :int f()`, the graph retains the `int` Structure with its fields: `D\int` returns that record and does not call f. Likewise, `D\S` for `S: merge: A B` reads the written Structure without performing merge. Evaluating a path's base, index, occurrence, or slice bounds remains ordinary expression work; it does not execute the selected record.
 
-Taking `@x` for computed input `int: x := next()` obtains x's value and addresses its local int cell. Taking `(@D\int)` addresses the graph declaration record itself. Both follow ordinary lifetimes.
+Taking `@x` for computed input `x :int next()` obtains x's value and addresses its local int cell. Taking `(@(D\int))` addresses the graph declaration record itself. Both follow ordinary lifetimes.
 
-A computed callable place illustrates the distinction. With `@: fptr := getFuncPtr()`, a reached `fptr("hello world")` first obtains the callable from `getFuncPtr()`, then invokes it. `fptr := 0` changes the namespace place. The source declaration is a Structure without a ready value payload, so writing into it as though it were a pointer leaf is rejected. A pointer declared with a ready value, such as `@: fptr := @target`, has a pointer value place to which an admitted null address can be assigned while keeping its type.
+A computed callable place illustrates the distinction. With `fptr :@ getFuncPtr()`, a reached `fptr("hello world")` first obtains the callable from `getFuncPtr()`, then invokes it. `fptr := 0` changes the namespace place. The source declaration is a Structure without a ready value payload, so writing into it as though it were a pointer leaf is rejected. A pointer declared with a ready value, such as `fptr :@ @target`, has a pointer value place to which an admitted null address can be assigned while keeping its type.
 
 Positional actuals and explicit outer names map to receiving places by the common call rules. A declaration-form actual stays the accepted Structure assigned to its mapped position; its internal name does not replace a same-named formal. Its later execution uses the established receiving places and normal reached-initializer timing.
 
@@ -3697,7 +3718,7 @@ Types and access restrictions belong to the selected places and elements. Changi
 <a id="system-receivers"></a>
 ### 17.4. Inspecting and preparing a graph
 
-System operations live under the ordinary group `sys.`; their member names are not globally reserved words. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object.
+System operations live under the ordinary group `sys.*`; their member names are not globally reserved words. `length` is globally available, and `parent` is ordinary structural navigation. In the following examples S names an available Structure; `@S` passes a reference to the whole object.
 
 | Operation | Purpose |
 | --- | --- |

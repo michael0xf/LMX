@@ -1,110 +1,98 @@
 C99Help_systems_tinydir:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "systems:tinydir"
-        revision := "2026-12-06"
-        adapterFile := "os.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/systems_tinydir.lmx"
-        methodGuide := "help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:tinydir"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_tinydir.lmx"
+    methodGuide :[]char "help/systems_tinydir.md#method-capi_a1cfc64ca51a6dae"
     Brief:
-        []char:
-            title := "tinydir: reject an empty path"
-            summary := "Portable directory iteration validates path arguments before opening an operating-system directory handle."
-            operation := "Reject the empty directory path with return value -1."
-            nativeSymbol := "tinydir_open"
-            cDeclaration := "__attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "1.2.6"
-            license := "BSD-2-Clause"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "tinydir: reject an empty path"
+        summary :[]char "Portable directory iteration validates path arguments before opening an operating-system directory handle."
+        operation :[]char "Reject the empty directory path with return value -1."
+        nativeSymbol :[]char "tinydir_open"
+        cDeclaration :[]char "__attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "1.2.6"
+        license :[]char "BSD-2-Clause"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "tinydir — проверка пустого пути"
-                summary := "Переносимый обход каталогов с проверкой пути до открытия системного дескриптора."
-                operation := "Отклонение пустого пути каталога с результатом -1."
+            title :[]char "tinydir — проверка пустого пути"
+            summary :[]char "Переносимый обход каталогов с проверкой пути до открытия системного дескриптора."
+            operation :[]char "Отклонение пустого пути каталога с результатом -1."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "No directory is opened on this branch. The fixture owns the output object and should not treat the failed call as a successfully opened iterator."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "No directory is opened on this branch. The fixture owns the output object and should not treat the failed call as a successfully opened iterator."
     ---
     Fixture:
-        []char:
-            entry := "capi_a1cfc64ca51a6dae"
-            adapter := "os\\path\\tinydir_open"
-            call := "os\\path\\tinydir_open"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_a1cfc64ca51a6dae"
+        adapter :[]char "os\\path\\tinydir_open"
+        call :[]char "os\\path\\tinydir_open"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "dir"
-                meaning := "An admitted writable tinydir_dir object; this invalid-path branch does not initialize or allocate its directory handle."
+            name :[]char "dir"
+            meaning :[]char "An admitted writable tinydir_dir object; this invalid-path branch does not initialize or allocate its directory handle."
         argument01:
-            []char:
-                name := "path"
-                meaning := "A readable empty NUL-terminated path."
-                valueNotation := "\"\""
+            name :[]char "path"
+            meaning :[]char "A readable empty NUL-terminated path."
+            valueNotation :[]char "\"\""
     ---
     Examples:
         usage:
-            @os\path\tinydir\tinydir_dir: dir
-            const: @char: path
+            dir :@os\path\tinydir\tinydir_dir
+            const: path :@char
             return: int
             run:
                 return: os\path\tinydir_open(dir path)
     ---
     Tests:
-        []char:
-            file := "systems_tinydir.help.lm2"
-            entry := "C99Help_systems_tinydir\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_systems_tinydir\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Reject the empty directory path with return value -1."
+        file :[]char "systems_tinydir.help.lm2"
+        entry :[]char "C99Help_systems_tinydir\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_tinydir\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Reject the empty directory path with return value -1."
         behavior:
-            @os\path\tinydir\tinydir_dir: dir
-            const: @char: path
+            dir :@os\path\tinydir\tinydir_dir
+            const: path :@char
             return: int
             check:
-                @os\path\tinydir\tinydir_dir: input00_00 := dir
-                const: @char: input00_01 := path
-                int: actual00 := C99Help_systems_tinydir\Examples\usage\run(input00_00 input00_01)
+                input00_00 :@os\path\tinydir\tinydir_dir dir
+                const: input00_01 :@char path
+                actual00 :int C99Help_systems_tinydir\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
-            int: line := 238
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Pinned declaration for tinydir_open."
-                sha256 := "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            line :int 238
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for tinydir_open."
+            sha256 :[]char "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
-            int: line := 282
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Sets errno=EINVAL and returns -1 before directory initialization or OS calls."
-                sha256 := "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            line :int 282
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Sets errno=EINVAL and returns -1 before directory initialization or OS calls."
+            sha256 :[]char "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
         upstream000:
-            []char:
-                url := "https://codeload.github.com/cxong/tinydir/tar.gz/1.2.6"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/cxong/tinydir/tar.gz/1.2.6"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
-            int: line := 270
-            []char:
-                kind := "header_implementation"
-                symbol := "tinydir_open"
-                sha256 := "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinydir/tinydir.h"
+            line :int 270
+            kind :[]char "header_implementation"
+            symbol :[]char "tinydir_open"
+            sha256 :[]char "516951784de586be02caccb21b0b39d7947306ce6cb9e6b08f84ae68bdfd35dc"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-270"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=ru#line-270"

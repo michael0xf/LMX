@@ -10,63 +10,63 @@ Checker принимает произвольный кандидат, внедр
 
 ```lmx
 Measurement:
-    int: gain
-    @: read
+    gain :int
+    read :@
     return: int
     sample:
         return: read() * gain
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded := read()
+        discarded :int read()
         return: sample()
 
 SamplingCheck:
-    @: candidate
-    int: calls := 0
+    candidate :@
+    calls :int 0
     return: int
     fixedRead:
-        node\int\calls += 1
+        \calls += 1
         return: 7
     check:
-        node\int\calls := 0
-        int: result := candidate(gain := 4, read := fixedRead)
+        \calls := 0
+        result :int candidate(gain := 4, read := fixedRead)
         if: result != 28
             return: 0
-        return: node\int\calls = 1
+        return: \calls = 1
 ```
 
-[Полный исходник](source/lmx/procedural/V03.lm3). 327 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/V03.lm3). 297 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Measurement:
-    int: gain
-    @: read
+    gain :int
+    read :@
     return: int
     sample:
         return: read() * gain
     biased:
         return: sample() + 1
     readsTwice:
-        int: discarded := read()
+        discarded :int read()
         return: sample()
 
 SamplingCheck:
-    @: candidate
-    int: calls := 0
+    candidate :@
+    calls :int 0
     return: int
     fixedRead:
-        node\int\calls += 1
+        \calls += 1
         return: 7
     check:
-        node\int\calls := 0
-        int: result := candidate(gain := 4, read := fixedRead)
-        return: result = 28 && node\int\calls = 1
+        \calls := 0
+        result :int candidate(gain := 4, read := fixedRead)
+        return: result = 28 && \calls = 1
 ```
 
-[Полный исходник](source/lmx/V03.lm3). 317 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/V03.lm3). 287 непробельных символов; 22 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -116,6 +116,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 327 | 24 |
-| LMX — функциональный | 317 | 22 |
+| LMX — процедурный | 297 | 24 |
+| LMX — функциональный | 287 | 22 |
 | Haskell | 459 | 14 |

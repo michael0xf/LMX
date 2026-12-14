@@ -30,8 +30,8 @@ LongWord получает minimum явным аргументом, которы�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 588 | 1054 | 33 |
-| LMX функциональный | 482 | 618 | 16 |
+| LMX процедурный | 588 | 1049 | 33 |
+| LMX функциональный | 500 | 636 | 16 |
 | Perl | <span style="color:#176233"><u>182</u></span> | 232 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -40,37 +40,37 @@ LongWord получает minimum явным аргументом, которы�
 
 ```lmx
 Ascii:
-    char: value
+    value :char
     return: int
     letter:
         return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')
 
 Example:
-    []char: text
-    int: minimum
+    text :[]char
+    minimum :int
     return: @
     run:
-        throws: copy(@sys\resize\throws) copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
+        throws: copy(@(sys.resize\throws)) copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
         int:
             skipped := 0
             i := 0
         while: i < length(text)
             while: i < length(text) && Ascii\letter(text[i]) = 0
                 i += 1
-            int: begin := i
+            begin :int i
             while: i < length(text) && Ascii\letter(text[i]) != 0
                 i += 1
             if: i > begin && i - begin < minimum
                 skipped += 1
             if: i > begin && i - begin >= minimum
-                []char: word := []
-                sys\resize(word, i - begin)
-                int: j := 0
+                word :[]char []
+                sys.resize(word, i - begin)
+                j :int 0
                 while: j < length(word)
                     word[j] := text[begin + j]
                     j += 1
-                FxSeqPush\append(out, (word record))
+                FxSeqPush\append(out, (record(word)))
         ---
         return: (out; skipped)
 ```
@@ -81,25 +81,25 @@ Example:
 
 ```lmx
 LongWord:
-    int: minimum
-    []char: word
+    minimum :int
+    word :[]char
     return: int
     test:
         return: length(word) >= minimum
 
 Example:
-    []char: text
-    int: minimum
+    text :[]char
+    minimum :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@byteText\throws) copy(@atLeast\throws) copy(@eachMatch\throws) copy(@collect\throws) copy(@map\throws) copy(@matchedValue\throws) copy(@filter\throws)
+        throws: copy(@(partial\throws)) copy(@(byteText\throws)) copy(@(atLeast\throws)) copy(@(eachMatch\throws)) copy(@(collect\throws)) copy(@(map\throws)) copy(@(matchedValue\throws)) copy(@(filter\throws))
         @:
             words := map(collect(eachMatch(byteText(text), (asciiLetter atLeast 1))), matchedValue)
-            selected := filter(words, partial(@LongWord\test, (minimum)))
+            selected := filter(words, partial(@(LongWord\test), (minimum)))
         return: (selected; length(words) - length(selected))
 ```
 
-[Полный исходник](source/lmx/P17.lm3). 482 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P17.lm3). 500 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

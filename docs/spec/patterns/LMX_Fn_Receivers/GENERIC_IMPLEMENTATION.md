@@ -30,7 +30,7 @@ Prefix type constructors return canonical TypeRef references to complete normali
 
 All receivers already enter Expression through P0. The translator supplies their existing semantic action under the original roles. Exact quoted names and ordinary spellings share identity; quoting does not select semantics. Built-in PLACE/control/type operations use the same role-aware path rather than the eager VALUE adapter. See [operation forms](../../OPERATION_FORMS.md) and [publication](PUBLICATION_CONTRACT.md).
 
-The `FxPreparedOperands` fragment supplies the first `lmx` input, two required operands and `operatorPriority: "+"`. Consumers supply their result. See [declarations and priority table](PUBLICATION_CONTRACT.md#prepared-operand-data).
+The `FxPreparedOperands` fragment supplies ordinary DATA with a type descriptor and two required operands. Consumers supply their result. Operator use additionally requires explicit registration; see [the migration note](OPERATOR_REGISTRATION_MIGRATION.md).
 
 ## Callable construction and call preservation
 

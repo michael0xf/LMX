@@ -1,712 +1,712 @@
 C99Native_documents_cgltf:
-    []char: component "documents:cgltf"
+    component :[]char "documents:cgltf"
     Types:
         lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42:
-            []char: source "const cgltf_accessor *"
-            []char: role "parameter"
+            source :[]char "const cgltf_accessor *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f:
-            []char: source "const cgltf_accessor *"
-            []char: role "result"
+            source :[]char "const cgltf_accessor *"
+            role :[]char "result"
         lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba:
-            []char: source "const cgltf_animation *"
-            []char: role "parameter"
+            source :[]char "const cgltf_animation *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69:
-            []char: source "const cgltf_animation_channel *"
-            []char: role "parameter"
+            source :[]char "const cgltf_animation_channel *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477:
-            []char: source "const cgltf_animation_sampler *"
-            []char: role "parameter"
+            source :[]char "const cgltf_animation_sampler *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829:
-            []char: source "const cgltf_buffer *"
-            []char: role "parameter"
+            source :[]char "const cgltf_buffer *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065:
-            []char: source "const cgltf_buffer_view *"
-            []char: role "parameter"
+            source :[]char "const cgltf_buffer_view *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07:
-            []char: source "const cgltf_camera *"
-            []char: role "parameter"
+            source :[]char "const cgltf_camera *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_data_52c867423e:
-            []char: source "const cgltf_data *"
-            []char: role "parameter"
+            source :[]char "const cgltf_data *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305:
-            []char: source "const cgltf_extras *"
-            []char: role "parameter"
+            source :[]char "const cgltf_extras *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_image_045ff9e694:
-            []char: source "const cgltf_image *"
-            []char: role "parameter"
+            source :[]char "const cgltf_image *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19:
-            []char: source "const cgltf_light *"
-            []char: role "parameter"
+            source :[]char "const cgltf_light *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_material_627716442e:
-            []char: source "const cgltf_material *"
-            []char: role "parameter"
+            source :[]char "const cgltf_material *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296:
-            []char: source "const cgltf_mesh *"
-            []char: role "parameter"
+            source :[]char "const cgltf_mesh *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_node_21a1443267:
-            []char: source "const cgltf_node *"
-            []char: role "parameter"
+            source :[]char "const cgltf_node *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_options_1a79f93886:
-            []char: source "const cgltf_options *"
-            []char: role "parameter"
+            source :[]char "const cgltf_options *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091:
-            []char: source "const cgltf_primitive *"
-            []char: role "parameter"
+            source :[]char "const cgltf_primitive *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9:
-            []char: source "const cgltf_sampler *"
-            []char: role "parameter"
+            source :[]char "const cgltf_sampler *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a:
-            []char: source "const cgltf_scene *"
-            []char: role "parameter"
+            source :[]char "const cgltf_scene *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa:
-            []char: source "const cgltf_skin *"
-            []char: role "parameter"
+            source :[]char "const cgltf_skin *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999:
-            []char: source "const cgltf_texture *"
-            []char: role "parameter"
+            source :[]char "const cgltf_texture *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_char_7f4ccf108b:
-            []char: source "const char *"
-            []char: role "parameter"
+            source :[]char "const char *"
+            role :[]char "parameter"
         lmx_documents_cgltf_readonly_uint8_t_3db4d76d34:
-            []char: source "const uint8_t *"
-            []char: role "result"
+            source :[]char "const uint8_t *"
+            role :[]char "result"
         lmx_documents_cgltf_readonly_void_1a5545e8fd:
-            []char: source "const void *"
-            []char: role "parameter"
+            source :[]char "const void *"
+            role :[]char "parameter"
     Entries:
         capi_26bdbde06744c159:
-            []char: symbol "cgltf_accessor_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 891
+            symbol :[]char "cgltf_accessor_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 891
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_1a7cf4ba615bf17a:
-            []char: symbol "cgltf_accessor_read_float"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_size index , cgltf_float * out , cgltf_size element_size )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_bool"
-            size_t: line 875
+            symbol :[]char "cgltf_accessor_read_float"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_size index , cgltf_float * out , cgltf_size element_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_bool"
+            line :size_t 875
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_bfbd00176ce64d81:
-            []char: symbol "cgltf_accessor_read_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_size index )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 877
+            symbol :[]char "cgltf_accessor_read_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_size index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 877
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_b0d34facfba52ca6:
-            []char: symbol "cgltf_accessor_read_uint"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_size index , cgltf_uint * out , cgltf_size element_size )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_bool"
-            size_t: line 876
+            symbol :[]char "cgltf_accessor_read_uint"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_size index , cgltf_uint * out , cgltf_size element_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_bool"
+            line :size_t 876
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_d8b78ada0ce5b661:
-            []char: symbol "cgltf_accessor_unpack_floats"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cgltf_float * out , cgltf_size float_count )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 883
+            symbol :[]char "cgltf_accessor_unpack_floats"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cgltf_float * out , cgltf_size float_count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 883
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_1b650f772050df3e:
-            []char: symbol "cgltf_accessor_unpack_indices"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , void * out , cgltf_size out_component_size , cgltf_size index_count )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 884
+            symbol :[]char "cgltf_accessor_unpack_indices"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , void * out , cgltf_size out_component_size , cgltf_size index_count )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 884
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_233d732a42"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_9ca5b42c229447fc:
-            []char: symbol "cgltf_animation_channel_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , const cgltf_animation_channel * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 904
+            symbol :[]char "cgltf_animation_channel_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , const cgltf_animation_channel * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 904
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_animation_channel_f1a9adde69"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_f6fdee61f769c570:
-            []char: symbol "cgltf_animation_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animation * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 902
+            symbol :[]char "cgltf_animation_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animation * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 902
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_eb2e8ffe4929340e:
-            []char: symbol "cgltf_animation_sampler_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , const cgltf_animation_sampler * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 903
+            symbol :[]char "cgltf_animation_sampler_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , const cgltf_animation_sampler * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 903
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_animation_59c753a0ba"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_animation_sampler_c724c71477"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_db2f8b5a4264cf92:
-            []char: symbol "cgltf_buffer_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 893
+            symbol :[]char "cgltf_buffer_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 893
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_buffer_dfae081829"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_7334e23afc76799c:
-            []char: symbol "cgltf_buffer_view_data"
-            []char: header "cgltf.h"
-            []char: signature "const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const uint8_t *"
-            size_t: line 871
+            symbol :[]char "cgltf_buffer_view_data"
+            header :[]char "cgltf.h"
+            signature :[]char "const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const uint8_t *"
+            line :size_t 871
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
-                []char: item1 "lmx_documents_cgltf_readonly_uint8_t_3db4d76d34"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
+                item1 :[]char "lmx_documents_cgltf_readonly_uint8_t_3db4d76d34"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_fe3ca672e21d7856:
-            []char: symbol "cgltf_buffer_view_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffer_view * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 892
+            symbol :[]char "cgltf_buffer_view_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffer_view * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 892
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_buffer_view_2ac8d75065"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_528a5e1b0c4c5d28:
-            []char: symbol "cgltf_calc_size"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_type )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 881
+            symbol :[]char "cgltf_calc_size"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 881
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_0876fd4ae0781d18:
-            []char: symbol "cgltf_camera_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 898
+            symbol :[]char "cgltf_camera_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 898
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_camera_39bc243d07"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_02de531a783504ac:
-            []char: symbol "cgltf_component_size"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_component_size ( cgltf_component_type component_type )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 880
+            symbol :[]char "cgltf_component_size"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_component_size ( cgltf_component_type component_type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 880
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_ec5d557425e57217:
-            []char: symbol "cgltf_copy_extras_json"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 887
+            symbol :[]char "cgltf_copy_extras_json"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 887
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_extras_7a3447b305"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_4b7ac177013ac904:
-            []char: symbol "cgltf_decode_string"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_decode_string ( char * string )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 861
+            symbol :[]char "cgltf_decode_string"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_decode_string ( char * string )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 861
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_50c98a9ff743973d:
-            []char: symbol "cgltf_decode_uri"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_decode_uri ( char * uri )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 862
+            symbol :[]char "cgltf_decode_uri"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_decode_uri ( char * uri )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 862
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_171cc78049b42f77:
-            []char: symbol "cgltf_find_accessor"
-            []char: header "cgltf.h"
-            []char: signature "const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "const cgltf_accessor *"
-            size_t: line 873
+            symbol :[]char "cgltf_find_accessor"
+            header :[]char "cgltf.h"
+            signature :[]char "const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cgltf_attribute_type type , cgltf_int index )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "const cgltf_accessor *"
+            line :size_t 873
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_primitive_6f80614091"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_accessor_57cac4f47f"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_3584c5cfd7558263:
-            []char: symbol "cgltf_free"
-            []char: header "cgltf.h"
-            []char: signature "void cgltf_free ( cgltf_data * data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 866
+            symbol :[]char "cgltf_free"
+            header :[]char "cgltf.h"
+            signature :[]char "void cgltf_free ( cgltf_data * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 866
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_1e9d0f5097a81139:
-            []char: symbol "cgltf_image_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 894
+            symbol :[]char "cgltf_image_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 894
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_image_045ff9e694"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_image_045ff9e694"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_fc6b95275a286c3b:
-            []char: symbol "cgltf_light_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 899
+            symbol :[]char "cgltf_light_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 899
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_light_fd1038aa19"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_3ecfdbde1ed5c3ff:
-            []char: symbol "cgltf_load_buffer_base64"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_size size , const char * base64 , void * * out_data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 859
+            symbol :[]char "cgltf_load_buffer_base64"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_size size , const char * base64 , void * * out_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 859
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_char_7f4ccf108b"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_d5ade72101be0f63:
-            []char: symbol "cgltf_load_buffers"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * data , const char * gltf_path )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 854
+            symbol :[]char "cgltf_load_buffers"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * data , const char * gltf_path )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 854
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_char_7f4ccf108b"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_7279770fd6922458:
-            []char: symbol "cgltf_material_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 890
+            symbol :[]char "cgltf_material_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 890
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_material_627716442e"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_material_627716442e"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_6fd247c65a86bf2c:
-            []char: symbol "cgltf_mesh_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 889
+            symbol :[]char "cgltf_mesh_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 889
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_mesh_3ce60b4296"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_6765d7f87c6fcb47:
-            []char: symbol "cgltf_node_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 900
+            symbol :[]char "cgltf_node_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 900
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_943678db7a8db365:
-            []char: symbol "cgltf_node_transform_local"
-            []char: header "cgltf.h"
-            []char: signature "void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 868
+            symbol :[]char "cgltf_node_transform_local"
+            header :[]char "cgltf.h"
+            signature :[]char "void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_matrix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 868
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_fc4a7701e044c46e:
-            []char: symbol "cgltf_node_transform_world"
-            []char: header "cgltf.h"
-            []char: signature "void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 869
+            symbol :[]char "cgltf_node_transform_world"
+            header :[]char "cgltf.h"
+            signature :[]char "void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_matrix )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 869
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_node_21a1443267"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_0e4d6da9bdb099c2:
-            []char: symbol "cgltf_num_components"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_num_components ( cgltf_type type )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 879
+            symbol :[]char "cgltf_num_components"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_num_components ( cgltf_type type )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 879
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_638011558c3e39a9:
-            []char: symbol "cgltf_parse"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , cgltf_size size , cgltf_data * * out_data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 843
+            symbol :[]char "cgltf_parse"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , cgltf_size size , cgltf_data * * out_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 843
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_void_1a5545e8fd"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_void_1a5545e8fd"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_0e31ea90af83e755:
-            []char: symbol "cgltf_parse_file"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * path , cgltf_data * * out_data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 849
+            symbol :[]char "cgltf_parse_file"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * path , cgltf_data * * out_data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 849
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_char_7f4ccf108b"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_11b85207d942ff09:
-            []char: symbol "cgltf_sampler_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 896
+            symbol :[]char "cgltf_sampler_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 896
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_sampler_c34a9a2aa9"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_6aae2e916ef147b3:
-            []char: symbol "cgltf_scene_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 901
+            symbol :[]char "cgltf_scene_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 901
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_scene_d9593fc15a"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_05c1d324e7c8a5c5:
-            []char: symbol "cgltf_skin_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 897
+            symbol :[]char "cgltf_skin_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 897
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_skin_5d399cedaa"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_5cabe6041b41d7de:
-            []char: symbol "cgltf_texture_index"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture * object )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 895
+            symbol :[]char "cgltf_texture_index"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture * object )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 895
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_texture_126a6d3999"
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_fba943c21f20a301:
-            []char: symbol "cgltf_validate"
-            []char: header "cgltf.h"
-            []char: signature "cgltf_result cgltf_validate ( cgltf_data * data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 864
+            symbol :[]char "cgltf_validate"
+            header :[]char "cgltf.h"
+            signature :[]char "cgltf_result cgltf_validate ( cgltf_data * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 864
             Conditions:
-                []char: item0 "ifndef CGLTF_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_f19bd2a52afdf8d9:
-            []char: symbol "cgltf_write"
-            []char: header "cgltf_write.h"
-            []char: signature "cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_size size , const cgltf_data * data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_size"
-            size_t: line 43
+            symbol :[]char "cgltf_write"
+            header :[]char "cgltf_write.h"
+            signature :[]char "cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_size size , const cgltf_data * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_size"
+            line :size_t 43
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
             Conditions:
-                []char: item0 "ifndef CGLTF_WRITE_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_WRITE_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"
         capi_f9bda05ccc3cd4b0:
-            []char: symbol "cgltf_write_file"
-            []char: header "cgltf_write.h"
-            []char: signature "cgltf_result cgltf_write_file ( const cgltf_options * options , const char * path , const cgltf_data * data )"
-            []char: source "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "cgltf_result"
-            size_t: line 42
+            symbol :[]char "cgltf_write_file"
+            header :[]char "cgltf_write.h"
+            signature :[]char "cgltf_result cgltf_write_file ( const cgltf_options * options , const char * path , const cgltf_data * data )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cgltf/cgltf_write.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "cgltf_result"
+            line :size_t 42
             Aliases:
-                []char: item0 "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
-                []char: item1 "lmx_documents_cgltf_readonly_char_7f4ccf108b"
-                []char: item2 "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
+                item0 :[]char "lmx_documents_cgltf_readonly_cgltf_options_1a79f93886"
+                item1 :[]char "lmx_documents_cgltf_readonly_char_7f4ccf108b"
+                item2 :[]char "lmx_documents_cgltf_readonly_cgltf_data_52c867423e"
             Conditions:
-                []char: item0 "ifndef CGLTF_WRITE_H_INCLUDED__"
+                item0 :[]char "ifndef CGLTF_WRITE_H_INCLUDED__"
             Targets:
-                []char: item0 "LMX::cgltf"
+                item0 :[]char "LMX::cgltf"

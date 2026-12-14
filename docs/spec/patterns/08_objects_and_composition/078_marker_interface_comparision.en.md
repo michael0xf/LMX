@@ -20,10 +20,10 @@ Marked:
     auditable:
 
 Unmarked:
-    int: value := 7
+    value :int 7
 
 Check:
-    @: item
+    item :@
     return: int
     accepts:
         return: satisfies(item, @Marker) != 0
@@ -82,7 +82,7 @@ Java and Python check nominal membership. LMX checks the explicitly required str
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 180 | 13 |
+| LMX | 178 | 13 |
 | Java | 238 | 7 |
 | Python | 177 | 10 |
 

@@ -1,13 +1,13 @@
 Example:
-    int: n
+    n :int
     return: int
     Factorial:
-        int: k
+        k :int
         return: int
         compute:
             if: k = 0
                 return: 1
-            int: factor := k
+            factor :int k
             return: factor * compute(factor - 1)
     ---
     run:

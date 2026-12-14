@@ -5,9 +5,9 @@ include: "../bindings/extensions/base_mbedtls.lm2"
 MoreSystemsMbedtlsBase64:
     return: int
     run:
-        []uchar: binary := [0 255 65]
-        [5]uchar: encoded
-        [3]uchar: restored
+        binary :[]uchar [0 255 65]
+        encoded :[5]uchar
+        restored :[3]uchar
         size_t:
             required := 0
             written := 0
@@ -17,7 +17,7 @@ MoreSystemsMbedtlsBase64:
         Standard\assert(written = 4 && Standard\memcmp(@encoded[0] "AP9B" 5) = 0)
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @encoded[0] 4) = 0)
         Standard\assert(written = 3 && Standard\memcmp(@restored[0] @binary[0] 3) = 0)
-        []uchar: invalid := [65 36 57 66]
+        invalid :[]uchar [65 36 57 66]
         Standard\assert(crypto\mbedtls\mbedtls_base64_decode(@restored[0] 3 @written @invalid[0] 4) = MbedtlsNative\MBEDTLS_ERR_BASE64_INVALID_CHARACTER())
         Standard\puts("Base64: 00 FF 41 -> AP9B -> 00 FF 41")
         return: 0

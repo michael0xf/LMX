@@ -9,10 +9,10 @@ Some curve formulas require the spline order. TinySpline can report the degree o
 
 ```lm2
 SplineOrder:
-    const: @math.spline\tinyspline\tsBSpline: spline
+    const: spline :@math\spline\tinyspline\tsBSpline
     return: size_t
     run:
-        size_t: degree := math.spline\tinyspline\ts_bspline_degree(spline)
+        degree :size_t math\spline\tinyspline\ts_bspline_degree(spline)
         return: degree + 1
 ```
 
@@ -57,15 +57,15 @@ void TINYSPLINE_API ts_arr_fill ( tsReal * arr , size_t num , tsReal val )
 
 **Native result:** `void`.
 
-**Call shape [`ts_arr_fill`](../math.lm2#L39190):**
+**Call shape [`ts_arr_fill`](../math.lm2#L38208):**
 
 ```lm2
-math.spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
+math\spline\tinyspline\ts_arr_fill(input_arr input_num input_val)
 ```
 
 **C implementation:** [tinyspline.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3457)
 
-Source: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3075) · [LMX adapter: math.lm2:39181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39181) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3086) · [LMX adapter: math.lm2:39181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39181)
+Source: [tinyspline.h:3075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3075) · [LMX adapter: math.lm2:38199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38199) · [tinyspline.h:3086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3086) · [LMX adapter: math.lm2:38199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38199)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -97,15 +97,15 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_align`](../math.lm2#L38269):**
+**Call shape [`ts_bspline_align`](../math.lm2#L37287):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
+math\spline\tinyspline\ts_bspline_align(input_s1 input_s2 input_epsilon input_s1_out input_s2_out input_status)
 ```
 
 **C implementation:** [tinyspline.c:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2630)
 
-Source: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2424) · [LMX adapter: math.lm2:38248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38248) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2454) · [LMX adapter: math.lm2:38248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38248)
+Source: [tinyspline.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2424) · [LMX adapter: math.lm2:37266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37266) · [tinyspline.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2454) · [LMX adapter: math.lm2:37266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37266)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -145,10 +145,10 @@ the distance condition.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_bisect`](../math.lm2#L38747):**
+**Call shape [`ts_bspline_bisect`](../math.lm2#L37765):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
+math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
 ```
 
 <details>
@@ -179,7 +179,7 @@ fitting point is returned.
 
 **C implementation:** [tinyspline.c:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1419)
 
-Source: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1817) · [LMX adapter: math.lm2:38721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38721) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1873) · [LMX adapter: math.lm2:38721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38721)
+Source: [tinyspline.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1817) · [LMX adapter: math.lm2:37739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37739) · [tinyspline.h:1873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1873) · [LMX adapter: math.lm2:37739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37739)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -214,10 +214,10 @@ If `knots` is not monotonically increasing.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_chord_lengths`](../math.lm2#L38369):**
+**Call shape [`ts_bspline_chord_lengths`](../math.lm2#L37387):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
+math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
 ```
 
 <details>
@@ -229,7 +229,7 @@ pre: `knots` and `lengths` have length `num.`
 
 **C implementation:** [tinyspline.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1691)
 
-Source: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2005) · [LMX adapter: math.lm2:38349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38349) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2037) · [LMX adapter: math.lm2:38349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38349)
+Source: [tinyspline.h:2005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2005) · [LMX adapter: math.lm2:37367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37367) · [tinyspline.h:2037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2037) · [LMX adapter: math.lm2:37367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37367)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -261,10 +261,10 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_compute_rmf`](../math.lm2#L38321):**
+**Call shape [`ts_bspline_compute_rmf`](../math.lm2#L37339):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
+math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
 ```
 
 <details>
@@ -329,7 +329,7 @@ pre: `knots` and `frames` have `num` entries.
 
 **C implementation:** [tinyspline.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1537)
 
-Source: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1922) · [LMX adapter: math.lm2:38300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38300) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1998) · [LMX adapter: math.lm2:38300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38300)
+Source: [tinyspline.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1922) · [LMX adapter: math.lm2:37318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37318) · [tinyspline.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1998) · [LMX adapter: math.lm2:37318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37318)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -359,15 +359,15 @@ On success.
 TS_INDEX_ERROR
 If `index` is out of range.
 
-**Call shape [`ts_bspline_control_point_at_ptr`](../math.lm2#L38484):**
+**Call shape [`ts_bspline_control_point_at_ptr`](../math.lm2#L37502):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
+math\spline\tinyspline\ts_bspline_control_point_at_ptr(input_spline input_index input_ctrlp input_status)
 ```
 
 **C implementation:** [tinyspline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-220)
 
-Source: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-827) · [LMX adapter: math.lm2:38469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38469) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-850) · [LMX adapter: math.lm2:38469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38469)
+Source: [tinyspline.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-827) · [LMX adapter: math.lm2:37487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37487) · [tinyspline.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-850) · [LMX adapter: math.lm2:37487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37487)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -396,15 +396,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_control_points`](../math.lm2#L38402):**
+**Call shape [`ts_bspline_control_points`](../math.lm2#L37420):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
+math\spline\tinyspline\ts_bspline_control_points(input_spline input_ctrlp input_status)
 ```
 
 **C implementation:** [tinyspline.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-208)
 
-Source: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-807) · [LMX adapter: math.lm2:38390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38390) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-823) · [LMX adapter: math.lm2:38390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38390)
+Source: [tinyspline.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-807) · [LMX adapter: math.lm2:37408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37408) · [tinyspline.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-823) · [LMX adapter: math.lm2:37408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37408)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -428,15 +428,15 @@ const tsReal TINYSPLINE_API * ts_bspline_control_points_ptr ( const tsBSpline * 
 
 **Result:** Pointer to the control point array of `spline.`
 
-**Call shape [`ts_bspline_control_points_ptr`](../math.lm2#L39290):**
+**Call shape [`ts_bspline_control_points_ptr`](../math.lm2#L38308):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
+math\spline\tinyspline\ts_bspline_control_points_ptr(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-202)
 
-Source: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-789) · [LMX adapter: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39280) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-805) · [LMX adapter: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39280)
+Source: [tinyspline.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-789) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298) · [tinyspline.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-805) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -465,10 +465,10 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_copy`](../math.lm2#L38451):**
+**Call shape [`ts_bspline_copy`](../math.lm2#L37469):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
+math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -481,7 +481,7 @@ and the second parameter is the destination.
 
 **C implementation:** [tinyspline.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-544)
 
-Source: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1179) · [LMX adapter: math.lm2:38440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38440) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1198) · [LMX adapter: math.lm2:38440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38440)
+Source: [tinyspline.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1179) · [LMX adapter: math.lm2:37458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37458) · [tinyspline.h:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1198) · [LMX adapter: math.lm2:37458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37458)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -505,15 +505,15 @@ size_t TINYSPLINE_API ts_bspline_degree ( const tsBSpline * spline )
 
 **Result:** The degree of `spline.`
 
-**Call shape [`ts_bspline_degree`](../math.lm2#L39310):**
+**Call shape [`ts_bspline_degree`](../math.lm2#L38328):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_degree(input_spline)
+math\spline\tinyspline\ts_bspline_degree(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-165)
 
-Source: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-720) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-729) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-720) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-729) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -547,10 +547,10 @@ between the corresponding points is greater than `epsilon.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_derive`](../math.lm2#L38609):**
+**Call shape [`ts_bspline_derive`](../math.lm2#L37627):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
+math\spline\tinyspline\ts_bspline_derive(input_spline input_n input_epsilon input_deriv input_status)
 ```
 
 <a id="worked-capi_cc7b674cff9a5f6d"></a>
@@ -560,14 +560,14 @@ Collect the inputs of `ts_bspline_derive` in one method description.
 
 ```lm2
 ReadTsBsplineDerive:
-    const: @math.spline\tinyspline\tsBSpline: spline
-    size_t: n
-    math.spline\tinyspline\tsReal: epsilon
-    @math.spline\tinyspline\tsBSpline: deriv
-    @math.spline\tinyspline\tsStatus: status
-    return: math.spline\tinyspline\tsError
+    const: spline :@math\spline\tinyspline\tsBSpline
+    n :size_t
+    epsilon :math\spline\tinyspline\tsReal
+    deriv :@math\spline\tinyspline\tsBSpline
+    status :@math\spline\tinyspline\tsStatus
+    return: math\spline\tinyspline\tsError
     run:
-        return: math.spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
+        return: math\spline\tinyspline\ts_bspline_derive(spline n epsilon deriv status)
 ```
 
 Calling `run` yields a `tsError` value that another method of the same input type can receive.
@@ -605,7 +605,7 @@ that is, `deriv` is a new, independent ::tsBSpline instance.
 
 **C implementation:** [tinyspline.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1988)
 
-Source: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2175) · [LMX adapter: math.lm2:38590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38590) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2228) · [LMX adapter: math.lm2:38590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38590)
+Source: [tinyspline.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2175) · [LMX adapter: math.lm2:37608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37608) · [tinyspline.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2228) · [LMX adapter: math.lm2:37608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37608)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -629,15 +629,15 @@ size_t TINYSPLINE_API ts_bspline_dimension ( const tsBSpline * spline )
 
 **Result:** The dimension of `spline` (>= 1).
 
-**Call shape [`ts_bspline_dimension`](../math.lm2#L39318):**
+**Call shape [`ts_bspline_dimension`](../math.lm2#L38336):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_dimension(input_spline)
+math\spline\tinyspline\ts_bspline_dimension(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-177)
 
-Source: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-742) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-753) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-742) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-753) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -661,15 +661,15 @@ void TINYSPLINE_API ts_bspline_domain ( const tsBSpline * spline , tsReal * min 
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_domain`](../math.lm2#L38464):**
+**Call shape [`ts_bspline_domain`](../math.lm2#L37482):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
+math\spline\tinyspline\ts_bspline_domain(input_spline input_min input_max)
 ```
 
 **C implementation:** [tinyspline.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1482)
 
-Source: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1883) · [LMX adapter: math.lm2:38456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38456) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1894) · [LMX adapter: math.lm2:38456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38456)
+Source: [tinyspline.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1883) · [LMX adapter: math.lm2:37474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37474) · [tinyspline.h:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1894) · [LMX adapter: math.lm2:37474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37474)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -700,15 +700,15 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_elevate_degree`](../math.lm2#L38586):**
+**Call shape [`ts_bspline_elevate_degree`](../math.lm2#L37604):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
+math\spline\tinyspline\ts_bspline_elevate_degree(input_spline input_amount input_epsilon input_elevated input_status)
 ```
 
 **C implementation:** [tinyspline.c:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2377)
 
-Source: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2390) · [LMX adapter: math.lm2:38566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38566) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2418) · [LMX adapter: math.lm2:38566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38566)
+Source: [tinyspline.h:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2390) · [LMX adapter: math.lm2:37584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37584) · [tinyspline.h:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2418) · [LMX adapter: math.lm2:37584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37584)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -739,10 +739,10 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_equidistant_knot_seq`](../math.lm2#L38561):**
+**Call shape [`ts_bspline_equidistant_knot_seq`](../math.lm2#L37579):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
+math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
 ```
 
 <details>
@@ -756,7 +756,7 @@ the default value `200` is used as fallback.
 
 **C implementation:** [tinyspline.c:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1896)
 
-Source: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2094) · [LMX adapter: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38544) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2119) · [LMX adapter: math.lm2:38544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38544)
+Source: [tinyspline.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2094) · [LMX adapter: math.lm2:37562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37562) · [tinyspline.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2119) · [LMX adapter: math.lm2:37562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37562)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -788,10 +788,10 @@ If `spline` is not defined at `knot.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_eval`](../math.lm2#L38690):**
+**Call shape [`ts_bspline_eval`](../math.lm2#L37708):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
+math\spline\tinyspline\ts_bspline_eval(input_spline input_knot input_net input_status)
 ```
 
 <a id="worked-capi_37afc99e7f92c7fc"></a>
@@ -801,20 +801,20 @@ Collect the inputs of `ts_bspline_eval` in one method description.
 
 ```lm2
 ReadTsBsplineEval:
-    const: @math.spline\tinyspline\tsBSpline: spline
-    math.spline\tinyspline\tsReal: knot
-    @math.spline\tinyspline\tsDeBoorNet: net
-    @math.spline\tinyspline\tsStatus: status
-    return: math.spline\tinyspline\tsError
+    const: spline :@math\spline\tinyspline\tsBSpline
+    knot :math\spline\tinyspline\tsReal
+    net :@math\spline\tinyspline\tsDeBoorNet
+    status :@math\spline\tinyspline\tsStatus
+    return: math\spline\tinyspline\tsError
     run:
-        return: math.spline\tinyspline\ts_bspline_eval(spline knot net status)
+        return: math\spline\tinyspline\ts_bspline_eval(spline knot net status)
 ```
 
 Calling `run` yields a `tsError` value that another method of the same input type can receive.
 
 **C implementation:** [tinyspline.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1338)
 
-Source: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1721) · [LMX adapter: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38676) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1741) · [LMX adapter: math.lm2:38676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38676)
+Source: [tinyspline.h:1721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1721) · [LMX adapter: math.lm2:37694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37694) · [tinyspline.h:1741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1741) · [LMX adapter: math.lm2:37694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37694)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -830,16 +830,16 @@ include: "../bindings/extensions/base_tinyspline.lm2"
 LinearSplinePoint:
     return: int
     run:
-        math.spline\tinyspline\tsBSpline: spline := math.spline\ts_bspline_init()
-        math.spline\tinyspline\tsDeBoorNet: net := math.spline\ts_deboornet_init()
-        [4]double: control := [0, 0, 4, 8]
-        Standard\assert(math.spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
-        Standard\assert(math.spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
-        Standard\assert(math.spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
-        const: @double: point := math.spline\ts_deboornet_result_ptr(@net)
-        Standard\assert(math.fabs(point[0] - 1) < 1e-12 && math.fabs(point[1] - 2) < 1e-12)
-        math.spline\ts_deboornet_free(@net)
-        math.spline\ts_bspline_free(@spline)
+        spline :math\spline\tinyspline\tsBSpline math\spline\ts_bspline_init()
+        net :math\spline\tinyspline\tsDeBoorNet math\spline\ts_deboornet_init()
+        control :[4]double [0, 0, 4, 8]
+        Standard\assert(math\spline\ts_bspline_new(2 2 1 TinySplineNative\clampedSpline() @spline 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_set_control_points(@spline @control[0] 0) = TinySplineNative\success())
+        Standard\assert(math\spline\ts_bspline_eval(@spline 0.25 @net 0) = TinySplineNative\success())
+        const: point :@double math\spline\ts_deboornet_result_ptr(@net)
+        Standard\assert(math\fabs(point[0] - 1) < 1e-12 && math\fabs(point[1] - 2) < 1e-12)
+        math\spline\ts_deboornet_free(@net)
+        math\spline\ts_bspline_free(@spline)
         Standard\puts("spline(0.25) = (1, 2)")
         return: 0
 ```
@@ -877,10 +877,10 @@ If `spline` is not defined at one of the knot values in `us.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_eval_all`](../math.lm2#L38344):**
+**Call shape [`ts_bspline_eval_all`](../math.lm2#L37362):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
+math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
 ```
 
 <details>
@@ -895,7 +895,7 @@ is reduced to a minimum).
 
 **C implementation:** [tinyspline.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1356)
 
-Source: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1746) · [LMX adapter: math.lm2:38326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38326) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1777) · [LMX adapter: math.lm2:38326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38326)
+Source: [tinyspline.h:1746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1746) · [LMX adapter: math.lm2:37344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37344) · [tinyspline.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1777) · [LMX adapter: math.lm2:37344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37344)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -917,15 +917,15 @@ void TINYSPLINE_API ts_bspline_free ( tsBSpline * spline )
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_free`](../math.lm2#L39485):**
+**Call shape [`ts_bspline_free`](../math.lm2#L38503):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_free(input_spline)
+math\spline\tinyspline\ts_bspline_free(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-568)
 
-Source: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1217) · [LMX adapter: math.lm2:39480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39480) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1225) · [LMX adapter: math.lm2:39480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39480)
+Source: [tinyspline.h:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1217) · [LMX adapter: math.lm2:38498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38498) · [tinyspline.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1225) · [LMX adapter: math.lm2:38498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38498)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -947,15 +947,15 @@ tsBSpline TINYSPLINE_API ts_bspline_init ( void )
 
 **Result:** A new spline whose data points to NULL.
 
-**Call shape [`ts_bspline_init`](../math.lm2#L39265):**
+**Call shape [`ts_bspline_init`](../math.lm2#L38283):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_init()
+math\spline\tinyspline\ts_bspline_init()
 ```
 
 **C implementation:** [tinyspline.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-401)
 
-Source: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1089) · [LMX adapter: math.lm2:39258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39258) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1096) · [LMX adapter: math.lm2:39258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39258)
+Source: [tinyspline.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1089) · [LMX adapter: math.lm2:38276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38276) · [tinyspline.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1096) · [LMX adapter: math.lm2:38276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38276)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -992,15 +992,15 @@ the order of `spline.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_insert_knot`](../math.lm2#L38716):**
+**Call shape [`ts_bspline_insert_knot`](../math.lm2#L37734):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
+math\spline\tinyspline\ts_bspline_insert_knot(input_spline input_knot input_num input_result input_k input_status)
 ```
 
 **C implementation:** [tinyspline.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2211)
 
-Source: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2234) · [LMX adapter: math.lm2:38695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38695) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2264) · [LMX adapter: math.lm2:38695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38695)
+Source: [tinyspline.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2234) · [LMX adapter: math.lm2:37713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37713) · [tinyspline.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2264) · [LMX adapter: math.lm2:37713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37713)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1039,10 +1039,10 @@ If `num_points` is 0.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L39054):**
+**Call shape [`ts_bspline_interpolate_catmull_rom`](../math.lm2#L38072):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
+math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
 ```
 
 <details>
@@ -1062,7 +1062,7 @@ than zero, however, it is not necessary.
 
 **C implementation:** [tinyspline.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1036)
 
-Source: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1651) · [LMX adapter: math.lm2:39024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39024) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1702) · [LMX adapter: math.lm2:39024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39024)
+Source: [tinyspline.h:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1651) · [LMX adapter: math.lm2:38042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38042) · [tinyspline.h:1702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1702) · [LMX adapter: math.lm2:38042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38042)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1097,10 +1097,10 @@ If `num_points` is 0.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L39019):**
+**Call shape [`ts_bspline_interpolate_cubic_natural`](../math.lm2#L38037):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
+math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
 ```
 
 <details>
@@ -1126,7 +1126,7 @@ num_points = 4 and `dimension` = 2:
 
 **C implementation:** [tinyspline.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-946)
 
-Source: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1604) · [LMX adapter: math.lm2:39003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39003) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1645) · [LMX adapter: math.lm2:39003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39003)
+Source: [tinyspline.h:1604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1604) · [LMX adapter: math.lm2:38021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38021) · [tinyspline.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1645) · [LMX adapter: math.lm2:38021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38021)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1156,15 +1156,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_is_closed`](../math.lm2#L38628):**
+**Call shape [`ts_bspline_is_closed`](../math.lm2#L37646):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
+math\spline\tinyspline\ts_bspline_is_closed(input_spline input_epsilon input_closed input_status)
 ```
 
 **C implementation:** [tinyspline.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1493)
 
-Source: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1898) · [LMX adapter: math.lm2:38614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38614) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1917) · [LMX adapter: math.lm2:38614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38614)
+Source: [tinyspline.h:1898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1898) · [LMX adapter: math.lm2:37632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37632) · [tinyspline.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1917) · [LMX adapter: math.lm2:37632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37632)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1194,15 +1194,15 @@ On success.
 TS_INDEX_ERROR
 If `index` is out of range.
 
-**Call shape [`ts_bspline_knot_at`](../math.lm2#L38539):**
+**Call shape [`ts_bspline_knot_at`](../math.lm2#L37557):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
+math\spline\tinyspline\ts_bspline_knot_at(input_spline input_index input_knot input_status)
 ```
 
 **C implementation:** [tinyspline.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-294)
 
-Source: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-960) · [LMX adapter: math.lm2:38526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38526) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-977) · [LMX adapter: math.lm2:38526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38526)
+Source: [tinyspline.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-960) · [LMX adapter: math.lm2:37544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37544) · [tinyspline.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-977) · [LMX adapter: math.lm2:37544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37544)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1231,15 +1231,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_knots`](../math.lm2#L38418):**
+**Call shape [`ts_bspline_knots`](../math.lm2#L37436):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
+math\spline\tinyspline\ts_bspline_knots(input_spline input_knots input_status)
 ```
 
 **C implementation:** [tinyspline.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-282)
 
-Source: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-940) · [LMX adapter: math.lm2:38406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38406) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-956) · [LMX adapter: math.lm2:38406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38406)
+Source: [tinyspline.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-940) · [LMX adapter: math.lm2:37424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37424) · [tinyspline.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-956) · [LMX adapter: math.lm2:37424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37424)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1263,15 +1263,15 @@ const tsReal TINYSPLINE_API * ts_bspline_knots_ptr ( const tsBSpline * spline )
 
 **Result:** Pointer to the knot vector of `spline.`
 
-**Call shape [`ts_bspline_knots_ptr`](../math.lm2#L39299):**
+**Call shape [`ts_bspline_knots_ptr`](../math.lm2#L38317):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_knots_ptr(input_spline)
+math\spline\tinyspline\ts_bspline_knots_ptr(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-276)
 
-Source: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-922) · [LMX adapter: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39280) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-938) · [LMX adapter: math.lm2:39280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39280)
+Source: [tinyspline.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-922) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298) · [tinyspline.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-938) · [LMX adapter: math.lm2:38298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38298)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1295,15 +1295,15 @@ size_t TINYSPLINE_API ts_bspline_len_control_points ( const tsBSpline * spline )
 
 **Result:** The length of the control point array of `spline.`
 
-**Call shape [`ts_bspline_len_control_points`](../math.lm2#L39325):**
+**Call shape [`ts_bspline_len_control_points`](../math.lm2#L38343):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_len_control_points(input_spline)
+math\spline\tinyspline\ts_bspline_len_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-183)
 
-Source: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-755) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-764) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-755) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-764) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1349,15 +1349,15 @@ If there is a knot with multiplicity greater than order.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_load`](../math.lm2#L38226):**
+**Call shape [`ts_bspline_load`](../math.lm2#L37244):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
+math\spline\tinyspline\ts_bspline_load(input_path input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3112)
 
-Source: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2597) · [LMX adapter: math.lm2:38210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38210) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2629) · [LMX adapter: math.lm2:38210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38210)
+Source: [tinyspline.h:2597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2597) · [LMX adapter: math.lm2:37228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37228) · [tinyspline.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2629) · [LMX adapter: math.lm2:37228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37228)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1389,10 +1389,10 @@ On success.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_morph`](../math.lm2#L38295):**
+**Call shape [`ts_bspline_morph`](../math.lm2#L37313):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
+math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
 ```
 
 <details>
@@ -1416,7 +1416,7 @@ target. Note that the value passed is clamped to the domain [0, 1].
 
 **C implementation:** [tinyspline.c:2730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2730)
 
-Source: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2461) · [LMX adapter: math.lm2:38274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38274) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2504) · [LMX adapter: math.lm2:38274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38274)
+Source: [tinyspline.h:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2461) · [LMX adapter: math.lm2:37292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37292) · [tinyspline.h:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2504) · [LMX adapter: math.lm2:37292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37292)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1439,15 +1439,15 @@ void TINYSPLINE_API ts_bspline_move ( tsBSpline * src , tsBSpline * dest )
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_move`](../math.lm2#L39497):**
+**Call shape [`ts_bspline_move`](../math.lm2#L38515):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_move(input_src input_dest)
+math\spline\tinyspline\ts_bspline_move(input_src input_dest)
 ```
 
 **C implementation:** [tinyspline.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-559)
 
-Source: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1202) · [LMX adapter: math.lm2:39489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39489) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1214) · [LMX adapter: math.lm2:39489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39489)
+Source: [tinyspline.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1202) · [LMX adapter: math.lm2:38507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38507) · [tinyspline.h:1214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1214) · [LMX adapter: math.lm2:38507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38507)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1486,15 +1486,15 @@ If `type` is ::TS_BEZIERS and
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_new`](../math.lm2#L39254):**
+**Call shape [`ts_bspline_new`](../math.lm2#L38272):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
+math\spline\tinyspline\ts_bspline_new(input_num_control_points input_dimension input_degree input_type input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-459)
 
-Source: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1098) · [LMX adapter: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39237) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1126) · [LMX adapter: math.lm2:39237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39237)
+Source: [tinyspline.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1098) · [LMX adapter: math.lm2:38255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38255) · [tinyspline.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1126) · [LMX adapter: math.lm2:38255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38255)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1549,7 +1549,7 @@ The remaining components (control points).
 
 **C implementation:** [tinyspline.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-511)
 
-Source: [tinyspline.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1133) · [LMX description: base_tinyspline.lmx:95](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_tinyspline.lmx&lang=en#line-95) · [tinyspline.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1170) · [LMX description: base_tinyspline.lmx:95](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_tinyspline.lmx&lang=en#line-95)
+Source: [tinyspline.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1133) · [tinyspline.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1170)
 
 **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1573,15 +1573,15 @@ size_t TINYSPLINE_API ts_bspline_num_control_points ( const tsBSpline * spline )
 
 **Result:** The number of control points of `spline.`
 
-**Call shape [`ts_bspline_num_control_points`](../math.lm2#L39332):**
+**Call shape [`ts_bspline_num_control_points`](../math.lm2#L38350):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_num_control_points(input_spline)
+math\spline\tinyspline\ts_bspline_num_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-190)
 
-Source: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-766) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-775) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-766) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-775) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1605,10 +1605,10 @@ size_t TINYSPLINE_API ts_bspline_num_knots ( const tsBSpline * spline )
 
 **Result:** The number of knots of `spline.`
 
-**Call shape [`ts_bspline_num_knots`](../math.lm2#L39339):**
+**Call shape [`ts_bspline_num_knots`](../math.lm2#L38357):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_num_knots(input_spline)
+math\spline\tinyspline\ts_bspline_num_knots(input_spline)
 ```
 
 <a id="worked-capi_0e7bd610b395c7f5"></a>
@@ -1617,15 +1617,15 @@ math.spline\tinyspline\ts_bspline_num_knots(input_spline)
 Compare the result of `ts_bspline_num_knots` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured := math.spline\tinyspline\ts_bspline_num_knots(spline)
-int: atLeast16 := measured >= 16
+measured :size_t math\spline\tinyspline\ts_bspline_num_knots(spline)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-264)
 
-Source: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-899) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-908) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-899) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-908) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1649,10 +1649,10 @@ size_t TINYSPLINE_API ts_bspline_order ( const tsBSpline * spline )
 
 **Result:** The order of `spline.`
 
-**Call shape [`ts_bspline_order`](../math.lm2#L39346):**
+**Call shape [`ts_bspline_order`](../math.lm2#L38364):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_order(input_spline)
+math\spline\tinyspline\ts_bspline_order(input_spline)
 ```
 
 <a id="worked-capi_69578d70d1f9f4d1"></a>
@@ -1661,15 +1661,15 @@ math.spline\tinyspline\ts_bspline_order(input_spline)
 Compare the result of `ts_bspline_order` with a reference value `expected` of the same type.
 
 ```lm2
-size_t: observed := math.spline\tinyspline\ts_bspline_order(spline)
-int: matches := observed = expected
+observed :size_t math\spline\tinyspline\ts_bspline_order(spline)
+matches :int (observed = expected)
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
 **C implementation:** [tinyspline.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-171)
 
-Source: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-731) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-740) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-731) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-740) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1713,15 +1713,15 @@ If there is a knot with multiplicity greater than order.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_parse_json`](../math.lm2#L38206):**
+**Call shape [`ts_bspline_parse_json`](../math.lm2#L37224):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
+math\spline\tinyspline\ts_bspline_parse_json(input_json input_spline input_status)
 ```
 
 **C implementation:** [tinyspline.c:3074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3074)
 
-Source: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2542) · [LMX adapter: math.lm2:38190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38190) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2572) · [LMX adapter: math.lm2:38190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38190)
+Source: [tinyspline.h:2542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2542) · [LMX adapter: math.lm2:37208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37208) · [tinyspline.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2572) · [LMX adapter: math.lm2:37208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37208)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1752,10 +1752,10 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_sample`](../math.lm2#L38506):**
+**Call shape [`ts_bspline_sample`](../math.lm2#L37524):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
+math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
 ```
 
 <details>
@@ -1772,7 +1772,7 @@ num is 0. Must not be NULL.
 
 **C implementation:** [tinyspline.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1393)
 
-Source: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1783) · [LMX adapter: math.lm2:38489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38489) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1811) · [LMX adapter: math.lm2:38489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38489)
+Source: [tinyspline.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1783) · [LMX adapter: math.lm2:37507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37507) · [tinyspline.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1811) · [LMX adapter: math.lm2:37507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37507)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1803,15 +1803,15 @@ If an error occurred while saving `spline.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_save`](../math.lm2#L38243):**
+**Call shape [`ts_bspline_save`](../math.lm2#L37261):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
+math\spline\tinyspline\ts_bspline_save(input_spline input_path input_status)
 ```
 
 **C implementation:** [tinyspline.c:3096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3096)
 
-Source: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2576) · [LMX adapter: math.lm2:38231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38231) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2593) · [LMX adapter: math.lm2:38231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38231)
+Source: [tinyspline.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2576) · [LMX adapter: math.lm2:37249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37249) · [tinyspline.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2593) · [LMX adapter: math.lm2:37249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37249)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1841,10 +1841,10 @@ On success.
 TS_INDEX_ERROR
 If `index` is out of range.
 
-**Call shape [`ts_bspline_set_control_point_at`](../math.lm2#L39120):**
+**Call shape [`ts_bspline_set_control_point_at`](../math.lm2#L38138):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
+math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
 ```
 
 <details>
@@ -1858,7 +1858,7 @@ pre:
 
 **C implementation:** [tinyspline.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-247)
 
-Source: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-874) · [LMX adapter: math.lm2:39107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39107) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-894) · [LMX adapter: math.lm2:39107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39107)
+Source: [tinyspline.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-874) · [LMX adapter: math.lm2:38125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38125) · [tinyspline.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-894) · [LMX adapter: math.lm2:38125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38125)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1885,10 +1885,10 @@ tsError TINYSPLINE_API ts_bspline_set_control_points ( tsBSpline * spline , cons
 **Result:** TS_SUCCESS
 On success.
 
-**Call shape [`ts_bspline_set_control_points`](../math.lm2#L39086):**
+**Call shape [`ts_bspline_set_control_points`](../math.lm2#L38104):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
+math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
 ```
 
 <details>
@@ -1902,7 +1902,7 @@ pre:
 
 **C implementation:** [tinyspline.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-237)
 
-Source: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-855) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39075) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-870) · [LMX adapter: math.lm2:39075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39075)
+Source: [tinyspline.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-855) · [LMX adapter: math.lm2:38093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38093) · [tinyspline.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-870) · [LMX adapter: math.lm2:38093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38093)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1936,10 +1936,10 @@ If setting the knot at `index` results in a decreasing knot vector.
 TS_MULTIPLICITY
 If setting the knot at `index` results in a knot vector containing
 
-**Call shape [`ts_bspline_set_knot_at`](../math.lm2#L39140):**
+**Call shape [`ts_bspline_set_knot_at`](../math.lm2#L38158):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
+math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
 ```
 
 <details>
@@ -1951,7 +1951,7 @@ knot with multiplicity greater than the order of `spline.`
 
 **C implementation:** [tinyspline.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-368)
 
-Source: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1039) · [LMX adapter: math.lm2:39125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39125) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1061) · [LMX adapter: math.lm2:39125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39125)
+Source: [tinyspline.h:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1039) · [LMX adapter: math.lm2:38143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38143) · [tinyspline.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1061) · [LMX adapter: math.lm2:38143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38143)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -1982,10 +1982,10 @@ If the knot vector is decreasing.
 TS_MULTIPLICITY
 If there is a knot with multiplicity > order
 
-**Call shape [`ts_bspline_set_knots`](../math.lm2#L39102):**
+**Call shape [`ts_bspline_set_knots`](../math.lm2#L38120):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
+math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
 ```
 
 <details>
@@ -1999,7 +1999,7 @@ pre:
 
 **C implementation:** [tinyspline.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-303)
 
-Source: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-982) · [LMX adapter: math.lm2:39090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39090) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1001) · [LMX adapter: math.lm2:39090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39090)
+Source: [tinyspline.h:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-982) · [LMX adapter: math.lm2:38108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38108) · [tinyspline.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1001) · [LMX adapter: math.lm2:38108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38108)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2051,7 +2051,7 @@ pre:
 
 **C implementation:** [tinyspline.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-338)
 
-Source: [tinyspline.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1005) · [LMX description: base_tinyspline.lmx:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_tinyspline.lmx&lang=en#line-106) · [tinyspline.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1033) · [LMX description: base_tinyspline.lmx:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_tinyspline.lmx&lang=en#line-106)
+Source: [tinyspline.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1005) · [tinyspline.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1033)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2075,15 +2075,15 @@ size_t TINYSPLINE_API ts_bspline_sof_control_points ( const tsBSpline * spline )
 
 **Result:** The size of the control point array of `spline.`
 
-**Call shape [`ts_bspline_sof_control_points`](../math.lm2#L39354):**
+**Call shape [`ts_bspline_sof_control_points`](../math.lm2#L38372):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_sof_control_points(input_spline)
+math\spline\tinyspline\ts_bspline_sof_control_points(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-196)
 
-Source: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-777) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-787) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-777) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-787) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2108,15 +2108,15 @@ size_t TINYSPLINE_API ts_bspline_sof_knots ( const tsBSpline * spline )
 **Result:** TS_SUCCESS
 The size of the knot array of `spline.`
 
-**Call shape [`ts_bspline_sof_knots`](../math.lm2#L39362):**
+**Call shape [`ts_bspline_sof_knots`](../math.lm2#L38380):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_sof_knots(input_spline)
+math\spline\tinyspline\ts_bspline_sof_knots(input_spline)
 ```
 
 **C implementation:** [tinyspline.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-270)
 
-Source: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-910) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-920) · [LMX adapter: math.lm2:39303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39303)
+Source: [tinyspline.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-910) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321) · [tinyspline.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-920) · [LMX adapter: math.lm2:38321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38321)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2149,15 +2149,15 @@ If `spline` is not defined at `knot.`
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_split`](../math.lm2#L38651):**
+**Call shape [`ts_bspline_split`](../math.lm2#L37669):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
+math\spline\tinyspline\ts_bspline_split(input_spline input_knot input_split input_k input_status)
 ```
 
 **C implementation:** [tinyspline.c:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2239)
 
-Source: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2270) · [LMX adapter: math.lm2:38633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38633) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2294) · [LMX adapter: math.lm2:38633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38633)
+Source: [tinyspline.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2270) · [LMX adapter: math.lm2:37651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37651) · [tinyspline.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2294) · [LMX adapter: math.lm2:37651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37651)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2192,15 +2192,15 @@ If `knot0` and `knot1` are equal according to ::ts_knots_equal.
 TS_MALLOC
 If memory allocation failed.
 
-**Call shape [`ts_bspline_sub_spline`](../math.lm2#L38771):**
+**Call shape [`ts_bspline_sub_spline`](../math.lm2#L37789):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
+math\spline\tinyspline\ts_bspline_sub_spline(input_spline input_knot0 input_knot1 input_sub input_status)
 ```
 
 **C implementation:** [tinyspline.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1743)
 
-Source: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2043) · [LMX adapter: math.lm2:38752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38752) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2072) · [LMX adapter: math.lm2:38752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38752)
+Source: [tinyspline.h:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2043) · [LMX adapter: math.lm2:37770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37770) · [tinyspline.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2072) · [LMX adapter: math.lm2:37770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37770)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2230,10 +2230,10 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_tension`](../math.lm2#L38671):**
+**Call shape [`ts_bspline_tension`](../math.lm2#L37689):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
+math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
 ```
 
 <details>
@@ -2291,7 +2291,7 @@ Holten calls it "straightening" (page 744, equation 1).
 
 **C implementation:** [tinyspline.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2273)
 
-Source: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2300) · [LMX adapter: math.lm2:38656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38656) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2363) · [LMX adapter: math.lm2:38656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38656)
+Source: [tinyspline.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2300) · [LMX adapter: math.lm2:37674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37674) · [tinyspline.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2363) · [LMX adapter: math.lm2:37674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37674)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2320,15 +2320,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_to_beziers`](../math.lm2#L38436):**
+**Call shape [`ts_bspline_to_beziers`](../math.lm2#L37454):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
+math\spline\tinyspline\ts_bspline_to_beziers(input_spline input_beziers input_status)
 ```
 
 **C implementation:** [tinyspline.c:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2306)
 
-Source: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2368) · [LMX adapter: math.lm2:38423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38423) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2386) · [LMX adapter: math.lm2:38423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38423)
+Source: [tinyspline.h:2368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2368) · [LMX adapter: math.lm2:37441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37441) · [tinyspline.h:2386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2386) · [LMX adapter: math.lm2:37441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37441)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2357,15 +2357,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_bspline_to_json`](../math.lm2#L38385):**
+**Call shape [`ts_bspline_to_json`](../math.lm2#L37403):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
+math\spline\tinyspline\ts_bspline_to_json(input_spline input_json input_status)
 ```
 
 **C implementation:** [tinyspline.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3058)
 
-Source: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2522) · [LMX adapter: math.lm2:38374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38374) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2538) · [LMX adapter: math.lm2:38374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38374)
+Source: [tinyspline.h:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2522) · [LMX adapter: math.lm2:37392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37392) · [tinyspline.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2538) · [LMX adapter: math.lm2:37392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37392)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2389,15 +2389,15 @@ void TINYSPLINE_API ts_bspline_uniform_knot_seq ( const tsBSpline * spline , siz
 
 **Native result:** `void`.
 
-**Call shape [`ts_bspline_uniform_knot_seq`](../math.lm2#L38521):**
+**Call shape [`ts_bspline_uniform_knot_seq`](../math.lm2#L37539):**
 
 ```lm2
-math.spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
+math\spline\tinyspline\ts_bspline_uniform_knot_seq(input_spline input_num input_knots)
 ```
 
 **C implementation:** [tinyspline.c:1876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1876)
 
-Source: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2078) · [LMX adapter: math.lm2:38511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38511) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2090) · [LMX adapter: math.lm2:38511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38511)
+Source: [tinyspline.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2078) · [LMX adapter: math.lm2:37529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37529) · [tinyspline.h:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2090) · [LMX adapter: math.lm2:37529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37529)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2429,10 +2429,10 @@ On success.
 TS_NO_RESULT
 If `num` is `0.`
 
-**Call shape [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L38923):**
+**Call shape [`ts_chord_lengths_equidistant_knot_seq`](../math.lm2#L37941):**
 
 ```lm2
-math.spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
+math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
 ```
 
 <details>
@@ -2447,7 +2447,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3418)
 
-Source: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3016) · [LMX adapter: math.lm2:38906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38906) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3043) · [LMX adapter: math.lm2:38906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38906)
+Source: [tinyspline.h:3016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3016) · [LMX adapter: math.lm2:37924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37924) · [tinyspline.h:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3043) · [LMX adapter: math.lm2:37924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37924)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2481,10 +2481,10 @@ On success.
 TS_NO_RESULT
 If `num` is `0.`
 
-**Call shape [`ts_chord_lengths_length_to_knot`](../math.lm2#L38947):**
+**Call shape [`ts_chord_lengths_length_to_knot`](../math.lm2#L37965):**
 
 ```lm2
-math.spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
+math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
 ```
 
 <details>
@@ -2505,7 +2505,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3336)
 
-Source: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2935) · [LMX adapter: math.lm2:38928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38928) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2972) · [LMX adapter: math.lm2:38928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38928)
+Source: [tinyspline.h:2935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2935) · [LMX adapter: math.lm2:37946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37946) · [tinyspline.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2972) · [LMX adapter: math.lm2:37946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37946)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2537,10 +2537,10 @@ On success.
 TS_NO_RESULT
 If `num` is `0.`
 
-**Call shape [`ts_chord_lengths_t_to_knot`](../math.lm2#L38971):**
+**Call shape [`ts_chord_lengths_t_to_knot`](../math.lm2#L37989):**
 
 ```lm2
-math.spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
+math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
 ```
 
 <details>
@@ -2555,7 +2555,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3399)
 
-Source: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2979) · [LMX adapter: math.lm2:38951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38951) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3009) · [LMX adapter: math.lm2:38951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38951)
+Source: [tinyspline.h:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2979) · [LMX adapter: math.lm2:37969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37969) · [tinyspline.h:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3009) · [LMX adapter: math.lm2:37969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37969)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2584,10 +2584,10 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_copy`](../math.lm2#L38820):**
+**Call shape [`ts_deboornet_copy`](../math.lm2#L37838):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
+math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
 ```
 
 <details>
@@ -2600,7 +2600,7 @@ and the second parameter is the destination.
 
 **C implementation:** [tinyspline.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-737)
 
-Source: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1543) · [LMX adapter: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38809) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1562) · [LMX adapter: math.lm2:38809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38809)
+Source: [tinyspline.h:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1543) · [LMX adapter: math.lm2:37827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37827) · [tinyspline.h:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1562) · [LMX adapter: math.lm2:37827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37827)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2624,15 +2624,15 @@ size_t TINYSPLINE_API ts_deboornet_dimension ( const tsDeBoorNet * net )
 
 **Result:** The dimensionality of `net` (>= 1).
 
-**Call shape [`ts_deboornet_dimension`](../math.lm2#L39399):**
+**Call shape [`ts_deboornet_dimension`](../math.lm2#L38417):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_dimension(input_net)
+math\spline\tinyspline\ts_deboornet_dimension(input_net)
 ```
 
 **C implementation:** [tinyspline.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-606)
 
-Source: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1356) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1368) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1356) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1368) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2654,15 +2654,15 @@ void TINYSPLINE_API ts_deboornet_free ( tsDeBoorNet * net )
 
 **Native result:** `void`.
 
-**Call shape [`ts_deboornet_free`](../math.lm2#L39507):**
+**Call shape [`ts_deboornet_free`](../math.lm2#L38525):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_free(input_net)
+math\spline\tinyspline\ts_deboornet_free(input_net)
 ```
 
 **C implementation:** [tinyspline.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-730)
 
-Source: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1581) · [LMX adapter: math.lm2:39502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39502) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1589) · [LMX adapter: math.lm2:39502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39502)
+Source: [tinyspline.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1581) · [LMX adapter: math.lm2:38520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38520) · [tinyspline.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1589) · [LMX adapter: math.lm2:38520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38520)
 
 **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2686,15 +2686,15 @@ size_t TINYSPLINE_API ts_deboornet_index ( const tsDeBoorNet * net )
 
 **Result:** The index [u_k, u_k+1) with `u` being the knot of `net.`
 
-**Call shape [`ts_deboornet_index`](../math.lm2#L39406):**
+**Call shape [`ts_deboornet_index`](../math.lm2#L38424):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_index(input_net)
+math\spline\tinyspline\ts_deboornet_index(input_net)
 ```
 
 **C implementation:** [tinyspline.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-588)
 
-Source: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1321) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1330) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1321) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1330) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2716,15 +2716,15 @@ tsDeBoorNet TINYSPLINE_API ts_deboornet_init ( void )
 
 **Result:** A new net whose data points to NULL.
 
-**Call shape [`ts_deboornet_init`](../math.lm2#L39275):**
+**Call shape [`ts_deboornet_init`](../math.lm2#L38293):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_init()
+math\spline\tinyspline\ts_deboornet_init()
 ```
 
 **C implementation:** [tinyspline.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-693)
 
-Source: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1534) · [LMX adapter: math.lm2:39268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39268) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1541) · [LMX adapter: math.lm2:39268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39268)
+Source: [tinyspline.h:1534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1534) · [LMX adapter: math.lm2:38286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38286) · [tinyspline.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1541) · [LMX adapter: math.lm2:38286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38286)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2748,15 +2748,15 @@ tsReal TINYSPLINE_API ts_deboornet_knot ( const tsDeBoorNet * net )
 
 **Result:** The knot of `net.`
 
-**Call shape [`ts_deboornet_knot`](../math.lm2#L39475):**
+**Call shape [`ts_deboornet_knot`](../math.lm2#L38493):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_knot(input_net)
+math\spline\tinyspline\ts_deboornet_knot(input_net)
 ```
 
 **C implementation:** [tinyspline.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-582)
 
-Source: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1310) · [LMX adapter: math.lm2:39468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39468) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1319) · [LMX adapter: math.lm2:39468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39468)
+Source: [tinyspline.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1310) · [LMX adapter: math.lm2:38486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38486) · [tinyspline.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1319) · [LMX adapter: math.lm2:38486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38486)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2780,10 +2780,10 @@ size_t TINYSPLINE_API ts_deboornet_len_points ( const tsDeBoorNet * net )
 
 **Result:** The length of the point array of `net.`
 
-**Call shape [`ts_deboornet_len_points`](../math.lm2#L39413):**
+**Call shape [`ts_deboornet_len_points`](../math.lm2#L38431):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_len_points(input_net)
+math\spline\tinyspline\ts_deboornet_len_points(input_net)
 ```
 
 <a id="worked-capi_bd316808e8f29b56"></a>
@@ -2792,15 +2792,15 @@ math.spline\tinyspline\ts_deboornet_len_points(input_net)
 Compare the result of `ts_deboornet_len_points` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured := math.spline\tinyspline\ts_deboornet_len_points(net)
-int: atLeast16 := measured >= 16
+measured :size_t math\spline\tinyspline\ts_deboornet_len_points(net)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-612)
 
-Source: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1370) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1379) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1370) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1379) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2824,10 +2824,10 @@ size_t TINYSPLINE_API ts_deboornet_len_result ( const tsDeBoorNet * net )
 
 **Result:** The length of the result array of `net.`
 
-**Call shape [`ts_deboornet_len_result`](../math.lm2#L39420):**
+**Call shape [`ts_deboornet_len_result`](../math.lm2#L38438):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_len_result(input_net)
+math\spline\tinyspline\ts_deboornet_len_result(input_net)
 ```
 
 <a id="worked-capi_82f91564951781e9"></a>
@@ -2836,15 +2836,15 @@ math.spline\tinyspline\ts_deboornet_len_result(input_net)
 Compare the result of `ts_deboornet_len_result` with a threshold of 16, including the boundary.
 
 ```lm2
-size_t: measured := math.spline\tinyspline\ts_deboornet_len_result(net)
-int: atLeast16 := measured >= 16
+measured :size_t math\spline\tinyspline\ts_deboornet_len_result(net)
+atLeast16 :int (measured >= 16)
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
 
 **C implementation:** [tinyspline.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-649)
 
-Source: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1440) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1449) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1440) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1449) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2867,15 +2867,15 @@ void TINYSPLINE_API ts_deboornet_move ( tsDeBoorNet * src , tsDeBoorNet * dest )
 
 **Native result:** `void`.
 
-**Call shape [`ts_deboornet_move`](../math.lm2#L39519):**
+**Call shape [`ts_deboornet_move`](../math.lm2#L38537):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_move(input_src input_dest)
+math\spline\tinyspline\ts_deboornet_move(input_src input_dest)
 ```
 
 **C implementation:** [tinyspline.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-752)
 
-Source: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1566) · [LMX adapter: math.lm2:39511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39511) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1578) · [LMX adapter: math.lm2:39511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39511)
+Source: [tinyspline.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1566) · [LMX adapter: math.lm2:38529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38529) · [tinyspline.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1578) · [LMX adapter: math.lm2:38529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38529)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2899,15 +2899,15 @@ size_t TINYSPLINE_API ts_deboornet_multiplicity ( const tsDeBoorNet * net )
 
 **Result:** The multiplicity of the knot of `net.`
 
-**Call shape [`ts_deboornet_multiplicity`](../math.lm2#L39427):**
+**Call shape [`ts_deboornet_multiplicity`](../math.lm2#L38445):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_multiplicity(input_net)
+math\spline\tinyspline\ts_deboornet_multiplicity(input_net)
 ```
 
 **C implementation:** [tinyspline.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-594)
 
-Source: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1332) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1341) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1332) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1341) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2932,15 +2932,15 @@ size_t TINYSPLINE_API ts_deboornet_num_insertions ( const tsDeBoorNet * net )
 **Result:** The number of insertions that were necessary to evaluate the knot of \p
 net.
 
-**Call shape [`ts_deboornet_num_insertions`](../math.lm2#L39434):**
+**Call shape [`ts_deboornet_num_insertions`](../math.lm2#L38452):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_num_insertions(input_net)
+math\spline\tinyspline\ts_deboornet_num_insertions(input_net)
 ```
 
 **C implementation:** [tinyspline.c:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-600)
 
-Source: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1343) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1354) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1343) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1354) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2964,15 +2964,15 @@ size_t TINYSPLINE_API ts_deboornet_num_points ( const tsDeBoorNet * net )
 
 **Result:** The number of points of `net.`
 
-**Call shape [`ts_deboornet_num_points`](../math.lm2#L39441):**
+**Call shape [`ts_deboornet_num_points`](../math.lm2#L38459):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_num_points(input_net)
+math\spline\tinyspline\ts_deboornet_num_points(input_net)
 ```
 
 **C implementation:** [tinyspline.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-619)
 
-Source: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1381) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1390) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1381) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1390) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -2996,15 +2996,15 @@ size_t TINYSPLINE_API ts_deboornet_num_result ( const tsDeBoorNet * net )
 
 **Result:** The number of points in the result array of `net.`
 
-**Call shape [`ts_deboornet_num_result`](../math.lm2#L39448):**
+**Call shape [`ts_deboornet_num_result`](../math.lm2#L38466):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_num_result(input_net)
+math\spline\tinyspline\ts_deboornet_num_result(input_net)
 ```
 
 **C implementation:** [tinyspline.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-656)
 
-Source: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1451) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1461) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1451) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1461) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3033,15 +3033,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_points`](../math.lm2#L38788):**
+**Call shape [`ts_deboornet_points`](../math.lm2#L37806):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
+math\spline\tinyspline\ts_deboornet_points(input_net input_points input_status)
 ```
 
 **C implementation:** [tinyspline.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-637)
 
-Source: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1420) · [LMX adapter: math.lm2:38776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38776) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1436) · [LMX adapter: math.lm2:38776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38776)
+Source: [tinyspline.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1420) · [LMX adapter: math.lm2:37794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37794) · [tinyspline.h:1436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1436) · [LMX adapter: math.lm2:37794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37794)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3065,15 +3065,15 @@ const tsReal TINYSPLINE_API * ts_deboornet_points_ptr ( const tsDeBoorNet * net 
 
 **Result:** Pointer to the point array of `net.`
 
-**Call shape [`ts_deboornet_points_ptr`](../math.lm2#L39377):**
+**Call shape [`ts_deboornet_points_ptr`](../math.lm2#L38395):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_points_ptr(input_net)
+math\spline\tinyspline\ts_deboornet_points_ptr(input_net)
 ```
 
 **C implementation:** [tinyspline.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-631)
 
-Source: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1404) · [LMX adapter: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39367) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1418) · [LMX adapter: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39367)
+Source: [tinyspline.h:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1404) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385) · [tinyspline.h:1418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1418) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3102,15 +3102,15 @@ On success.
 TS_MALLOC
 If allocating memory failed.
 
-**Call shape [`ts_deboornet_result`](../math.lm2#L38804):**
+**Call shape [`ts_deboornet_result`](../math.lm2#L37822):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
+math\spline\tinyspline\ts_deboornet_result(input_net input_result input_status)
 ```
 
 **C implementation:** [tinyspline.c:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-674)
 
-Source: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1491) · [LMX adapter: math.lm2:38792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38792) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1507) · [LMX adapter: math.lm2:38792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38792)
+Source: [tinyspline.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1491) · [LMX adapter: math.lm2:37810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37810) · [tinyspline.h:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1507) · [LMX adapter: math.lm2:37810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37810)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3134,15 +3134,15 @@ const tsReal TINYSPLINE_API * ts_deboornet_result_ptr ( const tsDeBoorNet * net 
 
 **Result:** Pointer to the result array of `net.`
 
-**Call shape [`ts_deboornet_result_ptr`](../math.lm2#L39387):**
+**Call shape [`ts_deboornet_result_ptr`](../math.lm2#L38405):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_result_ptr(input_net)
+math\spline\tinyspline\ts_deboornet_result_ptr(input_net)
 ```
 
 **C implementation:** [tinyspline.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-668)
 
-Source: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1475) · [LMX adapter: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39367) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1489) · [LMX adapter: math.lm2:39367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39367)
+Source: [tinyspline.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1475) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385) · [tinyspline.h:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1489) · [LMX adapter: math.lm2:38385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38385)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3166,15 +3166,15 @@ size_t TINYSPLINE_API ts_deboornet_sof_points ( const tsDeBoorNet * net )
 
 **Result:** The size of the point array of `net.`
 
-**Call shape [`ts_deboornet_sof_points`](../math.lm2#L39456):**
+**Call shape [`ts_deboornet_sof_points`](../math.lm2#L38474):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_sof_points(input_net)
+math\spline\tinyspline\ts_deboornet_sof_points(input_net)
 ```
 
 **C implementation:** [tinyspline.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-625)
 
-Source: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1392) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1402) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1392) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1402) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3199,15 +3199,15 @@ size_t TINYSPLINE_API ts_deboornet_sof_result ( const tsDeBoorNet * net )
 **Result:** TS_SUCCESS
 The size of the result array of `net.`
 
-**Call shape [`ts_deboornet_sof_result`](../math.lm2#L39464):**
+**Call shape [`ts_deboornet_sof_result`](../math.lm2#L38482):**
 
 ```lm2
-math.spline\tinyspline\ts_deboornet_sof_result(input_net)
+math\spline\tinyspline\ts_deboornet_sof_result(input_net)
 ```
 
 **C implementation:** [tinyspline.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-662)
 
-Source: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1463) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1473) · [LMX adapter: math.lm2:39391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39391)
+Source: [tinyspline.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1463) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409) · [tinyspline.h:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-1473) · [LMX adapter: math.lm2:38409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38409)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3233,15 +3233,15 @@ tsReal TINYSPLINE_API ts_distance ( const tsReal * x , const tsReal * y , size_t
 
 **Result:** The euclidean distance of the points `x` and `y.`
 
-**Call shape [`ts_distance`](../math.lm2#L38868):**
+**Call shape [`ts_distance`](../math.lm2#L37886):**
 
 ```lm2
-math.spline\tinyspline\ts_distance(input_x input_y input_dim)
+math\spline\tinyspline\ts_distance(input_x input_y input_dim)
 ```
 
 **C implementation:** [tinyspline.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3466)
 
-Source: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3090) · [LMX adapter: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38858) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3103) · [LMX adapter: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38858)
+Source: [tinyspline.h:3090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3090) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876) · [tinyspline.h:3103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3103) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3269,10 +3269,10 @@ If `x` and `y` are equal.
 0
 If `x` and `y` are not equal.
 
-**Call shape [`ts_knots_equal`](../math.lm2#L39605):**
+**Call shape [`ts_knots_equal`](../math.lm2#L38551):**
 
 ```lm2
-math.spline\tinyspline\ts_knots_equal(input_x input_y)
+math\spline\tinyspline\ts_knots_equal(input_x input_y)
 ```
 
 <a id="worked-capi_469ec2746db6e862"></a>
@@ -3282,7 +3282,7 @@ Compare the result of `ts_knots_equal` with a reference value `expected` of the 
 
 ```lm2
 int:
-    observed := math.spline\tinyspline\ts_knots_equal(x y)
+    observed := math\spline\tinyspline\ts_knots_equal(x y)
     matches := observed = expected
 ```
 
@@ -3290,7 +3290,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 **C implementation:** [tinyspline.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3451)
 
-Source: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3057) · [LMX adapter: math.lm2:39596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39596) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3072) · [LMX adapter: math.lm2:39596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39596)
+Source: [tinyspline.h:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3057) · [LMX adapter: math.lm2:38542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38542) · [tinyspline.h:3072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-3072) · [LMX adapter: math.lm2:38542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38542)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3314,10 +3314,10 @@ void TINYSPLINE_API ts_vec2_init ( tsReal * out , tsReal x , tsReal y )
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec2_init`](../math.lm2#L39203):**
+**Call shape [`ts_vec2_init`](../math.lm2#L38221):**
 
 ```lm2
-math.spline\tinyspline\ts_vec2_init(input_out input_x input_y)
+math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
 ```
 
 <details>
@@ -3331,7 +3331,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3148)
 
-Source: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2646) · [LMX adapter: math.lm2:39195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39195) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2659) · [LMX adapter: math.lm2:39195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39195)
+Source: [tinyspline.h:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2646) · [LMX adapter: math.lm2:38213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38213) · [tinyspline.h:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2659) · [LMX adapter: math.lm2:38213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38213)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3355,10 +3355,10 @@ void TINYSPLINE_API ts_vec2_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec2_set`](../math.lm2#L39156):**
+**Call shape [`ts_vec2_set`](../math.lm2#L38174):**
 
 ```lm2
-math.spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
+math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3372,7 +3372,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3181)
 
-Source: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2706) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2722) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145)
+Source: [tinyspline.h:2706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2706) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2722) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3396,10 +3396,10 @@ void TINYSPLINE_API ts_vec3_cross ( const tsReal * x , const tsReal * y , tsReal
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec3_cross`](../math.lm2#L38833):**
+**Call shape [`ts_vec3_cross`](../math.lm2#L37851):**
 
 ```lm2
-math.spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
+math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
 ```
 
 <details>
@@ -3411,7 +3411,7 @@ pre: `x` and `y` have dimensionality `3.`
 
 **C implementation:** [tinyspline.c:3278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3278)
 
-Source: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2854) · [LMX adapter: math.lm2:38825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38825) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2868) · [LMX adapter: math.lm2:38825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38825)
+Source: [tinyspline.h:2854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2854) · [LMX adapter: math.lm2:37843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37843) · [tinyspline.h:2868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2868) · [LMX adapter: math.lm2:37843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37843)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3436,10 +3436,10 @@ void TINYSPLINE_API ts_vec3_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec3_init`](../math.lm2#L39217):**
+**Call shape [`ts_vec3_init`](../math.lm2#L38235):**
 
 ```lm2
-math.spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
+math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
 ```
 
 <details>
@@ -3453,7 +3453,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3157)
 
-Source: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2663) · [LMX adapter: math.lm2:39208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39208) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2678) · [LMX adapter: math.lm2:39208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39208)
+Source: [tinyspline.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2663) · [LMX adapter: math.lm2:38226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38226) · [tinyspline.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2678) · [LMX adapter: math.lm2:38226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38226)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3477,10 +3477,10 @@ void TINYSPLINE_API ts_vec3_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec3_set`](../math.lm2#L39166):**
+**Call shape [`ts_vec3_set`](../math.lm2#L38184):**
 
 ```lm2
-math.spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
+math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3494,7 +3494,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3192)
 
-Source: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2726) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2742) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145)
+Source: [tinyspline.h:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2726) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2742) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3520,10 +3520,10 @@ void TINYSPLINE_API ts_vec4_init ( tsReal * out , tsReal x , tsReal y , tsReal z
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec4_init`](../math.lm2#L39232):**
+**Call shape [`ts_vec4_init`](../math.lm2#L38250):**
 
 ```lm2
-math.spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
+math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
 ```
 
 <details>
@@ -3537,7 +3537,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3168)
 
-Source: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2683) · [LMX adapter: math.lm2:39222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39222) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2700) · [LMX adapter: math.lm2:39222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39222)
+Source: [tinyspline.h:2683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2683) · [LMX adapter: math.lm2:38240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38240) · [tinyspline.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2700) · [LMX adapter: math.lm2:38240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38240)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3561,10 +3561,10 @@ void TINYSPLINE_API ts_vec4_set ( tsReal * out , const tsReal * x , size_t dim )
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec4_set`](../math.lm2#L39176):**
+**Call shape [`ts_vec4_set`](../math.lm2#L38194):**
 
 ```lm2
-math.spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
+math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
 ```
 
 <details>
@@ -3578,7 +3578,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3203)
 
-Source: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2746) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2762) · [LMX adapter: math.lm2:39145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39145)
+Source: [tinyspline.h:2746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2746) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163) · [tinyspline.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2762) · [LMX adapter: math.lm2:38163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38163)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3603,15 +3603,15 @@ void TINYSPLINE_API ts_vec_add ( const tsReal * x , const tsReal * y , size_t di
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_add`](../math.lm2#L38892):**
+**Call shape [`ts_vec_add`](../math.lm2#L37910):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
+math\spline\tinyspline\ts_vec_add(input_x input_y input_dim input_out)
 ```
 
 **C implementation:** [tinyspline.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3214)
 
-Source: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2766) · [LMX adapter: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38882) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2780) · [LMX adapter: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38882)
+Source: [tinyspline.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2766) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900) · [tinyspline.h:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2780) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3638,10 +3638,10 @@ tsReal TINYSPLINE_API ts_vec_angle ( const tsReal * x , const tsReal * y , tsRea
 
 **Result:** The angle between `x` and \y with <tt>0.0 <= angle <= 180.0</tt>.
 
-**Call shape [`ts_vec_angle`](../math.lm2#L38853):**
+**Call shape [`ts_vec_angle`](../math.lm2#L37871):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
+math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
 ```
 
 <details>
@@ -3656,7 +3656,7 @@ pre:
 
 **C implementation:** [tinyspline.c:3253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3253)
 
-Source: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2825) · [LMX adapter: math.lm2:38838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38838) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2849) · [LMX adapter: math.lm2:38838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38838)
+Source: [tinyspline.h:2825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2825) · [LMX adapter: math.lm2:37856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37856) · [tinyspline.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2849) · [LMX adapter: math.lm2:37856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37856)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3682,10 +3682,10 @@ tsReal TINYSPLINE_API ts_vec_dot ( const tsReal * x , const tsReal * y , size_t 
 
 **Result:** The dot product of `x` and \y.
 
-**Call shape [`ts_vec_dot`](../math.lm2#L38877):**
+**Call shape [`ts_vec_dot`](../math.lm2#L37895):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
+math\spline\tinyspline\ts_vec_dot(input_x input_y input_dim)
 ```
 
 <a id="worked-capi_ad6807bb3254aaed"></a>
@@ -3695,12 +3695,12 @@ Collect the inputs of `ts_vec_dot` in one method description.
 
 ```lm2
 ReadTsVecDot:
-    const: @math.spline\tinyspline\tsReal: x
-    const: @math.spline\tinyspline\tsReal: y
-    size_t: dim
-    return: math.spline\tinyspline\tsReal
+    const: x :@math\spline\tinyspline\tsReal
+    const: y :@math\spline\tinyspline\tsReal
+    dim :size_t
+    return: math\spline\tinyspline\tsReal
     run:
-        return: math.spline\tinyspline\ts_vec_dot(x y dim)
+        return: math\spline\tinyspline\ts_vec_dot(x y dim)
 ```
 
 Calling `run` yields a `tsReal` value that another method of the same input type can receive.
@@ -3716,7 +3716,7 @@ post:
 
 **C implementation:** [tinyspline.c:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3241)
 
-Source: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2805) · [LMX adapter: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38858) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2821) · [LMX adapter: math.lm2:38858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38858)
+Source: [tinyspline.h:2805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2805) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876) · [tinyspline.h:2821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2821) · [LMX adapter: math.lm2:37876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37876)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3741,10 +3741,10 @@ tsReal TINYSPLINE_API ts_vec_mag ( const tsReal * x , size_t dim )
 
 **Native result:** `tsReal`.
 
-**Call shape [`ts_vec_mag`](../math.lm2#L38984):**
+**Call shape [`ts_vec_mag`](../math.lm2#L38002):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_mag(input_x input_dim)
+math\spline\tinyspline\ts_vec_mag(input_x input_dim)
 ```
 
 <details>
@@ -3758,7 +3758,7 @@ post:
 
 **C implementation:** [tinyspline.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3307)
 
-Source: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2891) · [LMX adapter: math.lm2:38976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38976) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2902) · [LMX adapter: math.lm2:38976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38976)
+Source: [tinyspline.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2891) · [LMX adapter: math.lm2:37994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37994) · [tinyspline.h:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2902) · [LMX adapter: math.lm2:37994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37994)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3783,15 +3783,15 @@ void TINYSPLINE_API ts_vec_mul ( const tsReal * x , size_t dim , tsReal val , ts
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_mul`](../math.lm2#L39070):**
+**Call shape [`ts_vec_mul`](../math.lm2#L38088):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
+math\spline\tinyspline\ts_vec_mul(input_x input_dim input_val input_out)
 ```
 
 **C implementation:** [tinyspline.c:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3318)
 
-Source: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2905) · [LMX adapter: math.lm2:39059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39059) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2920) · [LMX adapter: math.lm2:39059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39059)
+Source: [tinyspline.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2905) · [LMX adapter: math.lm2:38077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38077) · [tinyspline.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2920) · [LMX adapter: math.lm2:38077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38077)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3815,10 +3815,10 @@ void TINYSPLINE_API ts_vec_norm ( const tsReal * x , size_t dim , tsReal * out )
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_norm`](../math.lm2#L38998):**
+**Call shape [`ts_vec_norm`](../math.lm2#L38016):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
+math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
 ```
 
 <details>
@@ -3833,7 +3833,7 @@ post:
 
 **C implementation:** [tinyspline.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3292)
 
-Source: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2872) · [LMX adapter: math.lm2:38989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38989) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2887) · [LMX adapter: math.lm2:38989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38989)
+Source: [tinyspline.h:2872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2872) · [LMX adapter: math.lm2:38007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38007) · [tinyspline.h:2887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2887) · [LMX adapter: math.lm2:38007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38007)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)
 
@@ -3858,14 +3858,14 @@ void TINYSPLINE_API ts_vec_sub ( const tsReal * x , const tsReal * y , size_t di
 
 **Native result:** `void`.
 
-**Call shape [`ts_vec_sub`](../math.lm2#L38901):**
+**Call shape [`ts_vec_sub`](../math.lm2#L37919):**
 
 ```lm2
-math.spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
+math\spline\tinyspline\ts_vec_sub(input_x input_y input_dim input_out)
 ```
 
 **C implementation:** [tinyspline.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3225)
 
-Source: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2785) · [LMX adapter: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38882) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2800) · [LMX adapter: math.lm2:38882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-38882)
+Source: [tinyspline.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2785) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900) · [tinyspline.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=en#line-2800) · [LMX adapter: math.lm2:37900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-37900)
 
 **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: B-spline](https://en.wikipedia.org/wiki/B-spline) · [Repository: tinyspline](https://github.com/msteinbeck/tinyspline)

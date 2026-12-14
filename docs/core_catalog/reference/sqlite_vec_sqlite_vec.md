@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/sqlite_vec_sqlite_vec.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql\vector](../bindings/db.lm2#L32070).
+Адаптеры: [db\sql\vector](../bindings/db.lm2#L31104).
 
 Версия: `v0.1.9`.
 Записей: **28**; кандидатов вызова: **3**; scalar prototypes: **0**.

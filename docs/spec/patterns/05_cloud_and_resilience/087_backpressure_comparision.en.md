@@ -14,16 +14,16 @@ This is a minimal credit protocol, not a complete Reactive Streams implementatio
 
 ```lmx
 ProducerMessage:
-    int: value credit := 0
-    @: consumer
+    value :int, credit :int 0
+    consumer :@
     return: int
     grant:
-        up.int\credit += 1
-        return: up.int\credit
+        \credit += 1
+        return: \credit
     offer:
-        if: up.int\credit = 0
+        if: \credit = 0
             return: 0
-        up.int\credit -= 1
+        \credit -= 1
         post:
             ask:
                 consumer\accept(value := value)
@@ -77,7 +77,7 @@ Credit limits transmission before downstream fills up, rather than merely reject
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 201 | 16 |
+| LMX | 172 | 16 |
 | Go | 194 | 6 |
 | C# | 166 | 8 |
 

@@ -18,7 +18,7 @@ LMX uses existing core facilities or an explicitly named compact group defined i
 
 ```lmx
 Filters:
-    int: value
+    value :int
     return: int
     normalize:
         if: value < 0
@@ -29,10 +29,10 @@ Filters:
     offset:
         return: value + 1
     pipeline:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: value pipe (@normalize @double @offset)
     demo:
-        throws: copy(@FxThrows\call) FxArity FxRecordArity ReceiverIndex
+        throws: copy(@(FxThrows\call)) FxArity FxRecordArity ReceiverIndex
         return: pipeline(-3)
 ```
 
@@ -83,7 +83,7 @@ The sequence is −3, 3, 6 and finally 7. Each step knows only its input and out
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 309 | 17 |
+| LMX | 313 | 17 |
 | Java | 374 | 11 |
 | Go | 246 | 6 |
 

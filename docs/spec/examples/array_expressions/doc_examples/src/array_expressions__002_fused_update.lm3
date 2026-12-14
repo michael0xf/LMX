@@ -3,18 +3,18 @@
 # With values=[1 2 3], scale=2, bias=1 the result is [3 5 7].
 
 FusedUpdate:
-    []: values
+    values :[]
     int: scale bias
     return: @
     run:
-        throws: copy(@fuse\throws) copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
+        throws: copy(@(fuse\throws)) copy(@(`:=`\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
         values := fuse(values * scale + bias)
         return: values
 
 ConditionalFusion:
-    []: values
+    values :[]
     int: enabled scale bias
     return: @
     run:
-        throws: copy(@fuse\throws) copy(@`*`\throws) copy(@`+`\throws)
+        throws: copy(@(fuse\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
         return: fuse(enabled ? values * scale : values + bias)

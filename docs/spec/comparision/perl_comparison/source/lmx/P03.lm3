@@ -1,7 +1,8 @@
 Example:
-    []int: items
-    int: initial
+    items :[]int
+    initial :int
     return: @
     run:
-        int: balance := (+ initial copy(items))
+        throws: copy(@(sum\throws))
+        balance :int (initial + sum(items)@)
         return: (balance; balance < 0)

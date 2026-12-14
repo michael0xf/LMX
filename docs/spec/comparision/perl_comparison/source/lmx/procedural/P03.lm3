@@ -1,6 +1,6 @@
 Example:
-    []int: items
-    int: initial
+    items :[]int
+    initial :int
     return: @
     run:
         int:

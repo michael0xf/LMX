@@ -14,22 +14,21 @@
 
 ```lmx
 ReadyMessage:
-    int:
-        requestId
-        next
-        ready := 0
-        value := 0
+    requestId :int
+    next :int
+    ready :int 0
+    value :int 0
     @: waiters replies
     reply:
-        replies\send(requestId up.int\value)
+        replies\send(requestId \value)
     awaitValue:
-        if: up.int\ready = 1
+        if: \ready = 1
             reply()
             return
         waiters\push(requestId)
     publish:
-        up.int\value := next
-        up.int\ready := 1
+        \value := next
+        \ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())
 ```
@@ -87,7 +86,7 @@ Java/Rust освобождают lock во время ожидания и пов
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 258 | 19 |
+| LMX | 234 | 18 |
 | Java | 208 | 11 |
 | Rust | 386 | 14 |
 

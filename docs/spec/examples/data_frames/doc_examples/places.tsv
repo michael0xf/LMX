@@ -18,8 +18,8 @@ data_frames__008_raw_graph_modifiers	docs/spec/examples/data_frames/README.md	bl
 data_frames__009_primitive_graph_records	docs/spec/examples/data_frames/009_primitive_graph_records.lm3	file	-	1
 data_frames__009_primitive_graph_records	docs/spec/examples/data_frames/README.md	block	9	355
 data_frames__010_root_without_data	docs/spec/examples/data_frames/010_root_without_data.lm3	file	-	1
-data_frames__010_root_without_data	docs/spec/examples/data_frames/README.md	block	10	371
+data_frames__010_root_without_data	docs/spec/examples/data_frames/README.md	block	10	370
 data_frames__011_repeated_argument_binding	docs/spec/examples/data_frames/011_repeated_argument_binding.lm3	file	-	1
-data_frames__011_repeated_argument_binding	docs/spec/examples/data_frames/README.md	block	11	387
+data_frames__011_repeated_argument_binding	docs/spec/examples/data_frames/README.md	block	11	386
 data_frames__012_code_local_and_raw_record	docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3	file	-	1
-data_frames__012_code_local_and_raw_record	docs/spec/examples/data_frames/README.md	block	12	415
+data_frames__012_code_local_and_raw_record	docs/spec/examples/data_frames/README.md	block	12	414

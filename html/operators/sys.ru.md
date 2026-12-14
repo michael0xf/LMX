@@ -20,8 +20,8 @@
 У `descriptor`, `storage`, `capacity` и `native` отсутствие аргумента выбирает DATA текущего запуска. У фиксированного массива размер неизменен, а ёмкость не предусмотрена.
 
 ```lmx
-[]int: obj := [1 2 3]
-lmx: savedType := type(obj)
+obj :[]int [1 2 3]
+savedType :lmx type(obj)
 @:
     valueFields := sys.descriptor(obj)
     typeInfo := sys.descriptor(savedType)
@@ -55,8 +55,8 @@ lmx: savedType := type(obj)
 | `sys.priority(name)` | Готовый приоритет доступной операции, выбранной по байтам строки name. |
 
 ```lmx
-[]char: spelling := sys.name(userField)
-int: additionPriority := sys.priority("+")
+spelling :[]char sys.name(userField)
+additionPriority :int sys.priority("+")
 ```
 
 Первый запрос даёт байты `userField`; объявлять такое поле для чтения его написания не требуется. Второй читает приоритет обычного сложения. Оба запроса используют существующие описания.

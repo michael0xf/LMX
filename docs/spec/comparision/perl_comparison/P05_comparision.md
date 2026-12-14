@@ -30,7 +30,7 @@
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX процедурный | 192 | 444 | 20 |
-| LMX функциональный | 257 | 346 | 12 |
+| LMX функциональный | 265 | 353 | 12 |
 | Perl | <span style="color:#176233"><u>123</u></span> | 166 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -39,7 +39,7 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
         int:
@@ -72,15 +72,15 @@ Below:
         return: value < threshold
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@any\throws) copy(@all\throws)
-        int: negative := any(items, partial(@Below\test, (0)))
-        return: (negative; all(items, partial(@Below\test, (10))))
+        throws: copy(@(partial\throws)) copy(@(any\throws)) copy(@(all\throws))
+        negative :int any(items, partial(@(Below\test), (0)))
+        return: (negative; all(items, partial(@(Below\test), (10))))
 ```
 
-[Полный исходник](source/lmx/P05.lm3). 257 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P05.lm3). 265 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

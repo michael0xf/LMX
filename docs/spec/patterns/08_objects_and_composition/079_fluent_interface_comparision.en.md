@@ -14,23 +14,23 @@ One owner updates the settings sequentially. Both methods return the address of 
 
 ```lmx
 Options:
-    int: value count price
+    value :int, count :int, price :int
     return: @
     withCount:
-        up.int\count := value
-        return: @up.
+        \count := value
+        return: @\
     withPrice:
-        up.int\price := value
-        return: @up.
+        \price := value
+        return: @\
 
 Demo:
     return: int
     run:
-        @: options := Options\withCount(3)\withPrice(7)
-        return: options\int\count * options\int\price
+        options :@ Options\withCount(3)\withPrice(7)
+        return: options\count * options\price
 ```
 
-The first input is `value`. Both methods update fields through `up.` and return the address of `Options`.
+The first input is `value`. Both methods update fields through `\` and return the address of `Options`.
 
 [Standalone listing](examples/lmx/079_fluent_interface.lm3)
 
@@ -75,7 +75,7 @@ External call: demo(); all classes and functions shown are included in the measu
 
 ## LMX analysis
 
-The first input is `value`. Both methods update fields through `up.` and return the address of `Options`.
+The first input is `value`. Both methods update fields through `\` and return the address of `Options`.
 
 ## Comparison
 
@@ -85,7 +85,7 @@ In all three versions the second method receives the object returned by the firs
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 226 | 14 |
+| LMX | 204 | 14 |
 | Java | 251 | 9 |
 | Python | 220 | 11 |
 

@@ -118,7 +118,7 @@ def client_markdown(entry, *args):
 
 def main():
     data=apply_execution_contract(json.loads((ROOT/"examples.json").read_text()))
-    data['edition']='2026-12-13'
+    data['edition']='2026-12-14'
     rows=[]
     coverage={}
     available=production(); aliases=public_roots(available)

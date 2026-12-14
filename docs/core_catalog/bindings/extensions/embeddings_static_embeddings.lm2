@@ -3,16 +3,15 @@ include: "../ml.lm2"
 
 StaticEmbeddingsNative:
     Table:
-        []char:
-            lmxType := "Table"
-            cType := "lmx_embedding_table"
-            cRole := "any"
-            header := "lmx_static_embeddings.h"
-            binding := "native_alias"
+        lmxType :[]char "Table"
+        cType :[]char "lmx_embedding_table"
+        cRole :[]char "any"
+        header :[]char "lmx_static_embeddings.h"
+        binding :[]char "native_alias"
     OkayCall:
         return: int
         run:
             return: c.LMX_EMBEDDING_OK
     ---
     OkayCallSignature :: OkayCall
-    @OkayCallSignature: okay := OkayCall\run
+    okay :@OkayCallSignature @(OkayCall\run)

@@ -2,247 +2,212 @@
 # Current documentation takes precedence over historical selfbuild.
 LanguageFormRoles:
     entry0001:
-        []char:
-            forms := "Обычные callable, библиотека, math/provider methods"
-            contract := "VALUE/declaration actuals; точный R/void, defaults/context/required/throws. Использовать общий `asOperand` и общий вызов."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 176
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "Обычные callable, библиотека, math/provider methods"
+        contract :[]char "VALUE/declaration actuals; точный R/void, defaults/context/required/throws. Использовать общий `asOperand` и общий вызов."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 176
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0002:
-        []char:
-            forms := "`+ - * / % ** = != < <= > >= & \\| ^ ~ ! << >>` и реальные расширения"
-            contract := "Один исполнитель; numeric admission, Array-профили, установленная арность. Не вводить автоматический fold."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 177
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`+ - * / % ** = != < <= > >= & \\| ^ ~ ! << >>` и реальные расширения"
+        contract :[]char "Один исполнитель; numeric admission, Array-профили, установленная арность. Не вводить автоматический fold."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 177
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0003:
-        []char:
-            forms := "`&&`, `\\|\\|`"
-            contract := "RHS вычисляется только при необходимости и в ресиверной записи."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 178
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`&&`, `\\|\\|`"
+        contract :[]char "RHS вычисляется только при необходимости и в ресиверной записи."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 178
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0004:
-        []char:
-            forms := "`:=`, `+= -= *= /= %= <<= >>= &= ^= \\|= **=`"
-            contract := "PLACE слева, VALUE справа; цель один раз; named actual отличается существующей структурной ролью."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 179
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`:=`, `+= -= *= /= %= <<= >>= &= ^= \\|= **=`"
+        contract :[]char "PLACE слева, VALUE справа; цель один раз; named actual отличается существующей структурной ролью."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 179
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0005:
-        []char:
-            forms := "Групповое присваивание"
-            contract := "Все RHS и проверка количества до первой записи; последовательность текущего уровня, один левый PLACE-пакет, идентичность целей. `copy` допустим с внешним коллектором и без него."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 180
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "Групповое присваивание"
+        contract :[]char "Все RHS и проверка количества до первой записи; последовательность текущего уровня, один левый PLACE-пакет, идентичность целей. `copy` допустим с внешним коллектором и без него."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 180
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0006:
-        []char:
-            forms := "`++var`, `var++`, `--var`, `var--`"
-            contract := "Один PLACE; два положения относительно атома; общий update-алгоритм, разные возвращаемые результаты. См. разделы 7–8."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 181
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`++var`, `var++`, `--var`, `var--`"
+        contract :[]char "Один PLACE; два положения относительно атома; общий update-алгоритм, разные возвращаемые результаты. См. разделы 7–8."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 181
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0007:
-        []char:
-            forms := "`@`, `@x`, `\\p`, индексирование, поля"
-            contract := "Существующие роли NAME/TYPE/PLACE/VALUE и реальные адреса; прежние L2/L3 checks. Кавычки не выбирают роль."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 182
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`@`, `@x`, `\\p`, индексирование, поля"
+        contract :[]char "Существующие роли NAME/TYPE/PLACE/VALUE и реальные адреса; прежние L2/L3 checks. Кавычки не выбирают роль."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 182
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0008:
-        []char:
-            forms := "`if`, `else`"
-            contract := "Условие один раз; только выбранный BODY; прежняя связь со следующим sibling `else`."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 183
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`if`, `else`"
+        contract :[]char "Условие один раз; только выбранный BODY; прежняя связь со следующим sibling `else`."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 183
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0009:
-        []char:
-            forms := "`while`, `until`, `for`"
-            contract := "RAW condition/step, BODY и loop targets; условие не вычисляется один раз навсегда."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 184
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`while`, `until`, `for`"
+        contract :[]char "RAW condition/step, BODY и loop targets; условие не вычисляется один раз навсегда."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 184
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0010:
-        []char:
-            forms := "`each`, `yield`, iterator/`next`"
-            contract := "Исходная continuation, `Stop` и None как возможный обычный элемент."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 185
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`each`, `yield`, iterator/`next`"
+        contract :[]char "Исходная continuation, `Stop` и None как возможный обычный элемент."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 185
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0011:
-        []char:
-            forms := "`break`, `continue`, `redo`, `retry`, `retryable`"
-            contract := "Два действия над выбранной областью — завершить её или начать заново. Метка уточняет цель. При выходе выполняются положенные `finally`."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 186
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`break`, `continue`, `redo`, `retry`, `retryable`"
+        contract :[]char "Два действия над выбранной областью — завершить её или начать заново. Метка уточняет цель. При выходе выполняются положенные `finally`."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 186
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0012:
-        []char:
-            forms := "`return`"
-            contract := "DATA: TYPE результата. CODE: VALUE/void и выход из исходной активации, а не обёртки."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 187
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`return`"
+        contract :[]char "DATA: TYPE результата. CODE: VALUE/void и выход из исходной активации, а не обёртки."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 187
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0013:
-        []char:
-            forms := "`finally`"
-            contract := "Регистрация отложенного BODY в исходном cleanup scope."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 188
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`finally`"
+        contract :[]char "Регистрация отложенного BODY в исходном cleanup scope."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 188
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0014:
-        []char:
-            forms := "`throw`, `catch`"
-            contract := "NAME отказа, payload, общий DATA и один или несколько именованных CODE. Доставка выбирает один handler и продолжение после всего catch; каждый CODE допускает обычный вызов с общими аргументами и результатом."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 189
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`throw`, `catch`"
+        contract :[]char "NAME отказа, payload, общий DATA и один или несколько именованных CODE. Доставка выбирает один handler и продолжение после всего catch; каждый CODE допускает обычный вызов с общими аргументами и результатом."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 189
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0015:
-        []char:
-            forms := "`throws`"
-            contract := "Конечный список NAME/DATA и field streams; имена не вычисляются как значения."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 190
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`throws`"
+        contract :[]char "Конечный список NAME/DATA и field streams; имена не вычисляются как значения."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 190
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0016:
-        []char:
-            forms := "`required`, `context`"
-            contract := "`required` требует явной подачи, в CODE проверяет её в достигнутой точке. `context` разрешает получать значение из окружения. Тип обязателен, например `context: int: x` или `context: T: x` после `lmx: T`. Для прямой записи в источник нужны также его `context` и обычное право записи."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 191
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`required`, `context`"
+        contract :[]char "`required` требует явной подачи, в CODE проверяет её в достигнутой точке. `context` разрешает получать значение из окружения. Тип обязателен, например `context: x :int` или `context: x :T` после `T :lmx`. Для прямой записи в источник нужны также его `context` и обычное право записи."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 191
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0017:
-        []char:
-            forms := "`const`, `immutable`, `independent` как qualifications"
-            contract := "Construction и полные требования до публикации; без раннего запуска initializer."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 192
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`const`, `immutable`, `independent` как qualifications"
+        contract :[]char "Construction и полные требования до публикации; без раннего запуска initializer."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 192
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0018:
-        []char:
-            forms := "`T:`, `@:`, `@T:`, `[]:`, `[]T:`, `[N]T:`"
-            contract := "TYPE head, NAME места, VALUE/сохранённый initializer; declaration actual остаётся DATA."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 193
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`T:`, `@:`, `@T:`, `[]:`, `[]T:`, `[N]T:`"
+        contract :[]char "TYPE head, NAME места, VALUE/сохранённый initializer; declaration actual остаётся DATA."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 193
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0019:
-        []char:
-            forms := "`@T`, `[]T`, `[N]T`, `nil: T`"
-            contract := "TYPE → TYPE/typed absence. Не смешивать с адресацией и индексированием."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 194
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`@T`, `[]T`, `[N]T`, `nil: T`"
+        contract :[]char "TYPE → TYPE/typed absence. Не смешивать с адресацией и индексированием."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 194
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0020:
-        []char:
-            forms := "`Name :: DATA`"
-            contract := "Все аргументы DATA, включая NAME; одно описание раскрывается самим `::` в список деклараций без изменения внешних actuals. Expression производителя имеет роль CODE; собственные роли аргументов сохраняются по [контракту ресивера](LMX_semantics.ru.md#signature-description-consumption). Не возвращать удалённый `fn`."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 195
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`Name :: DATA`"
+        contract :[]char "Все аргументы DATA, включая NAME; одно описание раскрывается самим `::` в список деклараций без изменения внешних actuals. Expression производителя имеет роль CODE; собственные роли аргументов сохраняются по [контракту ресивера](LMX_semantics.ru.md#signature-description-consumption). Не возвращать удалённый `fn`."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 195
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0021:
-        []char:
-            forms := "`call`, `C(args)`, `C: args`"
-            contract := "Один resolver и заполнение известного DATA единым массивом actual; настоящий parent(C), без W/E."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 196
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`call`, `C(args)`, `C: args`"
+        contract :[]char "Один resolver и заполнение известного DATA единым массивом actual; настоящий parent(C), без W/E."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 196
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0022:
-        []char:
-            forms := "`copy`, `merge`, `import`"
-            contract := "CODE-источники во всех позициях; FIELD STREAM. Не заворачивать поток в один Array."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 197
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`copy`, `merge`, `import`"
+        contract :[]char "CODE-источники во всех позициях; FIELD STREAM. Не заворачивать поток в один Array."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 197
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0023:
-        []char:
-            forms := "`satisfies`, `test`"
-            contract := "Неисполняющий interface inspection отдельно от явно достигнутого checking BODY."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 198
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`satisfies`, `test`"
+        contract :[]char "Неисполняющий interface inspection отдельно от явно достигнутого checking BODY."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 198
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0024:
-        []char:
-            forms := "`sys\\name`, `sys\\priority`, `sys\\eval`"
-            contract := "NAME; строка и namespace; RAW и исходный контекст соответственно."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 199
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.name`, `sys.priority`, `sys.eval`"
+        contract :[]char "NAME; строка и namespace; RAW и исходный контекст соответственно."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 199
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0025:
-        []char:
-            forms := "`parent`, `length`, `sys\\native/storage/capacity/indexof`, `type`, `type@`"
-            contract := "`type(x)` читает объявленный тип записи. `type@(p)` следует до конца цепочки указателей и возвращает `nil` при нулевом указателе."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 200
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`parent`, `length`, `sys.native`, `sys.storage`, `sys.capacity`, `sys.indexof`, `type`, `type@`"
+        contract :[]char "`type(x)` читает объявленный тип записи. `type@(p)` следует до конца цепочки указателей и возвращает `nil` при нулевом указателе."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 200
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0026:
-        []char:
-            forms := "`sys\\descriptor`"
-            contract := "Для общего системного описания типа сохраняет его ссылку. Для обычного Array или Structure возвращает три живых адреса основных полей."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 201
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.descriptor`"
+        contract :[]char "Для общего системного описания типа сохраняет его ссылку. Для обычного Array или Structure возвращает три живых адреса основных полей."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 201
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0027:
-        []char:
-            forms := "`sys\\resize`, `sys\\reserve`, Array mutation"
-            contract := "Настоящая цель и её storage profile, прежний результат/отказы."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 202
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.resize`, `sys.reserve`, Array mutation"
+        contract :[]char "Настоящая цель и её storage profile, прежний результат/отказы."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 202
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0028:
-        []char:
-            forms := "`sys\\changeParent`, `moveField`"
-            contract := "Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 203
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.changeParent`, `moveField`"
+        contract :[]char "Настоящая Structure по её адресу: меняются поле `parent` заголовка и элементы владельцев. Без копии; имя и native остаются при адресе."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 203
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0029:
-        []char:
-            forms := "`sys\\check/checkL3/translate/compile/toLmx/fromLmx`"
-            contract := "Graph/text, phase policy и explicit compilation; осмотр не запускает программу."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 204
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.check`, `sys.checkL3`, `sys.translate`, `sys.compile`, `sys.toLmx`, `sys.fromLmx`"
+        contract :[]char "Graph/text, phase policy и explicit compilation; осмотр не запускает программу."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 204
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0030:
-        []char:
-            forms := "`sys\\assert`, `sys\\endturn`, `print/log/error`"
-            contract := "Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 205
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`sys.assert`, `sys.endturn`, `print/log/error`"
+        contract :[]char "Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 205
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0031:
-        []char:
-            forms := "`post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive`"
-            contract := "Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 206
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive`"
+        contract :[]char "Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 206
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0032:
-        []char:
-            forms := "`adopt`, `independent: msg newParent`"
-            contract := "Message identities/владение; preflight и отсутствие частичной публикации."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 207
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`adopt`, `independent: msg newParent`"
+        contract :[]char "Message identities/владение; preflight и отсутствие частичной публикации."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 207
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0033:
-        []char:
-            forms := "`L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.name`, `synchronized`"
-            contract := "Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 208
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "`L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.name`, `synchronized`"
+        contract :[]char "Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 208
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0034:
-        []char:
-            forms := "Пользовательские операнды"
-            contract := "Настоящие DATA, режим, приоритет, результат; receiver ведёт в тот же метод."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 209
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "Пользовательские операнды"
+        contract :[]char "Настоящие DATA, режим, приоритет, результат; receiver ведёт в тот же метод."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 209
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
     entry0035:
-        []char:
-            forms := "Дополнительные библиотеки/провайдеры"
-            contract := "Та же классификация; отсутствующий provider не объявляется реализованным."
-            source := "docs/spec/OPERATION_FORMS.md"
-        int: sourceLine := 210
-        []char: status := "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"
+        forms :[]char "Дополнительные библиотеки/провайдеры"
+        contract :[]char "Та же классификация; отсутствующий provider не объявляется реализованным."
+        source :[]char "docs/spec/OPERATION_FORMS.md"
+        sourceLine :int 210
+        status :[]char "NORMATIVE_ROLE_MATRIX; NOT_A_FUNCTION_COUNT"

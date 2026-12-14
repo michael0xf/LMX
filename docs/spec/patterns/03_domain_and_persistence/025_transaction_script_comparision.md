@@ -14,7 +14,7 @@
 
 ```lmx
 Transfer:
-    @: db
+    db :@
     int: fromId toId amount
     body:
         throws: Funds

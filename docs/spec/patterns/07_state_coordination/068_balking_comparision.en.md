@@ -14,15 +14,15 @@ The flag is not a durable lock and does not publish arbitrary memory between Mes
 
 ```lmx
 SaveMessage:
-    int: busy := 0
+    busy :int 0
     return: int
     start:
-        if: up.int\busy = 1
+        if: \busy = 1
             return: 0
-        up.int\busy := 1
+        \busy := 1
         return: 1
     finish:
-        up.int\busy := 0
+        \busy := 0
         return: 1
 ```
 
@@ -69,7 +69,7 @@ Balking returns a refusal, whereas Guarded Suspension retains the wait. LMX chec
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 120 | 11 |
+| LMX | 94 | 11 |
 | Java | 211 | 6 |
 | Rust | 296 | 9 |
 

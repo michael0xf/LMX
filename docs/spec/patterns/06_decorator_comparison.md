@@ -12,7 +12,7 @@
 
 ```lmx
 transform:
-    int: value
+    value :int
     return: int
     base:
         return: value * 2

@@ -1,6 +1,6 @@
 Application:
-    @: operation
-    int: value
+    operation :@
+    value :int
     return: int
     apply:
         return: operation(value)

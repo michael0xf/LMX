@@ -30,6 +30,8 @@ family. [public.lmx](src/public.lmx) is its receiver projection;
 [public_operands.lmx](src/public_operands.lmx) supplies ordinary VALUE operand
 representations through the one existing `FxAsOperand` builder.
 
+For a dependent profile the family contains `prepare` and `template`, not a falsely ready `operand`. `FxPreparedPipeForms` and `FxPreparedRetryForms` return ordinary call/operand fields after creating the exact-result callable and registering its adapter. The pipe profile has one explicit input; retry consumes an explicit empty unary group. TYPE/RAW-dependent profiles preserve their roles through the existing analyzer before registration.
+
 The receiver projection alone does not implement family selection. Nor does
 merely importing Maybe, Result and Array methods prove unambiguous publication.
 The existing context/translator must consume the declared family and roles:
@@ -50,37 +52,21 @@ VALUE arguments. Control transfer and cleanup retain the original activation.
 Type-declaring receivers remain included in the complete audit.
 
 <a id="prepared-operand-data"></a>
-## Explicit operand DATA and priorities
+## Ordinary DATA and explicit operator registration
 
-`OPERANDS_TEMPLATE` denotes the language's ordinary structural requirement,
-described in [operand discovery](../../LMX_semantics.en.md#operand-receiver).
-It does not establish a system object named `sys.OPERANDS_TEMPLATE`; that
-spelling is a hypothetical service path, not an existing key or object.
-The library uses the ordinary shared DATA fragment
-`FxPreparedOperands` in [generic_functions.lmx](src/generic_functions.lmx):
+The shared DATA fragment is an ordinary group of declarations:
 
 ```lmx
 FxPreparedOperands:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    @: left right
     required: left right
 ```
 
-`copy: FxPreparedOperands` supplies the common binary contract for consumers that require both positions at the priority of addition. Each consumer declares its result. Other operators choose their own priority and requirements.
+`copy: FxPreparedOperands` reuses this DATA without changing the source parents. Each consumer declares its result. This alone does not register an operator. Unary prefix, unary suffix and binary forms are registered explicitly in `sys.operators`; all user operators have the highest expression priority. The unary form is adjacent to its operand, the binary form is space-separated.
 
-| Prepared representation | Explicit priority |
-| --- | --- |
-| `FxRecordOperands`, `FxSignatureOperand`, `FxToOperand`, `FxValueType` | `sys.priority("+")` |
-| Built-in named signature operand `::` | `sys.priority(":=")`; weaker than `->` |
-| Finite comparison profiles `PipeLibrary`, `FindLibrary`, `SpecificationLibrary\Operators`, `MoneyLibrary\Equality`, `RetryLibrary` | `sys.priority("+")` |
-| `FxBetween` | `sys.priority("<=")` |
-| `bind` and Pattern `then` | `sys.priority("+")` |
-| Pattern `times`, `atLeast`, `atMost`, `optional` | `sys.priority("*")` |
-| `asOperand(operation priority)` | Its explicit ready `priority` argument; the standard VALUE publication passes `sys.priority("+")` |
+Automatic type and explicit named depth follow the same call rules in ordinary and operator notation. Automatic type applies only to an actual generic contract; this shared DATA and the VALUE adapter have no generic input. Registration does not insert one. A group remains one operand unless the body deliberately opens it.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
+`asOperand(operation template)` builds ordinary DATA and registers the resulting method address with the selected `FxOperatorTemplates` structure. Each registry record has `operation :@` and `template :lmx`; template fields `left` and `right` are 0/1. The table is prepared before translation through ordinary resize/write operations. [Format and implementation](OPERATOR_REGISTRATION_MIGRATION.md).
 
 ## Depth is an optional operand service input
 

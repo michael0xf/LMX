@@ -12,7 +12,7 @@
 
 ```lmx
 Arithmetic:
-    int: value
+    value :int
     return: int
     twice:
         return: value * 2
@@ -22,9 +22,9 @@ Arithmetic:
 ApplyProbe:
     return: int
     run:
-        @: chosen := @Arithmetic\twice
-        int: first := chosen(7)
-        chosen := @Arithmetic\plusOne
+        chosen :@ @(Arithmetic\twice)
+        first :int chosen(7)
+        chosen := @(Arithmetic\plusOne)
         return: first * 100 + chosen(7)
 ```
 

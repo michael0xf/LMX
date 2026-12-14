@@ -8,18 +8,18 @@ CmpNative:
             return: c.more_data_cmp_read
     ---
     ReaderCallbackCallSignature :: ReaderCallbackCall
-    @ReaderCallbackCallSignature: readerCallback := ReaderCallbackCall\run
+    readerCallback :@ReaderCallbackCallSignature @(ReaderCallbackCall\run)
     SkipCallbackCall:
         return: document\binary\cmp\cmp_skipper
         run:
             return: c.more_data_cmp_skip
     ---
     SkipCallbackCallSignature :: SkipCallbackCall
-    @SkipCallbackCallSignature: skipCallback := SkipCallbackCall\run
+    skipCallback :@SkipCallbackCallSignature @(SkipCallbackCall\run)
     WriterCallbackCall:
         return: document\binary\cmp\cmp_writer
         run:
             return: c.more_data_cmp_write
     ---
     WriterCallbackCallSignature :: WriterCallbackCall
-    @WriterCallbackCallSignature: writerCallback := WriterCallbackCall\run
+    writerCallback :@WriterCallbackCallSignature @(WriterCallbackCall\run)

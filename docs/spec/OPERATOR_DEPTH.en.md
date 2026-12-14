@@ -25,7 +25,7 @@ A dot immediately followed by `(` starts this modifier rather than a decimal fra
 
 The service parameter has the declared type int. The traversal rules in this chapter belong to **standard Map profiles**. A custom handler may interpret depth differently; unless it selects that Map profile, nonnegative-depth, depth>K and frame checks are not imposed globally. In particular an admitted negative int can be passed to such a custom method. This does not authorize an arbitrary non-int service argument.
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`.
+User unary and binary forms are explicitly registered in `sys.operators`. Registration specifies the side of unary attachment; a binary form receives one operand on each side. Method authors choose argument names and types. User operations have the highest expression-operator priority. A generic contract obtains `T` automatically in ordinary calls as well. Explicit depth is passed as named `depth := value`; without a modifier the argument is not added.
 
 For `a .(n)op b` the order is `someLmx`, `a`, `b`, `depth := n`. Only an explicit modifier supplies the final named argument. A declared but omitted side receives `nil` afresh and remains unsupplied for `required`. A prefix use binds its operand on the right. A supplied numeric zero has its own record.
 
@@ -35,12 +35,10 @@ The method below requires the right operand and depth. Each use returns 2.
 
 ```lmx
 DepthProbe:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
-    int: depth
-    required: right depth
+    T :lmx
+    T: left right
+    depth :int
+    required: left right depth
     return: int
     apply:
         return: depth
@@ -48,8 +46,7 @@ DepthProbe:
 int:
     x := 10
     both := x .(1 + 1)DepthProbe\apply 20
-    prefix := .(2)DepthProbe\apply 20
-    direct := DepthProbe\apply(type(x), x, 20, depth := 2)
+    direct := DepthProbe\apply(x, 20, depth := 2)
 ```
 
 The service actual is 2. Original scalars have no missing Array axes to diagnose. This custom method reads the actual under its declared role; not every custom operand is forced into eager VALUE mapping.
@@ -84,15 +81,15 @@ After selecting a cell, the common mechanism calls the selected **base handler w
 
 ```lmx
 [2][2]int: A := [1 2; 3 4], B := [5 6; 7 8]
-@: cells := A * B
+cells :@ (A * B)
 # [5 12; 21 32]
-@: sameCells := A .(0)* B
+sameCells :@ (A .(0)* B)
 # [5 12; 21 32]
-@: explicitCells := A .(2)* B
+explicitCells :@ (A .(2)* B)
 # [5 12; 21 32]
-@: rows := A .(1)[*] B
+rows :@ (A .(1)[*] B)
 # [17 53]
-@: product := A [*] B
+product :@ (A [*] B)
 # [19 22; 43 50]
 ```
 
@@ -102,7 +99,7 @@ Frames of iterated Arrays match exactly. Their cell shapes can differ if the han
 
 An empty frame tuple means one call. A zero frame extent means no calls. Result requirements and empty assembly are declared rather than guessed by a trial invocation. Required dimensions come from the actual type and valid instance access context. Forgotten initializer rows are not recovered. Cells refer to the same flat backing with temporary parent context; escape requires retained context or materialization.
 
-An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. An lmx link addresses an existing LMX Array; @link yields an ordinary pointer with the same target address and no extra indirection. In an Expression, a reference to data retains a separate group. @Struct explicitly passes one whole structural address. Links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
+An Array reached through an explicit pointer participates according to its actual element type. Dense []int stores int directly; []@ stores raw void-pointer values. An lmx link addresses an existing LMX Array; @link addresses the link variable; (@link)@ restores its value. In an Expression, a reference to data retains a separate group. @Struct explicitly passes one whole structural address. Links do not invent tensor axes, and struct[i]\[j] keeps its graph-path meaning.
 
 <a id="assignment"></a>
 ## 5. Special roles and writes

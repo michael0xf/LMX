@@ -19,14 +19,14 @@ RetryMessage:
     @: request delay
     return: int
     Wait:
-        @: delay
-        int: attempt
+        delay :@
+        attempt :int
         pause:
             delay(1 << (attempt - 1))
     ---
     run:
-        throws: copy(@FxThrows\call) copy(@partial\throws) FxArity FxPredicate FxRecordArity ReceiverIndex
-        return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))
+        throws: copy(@(FxThrows\call)) copy(@(partial\throws)) FxArity FxPredicate FxRecordArity ReceiverIndex
+        return: retry(request, @(Http503\retryOn), 3, delay := partial(@(Wait\pause), (delay)))
 ```
 
 `retry` вызывает переданный метод, проверяет результат и решает, нужна ли следующая попытка. Условие `Http503` разрешает повтор только после кода 503. `Wait` превращает номер завершённой попытки в задержки 1 и 2.
@@ -75,7 +75,7 @@ static int Retry(System.Func<int> request, System.Action<int> delay) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 262 | 12 |
+| LMX | 270 | 12 |
 | Go | 112 | 4 |
 | C# | 125 | 4 |
 

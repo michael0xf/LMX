@@ -43,8 +43,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 310 | 541 | 18 |
-| LMX функциональный | 196 | 266 | 11 |
+| LMX процедурный | 310 | 534 | 18 |
+| LMX функциональный | 200 | 270 | 11 |
 | Perl | <span style="color:#176233"><u>166</u></span> | 237 | 11 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -53,21 +53,21 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        i :int 0
         while: i < length(items)
-            int: j := 0
-            while: j < length(out) && \out[j]\[0] != items[i]
+            j :int 0
+            while: j < length(out) && (out[j]\[0])@ != items[i]
                 j += 1
             if: j = length(out)
-                FxSeqPush\append(out, ((items[i]; 0) record))
-            @: row := out[j]
-            int: count := \row[1]
-            row[1] := ((count + 1) record)
+                FxSeqPush\append(out, (record((items[i]; 0))))
+            row :@ out[j]
+            count :int row[1]@
+            row[1] := (record((count + 1)))
             i += 1
         return: out
 ```
@@ -78,20 +78,20 @@ Example:
 
 ```lmx
 Frequency:
-    @FxGroup: group
+    group :@FxGroup
     return: @
     row:
-        return: (\group\@\key; length(group\@\items))
+        return: ((group\key)@; length(group\items))
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@map\throws) copy(@groupBy\throws)
-        return: map(groupBy(items), @Frequency\row)
+        throws: copy(@(map\throws)) copy(@(groupBy\throws))
+        return: map(groupBy(items), @(Frequency\row))
 ```
 
-[Полный исходник](source/lmx/P10.lm3). 196 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P10.lm3). 200 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

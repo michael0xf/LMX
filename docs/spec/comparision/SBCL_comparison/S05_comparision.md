@@ -71,8 +71,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 218 | 365 | 16 |
-| LMX — функциональный | 298 | 492 | 20 |
+| LMX — процедурный | 216 | 362 | 16 |
+| LMX — функциональный | 278 | 470 | 20 |
 | Common Lisp / SBCL | 211 | 271 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -81,11 +81,11 @@
 
 ```lmx
 Query:
-    []int: items
-    int: wanted
+    items :[]int
+    wanted :int
     return: @
     run:
-        int: i := 0
+        i :int 0
         while: i < length(items)
             if: (items[i] > 0) = wanted
                 return: (wanted; i + 1)
@@ -93,41 +93,41 @@ Query:
         return: (1 - wanted; i)
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
         return: (copy(Query\run(items 1)) copy(Query\run(items 0)))
 ```
 
-[Полный исходник](source/lmx/procedural/S05.lm3). 218 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S05.lm3). 216 непробельных символов; 16 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Probe:
-    int: calls := 0
+    calls :int 0
     Test:
-        int: value
+        value :int
         return: int
         run:
-            Probe\int\calls += 1
+            Probe\calls += 1
             return: value > 0
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@any\throws) copy(@all\throws)
-        Probe\int\calls := 0
+        throws: copy(@(any\throws)) copy(@(all\throws))
+        Probe\calls := 0
         int:
             a := (any items Probe\Test\run)
-            ac := Probe\int\calls
-        Probe\int\calls := 0
-        int: b := (all items Probe\Test\run)
-        return: (a; ac; b; Probe\int\calls)
+            ac := Probe\calls
+        Probe\calls := 0
+        b :int (all items Probe\Test\run)
+        return: (a; ac; b; Probe\calls)
 ```
 
-[Полный исходник](source/lmx/S05.lm3). 298 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S05.lm3). 278 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

@@ -13,7 +13,7 @@ math:
     sdl:
         double:
             x:
-                double: x
+                x :double
                 return: double
                 sqrt:
                     return: c.SDL_sqrt(x)

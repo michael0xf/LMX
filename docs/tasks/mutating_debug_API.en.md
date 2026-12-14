@@ -1,5 +1,7 @@
 # Mutating debug API for an AI chat
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Editorial review · 1 December 2026.** Type and signature examples use the current spelling: the complete type before the colon, `Name :: DATA`, and an ordinary callable Structure with its actual `parent(C)`. Other decisions of this dated task are subject to the [current rules](README.md#standalone-status). Historical receipts do not validate edited sources.
 
 Applied application-interface requirements, reconciled through 2026-11-21. These define required behavior, not a claim of completed implementation and not a new LMX level. General language contracts belong to [L3](../spec/LMX_semantics.en.md), [L2](../spec/L2_spec_en.md), and the [grammar](../spec/LMX_grammar.en.md).

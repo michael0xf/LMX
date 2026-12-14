@@ -1,9 +1,9 @@
 Query:
-    []int: items
-    int: wanted
+    items :[]int
+    wanted :int
     return: @
     run:
-        int: i := 0
+        i :int 0
         while: i < length(items)
             if: (items[i] > 0) = wanted
                 return: (wanted; i + 1)
@@ -11,7 +11,7 @@ Query:
         return: (1 - wanted; i)
 
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
         return: (copy(Query\run(items 1)) copy(Query\run(items 0)))

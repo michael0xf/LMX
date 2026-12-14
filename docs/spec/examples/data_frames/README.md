@@ -47,7 +47,7 @@
 
 Наблюдение `Scope\Main()`: ожидается 99. C получает 9 при автозаполнении собственного входа, Deep читает 9 во внешнем месте. Одна пара чтений не различает эти два способа.
 
-Наблюдение `Scope\WriteMain()`: ожидается 12. Deep\write присваивает 12 внешнему x, доступному в WriteMain. В графе Scope\int\x по-прежнему равно 5.
+Наблюдение `Scope\WriteMain()`: ожидается 12. Deep\write присваивает 12 внешнему x, доступному в WriteMain. В графе Scope\x по-прежнему равно 5.
 
 Наблюдение `Scope\ExplicitMain()`: ожидается 29. C(2) вернул 2. После возврата у ExplicitMain осталось 9. Итого 2 * 10 + 9 = 29.
 
@@ -63,7 +63,7 @@
 
 ```lmx
 Scope:
-    int: x := 5
+    x :int 5
     return: int
     C:
         return: x
@@ -86,22 +86,22 @@ Scope:
         return: x
     ExplicitMain:
         x := 9
-        int: supplied := C(2)
+        supplied :int C(2)
         return: supplied * 10 + x
     change:
-        int: before := x
+        before :int x
         x := 10
         return: before
     Omitted:
         x := 9
-        int: before := change()
+        before :int change()
         return: before * 10 + x
     Supplied:
         x := 9
-        int: before := change(7)
+        before :int change(7)
         return: before * 10 + x
     Shadow:
-        int: x
+        x :int
         return: int
         change:
             x := 10
@@ -131,7 +131,7 @@ Scope:
 
 ```lmx
 Outer:
-    int: count := 0
+    count :int 0
     return: int
     LevelOne:
         LevelTwo:
@@ -164,7 +164,7 @@ Outer:
 
 ```lmx
 Branches:
-    int: score := 0
+    score :int 0
     return: int
     Left:
         Deep:
@@ -201,24 +201,24 @@ Branches:
 
 ```lmx
 Recursion:
-    int: visits := 0
+    visits :int 0
     return: int
     Sum:
-        int: n
+        n :int
         return: int
         step:
             visits := visits + 1
-            int: savedN := n
+            savedN :int n
             if: savedN = 0
                 return: 0
-            int: tail := step(savedN - 1)
+            tail :int step(savedN - 1)
             if: n != savedN
                 return: 80
             return: n + tail
         end: step
     end: Sum
     run:
-        int: total := Sum\step(3)
+        total :int Sum\step(3)
         return: total * 10 + visits
 ```
 
@@ -230,7 +230,7 @@ Recursion:
 
 ```lmx
 Counter:
-    int: count := 0
+    count :int 0
     return: int
     Child:
         add:
@@ -246,7 +246,7 @@ Check:
     return: @
     run:
         int: first := Counter\run(), second := Counter\run()
-        return: (first second Counter\int\count)
+        return: (first second Counter\count)
 ```
 
 ### 006_inactive_intermediate: Пропуск неактивного промежуточного DATA
@@ -257,17 +257,17 @@ Check:
 
 ```lmx
 Probe:
-    int: evaluations := 0
+    evaluations :int 0
     return: int
     initialize:
-        up.int\evaluations += 1
+        \evaluations += 1
         return: 77
 
 Outer:
-    int: value := 3
+    value :int 3
     return: @
     Middle:
-        int: unused := Probe\initialize()
+        unused :int Probe\initialize()
         Deep:
             return: int
             read:
@@ -276,10 +276,10 @@ Outer:
         end: Deep
     end: Middle
     run:
-        Probe\int\evaluations := 0
+        Probe\evaluations := 0
         value := 7
-        int: observed := Middle\Deep\read()
-        return: (observed Probe\int\evaluations)
+        observed :int Middle\Deep\read()
+        return: (observed Probe\evaluations)
 ```
 
 ### 007_code_local_isolation: Локал CODE и явная передача
@@ -292,30 +292,30 @@ Outer:
 
 ```lmx
 ReadArgument:
-    int: value
+    value :int
     return: int
     read:
         return: value
 
 WriteObject:
-    @: state
+    state :@
     write:
-        state\int\value := 7
+        state\value := 7
 
 Positive:
     return: @
     run:
         int: local := 9, received := ReadArgument\read(local)
-        @: object := (int: value := 0)
+        object :@ (value :int 0)
         WriteObject\write(object)
-        return: (local received object\int\value)
+        return: (local received object\value)
 
 MissingLocal:
     return: int
     helper:
         return: hidden
     run:
-        int: hidden := 9
+        hidden :int 9
         return: helper()
 ```
 
@@ -328,22 +328,22 @@ const остаётся обычным графовым узлом; его смы
 ```lmx
 Model:
     const:
-        int: value := 5
+        value :int 5
     return: int
     inspect:
-        Model\const\int\value := 8
+        Model\const\value := 8
         return: value
 
 Check:
     return: @
     run:
-        Model\const\int\value := 5
+        Model\const\value := 5
         int:
             live := Model\inspect()
-            named := Model\const\int\value
-        Model\const\int\(0)value := 9
-        int: occurrence := Model\const\int\(0)value
-        Model\const\int\value := 5
+            named := Model\const\value
+        Model\const\(0)value := 9
+        occurrence :int Model\const\(0)value
+        Model\const\value := 5
         return: (live named occurrence)
 ```
 
@@ -353,12 +353,11 @@ Check:
 
 ```lmx
 PrimitiveData:
-    int:
-        empty
-        zero := 0
-        seven := 7
+    empty :int
+    zero :int 0
+    seven :int 7
     const:
-        int: fixed := 11
+        fixed :int 11
 ```
 
 ### 010_root_without_data: R0 без DATA
@@ -368,7 +367,7 @@ PrimitiveData:
 Наблюдение `R0`: ожидается 8. Корень имеет DATA=0; результат исполнения исходника — последнее выражение local. Объявление return для корня не создаётся.
 
 ```lmx
-int: local := 7
+local :int 7
 local := local + 1
 local
 ```
@@ -392,12 +391,12 @@ SharedArguments:
     positional:
         x := 9
         y := 8
-        int: observed := inspect(2 3)
+        observed :int inspect(2 3)
         return: observed * 100 + x * 10 + y
     named:
         x := 9
         y := 8
-        int: observed := inspect(y := 4)
+        observed :int inspect(y := 4)
         return: observed * 100 + x * 10 + y
     refused:
         x := 9
@@ -409,17 +408,17 @@ SharedArguments:
 
 Локальное присваивание меняет значение текущего вызова. Явный путь читает исходную запись. Выбор вхождения `(0)int` требует нового P0 и остаётся ожидающей реализации и проверки формой.
 
-Наблюдение `CodeGraph\run()`: ожидается 95. В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\run\(0)int\local`. Второе вхождение `(1)int` содержит `sourceValue`.
+Наблюдение `CodeGraph\run()`: ожидается 95. В кадре `run` у `local` значение 9. Вызов `readSource()` читает 5 по пути `CodeGraph\run\local`. Поле `sourceValue` объявлено отдельно; общей головы int здесь нет.
 
 ```lmx
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\(0)int\local
+        return: CodeGraph\run\local
     run:
-        int: local := 5
+        local :int 5
         local := 9
-        int: sourceValue := readSource()
+        sourceValue :int readSource()
         return: local * 10 + sourceValue
 ```
 

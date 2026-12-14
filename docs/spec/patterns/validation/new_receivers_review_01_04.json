@@ -1552,7 +1552,7 @@
     {
       "catalog": "root_gof",
       "id": 4,
-      "candidate": "legacy:\n    int: right\n    int: left\n    return: int\n    subtract:\n        return: left - right\n\n\nadapter:\n    return: int\n    demo:\n        throws: FxArity FxIndex FxKernelFailure FxTypeToken\n        @: subtract flip(legacy\\subtract)\n        return: subtract(8; 3)\n",
+      "candidate": "legacy:\n    right :int\n    left :int\n    return: int\n    subtract:\n        return: left - right\n\n\nadapter:\n    return: int\n    demo:\n        throws: FxArity FxIndex FxKernelFailure FxTypeToken\n        subtract :@ flip(legacy\\subtract)\n        return: subtract(8; 3)\n",
       "old_characters": 163,
       "candidate_characters": 181,
       "rejection": "Longer even after optimistically omitting the former separately callable adapter.subtract interface. A complete interface-preserving version would be longer still.",
@@ -1561,7 +1561,7 @@
     {
       "catalog": "root_gof",
       "id": 12,
-      "candidate": "Leaf:\n    int: value\n    return: int\n    total:\n        return: value\n\nPair:\n    @: left\n    @: right\n    return: int\n    total:\n        return: left\\total() + right\\total()\n    demo:\n        @: a derive(Leaf; (int: value 2))\n        @: b derive(Leaf; (int: value 3))\n        @: c derive(Leaf; (int: value 5))\n        @: inner derive(Pair; (@: left b; @: right c))\n        @: tree derive(Pair; (@: left a; @: right inner))\n        return: tree\\total()\n",
+      "candidate": "Leaf:\n    value :int\n    return: int\n    total:\n        return: value\n\nPair:\n    left :@\n    right :@\n    return: int\n    total:\n        return: left\\total() + right\\total()\n    demo:\n        a :@ derive(Leaf; (value :int 2))\n        b :@ derive(Leaf; (value :int 3))\n        c :@ derive(Leaf; (value :int 5))\n        inner :@ derive(Pair; (@: left b; @: right c))\n        tree :@ derive(Pair; (@: left a; @: right inner))\n        return: tree\\total()\n",
       "old_characters": 301,
       "candidate_characters": 296,
       "rejection": "",
@@ -1573,8 +1573,8 @@
       "catalog": "extended",
       "id": 95,
       "paired_client": 31,
-      "candidate": "SpecificationLibrary:\n    And:\n        private:\n            @: first\n            @: second\n            int: value\n        return: int\n        accepts:\n            return: first(value) && second(value)\n    ---\n    Operators:\n        copy: sys\\OPERANDS_TEMPLATE\n        return: @\n        both:\n            throws: OperandArity FxArity FxIndex FxRecordArity FxKernelFailure FxTypeToken\n            if: length(right) != 1\n                throw: OperandArity()\n            return: partial(And\\accepts; prefix := (\\left; \\right[0]))\n",
-      "candidate_client": "Predicates:\n    int: value\n    return: int\n    nonnegative:\n        return: value >= 0\n    below100:\n        return: value < 100\n\nSpecificationExample:\n    return: @\n    build:\n        throws: OperandArity FxArity FxIndex FxRecordArity FxKernelFailure FxTypeToken\n        import: SpecificationLibrary\\Operators\n        return: Predicates\\nonnegative both Predicates\\below100\n",
+      "candidate": "SpecificationLibrary:\n    And:\n        private:\n            first :@\n            second :@\n            value :int\n        return: int\n        accepts:\n            return: first(value) && second(value)\n    ---\n    Operators:\n        copy: sys.OPERANDS_TEMPLATE\n        return: @\n        both:\n            throws: OperandArity FxArity FxIndex FxRecordArity FxKernelFailure FxTypeToken\n            if: length(right) != 1\n                throw: OperandArity()\n            return: partial(And\\accepts; prefix := (left@; right[0]@))\n",
+      "candidate_client": "Predicates:\n    value :int\n    return: int\n    nonnegative:\n        return: value >= 0\n    below100:\n        return: value < 100\n\nSpecificationExample:\n    return: @\n    build:\n        throws: OperandArity FxArity FxIndex FxRecordArity FxKernelFailure FxTypeToken\n        import: SpecificationLibrary\\Operators\n        return: Predicates\\nonnegative both Predicates\\below100\n",
       "old_implementation_characters": 372,
       "candidate_implementation_characters": 325,
       "old_client_characters": 225,

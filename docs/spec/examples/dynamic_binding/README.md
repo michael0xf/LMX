@@ -56,7 +56,7 @@
 
 ```lmx
 TypedInput:
-    context: int: x
+    context: x :int
     return: int
     write:
         x := 9
@@ -77,8 +77,8 @@ RunTypedOwn:
 
 ```lmx
 ComputedInput:
-    lmx: T
-    context: T: x
+    T :lmx
+    context: x :T
     return: T
     read:
         return: x + 1
@@ -86,13 +86,13 @@ ComputedInput:
 RunComputedActual:
     return: int
     run:
-        int: x := 100
+        x :int 100
         return: ComputedInput\read(type(x) 7)
 
 RunComputedSource:
     return: int
     run:
-        int: x := 12
+        x :int 12
         return: ComputedInput\read(type(x))
 ```
 
@@ -102,7 +102,7 @@ RunComputedSource:
 
 ```lmx
 LocalReader:
-    int: sample
+    sample :int
     return: int
     read:
         context: type(sample): x
@@ -122,7 +122,7 @@ RunComputedLocal:
 
 ```lmx
 ExternalContext:
-    context: int: x
+    context: x :int
     Worker:
         write:
             x := 9
@@ -130,7 +130,7 @@ ExternalContext:
 RunExternalPlace:
     return: int
     run:
-        context: int: x := 5
+        context: x :int 5
         ExternalContext\Worker\write()
         return: x
 ```
@@ -145,14 +145,14 @@ RunExternalPlace:
 
 ```lmx
 LexicalSource:
-    int: x := 10
+    x :int 10
     Reader:
         return: int
         read:
             return: x
 
 WithDefault:
-    context: int: x := 7
+    context: x :int 7
     return: int
     read:
         return: x
@@ -160,19 +160,19 @@ WithDefault:
 RunLexical:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: LexicalSource\Reader\read()
 
 RunDefault:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: WithDefault\read()
 
 RunDefaultActual:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: WithDefault\read(20)
 ```
 
@@ -182,7 +182,7 @@ RunDefaultActual:
 
 ```lmx
 PlainInput:
-    int: x
+    x :int
     return: int
     read:
         return: x
@@ -190,7 +190,7 @@ PlainInput:
 RunUnmarkedMissing:
     return: int
     run:
-        int: x := 21
+        x :int 21
         return: PlainInput\read()
 ```
 
@@ -202,7 +202,7 @@ RunUnmarkedMissing:
 
 ```lmx
 ExternalReadWrite:
-    context: int: x
+    context: x :int
     Worker:
         return: int
         read:
@@ -214,13 +214,13 @@ ExternalReadWrite:
 RunUnmarkedRead:
     return: int
     run:
-        int: x := 5
+        x :int 5
         return: ExternalReadWrite\Worker\read()
 
 RunUnmarkedWrite:
     return: int
     run:
-        int: x := 5
+        x :int 5
         return: ExternalReadWrite\Worker\write()
 ```
 
@@ -234,13 +234,13 @@ RunUnmarkedWrite:
 
 ```lmx
 FrameValueReader:
-    context: int: value
+    context: value :int
     return: int
     read:
         return: value
 
 FrameValueCaller:
-    int: value
+    value :int
     return: int
     run:
         value := 7
@@ -250,7 +250,7 @@ FrameValueCaller:
         return: bound * 10 + direct
 
 LexicalFrameValue:
-    int: value
+    value :int
     return: int
     read:
         return: value
@@ -275,10 +275,10 @@ BindingChecks:
 ```lmx
 # Expected ordinary refusal of the reached graph write, not a P0 syntax error.
 UninitializedGraphTarget:
-    int: value
+    value :int
     return: int
     refused:
         value := 7
-        UninitializedGraphTarget\int\value := value
+        UninitializedGraphTarget\value := value
         return: value
 ```

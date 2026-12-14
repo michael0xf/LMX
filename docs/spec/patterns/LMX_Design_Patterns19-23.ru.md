@@ -22,14 +22,14 @@
 
 | Язык | Всего непробельных символов, 19–23 | К размеру LMX |
 | --- | ---: | ---: |
-| LMX | 1468 | 1,00× |
-| Python | 1627 | 1,11× |
-| Java | 1970 | 1,34× |
-| C++ | 1778 | 1,21× |
-| C# | 2144 | 1,46× |
-| TypeScript | 1957 | 1,33× |
-| Go | 1848 | 1,26× |
-| Rust | 2165 | 1,47× |
+| LMX | 1372 | 1,00× |
+| Python | 1627 | 1,19× |
+| Java | 1970 | 1,44× |
+| C++ | 1778 | 1,30× |
+| C# | 2144 | 1,56× |
+| TypeScript | 1957 | 1,43× |
+| Go | 1848 | 1,35× |
+| Rust | 2165 | 1,58× |
 
 ## 19. Singleton — Одиночка
 
@@ -43,7 +43,7 @@
 
 ```lmx
 Settings:
-    int: value := 0
+    value :int 0
     return: @
     get:
         return: @Settings
@@ -54,9 +54,10 @@ Demo:
         @:
             first := Settings\get()
             second := Settings\get()
-        first\int\value := 7
-        return: second\int\value
+        first\value := 7
+        return: second\value
 ```
+
 **Вызов:** `Demo\run()`. **Ожидаемый результат: 7.**
 
 Оба вызова get возвращают тот же Settings. Прямая запись first\value меняет его поле, поэтому second\value читает 7. Каждый demo явно записывает 7, так что повторный запуск даёт тот же результат. Проверка дополнительно меняет поле через вторую ссылку и читает его через первую.
@@ -65,7 +66,7 @@ Demo:
 
 В сравнительном варианте Rust тот же контекст задаёт `thread_local`. Копирование `Rc` создаёт ещё одну ссылку на настройки, а `Cell` позволяет менять их числовое поле без блокировки в этом последовательном сценарии.
 
-**LMX: 154** непробельных символов. [Сравнение на восьми языках](19_singleton_comparison.md).
+**LMX: 144** непробельных символов. [Сравнение на восьми языках](19_singleton_comparison.md).
 
 [Refactoring.Guru — Singleton](https://refactoring.guru/design-patterns/singleton) · [Refactoring.Guru — Singleton in Python](https://refactoring.guru/design-patterns/singleton/python/example)
 
@@ -82,30 +83,30 @@ Demo:
 <!-- counted-lmx: primary -->
 ```lmx
 Button:
-    int: value
+    value :int
     return: int
     render:
         return: value
 
 Frame:
-    int: value
-    @: button
+    value :int
+    button :@
     return: int
     render:
         return: value + button\render()
 
 Light:
-    int: theme := 1
+    theme :int 1
     return: @
     button:
-        return: derive(@Button, (int: value := theme))
+        return: derive(@Button, (value :int theme))
     frame:
-        return: derive(@Frame, (int: value := theme * 10))
+        return: derive(@Frame, (value :int (theme * 10)))
 
-Dark: merge(@Light, (int: theme := 2))
+Dark: merge(@Light, (theme :int 2))
 
 Client:
-    @: factory
+    factory :@
     return: int
     render:
         @: button := factory\button(), frame := factory\frame()
@@ -113,6 +114,7 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
+
 `derive` создаёт продукт из выбранного прототипа и полей настройки. Для кнопки изменяется `value`, для рамки — её собственное `value`; данные фабрики используются для вычисления этих значений.
 
 **Вызов:** `Client\demo()`. **Ожидаемый результат: 33.**
@@ -123,7 +125,7 @@ Client\render(factory := @Light) получает кнопку 1 и рамку 1
 
 Поэтому сравнение сосредоточено на выборе семейства во время работы программы. В варианте C++ фабрика представлена двумя указателями на функции; они выполняют ту же роль, что методы `button` и `frame` в LMX.
 
-**LMX: 444** непробельных символов. [Сравнение на восьми языках](20_abstract_factory_comparison.md).
+**LMX: 438** непробельных символов. [Сравнение на восьми языках](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
@@ -134,14 +136,14 @@ Client\render(factory := @Light) получает кнопку 1 и рамку 1
 <!-- uncounted-lmx: alternative -->
 ```lmx
 Button:
-    int: value
+    value :int
     return: int
     render:
         return: value
 
 Frame:
-    int: value
-    @: button
+    value :int
+    button :@
     return: int
     render:
         return: value + button\render()
@@ -149,19 +151,19 @@ Frame:
 Light:
     return: @
     button:
-        return: (merge(@Button, (int: value := 1)))
+        return: (merge(@Button, (value :int 1)))
     frame:
-        return: (merge(@Frame, (int: value := 10)))
+        return: (merge(@Frame, (value :int 10)))
 
 Dark:
     return: @
     button:
-        return: (merge(@Button, (int: value := 2)))
+        return: (merge(@Button, (value :int 2)))
     frame:
-        return: (merge(@Frame, (int: value := 20)))
+        return: (merge(@Frame, (value :int 20)))
 
 Client:
-    @: factory
+    factory :@
     return: int
     render:
         @: button := factory\button(), frame := factory\frame()
@@ -169,6 +171,7 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
+
 ## 21. Flyweight — общее состояние глифов
 
 Приспособленец позволяет многим объектам пользоваться общей неизменной частью данных.
@@ -182,20 +185,20 @@ Client:
 <!-- counted-lmx: primary -->
 ```lmx
 glyphs:
-    int: kind
+    kind :int
     return: @
-    immutable: thin: int: width := 2
-    immutable: thick: int: width := 3
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
     get:
         if: kind = 0
             return: @thin
         return: @thick
     drawing:
-        @: glyph
-        int: position
+        glyph :@
+        position :int
         return: int
         render:
-            return: glyph\int\width * 10 + position
+            return: glyph\width * 10 + position
         demo:
             @:
                 first := get(0)
@@ -203,6 +206,7 @@ glyphs:
                 third := get(1)
             return: render(first 3) + render(second 7) + render(third 1)
 ```
+
 **Вызов:** `glyphs\drawing\demo()`. **Ожидаемый результат: 81.**
 
 `first` и `second` ссылаются на один `thin`, `third` — на другой объект `thick`. `render` читает именованное поле `width`, а позицию получает отдельно: `23 + 27 + 31 = 81`. В Python используется та же модель именованного поля — `@dataclass(frozen=True)` с `width: int`, а не одноэлементный tuple.
@@ -211,7 +215,7 @@ glyphs:
 
 `immutable` защищает общую ширину от изменения; const-имя само по себе не означает неизменяемость содержимого. Во всех восьми версиях пул заранее содержит два глифа. Динамического кэша и вытеснения нет. Поле `width` представляет общий набор свойств, который может быть больше; пример показывает разделение состояния и идентичность, а не измеренный выигрыш памяти. В Go неизменяемость общих данных остаётся контрактом API.
 
-**LMX: 293**, **Python: 309** непробельных символов. [Сравнение на восьми языках](21_flyweight_comparison.md).
+**LMX: 285**, **Python: 309** непробельных символов. [Сравнение на восьми языках](21_flyweight_comparison.md).
 
 [Refactoring.Guru — Flyweight in Python, conceptual example](https://refactoring.guru/design-patterns/flyweight/python/example)
 
@@ -222,27 +226,27 @@ glyphs:
 <!-- uncounted-lmx: procedural -->
 ```lmx
 glyphs:
-    int: kind
+    kind :int
     return: @
-    immutable: thin: int: width := 2
-    immutable: thick: int: width := 3
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
     get:
         if: kind = 0
             return: thin
         return: thick
     drawing:
-        @: glyph
-        int: position
+        glyph :@
+        position :int
         return: int
         render:
             return: glyph\width * 10 + position
         demo:
-            @:
-                first := get(0)
-                second := get(0)
-                third := get(1)
+            first :@ get(0)
+            second :@ get(0)
+            third :@ get(1)
         return: render(first 3) + render(second 7) + render(third 1)
 ```
+
 ## 22. Mediator — согласование двух компонентов
 
 Посредник координирует несколько объектов, которые сообщают ему о своих действиях.
@@ -256,40 +260,41 @@ glyphs:
 ```lmx
 Room:
     control:
-        int: enabled := 0
+        enabled :int 0
         toggle:
-            up.int\enabled := 1 - up.int\enabled
+            \enabled := 1 - \enabled
             notify(event := 1)
     ---
     fan:
-        int: running := 0
+        running :int 0
         stop:
-            up.int\running := 0
+            \running := 0
             notify(event := 2)
     ---
-    int: event
+    event :int
     notify:
         if: event = 1
-            fan\int\running := control\int\enabled
+            fan\running := control\enabled
         if: event = 2
-            control\int\enabled := 0
+            control\enabled := 0
 
 Demo:
     return: int
     run:
-        @: room := (merge(@Room, ()))
+        room :@ (merge(@Room, ()))
         room\control\toggle()
-        int: first := room\fan\int\running
+        first :int room\fan\running
         room\fan\stop()
-        return: first * 10 + room\control\int\enabled
+        return: first * 10 + room\control\enabled
 ```
+
 **Вызов:** `Demo\run()`. **Ожидаемый результат: 10.**
 
 После toggle оба флага равны 1, поэтому first = 1. Вызов stop обнуляет running, а посредник обнуляет enabled. Итог: 1 × 10 + 0 = 10. Обратная реакция показывает, что это двустороннее согласование через посредника.
 
 Синхронный пример с двумя фиксированными компонентами и двумя событиями. Событие задаёт отправителя однозначно; общий реестр подписчиков не нужен. Прямые записи посредника не генерируют новых событий, поэтому цикл уведомлений не возникает. В Rust локальное замыкание посредника и Cell обеспечивают ту же связь без циклического владения. Копирование уже связанного C++ Room и перенос компонентов между посредниками не входят в сценарий.
 
-**LMX: 395** непробельных символов. [Сравнение на восьми языках](22_mediator_comparison.md).
+**LMX: 343** непробельных символов. [Сравнение на восьми языках](22_mediator_comparison.md).
 
 [Refactoring.Guru — Mediator in Python, conceptual example](https://refactoring.guru/design-patterns/mediator/python/example)
 
@@ -308,30 +313,29 @@ Demo:
 <!-- counted-code: LMX -->
 ```lmx
 operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
+    T :lmx
+    T: left right
     required: left right
     return: T
     add:
         return: left + right
     example:
-        int: n
+        n :int
         return: int
         calculate:
-            return: (n add 3) add n
+            return: add(add(n 3) n)
         demo:
             return: calculate(2) + calculate(5)
 ```
+
 **Вызов:** `operands\example\demo()`. **Ожидаемый результат: 20.** Внешний вызов в подсчёт не входит.
 
 `calculate(2)` вычисляет `(2 + 3) + 2 = 7`, `calculate(5)` — `(5 + 3) + 5 = 13`; `demo` складывает результаты. DATA этих двух методов — вложенная группа `example`. Метод `add` виден из неё лексически, поэтому отдельный `import` не нужен. DATA самого `add` — `operands`.
 
-Первый вход `lmx` получает общий тип операции. `operatorPriority` разделяет левую и правую стороны, по одному аргументу с каждой стороны. Способ применения определяется присутствующими сторонами и `required`. Явный `depth` передают последним по имени.
+Дескриптор типа и явно заданный `depth` передаются по общим правилам обычного вызова. Пользовательская операторная запись требует регистрации унарной или двусторонней формы в `sys.operators`; её приоритет — высший. Унарная форма примыкает к операнду, двусторонняя отделяется пробелами. `required` проверяет обязательность входов.
 
 Группа может быть целым аргументом: в `(a b) op (c d)` оператор получает две группы и сам определяет способ их чтения. Сначала выбираются вхождения в выражении, затем вычисляются востребованные значения. Поэтому группировка сохраняет возможность передать и изменяемое место, и ещё не вычисленную форму. [Правила операторов](../EXPRESSION_GROUPING.md).
 
-**LMX: 182** непробельных символа, 314 символов с пробелами и переводами строк, 16 строк. **Python: 185** непробельных символов. [Сравнение на восьми языках](23_interpreter_comparison.md).
+**LMX: 162** непробельных символа, 314 символов с пробелами и переводами строк, 16 строк. **Python: 185** непробельных символов. [Сравнение на восьми языках](23_interpreter_comparison.md).
 
 [GoF — Interpreter, intent, grammar, participants and sample code (MIT-hosted text)](https://people.csail.mit.edu/addy/pattern/pat5c.htm)

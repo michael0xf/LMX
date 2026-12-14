@@ -18,7 +18,7 @@ from lmx_style_variants import STYLES, measure, validate_variants
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / '../comparision'
-DATE = '2026-12-13'
+DATE = '2026-12-14'
 LANGUAGES = ['LMX', 'Python', 'Java', 'C++', 'C#', 'TypeScript', 'Go', 'Rust']
 STATUS = {'complete_pair':'Полная пара', 'related_analogy':'Аналогия', 'lmx_only':'Только LMX'}
 METHOD = (

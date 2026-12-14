@@ -14,10 +14,10 @@
 
 ```lmx
 ReactorMessage:
-    int: fd
+    fd :int
     @: io sink
     ready:
-        int: n := io\readReady(fd)
+        n :int io\readReady(fd)
         if: n > 0
             sink\write(n)
         if: n < 0
@@ -68,7 +68,7 @@ reactor(ReadReady, Unregister, Write) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 100 | 9 |
+| LMX | 98 | 9 |
 | Go | 157 | 8 |
 | Erlang | 168 | 8 |
 

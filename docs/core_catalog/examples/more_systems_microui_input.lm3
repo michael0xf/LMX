@@ -5,7 +5,7 @@ include: "../bindings/extensions/graphics_microui.lm2"
 MoreSystemsMicrouiInput:
     return: int
     run:
-        ui\microui\mu_Context: context
+        context :ui\microui\mu_Context
         ui\microui\mu_init(@context)
         ui\microui\mu_input_text(@context "hel")
         ui\microui\mu_input_text(@context "lo")

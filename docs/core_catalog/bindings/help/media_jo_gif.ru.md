@@ -9,14 +9,14 @@
 
 ```lm2
 CreateSmallGif:
-    const: @char: filename
+    const: filename :@char
     return: image\jo_gif\jo_gif_t
     run:
         short:
             width := 16
             height := 16
             repeat := 0
-        int: colors := 32
+        colors :int 32
         return: image\jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
@@ -53,7 +53,7 @@ extern void jo_gif_end ( jo_gif_t * gif )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_end`](../image.lm2#L65857):**
+**Форма вызова [`jo_gif_end`](../image.lm2#L64179):**
 
 ```lm2
 image\jo_gif\jo_gif_end(input_gif)
@@ -84,7 +84,7 @@ extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCs
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_gif_frame`](../image.lm2#L65847):**
+**Форма вызова [`jo_gif_frame`](../image.lm2#L64169):**
 
 ```lm2
 image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
@@ -118,7 +118,7 @@ extern jo_gif_t jo_gif_start ( const char * filename , short width , short heigh
 
 **Нативный результат:** `jo_gif_t`.
 
-**Форма вызова [`jo_gif_start`](../image.lm2#L65828):**
+**Форма вызова [`jo_gif_start`](../image.lm2#L64150):**
 
 ```lm2
 image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
@@ -140,22 +140,22 @@ include: "../bindings/standard.lm2"
 MoreSystemsJoGifFile:
     return: int
     run:
-        [64]uchar: pixels
-        int: i := 0
+        pixels :[64]uchar
+        i :int 0
         while: i < 16
             pixels[4 * i] := 255
             pixels[4 * i + 1] := 0
             pixels[4 * i + 2] := 0
             pixels[4 * i + 3] := 255
             i += 1
-        image\jo_gif\jo_gif_t: writer := image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+        writer :image\jo_gif\jo_gif_t image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
         Standard\assert(writer\fp != 0)
         image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
         image\jo_gif\jo_gif_end(@writer)
-        @image\gifdec\gd_GIF: reader := image\gifdec\gd_open_gif("palette.gif")
+        reader :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("palette.gif")
         Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
         Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
-        [48]uchar: rgb
+        rgb :[48]uchar
         image\gifdec\gd_render_frame(reader @rgb[0])
         i := 0
         while: i < 16

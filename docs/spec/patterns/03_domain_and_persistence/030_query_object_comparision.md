@@ -15,7 +15,7 @@
 ```lmx
 RangeQuery:
     int: minimum maximum
-    @: db
+    db :@
     return: @
     execute:
         throws: Range

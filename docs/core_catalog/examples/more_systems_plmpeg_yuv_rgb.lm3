@@ -8,8 +8,8 @@ MoreSystemsPlmpegYuvRgb:
             luma := [16 235 16 235]
             cb := [128]
             cr := [128]
-        [12]uchar: rgb
-        video\pl_mpeg\plm_frame_t: frame
+        rgb :[12]uchar
+        frame :video\pl_mpeg\plm_frame_t
         Standard\memset(@frame 0 sizeof(frame))
         frame\width := 2
         frame\height := 2
@@ -23,12 +23,12 @@ MoreSystemsPlmpegYuvRgb:
         frame\cr\height := 1
         frame\cr\data := @cr[0]
         video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
-        int: i := 0
+        i :int 0
         while: i < 4
-            int: expected := 0
+            expected :int 0
             if: i % 2 != 0
                 expected := 254
-            int: channel := 0
+            channel :int 0
             while: channel < 3
                 Standard\assert(rgb[3 * i + channel] = expected)
                 channel += 1

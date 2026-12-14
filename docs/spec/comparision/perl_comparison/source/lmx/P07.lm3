@@ -1,9 +1,9 @@
 Example:
-    @: items
+    items :@
     int: begin end
-    @: values
+    values :@
     return: @
     run:
-        throws: copy(@splice\throws)
-        @: removed := splice(items begin end values)
+        throws: copy(@(splice\throws))
+        removed :@ splice(items begin end values)
         return: (items; removed)

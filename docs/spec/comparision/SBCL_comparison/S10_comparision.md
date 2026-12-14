@@ -41,8 +41,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 280 | 441 | 20 |
-| LMX — функциональный | 166 | 250 | 12 |
+| LMX — процедурный | 268 | 424 | 20 |
+| LMX — функциональный | 166 | 249 | 12 |
 | Common Lisp / SBCL | 119 | 146 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -51,30 +51,30 @@
 
 ```lmx
 AdderPrototype:
-    int: saved := 0
+    saved :int 0
     Add:
-        int: second
+        second :int
         return: int
         add:
-            @: owner := parent()
-            return: owner\int\saved + second
+            owner :@ parent()
+            return: owner\saved + second
 
 MakeAdder:
-    int: first
+    first :int
     return: @
     make:
-        @: owner := (merge(@AdderPrototype, (int: saved := first)))
-        return: @owner\Add\add
+        owner :@ (merge(@AdderPrototype, (saved :int first)))
+        return: @(owner\Add\add)
 
 Example:
-    int: value
+    value :int
     return: int
     run:
-        @: add5 := MakeAdder\make(5)
+        add5 :@ MakeAdder\make(5)
         return: add5(value)
 ```
 
-[Полный исходник](source/lmx/procedural/S10.lm3). 280 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S10.lm3). 268 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -86,11 +86,11 @@ Addition:
         return: first + second
 
 Example:
-    int: value
+    value :int
     return: int
     run:
-        throws: copy(@partial\throws)
-        @: add5 := (partial Addition\add (5))
+        throws: copy(@(partial\throws))
+        add5 :@ (partial Addition\add (5))
         return: add5(value)
 ```
 

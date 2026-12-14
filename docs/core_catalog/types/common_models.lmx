@@ -3,22 +3,22 @@
 # Проверки и профили: README.ru.md и converters.lmx в этой директории.
 # []char остаётся точной LMX-строкой без завершающего NUL.
 # Незаданные scalar/pointer поля остаются uninit:T, а не выдуманными нулями.
-# Любое объявление Array уже создаёт descriptor в value; uninit:Array нет.
+# Array заполняется по общим правилам аргументов и умолчаний; вычисляемый TYPE создаётся в кадре.
 # Для свежих изменяемых объектов merge клонирует граф модели; copy делит записи.
 # Это не defaults формальных параметров; нулевая ссылка не допускает ресурс.
 #
 BridgeData:
     ScalarCell:
-        @: value
-        int: writable
+        value :@
+        writable :int
 #
     Buffer:
-        @: array := 0
-        size_t: offset := 0, count := 0
-        int: writable := 0
+        array :@ 0
+        offset :size_t 0, count :size_t 0
+        writable :int 0
 #
     Tensor:
-        @: array := 0, access := 0
+        array :@ 0, access :@ 0
 # array points to the actual Array; its shared TYPE owns declared rank/axes.
 # access=0 selects the Array's own admitted access, including system parent.
 # A nonzero access points to an admitted shared View/native mapping context.
@@ -26,159 +26,159 @@ BridgeData:
 # Resolved shape/strides/offset are queries of that context, not Tensor fields.
 #
     SparseMatrix:
-        []char: format := ""
-        [2]size_t: shape := [0 0]
-        @: values := 0
-        []size_t: indices := [], pointers := []
+        format :[]char ""
+        shape :[2]size_t [0 0]
+        values :@ 0
+        indices :[]size_t [], pointers :[]size_t []
 #
     Hyperslab:
-        []size_t: start count stride block
+        start :[]size_t, count :[]size_t, stride :[]size_t, block :[]size_t
 #
     Image:
-        @BridgeData\Tensor: pixels
-        []char: channels colorSpace alphaMode origin
+        pixels :@BridgeData\Tensor
+        channels :[]char, colorSpace :[]char, alphaMode :[]char, origin :[]char
 #
     Audio:
-        @BridgeData\Tensor: samples
-        size_t: sampleRate
-        []char: channelLayout sampleFormat
+        samples :@BridgeData\Tensor
+        sampleRate :size_t
+        channelLayout :[]char, sampleFormat :[]char
 #
     Encoded:
-        @BridgeData\Buffer: bytes
-        []char: mediaType
+        bytes :@BridgeData\Buffer
+        mediaType :[]char
 #
     Time:
-        i64: seconds
-        int: nanoseconds
-        []char: scale
+        seconds :i64
+        nanoseconds :int
+        scale :[]char
 #
     Duration:
-        i64: seconds
-        int: nanoseconds
+        seconds :i64
+        nanoseconds :int
 #
     CivilTime:
-        int: year month day hour minute second nanoseconds utcOffsetSeconds
-        []char: calendar
+        year :int, month :int, day :int, hour :int, minute :int, second :int, nanoseconds :int, utcOffsetSeconds :int
+        calendar :[]char
 #
     Resource:
-        @: owner state
-        []char: kind
+        owner :@, state :@
+        kind :[]char
 #
     MpiContext:
-        @BridgeData\Resource: runtime communicator hints
-        []char: threadSupport collectiveMode
+        runtime :@BridgeData\Resource, communicator :@BridgeData\Resource, hints :@BridgeData\Resource
+        threadSupport :[]char, collectiveMode :[]char
 #
     Callback:
-        @: target context owner
-        []char: delivery lifetime
+        target :@, context :@, owner :@
+        delivery :[]char, lifetime :[]char
 #
     DecimalContext:
-        i64: precision maximumExponent minimumExponent
-        []char: rounding
-        @: traps
-        int: clamp exactRequired
+        precision :i64, maximumExponent :i64, minimumExponent :i64
+        rounding :[]char
+        traps :@
+        clamp :int, exactRequired :int
 #
     NumericBudget:
-        size_t: nativeBytes
-        u64: maximumPrecisionBits
+        nativeBytes :size_t
+        maximumPrecisionBits :u64
 #
     RealContext:
-        u64: precisionBits
-        unsigned: exponentBits
-        []char: rounding
-        @: traps
-        int: subnormals exactRequired
+        precisionBits :u64
+        exponentBits :unsigned
+        rounding :[]char
+        traps :@
+        subnormals :int, exactRequired :int
 #
     NumericStatus:
-        @: conditions
-        []char: backend
-        unsigned: backendBits
+        conditions :@
+        backend :[]char
+        backendBits :unsigned
 #
     DbValue:
-        []char: kind
-        @: value
+        kind :[]char
+        value :@
 #
     DbRow:
-        [][]char: names
-        []@: values
+        names :[][]char
+        values :[]@
 #
     DbRows:
-        [][]char: names
-        []@: rows
+        names :[][]char
+        rows :[]@
 #
     KeyValue:
-        []char: key
-        @: value
+        key :[]char
+        value :@
 #
     ParseNode:
-        []char: kind
-        @: value
-        []@: children
-        size_t: begin end
+        kind :[]char
+        value :@
+        children :[]@
+        begin :size_t, end :size_t
 #
     GeoPoint:
-        double: longitude latitude height
-        []char: referenceSystem
+        longitude :double, latitude :double, height :double
+        referenceSystem :[]char
 #
     Vector3:
-        double: x y z
-        []char: unit referenceFrame
+        x :double, y :double, z :double
+        unit :[]char, referenceFrame :[]char
 #
     OrbitState:
-        @BridgeData\Time: instant
-        @BridgeData\Vector3: position velocity
+        instant :@BridgeData\Time
+        position :@BridgeData\Vector3, velocity :@BridgeData\Vector3
 #
     NetworkAddress:
-        []char: family
-        []u8: bytes
-        u16: port
-        u32: scopeId
-        []char: localName
+        family :[]char
+        bytes :[]u8
+        port :u16
+        scopeId :u32
+        localName :[]char
 #
     Uri:
-        []char: scheme authority path query fragment
+        scheme :[]char, authority :[]char, path :[]char, query :[]char, fragment :[]char
 #
     Packet:
-        @BridgeData\Buffer: bytes
-        @: address metadata
+        bytes :@BridgeData\Buffer
+        address :@, metadata :@
 #
     Error:
-        []char: domain
-        i64: code
-        []char: message
-        @: detail
+        domain :[]char
+        code :i64
+        message :[]char
+        detail :@
 #
     CallRequest:
-        []@: arguments := ()
-        @: context := 0
+        arguments :[]@ ()
+        context :@ 0
 #
     CallResult:
-        int: ok := 0
-        @: value := 0
-        @BridgeData\Error: error
+        ok :int 0
+        value :@ 0
+        error :@BridgeData\Error
 #
     Quantization:
-        double: scale
-        i64: zeroPoint
-        []char: rounding
-        int: saturate
+        scale :double
+        zeroPoint :i64
+        rounding :[]char
+        saturate :int
 #
     RandomState:
-        []u64: words
-        []char: algorithm
+        words :[]u64
+        algorithm :[]char
 #
     Secret:
-        @BridgeData\Buffer: bytes
-        @: owner
-        []char: purpose
+        bytes :@BridgeData\Buffer
+        owner :@
+        purpose :[]char
 #
     Complex:
-        @: realPart imaginaryPart
+        realPart :@, imaginaryPart :@
 #
     ComplexBuffer:
-        @BridgeData\Tensor: components := 0
-        []char: layout := "", profile := ""
+        components :@BridgeData\Tensor 0
+        layout :[]char "", profile :[]char ""
 #
     Rational:
-        @: numerator denominator
+        numerator :@, denominator :@
 

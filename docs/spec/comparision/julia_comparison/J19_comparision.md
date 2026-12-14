@@ -39,8 +39,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 534 | 937 | 31 |
-| LMX функциональный | 321 | 419 | 14 |
+| LMX процедурный | 534 | 930 | 31 |
+| LMX функциональный | 333 | 431 | 14 |
 | Julia | <span style="color:#176233"><u>105</u></span> | 127 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -49,34 +49,34 @@
 
 ```lmx
 Example:
-    @: rows
-    int: baseline
+    rows :@
+    baseline :int
     return: @
     run:
-        throws: copy(@FxSeqRead\read\throws) copy(@FxSeqInfo\get\throws) copy(@sys\resize\throws) copy(@record\throws) FxShape
-        []@: out := []
+        throws: copy(@(FxSeqRead\read\throws)) copy(@(FxSeqInfo\get\throws)) copy(@(sys.resize\throws)) copy(@(record\throws)) FxShape
+        out :[]@ []
         if: length(rows) = 0
             return: out
-        @: first := FxSeqRead\read(rows 0)
+        first :@ FxSeqRead\read(rows 0)
         int:
             width := length(first)
             i := 0
         while: i < length(rows)
-            @: row := FxSeqRead\read(rows i)
+            row :@ FxSeqRead\read(rows i)
             FxSeqInfo\get(row)
             if: length(row) != width
                 throw: FxShape()
             i += 1
-        sys\resize(out width)
-        int: j := 0
+        sys.resize(out width)
+        j :int 0
         while: j < width
-            int: total := 0
+            total :int 0
             i := 0
             while: i < length(rows)
-                @: row := FxSeqRead\read(rows i)
-                total += \FxSeqRead\read(row j) - baseline
+                row :@ FxSeqRead\read(rows i)
+                total += (FxSeqRead\read(row j))@ - baseline
                 i += 1
-            out[j] := (total record)
+            out[j] := (record(total))
             j += 1
         return: out
 ```
@@ -87,23 +87,23 @@ Example:
 
 ```lmx
 ChannelTotal:
-    int: baseline
-    @: column
+    baseline :int
+    column :@
     return: int
     value:
-        throws: copy(@sum\throws)
-        return: \sum(column) - baseline * length(column)
+        throws: copy(@(sum\throws))
+        return: sum(column)@ - baseline * length(column)
 
 Example:
-    @: rows
-    int: baseline
+    rows :@
+    baseline :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@transpose\throws) copy(@map\throws) copy(@ChannelTotal\value\throws)
-        return: map(transpose(rows), partial(@ChannelTotal\value, (baseline)))
+        throws: copy(@(partial\throws)) copy(@(transpose\throws)) copy(@(map\throws)) copy(@(ChannelTotal\value\throws))
+        return: map(transpose(rows), partial(@(ChannelTotal\value), (baseline)))
 ```
 
-[Полный исходник](source/lmx/J19.lm3). 321 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J19.lm3). 333 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

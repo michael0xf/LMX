@@ -5,9 +5,9 @@ Addition:
         return: first + second
 
 Example:
-    int: value
+    value :int
     return: int
     run:
-        throws: copy(@partial\throws)
-        @: add5 := (partial Addition\add (5))
+        throws: copy(@(partial\throws))
+        add5 :@ (partial Addition\add (5))
         return: add5(value)

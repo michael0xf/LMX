@@ -14,28 +14,27 @@ One trusted client and one valid return. Validation of foreign/duplicate returns
 
 ```lmx
 Resource:
-    int: id := 7
+    id :int 7
 
 Pool:
-    @:
-        free := @Resource
-        item
+    free :@ @Resource
+    item :@
     return: @
     take:
-        @: result := up.@\free
-        up.@\free := 0
+        result :@ \free
+        \free := 0
         return: result
     give:
-        up.@\free := item
+        \free := item
         return: item
 
 Demo:
     return: int
     run:
-        Pool\@\free := @Resource
+        Pool\free := @Resource
         @: first := Pool\take(), busy := Pool\take()
         Pool\give(item := first)
-        @: again := Pool\take()
+        again :@ Pool\take()
         return: first = again && busy = 0
 ```
 
@@ -101,7 +100,7 @@ All variants show identity reuse, busy state, and return. Automatic cleanup of a
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 285 | 22 |
+| LMX | 259 | 21 |
 | Java | 350 | 14 |
 | Python | 280 | 16 |
 

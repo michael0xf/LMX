@@ -1,119 +1,105 @@
 C99Help_documents_fast_obj:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "documents:fast_obj"
-        revision := "2026-12-06"
-        adapterFile := "image.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/documents_fast_obj.lmx"
-        methodGuide := "help/documents_fast_obj.md#method-capi_5849ffce6b154bdf"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "documents:fast_obj"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "image.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/documents_fast_obj.lmx"
+    methodGuide :[]char "help/documents_fast_obj.md#method-capi_5849ffce6b154bdf"
     Brief:
-        []char:
-            title := "fast_obj Wavefront OBJ"
-            summary := "Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. A successful mesh owns its arrays and is released with fast_obj_destroy."
-            operation := "Check the explicit rejection of an absent file-callback table before I/O."
-            nativeSymbol := "fast_obj_read_with_callbacks"
-            cDeclaration := "fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )"
-            nativeResult := "fastObjMesh *"
-            resultModel := "@fastObjMesh"
-            adapterResult := "@fastObjMesh"
-            version := "v1.3"
-            license := "MIT"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "fast_obj Wavefront OBJ"
+        summary :[]char "Load Wavefront OBJ meshes and materials using default or host-provided file callbacks. A successful mesh owns its arrays and is released with fast_obj_destroy."
+        operation :[]char "Check the explicit rejection of an absent file-callback table before I/O."
+        nativeSymbol :[]char "fast_obj_read_with_callbacks"
+        cDeclaration :[]char "fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCallbacks * callbacks , void * user_data )"
+        nativeResult :[]char "fastObjMesh *"
+        resultModel :[]char "@fastObjMesh"
+        adapterResult :[]char "@fastObjMesh"
+        version :[]char "v1.3"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "fast_obj — Wavefront OBJ"
-                summary := "Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. Загруженная сетка владеет массивами и освобождается через fast_obj_destroy."
-                operation := "Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода."
+            title :[]char "fast_obj — Wavefront OBJ"
+            summary :[]char "Загрузка сеток и материалов Wavefront OBJ через стандартные или пользовательские файловые обработчики. Загруженная сетка владеет массивами и освобождается через fast_obj_destroy."
+            operation :[]char "Проверка отказа при отсутствии таблицы файловых обработчиков до начала ввода-вывода."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char:
-            entry := "capi_5849ffce6b154bdf"
-            adapter := "image\\scene\\fast_obj_read_with_callbacks"
-            call := "image\\scene\\fast_obj_read_with_callbacks"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_5849ffce6b154bdf"
+        adapter :[]char "image\\scene\\fast_obj_read_with_callbacks"
+        call :[]char "image\\scene\\fast_obj_read_with_callbacks"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "path"
-                meaning := "A valid zero-terminated placeholder path; never opened on this error path."
-                valueNotation := "\"unused.obj\""
+            name :[]char "path"
+            meaning :[]char "A valid zero-terminated placeholder path; never opened on this error path."
+            valueNotation :[]char "\"unused.obj\""
         argument01:
-            []char:
-                name := "callbacks"
-                meaning := "Native null callback table."
-                valueNotation := "0"
+            name :[]char "callbacks"
+            meaning :[]char "Native null callback table."
+            valueNotation :[]char "0"
         argument02:
-            []char:
-                name := "user_data"
-                meaning := "Native null callback user data."
-                valueNotation := "0"
+            name :[]char "user_data"
+            meaning :[]char "Native null callback user data."
+            valueNotation :[]char "0"
     ---
     Examples:
         usage:
-            const: @char: path
-            const: @image\scene\fast_obj\fastObjCallbacks: callbacks
-            @: user_data
+            const: path :@char
+            const: callbacks :@image\scene\fast_obj\fastObjCallbacks
+            user_data :@
             return: @image\scene\fast_obj\fastObjMesh
             run:
                 return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
     ---
     Tests:
-        []char:
-            file := "documents_fast_obj.help.lm2"
-            entry := "C99Help_documents_fast_obj\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_documents_fast_obj\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Check the explicit rejection of an absent file-callback table before I/O."
+        file :[]char "documents_fast_obj.help.lm2"
+        entry :[]char "C99Help_documents_fast_obj\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_documents_fast_obj\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Check the explicit rejection of an absent file-callback table before I/O."
         behavior:
-            const: @char: path
-            const: @image\scene\fast_obj\fastObjCallbacks: callbacks
-            @: user_data
+            const: path :@char
+            const: callbacks :@image\scene\fast_obj\fastObjCallbacks
+            user_data :@
             return: int
             check:
-                const: @char: input00_00 := path
-                const: @image\scene\fast_obj\fastObjCallbacks: input00_01 := callbacks
-                @: input00_02 := user_data
-                @image\scene\fast_obj\fastObjMesh: actual00 := C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
+                const: input00_00 :@char path
+                const: input00_01 :@image\scene\fast_obj\fastObjCallbacks callbacks
+                input00_02 :@ user_data
+                actual00 :@image\scene\fast_obj\fastObjMesh C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != 0
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
-            int: line := 1423
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Checks callbacks and returns 0 immediately when the table is null, before invoking file_open."
-                sha256 := "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            line :int 1423
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Checks callbacks and returns 0 immediately when the table is null, before invoking file_open."
+            sha256 :[]char "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0"
         upstream000:
-            []char:
-                url := "https://codeload.github.com/thisistherk/fast_obj/tar.gz/42629f744269e004907a6fb4f16c6c7f69acc586"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/thisistherk/fast_obj/tar.gz/42629f744269e004907a6fb4f16c6c7f69acc586"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://github.com/thisistherk/fast_obj"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/thisistherk/fast_obj"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char:
-                url := "https://github.com/thisistherk/fast_obj/releases/tag/v1.3"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/thisistherk/fast_obj/releases/tag/v1.3"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
-            int: line := 1423
-            []char:
-                kind := "header_implementation"
-                symbol := "fast_obj_read_with_callbacks"
-                sha256 := "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1423"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/fast_obj/fast_obj.h"
+            line :int 1423
+            kind :[]char "header_implementation"
+            symbol :[]char "fast_obj_read_with_callbacks"
+            sha256 :[]char "9b3380a6d17ae901081f76f7d86de037d63631db815b5a8936b56210426f14f0"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=en#line-1423"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423"

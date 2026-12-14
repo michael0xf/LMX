@@ -45,8 +45,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 136 | 285 | 13 |
-| LMX — функциональный | 123 | 182 | 7 |
+| LMX — процедурный | 134 | 282 | 13 |
+| LMX — функциональный | 145 | 211 | 8 |
 | Common Lisp / SBCL | 57 | 74 | 2 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -55,35 +55,36 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: int
     run:
         int:
             total := 0
             i := 0
         while: i < length(items)
-            int: value := items[i]
+            value :int items[i]
             if: value % 2 != 0
                 total += value * value
             i += 1
         return: total
 ```
 
-[Полный исходник](source/lmx/procedural/S17.lm3). 136 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S17.lm3). 134 непробельных символов; 13 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: int
     run:
-        throws: copy(@compress\throws)
-        []int: odd := compress(items, items % 2 != 0)
-        return: (+ 0 copy(odd * odd))
+        throws: copy(@(sum\throws))
+        throws: copy(@(compress\throws))
+        odd :[]int compress(items, items % 2 != 0)
+        return: sum(odd * odd)@
 ```
 
-[Полный исходник](source/lmx/S17.lm3). 123 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S17.lm3). 145 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

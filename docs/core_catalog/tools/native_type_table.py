@@ -98,12 +98,16 @@ class TypeTable:
 
 
 def read_table(path):
+    from lmx_declarations import inspection_line
     path = Path(path)
     content = path.read_bytes()
-    rows, row, version, root, types = {}, None, None, False, False
+    rows, row, version, root, types, case = {}, None, None, False, False, False
     for number, raw in enumerate(content.decode("utf-8").splitlines(), 1):
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
+        normalized = inspection_line(raw)
+        if normalized != raw:
+            raw = normalized.replace(" := ", " ", 1)
         if raw == "TypeTable:" and not root:
             root = True
             continue
@@ -113,6 +117,11 @@ def read_table(path):
         if root and raw == "    Types:" and not types:
             types = True
             continue
+        if types and raw == "        case:" and not case:
+            case = True
+            continue
+        if case and raw.startswith("            "):
+            raw = raw[4:]
         if types and (match := re.fullmatch(r"        ([A-Za-z_]\w*):", raw)):
             if match[1] in rows:
                 raise TypeTableError("Duplicate type table row: " + match[1])
@@ -410,7 +419,7 @@ def declaration_fields(declaration):
     values = {"lmxType": declaration["name"],
               **{key: declaration[key] for key in ("cType", "cRole", "header", "binding", "component", "target", "source")},
               "status": "EXACT_NATIVE_DECLARATION; DRAFT_TABLE_CONSUMER"}
-    return ["[]char: " + key + " := " + json.dumps(value, ensure_ascii=False) for key, value in values.items()]
+    return [key + " :[]char " + json.dumps(value, ensure_ascii=False) for key, value in values.items()]
 
 
 def lower_native_type_declarations(text, records, *, adapter_file=None):
@@ -423,6 +432,7 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
     """
     from build_adapter_drafts import source_locations
     from native_bindings import native_call_text
+    from lmx_declarations import inspection_line, single
 
     records = list(records.values() if isinstance(records, dict) else records)
     records = [r for r in records if r.get("body_line") is not None and r.get("native_types")
@@ -474,7 +484,7 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
             if depth < indent:
                 break
             if depth == indent:
-                immediate[line.strip()] = position
+                immediate[inspection_line(line.strip()).strip()] = position
         expected = [(name, item) for name, item in registration["parameters"].items()]
         if registration["return"]["lmx_type"] is not None:
             expected.append((None, registration["return"]))
@@ -485,7 +495,9 @@ def lower_native_type_declarations(text, records, *, adapter_file=None):
             if position is None:
                 raise TypeTableError("Registered formal differs from DATA: " + record["data_path"] + " / " + public)
             newline = "\n" if lines[position].endswith("\n") else ""
-            replacement = " " * indent + native + newline
+            rendered = (single(name, item["native_type"]) if name is not None
+                        and inspection_line(lines[position].rstrip("\n")) != lines[position].rstrip("\n") else native)
+            replacement = " " * indent + rendered + newline
             previous = replacements.setdefault(position, replacement)
             if previous != replacement:
                 raise TypeTableError("Shared DATA has conflicting native registrations")

@@ -1,8 +1,8 @@
 Example:
-    @: target
+    target :@
     int: lo hi
-    @: values
+    values :@
     return: @
     run:
-        throws: copy(@splice\throws)
+        throws: copy(@(splice\throws))
         return: splice(target lo hi values)

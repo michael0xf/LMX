@@ -15,13 +15,13 @@ A получает lease/token=10, B временно не получает. П�
 ```lmx
 CandidateMessage:
     @: coordinator resource
-    int: id
+    id :int
     return: int
     attempt:
-        int: token := coordinator\acquire(id)
+        token :int coordinator\acquire(id)
         if: token = 0
             return: 0
-        int: result := resource\writeIfCurrent(token id)
+        result :int resource\writeIfCurrent(token id)
         coordinator\release(id token)
         return: result
 ```
@@ -76,7 +76,7 @@ func Attempt(c Coordinator,r Resource,id int) bool {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 199 | 11 |
+| LMX | 195 | 11 |
 | Java | 319 | 14 |
 | Go | 278 | 10 |
 

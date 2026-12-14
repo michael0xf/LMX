@@ -4,20 +4,20 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 
 | ID | Scenario | LMX | Go | C# | Layer |
 | --- | --- | --- | --- | --- | --- |
-| 038 | [Circuit Breaker](038_circuit_breaker_comparision.en.md) | 260 | 205 | <span style="color:#176233"><u>200</u></span> | Scenario |
-| 039 | [Retry](039_retry_comparision.en.md) | 262 | <span style="color:#176233"><u>112</u></span> | 125 | Shared client |
-| 097 | [Retry Library — Implementation](097_retry_library_implementation_comparision.en.md) | 722 | <span style="color:#176233"><u>276</u></span> | 420 | Implementation |
-| 040 | [Bulkhead](040_bulkhead_comparision.en.md) | <span style="color:#176233"><u>127</u></span> | 238 | 196 | Scenario |
+| 038 | [Circuit Breaker](038_circuit_breaker_comparision.en.md) | 258 | 205 | <span style="color:#176233"><u>200</u></span> | Scenario |
+| 039 | [Retry](039_retry_comparision.en.md) | 270 | <span style="color:#176233"><u>112</u></span> | 125 | Shared client |
+| 097 | [Retry Library — Implementation](097_retry_library_implementation_comparision.en.md) | 720 | <span style="color:#176233"><u>276</u></span> | 420 | Implementation |
+| 040 | [Bulkhead](040_bulkhead_comparision.en.md) | <span style="color:#176233"><u>101</u></span> | 238 | 196 | Scenario |
 | 042 | [API Gateway](042_api_gateway_comparision.en.md) | 187 | 227 | <span style="color:#176233"><u>175</u></span> | Scenario |
 | 043 | [Backends for Frontends](043_backends_for_frontends_comparision.en.md) | 146 | 136 | <span style="color:#176233"><u>130</u></span> | Scenario |
-| 044 | [Sidecar](044_sidecar_comparision.en.md) | 132 | <span style="color:#176233"><u>130</u></span> | 204 | Scenario |
-| 045 | [Ambassador](045_ambassador_comparision.en.md) | 221 | 177 | <span style="color:#176233"><u>167</u></span> | Shared client |
-| 049 | [Cache-Aside](049_cache_aside_comparision.en.md) | <span style="color:#176233"><u>198</u></span> | 234 | 222 | Scenario |
-| 052 | [Throttling](052_throttling_comparision.en.md) | 197 | 177 | <span style="color:#176233"><u>170</u></span> | Scenario |
-| 053 | [Queue-Based Load Leveling](053_queue_based_load_leveling_comparision.en.md) | <span style="color:#176233"><u>113</u></span> | 189 | 202 | Scenario |
+| 044 | [Sidecar](044_sidecar_comparision.en.md) | 134 | <span style="color:#176233"><u>130</u></span> | 204 | Scenario |
+| 045 | [Ambassador](045_ambassador_comparision.en.md) | 219 | 177 | <span style="color:#176233"><u>167</u></span> | Shared client |
+| 049 | [Cache-Aside](049_cache_aside_comparision.en.md) | <span style="color:#176233"><u>162</u></span> | 234 | 222 | Scenario |
+| 052 | [Throttling](052_throttling_comparision.en.md) | <span style="color:#176233"><u>161</u></span> | 177 | 170 | Scenario |
+| 053 | [Queue-Based Load Leveling](053_queue_based_load_leveling_comparision.en.md) | <span style="color:#176233"><u>111</u></span> | 189 | 202 | Scenario |
 | 054 | [Competing Consumers](054_competing_consumers_comparision.en.md) | 238 | <span style="color:#176233"><u>233</u></span> | 445 | Scenario |
 | 056 | [Health Endpoint Monitoring](056_health_endpoint_monitoring_comparision.en.md) | 96 | 84 | <span style="color:#176233"><u>77</u></span> | Scenario |
-| 087 | [Backpressure](087_backpressure_comparision.en.md) | 201 | 194 | <span style="color:#176233"><u>166</u></span> | Scenario |
+| 087 | [Backpressure](087_backpressure_comparision.en.md) | 172 | 194 | <span style="color:#176233"><u>166</u></span> | Scenario |
 
 Go and C# provide two familiar styles for network services: functions/channels and .NET delegates/Channel. The comparison concerns the application algorithm over identically described transport/provider contracts; deployment is accounted for separately.
 

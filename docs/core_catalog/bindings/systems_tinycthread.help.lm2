@@ -1,56 +1,49 @@
 C99Help_systems_tinycthread:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "systems:tinycthread"
-        revision := "2026-12-06"
-        adapterFile := "os.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/systems_tinycthread.lmx"
-        methodGuide := "help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "systems:tinycthread"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/systems_tinycthread.lmx"
+    methodGuide :[]char "help/systems_tinycthread.md#method-capi_dd46ba538bf8ad27"
     Brief:
-        []char:
-            title := "TinyCThread: native thread identity"
-            summary := "A C11-style native threading layer for low-level interoperability; LMX Message coordination does not need to be rewritten with these primitives."
-            operation := "Compare the identities of two distinct live or still-joinable native threads."
-            nativeSymbol := "thrd_equal"
-            cDeclaration := "int thrd_equal ( thrd_t thr0 , thrd_t thr1 )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "v1.1"
-            license := "Zlib"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "TinyCThread: native thread identity"
+        summary :[]char "A C11-style native threading layer for low-level interoperability; LMX Message coordination does not need to be rewritten with these primitives."
+        operation :[]char "Compare the identities of two distinct live or still-joinable native threads."
+        nativeSymbol :[]char "thrd_equal"
+        cDeclaration :[]char "int thrd_equal ( thrd_t thr0 , thrd_t thr1 )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "v1.1"
+        license :[]char "Zlib"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "TinyCThread — идентификаторы потоков"
-                summary := "C11-подобный слой системных потоков для низкоуровневой совместимости. Координация Message в LMX имеет собственную модель."
-                operation := "Сравнение идентификаторов двух разных нативных потоков, которые ещё выполняются или допускают join."
+            title :[]char "TinyCThread — идентификаторы потоков"
+            summary :[]char "C11-подобный слой системных потоков для низкоуровневой совместимости. Координация Message в LMX имеет собственную модель."
+            operation :[]char "Сравнение идентификаторов двух разных нативных потоков, которые ещё выполняются или допускают join."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "The native worker can immediately return a fixed integer; its identifier remains valid until the fixture joins it."
-            condition01 := "The fixture checks creation, keeps the identifiers valid, and joins the worker after the comparison. No LMX handler waits for a Message reply inside a C callback."
-            condition02 := "The fixture owns and joins the worker; thrd_equal merely compares identifiers."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "The native worker can immediately return a fixed integer; its identifier remains valid until the fixture joins it."
+        condition01 :[]char "The fixture checks creation, keeps the identifiers valid, and joins the worker after the comparison. No LMX handler waits for a Message reply inside a C callback."
+        condition02 :[]char "The fixture owns and joins the worker; thrd_equal merely compares identifiers."
     ---
     Fixture:
-        []char:
-            entry := "capi_dd46ba538bf8ad27"
-            adapter := "os\\thread\\thrd_equal"
-            call := "os\\thread\\thrd_equal"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_dd46ba538bf8ad27"
+        adapter :[]char "os\\thread\\thrd_equal"
+        call :[]char "os\\thread\\thrd_equal"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "thr0"
-                meaning := "The native thrd_t of a fixture owner thread that remains alive."
+            name :[]char "thr0"
+            meaning :[]char "The native thrd_t of a fixture owner thread that remains alive."
         argument01:
-            []char:
-                name := "thr1"
-                meaning := "The thrd_t of a successfully created different worker that has not yet been joined or detached."
+            name :[]char "thr1"
+            meaning :[]char "The thrd_t of a successfully created different worker that has not yet been joined or detached."
     ---
     Examples:
         usage:
@@ -60,13 +53,12 @@ C99Help_systems_tinycthread:
                 return: os\thread\thrd_equal(thr0 thr1)
     ---
     Tests:
-        []char:
-            file := "systems_tinycthread.help.lm2"
-            entry := "C99Help_systems_tinycthread\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_systems_tinycthread\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Compare the identities of two distinct live or still-joinable native threads."
+        file :[]char "systems_tinycthread.help.lm2"
+        entry :[]char "C99Help_systems_tinycthread\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_systems_tinycthread\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Compare the identities of two distinct live or still-joinable native threads."
         behavior:
             os\thread\tinycthread\thrd_t: thr0 thr1
             return: int
@@ -74,37 +66,33 @@ C99Help_systems_tinycthread:
                 os\thread\tinycthread\thrd_t:
                     input00_00 := thr0
                     input00_01 := thr1
-                int: actual00 := C99Help_systems_tinycthread\Examples\usage\run(input00_00 input00_01)
+                actual00 :int C99Help_systems_tinycthread\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
-            int: line := 352
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Pinned declaration for thrd_equal."
-                sha256 := "d63d71c2d6d827b70828ff0943ea5a5e08d935269b6ff5de0dfe1034a2f01745"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.h"
+            line :int 352
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for thrd_equal."
+            sha256 :[]char "d63d71c2d6d827b70828ff0943ea5a5e08d935269b6ff5de0dfe1034a2f01745"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
-            int: line := 403
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Uses native handle equality on Windows or pthread_equal on POSIX; distinct thread identities yield zero."
-                sha256 := "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
+            line :int 403
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Uses native handle equality on Windows or pthread_equal on POSIX; distinct thread identities yield zero."
+            sha256 :[]char "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
         upstream000:
-            []char:
-                url := "https://codeload.github.com/tinycthread/tinycthread/tar.gz/v1.1"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/tinycthread/tinycthread/tar.gz/v1.1"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
-            int: line := 403
-            []char:
-                kind := "c_source"
-                symbol := "thrd_equal"
-                sha256 := "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-403"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinycthread/source/tinycthread.c"
+            line :int 403
+            kind :[]char "c_source"
+            symbol :[]char "thrd_equal"
+            sha256 :[]char "352aeb764b67d30bc705a8643cdc47f39de4066f61f0e20dbb6da1351b1e52ac"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-403"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403"

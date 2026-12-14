@@ -14,38 +14,37 @@
 
 ```lmx
 FxCompositionState:
-    @:
-        outer := 0
-        inner := 0
+    outer :@ 0
+    inner :@ 0
 
 FxCompositionEngine:
     @: state frame
     return: @
     run:
-        throws: copy(@FxThrows\call)
+        throws: copy(@(FxThrows\call))
         @:
             activeState := state
             activeFrame := frame
             middle := FxFrameApply\apply(activeFrame)
-        return: FxApply\apply(activeState\@\outer, FxOne\make(middle))
+        return: FxApply\apply(activeState\outer, FxOne\make(middle))
 
 FxCompose:
     @: outer inner
     return: @
     compose:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             a := FxKernel\signature(subject := outer)
             b := FxKernel\signature(subject := inner)
-        if: length(a\inputTypes) != 1 || b\hasResult = 0
+        if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:
             contract := FxSignatures\make(b\inputTypes a\resultType)
             state := (merge(@FxCompositionState, ()))
-        state\@\outer := outer
-        state\@\inner := inner
-        @: failures := FxFailures\union(a\throws b\throws)
-        return: FxWrap\make(contract, @FxCompositionEngine\run, state, failures, FxFullPolicy\make(inner))
+        state\outer := outer
+        state\inner := inner
+        failures :@ FxFailures\union(a\throws b\throws)
+        return: FxWrap\make(contract, @(FxCompositionEngine\run), state, failures, FxFullPolicy\make(inner))
 ```
 
 [Исходник](source/lmx/093_pipe_implementation_generalized.lm3)
@@ -90,7 +89,7 @@ func Pipe[A,B,C any](first func(A) B, second func(B) C) func(A) C {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 717 |
+| LMX | 708 |
 | Java | 308 |
 | Go | 178 |
 

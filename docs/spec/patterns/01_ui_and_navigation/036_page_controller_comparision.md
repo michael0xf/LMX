@@ -14,7 +14,7 @@
 
 ```lmx
 OrderPage:
-    int: quantity
+    quantity :int
     return: int
     handle:
         if: quantity < 1

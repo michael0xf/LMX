@@ -10,7 +10,7 @@ Group: `document\matrix`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L69779) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
+| Matio | [Help](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2) · [Example](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68345) | Read and write MATLAB MAT arrays with explicit dimension and element-type information. |
 
 ## Contents
 
@@ -27,13 +27,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | A MAT file, variable or selected cell/struct element. Select a field by name/index and a cell by index. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Array shape and selection: start/stride/edge specifies per-axis origin, stride and element count. Class_type/data_type describes value class/representation; compress selects write compression. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L70632)
+- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089)
 
   Adds a field to a structure
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L70632):**
+  **Call shape [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089):**
 
   ```lm2
   document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
@@ -52,17 +52,17 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-131)
 
-  Source: [matvar_struct.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-119) · [matio.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-304) · [LMX adapter: document.lm2:70623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70623)
+  Source: [matvar_struct.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-119) · [matio.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-304) · [LMX adapter: document.lm2:69080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69080)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_62bdea1956fd1b3b).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L70702)
+- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
 
   MAT variable functions
 
-  **Call shape [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L70702):**
+  **Call shape [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159):**
 
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
@@ -77,13 +77,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1202)
 
-  Source: [mat.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1196) · [matio.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-285) · [LMX adapter: document.lm2:70696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70696)
+  Source: [mat.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1196) · [matio.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-285) · [LMX adapter: document.lm2:69153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69153)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_23f1404b2baccebe).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L70144)
+- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Creates a MAT Variable with the given name and (optionally) data
 
@@ -102,7 +102,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
       vars[3*2*nfields]   = NULL;
   ```
 
-  **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L70144):**
+  **Call shape [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
@@ -132,19 +132,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1308)
 
-  Source: [mat.c:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1251) · [matio.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-287) · [LMX adapter: document.lm2:70120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70120)
+  Source: [mat.c:1251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1251) · [matio.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-287) · [LMX adapter: document.lm2:68577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0bc89ff60791ba18).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L70197)
+- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
 
   Creates a structure MATLAB variable with the given name and fields
 
   **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-  **Call shape [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L70197):**
+  **Call shape [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
@@ -152,19 +152,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-91)
 
-  Source: [matvar_struct.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-80) · [matio.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-290) · [LMX adapter: document.lm2:70182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70182)
+  Source: [matvar_struct.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-80) · [matio.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-290) · [LMX adapter: document.lm2:68639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68639)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c3526c350f5e7f2a).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L70177)
+- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
   Creates a structure MATLAB variable with the given name and fields
 
   **Result:** Pointer to the new structure MATLAB variable on success, NULL on error
 
-  **Call shape [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L70177):**
+  **Call shape [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
   document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
@@ -172,19 +172,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-107)
 
-  Source: [matvar_struct.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-97) · [matio.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-293) · [LMX adapter: document.lm2:70164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70164)
+  Source: [matvar_struct.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-97) · [matio.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-293) · [LMX adapter: document.lm2:68621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68621)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73592af256724ed5).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L70467)
+- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
 
   Deletes a variable from a file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L70467):**
+  **Call shape [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924):**
 
   ```lm2
   document\matrix\matio\Mat_VarDelete(input_mat input_name)
@@ -192,19 +192,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1597)
 
-  Source: [mat.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1589) · [matio.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-295) · [LMX adapter: document.lm2:70458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70458)
+  Source: [mat.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1589) · [matio.h:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-295) · [LMX adapter: document.lm2:68915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68915)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_237f5b0c5033445d).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L70362)
+- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
 
   Duplicates a matvar_t structure
 
   **Result:** Pointer to the duplicated matvar_t structure.
 
-  **Call shape [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L70362):**
+  **Call shape [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819):**
 
   ```lm2
   document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
@@ -219,17 +219,17 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1749)
 
-  Source: [mat.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1736) · [matio.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-296) · [LMX adapter: document.lm2:70350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70350)
+  Source: [mat.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1736) · [matio.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-296) · [LMX adapter: document.lm2:68807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68807)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7208cb418400d258).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70849)
+- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
 
   Frees all the allocated memory associated with the structure
 
-  **Call shape [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L70849):**
+  **Call shape [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306):**
 
   ```lm2
   document\matrix\matio\Mat_VarFree(input_matvar)
@@ -245,19 +245,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1984)
 
-  Source: [mat.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1976) · [matio.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-297) · [LMX adapter: document.lm2:70843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70843)
+  Source: [mat.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1976) · [matio.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-297) · [LMX adapter: document.lm2:69300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69300)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d28005bff9ff7151).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L70375)
+- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
 
   Returns a pointer to the Cell array at a specific index
 
   **Result:** Pointer to the Cell Array Field on success, NULL on error
 
-  **Call shape [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L70375):**
+  **Call shape [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
@@ -273,19 +273,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_cell.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-23)
 
-  Source: [matvar_cell.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-13) · [matio.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-298) · [LMX adapter: document.lm2:70366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70366)
+  Source: [matvar_cell.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-13) · [matio.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-298) · [LMX adapter: document.lm2:68823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_791506cf277c7a8a).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L70327)
+- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
 
   Indexes a cell array
 
   **Result:** an array of pointers to the cells
 
-  **Call shape [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L70327):**
+  **Call shape [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
@@ -306,19 +306,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_cell.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-62)
 
-  Source: [matvar_cell.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-42) · [matio.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-299) · [LMX adapter: document.lm2:70316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70316)
+  Source: [matvar_cell.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-42) · [matio.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-299) · [LMX adapter: document.lm2:68773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68773)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_239ec5a73ac5ce57).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L70403)
+- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
 
   Indexes a cell array
 
   **Result:** an array of pointers to the cells
 
-  **Call shape [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L70403):**
+  **Call shape [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
@@ -337,19 +337,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_cell.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-147)
 
-  Source: [matvar_cell.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-132) · [matio.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-301) · [LMX adapter: document.lm2:70392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70392)
+  Source: [matvar_cell.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-132) · [matio.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-301) · [LMX adapter: document.lm2:68849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68849)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_cd8ffccbfb291340).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L70788)
+- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
 
   Returns the MCOS class name for an opaque/object variable
 
   **Result:** Class name string, or NULL if not an MCOS variable
 
-  **Call shape [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L70788):**
+  **Call shape [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetClassName(input_matvar)
@@ -357,19 +357,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2649)
 
-  Source: [mat.c:2642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2642) · [matio.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-317) · [LMX adapter: document.lm2:70781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70781)
+  Source: [mat.c:2642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2642) · [matio.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-317) · [LMX adapter: document.lm2:69238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69238)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_04da0cb78b52aa8b).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L70766)
+- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
 
   Returns the number of fields in a structure variable
 
   **Result:** Number of fields
 
-  **Call shape [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L70766):**
+  **Call shape [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
@@ -384,19 +384,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-192)
 
-  Source: [matvar_struct.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-184) · [matio.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-303) · [LMX adapter: document.lm2:70759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70759)
+  Source: [matvar_struct.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-184) · [matio.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-303) · [LMX adapter: document.lm2:69216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69216)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9c415487db8ccc25).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L70755)
+- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
 
   Calculates the size of a matlab variable in bytes
 
   **Result:** size of the variable in bytes, or 0 on error
 
-  **Call shape [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L70755):**
+  **Call shape [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetSize(input_matvar)
@@ -409,7 +409,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   ```lm2
   ReadMatVarGetSize:
-      const: @document\matrix\matio\matvar_t: matvar
+      const: matvar :@document\matrix\matio\matvar_t
       return: document\matrix\matio\EXTERN_size_t
       run:
           return: document\matrix\matio\Mat_VarGetSize(matvar)
@@ -419,19 +419,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2346)
 
-  Source: [mat.c:2339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2339) · [matio.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-302) · [LMX adapter: document.lm2:70748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70748)
+  Source: [mat.c:2339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2339) · [matio.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-302) · [LMX adapter: document.lm2:69205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69205)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_566426dd470ad09a).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L70438)
+- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
 
   Finds a field of a structure
 
   **Result:** Pointer to the Structure Field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L70438):**
+  **Call shape [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
@@ -446,19 +446,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-325)
 
-  Source: [matvar_struct.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-311) · [matio.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-310) · [LMX adapter: document.lm2:70425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70425)
+  Source: [matvar_struct.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-311) · [matio.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-310) · [LMX adapter: document.lm2:68882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68882)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7a91f8e86d57b5b4).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L70453)
+- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
 
   Finds a field of a structure by the field's index
 
   **Result:** Pointer to the structure field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L70453):**
+  **Call shape [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
@@ -473,19 +473,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-235)
 
-  Source: [matvar_struct.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-225) · [matio.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-306) · [LMX adapter: document.lm2:70443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70443)
+  Source: [matvar_struct.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-225) · [matio.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-306) · [LMX adapter: document.lm2:68900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68900)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1d71c3566bddee65).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L70311)
+- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
 
   Finds a field of a structure by the field's name
 
   **Result:** Pointer to the structure field on success, NULL on error
 
-  **Call shape [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L70311):**
+  **Call shape [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
@@ -500,19 +500,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-275)
 
-  Source: [matvar_struct.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-265) · [matio.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-308) · [LMX adapter: document.lm2:70300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70300)
+  Source: [matvar_struct.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-265) · [matio.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-308) · [LMX adapter: document.lm2:68757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68757)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f2d2e7cebbf0bc28).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L70777)
+- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
 
   Returns the fieldnames of a structure variable
 
   **Result:** Array of fieldnames
 
-  **Call shape [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L70777):**
+  **Call shape [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
@@ -528,19 +528,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-214)
 
-  Source: [matvar_struct.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-205) · [matio.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-305) · [LMX adapter: document.lm2:70770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70770)
+  Source: [matvar_struct.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-205) · [matio.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-305) · [LMX adapter: document.lm2:69227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69227)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3f3a7e3d35995321).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L70345)
+- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
 
   Indexes a structure
 
   **Result:** A new structure array with fields indexed from `matvar.`
 
-  **Call shape [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L70345):**
+  **Call shape [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -562,19 +562,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-374)
 
-  Source: [matvar_struct.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-352) · [matio.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-312) · [LMX adapter: document.lm2:70332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70332)
+  Source: [matvar_struct.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-352) · [matio.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-312) · [LMX adapter: document.lm2:68789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68789)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_33d85b3493421b06).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L70420)
+- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
 
   Indexes a structure
 
   **Result:** A new structure with fields indexed from matvar
 
-  **Call shape [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L70420):**
+  **Call shape [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877):**
 
   ```lm2
   document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
@@ -594,17 +594,17 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-499)
 
-  Source: [matvar_struct.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-482) · [matio.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-314) · [LMX adapter: document.lm2:70408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70408)
+  Source: [matvar_struct.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-482) · [matio.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-314) · [LMX adapter: document.lm2:68865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68865)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_177def12c9bebcc3).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L70387)
+- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
 
   Prints the variable information
 
-  **Call shape [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L70387):**
+  **Call shape [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844):**
 
   ```lm2
   document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
@@ -619,20 +619,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2481)
 
-  Source: [mat.c:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2473) · [matio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-316) · [LMX adapter: document.lm2:70379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70379)
+  Source: [mat.c:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2473) · [matio.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-316) · [LMX adapter: document.lm2:68836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68836)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e2d36f969794f612).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L70480)
+- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
 
   Reads the variable with the given name from a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L70480):**
+  **Call shape [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937):**
 
   ```lm2
   document\matrix\matio\Mat_VarRead(input_mat input_name)
@@ -647,19 +647,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2941)
 
-  Source: [mat.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2931) · [matio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-318) · [LMX adapter: document.lm2:70471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70471)
+  Source: [mat.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2931) · [matio.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-318) · [LMX adapter: document.lm2:68928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_bf36a80a4343004e).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L70584)
+- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
 
   Reads MAT variable data from a file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L70584):**
+  **Call shape [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -675,19 +675,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2675)
 
-  Source: [mat.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2661) · [matio.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-319) · [LMX adapter: document.lm2:70569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70569)
+  Source: [mat.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2661) · [matio.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-319) · [LMX adapter: document.lm2:69026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69026)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_31f6e2ce10ae92fc).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L70528)
+- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
 
   Reads all the data for a matlab variable
 
   **Result:** non-zero on error
 
-  **Call shape [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L70528):**
+  **Call shape [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
@@ -702,19 +702,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2727)
 
-  Source: [mat.c:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2718) · [matio.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-321) · [LMX adapter: document.lm2:70519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70519)
+  Source: [mat.c:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2718) · [matio.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-321) · [LMX adapter: document.lm2:68976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68976)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f90828da1c2361cb).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L70604)
+- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
 
   Reads a subset of a MAT variable using a 1-D indexing
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L70604):**
+  **Call shape [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -730,20 +730,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2753)
 
-  Source: [mat.c:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2739) · [matio.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-322) · [LMX adapter: document.lm2:70589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70589)
+  Source: [mat.c:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2739) · [matio.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-322) · [LMX adapter: document.lm2:69046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69046)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_9873043966bb4106).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L70488)
+- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
 
   Reads the information of a variable with the given name from a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L70488):**
+  **Call shape [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
@@ -760,20 +760,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2875)
 
-  Source: [mat.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2863) · [matio.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-324) · [LMX adapter: document.lm2:70471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70471)
+  Source: [mat.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2863) · [matio.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-324) · [LMX adapter: document.lm2:68928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68928)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_b00ed6a7aa741087).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L70831)
+- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
 
   Reads the next variable in a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L70831):**
+  **Call shape [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNext(input_mat)
@@ -788,20 +788,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2989)
 
-  Source: [mat.c:2980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2980) · [matio.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-325) · [LMX adapter: document.lm2:70824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70824)
+  Source: [mat.c:2980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2980) · [matio.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-325) · [LMX adapter: document.lm2:69281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_220bffe162dc5319).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70838)
+- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
 
   Reads the information of the next variable in a MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L70838):**
+  **Call shape [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfo(input_mat)
@@ -818,20 +818,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2806)
 
-  Source: [mat.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2795) · [matio.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-327) · [LMX adapter: document.lm2:70824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70824)
+  Source: [mat.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2795) · [matio.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-327) · [LMX adapter: document.lm2:69281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69281)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a07a016d3b1b45d7).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L70504)
+- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
 
   Reads the information of the next variable in a filtered MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L70504):**
+  **Call shape [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
@@ -850,20 +850,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2826)
 
-  Source: [mat.c:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2811) · [matio.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-328) · [LMX adapter: document.lm2:70493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70493)
+  Source: [mat.c:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2811) · [matio.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-328) · [LMX adapter: document.lm2:68950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ffb737e24610a0ad).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L70514)
+- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
 
   Reads the next variable in a filtered MAT file
 
   **Result:** Pointer to the `matvar_t` structure containing the MAT
   variable information
 
-  **Call shape [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L70514):**
+  **Call shape [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971):**
 
   ```lm2
   document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
@@ -880,20 +880,20 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3006)
 
-  Source: [mat.c:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2994) · [matio.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-326) · [LMX adapter: document.lm2:70493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70493)
+  Source: [mat.c:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2994) · [matio.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-326) · [LMX adapter: document.lm2:68950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_66feeedd1079788b).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L70666)
+- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
 
   Sets the element of the cell array at the specific index
 
   **Result:** Pointer to the previous cell element, or NULL if there was no
   previous cell element or error.
 
-  **Call shape [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L70666):**
+  **Call shape [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
@@ -908,19 +908,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_cell.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-181)
 
-  Source: [matvar_cell.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-170) · [matio.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-330) · [LMX adapter: document.lm2:70655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70655)
+  Source: [matvar_cell.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-170) · [matio.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-330) · [LMX adapter: document.lm2:69112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69112)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_0af762344c187dc4).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L70683)
+- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
 
   Sets the structure field to the given variable
 
   **Result:** Pointer to the previous field (NULL if no previous field)
 
-  **Call shape [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L70683):**
+  **Call shape [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
@@ -937,19 +937,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-569)
 
-  Source: [matvar_struct.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-556) · [matio.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-331) · [LMX adapter: document.lm2:70671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70671)
+  Source: [matvar_struct.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-556) · [matio.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-331) · [LMX adapter: document.lm2:69128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69128)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_2316a516b93fd30b).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L70650)
+- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
 
   Sets the structure field to the given variable
 
   **Result:** Pointer to the previous field (NULL if no previous field)
 
-  **Call shape [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L70650):**
+  **Call shape [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107):**
 
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
@@ -965,19 +965,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [matvar_struct.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-609)
 
-  Source: [matvar_struct.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-597) · [matio.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-333) · [LMX adapter: document.lm2:70637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70637)
+  Source: [matvar_struct.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-597) · [matio.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-333) · [LMX adapter: document.lm2:69094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69094)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_910c71733fbca6f6).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L70545)
+- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
 
   Writes the given MAT variable to a MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L70545):**
+  **Call shape [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002):**
 
   ```lm2
   document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
@@ -993,7 +993,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3101)
 
-  Source: [mat.c:3088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3088) · [matio.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-335) · [LMX adapter: document.lm2:70533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70533)
+  Source: [mat.c:3088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3088) · [matio.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-335) · [LMX adapter: document.lm2:68990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68990)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a687c0f2eaeb2bc7).
 
@@ -1012,11 +1012,11 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
   MatioMatrix:
       return: int
       run:
-          [2]size_t: dimensions := [2, 2]
-          [4]double: values := [1, 2, 3, 4]
-          @document\matrix\matio\mat_t: file := document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+          dimensions :[2]size_t [2, 2]
+          values :[4]double [1, 2, 3, 4]
+          file :@document\matrix\matio\mat_t document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
           Standard\assert(file != 0)
-          @document\matrix\matio\matvar_t: variable := document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+          variable :@document\matrix\matio\matvar_t document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
           Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
           document\matrix\Mat_VarFree(variable)
           Standard\assert(document\matrix\Mat_Close(file) = 0)
@@ -1036,13 +1036,13 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.lm3&lang=en&ref=main#line-1)
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L70564)
+- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021)
 
   Writes/appends the given MAT variable to a version 7.3 MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L70564):**
+  **Call shape [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
@@ -1059,19 +1059,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:3198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3198)
 
-  Source: [mat.c:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3183) · [matio.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-336) · [LMX adapter: document.lm2:70550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70550)
+  Source: [mat.c:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3183) · [matio.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-336) · [LMX adapter: document.lm2:69007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69007)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_f8f3ed7c2c0ac8c4).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L70295)
+- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
 
   Writes the given data to the MAT variable
 
   **Result:** 1
 
-  **Call shape [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L70295):**
+  **Call shape [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
@@ -1090,19 +1090,19 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3078)
 
-  Source: [mat.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3062) · [matio.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-339) · [LMX adapter: document.lm2:70280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70280)
+  Source: [mat.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3062) · [matio.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-339) · [LMX adapter: document.lm2:68737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68737)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dc8135c294f75046).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L70275)
+- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
 
   Writes the given MAT variable to a MAT file
 
   **Result:** 1
 
-  **Call shape [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L70275):**
+  **Call shape [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732):**
 
   ```lm2
   document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
@@ -1121,7 +1121,7 @@ A MAT variable stores type, dimensions and data. Cells and structs contain neste
 
   **C implementation:** [mat.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3053)
 
-  Source: [mat.c:3041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3041) · [matio.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-338) · [LMX adapter: document.lm2:70266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70266)
+  Source: [mat.c:3041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3041) · [matio.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-338) · [LMX adapter: document.lm2:68723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68723)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8fe1b55b76e3e58b).
 
@@ -1139,13 +1139,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | File path/mode, header and MAT version. Rank/dims/index/subs converts linear and multidimensional indices; major/minor/release receives the library version. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | A diagnostic-message format and values, output level and program name. Log_func supplies a custom MATIO message handler. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L70212)
+- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669)
 
   Other functions
 
   **Result:** Single (linear) subscript
 
-  **Call shape [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L70212):**
+  **Call shape [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
@@ -1169,19 +1169,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2180)
 
-  Source: [mat.c:2163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2163) · [matio.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-342) · [LMX adapter: document.lm2:70202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70202)
+  Source: [mat.c:2163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2163) · [matio.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-342) · [LMX adapter: document.lm2:68659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68659)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L70245)
+- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
 
   Calculate a single subscript from a set of subscript values
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L70245):**
+  **Call shape [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
@@ -1203,19 +1203,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2229)
 
-  Source: [mat.c:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2211) · [matio.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-344) · [LMX adapter: document.lm2:70233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70233)
+  Source: [mat.c:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2211) · [matio.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-344) · [LMX adapter: document.lm2:68690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_1bb3065c6ee5943c).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L70228)
+- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
 
   Calculate a set of subscript values from a single(linear) subscript
 
   **Result:** Array of dimension subscripts
 
-  **Call shape [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L70228):**
+  **Call shape [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
@@ -1239,19 +1239,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2272)
 
-  Source: [mat.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2253) · [matio.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-346) · [LMX adapter: document.lm2:70217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70217)
+  Source: [mat.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2253) · [matio.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-346) · [LMX adapter: document.lm2:68674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_8495062b4e612b53).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L70261)
+- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
 
   Calculate a set of subscript values from a single(linear) subscript
 
   **Result:** Array of dimension subscripts
 
-  **Call shape [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L70261):**
+  **Call shape [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718):**
 
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
@@ -1275,19 +1275,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2314)
 
-  Source: [mat.c:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2295) · [matio.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-347) · [LMX adapter: document.lm2:70250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70250)
+  Source: [mat.c:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2295) · [matio.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-347) · [LMX adapter: document.lm2:68707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68707)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_08e99f1257bce819).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L70813)
+- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
 
   Closes an open Matlab MAT file
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L70813):**
+  **Call shape [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270):**
 
   ```lm2
   document\matrix\matio\Mat_Close(input_mat)
@@ -1302,20 +1302,20 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-927)
 
-  Source: [mat.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-919) · [matio.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-276) · [LMX adapter: document.lm2:70806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70806)
+  Source: [mat.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-919) · [matio.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-276) · [LMX adapter: document.lm2:69263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_970060d7a2afaa63).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L70115)
+- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
 
   Create new Matlab MAT file
 
   **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
   simple FILE * and should not be used as one.
 
-  **Call shape [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L70115):**
+  **Call shape [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572):**
 
   ```lm2
   document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
@@ -1337,7 +1337,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-683)
 
-  Source: [mat.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-667) · [matio.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-273) · [LMX adapter: document.lm2:70104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70104)
+  Source: [mat.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-667) · [matio.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-273) · [LMX adapter: document.lm2:68561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68561)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_892d5a89fbe4c2b6).
 
@@ -1379,13 +1379,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L70618)
+- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
 
   Gets a list of the variables of a MAT file
 
   **Result:** Array of variable names
 
-  **Call shape [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L70618):**
+  **Call shape [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075):**
 
   ```lm2
   document\matrix\matio\Mat_GetDir(input_mat input_n)
@@ -1400,19 +1400,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1046)
 
-  Source: [mat.c:1037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1037) · [matio.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-282) · [LMX adapter: document.lm2:70609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70609)
+  Source: [mat.c:1037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1037) · [matio.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-282) · [LMX adapter: document.lm2:69066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69066)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_7aace6b0c4141e69).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L70714)
+- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
 
   Gets the file access mode of the given MAT file
 
   **Result:** MAT file access mode
 
-  **Call shape [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L70714):**
+  **Call shape [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171):**
 
   ```lm2
   document\matrix\matio\Mat_GetFileAccessMode(input_mat)
@@ -1427,19 +1427,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-981)
 
-  Source: [mat.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-973) · [matio.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-278) · [LMX adapter: document.lm2:70707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70707)
+  Source: [mat.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-973) · [matio.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-278) · [LMX adapter: document.lm2:69164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69164)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_628668d4fc2e7f43).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L70736)
+- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
 
   Gets the filename for the given MAT file
 
   **Result:** MAT filename
 
-  **Call shape [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L70736):**
+  **Call shape [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193):**
 
   ```lm2
   document\matrix\matio\Mat_GetFilename(input_mat)
@@ -1454,19 +1454,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-997)
 
-  Source: [mat.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-989) · [matio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-279) · [LMX adapter: document.lm2:70729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70729)
+  Source: [mat.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-989) · [matio.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-279) · [LMX adapter: document.lm2:69186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_c40510c58bb2f1c4).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L70743)
+- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   Gets the header for the given MAT file
 
   **Result:** MAT header
 
-  **Call shape [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L70743):**
+  **Call shape [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200):**
 
   ```lm2
   document\matrix\matio\Mat_GetHeader(input_mat)
@@ -1481,17 +1481,17 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1013)
 
-  Source: [mat.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1005) · [matio.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-280) · [LMX adapter: document.lm2:70729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70729)
+  Source: [mat.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1005) · [matio.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-280) · [LMX adapter: document.lm2:69186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69186)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_5e27162d17a3dbe7).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L70801)
+- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
 
   Library function
 
-  **Call shape [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L70801):**
+  **Call shape [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258):**
 
   ```lm2
   document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
@@ -1508,19 +1508,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-657)
 
-  Source: [mat.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-649) · [matio.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-251) · [LMX adapter: document.lm2:70793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70793)
+  Source: [mat.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-649) · [matio.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-251) · [LMX adapter: document.lm2:69250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69250)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_6e2028f0726b0831).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L70725)
+- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
 
   Gets the version of the given MAT file
 
   **Result:** MAT file version
 
-  **Call shape [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L70725):**
+  **Call shape [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182):**
 
   ```lm2
   document\matrix\matio\Mat_GetVersion(input_mat)
@@ -1535,13 +1535,13 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1029)
 
-  Source: [mat.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1021) · [matio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-281) · [LMX adapter: document.lm2:70718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70718)
+  Source: [mat.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1021) · [matio.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-281) · [LMX adapter: document.lm2:69175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_dac68f6e93d5db8a).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69956)
+- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
 
   Prints a helpstring to stdout and exits with status EXIT_SUCCESS (typically 0)
 
@@ -1552,7 +1552,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
   Mat_Help(helpstr);
   ```
 
-  **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L69956):**
+  **Call shape [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497):**
 
   ```lm2
   document\matrix\matio\Mat_Help(input_helpstr)
@@ -1568,17 +1568,17 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-420)
 
-  Source: [io.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-408) · [matio.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-260) · [LMX adapter: document.lm2:69950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69950)
+  Source: [io.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-408) · [matio.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-260) · [LMX adapter: document.lm2:68491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68491)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_14a09d69a1866858).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L70693)
+- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
 
   Closes the logging system
 
-  **Call shape [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L70693):**
+  **Call shape [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150):**
 
   ```lm2
   document\matrix\matio\Mat_LogClose()
@@ -1586,19 +1586,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-434)
 
-  Source: [io.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-428) · [matio.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-262) · [LMX adapter: document.lm2:70687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70687)
+  Source: [io.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-428) · [matio.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-262) · [LMX adapter: document.lm2:69144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69144)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_145845907154d34d).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69945)
+- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
 
   Initializes the logging system
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L69945):**
+  **Call shape [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486):**
 
   ```lm2
   document\matrix\matio\Mat_LogInit(input_prog_name)
@@ -1606,19 +1606,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-450)
 
-  Source: [io.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-443) · [matio.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-261) · [LMX adapter: document.lm2:69938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69938)
+  Source: [io.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-443) · [matio.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-261) · [LMX adapter: document.lm2:68479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68479)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_d8c13f6aae912530).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L70099)
+- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
 
   Initializes the logging system
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L70099):**
+  **Call shape [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556):**
 
   ```lm2
   document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
@@ -1626,7 +1626,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-471)
 
-  Source: [io.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-463) · [matio.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-263) · [LMX adapter: document.lm2:70090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70090)
+  Source: [io.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-463) · [matio.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-263) · [LMX adapter: document.lm2:68547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68547)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_ccef6c225b427574).
 
@@ -1644,14 +1644,14 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L70159)
+- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
 
   Opens an existing Matlab MAT file
 
   **Result:** A pointer to the MAT file or NULL if it failed.  This is not a
   simple FILE * and should not be used as one.
 
-  **Call shape [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L70159):**
+  **Call shape [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616):**
 
   ```lm2
   document\matrix\matio\Mat_Open(input_matname input_mode)
@@ -1666,19 +1666,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-719)
 
-  Source: [mat.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-709) · [matio.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-277) · [LMX adapter: document.lm2:70149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70149)
+  Source: [mat.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-709) · [matio.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-277) · [LMX adapter: document.lm2:68606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68606)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a87a9710926dc74f).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L70820)
+- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
 
   Rewinds a Matlab MAT file to the first variable
 
   **Result:** 0 on success
 
-  **Call shape [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L70820):**
+  **Call shape [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277):**
 
   ```lm2
   document\matrix\matio\Mat_Rewind(input_mat)
@@ -1693,17 +1693,17 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1128)
 
-  Source: [mat.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1120) · [matio.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-283) · [LMX adapter: document.lm2:70806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70806)
+  Source: [mat.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1120) · [matio.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-283) · [LMX adapter: document.lm2:69263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69263)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_e4a0fd5db1f648b0).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L70038)
+- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
 
   Set debug parameter
 
-  **Call shape [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L70038):**
+  **Call shape [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531):**
 
   ```lm2
   document\matrix\matio\Mat_SetDebug(input_d)
@@ -1719,17 +1719,17 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-293)
 
-  Source: [io.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-285) · [matio.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-256) · [LMX adapter: document.lm2:70032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70032)
+  Source: [io.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-285) · [matio.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-256) · [LMX adapter: document.lm2:68525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68525)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_455163f1ae540e99).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L70049)
+- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
 
   io.c
 
-  **Call shape [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L70049):**
+  **Call shape [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542):**
 
   ```lm2
   document\matrix\matio\Mat_SetVerbose(input_verb input_s)
@@ -1747,19 +1747,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-277)
 
-  Source: [io.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-268) · [matio.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-254) · [LMX adapter: document.lm2:70042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70042)
+  Source: [io.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-268) · [matio.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-254) · [LMX adapter: document.lm2:68535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68535)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_a48212b0db5c35bb).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L70016)
+- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
 
   Calculate the size of MAT data types
 
   **Result:** size of the data type in bytes
 
-  **Call shape [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L70016):**
+  **Call shape [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOf(input_data_type)
@@ -1772,7 +1772,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   ```lm2
   ReadMatSizeOf:
-      document\matrix\matio\enum_matio_types: data_type
+      data_type :document\matrix\matio\enum_matio_types
       return: document\matrix\matio\EXTERN_size_t
       run:
           return: document\matrix\matio\Mat_SizeOf(data_type)
@@ -1782,19 +1782,19 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [io.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-507)
 
-  Source: [io.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-500) · [matio.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-269) · [LMX adapter: document.lm2:70009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70009)
+  Source: [io.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-500) · [matio.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-269) · [LMX adapter: document.lm2:68502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68502)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_3ded817195ca9354).
 
   **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L70028)
+- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
   Returns the size of a Matlab Class
 
   **Result:** Size of the class
 
-  **Call shape [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L70028):**
+  **Call shape [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521):**
 
   ```lm2
   document\matrix\matio\Mat_SizeOfClass(input_class_type)
@@ -1809,7 +1809,7 @@ Open a MAT file, read or write variables, then close it. Index conversion separa
 
   **C implementation:** [mat.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1156)
 
-  Source: [mat.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1148) · [matio.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-270) · [LMX adapter: document.lm2:70021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70021)
+  Source: [mat.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1148) · [matio.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-270) · [LMX adapter: document.lm2:68514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68514)
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_27196d4aa267f7d1).
 
@@ -1846,17 +1846,17 @@ A matrix has two rows and three columns. Pass dimensions `[2, 3]` and one-based 
 
 ```lm2
 LastMatrixOffset:
-    const: @int: dimensions
-    const: @int: indices
+    const: dimensions :@int
+    const: indices :@int
     return: document\matrix\matio\EXTERN_int
     run:
-        int: rank := 2
+        rank :int 2
         return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 
 The linear offset starts at zero, so the sixth element has offset 5.
 
-[`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L62) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L77)
+[`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_4b7870784a51d670) · [Reference inputs](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L54) · [Call check](../../docs/core_catalog/bindings/knowledge_extra_matio.help.lm2#L68)
 
 **Practical examples**
 

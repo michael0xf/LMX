@@ -9,12 +9,12 @@ The first bytes `FF F0` look like a possible audio frame. Follow them with six z
 
 ```lm2
 CheckAudioHeader:
-    const: @: data
-    @@short: samples
+    const: data :@
+    samples :@@short
     @int: sampleCount rate channels
     return: native_bool
     run:
-        int: length := 8
+        length :int 8
         return: audio\jo_mp1\jo_read_mp1(data length samples sampleCount rate channels)
 ```
 
@@ -58,7 +58,7 @@ extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output ,
 
 **Native result:** `bool`.
 
-**Call shape [`jo_read_mp1`](../audio.lm2#L40557):**
+**Call shape [`jo_read_mp1`](../audio.lm2#L39568):**
 
 ```lm2
 audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
@@ -95,19 +95,19 @@ include: "../bindings/standard.lm2"
 MoreSystemsMp1SilentFrame:
     return: int
     run:
-        [136]uchar: frame
+        frame :[136]uchar
         Standard\memset(@frame[0] 0 136)
         frame[0] := 0xff
         frame[1] := 0xff
         frame[2] := 0x40
-        @short: pcm := 0
+        pcm :@short 0
         int:
             count := 0
             rate := 0
             channels := 0
         Standard\assert(audio\jo_mp1\jo_read_mp1(@frame[0] 136 @pcm @count @rate @channels))
         Standard\assert(pcm != 0 && count = 768 && rate = 44100 && channels = 2)
-        int: i := 0
+        i :int 0
         while: i < count
             Standard\assert(pcm[i] = 0)
             i += 1

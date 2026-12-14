@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-13",
+  "revision": "2026-12-14",
   "parser_execution": "NOT_RUN",
   "production_execution": "NOT_RUN",
   "computed_type_contract": "context requires a declared type. It can be a type parameter T or a computed type(sample). In DATA the declaration contributes a formal. In CODE it creates a local. The modifier permits contextual lookup without changing the declared type.",

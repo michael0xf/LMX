@@ -1,54 +1,52 @@
 Resource:
-    int:
-        value := 42
-        width := 8
+    value :int 42
+    width :int 8
 
 Event:
-    int:
-        phase
-        failed
-        events := 0
-        failure := 0
+    phase :int
+    failed :int
+    events :int 0
+    failure :int 0
     run:
         throws: ResourceFailure
-        node\int\events := node\int\events * 10 + phase
+        \events := \events * 10 + phase
         if: failed
-            node\int\failure := phase
+            \failure := phase
             throw: ResourceFailure(phase)
 
 Acquire:
-    int: mode
+    mode :int
     return: @
     open:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(1, mode = 2)
         return: Resource
 
 Action:
-    int: mode
-    @: resource
+    mode :int
+    resource :@
     return: int
     use:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(2, mode = 1 || mode = 4)
-        return: resource\int\value + resource\int\width
+        return: resource\value + resource\width
 
 Release:
-    int: mode
-    @: resource
+    mode :int
+    resource :@
     close:
-        throws: copy(@Event\run\throws)
+        throws: copy(@(Event\run\throws))
         Event\run(3, mode = 3 || mode = 4)
 
 Example:
-    int: mode
+    mode :int
     return: @
     run:
-        throws: copy(@bracket\throws) copy(@partial\throws)
-        Event\int\events := 0
-        int: result := \bracket(partial(@Acquire\open, (mode)), partial(@Release\close, (mode)), partial(@Action\use, (mode)))
-        return: (result; Event\int\events)
+        throws: copy(@(bracket\throws)) copy(@(partial\throws))
+        Event\events := 0
+        result :int (bracket(partial(@(Acquire\open), (mode)), partial(@(Release\close), (mode)), partial(@(Action\use), (mode))))@
+        return: (result; Event\events)
         catch:
-            @: outcome
+            outcome :@
             FxCallFailure:
-                return: (-Event\int\failure; Event\int\events)
+                return: (-Event\failure; Event\events)

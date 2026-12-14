@@ -37,43 +37,41 @@ As in Python, the procedure keeps distances and the queue in local variables. It
 
 ```lmx
 BfsState:
-    @:
-        graph := 0
-        distance := 0
-        queue := 0
-    int:
-        head := 0
-        tail := 1
-        nextDistance := 0
+    graph :@ 0
+    distance :@ 0
+    queue :@ 0
+    head :int 0
+    tail :int 1
+    nextDistance :int 0
 
 BreadthFirst:
-    @: graph
-    int: start
-    @: traverse
+    graph :@
+    start :int
+    traverse :@
     return: @
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) copy(@FxApply\apply\throws) ReceiverIndex
-        int: n := length(graph)
-        @: state := (merge(@BfsState, ()))
-        state\@\graph := graph
-        state\@\distance := AlgorithmArray\make([]int, n, (-1 record))
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxApply\apply\throws)) ReceiverIndex
+        n :int length(graph)
+        state :@ (merge(@BfsState, ()))
+        state\graph := graph
+        state\distance := AlgorithmArray\make([]int, n, (record(-1)))
         if: n = 0
-            return: state\@\distance
-        state\@\queue := FxSeqAllocate\make([]int, n)
-        state\@\queue[0] := start
-        state\@\distance[start] := 0
+            return: state\distance
+        state\queue := FxSeqAllocate\make([]int, n)
+        state\queue[0] := start
+        state\distance[start] := 0
         FxApply\apply(traverse, FxOne\make(state))
-        return: state\@\distance
+        return: state\distance
 
 BfsDiscover:
-    @: state
+    state :@
     int: tail vertex
     return: int
     run:
         throws: ReceiverIndex
-        if: state\@\distance[vertex] = -1
-            state\@\distance[vertex] := state\int\nextDistance
-            state\@\queue[tail] := vertex
+        if: state\distance[vertex] = -1
+            state\distance[vertex] := state\nextDistance
+            state\queue[tail] := vertex
             tail += 1
         return: tail
 ```
@@ -84,26 +82,26 @@ BfsDiscover:
 
 ```lmx
 BfsProcedural:
-    @: graph
-    int: start
+    graph :@
+    start :int
     return: @
     run:
-        throws: copy(@AlgorithmArray\make\throws) copy(@FxSeqAllocate\make\throws) ReceiverIndex
-        int: n := length(graph)
-        @: distance := AlgorithmArray\make([]int, n, (-1 record))
+        throws: copy(@(AlgorithmArray\make\throws)) copy(@(FxSeqAllocate\make\throws)) ReceiverIndex
+        n :int length(graph)
+        distance :@ AlgorithmArray\make([]int, n, (record(-1)))
         if: n = 0
             return: distance
-        @: queue := FxSeqAllocate\make([]int n)
+        queue :@ FxSeqAllocate\make([]int n)
         queue[0] := start
         distance[start] := 0
         int: head := 0, tail := 1
         while: head < tail
-            int: vertex := queue[head]
+            vertex :int queue[head]
             head += 1
-            @: row := graph[vertex]
-            int: i := 0
+            row :@ graph[vertex]
+            i :int 0
             while: i < length(row)
-                int: neighbor := row[i]
+                neighbor :int row[i]
                 if: distance[neighbor] = -1
                     distance[neighbor] := distance[vertex] + 1
                     queue[tail] := neighbor
@@ -118,24 +116,24 @@ BfsProcedural:
 
 ```lmx
 BfsVisit:
-    @: state
+    state :@
     return: int
     next:
-        throws: copy(@foldl\throws) copy(@partial\throws) Stop ReceiverIndex
+        throws: copy(@(foldl\throws)) copy(@(partial\throws)) Stop ReceiverIndex
         if: state\int\head = state\int\tail
             throw: Stop()
-        int: vertex := state\@\queue[state\int\head]
+        vertex :int state\@\queue[state\int\head]
         state\int\head += 1
         state\int\nextDistance := state\@\distance[vertex] + 1
-        state\int\tail := \foldl(state\@\graph[vertex], (state\int\tail record), partial(@BfsDiscover\run, (state)))
+        state\int\tail := (foldl(state\@\graph[vertex], (record(state\int\tail)), partial(@(BfsDiscover\run), (state))))@
         return: vertex
 
 BfsFunctional:
-    @: state
+    state :@
     return: int
     run:
-        throws: copy(@collect\throws) copy(@partial\throws)
-        collect(partial(@BfsVisit\next, (state)))
+        throws: copy(@(collect\throws)) copy(@(partial\throws))
+        collect(partial(@(BfsVisit\next), (state)))
         return: 0
 ```
 
@@ -206,8 +204,8 @@ All fixed cases for this task from [cases.json](tests/cases.json) are shown belo
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 723 | 36 |
-| LMX — functional | 1425 | 66 |
+| LMX — procedural | 717 | 36 |
+| LMX — functional | 1387 | 64 |
 | Python | <span style="color:#176233"><u>293</u></span> | 15 |
 | Java | 447 | 22 |
 

@@ -12,7 +12,7 @@
 
 «Для всех типов» означает все значения, для которых определён договор операции. Общий обход сохраняет тип пользовательского элемента. Например, целочисленное деление работает в своей числовой области, а декодирование текста — по выбранному текстовому профилю. Индекс типа `int` не делает элемент последовательности целым числом.
 
-Аргументы имеют разные роли. Операция может принимать значение, место для записи, имя объявления, описание типа или невычисленное тело. Вторая форма вызова сохраняет эту роль: объявление типа не становится обычным вычислением значения. Ссылка на типизированную запись также отличается от самого значения, поэтому `@: value` не означает универсальное хранилище любого типа.
+Аргументы имеют разные роли. Операция может принимать значение, место для записи, имя объявления, описание типа или невычисленное тело. Вторая форма вызова сохраняет эту роль: объявление типа не становится обычным вычислением значения. Ссылка на типизированную запись также отличается от самого значения, поэтому `value :@` не означает универсальное хранилище любого типа.
 
 Новые словесные имена записываются в `lowerCamelCase`, с предпочтением понятному имени операции. Существующие символьные имена сохраняются; точный идентификатор в обратных кавычках имеет собственный ключ. Для монадической композиции используется `bind`. Старые имена остаются только в описании миграции, без дополнительных вызываемых алиасов.
 
@@ -25,7 +25,7 @@
 | Область | Проверенное состояние | Изменение |
 | --- | --- | --- |
 | Монады | Обычные `bind`, `bindResult`, `flatMap` есть в обеих версиях. В старом примере 091 есть инфиксный `MaybeOps\bind`. | Единое семейство `bind`; код и миграция в разделе монадических операций. |
-| Общий переход к операнду | `FxAsOperand\asOperand` уже существует в [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx). | Переиспользовать построитель; не создавать по адаптеру с собственным алгоритмом на каждую операцию. |
+| Общий переход к операнду | `FxAsOperand\asOperand` уже существует в [coreStandardLisp.lmx](patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx). | Регистрировать подходящий исходный метод; переиспользовать адаптер только для действительной переупаковки аргументов и depth. |
 | Pattern | `then` уже вызывает последовательную композицию; примитивы и источники ограничены текстом. | Одна общая композиция для любых допустимых Pattern; обе формы назвать `then`. |
 | Подготовка значения | `FxCaptureOne`, `FxRecordOperands\record`, `FxBuild`, `FxSignatures` уже есть. | Общий адаптивный вход из раздела монадических операций. |
 | Рефлексия | `type(x)`, `type@(p)`, `types`, `names`, `signature`, `signatureTypes`. | Различать тип переменной, тип конечного объекта, вектор типов полей и сигнатуру. |
@@ -82,38 +82,39 @@
 
 ## 3. Один механизм двух форм
 
-### 3.1. Значения: использовать готовый asOperand
+### 3.1. Регистрация существующего метода
 
-`FxAsOperand` сохраняет выбранный callable, результат и приоритет. Для исходника с нулём или одним входом он требует правую сторону. Для двух и более входов обязательны обе стороны. Разобрать правую группу может сам адаптер. Служебные тип и глубина не переходят к исходному callable.
+Для метода с подходящими входами обычная и операторная записи используют один адрес, один parent и одну сигнатуру. Регистрация хранит адрес метода и форму его применения. Вторая вызываемая структура только ради операторного написания не создаётся.
 
-Метод `FxForms\make` строит обе формы операции по модели `FxOperationForms`. Вызов `merge(@FxOperationForms, ())` создаёт отдельные изменяемые поля. В `forms\@\call` метод записывает исходную цель, в `forms\@\operand` — её операторную форму.
-
-```lmx
-FxOperationForms:
-    @:
-        call := 0
-        operand := 0
-
-FxForms:
-    @: operation
-    int: priority
-    return: @
-    make:
-        throws: copy(@FxThrows\selection)
-        @: forms := (merge(@FxOperationForms, ()))
-        forms\@\call := operation
-        forms\@\operand := FxAsOperand\asOperand(operation priority)
-        return: forms
-```
-
-Построитель применяется один раз при подготовке библиотечного контекста, до группировки выражений, использующих полученный операнд. Дублировать его для `map`, `foldl`, `sort`, `unique`, `slice` и других обычных операций не требуется.
+Библиотечный пример описаний:
 
 ```lmx
-StandardForms:
-    const: @: unique := FxForms\make(@FxUnique\unique, sys.priority("+"))
+FxOperatorRegistration:
+    operation :@
+    template :lmx
+FxOperatorTemplates:
+    prefix:
+        left :int 0
+        right :int 1
+    suffix:
+        left :int 1
+        right :int 0
+    binary:
+        left :int 1
+        right :int 1
 ```
 
-Поле `StandardForms\const\@\unique` содержит обе формы операции. Обычный вызов можно выполнить напрямую через `FxUnique\unique(xs)`. Правила публикации обеих форм под одним именем приведены ниже.
+`operation` и `template` — поля записи регистрации; `left` и `right` — наличие сторон формы. Имена пользовательских аргументов свободны. Один метод допускает несколько записей регистрации; 0/0 не задаёт оператор. Все пользовательские формы принадлежат высшей группе приоритета выражений.
+
+Обычный библиотечный helper добавляет запись в `sys.operators` через существующие операции массива и возвращает тот же метод. Регистрацию явно выполняют при подготовке библиотечного контекста:
+
+```lmx
+FxRegisterOperator\register(@(FxStdCut\take) FxOperatorTemplates\binary)
+```
+
+После этого `FxStdCut\take(items 5)` и `items FxStdCut\take 5` выбирают одно тело и одинаковые входы. Реализация helper и общие шаблоны представлены в [operator_registration.lmx](patterns/LMX_Fn_Receivers/src/operator_registration.lmx); имена Fx — библиотечные, не зарезервированные языком.
+
+`FxAsOperand\asOperand(operation template)` остаётся общим адаптером, когда действительно нужна переупаковка целой стороны в несколько обычных аргументов или транспорт явно поданного depth. Он сохраняет алгоритм, результат и отказы исходной операции. Для уже подходящего метода достаточно прямой регистрации. Пара `(call, operand)` не является обязательным представлением каждой опубликованной функции. [Договор и перенос регистраций](patterns/LMX_Fn_Receivers/OPERATOR_REGISTRATION_MIGRATION.md).
 
 <a id="32-публикация-под-одним-именем-и-пересечение-перегрузок"></a>
 ### 3.2. Публикация и явный выбор метода
@@ -130,20 +131,24 @@ Maybe, Result и последовательности сохраняют отд�
 | --- | --- | --- |
 | Значение целиком | Одно принятое значение с действительным типом | Захват типизированной записи и обычное принятие. |
 | Callable | Настоящая операция с её владельцем, сигнатурой и динамическим контекстом | Существующие `FxApply`/`FxTry` либо прямой типизированный вызов. |
-| TYPE | Полное требование типа, включая модель, квалификации, Array и ссылки | `normalizeType` и построитель сигнатуры; не выдавать число кода за адрес. |
+| TYPE | Описание типа: структурная модель, Array или указательное требование; модификаторы хранятся отдельно | `normalizeType` и построитель сигнатуры; не выдавать число кода за адрес. |
 | DATA/NAME | Объявление, поле или имя с существующей семантикой | Соответствующий штатный принимающий путь. |
 | Отложенный CODE/выражение | Исходное выражение с исходным живым контекстом | Существующий raw/accepted-form путь; не превращать его заранее в значение. |
 | Цель мутации | Прежняя цель записи/ссылка, а не её оторванная копия | Сохранить правила записи, преобразования и ошибок. |
 
 Генератор asOperand сохраняет VALUE-договор выбранного метода. Он не подменяет управление потоком, отложенное тело `iterateUntilStop`, действие `bracket` или TYPE-параметр только тем, что записан через `@`.
 
-RAW-потребитель сохраняет исходный граф и контекст и использует sys.eval по своему договору. Один явный eval — одно новое вычисление; несколько вызовов могут повторять эффекты. Группировщик не исполняет невостребованные вхождения. Полученный lmx проходит тот же выбор операторного шаблона или сохраняет границу массива как данных. Типизированный указатель поддерживает операции цели по её типу; это не разрешает снимать границы групп. Dynamic-имена используют действующий контекст, остальные — лексический.
+RAW-потребитель сохраняет исходный граф и контекст и использует sys.eval по своему договору. Один явный eval — одно новое вычисление; несколько вызовов могут повторять эффекты. Группировщик не исполняет невостребованные вхождения. Полученный lmx проверяется по тем же явным регистрациям или сохраняет границу массива как данных. Типизированный указатель поддерживает операции цели по её типу; это не разрешает снимать границы групп. Имена с принимающим `context` используют разрешённый контекст, остальные — лексический.
 
 Основания: [prepared operands](LMX_semantics.en.md#prepared-operands), [raw operands](LMX_semantics.en.md#raw-operands), [expression eval](LMX_semantics.en.md#expression-eval), [conversion context](LMX_semantics.en.md#conversion-context), [AE01 и AR01](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md).
 
-### 3.4. Один шаблон оператора
+### 3.4. Формы оператора и общая подстановка
 
-Первый вход оператора имеет тип `lmx` и получает общий тип операции. До разделителя `operatorPriority` после этого входа можно объявить одну левую сторону, после разделителя — одну правую. Имена и типы сторон задаёт автор. Группа или массив занимает одну позицию. Способ применения определяется на месте по поданным сторонам и ограничениям `required`.
+Пользовательские операторы явно регистрируются в `sys.operators`. Регистрация описывает префиксную, суффиксную либо двустороннюю форму и сторону примыкания унарной формы. Унарный оператор примыкает к операнду, двусторонний отделяется пробелами. Транслятор читает зарегистрированные описания. Пользовательские операторы имеют высшую группу приоритета выражений. Имена полей DATA не определяют регистрацию, метка `operatorPriority` не применяется. С каждой стороны потребляется не более одного вхождения; это вхождение может быть группой или массивом. Тот же обычный метод доступен прямым вызовом.
+
+Запись в storage `sys.operators` содержит `operation :@` — адрес обычного метода — и `template :lmx` — ссылку на структуру формы. Поля шаблона `left :int` и `right :int` задают наличие сторон: 0/1 — префиксная форма, 1/0 — суффиксная, 1/1 — двусторонняя; 0/0 не является оператором. Один метод может иметь несколько регистраций. Автоматические аргументы типа и depth не являются сторонами. Транслятор получает адреса регистраций до исполнения; нативный L2 не ищет их по строковым именам.
+
+Общий тип операции определяется по обычным правилам, включая контекстные типы литералов, и его дескриптор подаётся во вход типа метода. Автоматический аргумент типа действует также при обычном обобщённом вызове. Каждый имеющийся операнд занимает своё место; при каждом операторном применении отсутствующая объявленная сторона получает `nil` и статус неподанного аргумента. Написанный числовой ноль подан. `depth := val` подаётся последним только при явно указанной глубине и вычисляется один раз в исходном контексте. Конвертация, допуск и потребление следуют обычному вызову. DATA `required` проверяет подачу до входа, CODE `required` — в текущем вызове при достижении. Оператор `isArgument` не вводится.
 
 Общий тип определяют по обычным правилам операции с учётом поданных сторон. Например, `int` с `double` даёт `double` в обоих порядках. Первый неявный аргумент `someLmx` подставляют в первый вход. Внутренний счётчик слева уже равен 1, внешний пока равен 0. Далее подставляют имеющиеся стороны с обычным приведением. Только явный модификатор добавляет последним именованный `depth := val`.
 
@@ -154,8 +159,8 @@ RAW-потребитель сохраняет исходный граф и ко�
 | Исходная запись | Смысл | Основное имя LMX и обычная форма | Операндная форма | Решение |
 | --- | --- | --- | --- | --- |
 | Scala `.flatMap(f)`, Haskell `>>=` | Применить продолжение, возвращающее контейнер того же семейства, и связать результат на один уровень | `bind(m f)` | `m bind f` | Уже есть алгоритмы; объединить имена и формы. |
-| Haskell `x :: T` | Аннотация типа | Существующее объявление `T: x` | Не вводить второй смысл LMX `::` | `type(x)` — отдельный запрос фактического типа, а не эквивалент статической аннотации. |
-| Запрос типа | Тип переменной либо конечного объекта | `type(x)` или `type@(ptr)` | `x type` для библиотечной проекции | Результат имеет тип `lmx`. |
+| Haskell `x :: T` | Аннотация типа | Существующее объявление `x :T` | Не вводить второй смысл LMX `::` | `type(x)` — отдельный запрос фактического типа, а не эквивалент статической аннотации. |
+| Запрос типа | Тип переменной либо конечного объекта | `type(x)` или `type@(ptr)` | Унарная библиотечная проекция с примыканием, если зарегистрирована | Результат имеет тип `lmx`. |
 | Haskell `A -> B` | Тип функции со входом A и результатом B | `` `->`(tokens := (A B)) `` | `A -> B` | Добавить короткий вход к существующему построителю сигнатуры. |
 | LMX `return:` | Описание результата в DATA либо возврат из CODE | Сохранить | Сохранить | Это не новый синоним операции `->`. |
 
@@ -167,7 +172,7 @@ RAW-потребитель сохраняет исходный граф и ко�
 
 Полные определения находятся в [operation_forms.lmx](patterns/LMX_Fn_Receivers/src/operation_forms.lmx) и [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx); локальная копия алгоритма не нужна. TYPE не является integer-кодом; описание сохраняет оси, размеры, указательные и callable-требования. Время жизни подготовленного record следует общей модели.
 
-`type(@double)` даёт `@double`, а `type@(@double)` даёт `double`. Само имя `double` достаточно в позиции типа. `lmx: T := type(x)` позволяет использовать `T: arg` и `return: T` в общем алгоритме. Вызов перегрузки `math.choose(T)\sqrt(x)` выбирает ветвь по полному типу. Обычный сегмент `math.T` сохраняет буквальное имя поля. Подтверждённые путевые записи различают `choose` по одному actual в двух последовательных шагах, один вызов с двумя actuals и один вызов с единственным `type(a b)`, возвращающим `(t1 t2)`; при тех же полных типах и однозначных ветвях все формы дают одно место `field` через `t1` у `struct` и `t2` внутри неё. `choose(T)(a b)` сохраняет два actuals выбранной ветви. Автоматическое раскрытие групп не обобщается, а приоритет одноимённого пользовательского метода открыт.
+`type(@double)` даёт `@double`, `type@(@double)` — `double`; само имя `double` достаточно в позиции типа. `T :lmx type(x)` позволяет использовать `arg :T`, группы `T:` и `return: T`. В `math\(choose(T))\sqrt(x)` имя choose разрешается в текущем кадре, а math передаётся как неявная текущая цель пути. Выбор рассматривает только прямые ветви case: первая структура, прошедшая `satisfies`, либо примитив с соответствующим базовым типом. Результат — указатель. Массив значений является одним аргументом и не добавляет скрытых шагов пути. Буквальное поле T выбирается `math\T`; `dispatch(methods, code, args)` выбирает реализацию и возвращает результат её вызова.
 
 ### 4.2. Общий конструктор сигнатуры `->`
 
@@ -187,10 +192,10 @@ RAW-потребитель сохраняет исходный граф и ко�
 ```lmx
 f :: (int -> (int int))
 g :: (int: first second; return: int)
-h :: (int: x := makeInitial(); return: int)
+h :: (x :int makeInitial(); return: int)
 ```
 
-У f и g одинаковая сигнатура из двух int-входов и int-результата. У h один int-вход; makeInitial не исполняется ради сигнатуры. :: получает DATA, извлекает только требования переменных кадра и результат, игнорирует имена и инициализаторы. Обычные определения структур не добавляют входов. `int: x := f()` остаётся переменной int, несмотря на структурное представление объявления.
+У f и g одинаковая сигнатура из двух int-входов и int-результата. У h один int-вход; makeInitial не исполняется ради сигнатуры. :: получает DATA, извлекает только требования переменных кадра и результат, игнорирует имена и инициализаторы. Обычные определения структур не добавляют входов. `x :int f()` остаётся переменной int, несмотря на структурное представление объявления.
 
 Приоритет -> равен sys.priority("+"), :: — sys.priority(":="). Группы задают нужные границы; многотипный right явно группируется. Нулевходовый callable остаётся обычной ресиверной формой, бинарный -> не превращается неявно в prefix.
 
@@ -220,7 +225,7 @@ FxSequenceDifference:
         secondStart := 0
     return: int
     find:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         @: heldFirst := first, heldSecond := second
         int:
             heldFirstStart := firstStart
@@ -236,8 +241,8 @@ FxSequenceDifference:
             throw: ReceiverIndex()
         if: heldCount = 0
             return: -1
-        @: heldSame := same
-        int: i := 0
+        heldSame :@ same
+        i :int 0
         while: i < heldCount
             if: FxValueSame\test(
                 FxSeqRead\read(heldFirst, heldFirstStart + i),
@@ -252,7 +257,7 @@ FxEqualFields:
     @: first second same := 0
     return: int
     equalFields:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         FxSeqInfo\get(first)
         FxSeqInfo\get(second)
         if: length(first) != length(second)
@@ -279,16 +284,16 @@ FxKeyIndex:
     int: stride := 1, field := -1
     return: int
     find:
-        throws: copy(@FxThrows\predicate) FxShape
-        @: heldSource := source
+        throws: copy(@(FxThrows\predicate)) FxShape
+        heldSource :@ source
         int: heldStride := stride, size := FxKeyShape\count(heldSource heldStride)
         if: size = 0
             return: -1
         @: heldKey := key, heldSame := same
         int: heldField := field, i := 0
         while: i < size
-            @: candidate := FxSeqRead\read(heldSource i)
-            int: usable := 1
+            candidate :@ FxSeqRead\read(heldSource i)
+            usable :int 1
             if: heldField >= 0
                 FxSeqInfo\get(candidate)
                 if: length(candidate) = 0
@@ -324,100 +329,95 @@ FxKeyIndex:
 
 ```lmx
 RxSourceDomain:
-    @:
-        literalUnits := 0
-        rangeUnit := 0
-        slice := 0
+    literalUnits :@ 0
+    rangeUnit :@ 0
+    slice :@ 0
 
 RxPreparedSource:
-    @:
-        view := 0
-        units := 0
-        profile := 0
-    @RxSourceDomain: domain := 0
+    view :@ 0
+    units :@ 0
+    profile :@ 0
+    domain :@RxSourceDomain 0
 
-Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
+Pattern :: (source :@RxPreparedSource; position :int; captures :@; return: @)
 
 ArrayView:
-    @:
-        items := 0
-        prepare := @RxArrayPrepare\make
+    items :@ 0
+    prepare :@ @(RxArrayPrepare\make)
 
 RxArrayProfile:
 
 RxArrayView:
-    @: items
+    items :@
     return: @
     arrayView:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         FxSeqInfo\get(items)
-        @: view := (merge(@ArrayView, ()))
-        view\@\items := items
+        view :@ (merge(@ArrayView, ()))
+        view\items := items
         return: view
 
 RxSourceMake:
     @: view units
-    @RxSourceDomain: domain
-    @: profile
+    domain :@RxSourceDomain
+    profile :@
     return: @
     make:
-        @: source := (merge(@RxPreparedSource, ()))
-        source\@\view := view
-        source\@\units := units
-        source\@RxSourceDomain\domain := domain
-        source\@\profile := profile
+        source :@ (merge(@RxPreparedSource, ()))
+        source\view := view
+        source\units := units
+        source\domain := domain
+        source\profile := profile
         return: source
 
 RxArrayLiteralUnits:
     @: value profile
     return: @
     make:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         FxSeqInfo\get(value)
         return: value
 
 RxTextLiteralUnits:
-    @: value
-    @RxPreparedText: profile
+    value :@
+    profile :@RxPreparedText
     return: @
     make:
-        throws: copy(@FxThrows\pattern)
-        []char: text := \value
-        @: prepared := RxTextBuild\make(text profile\int\profile)
-        return: prepared\[]int\units
+        throws: copy(@(FxThrows\pattern))
+        text :[]char value@
+        prepared :@ RxTextBuild\make(text profile\profile)
+        return: prepared\units
 
 RxArrayDomain:
-    @:
-        literalUnits := @RxArrayLiteralUnits\make
-        rangeUnit := @RxArrayRangeUnit\get
-        slice := @RxArraySourceSlice\copyValue
+    literalUnits :@ @(RxArrayLiteralUnits\make)
+    rangeUnit :@ @(RxArrayRangeUnit\get)
+    slice :@ @(RxArraySourceSlice\copyValue)
 
 RxTextDomain:
-    @:
-        literalUnits := @RxTextLiteralUnits\make
-        rangeUnit := @RxTextRangeUnit\get
-        slice := @RxTextSourceSlice\copyValue
+    literalUnits :@ @(RxTextLiteralUnits\make)
+    rangeUnit :@ @(RxTextRangeUnit\get)
+    slice :@ @(RxTextSourceSlice\copyValue)
 
 RxArrayPrepare:
-    @ArrayView: source
+    source :@ArrayView
     return: @
     make:
-        throws: copy(@FxThrows\pattern)
-        FxSeqInfo\get(source\@\items)
+        throws: copy(@(FxThrows\pattern))
+        FxSeqInfo\get(source\items)
         return: RxSourceMake\make(
             source,
-            source\@\items,
+            source\items,
             @RxArrayDomain,
             @RxArrayProfile
         )
 
 RxTextPrepareSource:
-    @TextView: source
+    source :@TextView
     return: @
     make:
-        throws: copy(@FxThrows\pattern)
-        @: text := RxPrepare\make(source)
-        return: RxSourceMake\make(source, text\[]int\units, @RxTextDomain, text)
+        throws: copy(@(FxThrows\pattern))
+        text :@ RxPrepare\make(source)
+        return: RxSourceMake\make(source, text\units, @RxTextDomain, text)
 ```
 
 `units` у Array указывает на исходную типизированную последовательность; преобразование всех элементов в `int` или все плотные Arrays в `[]@` не выполняется. `int position` — координата, а не тип содержимого. Пустой `RxArrayProfile` — явное состояние профиля, а не отсутствие источника.
@@ -432,29 +432,29 @@ RxTextPrepareSource:
 
 ```lmx
 RxLiteral:
-    @: value
+    value :@
     return: @
     literal:
-        return: RxPrimitiveMake\make(@RxLiteralProbe\probe, value)
+        return: RxPrimitiveMake\make(@(RxLiteralProbe\probe), value)
 
 RxLiteralProbe:
-    @: payload
-    @RxPreparedSource: source
-    int: position
-    @: captures
+    payload :@
+    source :@RxPreparedSource
+    position :int
+    captures :@
     return: int
     probe:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         @: heldPayload := payload, heldSource := source
-        int: heldPosition := position
+        heldPosition :int position
         @:
             heldCaptures := captures
-            prepare := heldSource\@RxSourceDomain\domain\@\literalUnits
-            part := prepare(value := heldPayload, profile := heldSource\@\profile)
-        int: count := length(part)
-        if: count > length(heldSource\@\units) - heldPosition
+            prepare := heldSource\domain\literalUnits
+            part := prepare(value := heldPayload, profile := heldSource\profile)
+        count :int length(part)
+        if: count > length(heldSource\units) - heldPosition
             return: -1
-        if: FxSequenceDifference\find(heldSource\@\units part 0 heldPosition count) >= 0
+        if: FxSequenceDifference\find(heldSource\units part 0 heldPosition count) >= 0
             return: -1
         return: heldPosition + count
 ```
@@ -465,25 +465,25 @@ RxLiteralProbe:
 
 ```lmx
 RxElement:
-    @: value
+    value :@
     return: @
     element:
-        return: RxPrimitiveMake\make(@RxElementProbe\probe, value)
+        return: RxPrimitiveMake\make(@(RxElementProbe\probe), value)
 
 RxElementProbe:
-    @: payload
-    @RxPreparedSource: source
-    int: position
-    @: captures
+    payload :@
+    source :@RxPreparedSource
+    position :int
+    captures :@
     return: int
     probe:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         @: heldPayload := payload, heldSource := source
-        int: heldPosition := position
-        @: heldCaptures := captures
-        if: heldPosition = length(heldSource\@\units)
+        heldPosition :int position
+        heldCaptures :@ captures
+        if: heldPosition = length(heldSource\units)
             return: -1
-        if: FxValueSame\test(FxSeqRead\read(heldSource\@\units heldPosition), heldPayload) = 0
+        if: FxValueSame\test(FxSeqRead\read(heldSource\units heldPosition), heldPayload) = 0
             return: -1
         return: heldPosition + 1
 ```
@@ -498,16 +498,16 @@ RxElementProbe:
 
 ```lmx
 FxUnaryPredicate:
-    @: operation
+    operation :@
     return: @
     check:
-        throws: copy(@FxThrows\selection) FxArity
-        @: shape := FxKernel\signature(operation)
+        throws: copy(@(FxThrows\selection)) FxArity
+        shape :@ FxKernel\signature(operation)
         if: length(shape\inputTypes) != 1
             throw: FxArity()
         if: shape\hasResult = 0
             throw: FxTypeToken()
-        @: integerType := FxKernel\normalizeType(
+        integerType :@ FxKernel\normalizeType(
             FxAllOfTypeToken\integer[0]
         )
         if: \shape\resultType != \integerType
@@ -515,30 +515,30 @@ FxUnaryPredicate:
         return: operation
 
 RxSatisfy:
-    @: predicate
+    predicate :@
     return: @
     satisfy:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         return: RxPrimitiveMake\make(
-            @RxPredicateProbe\probe,
+            @(RxPredicateProbe\probe),
             FxUnaryPredicate\check(predicate)
         )
 
 RxPredicateProbe:
-    @: payload
-    @RxPreparedSource: source
-    int: position
-    @: captures
+    payload :@
+    source :@RxPreparedSource
+    position :int
+    captures :@
     return: int
     probe:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         @: heldPayload := payload, heldSource := source
-        int: heldPosition := position
-        @: heldCaptures := captures
-        if: heldPosition = length(heldSource\@\units)
+        heldPosition :int position
+        heldCaptures :@ captures
+        if: heldPosition = length(heldSource\units)
             return: -1
         @:
-            item := FxSeqRead\read(heldSource\@\units heldPosition)
+            item := FxSeqRead\read(heldSource\units heldPosition)
             accepted := FxApply\apply(heldPayload, FxOne\make(item))
         if: FxSeqPredicate\truth(accepted) = 0
             return: -1
@@ -553,21 +553,21 @@ RxPredicateProbe:
 
 ```lmx
 RxClassConfig:
-    @: values := 0
-    int: inverted := 0
+    values :@ 0
+    inverted :int 0
 
 RxClassMake:
-    @: values
-    int: inverted
+    values :@
+    inverted :int
     return: @
     make:
-        @: config := (merge(@RxClassConfig, ()))
-        config\@\values := values
-        config\int\inverted := inverted
-        return: RxPrimitiveMake\make(@RxClassProbe\probe, config)
+        config :@ (merge(@RxClassConfig, ()))
+        config\values := values
+        config\inverted := inverted
+        return: RxPrimitiveMake\make(@(RxClassProbe\probe), config)
 
 RxMembers:
-    @: values
+    values :@
     return: @
     oneOf:
         return: RxClassMake\make(values 0)
@@ -575,23 +575,23 @@ RxMembers:
         return: RxClassMake\make(values 1)
 
 RxClassProbe:
-    @RxClassConfig: payload
-    @RxPreparedSource: source
-    int: position
-    @: captures
+    payload :@RxClassConfig
+    source :@RxPreparedSource
+    position :int
+    captures :@
     return: int
     probe:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         @: heldPayload := payload, heldSource := source
-        int: heldPosition := position
+        heldPosition :int position
         @:
             heldCaptures := captures
-            prepare := heldSource\@RxSourceDomain\domain\@\literalUnits
-            values := prepare(value := heldPayload\@\values, profile := heldSource\@\profile)
-        if: heldPosition = length(heldSource\@\units)
+            prepare := heldSource\domain\literalUnits
+            values := prepare(value := heldPayload\values, profile := heldSource\profile)
+        if: heldPosition = length(heldSource\units)
             return: -1
-        @: item := FxSeqRead\read(heldSource\@\units heldPosition)
-        int: found := FxKeyIndex\find(values item) >= 0
+        item :@ FxSeqRead\read(heldSource\units heldPosition)
+        found :int (FxKeyIndex\find(values item) >= 0)
         if: found = heldPayload\inverted
             return: -1
         return: heldPosition + 1
@@ -620,7 +620,7 @@ then(patterns := @Patterns)
 | Файл / узлы | Требуемая замена |
 | --- | --- |
 | `regex/support.lmx`: `RxPatternOwner\Call\open`, `RxOpen`, фабрики `Span`/`Match` | Обязательно заменить входы на `RxPreparedSource`. Иначе новая сигнатура `Pattern` будет противоречить настоящему callable, который возвращает фабрика. |
-| `regex/combinators.lmx` | Заменить узкие аргументы `@RxPreparedText: source` на `@RxPreparedSource: source`. Сохранить порядок ветвей, кадров и кандидатов. |
+| `regex/combinators.lmx` | Заменить узкие аргументы `source :@RxPreparedText` на `source :@RxPreparedSource`. Сохранить порядок ветвей, кадров и кандидатов. |
 | `regex/primitives.lmx` | Перенести общий `RxPrimitiveOpen` на новый источник; подключить приведённые probe. |
 | `regex/values.lmx` | Общие `emptyPattern`, `neverPattern`, «любой элемент», начало и конец используют единый заголовок Pattern. Убрать повторные специализированные заголовки. |
 | `Span` и `Match` | Общая ссылка на исходный view и подготовленный источник; координаты соответствуют его единицам. Текстовый профиль сохраняет таблицу байтовых смещений. |
@@ -662,14 +662,14 @@ then(patterns := @Patterns)
 
 ```lmx
 FxStdCycle:
-    @: items
+    items :@
     int: count rejectNegative := 0
     return: @
     cycle:
-        throws: copy(@FxThrows\sequence)
+        throws: copy(@(FxThrows\sequence))
         if: rejectNegative != 0 && count < 0
             throw: SequenceSize()
-        @: info := FxSeqInfo\get(items)
+        info :@ FxSeqInfo\get(items)
         if: count <= 0 || length(items) = 0
             return: FxSeqEmpty\make(items)
         if: count > info\int\maxLength / length(items)
@@ -798,7 +798,7 @@ Throws:
 | Контекст | Имена с видимым принимающим объявлением `context` используют текущую цепочку вызовов; остальные остаются лексическими. Перенос исходного вхождения сохраняет его контекст, служебные поля не подменяют окружение. |
 | Мутация | Цель записи остаётся исходной целью; копия значения не выдаётся за ссылку на цель. |
 | TYPE | `type` не совпадает по смыслу с `types`, `Name :: DATA` или `return`. `->` принимает полные токены и не открывает внутреннюю модель как список входов. |
-| Генерация | `operatorPriority` и известное описание готовы без запуска тела. Вычисленные значения подставляются по востребованности. |
+| Генерация | Зарегистрированная форма в `sys.operators` и известное описание доступны без запуска тела. Вычисленные значения подставляются по востребованности. |
 
 ### 10.3. Pattern и общие профили
 

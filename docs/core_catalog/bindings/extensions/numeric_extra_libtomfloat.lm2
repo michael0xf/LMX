@@ -8,26 +8,26 @@ LibTomFloatNative:
             return: c.MP_OKAY
     ---
     OkayCallSignature :: OkayCall
-    @OkayCallSignature: okay := OkayCall\run
+    okay :@OkayCallSignature @(OkayCall\run)
     EqualCall:
         return: int
         run:
             return: c.MP_EQ
     ---
     EqualCallSignature :: EqualCall
-    @EqualCallSignature: equal := EqualCall\run
+    equal :@EqualCallSignature @(EqualCall\run)
     NoCall:
         return: int
         run:
             return: c.MP_NO
     ---
     NoCallSignature :: NoCall
-    @NoCallSignature: no := NoCall\run
+    no :@NoCallSignature @(NoCall\run)
     IsZeroCall:
-        @number\real\libtomfloat\mp_float: value
+        value :@number\real\libtomfloat\mp_float
         return: int
         run:
             return: c.mpf_iszero(value)
     ---
     IsZeroCallSignature :: IsZeroCall
-    @IsZeroCallSignature: isZero := IsZeroCall\run
+    isZero :@IsZeroCallSignature @(IsZeroCall\run)

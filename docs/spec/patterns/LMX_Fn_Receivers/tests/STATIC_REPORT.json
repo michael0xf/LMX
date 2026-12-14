@@ -2,15 +2,15 @@
   "scope": "Limited source/package checks; not LMX parsing, compilation or execution",
   "lmx_runtime_executed": false,
   "combined_file": "LMX_Receivers.lmx",
-  "source_parts": 52,
-  "source_lines": 11354,
+  "source_parts": 54,
+  "source_lines": 11122,
   "requested_receivers": 216,
   "canonical_variants": 228,
   "uploaded_export_migrations": 212,
   "catalog_status_counts": {
     "BODY_WITH_BRIDGE": 216
   },
-  "active_root_definitions": 645,
+  "active_root_definitions": 650,
   "disabled_catalog_skeletons": [],
   "intentional_external_providers": [
     "FxKernel"
@@ -47,7 +47,7 @@
     "complete unique callable/operand catalog coverage and canonical word/symbol names",
     "no active obsolete receiver",
     "two current assignment examples",
-    "one common type, one priority separator and ordinary side requirements; no undocumented system template",
+    "ordinary DATA and explicit unary/binary registration; no fictitious generic input or old priority marker",
     "exact documented provider dependencies"
   ],
   "limitations": [

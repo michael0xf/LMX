@@ -55,25 +55,26 @@ cycles:
             body()
 
 numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: up.int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        up.int\position += 1
-        return: up.int\position
+        \position += 1
+        return: \position
     demo:
-        up.int\position := 0
-        int: total := 0
-        cycles\iterate: int: item := numbers\next()
+        \position := 0
+        total :int 0
+        cycles\iterate: item :int numbers\next()
             item *= 2
             total += item
         return: total
 ```
+
 **Вызов:** `numbers\demo()`. **Ожидаемый результат: 12.**
 
-`up.int\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
+`\int\position` выбирает хранимое поле `numbers`, поэтому последовательные вызовы `next` видят новую позицию. В начале `demo` позиция сбрасывается, а локальная сумма `total` создаётся заново. Повторный вызов демонстрации поэтому даёт тот же ответ.
 
 Цикл получает объявление `int: item := numbers\next()` и тело, которое использует `item`. Вызов `iteration()` выполняет переданное объявление, после чего `body()` удваивает очередное значение и прибавляет его к сумме. Так обязанности разделены: `next` определяет последовательность, `iterate` управляет обходом, а переданное тело обрабатывает элементы.
 
@@ -95,8 +96,8 @@ Python-функции twice, thrice, apply и demo стали методами �
 
 ```lmx
 strategy:
-    int: value
-    @: selected := @twice
+    value :int
+    selected :@ @twice
     return: int
     twice:
         return: value * 2
@@ -105,10 +106,11 @@ strategy:
     apply:
         return: selected(value)
     demo:
-        int: first := apply(5)
+        first :int apply(5)
         selected := @thrice
         return: first + apply(5)
 ```
+
 **Вызов:** `strategy\demo()`. **Ожидаемый результат: 25.**
 
 `apply(5)` получает `value = 5` явно, а пропущенное `selected` берёт из действующего кадра `demo`. Сначала `selected(value)` вызывает `twice`. После `selected := @thrice` тот же вызов даёт 15. Первый результат равен 10, сумма равна 25. При самостоятельном вызове `apply(5)` начальным значением служит `@twice`.
@@ -129,26 +131,27 @@ strategy:
 
 ```lmx
 Product:
-    int: payload := 0
+    payload :int 0
     return: int
     read:
         return: payload
     create:
         return: Product
         small:
-            return: derive(@Product, (int: payload := 10))
+            return: derive(@Product, (payload :int 10))
         large:
-            return: derive(@Product, (int: payload := 20))
+            return: derive(@Product, (payload :int 20))
 
 add1:
-    @: product
+    product :@
     return: int
     execute:
         return: product\read() + 1
     demo:
-        int: first := execute(Product\create\small())
+        first :int execute(Product\create\small())
         return: first + execute(Product\create\large())
 ```
+
 **Вызов:** `add1\demo()`. **Ожидаемый результат: 32.**
 
 `derive` собирает результат `merge` прототипа `Product` с полем `int: payload`. Значения 10 и 20 принадлежат разным продуктам. Изначальное `Product\int\payload` остаётся равным 0. Метод `execute` читает каждый продукт и прибавляет единицу.
@@ -186,6 +189,7 @@ adapter:
     demo:
         return: subtract(8 3)
 ```
+
 **Вызов:** `adapter\demo()`. **Ожидаемый результат: 5.**
 
 Два DATA описывают два разных порядка входов. subtract(8 3) в adapter получает left=8,right=3. Вызов legacy\subtract(right left) направляет 3 в первый legacy-вход right и8 во второй left. Получается8−3=5. Декларации результата и аргументов используются методами группы, включая demo. Отдельное описание сигнатуры, import и дополнительная Demo не нужны. Без адаптации прямой legacy\subtract(8 3) дал бы3−8=−5.
@@ -213,7 +217,7 @@ observer:
     int: last := 0, total := 0
     return: int
     events:
-        int: value
+        value :int
         @:
             first := @remember
             second := @accumulate
@@ -229,6 +233,7 @@ observer:
         events\notify(8)
         return: total
 ```
+
 **Вызов:** `observer\demo()`. **Ожидаемый результат: 11.**
 
 Метод `events\notify` передаёт значение каждому из двух обработчиков. У `events` нет своих `last` и `total`. Обработчики меняют эти переменные в текущем кадре `demo`. После события 3 оба значения равны 3. После события 8 последнее значение равно 8, сумма равна 11. При следующем запуске оба счётчика снова начинаются с нуля.
@@ -249,7 +254,7 @@ observer:
 
 ```lmx
 transform:
-    int: value
+    value :int
     return: int
     base:
         return: value * 2
@@ -260,6 +265,7 @@ transform:
     demo:
         return: with_three(10)
 ```
+
 **Вызов:** `transform\demo()`. **Ожидаемый результат: 63.**
 
 demo вызывает with_three(10). Затем with_one(value) и base(value) явно передают value в общее активное DATA группы. base возвращает 20, with_one — 21, with_three — 63. DATA-место value переиспользуется; локальные места каждого CODE отдельны, записи в граф не нужны. demo — обычный метод той же группы; ему не требуется пользоваться каждым полем её DATA.
@@ -276,7 +282,7 @@ with_three(10) вызывает with_one(value), тот вызывает base(va
 
 Команда представляет действие как значение, которое можно сохранить и передать исполнителю.
 
-Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@actions\twice` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
+Каждый вызов `demo` начинает с `value = 0`. Вызов `actions\invoke()` по умолчанию прибавляет 2. Затем передаём `@(actions\twice)` и удваиваем результат. Обе команды меняют одну переменную кадра `demo`, как при `nonlocal value` в Python.
 
 [Сравнить восемь решений](07_command_comparison.md)
 
@@ -284,10 +290,10 @@ with_three(10) вызывает with_one(value), тот вызывает base(va
 
 ```lmx
 commands:
-    int: value := 0
+    value :int 0
     return: int
     actions:
-        lmx: command := @add_two
+        command :lmx @add_two
         add_two:
             value += 2
         twice:
@@ -296,9 +302,10 @@ commands:
             command()
     demo:
         actions\invoke()
-        actions\invoke(@actions\twice)
+        actions\invoke(@(actions\twice))
         return: value
 ```
+
 **Вызов:** `commands\demo()`. **Ожидаемый результат: 4.**
 
 Шапка `actions` задаёт команду по умолчанию. У `add_two` и `twice` нет собственного `value`. Оба меняют одно лексически связанное место в кадре `demo`. Сначала 0 становится 2, затем 2 становится 4.
@@ -319,7 +326,7 @@ Python increment / twice / square / pipeline / demo собраны в групп
 
 ```lmx
 pipeline:
-    int: value
+    value :int
     @: prepare finish
     return: int
     increment:
@@ -332,9 +339,10 @@ pipeline:
         value := prepare(value)
         return: finish(value)
     demo:
-        int: first := execute(4, @increment, @twice)
+        first :int execute(4, @increment, @twice)
         return: first + execute(4, @increment, @square)
 ```
+
 **Вызов:** `pipeline\demo()`. **Ожидаемый результат: 35.**
 
 demo вызывает execute(4, @increment, @twice), затем execute(4, @increment, @square). В DATA группы объявлены value, prepare и finish, поэтому ссылки на шаги являются обычными входами. prepare(value) получает 4 и возвращает 5; результат присваивается общему value активного DATA. finish(value) получает 5 и возвращает 10 либо 25. Общий исходный граф value не меняется. Методы DATA не обязаны пользоваться всеми его полями; отдельная Demo не нужна.
@@ -369,11 +377,11 @@ Nodes:
         throw: NoAction()
     on_pair: copy(@on_number)
     Number:
-        int: value := 3
+        value :int 3
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_number
+            context: on_number :lmx
             return: on_number()
     ---
     Pair:
@@ -381,19 +389,19 @@ Nodes:
         return: int
         accept:
             throws: NoAction
-            context: lmx: on_pair
+            context: on_pair :lmx
             return: on_pair()
 
 Actions:
     return: int
     on_number:
-        context: int: value
+        context: value :int
         return: value
     on_pair:
         context: int: left right
         return: left + right
     demo:
-        int: result := 0
+        result :int 0
         result := Nodes\Number\accept()
         result += Nodes\Pair\accept()
         catch:
@@ -402,6 +410,7 @@ Actions:
         ---
         return: result
 ```
+
 **Вызов:** `Actions\demo()`. **Ожидаемый результат: 12.**
 
 Сначала `Number\accept` получает из контекста `Actions\demo` обработчик `on_number`. Затем сам обработчик через `context: int: value` получает значение посещаемого узла и возвращает 3. Для `Pair\accept` те же два шага выбирают `on_pair` и передают ему `left = 4` и `right = 5`. Демонстрация складывает ответы 3 и 9.
@@ -459,17 +468,17 @@ Actions:
 
 | Шаблон | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Iterator | 307 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
-| Strategy | 177 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
-| Factory | 312 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
+| Iterator | 269 | 363 | 524 | 375 | 389 | 413 | 391 | 424 |
+| Strategy | 173 | 204 | 428 | 304 | 360 | 345 | 318 | 305 |
+| Factory | 304 | 328 | 411 | 297 | 395 | 394 | 390 | 364 |
 | Adapter | 153 | 160 | 203 | 165 | 209 | 217 | 179 | 165 |
 | Observer | 216 | 425 | 565 | 469 | 552 | 543 | 468 | 662 |
 | Decorator | 138 | 140 | 197 | 153 | 203 | 213 | 176 | 151 |
-| Command | 169 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
-| Template Method | 247 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
-| Visitor | 484 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
-| **Сумма** | **2203** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
-| **Сумма / LMX** | 1.000× | 1.177× | 1.773× | 1.370× | 1.549× | 1.558× | 1.475× | 1.564× |
+| Command | 167 | 185 | 317 | 252 | 250 | 210 | 214 | 281 |
+| Template Method | 245 | 305 | 543 | 376 | 458 | 478 | 397 | 381 |
+| Visitor | 480 | 482 | 717 | 627 | 597 | 619 | 716 | 713 |
+| **Сумма** | **2145** | **2592** | **3905** | **3018** | **3413** | **3432** | **3249** | **3446** |
+| **Сумма / LMX** | 1.000× | 1.208× | 1.821× | 1.407× | 1.591× | 1.600× | 1.515× | 1.607× |
 
 «Сумма / LMX» делит сумму данного столбца на 2263. Значение больше 1 означает более длинную сумму показанных листингов.
 

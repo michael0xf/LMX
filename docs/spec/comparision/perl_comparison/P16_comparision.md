@@ -27,8 +27,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 552 | 966 | 34 |
-| LMX функциональный | 474 | 611 | 12 |
+| LMX процедурный | 550 | 961 | 34 |
+| LMX функциональный | 476 | 612 | 12 |
 | Perl | <span style="color:#176233"><u>144</u></span> | 180 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -37,30 +37,30 @@
 
 ```lmx
 Ascii:
-    char: value
+    value :char
     return: int
     letter:
         return: (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z')
 
 Example:
-    []char: text
+    text :[]char
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        int: at := 0
+        throws: copy(@(sys.resize\throws))
+        at :int 0
         while: at < length(text) && Ascii\letter(text[at]) != 0
             at += 1
         if: at = 0 || at = length(text) || text[at] != '='
             return: (0; ""; "")
-        int: begin := at + 1
+        begin :int (at + 1)
         if: begin = length(text)
             return: (0; ""; "")
         []char:
             key := []
             value := []
-        sys\resize(key at)
-        sys\resize(value, length(text) - begin)
-        int: i := 0
+        sys.resize(key at)
+        sys.resize(value, length(text) - begin)
+        i :int 0
         while: i < at
             key[i] := text[i]
             i += 1
@@ -73,26 +73,26 @@ Example:
         return: (1; key; value)
 ```
 
-Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P16.lm3](source/lmx/procedural/P16.lm3). 552 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
+Канонические части полного исходника: [ascii.lm3](source/lmx/common/ascii.lm3), [P16.lm3](source/lmx/procedural/P16.lm3). 550 непробельных символов; 34 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []char: text
+    text :[]char
     return: @
     run:
-        throws: copy(@byteText\throws) copy(@atLeast\throws) copy(@capture\throws) copy(@RxThenOperand\then\throws) copy(@wholeMatch\throws) copy(@captureValue\throws)
-        @: parsed := wholeMatch(byteText(text), then(patterns := (capture("key", (asciiLetter atLeast 1)) "=" capture("value", (asciiDigit atLeast 1)))))
-        if: parsed\int\present = 0
+        throws: copy(@(byteText\throws)) copy(@(atLeast\throws)) copy(@(capture\throws)) copy(@(RxThenOperand\then\throws)) copy(@(wholeMatch\throws)) copy(@(captureValue\throws))
+        parsed :@ wholeMatch(byteText(text), then(patterns := (capture("key", (asciiLetter atLeast 1)) "=" capture("value", (asciiDigit atLeast 1)))))
+        if: parsed\present = 0
             return: (0; ""; "")
         @:
-            key := captureValue(parsed\@\value "key")
-            value := captureValue(parsed\@\value "value")
-        return: (1; \key\@\value; \value\@\value)
+            key := captureValue(parsed\value "key")
+            value := captureValue(parsed\value "value")
+        return: (1; (key\value)@; (value\value)@)
 ```
 
-[Полный исходник](source/lmx/P16.lm3). 474 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P16.lm3). 476 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

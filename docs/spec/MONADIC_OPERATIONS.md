@@ -28,7 +28,7 @@ return: some(x) bind @half bind @half
 | Построение обычного callable | `FxSignatures`, `FxBuild` и `FxKernel\signatureData` | Создавать обычный узел DATA → CODE с точным входным типом. |
 | Исторический операнд `bind` | Альтернативный вариант 091 в 22-Nov: `MaybeOps`, `copy: sys\OPERANDS_TEMPLATE`, `bind` | Обобщить уже существовавшую форму и связать её с общими реализациями. |
 | Pattern-операнд `then` | [regex/operands.lmx](patterns/LMX_Fn_Receivers/src/regex/operands.lmx) | Сохранить его значение; обобщение источников — в разделе общих операций. |
-| Общий шаблон операнда | [семантика операндов](LMX_semantics.en.md#operand-receiver) | Первым идёт `lmx`, а `operatorPriority` разделяет стороны. Только при явной глубине последним идёт `depth := val`. |
+| Общий шаблон операнда | [семантика операндов](LMX_semantics.en.md#operand-receiver) | Форма и стороны заданы регистрацией в `sys.operators`; аргумент типа подставляется по общим правилам вызова. Только при явной глубине последним идёт `depth := val`. |
 | Контекст преобразований | [контекст Message](LMX_semantics.en.md#conversion-context) | Подключить адаптивный вход публичных конструкторов к доступному контексту актора. |
 
 Это библиотечный механизм. Новое ключевое слово, специальный парсер монад или отдельная машина исполнения не нужны. Исходный граф, динамическое связывание, `copy`/`merge`, обычное принятие аргументов и текущий Message остаются действующими механизмами.
@@ -46,9 +46,9 @@ return: some(x) bind @half bind @half
 | Построение | Полученный callable |
 | --- | --- |
 | `FxRecordAdapter\make(T)` | Принимает одно значение `T`, возвращает ссылку на его типизированную запись. |
-| `FxRecordAdapter\make(T, @FxSome\some)` | Принимает одно значение `T`, возвращает Some с этим значением. |
-| `FxRecordAdapter\make(T, @FxOk\ok)` | Принимает одно значение `T`, возвращает успешный Result. |
-| `FxRecordAdapter\make(T, @FxErr\err)` | Принимает одну причину типа `T`, возвращает ошибочный Result. |
+| `FxRecordAdapter\make(T, @(FxSome\some))` | Принимает одно значение `T`, возвращает Some с этим значением. |
+| `FxRecordAdapter\make(T, @(FxOk\ok))` | Принимает одно значение `T`, возвращает успешный Result. |
+| `FxRecordAdapter\make(T, @(FxErr\err))` | Принимает одну причину типа `T`, возвращает ошибочный Result. |
 
 `T` включает полное фактическое требование: квалификации, форму массива и ссылки. Он не заменяется на `int` или общий физический код Structure. Захват исполняется ровно один раз, включая `T = @`: `some(null)` означает присутствующее ссылочное значение, а не отсутствие Maybe.
 
@@ -57,18 +57,18 @@ return: some(x) bind @half bind @half
 Общий адаптер находится рядом с `FxCaptureOne` в [generic_functions.lmx](patterns/LMX_Fn_Receivers/src/generic_functions.lmx). У конструктора ровно одна позиция для готовой записи. Адаптер вызывает её позиционно, поэтому настоящее имя `value` у `FxSome\some` или `reason` у `FxErr\err` не меняет передачу значения и не требует псевдонима.
 
 ```lmx
-FxRecordConstructor :: (@: value; return: @)
+FxRecordConstructor :: (value :@; return: @)
 
 FxRecordAdapterState:
-    @: record := 0
-    @FxRecordConstructor: constructor := 0
+    record :@ 0
+    constructor :@FxRecordConstructor 0
 
 FxRecordAdapter:
-    @: typeToken
-    @FxRecordConstructor: constructor := 0
+    typeToken :@
+    constructor :@FxRecordConstructor 0
     return: @
     make:
-        throws: copy(@FxThrows\selection)
+        throws: copy(@(FxThrows\selection))
         @:
             inputType := FxKernel\normalizeType(typeToken)
             noResult := FxKernel\normalizeType(void)
@@ -77,22 +77,22 @@ FxRecordAdapter:
                 noResult,
                 FxLabels\labels(1)
             )
-        @: state := (merge(@FxRecordAdapterState, ()))
-        state\@\record := @FxRecordOperands\record
+        state :@ (merge(@FxRecordAdapterState, ()))
+        state\record := @(FxRecordOperands\record)
         @:
             resultType := FxKernel\normalizeType(FxTypeTokens\reference[0])
             failures := FxCaptureFailures\names()
         []char:
-            plainBody := "return: (p0 up.state\\@\\record)\n"
-            constructorBody := "return: up.state\\@FxRecordConstructor\\constructor((p0 up.state\\@\\record))\n"
-        @[]char: body := @plainBody
+            plainBody := "return: (p0 \\state\\record)\n"
+            constructorBody := "return: \\state\\constructor((p0 \\state\\record))\n"
+        body :@[]char @plainBody
         if: constructor != 0
-            state\@FxRecordConstructor\constructor := constructor
-            @: shape := FxKernel\signature(constructor)
+            state\constructor := constructor
+            shape :@ FxKernel\signature(constructor)
             resultType := shape\resultType
             failures := FxFailures\union(failures shape\throws)
             body := @constructorBody
-        @: outputs := FxKernel\signatureData((), resultType, ())
+        outputs :@ FxKernel\signatureData((), resultType, ())
         Captured :: (
             copy(inputs)
             copy(outputs)
@@ -100,8 +100,8 @@ FxRecordAdapter:
         return: FxBuild\make(Captured, \body, state, failures)
 
 FxCaptureValue:
-    lmx: T
-    T: arg
+    T :lmx
+    arg :T
     return: @
     capture:
         throws: FxRecordArity
@@ -111,12 +111,12 @@ FxCaptureOne:
     @: requirement sourceRecord
     return: @
     capture:
-        throws: copy(@FxThrows\selection) FxRecordArity
-        lmx: T := FxKernel\normalizeType(token := requirement)
+        throws: copy(@(FxThrows\selection)) FxRecordArity
+        T :lmx FxKernel\normalizeType(token := requirement)
         return: FxCaptureValue\capture(T \sourceRecord)
 ```
 
-Для разового получения записи `FxCaptureOne\capture` вычисляет тип `T` и сразу вызывает `FxCaptureValue\capture(T \sourceRecord)`. Объявление `T: arg` задаёт требование к аргументу. После обычного допуска оператор `record` возвращает адрес принятой записи.
+Для разового получения записи `FxCaptureOne\capture` вычисляет тип `T` и сразу вызывает `FxCaptureValue\capture(T \sourceRecord)`. Объявление `arg :T` задаёт требование к аргументу. После обычного допуска оператор `record` возвращает адрес принятой записи.
 
 Когда нужна готовая вызываемая функция, `FxRecordAdapter\make` создаёт её собственное состояние через `merge(@FxRecordAdapterState, ())`. Указатель `body` сначала адресует `plainBody`. Если передан конструктор, он переключается на `constructorBody`. В `FxBuild\make` передаётся выбранная строка `\body`.
 
@@ -162,7 +162,7 @@ FxCaptureOne:
 | `FxSome`, `FxNone`, `FxBind` | `return: @FxMaybe` |
 | `FxOk`, `FxErr`, `FxBindResult` | `return: @FxResult` |
 
-При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `@FxMaybe: result := \record` и `@FxResult: result := \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
+При приёме типизированной записи результата `FxApply` в этих двух bind-телах использовать соответственно `result :@FxMaybe \record` и `result :@FxResult \record`. Это одна обычная загрузка настоящего результата `R`: для ссылочного `R` получается ссылочное значение, для структурного `R` — целая Structure, принимаемая по её дескриптору. Ни рекурсивного раскрытия, ни нового `unwrap` не требуется. Такой же приём применён в существующем [FxWrap](patterns/LMX_Fn_Receivers/src/generic_runtime.lmx), формирующем `return: \fx_answer` для точного результата.
 
 ### 4.2. Бинарные операторные формы
 
@@ -231,7 +231,7 @@ FxListBind\bind делегирует FxSeqBind\bind, который обходи
 
 ```lmx
 Example:
-    int: x
+    x :int
     return: @FxMaybe
     half:
         throws: FxRecordArity
@@ -272,7 +272,7 @@ Example:
 | Контракты | Продолжение получает фактический payload; несовместимый аргумент или результат другого семейства отвергается обычным принятием. |
 | Динамическое связывание | Только принимающие имена с видимым объявлением `context` используют действующую цепочку вызовов; остальные остаются лексическими. Служебные зависимости библиотеки задаются обычными лексическими объявлениями и явными аргументами/путями; модификатор источника не требуется для чтения/заполнения; для прямой записи в выбранное место у источника нужен `context` при обычных лексических условиях. |
 | Ошибки | Callback-ошибка не становится None/Err; исходное имя и payload не теряются; декларации адаптера и построенного узла соответствуют действительным путям. |
-| Операнд | Два бинарных применения цепочки, один right, `operatorPriority` и договоры потребления без PASS_ARGS_AS_IS. |
+| Операнд | Два бинарных применения цепочки, один правый операнд, зарегистрированная форма и договоры потребления без PASS_ARGS_AS_IS. |
 | Выбор метода | Семейство и конкретное объявление заданы явно; одноимённые структуры выбираются индексом, повторное объявление переменной одного уровня в DATA или CODE вызова запрещено. Нет W/E/overload-подбора по actual; then остаётся Pattern-операцией. |
 | Стандартные законы | На допустимых чистых продолжениях проверены левая и правая единица и ассоциативность по наблюдаемому содержимому контейнера. Упаковка исключений рассматривается отдельно по объявленному контракту. |
 

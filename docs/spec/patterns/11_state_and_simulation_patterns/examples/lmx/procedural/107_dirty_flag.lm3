@@ -1,5 +1,5 @@
 Maximum:
-    []int: values
+    values :[]int
     return: int
     calculate:
         throws:

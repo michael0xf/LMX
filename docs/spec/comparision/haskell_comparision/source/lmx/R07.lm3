@@ -1,16 +1,14 @@
 Operands:
-    lmx: T
-    @: left
-    operatorPriority: "+"
-    @: right
+    T :lmx
+    @: left right
     required: left right
     return: int
     add:
-        return: \left + \right
+        return: left@ + right@
     Example:
-        int: n
+        n :int
         return: int
         calculate:
-            return: (n add 3) add n
+            return: add(add(n 3) n)
         demo:
             return: calculate(2) + calculate(5)

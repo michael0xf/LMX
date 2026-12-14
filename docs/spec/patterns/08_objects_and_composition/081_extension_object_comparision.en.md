@@ -14,28 +14,27 @@ One predefined extension point. Query before install returns null, and the calle
 
 ```lmx
 Host:
-    int: value := 7
-    @:
-        extension := 0
-        addon
+    value :int 7
+    extension :@ 0
+    addon :@
     return: @
     install:
-        up.@\extension := addon
+        \extension := addon
         return: addon
     query:
-        return: up.@\extension
+        return: \extension
 
 Report:
-    @: target := @Host
+    target :@ @Host
     return: int
     render:
-        return: target\int\value * 2
+        return: target\value * 2
 
 Demo:
     return: int
     run:
         Host\install(addon := @Report)
-        @: report := Host\query()
+        report :@ Host\query()
         return: report\render()
 ```
 
@@ -99,7 +98,7 @@ An additional interface of a separate object is provided. This differs from repl
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 271 | 22 |
+| LMX | 249 | 21 |
 | Java | 285 | 12 |
 | Python | 308 | 16 |
 

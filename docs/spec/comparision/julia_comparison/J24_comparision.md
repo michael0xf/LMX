@@ -44,8 +44,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 263 | 457 | 16 |
-| LMX функциональный | 390 | 526 | 19 |
+| LMX процедурный | 263 | 453 | 16 |
+| LMX функциональный | 406 | 542 | 19 |
 | Julia | <span style="color:#176233"><u>78</u></span> | 103 | 3 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -55,17 +55,17 @@
 ```lmx
 Example:
     []int: left right
-    int: budget
+    budget :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        i :int 0
         while: i < length(left)
-            int: j := 0
+            j :int 0
             while: j < length(right)
                 if: left[i] + right[j] <= budget
-                    FxSeqPush\append(out, ((left[i]; right[j]) record))
+                    FxSeqPush\append(out, (record((left[i]; right[j]))))
                 j += 1
             i += 1
         return: out
@@ -83,23 +83,23 @@ Pair:
         return: (x; y)
 
 Row:
-    []int: right
+    right :[]int
     int: budget x
     return: @
     expand:
-        throws: copy(@map\throws) copy(@compress\throws) copy(@partial\throws)
-        return: map(compress(right, x + right <= budget), partial(@Pair\make, (x)))
+        throws: copy(@(map\throws)) copy(@(compress\throws)) copy(@(partial\throws))
+        return: map(compress(right, x + right <= budget), partial(@(Pair\make), (x)))
 
 Example:
     []int: left right
-    int: budget
+    budget :int
     return: @
     run:
-        throws: copy(@FxListBind\bind\throws) copy(@Row\expand\throws) copy(@partial\throws)
-        return: bind(left, partial(@Row\expand, (right; budget)))
+        throws: copy(@(FxListBind\bind\throws)) copy(@(Row\expand\throws)) copy(@(partial\throws))
+        return: bind(left, partial(@(Row\expand), (right; budget)))
 ```
 
-[Полный исходник](source/lmx/J24.lm3). 390 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J24.lm3). 406 непробельных символов; 19 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

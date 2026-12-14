@@ -8,4 +8,4 @@ PdfgenNative:
             return: c.PDF_BLACK
     ---
     PDF_BLACKCallSignature :: PDF_BLACKCall
-    @PDF_BLACKCallSignature: PDF_BLACK := PDF_BLACKCall\run
+    PDF_BLACK :@PDF_BLACKCallSignature @(PDF_BLACKCall\run)

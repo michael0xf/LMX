@@ -86,7 +86,7 @@ class TypeSourceResolver:
         self.table_lines = {
             match[1]: number
             for number, line in enumerate(self.lines(TABLE), 1)
-            if (match := re.fullmatch(r"        ([A-Za-z_]\w*):", line))
+            if (match := re.fullmatch(r"(?: {8}| {12})([A-Za-z_]\w*):", line)) and match[1] != "case"
         }
         with gzip.open(self.root / "docs/core_catalog/bindings/index.json.gz", "rt") as stream:
             self.methods = json.load(stream)["entries"]
@@ -154,7 +154,9 @@ class TypeSourceResolver:
                 else:
                     prefix = " " * indent + use.public_type + ": "
                     names = line[len(prefix):].split() if line.startswith(prefix) else []
-                    matched = use.name in names and all(name.isidentifier() for name in names)
+                    from lmx_declarations import single
+                    matched = (line == " " * indent + single(use.name, use.public_type)
+                               or use.name in names and all(name.isidentifier() for name in names))
                 if matched:
                     matches.append(number)
             if len(matches) != 1:
@@ -262,7 +264,7 @@ class TypeSourceResolver:
             declaration = self.find(header, r"^typedef struct " + re.escape(row["cType"]) + r"\s*\{", "declaration")
             operation = row["operations"].split("|")[0]
             body = self.find(row["source"], r"^LmxRefStatus " + re.escape(operation) + r"\(", "implementation")
-            profile = self.find(row["profile"], r"^    " + re.escape(name) + ":$", "profile")
+            profile = self.find(row["profile"], r"^\s+" + re.escape(name) + ":$", "profile")
             result = TypeSources(description, "numeric", (declaration, body), profile=profile)
         elif name in ABI_NAMES:
             alias = ABI_NAMES[name]

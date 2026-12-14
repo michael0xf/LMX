@@ -1,5 +1,5 @@
 JobQueueMessage:
-    @: queue
+    queue :@
     return: int
     take:
         if: queue\size() = 0
@@ -7,7 +7,7 @@ JobQueueMessage:
         return: queue\pop()
 
 WorkerMessage:
-    int: job
+    job :int
     @: queueOwner selfAddress process
     start:
         post:

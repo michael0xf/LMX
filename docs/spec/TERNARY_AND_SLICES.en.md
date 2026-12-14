@@ -20,7 +20,7 @@ return: flag ? (x := first) : (x := second)
 return: `?:`(flag first second)
 ```
 
-The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The infix operand has one left condition occurrence and **one right argument: a group containing the two RAW arms**. The template orders its first `lmx` input, condition, `operatorPriority` and branch group. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
+The second example is `flag ? first : (second ? other : fallback)`. The third executes one selected assignment. The infix operand has one left condition occurrence and **one right argument: a group containing the two RAW arms**. The built-in contract retains the condition and branch group; user registration does not introduce a DATA separator. Grouping does not evaluate either arm. The method obtains the condition and only the selected arm. Explicit depth is obtained only when demanded, and absence is not globally replaced by zero. A receiver adapter supplies the same roles to the shared body. [Depth](OPERATOR_DEPTH.en.md).
 
 <a id="colon-contexts"></a>
 ## 2. Colon contexts and graph boundaries
@@ -83,9 +83,9 @@ A slice matches the element count and shape. All required RHS values and the des
 For `.:`, align Array RHS axes on the right of the selected destination shape. RHS rank cannot exceed destination rank. Each matched RHS extent must equal the destination extent or be 1; absent leading RHS axes and extent-1 axes repeat. A scalar fills the slice. The destination never grows. Extent 1 may map to a zero target extent; extent 0 may map only to extent 0. An empty target causes no element writes or element reads for stores; obtaining demanded actuals retains ordinary effects.
 
 ```lmx
-[2][3]int: matrix := [0 0 0; 0 0 0]
-[3]int: row := [10 20 30]
-[2][1]int: column := [100; 200]
+matrix :[2][3]int [0 0 0; 0 0 0]
+row :[3]int [10 20 30]
+column :[2][1]int [100; 200]
 
 matrix[:][:] .: row
 # [10 20 30; 10 20 30]
@@ -141,9 +141,9 @@ Native L2 adds no automatic bounds check. This does not make an invalid index va
 
 ```lmx
 L2:
-    []int: values := [10 20 30]
-    @int: p := @values[1]
-    int: previous := \(p - 1)
+    values :[]int [10 20 30]
+    p :@int @values[1]
+    previous :int \(p - 1)
 ```
 
 `p - 1` reaches the preceding element within the same valid backing; it is not `values[-1]`. This distinction also matters because interpreted L2 still checks Array bounds. A pointer grants no permission to leave the allocation or violate alignment, lifetime or protection.
@@ -153,7 +153,7 @@ Negative slice bounds have their explicit separate meaning: `values[-1:]` return
 <a id="examples"></a>
 ## 7. Required examples and verification
 
-For `[]int: nums := [0 1 2 3 4 5 6]`:
+For `nums :[]int [0 1 2 3 4 5 6]`:
 
 | Expression | Result |
 | --- | --- |

@@ -1,6 +1,6 @@
 # Composition: usage and implementation are separate
 
-Edition: 2026-12-13. Client: [H06](../haskell_comparision/source/lmx/H06.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h06).
+Edition: 2026-12-14. Client: [H06](../haskell_comparision/source/lmx/H06.lm3), [scenario](../../patterns/LMX_examples_and_analogies.ru.md#h06).
 
 ## Contract
 
@@ -19,19 +19,19 @@ FxCompose:
     @: outer inner
     return: @
     compose:
-        throws: copy(@FxThrows\adapter)
+        throws: copy(@(FxThrows\adapter))
         @:
             a := FxKernel\signature(subject := outer)
             b := FxKernel\signature(subject := inner)
-        if: length(a\inputTypes) != 1 || b\hasResult = 0
+        if: a\explicitArity != 1 || b\hasResult = 0
             throw: FxArity()
         @:
             contract := FxSignatures\make(b\inputTypes a\resultType)
             state := (merge(@FxCompositionState, ()))
-        state\@\outer := outer
-        state\@\inner := inner
-        @: failures := FxFailures\union(a\throws b\throws)
-        return: FxWrap\make(contract, @FxCompositionEngine\run, state, failures, FxFullPolicy\make(inner))
+        state\outer := outer
+        state\inner := inner
+        failures :@ FxFailures\union(a\throws b\throws)
+        return: FxWrap\make(contract, @(FxCompositionEngine\run), state, failures, FxFullPolicy\make(inner))
 ```
 
 Complete canonical source files for the entry and its LMX dependencies:
@@ -81,8 +81,8 @@ pipeIO2 first second input = first input >>= second
 
 | Source boundary | Nonwhitespace characters | Nonblank lines | UTF-8 bytes |
 | --- | ---: | ---: | ---: |
-| LMX entry definitions shown above | 472 | 17 | 664 |
-| All reachable LMX source roots, counted once | 13804 | 708 | 21112 |
+| LMX entry definitions shown above | 465 | 17 | 656 |
+| All reachable LMX source roots, counted once | 13610 | 703 | 20784 |
 | Complete Haskell comparison module | 389 | 15 | 517 |
 
 Every declaration, complete Throws list and copy reference is included in the full source size. Shared definitions are counted once in the declared complete dependency boundary.

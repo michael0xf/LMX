@@ -124,7 +124,8 @@ def render_retained(projection, helps, choices, priorities):
         for name, (signature_path, body_path) in sorted(methods.items()):
             if name in target["children"]:
                 raise ValueError("Method alias shadows a type or group: " + library_path + "\\" + name)
-            target["after"].append("@" + signature_path.rsplit("\\", 1)[-1] + ": " + name + " := " + body_path)
+            target["after"].append(adapters.single(name, "@" + signature_path.rsplit("\\", 1)[-1],
+                                                    "@(" + body_path + ")"))
 
     occupied = adapters.native_graph_paths(entries) | {
         path + "\\" + name for path, declared in definitions.items() for name in declared}

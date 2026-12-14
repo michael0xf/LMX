@@ -1,75 +1,75 @@
 # DRAFT ordinary DATA models for foreign C types, not kernel registration.
-# TypeRef is the actual canonical immutable system Structure, never a number.
+# TypeRef is a descriptor address, never an invented numeric code; computed descriptions are local to the frame.
 # A TypePlan is review metadata; merely constructing it grants no native access.
 # Existing Buffer, Tensor, Resource and Complex models remain canonical.
 #
 BridgeAbi:
     TypePlan:
-        []char: cSpelling component abiFamily lmxType conversion status
-        [][]char: requirements
+        cSpelling :[]char, component :[]char, abiFamily :[]char, lmxType :[]char, conversion :[]char, status :[]char
+        requirements :[][]char
 #
     Type:
-        @: typeRef
-        []char: cSpelling component
-        @: selectedBuild
+        typeRef :@
+        cSpelling :[]char, component :[]char
+        selectedBuild :@
 #
     Integer:
-        []char: decimal := "0"
+        decimal :[]char "0"
 #
     Scalar:
-        @BridgeAbi\Type: nativeType
-        @: value
+        nativeType :@BridgeAbi\Type
+        value :@
 #
     Enum:
-        @BridgeAbi\Type: nativeType
-        @BridgeAbi\Integer: ordinal
+        nativeType :@BridgeAbi\Type
+        ordinal :@BridgeAbi\Integer
 #
     NativeRecord:
-        @BridgeAbi\Type: nativeType
-        @: fields
+        nativeType :@BridgeAbi\Type
+        fields :@
 #
     NativeValue:
-        @BridgeAbi\Type: nativeType
-        @BridgeData\Resource: storage
+        nativeType :@BridgeAbi\Type
+        storage :@BridgeData\Resource
 #
     Pointer:
-        @BridgeAbi\Type: nativeType := 0
-        @: target := 0
-        []char: direction := "in"
-        int: nullable := 0
+        nativeType :@BridgeAbi\Type 0
+        target :@ 0
+        direction :[]char "in"
+        nullable :int 0
 #
     NativeArray:
-        @BridgeAbi\Type: nativeType := 0
-        @BridgeData\Tensor: elements := 0
+        nativeType :@BridgeAbi\Type 0
+        elements :@BridgeData\Tensor 0
 #
     Signature:
-        @BridgeAbi\Type: result
-        []@: arguments
-        int: variadic
-        []char: callingConvention
+        result :@BridgeAbi\Type
+        arguments :[]@
+        variadic :int
+        callingConvention :[]char
 #
     Callback:
-        copy(@BridgeData\Callback)
-        @BridgeAbi\Signature: signature
+        copy(@(BridgeData\Callback))
+        signature :@BridgeAbi\Signature
 #
     VaList:
-        @BridgeData\Resource: state
-        @: activation
+        state :@BridgeData\Resource
+        activation :@
 
 BridgeAbiError:
-    int: code
-    []char: message
+    code :int
+    message :[]char
 
 # Strict canonical decimal validation is useful before any native temporary.
 # It does not assert that the value fits the selected C type.
 BridgeAbiIntegerText:
-    []char: text
+    text :[]char
     return: int
     valid:
-        size_t: count := length(text)
+        count :size_t length(text)
         if: count = 0
             return: 0
-        size_t: start := 0
+        start :size_t 0
         if: text[0] = 45
             start := 1
             if: count = 1
@@ -79,7 +79,7 @@ BridgeAbiIntegerText:
             return: count = 1
         if: text[start] < 49 || text[start] > 57
             return: 0
-        size_t: i := start + 1
+        i :size_t (start + 1)
         while: i < count
             if: text[i] < 48 || text[i] > 57
                 return: 0
@@ -87,15 +87,15 @@ BridgeAbiIntegerText:
         return: 1
 
 BridgeAbiIntegerMake:
-    []char: text
+    text :[]char
     return: @BridgeAbi\Integer
     make:
         throws: BridgeAbiError
         if: BridgeAbiIntegerText\valid(text) = 0
             throw: BridgeAbiError(1 "Expected canonical decimal integer")
-        @: value := (merge(@BridgeAbi\Integer, ()))
-        sys\resize(value\[]char\decimal, length(text))
-        value\[]char\decimal := text
+        value :@ (merge(@(BridgeAbi\Integer), ()))
+        sys\resize(value\decimal, length(text))
+        value\decimal := text
         return: value
 
 # Expected cases for the LMX runner. Host tests exercise the corresponding C
@@ -103,7 +103,7 @@ BridgeAbiIntegerMake:
 BridgeAbiIntegerCases:
     return: int
     run:
-        int: failures := 0
+        failures :int 0
         failures += BridgeAbiIntegerText\valid("0") != 1
         failures += BridgeAbiIntegerText\valid("-1") != 1
         failures += BridgeAbiIntegerText\valid("18446744073709551615") != 1

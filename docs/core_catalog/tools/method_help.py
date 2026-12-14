@@ -707,6 +707,7 @@ READER_INPUTS = (EXAMPLES, GROUP_EXAMPLES, CONDITIONS)
 EXAMPLE_TYPE = (r"(?:const:\s*)?(?:(?:@|\[[^\[\]]*\])(?:\([1-9][0-9]*\))?)*"
                 r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*")
 EXAMPLE_DECLARATION = re.compile(r"^\s*(" + EXAMPLE_TYPE + r"):\s+[A-Za-z_]\w*(?:\s|$)")
+EXAMPLE_SINGLE = re.compile(r"^\s*(?:const:\s*)?[A-Za-z_]\w*\s+:(?![=:])(" + EXAMPLE_TYPE + r")(?:\s|$)")
 EXAMPLE_RETURN_TYPE = re.compile(r"^(\s*)return:\s+(" + EXAMPLE_TYPE + r")\s*$")
 
 
@@ -740,7 +741,7 @@ def check_example_types(example, record, registry):
     retired, bases, namespaces = registry
     code = example["code"]
     for number, line in enumerate(code):
-        match = EXAMPLE_DECLARATION.match(line)
+        match = EXAMPLE_SINGLE.match(line) or EXAMPLE_DECLARATION.match(line)
         typ = match[1] if match else None
         if returned := EXAMPLE_RETURN_TYPE.match(line):
             # A return value inside CODE is not a return TYPE declaration.
@@ -1419,24 +1420,32 @@ class MethodHelp:
     def output_files(self, languages=("en", "ru"), translations=None):
         from argument_help import enrich_argument_meanings, load_argument_help
         from external_references import enrich_external_references, load_external_references
-        from implementation_help import INDEX, prepare_index, enrich_records
+        from implementation_help import INDEX, prepare_index, load_index, enrich_records
         self.records = enrich_argument_meanings(self.records, load_argument_help(self.root))
         displayed = enrich_external_references(self.records, self.components,
                                                load_external_references(self.root))
-        implementations, _ = prepare_index(self.project, displayed, self.components, self.revision)
+        if getattr(self, "retained_only", False):
+            implementations = load_index(self.root, displayed, required=True, verify_sources=False)
+        else:
+            implementations, _ = prepare_index(self.project, displayed, self.components, self.revision)
         displayed = enrich_records(displayed, implementations)
         from typed_adapters import load_adapters, project_help
-        displayed = project_help(displayed, load_adapters(self.root))
+        displayed = project_help(displayed, load_adapters(
+            self.root, verify_sources=not getattr(self, "retained_only", False)))
         coverage = help_coverage(displayed, self.revision, self.evidence_issues)
         coverage["external_references"] = external_reference_coverage(displayed)
         coverage["implementations"] = implementations["coverage"]
+        if getattr(self, "retained_only", False):
+            coverage["source_validation"] = "RETAINED_SOURCE_FACTS_NOT_RESCANNED"
         if any(language.lower().startswith("ru") for language in languages) and translations is None:
             translations = load_translations(self.root / "bindings/method_help.ru.json")
         inputs = {key: (self.root / key).read_bytes() for key in READER_INPUTS
                   if (self.root / key).is_file()}
         from worked_examples import load_examples
         outputs = render_help_pages(displayed, self.components, languages, translations,
-                                    reader_material(inputs, displayed), load_examples(self.root, displayed))
+                                    reader_material(inputs, displayed), load_examples(
+                                        self.root, displayed,
+                                        verify_native_sources=not getattr(self, "retained_only", False)))
         outputs[INDEX.as_posix()] = gzip.compress(json.dumps(implementations, ensure_ascii=False,
             sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
         document = {"format": FORMAT, "entries": dict(sorted(self.records.items())), "coverage": coverage,
@@ -1444,3 +1453,39 @@ class MethodHelp:
         outputs["bindings/help/index.json.gz"] = gzip.compress(json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode(), mtime=0)
         outputs["bindings/help/coverage.json"] = json.dumps(coverage, ensure_ascii=False, indent=2) + "\n"
         return outputs
+
+
+class RetainedMethodHelp(MethodHelp):
+    """Render saved explanations during an explicit bindings-only projection.
+
+    The retained C declaration, documentation and source-location hashes remain
+    evidence from their recorded revision. This class checks identity and never
+    presents a missing vendor checkout as a new verification of those facts.
+    """
+    retained_only = True
+
+    def __init__(self, project_root, catalog_root, components):
+        self.project = Path(project_root).resolve()
+        self.root = Path(catalog_root).resolve()
+        document = json.loads(gzip.decompress((self.root / "bindings/help/index.json.gz").read_bytes()))
+        if document.get("format") != FORMAT:
+            raise ValueError("Unsupported retained method-help index")
+        self.retained = document["entries"]
+        self.records = {}
+        self.components = {component.cid: component.info for component in components}
+        self.revision = document["coverage"]["source_revision"]
+        self.evidence_issues = document["coverage"].get("evidence_issues", [])
+        self.web_sources = document.get("web_sources", [])
+
+    def register(self, entry, binding, available=True):
+        record = self.retained.get(entry["id"])
+        if record is None or any(record.get(key) != value for key, value in (
+                ("id", entry["id"]), ("component", entry["component"]),
+                ("symbol", entry["name"]), ("signature", entry.get("signature", "")),
+                ("available", available))):
+            raise ValueError("Retained method help differs from source declaration: " + entry["id"])
+        record = dict(record)
+        record["binding_path"] = binding.get("public_path") or binding.get("alias_path") or binding.get("body_path", "")
+        binding["help_file"], binding["help_anchor"] = record["help_file"], record["help_anchor"]
+        self.records[entry["id"]] = record
+        return record

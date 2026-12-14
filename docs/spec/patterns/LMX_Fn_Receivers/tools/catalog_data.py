@@ -51,14 +51,26 @@ def owner_data(text):
         if re.match(r'^copy\s*(?::|\()', code):
             copies.append(original)
             return raw[i:end]
+        single = re.match(r'^([A-Za-z_]\w*)\s+:([^\s,;]+)(?:\s|$)', code)
+        if single:
+            # A single declaration names the field itself; its type is not
+            # an intermediate graph node. This remains an inventory reader,
+            # not an expression/type evaluator.
+            name, declared_type = single.groups()
+            if not constant:
+                inputs.append(original)
+                if declared_type == 'lmx':
+                    type_names.add(name)
+                elif declared_type in type_names or declared_type.startswith(('type(', 'type@(')):
+                    computed_inputs.append(original)
+            return raw[i:end]
         match = re.match(r'^([^:]+):\s*(.*)$', code)
         if not match:
             # Separators and nondeclaration forms do not describe input places.
             return []
         head, tail = match.group(1).strip(), match.group(2).strip()
         if head == 'operatorPriority':
-            # Preserve the delimiter in source DATA, outside the input list.
-            return raw[i:end]
+            raise ValueError('retired operatorPriority DATA marker; registration migration required')
         if head in MODIFIERS:
             if tail:
                 if head == 'required' and ':' not in tail:

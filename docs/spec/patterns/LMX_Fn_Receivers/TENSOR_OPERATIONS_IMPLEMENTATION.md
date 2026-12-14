@@ -58,7 +58,7 @@ Matrix backend preparation borrows declared axes from the actual source Array TY
 
 ## Optional depth and actual values
 
-The first `lmx` input receives the common operation type. The `operatorPriority` marker separates at most one left input from at most one right input. The author chooses the names and types. A group or Array takes one position. The supplied sides determine prefix, suffix or infix use, subject to `required`. `FxOperandValueEngine` tests the final optional depth slot without demand, at index 2 for a right-only adapter or 3 for a binary adapter. An absent modifier preserves the declared contract.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs. `FxOperandValueEngine` tests the final optional depth slot without demand, at index 2 for a right-only adapter or 3 for a binary adapter. An absent modifier preserves the declared contract.
 
 These Array traversal rules belong to the selected common Map profile, not to
 generic operand transport. The final named formal remains int; transport
@@ -294,10 +294,10 @@ A genuine LMX integration call is:
 ```lmx
 PreparedMatrixPower:
     @: context matrix
-    int: exponent
+    exponent :int
     return: @
     run:
-        throws: copy(@FxMatrixPower\power\throws)
+        throws: copy(@(FxMatrixPower\power\throws))
         return: FxMatrixPower\power(context matrix exponent)
 ```
 

@@ -1,6 +1,6 @@
 Example:
-    int: initial
-    []int: costs
+    initial :int
+    costs :[]int
     return: @
     run:
         int:

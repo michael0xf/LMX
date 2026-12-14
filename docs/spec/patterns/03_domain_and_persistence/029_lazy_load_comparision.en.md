@@ -14,19 +14,18 @@ Serialized access; thread safety does not follow from checking the flag twice. I
 
 ```lmx
 Holder:
-    int:
-        loaded := 0
-        value := 0
-    @: load
+    loaded :int 0
+    value :int 0
+    load :@
     return: int
     get:
-        if: !up.int\loaded
-            up.int\value := up.@\load()
-            up.int\loaded := 1
-        return: up.int\value
+        if: !\loaded
+            \value := \load()
+            \loaded := 1
+        return: \value
 ```
 
-loaded is separate from value: zero is a valid value, not absence. Changes to the stored holder go through `up.`.
+loaded is separate from value: zero is a valid value, not absence. Changes to the stored holder go through `\`.
 
 [Standalone listing](examples/lmx/029_lazy_load.lm3)
 
@@ -73,7 +72,7 @@ All versions have the same marker and the same order: compute, store, then mark 
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 135 | 11 |
+| LMX | 97 | 10 |
 | Python | 176 | 8 |
 | C# | 155 | 13 |
 

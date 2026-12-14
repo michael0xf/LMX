@@ -40,17 +40,17 @@ parser без предварительного поиска конца, зате
 
 ```lmx
 GenericUnique:
-    []: items
+    items :[]
     return: @
     run:
-        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
         return: unique(items)
 
 SequencePattern:
     []: items prefix suffix
     return: @
     run:
-        throws: copy(@FxThrows\pattern)
+        throws: copy(@(FxThrows\pattern))
         return: wholeMatch(arrayView(items), literal(prefix) then literal(suffix))
 ```
 

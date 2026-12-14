@@ -9,8 +9,8 @@
 
 ```lm2
 OptionalIdentifier:
-    document\markup\ezxml\ezxml_t: root
-    const: @char: attribute
+    root :document\markup\ezxml\ezxml_t
+    const: attribute :@char
     return: const: @char
     run:
         return: document\markup\ezxml\ezxml_attr(root attribute)
@@ -57,7 +57,7 @@ ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_add_child`](../document.lm2#L69123):**
+**Форма вызова [`ezxml_add_child`](../document.lm2#L67704):**
 
 ```lm2
 document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
@@ -65,7 +65,7 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 
 **Реализация C:** [ezxml.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-892)
 
-Источник: [ezxml.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-890) · [ezxml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69112) · [ezxml.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69112)
+Источник: [ezxml.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-890) · [ezxml.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:67693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67693) · [ezxml.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:67693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67693)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -88,21 +88,21 @@ EzxmlRoundtrip:
             titleName := "title\0"
             titleText := "A & B\0"
             expectedBytes := "<note id=\"7\"><title>A &amp; B</title></note>\0"
-        const: @char: expected := @expectedBytes[0]
-        document\markup\ezxml\ezxml_t: root := document\markup\ezxml_new(@rootName[0])
+        const: expected :@char @expectedBytes[0]
+        root :document\markup\ezxml\ezxml_t document\markup\ezxml_new(@rootName[0])
         Standard\assert(root != 0)
         Standard\assert(document\markup\ezxml_set_attr(root, @idKey[0], @idValue[0]) = root)
-        document\markup\ezxml\ezxml_t: title := document\markup\ezxml_add_child(root, @titleName[0], 0)
+        title :document\markup\ezxml\ezxml_t document\markup\ezxml_add_child(root, @titleName[0], 0)
         Standard\assert(title != 0)
         Standard\assert(document\markup\ezxml_set_txt(title, @titleText[0]) = title)
-        @char: encoded := document\markup\ezxml_toxml(root)
+        encoded :@char document\markup\ezxml_toxml(root)
         Standard\assert(encoded != 0 && Standard\strcmp(encoded, expected) = 0)
-        document\markup\ezxml\ezxml_t: restored := document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
+        restored :document\markup\ezxml\ezxml_t document\markup\ezxml_parse_str(encoded, Standard\strlen(encoded))
         Standard\assert(restored != 0)
-        const: @char: error := document\markup\ezxml_error(restored)
+        const: error :@char document\markup\ezxml_error(restored)
         Standard\assert(error[0] = 0)
         Standard\assert(Standard\strcmp(document\markup\ezxml_attr(restored, @idKey[0]), "7") = 0)
-        @char: again := document\markup\ezxml_toxml(restored)
+        again :@char document\markup\ezxml_toxml(restored)
         Standard\assert(again != 0 && Standard\strcmp(again, expected) = 0)
         Standard\puts(again)
         Standard\free(again)
@@ -137,7 +137,7 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ezxml_attr`](../document.lm2#L69056):**
+**Форма вызова [`ezxml_attr`](../document.lm2#L67637):**
 
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
@@ -152,7 +152,7 @@ document\markup\ezxml\ezxml_attr(input_xml input_attr)
 
 **Реализация C:** [ezxml.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76)
 
-Источник: [ezxml.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-75) · [ezxml.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:69048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69048) · [ezxml.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:69048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69048)
+Источник: [ezxml.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-75) · [ezxml.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:67629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67629) · [ezxml.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:67629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67629)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -177,7 +177,7 @@ ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_child`](../document.lm2#L69068):**
+**Форма вызова [`ezxml_child`](../document.lm2#L67649):**
 
 ```lm2
 document\markup\ezxml\ezxml_child(input_xml input_name)
@@ -190,8 +190,8 @@ document\markup\ezxml\ezxml_child(input_xml input_name)
 
 ```lm2
 ReadEzxmlChild:
-    document\markup\ezxml\ezxml_t: xml
-    const: @char: name
+    xml :document\markup\ezxml\ezxml_t
+    const: name :@char
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_child(xml name)
@@ -201,7 +201,7 @@ ReadEzxmlChild:
 
 **Реализация C:** [ezxml.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-60)
 
-Источник: [ezxml.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:69060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69060) · [ezxml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:69060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69060)
+Источник: [ezxml.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:67641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641) · [ezxml.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:67641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -225,7 +225,7 @@ ezxml_t ezxml_cut ( ezxml_t xml )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_cut`](../document.lm2#L69002):**
+**Форма вызова [`ezxml_cut`](../document.lm2#L67583):**
 
 ```lm2
 document\markup\ezxml\ezxml_cut(input_xml)
@@ -238,7 +238,7 @@ document\markup\ezxml\ezxml_cut(input_xml)
 
 ```lm2
 ReadEzxmlCut:
-    document\markup\ezxml\ezxml_t: xml
+    xml :document\markup\ezxml\ezxml_t
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_cut(xml)
@@ -248,7 +248,7 @@ ReadEzxmlCut:
 
 **Реализация C:** [ezxml.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-966)
 
-Источник: [ezxml.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-965) · [ezxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68996) · [ezxml.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:68996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68996)
+Источник: [ezxml.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-965) · [ezxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:67577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67577) · [ezxml.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:67577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67577)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -272,7 +272,7 @@ const char * ezxml_error ( ezxml_t xml )
 
 **Нативный результат:** `const char *`.
 
-**Форма вызова [`ezxml_error`](../document.lm2#L69012):**
+**Форма вызова [`ezxml_error`](../document.lm2#L67593):**
 
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
@@ -287,7 +287,7 @@ document\markup\ezxml\ezxml_error(input_xml)
 
 **Реализация C:** [ezxml.c:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-827)
 
-Источник: [ezxml.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-826) · [ezxml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:69006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69006) · [ezxml.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:69006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69006)
+Источник: [ezxml.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-826) · [ezxml.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:67587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67587) · [ezxml.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:67587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67587)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -309,7 +309,7 @@ void ezxml_free ( ezxml_t xml )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`ezxml_free`](../document.lm2#L69031):**
+**Форма вызова [`ezxml_free`](../document.lm2#L67612):**
 
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
@@ -324,7 +324,7 @@ document\markup\ezxml\ezxml_free(input_xml)
 
 **Реализация C:** [ezxml.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-784)
 
-Источник: [ezxml.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-783) · [ezxml.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69026) · [ezxml.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69026)
+Источник: [ezxml.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-783) · [ezxml.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:67607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67607) · [ezxml.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:67607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67607)
 
 **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -355,7 +355,7 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 
 **Реализация C:** [ezxml.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-111)
 
-Источник: [ezxml.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-96) · [Описание LMX: documents_ezxml.lmx:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdocuments_ezxml.lmx&lang=ru#line-48) · [ezxml.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-102) · [Описание LMX: documents_ezxml.lmx:48](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdocuments_ezxml.lmx&lang=ru#line-48)
+Источник: [ezxml.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-96) · [ezxml.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-102)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -380,7 +380,7 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_idx`](../document.lm2#L69151):**
+**Форма вызова [`ezxml_idx`](../document.lm2#L67732):**
 
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
@@ -395,7 +395,7 @@ document\markup\ezxml\ezxml_idx(input_xml input_idx)
 
 **Реализация C:** [ezxml.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-69)
 
-Источник: [ezxml.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-67) · [ezxml.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:69142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69142) · [ezxml.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:69142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69142)
+Источник: [ezxml.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-67) · [ezxml.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:67723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67723) · [ezxml.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:67723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67723)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -421,7 +421,7 @@ ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_insert`](../document.lm2#L69137):**
+**Форма вызова [`ezxml_insert`](../document.lm2#L67718):**
 
 ```lm2
 document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
@@ -429,7 +429,7 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 
 **Реализация C:** [ezxml.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-849)
 
-Источник: [ezxml.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-848) · [ezxml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69128) · [ezxml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69128)
+Источник: [ezxml.c:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-848) · [ezxml.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:67709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67709) · [ezxml.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:67709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67709)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -453,7 +453,7 @@ ezxml_t ezxml_new ( const char * name )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_new`](../document.lm2#L68979):**
+**Форма вызова [`ezxml_new`](../document.lm2#L67572):**
 
 ```lm2
 document\markup\ezxml\ezxml_new(input_name)
@@ -461,7 +461,7 @@ document\markup\ezxml\ezxml_new(input_name)
 
 **Реализация C:** [ezxml.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-834)
 
-Источник: [ezxml.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-833) · [ezxml.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:68973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68973) · [ezxml.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:68973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68973)
+Источник: [ezxml.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-833) · [ezxml.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:67566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67566) · [ezxml.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:67566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67566)
 
 **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -485,7 +485,7 @@ ezxml_t ezxml_parse_fd ( int fd )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_fd`](../document.lm2#L69043):**
+**Форма вызова [`ezxml_parse_fd`](../document.lm2#L67624):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fd(input_fd)
@@ -493,7 +493,7 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 
 **Реализация C:** [ezxml.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-626)
 
-Источник: [ezxml.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-623) · [ezxml.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:69036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69036) · [ezxml.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-65) · [Адаптер LMX: document.lm2:69036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69036)
+Источник: [ezxml.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-623) · [ezxml.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:67617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67617) · [ezxml.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-65) · [Адаптер LMX: document.lm2:67617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67617)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -517,7 +517,7 @@ ezxml_t ezxml_parse_file ( const char * file )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_file`](../document.lm2#L68969):**
+**Форма вызова [`ezxml_parse_file`](../document.lm2#L67562):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_file(input_file)
@@ -530,7 +530,7 @@ document\markup\ezxml\ezxml_parse_file(input_file)
 
 ```lm2
 ReadEzxmlParseFile:
-    const: @char: file
+    const: file :@char
     return: document\markup\ezxml\ezxml_t
     run:
         return: document\markup\ezxml\ezxml_parse_file(file)
@@ -547,7 +547,7 @@ ReadEzxmlParseFile:
 
 **Реализация C:** [ezxml.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-656)
 
-Источник: [ezxml.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-655) · [ezxml.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:68963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68963) · [ezxml.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-68) · [Адаптер LMX: document.lm2:68963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68963)
+Источник: [ezxml.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-655) · [ezxml.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:67556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67556) · [ezxml.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-68) · [Адаптер LMX: document.lm2:67556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67556)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -571,7 +571,7 @@ ezxml_t ezxml_parse_fp ( FILE * fp )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_fp`](../document.lm2#L69191):**
+**Форма вызова [`ezxml_parse_fp`](../document.lm2#L67772):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_fp(input_fp)
@@ -579,7 +579,7 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 
 **Реализация C:** [ezxml.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-605)
 
-Источник: [ezxml.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-602) · [ezxml.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:69184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69184) · [ezxml.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:69184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69184)
+Источник: [ezxml.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-602) · [ezxml.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:67765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67765) · [ezxml.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:67765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67765)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -604,7 +604,7 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_parse_str`](../document.lm2#L69179):**
+**Форма вызова [`ezxml_parse_str`](../document.lm2#L67760):**
 
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
@@ -619,7 +619,7 @@ document\markup\ezxml\ezxml_parse_str(input_s input_len)
 
 **Реализация C:** [ezxml.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-470)
 
-Источник: [ezxml.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-469) · [ezxml.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:69169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69169) · [ezxml.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:69169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69169)
+Источник: [ezxml.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-469) · [ezxml.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:67750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67750) · [ezxml.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:67750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67750)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -644,7 +644,7 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 
 **Нативный результат:** `const char * *`.
 
-**Форма вызова [`ezxml_pi`](../document.lm2#L69080):**
+**Форма вызова [`ezxml_pi`](../document.lm2#L67661):**
 
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
@@ -659,7 +659,7 @@ document\markup\ezxml\ezxml_pi(input_xml input_target)
 
 **Реализация C:** [ezxml.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-124)
 
-Источник: [ezxml.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-122) · [ezxml.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:69072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69072) · [ezxml.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:69072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69072)
+Источник: [ezxml.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-122) · [ezxml.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:67653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67653) · [ezxml.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:67653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67653)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -685,7 +685,7 @@ ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_attr`](../document.lm2#L69107):**
+**Форма вызова [`ezxml_set_attr`](../document.lm2#L67688):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
@@ -693,7 +693,7 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 
 **Реализация C:** [ezxml.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-918)
 
-Источник: [ezxml.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-916) · [ezxml.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:69097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69097) · [ezxml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:69097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69097)
+Источник: [ezxml.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-916) · [ezxml.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:67678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67678) · [ezxml.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:67678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67678)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -718,7 +718,7 @@ ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_flag`](../document.lm2#L69164):**
+**Форма вызова [`ezxml_set_flag`](../document.lm2#L67745):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
@@ -726,7 +726,7 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 
 **Реализация C:** [ezxml.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-959)
 
-Источник: [ezxml.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-958) · [ezxml.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69156) · [ezxml.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-148) · [Адаптер LMX: document.lm2:69156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69156)
+Источник: [ezxml.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-958) · [ezxml.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:67737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67737) · [ezxml.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-148) · [Адаптер LMX: document.lm2:67737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67737)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -751,7 +751,7 @@ ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 
 **Нативный результат:** `ezxml_t`.
 
-**Форма вызова [`ezxml_set_txt`](../document.lm2#L69092):**
+**Форма вызова [`ezxml_set_txt`](../document.lm2#L67673):**
 
 ```lm2
 document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
@@ -759,7 +759,7 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 
 **Реализация C:** [ezxml.c:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-907)
 
-Источник: [ezxml.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-906) · [ezxml.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-132) · [Адаптер LMX: document.lm2:69084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69084) · [ezxml.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:69084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69084)
+Источник: [ezxml.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-906) · [ezxml.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-132) · [Адаптер LMX: document.lm2:67665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67665) · [ezxml.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:67665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67665)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)
 
@@ -783,7 +783,7 @@ char * ezxml_toxml ( ezxml_t xml )
 
 **Нативный результат:** `char *`.
 
-**Форма вызова [`ezxml_toxml`](../document.lm2#L69022):**
+**Форма вызова [`ezxml_toxml`](../document.lm2#L67603):**
 
 ```lm2
 document\markup\ezxml\ezxml_toxml(input_xml)
@@ -791,6 +791,6 @@ document\markup\ezxml\ezxml_toxml(input_xml)
 
 **Реализация C:** [ezxml.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-745)
 
-Источник: [ezxml.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-743) · [ezxml.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69016) · [ezxml.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:69016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69016)
+Источник: [ezxml.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-743) · [ezxml.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:67597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67597) · [ezxml.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:67597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67597)
 
 **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: XML](https://ru.wikipedia.org/wiki/XML) · [Исходники автора: ezxml](https://sourceforge.net/projects/ezxml/files/)

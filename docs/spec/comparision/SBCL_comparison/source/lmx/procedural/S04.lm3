@@ -2,17 +2,17 @@ Example:
     []int: quantities prices
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        int: count := length(quantities)
+        throws: copy(@(sys.resize\throws))
+        count :int length(quantities)
         if: length(prices) < count
             count := length(prices)
-        []int: totals := []
-        sys\resize(totals count)
+        totals :[]int []
+        sys.resize(totals count)
         int:
             total := 0
             i := 0
         while: i < count
-            int: value := quantities[i] * prices[i]
+            value :int (quantities[i] * prices[i])
             totals[i] := value
             total += value
             i += 1

@@ -4,8 +4,8 @@ include: "../bindings/extensions/base_libtommath.lm2"
 HundredBitInteger:
     return: int
     run:
-        number\bigint\libtommath\mp_int: value
-        [32]char: text
+        value :number\bigint\libtommath\mp_int
+        text :[32]char
         Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
         Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
         Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())

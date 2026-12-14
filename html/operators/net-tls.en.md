@@ -12,7 +12,7 @@ TLS protects an underlying transport connection. Prepare settings and trusted ce
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
-| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L32866) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
+| Mbed TLS | [Help](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Example](../../docs/core_catalog/bindings/help/base_mbedtls.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L31798) | TLS, X.509 and cryptographic primitives with explicit context lifecycles and build-time feature selection. |
 
 ## Contents
 
@@ -41,9 +41,9 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buf_len`, `olen` | Context_save writes state into buf of capacity buf_len and reports required/written length through olen; success resets ssl, which no longer represents the saved connection. Context_load reads len bytes from buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF reads secret of length slen, label, and random data of length rlen; prf selects the algorithm and dstbuf receives dlen bytes. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32907)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L32907):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
@@ -51,15 +51,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ciphersuites.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1862)
 
-  Source: [ssl_ciphersuites.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-464) · [LMX adapter: net.lm2:32902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32902)
+  Source: [ssl_ciphersuites.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-464) · [LMX adapter: net.lm2:31835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31835)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3338ccb25d7041a2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32885)
+- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L32885):**
+  **Call shape [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
@@ -67,19 +67,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ciphersuites.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1842)
 
-  Source: [ssl_ciphersuites.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-463) · [LMX adapter: net.lm2:32880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32880)
+  Source: [ssl_ciphersuites.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-463) · [LMX adapter: net.lm2:31813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31813)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_935e8501d1dce361).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33667)
+- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
 
   Set the supported Application Layer Protocols.
 
   **Result:** 0 on success, or MBEDTLS_ERR_SSL_BAD_INPUT_DATA.
 
-  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L33667):**
+  **Call shape [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
@@ -87,17 +87,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2895)
 
-  Source: [ssl.h:4302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4302) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4314) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
+  Source: [ssl.h:4302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4302) · [LMX adapter: net.lm2:32061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32061) · [ssl.h:4314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4314) · [LMX adapter: net.lm2:32061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32061)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_83efa9ea40a5edff).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L34248)
+- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
 
   Configure asynchronous private key operation callbacks.
 
-  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L34248):**
+  **Call shape [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
@@ -113,17 +113,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3121)
 
-  Source: [ssl.h:2976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2976) · [LMX adapter: net.lm2:34225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34225) · [ssl.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3006) · [LMX adapter: net.lm2:34225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34225)
+  Source: [ssl.h:2976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2976) · [LMX adapter: net.lm2:32630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32630) · [ssl.h:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3006) · [LMX adapter: net.lm2:32630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9edee5b021cad9a7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L34107)
+- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
 
   Set the trusted certificate callback.
 
-  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L34107):**
+  **Call shape [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
@@ -178,17 +178,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1910)
 
-  Source: [ssl.h:3641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3641) · [LMX adapter: net.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34098) · [ssl.h:3692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3692) · [LMX adapter: net.lm2:34098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34098)
+  Source: [ssl.h:3641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3641) · [LMX adapter: net.lm2:32503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32503) · [ssl.h:3692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3692) · [LMX adapter: net.lm2:32503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32503)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_636168f3d6784d04).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34310)
+- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
 
   Set the data required to verify peer certificate
 
-  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34310):**
+  **Call shape [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
@@ -205,13 +205,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1894)
 
-  Source: [ssl.h:3605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3605) · [LMX adapter: net.lm2:34301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34301) · [ssl.h:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3616) · [LMX adapter: net.lm2:34301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34301)
+  Source: [ssl.h:3605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3605) · [LMX adapter: net.lm2:32706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32706) · [ssl.h:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3616) · [LMX adapter: net.lm2:32706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_99e0bffd0e9bad2c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L34331)
+- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
 
   Specify the length of Connection IDs for incoming encrypted DTLS records, as well as the behaviour on unexpected CIDs.
 
@@ -219,7 +219,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if `len`
   is too large.
 
-  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L34331):**
+  **Call shape [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
@@ -244,17 +244,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-82)
 
-  Source: [ssl_tls.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-80) · [ssl.h:3555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3555) · [LMX adapter: net.lm2:34315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34315)
+  Source: [ssl_tls.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-80) · [ssl.h:3555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3555) · [LMX adapter: net.lm2:32720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32720)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_beea4094105e208d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33700)
+- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
 
   Set the list of allowed ciphersuites and the preference order. First in the list has the highest preference.
 
-  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33700):**
+  **Call shape [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
@@ -298,17 +298,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1800)
 
-  Source: [ssl.h:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3461) · [LMX adapter: net.lm2:33692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33692) · [ssl.h:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3502) · [LMX adapter: net.lm2:33692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33692)
+  Source: [ssl.h:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3461) · [LMX adapter: net.lm2:32097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32097) · [ssl.h:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3502) · [LMX adapter: net.lm2:32097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32097)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_575a324f28f19b2b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L34149)
+- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
 
   Set the allowed curves in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L34149):**
+  **Call shape [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
@@ -361,17 +361,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2765)
 
-  Source: [ssl_tls.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2757) · [ssl.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3954) · [LMX adapter: net.lm2:34141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34141)
+  Source: [ssl_tls.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2757) · [ssl.h:3954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3954) · [LMX adapter: net.lm2:32546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32546)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_28875745a6781058).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33993)
+- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
 
   Set the debug callback
 
-  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L33993):**
+  **Call shape [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
@@ -391,19 +391,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1692)
 
-  Source: [ssl.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2270) · [LMX adapter: net.lm2:33984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33984) · [ssl.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2284) · [LMX adapter: net.lm2:33984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33984)
+  Source: [ssl.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2270) · [LMX adapter: net.lm2:32389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32389) · [ssl.h:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2284) · [LMX adapter: net.lm2:32389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32389)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f251fdbbd8f9ebf1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33745)
+- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
 
   Set the Diffie-Hellman public P and G values from big-endian binary presentations. (Default values: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L33745):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
@@ -411,19 +411,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2682)
 
-  Source: [ssl.h:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3910) · [LMX adapter: net.lm2:33729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33729) · [ssl.h:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3923) · [LMX adapter: net.lm2:33729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33729)
+  Source: [ssl.h:3910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3910) · [LMX adapter: net.lm2:32134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32134) · [ssl.h:3923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3923) · [LMX adapter: net.lm2:32134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_456cdf4bbaeb4793).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L34206)
+- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
 
   Set the Diffie-Hellman public P and G values, read from existing context (server-side only)
 
   **Result:** 0 if successful
 
-  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L34206):**
+  **Call shape [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
@@ -431,17 +431,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2701)
 
-  Source: [ssl.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3927) · [LMX adapter: net.lm2:34197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34197) · [ssl.h:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3936) · [LMX adapter: net.lm2:34197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34197)
+  Source: [ssl.h:3927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3927) · [LMX adapter: net.lm2:32602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32602) · [ssl.h:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3936) · [LMX adapter: net.lm2:32602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32602)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d8d62ef6d03e5580).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34361)
+- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
 
   Set the minimum length for Diffie-Hellman parameters. (Client-side only.) (Default: 1024 bits.)
 
-  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L34361):**
+  **Call shape [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
@@ -456,17 +456,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2725)
 
-  Source: [ssl_tls.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2722) · [ssl.h:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3940) · [LMX adapter: net.lm2:34354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34354)
+  Source: [ssl_tls.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2722) · [ssl.h:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3940) · [LMX adapter: net.lm2:32759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32759)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fc09e4af65bfeac0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34180)
+- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34180):**
+  **Call shape [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
@@ -481,19 +481,19 @@ The following methods operate on the selected family’s state and data.
 
   </details>
 
-  **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:34172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34172)
+  **Implementation in header:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577)
 
-  Source: [ssl.h:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3621) · [LMX adapter: net.lm2:34172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34172) · [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:34172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34172)
+  Source: [ssl.h:3621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3621) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577) · [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3633) · [LMX adapter: net.lm2:32577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32577)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_95ffe9d92893b6e1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33651)
+- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
 
   Enable or disable anti-replay protection for DTLS. (DTLS only, no effect on TLS.) Default: enabled.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L33651):**
+  **Call shape [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
@@ -513,17 +513,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1642)
 
-  Source: [ssl.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3149) · [LMX adapter: net.lm2:33644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33644) · [ssl.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3164) · [LMX adapter: net.lm2:33644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33644)
+  Source: [ssl.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3149) · [LMX adapter: net.lm2:32049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32049) · [ssl.h:3164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3164) · [LMX adapter: net.lm2:32049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0e91d0d2ca784c53).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L34373)
+- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
 
   Set a limit on the number of records with a bad MAC before terminating the connection. (DTLS only, no effect on TLS.) Default: 0 (disabled).
 
-  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L34373):**
+  **Call shape [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
@@ -550,17 +550,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1648)
 
-  Source: [ssl.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3167) · [LMX adapter: net.lm2:34365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34365) · [ssl.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3190) · [LMX adapter: net.lm2:34365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34365)
+  Source: [ssl.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3167) · [LMX adapter: net.lm2:32770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32770) · [ssl.h:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3190) · [LMX adapter: net.lm2:32770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32770)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8d244d84ae50caae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L34264)
+- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
 
   Register callbacks for DTLS cookies (Server only. DTLS only.)
 
-  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L34264):**
+  **Call shape [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
@@ -592,13 +592,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls12_server.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-68)
 
-  Source: [ssl.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3090) · [LMX adapter: net.lm2:34253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34253) · [ssl.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3118) · [LMX adapter: net.lm2:34253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34253)
+  Source: [ssl.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3090) · [LMX adapter: net.lm2:32658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32658) · [ssl.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3118) · [LMX adapter: net.lm2:32658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32658)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_035ba72b033d8629).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L34167)
+- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
 
   Set the supported DTLS-SRTP protection profiles.
 
@@ -606,7 +606,7 @@ The following methods operate on the selected family’s state and data.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA when the list of
   protection profiles is incorrect.
 
-  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L34167):**
+  **Call shape [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
@@ -614,17 +614,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2952)
 
-  Source: [ssl.h:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4362) · [LMX adapter: net.lm2:34154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34154) · [ssl.h:4381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4381) · [LMX adapter: net.lm2:34154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34154)
+  Source: [ssl.h:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4362) · [LMX adapter: net.lm2:32559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32559) · [ssl.h:4381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4381) · [LMX adapter: net.lm2:32559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32559)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_236598e8b073a198).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33840)
+- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
 
   Set the early data mode Default: disabled on server and client
 
-  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L33840):**
+  **Call shape [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
@@ -632,17 +632,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1814)
 
-  Source: [ssl.h:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2174) · [LMX adapter: net.lm2:33824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33824) · [ssl.h:2200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2200) · [LMX adapter: net.lm2:33824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33824)
+  Source: [ssl.h:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2174) · [LMX adapter: net.lm2:32229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32229) · [ssl.h:2200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2200) · [LMX adapter: net.lm2:32229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32229)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4b3d70f72276dfa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33851)
+- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
 
   Set the current endpoint type
 
-  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33851):**
+  **Call shape [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
@@ -657,17 +657,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1631)
 
-  Source: [ssl_tls.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1628) · [ssl.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2108) · [LMX adapter: net.lm2:33844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33844)
+  Source: [ssl_tls.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1628) · [ssl.h:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2108) · [LMX adapter: net.lm2:32249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32249)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b70d269742e02fdc).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L33629)
+- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
 
   Enable or disable Extended Master Secret negotiation. (Default: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L33629):**
+  **Call shape [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
@@ -684,17 +684,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3026)
 
-  Source: [ssl.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4539) · [LMX adapter: net.lm2:33622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33622) · [ssl.h:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4550) · [LMX adapter: net.lm2:33622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33622)
+  Source: [ssl.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4539) · [LMX adapter: net.lm2:32027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32027) · [ssl.h:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4550) · [LMX adapter: net.lm2:32027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32027)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5686907876a2099b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33778)
+- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
 
   Set the allowed groups in order of preference.
 
-  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L33778):**
+  **Call shape [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
@@ -738,19 +738,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2777)
 
-  Source: [ssl_tls.c:2774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2774) · [ssl.h:4000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4000) · [LMX adapter: net.lm2:33770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33770)
+  Source: [ssl_tls.c:2774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2774) · [ssl.h:4000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4000) · [LMX adapter: net.lm2:32175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32175)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_76a7427e60b16453).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L34349)
+- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
 
   Set the maximum fragment length to emit and/or negotiate. (Typical: the smaller of #MBEDTLS_SSL_IN_CONTENT_LEN and #MBEDTLS_SSL_OUT_CONTENT_LEN, usually `2^14` bytes) (Server: set maximum fragment length to emit, usually negotiated by the client during handshake) (Client: set maximum fragment length to emit *and* negotiate with the server during handshake) (Default: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
   **Result:** 0 if successful or MBEDTLS_ERR_SSL_BAD_INPUT_DATA
 
-  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L34349):**
+  **Call shape [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
@@ -797,17 +797,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3033)
 
-  Source: [ssl.h:4568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4568) · [LMX adapter: net.lm2:34336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34336) · [ssl.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4606) · [LMX adapter: net.lm2:34336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34336)
+  Source: [ssl.h:4568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4568) · [LMX adapter: net.lm2:32741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32741) · [ssl.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4606) · [LMX adapter: net.lm2:32741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32741)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_045f75a2976a6e08).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33876)
+- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
 
   Pick the ciphersuites order according to the second parameter in the SSL Server module (MBEDTLS_SSL_SRV_C). (Default, if never called: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
-  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L33876):**
+  **Call shape [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
@@ -815,17 +815,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls12_server.c:4306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-4306)
 
-  Source: [ssl.h:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4610) · [LMX adapter: net.lm2:33867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33867) · [ssl.h:4619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4619) · [LMX adapter: net.lm2:33867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33867)
+  Source: [ssl.h:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4610) · [LMX adapter: net.lm2:32272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32272) · [ssl.h:4619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4619) · [LMX adapter: net.lm2:32272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32272)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4dcd35d4717429d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L34220)
+- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
 
   Set the random number generator callback
 
-  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L34220):**
+  **Call shape [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
@@ -842,17 +842,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1684)
 
-  Source: [ssl.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2255) · [LMX adapter: net.lm2:34211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34211) · [ssl.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2266) · [LMX adapter: net.lm2:34211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34211)
+  Source: [ssl.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2255) · [LMX adapter: net.lm2:32616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32616) · [ssl.h:2266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2266) · [LMX adapter: net.lm2:32616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32616)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c4441e224880d7ce).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33792)
+- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
 
   Configure allowed signature algorithms for use in TLS key exchange.
 
-  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L33792):**
+  **Call shape [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
@@ -871,17 +871,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2745)
 
-  Source: [ssl_tls.c:2744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2744) · [ssl.h:4077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4077) · [LMX adapter: net.lm2:33782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33782)
+  Source: [ssl_tls.c:2744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2744) · [ssl.h:4077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4077) · [LMX adapter: net.lm2:32187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32187)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_56116e47fd87ab04).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33712)
+- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
 
   Set the allowed hashes for signatures during the handshake.
 
-  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L33712):**
+  **Call shape [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
@@ -920,17 +920,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2737)
 
-  Source: [ssl_tls.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2734) · [ssl.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4042) · [LMX adapter: net.lm2:33704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33704)
+  Source: [ssl_tls.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2734) · [ssl.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4042) · [LMX adapter: net.lm2:32109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32109)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dc2280a87ea9452a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33927)
+- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
 
   Set the transport type (TLS or DTLS). Default: TLS
 
-  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L33927):**
+  **Call shape [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
@@ -949,13 +949,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1636)
 
-  Source: [ssl.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2129) · [LMX adapter: net.lm2:33919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33919) · [ssl.h:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2143) · [LMX adapter: net.lm2:33919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33919)
+  Source: [ssl.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2129) · [LMX adapter: net.lm2:32324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32324) · [ssl.h:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2143) · [LMX adapter: net.lm2:32324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32324)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a9686cb055999dbb).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L34493)
+- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
 
   Load serialized connection data to an SSL context.
 
@@ -965,7 +965,7 @@ The following methods operate on the selected family’s state and data.
   comes from a different Mbed TLS version or build.
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA if input data is invalid.
 
-  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L34493):**
+  **Call shape [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
@@ -1055,13 +1055,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5599)
 
-  Source: [ssl_tls.c:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5596) · [ssl.h:5678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5678) · [LMX adapter: net.lm2:34478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34478)
+  Source: [ssl_tls.c:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5596) · [ssl.h:5678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5678) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b740677474e23180).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34943)
+- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
 
   Save an active connection as serialized data in a buffer. This allows the freeing or re-using of the SSL context while still picking up the connection later in a way that it entirely transparent to the peer.
 
@@ -1074,7 +1074,7 @@ The following methods operate on the selected family’s state and data.
   or the connection does not use DTLS 1.2 with an AEAD
   ciphersuite, or renegotiation is enabled.
 
-  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L34943):**
+  **Call shape [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
@@ -1171,15 +1171,15 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5127)
 
-  Source: [ssl_tls.c:5089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5089) · [ssl.h:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5604) · [LMX adapter: net.lm2:34923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34923)
+  Source: [ssl_tls.c:5089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5089) · [ssl.h:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5604) · [LMX adapter: net.lm2:33328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33328)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d355874ce8776f86).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L35166)
+- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
 
-  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L35166):**
+  **Call shape [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
@@ -1187,19 +1187,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation — source variants:** [ssl_ciphersuites.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1796) · [ssl_ciphersuites.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1814)
 
-  Source: [ssl_ciphersuites.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-461) · [LMX adapter: net.lm2:35161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35161)
+  Source: [ssl_ciphersuites.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-461) · [LMX adapter: net.lm2:33566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33566)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf03703c910fc4c0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L33471)
+- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
 
   TLS-PRF function for key derivation.
 
   **Result:** 0 on success. An SSL specific error on failure.
 
-  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L33471):**
+  **Call shape [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
@@ -1207,7 +1207,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-469)
 
-  Source: [ssl.h:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5827) · [LMX adapter: net.lm2:33450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33450) · [ssl.h:5842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5842) · [LMX adapter: net.lm2:33450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33450)
+  Source: [ssl.h:5827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5827) · [LMX adapter: net.lm2:31855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31855) · [ssl.h:5842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5842) · [LMX adapter: net.lm2:31855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31855)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8dc63f728a2243a3).
 
@@ -1224,46 +1224,46 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value enables SRTP MKI; mki_value holds a key identifier of mki_len bytes. |
 | `enabled`, `own_cid`, `own_cid_len` | get_own_cid outputs receive the CID-enabled flag, bytes, and length. own_cid has MBEDTLS_SSL_CID_IN_LEN_MAX capacity. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L35187)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L35187):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
-  **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:35181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35181)
+  **Implementation in header:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33586)
 
-  Source: [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:35181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35181)
+  Source: [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33586)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1c862de0c6bdf45a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L35177)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L35177):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
 
-  **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:35171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35171)
+  **Implementation in header:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33576)
 
-  Source: [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:35171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35171)
+  Source: [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33576)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9f976055b824ec16).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L35220)
+- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
 
   Retrieve the configuration data set by mbedtls_ssl_conf_async_private_cb().
 
   **Result:** The configuration data set by
   mbedtls_ssl_conf_async_private_cb().
 
-  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L35220):**
+  **Call shape [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
@@ -1271,40 +1271,40 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3136)
 
-  Source: [ssl.h:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3013) · [LMX adapter: net.lm2:35213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35213) · [ssl.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3021) · [LMX adapter: net.lm2:35213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35213)
+  Source: [ssl.h:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3013) · [LMX adapter: net.lm2:33618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33618) · [ssl.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3021) · [LMX adapter: net.lm2:33618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33618)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fef002cc15ab010a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L35209)
+- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
 
   Get the current endpoint type
 
   **Result:** Endpoint type, either MBEDTLS_SSL_IS_CLIENT
   or MBEDTLS_SSL_IS_SERVER
 
-  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L35209):**
+  **Call shape [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
-  **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:35202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35202)
+  **Implementation in header:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607)
 
-  Source: [ssl.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2116) · [LMX adapter: net.lm2:35202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35202) · [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:35202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35202)
+  Source: [ssl.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2116) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607) · [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33607)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6b9ebe2a57d44dcc).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35432)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
 
   Retrieve the user data in an SSL configuration as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35432):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
@@ -1320,21 +1320,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:35425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35425)
+  **Implementation in header:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830)
 
-  Source: [ssl.h:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2896) · [LMX adapter: net.lm2:35425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35425) · [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:35425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35425)
+  Source: [ssl.h:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2896) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830) · [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2906) · [LMX adapter: net.lm2:33830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33830)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6978dad60671b81e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L35421)
+- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
 
   Retrieve the user data in an SSL configuration as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L35421):**
+  **Call shape [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
@@ -1350,19 +1350,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:35414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35414)
+  **Implementation in header:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819)
 
-  Source: [ssl.h:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2880) · [LMX adapter: net.lm2:35414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35414) · [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:35414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35414)
+  Source: [ssl.h:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2880) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819) · [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2890) · [LMX adapter: net.lm2:33819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33819)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8b056455ebcbac4f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L34397)
+- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
 
   Set the maximum amount of 0-RTT data in bytes Default: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE
 
-  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L34397):**
+  **Call shape [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
@@ -1392,17 +1392,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1821)
 
-  Source: [ssl.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2204) · [LMX adapter: net.lm2:34390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34390) · [ssl.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2228) · [LMX adapter: net.lm2:34390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34390)
+  Source: [ssl.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2204) · [LMX adapter: net.lm2:32795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32795) · [ssl.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2228) · [LMX adapter: net.lm2:32795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32795)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7d1ac4a11c210731).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L34063)
+- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L34063):**
+  **Call shape [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
@@ -1417,19 +1417,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055)
+  **Implementation in header:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
 
-  Source: [ssl.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4448) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055) · [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055)
+  Source: [ssl.h:4448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4448) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460) · [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4460) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5ad3b61b879d62d9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33954)
+- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
 
   Set the maximum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L33954):**
+  **Call shape [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
@@ -1450,17 +1450,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2999)
 
-  Source: [ssl.h:4427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4427) · [LMX adapter: net.lm2:33944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33944) · [ssl.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4444) · [LMX adapter: net.lm2:33944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33944)
+  Source: [ssl.h:4427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4427) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349) · [ssl.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4444) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2bf02a9c1d512f2e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L34071)
+- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
 
   Set the minimum supported version sent from the client side and/or accepted at the server side.
 
-  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L34071):**
+  **Call shape [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
@@ -1475,19 +1475,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055)
+  **Implementation in header:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
 
-  Source: [ssl.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4505) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055) · [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:34055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34055)
+  Source: [ssl.h:4505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4505) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460) · [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4517) · [LMX adapter: net.lm2:32460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32460)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_850a5aa1e4685be1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33963)
+- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
 
   Set the minimum accepted SSL/TLS protocol version
 
-  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L33963):**
+  **Call shape [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
@@ -1526,17 +1526,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3004)
 
-  Source: [ssl.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4467) · [LMX adapter: net.lm2:33944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33944) · [ssl.h:4501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4501) · [LMX adapter: net.lm2:33944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33944)
+  Source: [ssl.h:4467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4467) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349) · [ssl.h:4501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4501) · [LMX adapter: net.lm2:32349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32349)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0718942e0dc46e19).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33915)
+- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
 
   Manage support for mki(master key id) value in use_srtp extension. MKI is an optional part of SRTP used for key management and re-keying. See RFC3711 section 3.1 for details. The default value is #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
-  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L33915):**
+  **Call shape [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
@@ -1544,19 +1544,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2929)
 
-  Source: [ssl.h:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4346) · [LMX adapter: net.lm2:33905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33905) · [ssl.h:4359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4359) · [LMX adapter: net.lm2:33905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33905)
+  Source: [ssl.h:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4346) · [LMX adapter: net.lm2:32310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32310) · [ssl.h:4359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4359) · [LMX adapter: net.lm2:32310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32310)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_74e5bd03726241c8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L35321)
+- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
 
   Return the SSL configuration structure associated with the given SSL context.
 
   **Result:** Pointer to the SSL configuration associated with `ssl.`
 
-  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L35321):**
+  **Call shape [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
@@ -1570,15 +1570,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:35314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35314)
+  **Implementation in header:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719)
 
-  Source: [ssl.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2288) · [LMX adapter: net.lm2:35314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35314) · [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:35314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35314)
+  Source: [ssl.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2288) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719) · [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2298) · [LMX adapter: net.lm2:33719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33719)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a383c763e28b1a0b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34959)
+- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
 
   Set the mki_value for the current DTLS-SRTP session.
 
@@ -1586,7 +1586,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_ERR_SSL_BAD_INPUT_DATA
   #MBEDTLS_ERR_SSL_FEATURE_UNAVAILABLE
 
-  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L34959):**
+  **Call shape [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
@@ -1604,19 +1604,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2935)
 
-  Source: [ssl.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4385) · [LMX adapter: net.lm2:34948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34948) · [ssl.h:4401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4401) · [LMX adapter: net.lm2:34948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34948)
+  Source: [ssl.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4385) · [LMX adapter: net.lm2:33353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33353) · [ssl.h:4401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4401) · [LMX adapter: net.lm2:33353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33353)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_746d5dc7eeae7f45).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L35233)
+- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
 
   Get the name of the negotiated Application Layer Protocol. This function should be called after the handshake is completed.
 
   **Result:** Protocol name, or NULL if no protocol was negotiated.
 
-  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L35233):**
+  **Call shape [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
@@ -1624,13 +1624,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2922)
 
-  Source: [ssl.h:4316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4316) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225) · [ssl.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4325) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225)
+  Source: [ssl.h:4316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4316) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4325) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_50148febf4a6ceb3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L35310)
+- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
 
   Retrieve the asynchronous operation user context.
 
@@ -1639,7 +1639,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_set_async_operation_data() has not yet been
   called during the current handshake, this function returns
 
-  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L35310):**
+  **Call shape [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
@@ -1657,20 +1657,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3141)
 
-  Source: [ssl.h:3023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3023) · [LMX adapter: net.lm2:35301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35301) · [ssl.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3037) · [LMX adapter: net.lm2:35301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35301)
+  Source: [ssl.h:3023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3023) · [LMX adapter: net.lm2:33706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33706) · [ssl.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3037) · [LMX adapter: net.lm2:33706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33706)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23eb3b692f81f948).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L35346)
+- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
 
   Return the number of application data bytes remaining to be read from the current record.
 
   **Result:** How many bytes are available in the application
   data record read buffer.
 
-  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L35346):**
+  **Call shape [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
@@ -1690,19 +1690,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_msg.c:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5588)
 
-  Source: [ssl_msg.c:5585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5585) · [ssl.h:4852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4852) · [LMX adapter: net.lm2:35339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35339)
+  Source: [ssl_msg.c:5585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5585) · [ssl.h:4852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4852) · [LMX adapter: net.lm2:33744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33744)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6172b6075fb989a5).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L35240)
+- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
 
   Return the name of the current ciphersuite
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L35240):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
@@ -1710,19 +1710,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3184)
 
-  Source: [ssl.h:4892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4892) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225) · [ssl.h:4899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4899) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225)
+  Source: [ssl.h:4892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4892) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4899) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d5fd9f597860cbd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32876)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
 
   Return the ID of the ciphersuite associated with the given name
 
   **Result:** the ID with the ciphersuite or 0 if not found
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L32876):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
@@ -1730,19 +1730,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_ciphersuites.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1890)
 
-  Source: [ssl.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2043) · [LMX adapter: net.lm2:32869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32869) · [ssl.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2051) · [LMX adapter: net.lm2:32869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32869)
+  Source: [ssl.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2043) · [LMX adapter: net.lm2:31802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31802) · [ssl.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2051) · [LMX adapter: net.lm2:31802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31802)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_91a400a77cbc5c84).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L35265)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
 
   Return the id of the current ciphersuite
 
   **Result:** a ciphersuite id
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L35265):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
@@ -1750,19 +1750,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3175)
 
-  Source: [ssl.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4883) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251) · [ssl.h:4890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4890) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251)
+  Source: [ssl.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4883) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4890) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d35309cea96c41a1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32897)
+- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
 
   Return the name of the ciphersuite associated with the given ID
 
   **Result:** a string containing the ciphersuite name
 
-  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L32897):**
+  **Call shape [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
@@ -1770,13 +1770,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_ciphersuites.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1877)
 
-  Source: [ssl.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2033) · [LMX adapter: net.lm2:32890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32890) · [ssl.h:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2041) · [LMX adapter: net.lm2:32890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32890)
+  Source: [ssl.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2033) · [LMX adapter: net.lm2:31823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31823) · [ssl.h:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2041) · [LMX adapter: net.lm2:31823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31823)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4ffa4f0e043501b9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L35486)
+- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
 
   Get the status of the negotiation of the use of early data.
 
@@ -1800,7 +1800,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   mbedtls_ssl_write_early_data() as ordinary post-handshake
   application data by calling mbedtls_ssl_write().
 
-  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L35486):**
+  **Call shape [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
@@ -1808,20 +1808,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls13_client.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=en#line-2347)
 
-  Source: [ssl.h:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5565) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465) · [ssl.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5591) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl.h:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5565) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5591) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0100501611ea13cf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34804)
+- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
 
   Get information about our request for usage of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L34804):**
+  **Call shape [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
@@ -1843,35 +1843,35 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-132)
 
-  Source: [ssl.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2434) · [LMX adapter: net.lm2:34786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34786) · [ssl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2463) · [LMX adapter: net.lm2:34786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34786)
+  Source: [ssl.h:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2434) · [LMX adapter: net.lm2:33191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33191) · [ssl.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2463) · [LMX adapter: net.lm2:33191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33191)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d765d7283e12cfd7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L33337)
+- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
 
-  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L33337):**
+  **Call shape [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
 
-  **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:33332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33332)
+  **Implementation in header:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31845)
 
-  Source: [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:33332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33332)
+  Source: [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31845)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4dee9d12cbe5c8c2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35563)
+- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
 
   Retrieve the user data in an SSL context as an integer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35563):**
+  **Call shape [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
@@ -1887,21 +1887,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:35556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35556)
+  **Implementation in header:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961)
 
-  Source: [ssl.h:2959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2959) · [LMX adapter: net.lm2:35556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35556) · [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:35556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35556)
+  Source: [ssl.h:2959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2959) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961) · [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2969) · [LMX adapter: net.lm2:33961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33961)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a1425638fdc2ff2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L35552)
+- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
 
   Retrieve the user data in an SSL context as a pointer.
 
   **Result:** The current value of the user data.
 
-  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L35552):**
+  **Call shape [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
@@ -1917,21 +1917,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:35545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35545)
+  **Implementation in header:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950)
 
-  Source: [ssl.h:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2943) · [LMX adapter: net.lm2:35545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35545) · [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:35545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35545)
+  Source: [ssl.h:2943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2943) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950) · [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2953) · [LMX adapter: net.lm2:33950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33950)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3da6c841da593ff3).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L35247)
+- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
 
   Return the current TLS version
 
   **Result:** a string containing the TLS version
 
-  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L35247):**
+  **Call shape [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
@@ -1943,27 +1943,27 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `mbedtls_ssl_get_version` and check it before accessing the data.
 
   ```lm2
-  const: @char: address := net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
-  int: hasAddress := address != 0
+  const: address :@char net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
   **C implementation:** [ssl_tls.c:3193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3193)
 
-  Source: [ssl.h:4919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4919) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225) · [ssl.h:4926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4926) · [LMX adapter: net.lm2:35225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35225)
+  Source: [ssl.h:4919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4919) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630) · [ssl.h:4926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4926) · [LMX adapter: net.lm2:33630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33630)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_02859286543d80c9).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L35297)
+- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
 
   Return the (D)TLS protocol version negotiated in the given connection.
 
   **Result:** The negotiated protocol version.
 
-  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L35297):**
+  **Call shape [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
@@ -1978,9 +1978,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:35290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35290)
+  **Implementation in header:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695)
 
-  Source: [ssl.h:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4902) · [LMX adapter: net.lm2:35290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35290) · [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:35290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35290)
+  Source: [ssl.h:4902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4902) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695) · [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4913) · [LMX adapter: net.lm2:33695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33695)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3c1138d6a45cb1bb).
 
@@ -1999,11 +1999,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable and own_cid configure the local CID. info/ilen supplies the client transport ID for DTLS cookies. allow_packing permits record packing; mtu limits datagram byte size. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | The current handshake receives a trust chain/CRL and CA hints. EC-JPAKE takes password pw of pw_len bytes or opaque key ID pwd. |
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34433)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
 
   Set the user data in an SSL configuration to an integer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L34433):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
@@ -2016,19 +2016,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:34426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34426)
+  **Implementation in header:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831)
 
-  Source: [ssl.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2866) · [LMX adapter: net.lm2:34426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34426) · [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:34426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34426)
+  Source: [ssl.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2866) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831) · [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2873) · [LMX adapter: net.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32831)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ab04621720bcbf2c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34119)
+- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
 
   Set the user data in an SSL configuration to a pointer.
 
-  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34119):**
+  **Call shape [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
@@ -2044,22 +2044,22 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:34112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34112)
+  **Implementation in header:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517)
 
-  Source: [ssl.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2849) · [LMX adapter: net.lm2:34112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34112) · [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:34112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34112)
+  Source: [ssl.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2849) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517) · [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2859) · [LMX adapter: net.lm2:32517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32517)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_27e770f665a69aae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33979)
+- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
 
   Load reasonable default SSL configuration values. (You need to call mbedtls_ssl_config_init() first.)
 
   **Result:** 0 if successful, or
   MBEDTLS_ERR_XXX_ALLOC_FAILED on memory allocation error.
 
-  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L33979):**
+  **Call shape [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
@@ -2076,17 +2076,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:5927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5927)
 
-  Source: [ssl_tls.c:5924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5924) · [ssl.h:5784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5784) · [LMX adapter: net.lm2:33968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33968)
+  Source: [ssl_tls.c:5924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5924) · [ssl.h:5784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5784) · [LMX adapter: net.lm2:32373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32373)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c557f7a29541c419).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L35073)
+- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
 
   Set expiration delay for cookies (Default MBEDTLS_SSL_COOKIE_TIMEOUT)
 
-  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L35073):**
+  **Call shape [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
@@ -2094,17 +2094,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cookie.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-80)
 
-  Source: [ssl_cookie.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-76) · [LMX adapter: net.lm2:35065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35065) · [ssl_cookie.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-85) · [LMX adapter: net.lm2:35065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35065)
+  Source: [ssl_cookie.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-76) · [LMX adapter: net.lm2:33470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33470) · [ssl_cookie.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-85) · [LMX adapter: net.lm2:33470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33470)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ff3bc3e9556d562f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L35060)
+- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
 
   Setup cookie context (generate keys)
 
-  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L35060):**
+  **Call shape [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
@@ -2112,17 +2112,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cookie.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-104)
 
-  Source: [ssl_cookie.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-69) · [LMX adapter: net.lm2:35049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35049) · [ssl_cookie.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-72) · [LMX adapter: net.lm2:35049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35049)
+  Source: [ssl_cookie.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-69) · [LMX adapter: net.lm2:33454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33454) · [ssl_cookie.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-72) · [LMX adapter: net.lm2:33454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33454)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52882d721535dfaa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34666)
+- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
 
   Retrieve the asynchronous operation user context.
 
-  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L34666):**
+  **Call shape [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
@@ -2138,17 +2138,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:3150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3150)
 
-  Source: [ssl.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3039) · [LMX adapter: net.lm2:34658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34658) · [ssl.h:3050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3050) · [LMX adapter: net.lm2:34658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34658)
+  Source: [ssl.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3039) · [LMX adapter: net.lm2:33063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33063) · [ssl.h:3050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3050) · [LMX adapter: net.lm2:33063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33063)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_edfb86301c55ae30).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34695)
+- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
 
   Set the underlying BIO callbacks for write, read and read-with-timeout.
 
-  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L34695):**
+  **Call shape [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
@@ -2182,13 +2182,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1700)
 
-  Source: [ssl.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2304) · [LMX adapter: net.lm2:34682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34682) · [ssl.h:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2334) · [LMX adapter: net.lm2:34682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34682)
+  Source: [ssl.h:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2304) · [LMX adapter: net.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33087) · [ssl.h:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2334) · [LMX adapter: net.lm2:33087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33087)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1d272ce0b9947dce).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L34609)
+- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
 
   Configure the use of the Connection ID (CID) extension in subsequent handshakes.
 
@@ -2196,7 +2196,7 @@ Settings control subsequent work; a callback connects an event to an application
   applies to subsequent handshakes.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L34609):**
+  **Call shape [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
@@ -2272,13 +2272,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-100)
 
-  Source: [ssl.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2345) · [LMX adapter: net.lm2:34590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34590) · [ssl.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2429) · [LMX adapter: net.lm2:34590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34590)
+  Source: [ssl.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2345) · [LMX adapter: net.lm2:32995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32995) · [ssl.h:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2429) · [LMX adapter: net.lm2:32995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32995)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_14165147fe78d4fd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L34543)
+- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
 
   Set client's transport-level identification info. (Server only. DTLS only.)
 
@@ -2286,7 +2286,7 @@ Settings control subsequent work; a callback connects an event to an application
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if used on client,
   MBEDTLS_ERR_SSL_ALLOC_FAILED if out of memory.
 
-  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L34543):**
+  **Call shape [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
@@ -2306,17 +2306,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls12_server.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=en#line-48)
 
-  Source: [ssl.h:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3123) · [LMX adapter: net.lm2:34531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34531) · [ssl.h:3142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3142) · [LMX adapter: net.lm2:34531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34531)
+  Source: [ssl.h:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3123) · [LMX adapter: net.lm2:32936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32936) · [ssl.h:3142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3142) · [LMX adapter: net.lm2:32936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f7a52eaa387f3e70).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L35017)
+- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
 
   Allow or disallow packing of multiple handshake records within a single datagram.
 
-  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L35017):**
+  **Call shape [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
@@ -2344,17 +2344,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1655)
 
-  Source: [ssl.h:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3194) · [LMX adapter: net.lm2:35008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35008) · [ssl.h:3222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3222) · [LMX adapter: net.lm2:35008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35008)
+  Source: [ssl.h:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3194) · [LMX adapter: net.lm2:33413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33413) · [ssl.h:3222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3222) · [LMX adapter: net.lm2:33413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33413)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6d2a68c5d8606f29).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34848)
+- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
 
   Set the data required to verify peer certificate for the current handshake
 
-  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L34848):**
+  **Call shape [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
@@ -2370,17 +2370,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1941)
 
-  Source: [ssl.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4189) · [LMX adapter: net.lm2:34839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34839) · [ssl.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4200) · [LMX adapter: net.lm2:34839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34839)
+  Source: [ssl.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4189) · [LMX adapter: net.lm2:33244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33244) · [ssl.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4200) · [LMX adapter: net.lm2:33244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33244)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_a0da4bfe23e3516c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34758)
+- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
 
   Set DN hints sent to client in CertificateRequest message
 
-  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L34758):**
+  **Call shape [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
@@ -2396,19 +2396,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1950)
 
-  Source: [ssl.h:4205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4205) · [LMX adapter: net.lm2:34750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34750) · [ssl.h:4215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4215) · [LMX adapter: net.lm2:34750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34750)
+  Source: [ssl.h:4205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4205) · [LMX adapter: net.lm2:33155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33155) · [ssl.h:4215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4215) · [LMX adapter: net.lm2:33155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33155)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_66000048fce30246).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L34573)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
 
   Set the EC J-PAKE password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L34573):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
@@ -2431,19 +2431,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation — source variants:** [ssl_tls.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2034) · [ssl_tls.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2093)
 
-  Source: [ssl.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4261) · [LMX adapter: net.lm2:34562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34562) · [ssl.h:4279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4279) · [LMX adapter: net.lm2:34562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34562)
+  Source: [ssl.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4261) · [LMX adapter: net.lm2:32967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32967) · [ssl.h:4279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4279) · [LMX adapter: net.lm2:32967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32967)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7123b2f4605509cb).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34653)
+- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
 
   Set the EC J-PAKE opaque password for current handshake.
 
   **Result:** 0 on success, or a negative error code.
 
-  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L34653):**
+  **Call shape [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
@@ -2476,17 +2476,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2071)
 
-  Source: [ssl.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4283) · [LMX adapter: net.lm2:34644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34644) · [ssl.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4297) · [LMX adapter: net.lm2:34644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34644)
+  Source: [ssl.h:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4283) · [LMX adapter: net.lm2:33049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33049) · [ssl.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4297) · [LMX adapter: net.lm2:33049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33049)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_696d0506754a164e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L35032)
+- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
 
   Set the Maximum Transport Unit (MTU). Special value: 0 means unset (no limit). This represents the maximum size of a datagram payload handled by the transport layer (usually UDP) as determined by the network link and stack. In practice, this controls the maximum size datagram the DTLS layer will pass to the f_send() callback set using `mbedtls_ssl_set_bio`().
 
-  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L35032):**
+  **Call shape [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
@@ -2526,17 +2526,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1713)
 
-  Source: [ssl.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2512) · [LMX adapter: net.lm2:35022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35022) · [ssl.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2551) · [LMX adapter: net.lm2:35022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35022)
+  Source: [ssl.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2512) · [LMX adapter: net.lm2:33427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33427) · [ssl.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2551) · [LMX adapter: net.lm2:33427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33427)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f06cf9086c412951).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34711)
+- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
 
   Set the timer callbacks (Mandatory for DTLS.)
 
-  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L34711):**
+  **Call shape [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
@@ -2561,17 +2561,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1724)
 
-  Source: [ssl.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2644) · [LMX adapter: net.lm2:34700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34700) · [ssl.h:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2664) · [LMX adapter: net.lm2:34700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34700)
+  Source: [ssl.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2644) · [LMX adapter: net.lm2:33105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33105) · [ssl.h:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2664) · [LMX adapter: net.lm2:33105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33105)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5190f7ba22d80092).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35044)
+- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
 
   Set the user data in an SSL context to an integer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L35044):**
+  **Call shape [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
@@ -2584,19 +2584,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:35037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35037)
+  **Implementation in header:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442)
 
-  Source: [ssl.h:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2929) · [LMX adapter: net.lm2:35037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35037) · [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:35037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35037)
+  Source: [ssl.h:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2929) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442) · [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2936) · [LMX adapter: net.lm2:33442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33442)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ce7b1bebd0defa8d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34677)
+- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
 
   Set the user data in an SSL context to a pointer.
 
-  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L34677):**
+  **Call shape [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
@@ -2612,22 +2612,22 @@ Settings control subsequent work; a callback connects an event to an application
 
   </details>
 
-  **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:34670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34670)
+  **Implementation in header:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075)
 
-  Source: [ssl.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2912) · [LMX adapter: net.lm2:34670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34670) · [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:34670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34670)
+  Source: [ssl.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2912) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075) · [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2922) · [LMX adapter: net.lm2:33075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33075)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_69508b38a00b7247).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34725)
+- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
 
   Set up an SSL context for use
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED if
   memory allocation failed
 
-  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L34725):**
+  **Call shape [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
@@ -2665,7 +2665,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1384)
 
-  Source: [ssl_tls.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1380) · [ssl.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2062) · [LMX adapter: net.lm2:34716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34716)
+  Source: [ssl_tls.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1380) · [ssl.h:2062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2062) · [LMX adapter: net.lm2:33121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33121)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00457f07f7cc4342).
 
@@ -2677,11 +2677,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `conf`, `ctx`, and `ssl` are respectively TLS configuration, cookie context, and connection. The corresponding free function releases their owned resources.
 
-- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L35441)
+- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
 
   Free an SSL configuration context
 
-  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L35441):**
+  **Call shape [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
@@ -2696,17 +2696,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6156)
 
-  Source: [ssl_tls.c:6153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6153) · [ssl.h:5802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5802) · [LMX adapter: net.lm2:35436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35436)
+  Source: [ssl_tls.c:6153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-6153) · [ssl.h:5802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5802) · [LMX adapter: net.lm2:33841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33841)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_322be2c7778cc2f9).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L35589)
+- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
 
   Free cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L35589):**
+  **Call shape [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
@@ -2714,17 +2714,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_cookie.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-85)
 
-  Source: [ssl_cookie.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-87) · [LMX adapter: net.lm2:35583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35583) · [ssl_cookie.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-90) · [LMX adapter: net.lm2:35583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35583)
+  Source: [ssl_cookie.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-87) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988) · [ssl_cookie.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-90) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46d14b012a9b2b06).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L35572)
+- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
 
   Free referenced items in an SSL context and clear memory
 
-  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L35572):**
+  **Call shape [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
@@ -2752,7 +2752,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5616)
 
-  Source: [ssl_tls.c:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5613) · [ssl.h:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5596) · [LMX adapter: net.lm2:35567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35567)
+  Source: [ssl_tls.c:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5613) · [ssl.h:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5596) · [LMX adapter: net.lm2:33972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_144d5377e6f3d506).
 
@@ -2764,11 +2764,11 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `conf`, `ctx`, and `ssl` are caller-allocated configuration, cookie, and connection structures. Init prepares them for subsequent setup and use.
 
-- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L35448)
+- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
 
   Initialize an SSL configuration context Just makes the context ready for mbedtls_ssl_config_defaults() or mbedtls_ssl_config_free().
 
-  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L35448):**
+  **Call shape [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
@@ -2786,17 +2786,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:5691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5691)
 
-  Source: [ssl_tls.c:5688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5688) · [ssl.h:5772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5772) · [LMX adapter: net.lm2:35436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35436)
+  Source: [ssl_tls.c:5688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5688) · [ssl.h:5772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5772) · [LMX adapter: net.lm2:33841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33841)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_35bc1a3d2b1a0f1a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L35596)
+- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
 
   Initialize cookie context
 
-  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L35596):**
+  **Call shape [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
@@ -2812,17 +2812,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_cookie.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-61)
 
-  Source: [ssl_cookie.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-55) · [ssl_cookie.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-64) · [LMX adapter: net.lm2:35583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35583)
+  Source: [ssl_cookie.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=en#line-55) · [ssl_cookie.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cookie.h&lang=en#line-64) · [LMX adapter: net.lm2:33988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33988)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_1320d2d257c02851).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L35578)
+- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
 
   Initialize an SSL context Just makes the context ready for mbedtls_ssl_setup() or mbedtls_ssl_free()
 
-  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L35578):**
+  **Call shape [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
@@ -2850,7 +2850,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1316)
 
-  Source: [ssl_tls.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1313) · [ssl.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2053) · [LMX adapter: net.lm2:35567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35567)
+  Source: [ssl_tls.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1313) · [ssl.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2053) · [LMX adapter: net.lm2:33972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33972)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b844e25a57e75b7).
 
@@ -2870,9 +2870,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `ssl`, `info` | ssl is the connection to query; queries return its hostname, peer certificate, or verification flags. info selects a cipher suite whose key length is returned in bits. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni returns SNI-name bytes and writes their length to name_len. Get_peer_cid fills enabled, peer_cid, and its length; buffer capacity is MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L35197)
+- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
 
-  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L35197):**
+  **Call shape [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
@@ -2884,41 +2884,41 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed := net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
-  int: matches := observed = expected
+  observed :size_t net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  matches :int (observed = expected)
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
   **C implementation:** [ssl_ciphersuites.c:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=en#line-1903)
 
-  Source: [ssl_ciphersuites.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-476) · [LMX adapter: net.lm2:35191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35191)
+  Source: [ssl_ciphersuites.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=en#line-476) · [LMX adapter: net.lm2:33596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33596)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_c2247abdfd7ddbcf).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L35461)
+- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
 
   Get the hostname that checked against the received server certificate. It is used to set the ServerName TLS extension, too, if that extension is enabled. (client-side only)
 
   **Result:** const pointer to the hostname value
 
-  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L35461):**
+  **Call shape [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
 
-  **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:35453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35453)
+  **Implementation in header:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858)
 
-  Source: [ssl.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4132) · [LMX adapter: net.lm2:35453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35453) · [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:35453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35453)
+  Source: [ssl.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4132) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858) · [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33858)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_614fe4d72c306c5e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34867)
+- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
 
   Retrieve SNI extension value for the current handshake. Available in `f_cert_cb` of `mbedtls_ssl_conf_cert_cb`(), this is the same value passed to `f_sni` callback of mbedtls_ssl_conf_sni() and may be used instead of mbedtls_ssl_conf_sni().
 
@@ -2929,7 +2929,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   - value is not '\0'-terminated. Use `name_len` for len.
   - value must not be freed.
 
-  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L34867):**
+  **Call shape [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
@@ -2937,13 +2937,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1926)
 
-  Source: [ssl.h:4149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4149) · [LMX adapter: net.lm2:34853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34853) · [ssl.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4167) · [LMX adapter: net.lm2:34853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34853)
+  Source: [ssl.h:4149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4149) · [LMX adapter: net.lm2:33258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33258) · [ssl.h:4167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4167) · [LMX adapter: net.lm2:33258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33258)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7db9d97f32407e0e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L35335)
+- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
 
   Return the peer certificate from the current connection.
 
@@ -2956,7 +2956,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   #MBEDTLS_SSL_KEEP_PEER_CERTIFICATE has been disabled,
   allowing the stack to free the peer's CRT to save memory.
 
-  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L35335):**
+  **Call shape [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
@@ -2985,20 +2985,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3407)
 
-  Source: [ssl.h:4986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4986) · [LMX adapter: net.lm2:35325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35325) · [ssl.h:5016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5016) · [LMX adapter: net.lm2:35325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35325)
+  Source: [ssl.h:4986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4986) · [LMX adapter: net.lm2:33730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33730) · [ssl.h:5016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5016) · [LMX adapter: net.lm2:33730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33730)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_759374ca3404d3ea).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34781)
+- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
 
   Get information about the use of the CID extension in the current connection.
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L34781):**
+  **Call shape [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
@@ -3025,13 +3025,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-162)
 
-  Source: [ssl.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2468) · [LMX adapter: net.lm2:34763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34763) · [ssl.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2505) · [LMX adapter: net.lm2:34763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34763)
+  Source: [ssl.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2468) · [LMX adapter: net.lm2:33168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33168) · [ssl.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2505) · [LMX adapter: net.lm2:33168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33168)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d25abd9b26373505).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L35359)
+- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
 
   Return the result of the certificate verification
 
@@ -3042,7 +3042,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   A bitwise combination of `MBEDTLS_X509_BADCERT_XXX`
   and `MBEDTLS_X509_BADCRL_XXX` failure flags; see x509.h.
 
-  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L35359):**
+  **Call shape [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
@@ -3057,7 +3057,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3162)
 
-  Source: [ssl_tls.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3159) · [ssl.h:4869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4869) · [LMX adapter: net.lm2:35350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35350)
+  Source: [ssl_tls.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3159) · [ssl.h:4869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4869) · [LMX adapter: net.lm2:33755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33755)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2d3b708c51367862).
 
@@ -3074,11 +3074,11 @@ The following methods operate on the selected family’s state and data.
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Callbacks select a certificate, PSK by identity, SNI-specific settings, and verification result; p_psk/p_sni/p_vrfy holds user state. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material writes key_len bytes to out. label and its length distinguish the key purpose; use_context enables additional context/context_len. |
 
-- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33820)
+- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
 
   Set the certificate verification mode Default: NONE on server, REQUIRED on client
 
-  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L33820):**
+  **Call shape [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
@@ -3097,17 +3097,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1669)
 
-  Source: [ssl.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2145) · [LMX adapter: net.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33809) · [ssl.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2171) · [LMX adapter: net.lm2:33809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33809)
+  Source: [ssl.h:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2145) · [LMX adapter: net.lm2:32214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32214) · [ssl.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2171) · [LMX adapter: net.lm2:32214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b6825a8d9244aae).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L34050)
+- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
 
   Set the certificate selection callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L34050):**
+  **Call shape [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
@@ -3121,19 +3121,19 @@ The following methods operate on the selected family’s state and data.
 
   </details>
 
-  **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:34042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34042)
+  **Implementation in header:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447)
 
-  Source: [ssl.h:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2670) · [LMX adapter: net.lm2:34042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34042) · [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:34042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34042)
+  Source: [ssl.h:2670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2670) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447) · [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2680) · [LMX adapter: net.lm2:32447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32447)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8770af14e4ebc429).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L34192)
+- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
 
   Set the X.509 security profile used for verification
 
-  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L34192):**
+  **Call shape [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
@@ -3150,17 +3150,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1832)
 
-  Source: [ssl.h:3592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3592) · [LMX adapter: net.lm2:34185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34185) · [ssl.h:3602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3602) · [LMX adapter: net.lm2:34185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34185)
+  Source: [ssl.h:3592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3592) · [LMX adapter: net.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32590) · [ssl.h:3602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3602) · [LMX adapter: net.lm2:32590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32590)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2a830d4dc1a740bb).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L33618)
+- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
 
   Whether to send a list of acceptable CAs in CertificateRequest messages. (Default: do send)
 
-  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L33618):**
+  **Call shape [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
@@ -3168,19 +3168,19 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3011)
 
-  Source: [ssl.h:4554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4554) · [LMX adapter: net.lm2:33611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33611) · [ssl.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4563) · [LMX adapter: net.lm2:33611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33611)
+  Source: [ssl.h:4554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4554) · [LMX adapter: net.lm2:32016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32016) · [ssl.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4563) · [LMX adapter: net.lm2:32016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32016)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cc996aa48e9e86b8).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34296)
+- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
 
   Set own certificate chain and private key
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34296):**
+  **Call shape [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
@@ -3220,13 +3220,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1887)
 
-  Source: [ssl.h:3697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3697) · [LMX adapter: net.lm2:34285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34285) · [ssl.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3733) · [LMX adapter: net.lm2:34285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34285)
+  Source: [ssl.h:3697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3697) · [LMX adapter: net.lm2:32690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32690) · [ssl.h:3733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3733) · [LMX adapter: net.lm2:32690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32690)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d7a6fe34ea72de88).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33765)
+- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
 
   Configure pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3235,7 +3235,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L33765):**
+  **Call shape [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
@@ -3264,17 +3264,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2196)
 
-  Source: [ssl.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3739) · [LMX adapter: net.lm2:33749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33749) · [ssl.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3771) · [LMX adapter: net.lm2:33749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33749)
+  Source: [ssl.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3739) · [LMX adapter: net.lm2:32154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32154) · [ssl.h:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3771) · [LMX adapter: net.lm2:32154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32154)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_22dd9c17076d8f0b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L34008)
+- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
 
   Set the PSK callback (server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L34008):**
+  **Call shape [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
@@ -3317,13 +3317,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2362)
 
-  Source: [ssl.h:3864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3864) · [LMX adapter: net.lm2:33998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33998) · [ssl.h:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3902) · [LMX adapter: net.lm2:33998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33998)
+  Source: [ssl.h:3864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3864) · [LMX adapter: net.lm2:32403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32403) · [ssl.h:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3902) · [LMX adapter: net.lm2:32403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32403)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_cf25b9a938aa3ce6).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L34093)
+- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
 
   Configure one or more opaque pre-shared keys (PSKs) and their identities to be used in PSK-based ciphersuites.
 
@@ -3332,7 +3332,7 @@ The following methods operate on the selected family’s state and data.
   can be configured. In this case, the old PSK(s) remain intact.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L34093):**
+  **Call shape [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
@@ -3375,17 +3375,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2319)
 
-  Source: [ssl.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3776) · [LMX adapter: net.lm2:34076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34076) · [ssl.h:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3813) · [LMX adapter: net.lm2:34076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34076)
+  Source: [ssl.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3776) · [LMX adapter: net.lm2:32481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32481) · [ssl.h:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3813) · [LMX adapter: net.lm2:32481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32481)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_86cda8e0f50add2e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L34022)
+- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
 
   Set server side ServerName TLS extension callback (optional, server-side only).
 
-  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L34022):**
+  **Call shape [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
@@ -3414,17 +3414,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2884)
 
-  Source: [ssl.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4232) · [LMX adapter: net.lm2:34013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34013) · [ssl.h:4254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4254) · [LMX adapter: net.lm2:34013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34013)
+  Source: [ssl.h:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4232) · [LMX adapter: net.lm2:32418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32418) · [ssl.h:4254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4254) · [LMX adapter: net.lm2:32418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32418)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_191de635002098c2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33687)
+- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
 
   Set the supported key exchange modes for TLS 1.3 connections.
 
-  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L33687):**
+  **Call shape [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
@@ -3455,17 +3455,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1807)
 
-  Source: [ssl.h:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3506) · [LMX adapter: net.lm2:33672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33672) · [ssl.h:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3548) · [LMX adapter: net.lm2:33672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33672)
+  Source: [ssl.h:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3506) · [LMX adapter: net.lm2:32077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32077) · [ssl.h:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3548) · [LMX adapter: net.lm2:32077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32077)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_521d96346ac7d9fd).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L34037)
+- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
 
   Set the verification callback (Optional).
 
-  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L34037):**
+  **Call shape [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
@@ -3486,13 +3486,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1675)
 
-  Source: [ssl.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2235) · [LMX adapter: net.lm2:34027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34027) · [ssl.h:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2250) · [LMX adapter: net.lm2:34027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34027)
+  Source: [ssl.h:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2235) · [LMX adapter: net.lm2:32432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32432) · [ssl.h:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2250) · [LMX adapter: net.lm2:32432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32432)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4b40080bc0605811).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34987)
+- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
 
   TLS-Exporter to derive shared symmetric keys between server and client.
 
@@ -3500,7 +3500,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if the handshake is not yet completed.
   An SSL-specific error on failure.
 
-  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L34987):**
+  **Call shape [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
@@ -3518,7 +3518,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:10190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-10190)
 
-  Source: [ssl.h:5855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5855) · [LMX adapter: net.lm2:34964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34964) · [ssl.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5877) · [LMX adapter: net.lm2:34964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34964)
+  Source: [ssl.h:5855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5855) · [LMX adapter: net.lm2:33369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33369) · [ssl.h:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5877) · [LMX adapter: net.lm2:33369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33369)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51321357f28e9167).
 
@@ -3534,11 +3534,11 @@ Settings control subsequent work; a callback connects an event to an application
 | `psk`, `psk_len` | Set_hs_psk takes psk_len secret bytes; set_hs_psk_opaque takes a PSA key ID as psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Key-export and verification callbacks receive their respective user-state pointers. |
 
-- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34818)
+- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
 
   Configure a key export callback. (Default: none.)
 
-  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L34818):**
+  **Call shape [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
@@ -3558,13 +3558,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3112)
 
-  Source: [ssl.h:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2827) · [LMX adapter: net.lm2:34809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34809) · [ssl.h:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2845) · [LMX adapter: net.lm2:34809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34809)
+  Source: [ssl.h:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2827) · [LMX adapter: net.lm2:33214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33214) · [ssl.h:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2845) · [LMX adapter: net.lm2:33214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33214)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bb1d0c75f781b9a2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L34451)
+- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
 
   Set or reset the hostname to check against the received peer certificate. On a client, this also sets the ServerName TLS extension, if that extension is enabled. On a TLS 1.3 client, this also sets the server name in the session resumption ticket, if that feature is enabled.
 
@@ -3576,7 +3576,7 @@ Settings control subsequent work; a callback connects an event to an application
   when NULL). On allocation failure hostname is cleared.
   On too long input failure, old hostname is unchanged.
 
-  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L34451):**
+  **Call shape [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
@@ -3601,17 +3601,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2839)
 
-  Source: [ssl.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4099) · [LMX adapter: net.lm2:34438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34438) · [ssl.h:4130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4130) · [LMX adapter: net.lm2:34438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34438)
+  Source: [ssl.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4099) · [LMX adapter: net.lm2:32843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32843) · [ssl.h:4130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4130) · [LMX adapter: net.lm2:32843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32843)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3fc7f8e0868f6a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L34585)
+- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
 
   Set authmode for the current handshake.
 
-  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L34585):**
+  **Call shape [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
@@ -3627,19 +3627,19 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1957)
 
-  Source: [ssl.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4219) · [LMX adapter: net.lm2:34578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34578) · [ssl.h:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4229) · [LMX adapter: net.lm2:34578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34578)
+  Source: [ssl.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4219) · [LMX adapter: net.lm2:32983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32983) · [ssl.h:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4229) · [LMX adapter: net.lm2:32983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32983)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_d4dce6d4da36ff3e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34834)
+- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
 
   Set own certificate and key for the current handshake
 
   **Result:** 0 on success or MBEDTLS_ERR_SSL_ALLOC_FAILED
 
-  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L34834):**
+  **Call shape [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
@@ -3658,20 +3658,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1933)
 
-  Source: [ssl.h:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4170) · [LMX adapter: net.lm2:34823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34823) · [ssl.h:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4185) · [LMX adapter: net.lm2:34823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34823)
+  Source: [ssl.h:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4170) · [LMX adapter: net.lm2:33228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33228) · [ssl.h:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4185) · [LMX adapter: net.lm2:33228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33228)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_07c08b398ed5ed70).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L34558)
+- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
 
   Set the pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L34558):**
+  **Call shape [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
@@ -3690,20 +3690,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2255)
 
-  Source: [ssl.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3819) · [LMX adapter: net.lm2:34547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34547) · [ssl.h:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3835) · [LMX adapter: net.lm2:34547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34547)
+  Source: [ssl.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3819) · [LMX adapter: net.lm2:32952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32952) · [ssl.h:3835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3835) · [LMX adapter: net.lm2:32952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32952)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_7c703521245ac206).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L34640)
+- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
 
   Set an opaque pre-shared Key (PSK) for the current handshake.
 
   **Result:** `0` if successful.
   An `MBEDTLS_ERR_SSL_XXX` error code on failure.
 
-  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L34640):**
+  **Call shape [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
@@ -3735,17 +3735,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2347)
 
-  Source: [ssl.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3839) · [LMX adapter: net.lm2:34629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34629) · [ssl.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3859) · [LMX adapter: net.lm2:34629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34629)
+  Source: [ssl.h:3839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3839) · [LMX adapter: net.lm2:33034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33034) · [ssl.h:3859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3859) · [LMX adapter: net.lm2:33034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33034)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_fd684eab918b6822).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L34624)
+- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
 
   Set a connection-specific verification callback (optional).
 
-  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L34624):**
+  **Call shape [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
@@ -3769,7 +3769,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1965)
 
-  Source: [ssl.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2555) · [LMX adapter: net.lm2:34614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34614) · [ssl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2573) · [LMX adapter: net.lm2:34614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34614)
+  Source: [ssl.h:2555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2555) · [LMX adapter: net.lm2:33019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33019) · [ssl.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2573) · [LMX adapter: net.lm2:33019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33019)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_de0a20a80d83050f).
 
@@ -3786,11 +3786,11 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max are DTLS timeout bounds in milliseconds. Flags control renegotiation; max_records limits waiting for the peer response. period is a record-counter threshold encoded as a big-endian 64-bit integer, not a time interval. |
 | `dtls_srtp_info` | Output structure receiving the negotiated DTLS-SRTP profile and related parameters. |
 
-- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L34421)
+- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
 
   Set retransmit timeout values for the DTLS handshake. (DTLS only, no effect on TLS.)
 
-  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L34421):**
+  **Call shape [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
@@ -3824,17 +3824,17 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1661)
 
-  Source: [ssl.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3225) · [LMX adapter: net.lm2:34413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34413) · [ssl.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3256) · [LMX adapter: net.lm2:34413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34413)
+  Source: [ssl.h:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3225) · [LMX adapter: net.lm2:32818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32818) · [ssl.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3256) · [LMX adapter: net.lm2:32818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32818)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5cce765a69ec5b16).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33805)
+- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
 
   Prevent or allow legacy renegotiation. (Default: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
-  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33805):**
+  **Call shape [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
@@ -3865,17 +3865,17 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3046)
 
-  Source: [ssl.h:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4714) · [LMX adapter: net.lm2:33797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33797) · [ssl.h:4741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4741) · [LMX adapter: net.lm2:33797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33797)
+  Source: [ssl.h:4714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4714) · [LMX adapter: net.lm2:32202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32202) · [ssl.h:4741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4741) · [LMX adapter: net.lm2:32202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32202)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_557c9f02c85d8a28).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33889)
+- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
 
   Enable / Disable renegotiation support for connection when initiated by peer (Default: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L33889):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
@@ -3896,17 +3896,17 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3052)
 
-  Source: [ssl.h:4694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4694) · [LMX adapter: net.lm2:33880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33880) · [ssl.h:4711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4711) · [LMX adapter: net.lm2:33880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33880)
+  Source: [ssl.h:4694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4694) · [LMX adapter: net.lm2:32285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32285) · [ssl.h:4711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4711) · [LMX adapter: net.lm2:32285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32285)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_46fe76af87eaed95).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33863)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
 
   Enforce renegotiation requests. (Default: enforced, max_records = 16)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L33863):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
@@ -3947,17 +3947,17 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3057)
 
-  Source: [ssl.h:4744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4744) · [LMX adapter: net.lm2:33855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33855) · [ssl.h:4781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4781) · [LMX adapter: net.lm2:33855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33855)
+  Source: [ssl.h:4744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4744) · [LMX adapter: net.lm2:32260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32260) · [ssl.h:4781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4781) · [LMX adapter: net.lm2:32260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32260)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_45c988ea5d84160b).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33724)
+- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
 
   Set record counter threshold for periodic renegotiation. (Default: 2^48 - 1)
 
-  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L33724):**
+  **Call shape [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
@@ -3988,17 +3988,17 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3062)
 
-  Source: [ssl.h:4783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4783) · [LMX adapter: net.lm2:33717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33717) · [ssl.h:4808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4808) · [LMX adapter: net.lm2:33717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33717)
+  Source: [ssl.h:4783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4783) · [LMX adapter: net.lm2:32122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32122) · [ssl.h:4808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4808) · [LMX adapter: net.lm2:32122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32122)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_4e0fca0091589b19).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L33541)
+- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
 
   Get the negotiated DTLS-SRTP information: Protection profile and MKI value.
 
-  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L33541):**
+  **Call shape [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
@@ -4015,13 +4015,13 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-2983)
 
-  Source: [ssl.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4404) · [LMX adapter: net.lm2:33531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33531) · [ssl.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4422) · [LMX adapter: net.lm2:33531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33531)
+  Source: [ssl.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4404) · [LMX adapter: net.lm2:31936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31936) · [ssl.h:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4422) · [LMX adapter: net.lm2:31936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31936)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_9ccc437a7b7e35df).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L35508)
+- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
 
   Perform the SSL handshake
 
@@ -4056,7 +4056,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L35508):**
+  **Call shape [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
@@ -4117,19 +4117,19 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4677)
 
-  Source: [ssl_tls.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4674) · [ssl.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5051) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl_tls.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4674) · [ssl.h:5051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5051) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f26d693f39a2ab5d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L35515)
+- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
 
   Perform a single step of the SSL handshake
 
   **Result:** See mbedtls_ssl_handshake().
 
-  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L35515):**
+  **Call shape [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
@@ -4170,19 +4170,19 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4588)
 
-  Source: [ssl.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5151) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465) · [ssl.h:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5186) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl.h:5151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5151) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5186) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e9b59fe02771060d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L35524)
+- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
 
   After calling mbedtls_ssl_handshake() to start the SSL handshake you can call this function to check whether the handshake is over for a given SSL context. This function should be also used to determine when to stop calling mbedtls_handshake_step() for that context.
 
   **Result:** `1` if handshake is over, `0` if it is still ongoing.
 
-  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L35524):**
+  **Call shape [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
@@ -4201,15 +4201,15 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   After this call the count is 1 for true and 0 for false.
 
-  **Implementation in header:** [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  **Implementation in header:** [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
-  Source: [ssl.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5135) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465) · [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl.h:5135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5135) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5146) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5287956b5db49442).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L35533)
+- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
 
   Initiate an SSL renegotiation on the running connection. Client: perform the renegotiation right now. Server: request renegotiation, which will be performed during the next call to mbedtls_ssl_read() if honored by client.
 
@@ -4217,7 +4217,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
   value except #MBEDTLS_ERR_SSL_CLIENT_RECONNECT that can't
   happen during a renegotiation.
 
-  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L35533):**
+  **Call shape [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
@@ -4242,7 +4242,7 @@ The handshake negotiates parameters and verifies peers; continue it as transport
 
   **C implementation:** [ssl_tls.c:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4788)
 
-  Source: [ssl_tls.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4784) · [ssl.h:5189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5189) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl_tls.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4784) · [ssl.h:5189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5189) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_bd50ad5e9fb2bb40).
 
@@ -4259,11 +4259,11 @@ Completion operations close an exchange or release resources owned by an object.
 
 `cache`, `ctx`, and `session` are the session cache, ticket context, and saved session to release, respectively.
 
-- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L35403)
+- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
 
   Free referenced items in a cache context and clear memory
 
-  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L35403):**
+  **Call shape [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
@@ -4284,17 +4284,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_cache.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-390)
 
-  Source: [ssl_cache.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-176) · [LMX adapter: net.lm2:35398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35398) · [ssl_cache.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-181) · [LMX adapter: net.lm2:35398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35398)
+  Source: [ssl_cache.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-176) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803) · [ssl_cache.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-181) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_795ffe3e44f5d086).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L35606)
+- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
 
   Free referenced items in an SSL session including the peer certificate and clear memory
 
-  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L35606):**
+  **Call shape [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
@@ -4310,17 +4310,17 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_tls.c:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-5011)
 
-  Source: [ssl.h:5816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5816) · [LMX adapter: net.lm2:35601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35601) · [ssl.h:5825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5825) · [LMX adapter: net.lm2:35601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35601)
+  Source: [ssl.h:5816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5816) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006) · [ssl.h:5825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5825) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_51219455e6be4ce9).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L35622)
+- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
 
   Free a context's content and zeroize it.
 
-  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L35622):**
+  **Call shape [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
@@ -4335,7 +4335,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   **C implementation:** [ssl_ticket.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-535)
 
-  Source: [ssl_ticket.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-532) · [ssl_ticket.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-188) · [LMX adapter: net.lm2:35617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35617)
+  Source: [ssl_ticket.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-532) · [ssl_ticket.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-188) · [LMX adapter: net.lm2:34022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8ade087c28481a06).
 
@@ -4350,7 +4350,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data selects the cache; cache_get looks up session_id of session_id_len bytes. Get_timeout returns cache lifetime in seconds. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session copies connection ssl’s session into session; cache_get also fills session. Other queries read it; ticket_creation_time receives ticket creation time in milliseconds. |
 
-- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L33526)
+- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
 
   Cache get callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -4359,7 +4359,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   no cache entry with specified session ID found, or
   any other negative error code for other failures.
 
-  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L33526):**
+  **Call shape [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
@@ -4367,19 +4367,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_cache.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-74)
 
-  Source: [ssl_cache.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-83) · [LMX adapter: net.lm2:33511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33511) · [ssl_cache.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-99) · [LMX adapter: net.lm2:33511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33511)
+  Source: [ssl_cache.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-83) · [LMX adapter: net.lm2:31916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31916) · [ssl_cache.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-99) · [LMX adapter: net.lm2:31916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31916)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3b801434d69547ce).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L35394)
+- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
 
   Get the cache timeout
 
   **Result:** cache entry timeout in seconds
 
-  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L35394):**
+  **Call shape [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
@@ -4392,15 +4392,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:35387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35387)
+  **Implementation in header:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792)
 
-  Source: [ssl_cache.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-152) · [LMX adapter: net.lm2:35387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35387) · [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:35387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35387)
+  Source: [ssl_cache.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-152) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792) · [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-161) · [LMX adapter: net.lm2:33792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33792)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ed315a64c0c37275).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L33559)
+- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
 
   Export a session in order to resume it later.
 
@@ -4409,7 +4409,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   and serialized for storage via mbedtls_ssl_session_save().
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L33559):**
+  **Call shape [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
@@ -4435,39 +4435,39 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   **C implementation:** [ssl_tls.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3422)
 
-  Source: [ssl.h:5020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5020) · [LMX adapter: net.lm2:33546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33546) · [ssl.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5047) · [LMX adapter: net.lm2:33546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33546)
+  Source: [ssl.h:5020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5020) · [LMX adapter: net.lm2:31951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31951) · [ssl.h:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5047) · [LMX adapter: net.lm2:31951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31951)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_16a88148c20e61af).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L35371)
+- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
 
   Get the ciphersuite-id.
 
   **Result:** int represetation for ciphersuite.
 
-  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L35371):**
+  **Call shape [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
 
-  **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:35364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35364)
+  **Implementation in header:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769)
 
-  Source: [ssl.h:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2815) · [LMX adapter: net.lm2:35364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35364) · [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:35364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35364)
+  Source: [ssl.h:2815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2815) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769) · [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33769)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_621c7744588a72c0).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L35382)
+- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
 
   Get the size of the session-id.
 
   **Result:** size_t size of session-id buffer.
 
-  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L35382):**
+  **Call shape [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
@@ -4479,28 +4479,28 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_ssl_session_get_id_len` with a reference value `expected` of the same type.
 
   ```lm2
-  size_t: observed := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
-  int: matches := observed = expected
+  observed :size_t net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  matches :int (observed = expected)
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **Implementation in header:** [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:35375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35375)
+  **Implementation in header:** [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780)
 
-  Source: [ssl.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2803) · [LMX adapter: net.lm2:35375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35375) · [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:35375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35375)
+  Source: [ssl.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2803) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780) · [ssl.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2810) · [LMX adapter: net.lm2:33780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33780)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef1f92a96f78ef03).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L35110)
+- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
 
   Get the creation time of a session ticket.
 
   **Result:** 0 on success,
   MBEDTLS_ERR_SSL_BAD_INPUT_DATA if an input is not valid.
 
-  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L35110):**
+  **Call shape [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
@@ -4514,9 +4514,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   </details>
 
-  **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:35101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35101)
+  **Implementation in header:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506)
 
-  Source: [ssl.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2762) · [LMX adapter: net.lm2:35101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35101) · [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:35101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35101)
+  Source: [ssl.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2762) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506) · [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2775) · [LMX adapter: net.lm2:33506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33506)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f0a43f64786f0690).
 
@@ -4531,11 +4531,11 @@ Creation and initialization prepare working state; reset returns it to the start
 | `cache`, `ctx`, `session`, `ssl` | Init prepares cache, ticket, or session structures. Session_reset clears connection ssl for reuse while retaining application-set variables and callbacks. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | In the configuration, num_tickets sets the number of new TLS 1.3 tickets; signal_new_session_tickets enables notifying the application when they arrive. |
 
-- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L35409)
+- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
 
   Initialize an SSL cache context
 
-  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L35409):**
+  **Call shape [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
@@ -4551,17 +4551,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_cache.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-24)
 
-  Source: [ssl_cache.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-7) · [ssl_cache.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-76) · [LMX adapter: net.lm2:35398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35398)
+  Source: [ssl_cache.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-7) · [ssl_cache.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-76) · [LMX adapter: net.lm2:33803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33803)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3774247418e53f58).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L34385)
+- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
 
   Number of NewSessionTicket messages for the server to send after handshake completion.
 
-  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L34385):**
+  **Call shape [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
@@ -4583,17 +4583,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3093)
 
-  Source: [ssl.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4670) · [LMX adapter: net.lm2:34378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34378) · [ssl.h:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4687) · [LMX adapter: net.lm2:34378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34378)
+  Source: [ssl.h:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4670) · [LMX adapter: net.lm2:32783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32783) · [ssl.h:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4687) · [LMX adapter: net.lm2:32783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32783)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_25e68b32fc89861d).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33901)
+- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
 
   Enable / Disable handling of TLS 1.3 NewSessionTicket messages (client only, TLS 1.3 only).
 
-  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33901):**
+  **Call shape [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
@@ -4622,17 +4622,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3080)
 
-  Source: [ssl.h:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4636) · [LMX adapter: net.lm2:33893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33893) · [ssl.h:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4661) · [LMX adapter: net.lm2:33893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33893)
+  Source: [ssl.h:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4636) · [LMX adapter: net.lm2:32298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32298) · [ssl.h:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4661) · [LMX adapter: net.lm2:32298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_97edd31bdd160c62).
 
   **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L35612)
+- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
 
   Initialize SSL session structure
 
-  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L35612):**
+  **Call shape [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
@@ -4640,20 +4640,20 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1054)
 
-  Source: [ssl.h:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5809) · [LMX adapter: net.lm2:35601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35601) · [ssl.h:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5814) · [LMX adapter: net.lm2:35601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35601)
+  Source: [ssl.h:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5809) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006) · [ssl.h:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5814) · [LMX adapter: net.lm2:34006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34006)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f99d2d402dc93103).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L35541)
+- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
 
   Reset an already initialized SSL context for re-use while retaining application-set variables, function pointers and data.
 
   **Result:** 0 if successful, or MBEDTLS_ERR_SSL_ALLOC_FAILED or
   MBEDTLS_ERR_SSL_HW_ACCEL_FAILED
 
-  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L35541):**
+  **Call shape [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
@@ -4680,17 +4680,17 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_tls.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1623)
 
-  Source: [ssl_tls.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1619) · [ssl.h:2097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2097) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl_tls.c:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1619) · [ssl.h:2097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2097) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_947631777c9cecc2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L35628)
+- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
 
   Initialize a ticket context. (Just make it ready for mbedtls_ssl_ticket_setup() or mbedtls_ssl_ticket_free().)
 
-  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L35628):**
+  **Call shape [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
@@ -4705,7 +4705,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   **C implementation:** [ssl_ticket.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-36)
 
-  Source: [ssl_ticket.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-33) · [ssl_ticket.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-87) · [LMX adapter: net.lm2:35617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35617)
+  Source: [ssl_ticket.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-33) · [ssl_ticket.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-87) · [LMX adapter: net.lm2:34022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34022)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_00b9df1e1a7d7dd1).
 
@@ -4722,7 +4722,7 @@ The following methods operate on the selected family’s state and data.
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load reads len bytes from buf into session; save writes it to buf of capacity buf_len and reports required/written length through olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate changes context ctx’s key: name/nlength is the key name and k/klength its bytes. lifetime is ticket lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L33488)
+- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
 
   Remove the cache entry by the session ID (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
@@ -4731,7 +4731,7 @@ The following methods operate on the selected family’s state and data.
   exist.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L33488):**
+  **Call shape [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
@@ -4752,17 +4752,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_cache.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-321)
 
-  Source: [ssl_cache.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-122) · [LMX adapter: net.lm2:33476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33476) · [ssl_cache.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-136) · [LMX adapter: net.lm2:33476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33476)
+  Source: [ssl_cache.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-122) · [LMX adapter: net.lm2:31881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31881) · [ssl_cache.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-136) · [LMX adapter: net.lm2:31881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31881)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_162ac2f2b9b4b41d).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L34136)
+- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
 
   Set the session cache callbacks (server-side only) If not set, no session resuming is done (except if session tickets are enabled too).
 
-  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L34136):**
+  **Call shape [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
@@ -4802,17 +4802,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1738)
 
-  Source: [ssl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3260) · [LMX adapter: net.lm2:34124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34124) · [ssl.h:3297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3297) · [LMX adapter: net.lm2:34124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34124)
+  Source: [ssl.h:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3260) · [LMX adapter: net.lm2:32529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32529) · [ssl.h:3297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3297) · [LMX adapter: net.lm2:32529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32529)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_239c49c960ed4308).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33939)
+- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
 
   Enable / Disable TLS 1.2 session tickets (client only, TLS 1.2 only). Enabled by default.
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L33939):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
@@ -4827,17 +4827,17 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3072)
 
-  Source: [ssl.h:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4623) · [LMX adapter: net.lm2:33931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33931) · [ssl.h:4633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4633) · [LMX adapter: net.lm2:33931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33931)
+  Source: [ssl.h:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4623) · [LMX adapter: net.lm2:32336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32336) · [ssl.h:4633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4633) · [LMX adapter: net.lm2:32336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32336)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_3bcb30552182a80f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L34280)
+- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
 
   Configure SSL session ticket callbacks (server only). (Default: none.)
 
-  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L34280):**
+  **Call shape [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
@@ -4855,13 +4855,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3100)
 
-  Source: [ssl.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2742) · [LMX adapter: net.lm2:34269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34269) · [ssl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2756) · [LMX adapter: net.lm2:34269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34269)
+  Source: [ssl.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2742) · [LMX adapter: net.lm2:32674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32674) · [ssl.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2756) · [LMX adapter: net.lm2:32674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32674)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_90356865043fcfd7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L35096)
+- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
 
   Load serialized session data into a session structure. On client, this can be used for loading saved sessions before resuming them with mbedtls_ssl_set_session(). On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -4874,7 +4874,7 @@ The following methods operate on the selected family’s state and data.
   Another negative value for other kinds of errors (for
   example, unsupported features in the embedded certificate).
 
-  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L35096):**
+  **Call shape [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
@@ -4919,13 +4919,13 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:4536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4536)
 
-  Source: [ssl_tls.c:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4533) · [ssl.h:3353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3353) · [LMX adapter: net.lm2:35078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35078)
+  Source: [ssl_tls.c:4533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4533) · [ssl.h:3353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3353) · [LMX adapter: net.lm2:33483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33483)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_682fff43be86772f).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L33583)
+- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
 
   Save session structure as serialized data in a buffer. On client, this can be used for saving session data, potentially in non-volatile storage, for resuming later. On server, this can be used for alternative implementations of session cache or session tickets.
 
@@ -4935,7 +4935,7 @@ The following methods operate on the selected family’s state and data.
   MBEDTLS_SSL_SESSION_TICKETS configuration option is disabled
   and the session is a TLS 1.3 session.
 
-  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L33583):**
+  **Call shape [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
@@ -4975,20 +4975,20 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_tls.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4459)
 
-  Source: [ssl_tls.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4456) · [ssl.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3410) · [LMX adapter: net.lm2:33564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33564)
+  Source: [ssl_tls.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-4456) · [ssl.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3410) · [LMX adapter: net.lm2:31969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31969)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_0645b3c25608b8d4).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L35135)
+- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
 
   Rotate session ticket encryption key to new specified key. Provides for external control of session ticket encryption key rotation, e.g. for synchronization between different machines. If this function is not used, or if not called before ticket lifetime expires, then a new session ticket encryption key is generated internally in order to avoid unbounded session ticket encryption key lifetimes.
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L35135):**
+  **Call shape [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
@@ -5021,7 +5021,7 @@ The following methods operate on the selected family’s state and data.
 
   **C implementation:** [ssl_ticket.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-154)
 
-  Source: [ssl_ticket.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-151) · [ssl_ticket.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-131) · [LMX adapter: net.lm2:35115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35115)
+  Source: [ssl_ticket.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-151) · [ssl_ticket.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-131) · [LMX adapter: net.lm2:33520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_38a897fd3d13785c).
 
@@ -5037,14 +5037,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `cache`, `max`, `timeout` | max limits cache entries; timeout supplies cache lifetime in seconds. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup takes a random-byte generator and its state, ticket-protection cipher, and lifetime in seconds. |
 
-- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L33506)
+- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
 
   Cache set callback implementation (Thread-safe if MBEDTLS_THREADING_C is enabled)
 
   **Result:** `0` on success.
   A negative error code on failure.
 
-  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L33506):**
+  **Call shape [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
@@ -5052,17 +5052,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-246)
 
-  Source: [ssl_cache.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-104) · [LMX adapter: net.lm2:33493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33493) · [ssl_cache.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-117) · [LMX adapter: net.lm2:33493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33493)
+  Source: [ssl_cache.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-104) · [LMX adapter: net.lm2:31898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31898) · [ssl_cache.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-117) · [LMX adapter: net.lm2:31898](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31898)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_84d2646f16f8e5af).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L33595)
+- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
 
   Set the maximum number of cache entries (Default: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))
 
-  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L33595):**
+  **Call shape [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
@@ -5070,17 +5070,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-381)
 
-  Source: [ssl_cache.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-167) · [LMX adapter: net.lm2:33588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33588) · [ssl_cache.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-174) · [LMX adapter: net.lm2:33588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33588)
+  Source: [ssl_cache.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-167) · [LMX adapter: net.lm2:31993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31993) · [ssl_cache.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-174) · [LMX adapter: net.lm2:31993](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31993)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da91bcd33e2bf95e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33606)
+- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
 
   Set the cache timeout (Default: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
-  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33606):**
+  **Call shape [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
@@ -5095,13 +5095,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_cache.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=en#line-371)
 
-  Source: [ssl_cache.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-141) · [LMX adapter: net.lm2:33599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33599) · [ssl_cache.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-150) · [LMX adapter: net.lm2:33599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33599)
+  Source: [ssl_cache.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-141) · [LMX adapter: net.lm2:32004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32004) · [ssl_cache.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=en#line-150) · [LMX adapter: net.lm2:32004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32004)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_dfa84f879f80a18e).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34745)
+- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
 
   Load a session for session resumption.
 
@@ -5113,7 +5113,7 @@ Settings control subsequent work; a callback connects an event to an application
   to be loaded.
   Another negative error code on other kinds of failure.
 
-  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L34745):**
+  **Call shape [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
@@ -5163,20 +5163,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_tls.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1750)
 
-  Source: [ssl.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3304) · [LMX adapter: net.lm2:34730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34730) · [ssl.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3350) · [LMX adapter: net.lm2:34730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34730)
+  Source: [ssl.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3304) · [LMX adapter: net.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33135) · [ssl.h:3350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-3350) · [LMX adapter: net.lm2:33135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33135)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b5c6e7cc0487f26a).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L35157)
+- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
 
   Prepare context to be actually used
 
   **Result:** 0 if successful,
   or a specific MBEDTLS_ERR_XXX error code
 
-  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L35157):**
+  **Call shape [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
@@ -5203,7 +5203,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   **C implementation:** [ssl_ticket.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=en#line-214)
 
-  Source: [ssl_ticket.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-96) · [LMX adapter: net.lm2:35140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35140) · [ssl_ticket.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-126) · [LMX adapter: net.lm2:35140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35140)
+  Source: [ssl_ticket.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-96) · [LMX adapter: net.lm2:33545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33545) · [ssl_ticket.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ticket.h&lang=en#line-126) · [LMX adapter: net.lm2:33545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33545)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_ef3a85f25783b92b).
 
@@ -5220,13 +5220,13 @@ Read and write process application bytes through an established TLS session.
 | `buf`, `len`, `buflen` | Read fills buf of capacity len; write reads len bytes; a successful result reports the actual byte count. Check_record checks the first DTLS record in a buflen-byte buffer and modifies that buffer. |
 | `level`, `message` | Level and code of the TLS alert to send to the peer; close_notify sends the connection-close notification. |
 
-- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L35258)
+- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
 
   Check if there is data already read from the underlying transport but not yet processed.
 
   **Result:** 0 if nothing's pending, 1 otherwise.
 
-  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L35258):**
+  **Call shape [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
@@ -5282,13 +5282,13 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5593)
 
-  Source: [ssl.h:4812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4812) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251) · [ssl.h:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4850) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251)
+  Source: [ssl.h:4812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4812) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4850) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_8fa7b1f1b08677fa).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L34473)
+- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
 
   Check whether a buffer contains a valid and authentic record that has not been seen before. (DTLS only).
 
@@ -5306,7 +5306,7 @@ Read and write process application bytes through an established TLS session.
   In this case, the SSL context becomes unusable and needs
   to be freed or reset before reuse.
 
-  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L34473):**
+  **Call shape [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
@@ -5340,19 +5340,19 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-320)
 
-  Source: [ssl.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2596) · [LMX adapter: net.lm2:34456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34456) · [ssl.h:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2640) · [LMX adapter: net.lm2:34456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34456)
+  Source: [ssl.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2596) · [LMX adapter: net.lm2:32861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32861) · [ssl.h:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2640) · [LMX adapter: net.lm2:32861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32861)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c458326d72f4b2).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L35472)
+- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
 
   Notify the peer that the connection is being closed
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L35472):**
+  **Call shape [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
@@ -5371,17 +5371,17 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6394)
 
-  Source: [ssl.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5408) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465) · [ssl.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5421) · [LMX adapter: net.lm2:35465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35465)
+  Source: [ssl.h:5408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5408) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870) · [ssl.h:5421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5421) · [LMX adapter: net.lm2:33870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33870)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_52e3d2c9f9f76d64).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L33640)
+- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
 
   Enable or disable Encrypt-then-MAC (Default: MBEDTLS_SSL_ETM_ENABLED)
 
-  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L33640):**
+  **Call shape [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
@@ -5398,17 +5398,17 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3019)
 
-  Source: [ssl.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4524) · [LMX adapter: net.lm2:33633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33633) · [ssl.h:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4535) · [LMX adapter: net.lm2:33633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33633)
+  Source: [ssl.h:4524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4524) · [LMX adapter: net.lm2:32038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32038) · [ssl.h:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4535) · [LMX adapter: net.lm2:32038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32038)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5a501fe645e0815c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L34408)
+- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
 
   Set the timeout period for mbedtls_ssl_read() (Default: no timeout.)
 
-  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L34408):**
+  **Call shape [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
@@ -5429,20 +5429,20 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-1719)
 
-  Source: [ssl.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2578) · [LMX adapter: net.lm2:34401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34401) · [ssl.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2594) · [LMX adapter: net.lm2:34401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34401)
+  Source: [ssl.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2578) · [LMX adapter: net.lm2:32806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32806) · [ssl.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-2594) · [LMX adapter: net.lm2:32806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32806)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b4a957069c7ee4e1).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L35272)
+- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
 
   Return the current maximum incoming record payload in bytes.
 
   **Result:** Current maximum payload for an incoming record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L35272):**
+  **Call shape [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
@@ -5465,20 +5465,20 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3387)
 
-  Source: [ssl.h:4965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4965) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251) · [ssl.h:4983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4983) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251)
+  Source: [ssl.h:4965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4965) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4983) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_e33f031aa69524f7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L35279)
+- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
 
   Return the current maximum outgoing record payload in bytes.
 
   **Result:** Current maximum payload for an outgoing record,
   or a negative error code.
 
-  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L35279):**
+  **Call shape [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
@@ -5508,19 +5508,19 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_tls.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=en#line-3315)
 
-  Source: [ssl.h:4938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4938) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251) · [ssl.h:4963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4963) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251)
+  Source: [ssl.h:4938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4938) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4963) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_2fbdc3f591a2ed36).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L35286)
+- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
 
   Return the (maximum) number of bytes added by the record layer: header + encryption/MAC overhead (inc. padding)
 
   **Result:** Current maximum record expansion in bytes
 
-  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L35286):**
+  **Call shape [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
@@ -5528,13 +5528,13 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5646)
 
-  Source: [ssl.h:4928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4928) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251) · [ssl.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4936) · [LMX adapter: net.lm2:35251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-35251)
+  Source: [ssl.h:4928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4928) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656) · [ssl.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-4936) · [LMX adapter: net.lm2:33656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33656)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_f9b59591795aeb7c).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34905)
+- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
 
   Read at most 'len' application data bytes
 
@@ -5585,7 +5585,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L34905):**
+  **Call shape [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
@@ -5644,13 +5644,13 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5989)
 
-  Source: [ssl_msg.c:5986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5986) · [ssl.h:5215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5215) · [LMX adapter: net.lm2:34872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34872)
+  Source: [ssl_msg.c:5986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5986) · [ssl.h:5215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5215) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_b9e14ce70bc29964).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34918)
+- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
 
   Read at most 'len' bytes of early data
 
@@ -5664,7 +5664,7 @@ Read and write process application bytes through an established TLS session.
   mbedtls_ssl_write() for `ssl` that has returned
   #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
 
-  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L34918):**
+  **Call shape [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
@@ -5707,19 +5707,19 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6163)
 
-  Source: [ssl.h:5426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5426) · [LMX adapter: net.lm2:34872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34872) · [ssl.h:5473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5473) · [LMX adapter: net.lm2:34872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34872)
+  Source: [ssl.h:5426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5426) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277) · [ssl.h:5473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5473) · [LMX adapter: net.lm2:33277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33277)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_89b2578404f024d7).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L35003)
+- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
 
   Send an alert message
 
   **Result:** 0 if successful, or a specific SSL error code.
 
-  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L35003):**
+  **Call shape [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
@@ -5738,13 +5738,13 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:5344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-5344)
 
-  Source: [ssl.h:5389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5389) · [LMX adapter: net.lm2:34992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34992) · [ssl.h:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5405) · [LMX adapter: net.lm2:34992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34992)
+  Source: [ssl.h:5389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5389) · [LMX adapter: net.lm2:33397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33397) · [ssl.h:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5405) · [LMX adapter: net.lm2:33397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-33397)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_23c0f54abfb64c04).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L34515)
+- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
 
   Try to write exactly 'len' application data bytes
 
@@ -5777,7 +5777,7 @@ Read and write process application bytes through an established TLS session.
   Another SSL error code - in this case you must stop using
   the context (see below).
 
-  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L34515):**
+  **Call shape [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
@@ -5829,13 +5829,13 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6255)
 
-  Source: [ssl_msg.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6252) · [ssl.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5314) · [LMX adapter: net.lm2:34478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34478)
+  Source: [ssl_msg.c:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6252) · [ssl.h:5314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5314) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da5046946eac0683).
 
   **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Transport Layer Security](https://en.wikipedia.org/wiki/Transport_Layer_Security) · [Wikipedia: Mbed TLS](https://en.wikipedia.org/wiki/Mbed_TLS) · [Repository: mbedtls](https://github.com/Mbed-TLS/mbedtls)
 
-- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L34527)
+- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
 
   Try to write exactly 'len' application data bytes while performing the handshake (early data).
 
@@ -5849,7 +5849,7 @@ Read and write process application bytes through an established TLS session.
   #MBEDTLS_ERR_SSL_CANNOT_WRITE_EARLY_DATA is returned when it
   is not possible to write early data for the SSL context
 
-  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L34527):**
+  **Call shape [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932):**
 
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
@@ -5929,7 +5929,7 @@ Read and write process application bytes through an established TLS session.
 
   **C implementation:** [ssl_msg.c:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=en#line-6287)
 
-  Source: [ssl.h:5478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5478) · [LMX adapter: net.lm2:34478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34478) · [ssl.h:5562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5562) · [LMX adapter: net.lm2:34478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-34478)
+  Source: [ssl.h:5478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5478) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883) · [ssl.h:5562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=en#line-5562) · [LMX adapter: net.lm2:32883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-32883)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_6405ca305e26891b).
 

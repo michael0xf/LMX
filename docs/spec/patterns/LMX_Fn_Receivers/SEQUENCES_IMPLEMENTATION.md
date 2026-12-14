@@ -121,13 +121,13 @@ The declaration sketches below document provider interfaces; they are not
 empty implementations that make the package runnable.
 
 ```lmx
-FxKernelArrayInfoAPI :: (@: source; return: @)
+FxKernelArrayInfoAPI :: (source :@; return: @)
 
-FxKernelArrayReadAPI :: (@: source; int: index; return: @)
+FxKernelArrayReadAPI :: (source :@; index :int; return: @)
 
 FxKernelArrayAdmitAPI :: (@: target value; return: @)
 
-FxKernelArrayWriteAPI :: (@: target; int: index; @: value)
+FxKernelArrayWriteAPI :: (target :@; index :int; value :@)
 ```
 
 ### `FxKernel\arrayInfo(source)`
@@ -253,7 +253,7 @@ permit writing B bytes into A storage.
 
 ## 6. Result and effect contracts
 
-`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; duplicate same-level variable declarations are rejected. [Storage and assignment](../../ARRAY_STORAGE.en.md).
+`copy` transfers stored addresses into distinct slots while retaining addressed records and their parents. `merge` instead deeply composes its explicit sources through one common graph map, preserving shared targets/cycles and remapping copied internal parents under the independent/immutable rules. The receiving DATA is not an implicit source. Fresh declarations or multi-source merge provide independent mutable state; repeated same-level declarations require explicit occurrence selection from the repetition onward. [Storage and assignment](../../ARRAY_STORAGE.en.md).
 
 The container's slots are independent of the source's slots. Shared referenced
 targets remain shared. Selecting an uninitialized record does not read its

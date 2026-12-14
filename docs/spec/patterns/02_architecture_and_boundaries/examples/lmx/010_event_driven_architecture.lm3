@@ -1,13 +1,12 @@
 Publisher:
     @: audit stock sendEvent
-    int: quantity
+    quantity :int
     publish:
         sendEvent(destination := audit, quantity := quantity)
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int:
-        total := 0
-        quantity
+    total :int 0
+    quantity :int
     receiveEvent:
-        up.int\total += quantity
+        \total += quantity

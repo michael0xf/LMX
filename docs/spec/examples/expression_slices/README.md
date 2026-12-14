@@ -40,8 +40,8 @@
 AuthorSlices:
     return: @
     run:
-        throws: copy(@slice\throws)
-        []int: nums := [0 1 2 3 4 5 6]
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
         return: (nums[::2]; nums[::-1]; nums[-3:]; nums[:-2]; nums[5:1:-1])
 ```
 
@@ -51,8 +51,8 @@ AuthorSlices:
 SliceOmission:
     return: @
     run:
-        throws: copy(@slice\throws)
-        []int: nums := [0 1 2 3 4 5 6]
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
         return: (nums[::-1]; nums[:-1:-1]; nums[100:-100:-2])
 ```
 
@@ -68,7 +68,7 @@ Unselected:
 LazyConditional:
     return: int
     run:
-        throws: copy(@Unselected\fail\throws)
+        throws: copy(@(Unselected\fail\throws))
         return: 1 ? 42 : Unselected\fail()
 ```
 
@@ -84,7 +84,7 @@ Unselected:
 ConditionalReceiver:
     return: int
     run:
-        throws: copy(@Unselected\fail\throws)
+        throws: copy(@(Unselected\fail\throws))
         return: `?:`(0, Unselected\fail(), 42)
 ```
 
@@ -94,8 +94,8 @@ ConditionalReceiver:
 OverlapReverse:
     return: @
     run:
-        throws: copy(@slice\throws) copy(@`:=`\throws)
-        []int: nums := [0 1 2 3 4 5 6]
+        throws: copy(@(slice\throws)) copy(@(`:=`\throws))
+        nums :[]int [0 1 2 3 4 5 6]
         nums[::-1] := nums
         return: nums
 ```
@@ -106,7 +106,7 @@ OverlapReverse:
 GroupRotation:
     return: @
     run:
-        throws: copy(@`:=`\throws)
+        throws: copy(@(`:=`\throws))
         int:
             a := 1
             b := 2
@@ -121,10 +121,10 @@ GroupRotation:
 PointerNeighbor:
     return: int
     run:
-        []int: values := [10 20 30]
+        values :[]int [10 20 30]
         L2:
-            @int: p := @values[1]
-            return: \(p - 1)
+            p :@int @values[1]
+            return: (p - 1)@
 ```
 
 ### 008_nested_conditional.lm3
@@ -141,11 +141,11 @@ NestedConditional:
 
 ```lmx
 ConditionalBound:
-    int: flag
+    flag :int
     return: @
     run:
-        throws: copy(@slice\throws)
-        []int: nums := [0 1 2 3 4 5 6]
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2 3 4 5 6]
         return: nums[flag ? 1 : 2:6:2]
 ```
 
@@ -155,8 +155,8 @@ ConditionalBound:
 ZeroSliceStep:
     return: @
     run:
-        throws: copy(@slice\throws)
-        []int: nums := [0 1 2]
+        throws: copy(@(slice\throws))
+        nums :[]int [0 1 2]
         return: nums[::0]
 ```
 

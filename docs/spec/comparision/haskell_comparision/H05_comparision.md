@@ -4,27 +4,27 @@
 
 Скопировать исходное значение 5, изменить источник на 8, затем прочитать динамическое окружение 25 и лексическую копию 5 с аргументом 1: 26 и 6.
 
-**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Haskell моделирует выбор окружения без воспроизведения `parent` и графа методов. В LMX только принимающее `y` помечено `context`. Поля вызывающего обычные. Метод `contextual` получает значение у вызывающего. Метод `lexical` через `parent()` и путь `owner\context\int\y` читает поле выбранной копии. Модификатор `context` сохраняется в пути графа.
+**Сопоставимость: аналогия.** Haskell создаёт две разные ячейки, действительно меняет источник и передаёт окружение явно. Третий результат проверяет источник после изменения: 8. Haskell моделирует выбор окружения без воспроизведения `parent` и графа методов. В LMX только принимающее `y` помечено `context`. Поля вызывающего обычные. Метод `contextual` получает значение у вызывающего. Метод `lexical` через `parent()` и путь `owner\context\y` читает поле выбранной копии. Модификатор `context` сохраняется в пути графа.
 
 ## LMX — процедурный
 
 ```lmx
 Source:
-    context: int: y := 5
+    context: y :int 5
     methods:
-        int: x
+        x :int
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner := parent()
-            return: x + owner\context\int\y
+            owner :@ parent()
+            return: x + owner\context\y
 
 BindingProbe:
     return: int
     run:
-        @: copied := (merge(@Source, ()))
-        Source\context\int\y := 8
+        copied :@ (merge(@Source, ()))
+        Source\context\y := 8
         int:
             y := 25
             a := copied\methods\contextual(1)
@@ -32,32 +32,32 @@ BindingProbe:
         return: a * 100 + b
 ```
 
-[Полный исходник](source/lmx/procedural/H05.lm3). 281 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H05.lm3). 267 непробельных символов; 20 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Source:
-    context: int: y := 5
+    context: y :int 5
     methods:
-        int: x
+        x :int
         return: int
         contextual:
             return: x + y
         lexical:
-            @: owner := parent()
-            return: x + owner\context\int\y
+            owner :@ parent()
+            return: x + owner\context\y
 
 BindingProbe:
     return: int
     run:
-        @: copied := (merge(@Source, ()))
-        Source\context\int\y := 8
-        int: y := 25
+        copied :@ (merge(@Source, ()))
+        Source\context\y := 8
+        y :int 25
         return: copied\methods\contextual(1) * 100 + copied\methods\lexical(1)
 ```
 
-[Полный исходник](source/lmx/H05.lm3). 273 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/H05.lm3). 257 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -106,6 +106,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 281 | 20 |
-| LMX — функциональный | 273 | 17 |
+| LMX — процедурный | 267 | 20 |
+| LMX — функциональный | 257 | 17 |
 | Haskell | 362 | 14 |

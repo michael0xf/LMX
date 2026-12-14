@@ -10,7 +10,7 @@ existing comparison contract. Incompatible types fail by ordinary admission;
 `RangeArity` is the declared exit for any right length other than two.
 
 The complete source is [coreComparisonExamples.lmx](src/coreComparisonExamples.lmx).
-`FxBetween` starts with the common `lmx` input and separates its two required sides with `operatorPriority: "<="`. The right group remains one argument.
+`FxBetween` has ordinary DATA with a common type descriptor and two required inputs. Its binary operator use requires explicit registration. The right group remains one argument.
 The foreign usage client uses `Data.Ix.inRange`; the standalone comparison uses
 an `Ord a` implementation and makes that broader domain explicit.
 

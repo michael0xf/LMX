@@ -1,9 +1,9 @@
 CodeGraph:
     return: int
     readSource:
-        return: CodeGraph\run\(0)int\local
+        return: CodeGraph\run\local
     run:
-        int: local := 5
+        local :int 5
         local := 9
-        int: sourceValue := readSource()
+        sourceValue :int readSource()
         return: local * 10 + sourceValue

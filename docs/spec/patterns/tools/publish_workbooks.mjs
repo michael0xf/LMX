@@ -1,8 +1,19 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
-import {FileBlob, SpreadsheetFile, Workbook} from '@oai/artifact-tool';
+// Prefer the project's dependency; use the prepared executor runtime when the
+// publication tools run without a local node_modules installation. No download.
+let artifactModule;
+try {
+  artifactModule=createRequire(import.meta.url).resolve('@oai/artifact-tool');
+} catch(error) {
+  if(error.code!=='MODULE_NOT_FOUND'||!process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES)throw error;
+  const runtimeLoader=path.join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'..','lmx-publication-loader.cjs');
+  artifactModule=createRequire(runtimeLoader).resolve('@oai/artifact-tool');
+}
+const {FileBlob, SpreadsheetFile, Workbook}=await import(pathToFileURL(artifactModule).href);
 
 // One model for all publication formats. Imported workbooks retain their sheet
 // identities and drawings; only the requested comparison ranges are rebuilt.

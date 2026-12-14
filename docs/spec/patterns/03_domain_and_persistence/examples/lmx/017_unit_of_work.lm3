@@ -1,16 +1,16 @@
 Work:
-    @: dirty db
+    dirty :@, db :@
     int: id cents
     mark:
-        up.@\dirty\set(id cents)
+        \dirty\set(id cents)
     writeAll:
-        @: rows := up.@\dirty\entries()
-        int: i := 0
+        rows :@ \dirty\entries()
+        i :int 0
         while: i < length(rows)
-            @: row := rows[i]
-            up.@\db\upsert(row\int\id row\int\cents)
+            row :@ rows[i]
+            \db\upsert(row\id row\cents)
             i += 1
     ---
     flush:
-        up.@\db\atomic(body := writeAll)
-        up.@\dirty\clear()
+        \db\atomic(body := writeAll)
+        \dirty\clear()

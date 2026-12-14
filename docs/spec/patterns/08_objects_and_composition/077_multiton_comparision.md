@@ -14,13 +14,13 @@
 
 ```lmx
 First:
-    int: value := 0
+    value :int 0
 
 Second:
-    int: value := 0
+    value :int 0
 
 Registry:
-    int: key
+    key :int
     return: @
     get:
         if: key = 0
@@ -30,14 +30,14 @@ Registry:
 Demo:
     return: int
     run:
-        First\int\value := 0
-        Second\int\value := 0
+        First\value := 0
+        Second\value := 0
         @:
             a := Registry\get(key := 0)
             b := Registry\get(key := 0)
             c := Registry\get(key := 1)
-        a\int\value := 7
-        return: b\int\value * 10 + c\int\value
+        a\value := 7
+        return: b\value * 10 + c\value
 ```
 
 Вызов `Demo\run()`. Область уникальности — конкретный Registry в одном Message; копия графа или другой Message может иметь свой набор.
@@ -98,7 +98,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 272 | 22 |
+| LMX | 248 | 22 |
 | Java | 283 | 13 |
 | Python | 291 | 13 |
 

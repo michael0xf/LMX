@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 1648 | 3185 | 84 |
+| LMX | 1614 | 3137 | 84 |
 | Perl | <span style="color:#176233"><u>1174</u></span> | 1745 | 55 |
 
 ## LMX
@@ -25,20 +25,20 @@ FxSort:
     return: @
     sort:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex SequenceElement SequenceSize
-        @: info := FxSeqInfo\get(items)
-        int: count := length(items)
-        @: current := FxSeqSlice\slice(items 0 count)
+        info :@ FxSeqInfo\get(items)
+        count :int length(items)
+        current :@ FxSeqSlice\slice(items 0 count)
         if: count < 2
             return: current
-        @: heldCompare := compare, scratch := FxSeqAllocate\make(info\lmx\arrayType count)
-        int: width := 1
+        @: heldCompare := compare, scratch := FxSeqAllocate\make(info\arrayType count)
+        width :int 1
         while: width < count
-            int: start := 0
+            start :int 0
             while: start < count
-                int: middle := count
+                middle :int count
                 if: width < count - start
                     middle := start + width
-                int: end := count
+                end :int count
                 if: width < count - middle
                     end := middle + width
                 int:
@@ -46,7 +46,7 @@ FxSort:
                     right := middle
                     at := start
                 while: at < end
-                    int: takeLeft := 0
+                    takeLeft :int 0
                     if: right = end
                         takeLeft := 1
                     else:
@@ -55,10 +55,10 @@ FxSort:
                                 a := FxSeqRead\read(current left)
                                 b := FxSeqRead\read(current right)
                                 answer := FxApply\apply(heldCompare, FxTwo\make(a b))
-                            int: order := FxSeqInteger\read(answer)
+                            order :int FxSeqInteger\read(answer)
                             takeLeft := order <= 0
                     ---
-                    @: selected := 0
+                    selected :@ 0
                     if: takeLeft != 0
                         selected := FxSeqRead\read(current left)
                         left += 1
@@ -68,7 +68,7 @@ FxSort:
                     FxSeqStore\write(scratch at selected)
                     at += 1
                 start := end
-            @: previous := current
+            previous :@ current
             current := scratch
             scratch := previous
             # Guard before doubling: count bounds the array length and bytes.
@@ -83,18 +83,18 @@ FxUnique:
     @: items same := 0
     return: @
     unique:
-        throws: copy(@FxThrows\predicate) SequenceElement SequenceSize
+        throws: copy(@(FxThrows\predicate)) SequenceElement SequenceSize
         @: heldItems := items, info := FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
-        @: result := FxSeqAllocate\make(info\lmx\arrayType count), heldSame := 0
+        count :int length(heldItems)
+        @: result := FxSeqAllocate\make(info\arrayType count), heldSame := 0
         if: count > 1
             heldSame := same
         int: used := 0, i := 0
         while: i < count
-            @: item := FxSeqRead\read(heldItems i)
+            item :@ FxSeqRead\read(heldItems i)
             int: duplicate := 0, j := 0
             while: j < used
-                @: previous := FxSeqRead\read(result j)
+                previous :@ FxSeqRead\read(result j)
                 if: FxValueSame\test(previous item heldSame) != 0
                     duplicate := 1
                     break
@@ -103,7 +103,7 @@ FxUnique:
                 FxSeqStore\write(result used item)
                 used += 1
             i += 1
-        sys\resize(result used)
+        sys.resize(result used)
         return: result
 ```
 

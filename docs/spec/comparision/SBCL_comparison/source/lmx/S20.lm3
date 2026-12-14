@@ -1,17 +1,17 @@
 Counter:
-    int: calls := 0
+    calls :int 0
 
 Producer:
-    @: counter
-    int: value
+    counter :@
+    value :int
     return: int
     produce:
-        counter\int\calls += 1
+        counter\calls += 1
         return: value
 
 Example:
-    int: value
+    value :int
     return: @
     run:
-        @: counter := (int: calls := 0)
-        return: (Producer\produce(counter value) * 2; counter\int\calls)
+        counter :@ (calls :int 0)
+        return: (Producer\produce(counter value) * 2; counter\calls)

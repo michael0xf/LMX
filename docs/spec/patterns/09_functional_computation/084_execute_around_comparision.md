@@ -22,26 +22,25 @@ Around:
     return: int
     use:
         throws: ResourceFailure
-        @: resource := acquire()
+        resource :@ acquire()
         finally:
             release(resource := resource)
         return: action(resource := resource)
 
 Resource:
-    int: value := 42
+    value :int 42
 
 Trace:
-    int:
-        mode := 0
-        events := 0
+    mode :int 0
+    events :int 0
     lib:
         int: x failureMode
         eval:
-            Trace\int\events := Trace\int\events * 10 + x
+            Trace\events := Trace\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\int\mode = failureMode
+            if: Trace\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -51,50 +50,49 @@ Trace:
             lib\code(1 2)
         return: Resource
     Action:
-        @: resource
+        resource :@
         return: int
         use:
             throws: ResourceFailure
             lib\code(2 1)
-        return: resource\int\value
+        return: resource\value
     Release:
-        @: resource
+        resource :@
         close:
             lib\eval(3)
         end: close
     Example:
-        int: mode
+        mode :int
         return: int
         run:
-            Trace\int\mode := mode
-            Trace\int\events := 0
-            int: value := Around\use(@Acquire\open, @Release\close, @Action\use)
-            return: value * 1000 + Trace\int\events
+            Trace\mode := mode
+            Trace\events := 0
+            value :int Around\use(@(Acquire\open), @(Release\close), @(Action\use))
+            return: value * 1000 + Trace\events
             catch:
                 ResourceFailure:
-                    return: -Trace\int\events
+                    return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 775 непробельных символов; 54 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/084_execute_around.lm3). 743 непробельных символов; 53 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Resource:
-    int: value := 42
+    value :int 42
 
 Trace:
-    int:
-        mode := 0
-        events := 0
+    mode :int 0
+    events :int 0
     lib:
         int: x failureMode
         eval:
-            Trace\int\events := Trace\int\events * 10 + x
+            Trace\events := Trace\events * 10 + x
         code:
             throws: ResourceFailure
             eval()
-            if: Trace\int\mode = failureMode
+            if: Trace\mode = failureMode
                 throw: ResourceFailure()
         end: code
     Acquire:
@@ -104,33 +102,33 @@ Trace:
             lib\code(1 2)
         return: Resource
     Action:
-        @: resource
+        resource :@
         return: int
         use:
             throws: ResourceFailure
             lib\code(2 1)
-        return: resource\int\value
+        return: resource\value
     Release:
-        @: resource
+        resource :@
         close:
             lib\eval(3)
         end: close
     Example:
-        int: mode
+        mode :int
         return: int
         run:
-            throws: copy(@FxThrows\sequence)
-            Trace\int\mode := mode
-            Trace\int\events := 0
-            int: value := \bracket(@Acquire\open, @Release\close, @Action\use)
-            return: value * 1000 + Trace\int\events
+            throws: copy(@(FxThrows\sequence))
+            Trace\mode := mode
+            Trace\events := 0
+            value :int (bracket(@(Acquire\open), @(Release\close), @(Action\use)))@
+            return: value * 1000 + Trace\events
             catch:
-                @: error
+                error :@
                 FxCallFailure:
-                    return: -Trace\int\events
+                    return: -Trace\events
 ```
 
-[Полный исходник](examples/lmx/084_execute_around.lm3). 655 непробельных символов; 47 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/084_execute_around.lm3). 629 непробельных символов; 46 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -205,8 +203,8 @@ object ExecuteAroundExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 775 | 54 |
-| LMX — функциональный | 655 | 47 |
+| LMX — процедурный | 743 | 53 |
+| LMX — функциональный | 629 | 46 |
 | Haskell | 642 | 21 |
 | Scala | <span style="color:#176233"><u>521</u></span> | 27 |
 

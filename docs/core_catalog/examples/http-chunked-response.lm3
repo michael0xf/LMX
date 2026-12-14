@@ -5,9 +5,9 @@ include: "../bindings/extensions/llhttp.lm2"
 HttpChunkedResponse:
     return: int
     run:
-        []char: message := "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
-        net\http\llhttp\llhttp_t: parser
-        net\http\llhttp\llhttp_settings_t: settings
+        message :[]char "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
+        parser :net\http\llhttp\llhttp_t
+        settings :net\http\llhttp\llhttp_settings_t
         net\http\llhttp_settings_init(@settings)
         net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
         size_t:
@@ -19,7 +19,7 @@ HttpChunkedResponse:
             i += 1
         if: net\http\llhttp_get_status_code(@parser) != 200
             return: 1
-        []char: following := "HTTP/1.1 204 No Content\r\n\r\n"
+        following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
         if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
             return: 1
         if: net\http\llhttp_get_status_code(@parser) != 204

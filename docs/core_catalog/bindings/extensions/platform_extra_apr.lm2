@@ -11,11 +11,11 @@ AprNative:
             return: c.APR_SUCCESS
     ---
     APR_SUCCESSCallSignature :: APR_SUCCESSCall
-    @APR_SUCCESSCallSignature: APR_SUCCESS := APR_SUCCESSCall\run
+    APR_SUCCESS :@APR_SUCCESSCallSignature @(APR_SUCCESSCall\run)
     APR_HASH_KEY_STRINGCall:
         return: seq\apr\apr_ssize_t
         run:
             return: c.APR_HASH_KEY_STRING
     ---
     APR_HASH_KEY_STRINGCallSignature :: APR_HASH_KEY_STRINGCall
-    @APR_HASH_KEY_STRINGCallSignature: APR_HASH_KEY_STRING := APR_HASH_KEY_STRINGCall\run
+    APR_HASH_KEY_STRING :@APR_HASH_KEY_STRINGCallSignature @(APR_HASH_KEY_STRINGCall\run)

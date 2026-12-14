@@ -1,17 +1,17 @@
 CapturePrototype:
-    int: saved := 0
-    @: operation := 0
+    saved :int 0
+    operation :@ 0
     inputs:
-        int: second
+        second :int
         return: int
         apply:
-            @: owner := parent()
-            return: owner\@\operation(owner\int\saved second)
+            owner :@ parent()
+            return: owner\operation(owner\saved second)
 
 Curry:
-    @: binary
-    int: first
+    binary :@
+    first :int
     return: @
     capture:
-        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))
-        return: @instance\inputs\apply
+        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))
+        return: @(instance\inputs\apply)

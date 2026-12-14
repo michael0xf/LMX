@@ -12,37 +12,36 @@
 
 ```lmx
 Indicator:
-    int:
-        command
-        fault := 0
-        commanded := 0
-        sensed := 0
-        writes := 0
-        reads := 0
-        trace := 0
+    command :int
+    fault :int 0
+    commanded :int 0
+    sensed :int 0
+    writes :int 0
+    reads :int 0
+    trace :int 0
     return: int
     mark:
-        node\int\trace := node\int\trace * 10 + command
+        \trace := \trace * 10 + command
         return: 1
     set:
-        node\int\commanded := command
-        node\int\writes += 1
+        \commanded := command
+        \writes += 1
         mark(command)
-        if: node\int\fault = 0
-            node\int\sensed := command
-        if: node\int\fault = 1
-            node\int\sensed := 0
-        if: node\int\fault = 2
-            node\int\sensed := 1
+        if: \fault = 0
+            \sensed := command
+        if: \fault = 1
+            \sensed := 0
+        if: \fault = 2
+            \sensed := 1
         return: 1
     observe:
-        node\int\reads += 1
+        \reads += 1
         mark(2)
-        return: node\int\sensed
+        return: \sensed
 
 Commissioning:
-    @: candidate
-    int: command
+    candidate :@
+    command :int
     return: int
     cycle:
         int:
@@ -56,7 +55,7 @@ Commissioning:
         return: on && off
 ```
 
-[Общий исходник](source/lmx/V05.lm3). Обе формы используют этот текст. 632 непробельных символов; 42 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/V05.lm3). Обе формы используют этот текст. 548 непробельных символов; 41 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -124,6 +123,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 632 | 42 |
-| LMX — функциональный | 632 | 42 |
+| LMX — процедурный | 548 | 41 |
+| LMX — функциональный | 548 | 41 |
 | Haskell | 885 | 31 |

@@ -15,7 +15,7 @@ Only the range grammar for a single column is specified; this is not a universal
 ```lmx
 RangeQuery:
     int: minimum maximum
-    @: db
+    db :@
     return: @
     execute:
         throws: Range

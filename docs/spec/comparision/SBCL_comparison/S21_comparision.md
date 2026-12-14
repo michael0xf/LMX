@@ -36,7 +36,7 @@
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
 | LMX — процедурный | 186 | 321 | 16 |
-| LMX — функциональный | 354 | 523 | 24 |
+| LMX — функциональный | 360 | 529 | 24 |
 | Common Lisp / SBCL | 178 | 214 | 7 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -45,7 +45,7 @@
 
 ```lmx
 Checked:
-    int: value
+    value :int
     return: int
     checked:
         throws: InputFailure
@@ -54,7 +54,7 @@ Checked:
         return: value * 2
 
 Example:
-    int: value
+    value :int
     return: int
     run:
         return: Checked\checked(value)
@@ -69,7 +69,7 @@ Example:
 
 ```lmx
 Checked:
-    int: value
+    value :int
     return: int
     checked:
         throws: InputFailure
@@ -78,26 +78,26 @@ Checked:
         return: value * 2
 
 ResultValue:
-    int: value
+    value :int
     return: int
     use:
         return: value
 
 FailureValue:
-    @: reason
+    reason :@
     return: int
     use:
         return: 99
 
 Example:
-    int: value
+    value :int
     return: int
     run:
-        throws: copy(@attempt\throws) copy(@foldResult\throws)
-        return: \(foldResult (attempt Checked\checked (value)) FailureValue\use ResultValue\use)
+        throws: copy(@(attempt\throws)) copy(@(foldResult\throws))
+        return: ((foldResult (attempt Checked\checked (value)) FailureValue\use ResultValue\use))@
 ```
 
-[Полный исходник](source/lmx/S21.lm3). 354 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S21.lm3). 360 непробельных символов; 24 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

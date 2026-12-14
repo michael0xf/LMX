@@ -6,9 +6,9 @@ Sources:
         return: 7
 
 Client:
-    @: read
+    read :@
     return: int
     execute:
         return: read() * 2
     demo:
-        return: execute(@Sources\first) + execute(@Sources\second)
+        return: execute(@(Sources\first)) + execute(@(Sources\second))

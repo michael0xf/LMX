@@ -23,7 +23,7 @@ ClientMessage:
                 sink\accept
 
 ServiceMessage:
-    int: value
+    value :int
     return: int
     compute:
         return: value * 2

@@ -14,18 +14,18 @@ The arithmetic itself is deliberately brief; the benefit becomes apparent with b
 
 ```lmx
 IngressMessage:
-    int: frame
-    @: worker
+    frame :int
+    worker :@
     received:
         post:
             ask:
                 worker\process(frame := frame)
 
 WorkerMessage:
-    int: frame
-    @: writer
+    frame :int
+    writer :@
     process:
-        int: result := frame * frame
+        result :int (frame * frame)
         post:
             ask:
                 writer\write(value := result)

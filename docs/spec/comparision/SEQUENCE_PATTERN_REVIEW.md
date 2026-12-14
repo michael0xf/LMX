@@ -27,7 +27,7 @@ lazy value caching. All typed heads retain current @T/[]T syntax.
 
 ## Individual decisions
 
-`copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; duplicate same-level variable declarations are rejected. [Storage and assignment](../ARRAY_STORAGE.en.md).
+`copy` creates distinct result slots containing the stored addresses; addressed records and their parents remain shared. `merge` instead constructs a deep graph composition through one common copy map, preserving internal sharing and cycles and remapping copied internal parents under its existing independent/immutable rules. The receiving DATA is not an implicit merge source. Independent mutable state uses fresh declarations or explicit multi-source `merge`; repeated same-level declarations require explicit occurrence selection from the repetition onward. [Storage and assignment](../ARRAY_STORAGE.en.md).
 
 These examples are mostly semantic probes, not collection-processing workloads.
 It is appropriate for many to remain direct. The new general algorithms and

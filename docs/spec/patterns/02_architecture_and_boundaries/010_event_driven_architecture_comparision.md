@@ -15,17 +15,16 @@
 ```lmx
 Publisher:
     @: audit stock sendEvent
-    int: quantity
+    quantity :int
     publish:
         sendEvent(destination := audit, quantity := quantity)
         sendEvent(destination := stock, quantity := quantity)
 
 Consumer:
-    int:
-        total := 0
-        quantity
+    total :int 0
+    quantity :int
     receiveEvent:
-        up.int\total += quantity
+        \total += quantity
 ```
 
 sendEvent(destination:Message-ref,quantity:int)→без результата — supplied адаптер существующего Message send/post; он создаёт отдельное письмо с сформированными аргументами и доставляет receiveEvent в последовательный turn адресата. Audit и Stock — два отдельно созданных исполняемых Message из Consumer.
@@ -73,7 +72,7 @@ func (c *Consumer) ReceiveEvent(quantity int) { c.Total += quantity }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 213 | 12 |
+| LMX | 207 | 11 |
 | Java | 263 | 11 |
 | Go | 241 | 8 |
 

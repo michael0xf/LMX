@@ -15,69 +15,67 @@ After `become(1)` the jobs produce **4** and **6** in order. If the handler stop
 Phases 0, 1 and 2 mean paused, running and stopped. A ring buffer stores job IDs and values. `head` identifies the first job and `count` tracks the queue length. `pump` removes a job before acting on it and posts a message to itself for the next step. An extra call cannot repeat a completed job.
 
 ```lmx
-# OCC occurrence selection requires new P0 support; not yet validated.
+# Published state fields have direct paths; revised runtime remains NOT_RUN.
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId value mode
     @: selfAddress events
-    int:
-        phase := 0
-        head := 0
-        count := 0
-    []int:
-        ids := [0 0]
-        values := [0 0]
+    phase :int 0
+    head :int 0
+    count :int 0
+    ids :[]int [0 0]
+    values :[]int [0 0]
     work:
-        if: up.(1)int\phase = 2
+        if: \phase = 2
             events\rejected(requestId 2)
             return
-        if: up.(1)int\phase = 1 && up.(1)int\count = 0
+        if: \phase = 1 && \count = 0
             events\finished(requestId, value * 2)
             return
-        if: up.(1)int\count = 2
+        if: \count = 2
             events\rejected(requestId 1)
             return
-        int: index := (up.(1)int\head + up.(1)int\count) % 2
-        up.[]int\ids[index] := requestId
-        up.[]int\values[index] := value
-        up.(1)int\count += 1
-        if: up.(1)int\phase = 1
+        index :int ((\head + \count) % 2)
+        \ids[index] := requestId
+        \values[index] := value
+        \count += 1
+        if: \phase = 1
             post:
                 ask:
                     selfAddress\pump()
     become:
-        if: up.(1)int\phase = 2 || mode < 0 || mode > 1
+        if: \phase = 2 || mode < 0 || mode > 1
             return
-        up.(1)int\phase := mode
-        if: up.(1)int\phase = 1 && up.(1)int\count > 0
+        \phase := mode
+        if: \phase = 1 && \count > 0
             post:
                 ask:
                     selfAddress\pump()
     pump:
-        if: up.(1)int\phase != 1 || up.(1)int\count = 0
+        if: \phase != 1 || \count = 0
             return
         int:
-            id := up.[]int\ids[up.(1)int\head]
-            nextValue := up.[]int\values[up.(1)int\head]
-        up.(1)int\head := (up.(1)int\head + 1) % 2
-        up.(1)int\count -= 1
+            id := \ids[\head]
+            nextValue := \values[\head]
+        \head := (\head + 1) % 2
+        \count -= 1
         events\finished(id, nextValue * 2)
-        if: up.(1)int\count > 0
+        if: \count > 0
             post:
                 ask:
                     selfAddress\pump()
     reply:
         events\replySeen(requestId value)
     query:
-        events\status(up.(1)int\phase up.(1)int\count)
+        events\status(\phase \count)
     stop:
-        if: up.(1)int\phase = 2
+        if: \phase = 2
             return
-        up.(1)int\phase := 2
-        while: up.(1)int\count > 0
-            int: id := up.[]int\ids[up.(1)int\head]
-            up.(1)int\head := (up.(1)int\head + 1) % 2
-            up.(1)int\count -= 1
+        \phase := 2
+        while: \count > 0
+            id :int \ids[\head]
+            \head := (\head + 1) % 2
+            \count -= 1
             events\rejected(id 2)
         events\stopped()
 ```
@@ -187,7 +185,7 @@ All three solutions defer work alone. Putting the resume command in the same que
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1350 | 65 |
+| LMX | 989 | 63 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

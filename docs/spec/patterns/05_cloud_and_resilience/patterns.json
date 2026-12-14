@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "# OCC occurrence selection requires new P0 support; not yet validated.\nBreakerMessage:\n    int: now\n    @: request\n    int:\n        failures := 0\n        until := 0\n    return: int\n    invoke:\n        if: now < node\\(1)int\\until\n            return: -1\n        int: ok := request()\n        if: ok = 1\n            node\\(1)int\\failures := 0\n            node\\(1)int\\until := 0\n            return: 1\n        node\\(1)int\\failures += 1\n        if: node\\(1)int\\failures >= 2\n            node\\(1)int\\until := now + 5\n        return: 0\n",
+          "code": "# Published state fields have direct paths; revised runtime remains NOT_RUN.\nBreakerMessage:\n    now :int\n    request :@\n    failures :int 0\n    until :int 0\n    return: int\n    invoke:\n        if: now < \\until\n            return: -1\n        ok :int request()\n        if: ok = 1\n            \\failures := 0\n            \\until := 0\n            return: 1\n        \\failures += 1\n        if: \\failures >= 2\n            \\until := now + 5\n        return: 0\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. request(): int возвращает 1 только при семантическом успехе, 0 при отказе; now — монотонное время из хоста. Провайдер завершает одну попытку до возврата; тест подаёт последовательность 0,0,1. Все три реализации вызываются последовательно одним владельцем. Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. request(): int returns 1 only for semantic success and 0 for failure; now is host monotonic time. One attempt completes before return; the fixture supplies 0,0,1. All three implementations are called serially by one owner. OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.",
           "metrics": {
-            "characters": 320,
-            "nonblank_lines": 20,
-            "utf8_bytes": 526,
-            "sha256": "dd628ff2338579dd46ecfef8f3ed3bfcde76de9f3d2b1e118ae126169a104aae"
+            "characters": 258,
+            "nonblank_lines": 19,
+            "utf8_bytes": 450,
+            "sha256": "a330ce2a50980a5e90d050ec1d11995fd0a85e660d1b03311aea22d557f970b8"
           }
         },
         {
@@ -96,14 +96,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "RetryMessage:\n    @: request delay\n    return: int\n    Wait:\n        @: delay\n        int: attempt\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(@FxThrows\\call) copy(@partial\\throws) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request, @Http503\\retryOn, 3, delay := partial(@Wait\\pause, (delay)))\n",
+          "code": "RetryMessage:\n    @: request delay\n    return: int\n    Wait:\n        delay :@\n        attempt :int\n        pause:\n            delay(1 << (attempt - 1))\n    ---\n    run:\n        throws: copy(@(FxThrows\\call)) copy(@(partial\\throws)) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(request, @(Http503\\retryOn), 3, delay := partial(@(Wait\\pause), (delay)))\n",
           "notes_ru": "`retry` вызывает переданный метод, проверяет результат и решает, нужна ли следующая попытка. Условие `Http503` разрешает повтор только после кода 503. `Wait` превращает номер завершённой попытки в задержки 1 и 2.\n\n`request` выполняет одно синхронное чтение, а `delay` задаёт паузу. В LMX этот метод работает в отдельном Message. Пока он ожидает внешнее чтение, другой ход того же владельца не начинается. Для обмена с последующим ответным сообщением используется отдельный асинхронный пример.",
           "notes_en": "`retry` calls the supplied method, checks its result and decides whether to try again. `Http503` allows a retry only after status 503. `Wait` converts the completed attempt number into delays of 1 and 2.\n\n`request` performs one synchronous read; `delay` supplies the pause. In LMX the method runs in a separate Message. Waiting for the external read does not start another turn of the same owner. The asynchronous example covers an exchange completed by a later reply message.",
           "metrics": {
-            "characters": 262,
+            "characters": 270,
             "nonblank_lines": 12,
-            "utf8_bytes": 368,
-            "sha256": "a04e3205a1be6afb88401af3cf03c3b9b0ef482b9b60655055b280c7eb2e91fb"
+            "utf8_bytes": 376,
+            "sha256": "733b692b63639d58afed1f513bb36fef94b3bd899ee35cf4fd7bd098228e8dc0"
           }
         },
         {
@@ -177,14 +177,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "FxRetryValue:\n    @: operation retryOn\n    int: limit\n    @: delay := 0, arguments := ()\n    return: @\n    retry:\n        throws: copy(@FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        int: heldLimit := limit\n        if: heldLimit < 1\n            throw: FxArity()\n        @:\n            heldOperation := operation\n            heldArguments := arguments\n            heldRetryOn := 0\n            heldDelay := 0\n        if: heldLimit > 1\n            heldRetryOn := retryOn\n            heldDelay := delay\n        int: attempt := 1\n        while: 1\n            @: result := FxApply\\apply(heldOperation heldArguments)\n            if: attempt = heldLimit\n                return: result\n            @: retryArgs := FxTwo\\make(result, (attempt FxRecordOperands\\record))\n            if: FxSeqPredicate\\truth(FxApply\\apply(heldRetryOn retryArgs)) = 0\n                return: result\n            if: heldDelay != 0\n                FxApply\\apply(heldDelay, FxOne\\make((attempt FxRecordOperands\\record)))\n            attempt += 1\n\nHttp503:\n    int: status attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
+          "code": "FxRetryValue:\n    @: operation retryOn\n    limit :int\n    @: delay := 0, arguments := ()\n    return: @\n    retry:\n        throws: copy(@(FxThrows\\call)) FxArity FxPredicate FxRecordArity ReceiverIndex\n        heldLimit :int limit\n        if: heldLimit < 1\n            throw: FxArity()\n        @:\n            heldOperation := operation\n            heldArguments := arguments\n            heldRetryOn := 0\n            heldDelay := 0\n        if: heldLimit > 1\n            heldRetryOn := retryOn\n            heldDelay := delay\n        attempt :int 1\n        while: 1\n            result :@ FxApply\\apply(heldOperation heldArguments)\n            if: attempt = heldLimit\n                return: result\n            retryArgs :@ FxTwo\\make(result, (FxRecordOperands\\record(attempt)))\n            if: FxSeqPredicate\\truth(FxApply\\apply(heldRetryOn retryArgs)) = 0\n                return: result\n            if: heldDelay != 0\n                FxApply\\apply(heldDelay, FxOne\\make((FxRecordOperands\\record(attempt))))\n            attempt += 1\n\nHttp503:\n    int: status attempt\n    return: int\n    retryOn:\n        return: status = 503\n",
           "notes_ru": "Точное текущее определение FxRetryValue извлечено из общего ядра. Клиенты используют его каноническое имя и явные доменные аргументы; второго алгоритма в локальном модуле нет. Общие зависимости перечислены и считаются один раз в [реестре](../COMMON_OPERATION_DEPENDENCIES.md). Изменённый исходник LMX не исполнялся. Http503 — только профиль retryOn(status attempt), а не второй цикл повторения.",
           "notes_en": "The exact current FxRetryValue definitions are extracted from the common core. Clients use canonical names and explicit domain arguments. The dependency ledger accounts for shared definitions once; no local duplicate algorithm is introduced. The revised LMX source has not been executed. Http503 is only the retryOn(status attempt) profile, not a second retry loop.",
           "metrics": {
-            "characters": 722,
+            "characters": 720,
             "nonblank_lines": 34,
-            "utf8_bytes": 1129,
-            "sha256": "cb69f96f83057f999526ddcbf40f98b3d8725ae4760dfa73bb9cad8c53576acf"
+            "utf8_bytes": 1121,
+            "sha256": "0b96e8d0488c9d1a01e0ef0463421426f6d8ecc564a2cce16d292a8bb3131fef"
           }
         },
         {
@@ -253,14 +253,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "BulkheadMessage:\n    int: used := 0\n    return: int\n    acquire:\n        if: node\\int\\used = 1\n            return: 0\n        node\\int\\used := 1\n        return: 1\n    release:\n        node\\int\\used := 0\n        return: 1\n",
+          "code": "BulkheadMessage:\n    used :int 0\n    return: int\n    acquire:\n        if: \\used = 1\n            return: 0\n        \\used := 1\n        return: 1\n    release:\n        \\used := 0\n        return: 1\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. Хост создаёт два разных BulkheadMessage, по одному на направление. acquire/release адресуются их почте. Длительная работа идёт в отдельных рабочих Message; только получивший разрешение освобождает его ровно один раз.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. The host creates two distinct BulkheadMessages, one per destination. acquire/release are addressed mail calls. Long work runs in separate worker Messages; only a successful acquirer releases exactly once.",
           "metrics": {
-            "characters": 127,
+            "characters": 101,
             "nonblank_lines": 11,
-            "utf8_bytes": 220,
-            "sha256": "a104ed8ff6036af471a31bb350380c95a719880285f51b7c96d30e717f05c249"
+            "utf8_bytes": 193,
+            "sha256": "3b2f54e155163403f51972f8dc56feddb3ced4f4dbabe8645f2cfba043488a0b"
           }
         },
         {
@@ -319,14 +319,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "GatewayMessage:\n    int: route\n    @: http\n    return: int\n    dispatch:\n        if: route = 1\n            return: http\\post(\"https://orders.example\" \"/orders/get\")\n        if: route = 2\n            return: http\\post(\"https://stock.example\" \"/stock/get\")\n        return: 404\n",
+          "code": "GatewayMessage:\n    route :int\n    http :@\n    return: int\n    dispatch:\n        if: route = 1\n            return: http\\post(\"https://orders.example\" \"/orders/get\")\n        if: route = 2\n            return: http\\post(\"https://stock.example\" \"/stock/get\")\n        return: 404\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. http.post(endpoint: string, route: string): int — поставленный HTTP-провайдер: кодирует фиксированное тело LMX как application/lmx и возвращает статус синхронного семантического ответа. Декодирование URI и explicit route Table находятся в общем профиле, а не в магическом поиске методов.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. http.post(endpoint: string, route: string): int is a supplied provider that encodes the fixed LMX body as application/lmx and returns the synchronous semantic-response status. URI decoding and the explicit route Table belong to the shared profile, not magical method lookup.",
           "metrics": {
             "characters": 187,
             "nonblank_lines": 10,
             "utf8_bytes": 275,
-            "sha256": "1cacd0a8d9b17a6a4041870da37f41f153bf1861e73b910fcae82a2b560d2b6b"
+            "sha256": "e6758b431f20ff64c1ce78f8f526ddf5d611cf403297c2f2beec234642c0de44"
           }
         },
         {
@@ -385,14 +385,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "MobileBffMessage:\n    @: backend\n    return: int\n    show:\n        return: backend\\price()\n\nWebBffMessage:\n    @: backend\n    return: int\n    checkout:\n        return: backend\\price() + backend\\shipping()\n",
+          "code": "MobileBffMessage:\n    backend :@\n    return: int\n    show:\n        return: backend\\price()\n\nWebBffMessage:\n    backend :@\n    return: int\n    checkout:\n        return: backend\\price() + backend\\shipping()\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. backend.price(): int и backend.shipping(): int — поставленный клиент общего сервиса; HTTP-профиль завершает семантический ответ перед возвратом. Хост публикует разные frontend routes и развёртывает два BFF Message; схема ответа здесь скалярная.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. backend.price(): int and backend.shipping(): int are supplied clients of the shared service; the HTTP profile completes the semantic reply before return. The host publishes separate frontend routes and deploys two BFF Messages; this example uses scalar responses.",
           "metrics": {
             "characters": 146,
             "nonblank_lines": 10,
             "utf8_bytes": 205,
-            "sha256": "8cf173450295adca912070b8c9419a0229a8c3e7cf584e2ea56dc8cdd2a27262"
+            "sha256": "087b35f86631d4000429267d931a53471508466ceedae1cb76f10b2765edbc36"
           }
         },
         {
@@ -451,14 +451,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "AppMessage:\n    int: record\n    @: sidecar\n    run:\n        post:\n            ask:\n                sidecar\\append(record := record)\n\nLogSidecarMessage:\n    int: record\n    @: sink\n    append:\n        sink\\write(record)\n",
+          "code": "AppMessage:\n    record :int\n    sidecar :@\n    run:\n        post:\n            ask:\n                sidecar\\append(record(record :=))\n\nLogSidecarMessage:\n    record :int\n    sink :@\n    append:\n        sink\\write(record)\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. sink.write(int): void — поставленный append-only sink. sendLocal/post создаёт письмо, декодируемое sidecar. В LMX sidecar является Message другого процесса и адресуется локальным HTTP endpoint. В Go channel и C# enumerable здесь адаптеры декодированного IPC-входа, а не доказательство отдельного процесса.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. sink.write(int): void is a supplied append-only sink. sendLocal/post creates a letter decoded by the sidecar. In LMX the sidecar is a Message in a separate process reached through a local HTTP endpoint. Go channel and C# enumerable represent decoded IPC input, not proof of process isolation.",
           "metrics": {
-            "characters": 132,
+            "characters": 134,
             "nonblank_lines": 12,
-            "utf8_bytes": 219,
-            "sha256": "1134019e9983cce06c9d3daf8cd726554553d067a8f4af751cba851072b0d7e1"
+            "utf8_bytes": 220,
+            "sha256": "ab5f68f1f8d59868b68dca079ca8eda4d9322e5682294df5279460576d753ff8"
           }
         },
         {
@@ -507,8 +507,8 @@
       "scenario_en": "The client requests a catalog. The ambassador calls its configured endpoint: first status 503, then 200.",
       "expected_ru": "Клиент получает 200; внешний провайдер вызван дважды, с одним и тем же endpoint/route.",
       "expected_en": "The client receives 200; the remote provider is called twice with the same endpoint and route.",
-      "lmx_notes_ru": "`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `node\\http`, поэтому промежуточные вызовы используют ту же зависимость.\n\n`catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.",
-      "lmx_notes_en": "`read` holds the service address and request path. It accesses the installed HTTP provider through `node\\http`, so intermediate calls use the same dependency.\n\n`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.",
+      "lmx_notes_ru": "`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `\\http`, поэтому промежуточные вызовы используют ту же зависимость.\n\n`catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.",
+      "lmx_notes_en": "`read` holds the service address and request path. It accesses the installed HTTP provider through `\\http`, so intermediate calls use the same dependency.\n\n`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.",
       "comparison_ru": "Синхронный договор 22-Nov: конечные завершённые callbacks, retry только по статусу 503. Все три клиента используют полностью показанный helper 097. Его реализация считается один раз отдельно. Асинхронные retryPost/Polly/backoff примеры 23-Nov сохранены отдельно и не смешиваются с этим договором. [Асинхронная пара](extended_comparisons/045_ambassador_async_comparision.md). Реализация LMX общая и обобщённая; контрольный клиент сохраняет оговорённый прикладной профиль. Это не утверждение равного полного охвата стандартных библиотек.",
       "comparison_en": "The synchronous 22-Nov contract retries completed callbacks only on status 503. All clients use the complete helper in 097, counted once separately. The wider asynchronous 23-Nov comparison is retained separately. The LMX implementation is shared and generic; the foreign client retains its stated application profile. The source comparison does not equate the complete general-purpose library coverage.",
       "limits_ru": "Пример повторяет только безопасное чтение. TLS не реализуется вручную; auth, backoff и метрики — обязательства выбранного провайдера/политики.",
@@ -517,14 +517,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "AmbassadorMessage:\n    @: http\n    return: int\n    read:\n        return: node\\@\\http\\post(\"https://catalog.example\" \"/catalog/read\")\n    catalog:\n        throws: copy(@FxThrows\\call) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(@read, @Http503\\retryOn, 2)\n",
+          "code": "AmbassadorMessage:\n    http :@\n    return: int\n    read:\n        return: \\http\\post(\"https://catalog.example\" \"/catalog/read\")\n    catalog:\n        throws: copy(@(FxThrows\\call)) FxArity FxPredicate FxRecordArity ReceiverIndex\n        return: retry(@read, @(Http503\\retryOn), 2)\n",
           "notes_ru": "`read` хранит адрес службы и путь запроса. Он обращается к установленному HTTP-провайдеру через `node\\http`, поэтому промежуточные вызовы используют ту же зависимость.\n\n`catalog` задаёт политику: максимум две попытки, повтор только после 503. Задержка между попытками не задана. Так клиент выбирает службу и политику, а общий `retry` выполняет цикл.",
           "notes_en": "`read` holds the service address and request path. It accesses the installed HTTP provider through `node\\http`, so intermediate calls use the same dependency.\n\n`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.",
           "metrics": {
-            "characters": 221,
+            "characters": 219,
             "nonblank_lines": 8,
-            "utf8_bytes": 281,
-            "sha256": "487078ef4f7b649a410184669653ed68c50f3c1284aadfc87b0dc394d6ead60f"
+            "utf8_bytes": 279,
+            "sha256": "4b74674d13412f6a2ac2838ab42638a375430d70523c70e1f5ac15dc4e19003e"
           }
         },
         {
@@ -592,14 +592,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "CacheMessage:\n    @: store\n    int:\n        value\n        ready := 0\n        cached := 0\n    return: int\n    get:\n        if: node\\int\\ready = 0\n            node\\int\\cached := store\\read()\n            node\\int\\ready := 1\n        return: node\\int\\cached\n    put:\n        store\\write(value)\n        node\\int\\ready := 0\n        return: value\n",
+          "code": "CacheMessage:\n    store :@\n    value :int\n    ready :int 0\n    cached :int 0\n    return: int\n    get:\n        if: \\ready = 0\n            \\cached := store\\read()\n            \\ready := 1\n        return: \\cached\n    put:\n        store\\write(value)\n        \\ready := 0\n        return: value\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. store.read(): int / write(int): void — предоставленное хранилище одного ключа с завершёнными операциями. Все get/put данного кэша идут последовательно; отдельный ready отличает отсутствие от числового нуля.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. store.read(): int / write(int): void is a supplied single-key store with completed operations. All cache get/put calls are serial; ready distinguishes absence from zero.",
           "metrics": {
-            "characters": 198,
-            "nonblank_lines": 16,
-            "utf8_bytes": 339,
-            "sha256": "cf4ef156b6ab072920600bb6ff93a52e773f53be26d13c1ffafcc333eeafc597"
+            "characters": 162,
+            "nonblank_lines": 15,
+            "utf8_bytes": 287,
+            "sha256": "47c48b41da39b841289503b69ef586215e204d1680d1f9e1b4fa77f7aec542f4"
           }
         },
         {
@@ -658,14 +658,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ThrottleMessage:\n    int:\n        now\n        window := -1\n        count := 0\n    return: int\n    allow:\n        int: current := now / 10\n        if: current != node\\int\\window\n            node\\int\\window := current\n            node\\int\\count := 0\n        if: node\\int\\count >= 2\n            return: 0\n        node\\int\\count += 1\n        return: 1\n",
+          "code": "ThrottleMessage:\n    now :int\n    window :int -1\n    count :int 0\n    return: int\n    allow:\n        current :int (now / 10)\n        if: current != \\window\n            \\window := current\n            \\count := 0\n        if: \\count >= 2\n            return: 0\n        \\count += 1\n        return: 1\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. now:int — неубывающее целое время; целочисленное деление. Вызовы последовательны в одном владельце. HTTP-профиль отображает allow=0 в выбранный admission отказ, например 429, и не исполняет бизнес-операцию.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. now:int is nondecreasing integer time; division is integer division. Calls are serial in one owner. The HTTP profile maps allow=0 to an admission refusal such as 429 and does not execute the business operation.",
           "metrics": {
-            "characters": 197,
-            "nonblank_lines": 15,
-            "utf8_bytes": 348,
-            "sha256": "08f481b43e32f2413b73be25cae5a9064b9a4035cbbbfeef14ad42e451d1279a"
+            "characters": 161,
+            "nonblank_lines": 14,
+            "utf8_bytes": 295,
+            "sha256": "aa0d7f820e25d7dba68e066259c048cc72c31e0ddf6e9451a6e5c9107fb4b708"
           }
         },
         {
@@ -724,14 +724,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "BufferMessage:\n    int: job\n    @: queue process\n    accept:\n        queue\\push(job)\n    tick:\n        if: queue\\size() > 0\n            int: next := queue\\pop()\n            process(next)\n",
+          "code": "BufferMessage:\n    job :int\n    @: queue process\n    accept:\n        queue\\push(job)\n    tick:\n        if: queue\\size() > 0\n            next :int queue\\pop()\n            process(next)\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. queue.push(int), size():int, pop():int — поставленная owner-local FIFO, pop требует непустую очередь; process(int):void — завершённая обработка. Хост посылает accept и tick владельцу; tick не запускается автоматически почтой. В Go/C# вызовы экземпляра также serial.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. queue.push(int), size():int, pop():int is a supplied owner-local FIFO; pop requires nonempty input. process(int):void completes processing. The host sends accept and tick to the owner; mail does not generate ticks. Go/C# instances are likewise serial.",
           "metrics": {
-            "characters": 113,
+            "characters": 111,
             "nonblank_lines": 9,
-            "utf8_bytes": 187,
-            "sha256": "ddc728a80fbcb8925a98cba4f47cda711fc0c3cee137212f799bc49b067fbd5b"
+            "utf8_bytes": 184,
+            "sha256": "e1531944372981a967f2eada1a7624744c5d48b76f955c94339f7dfc712172de"
           }
         },
         {
@@ -790,14 +790,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "JobQueueMessage:\n    @: queue\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    int: job\n    @: queueOwner selfAddress process\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        start()\n",
+          "code": "JobQueueMessage:\n    queue :@\n    return: int\n    take:\n        if: queue\\size() = 0\n            return: -1\n        return: queue\\pop()\n\nWorkerMessage:\n    job :int\n    @: queueOwner selfAddress process\n    start:\n        post:\n            ask:\n                queueOwner\\take()\n            answer:\n                selfAddress\\received\n    ---\n    received:\n        if: job = -1\n            return\n        process(job)\n        start()\n",
           "notes_ru": "queue.size/pop — FIFO одного JobQueueMessage. Хост создаёт два WorkerMessage, каждому явно передаёт queueOwner и selfAddress. Worker start и received посылают post и завершают turn; received вызывается следующим входом после результата take. Никакого блокирующего ожидания собственного answer внутри turn нет. process(int):void завершает работу и пишет в потокобезопасный sink. Go закрывает jobs channel; C# завершает ChannelWriter и запускает два Worker через Task.Run.",
           "notes_en": "queue.size/pop is a FIFO of one JobQueueMessage. The host creates two WorkerMessages and explicitly supplies queueOwner and selfAddress. Worker start and received send post and end their turn; received is entered on a later input when take completes. No turn blocks awaiting its own answer handler. process(int):void completes work and writes to a thread-safe sink. Go closes jobs; C# completes ChannelWriter and starts both workers with Task.Run.",
           "metrics": {
             "characters": 238,
             "nonblank_lines": 22,
             "utf8_bytes": 435,
-            "sha256": "bb2fa311d78736338c4cbfb678c7415a0181426e17db90380edc819ea58451ef"
+            "sha256": "fcae33bece8e1ea8a2f69f955a6020d5a5f0f09f41305eafef1914c2df7263f5"
           }
         },
         {
@@ -858,14 +858,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "HealthMessage:\n    @: database\n    return: int\n    live:\n        return: 200\n    ready:\n        if: database\\probe() = 1\n            return: 200\n        return: 503\n",
+          "code": "HealthMessage:\n    database :@\n    return: int\n    live:\n        return: 200\n    ready:\n        if: database\\probe() = 1\n            return: 200\n        return: 503\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. database.probe():int возвращает 1/0 и имеет ограниченный deadline у провайдера. HTTP route Table связывает /live и /ready с этими методами, а scalar result отображает в HTTP status. Проверяющий монитор — внешний потребитель.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. database.probe():int returns 1/0 under a provider deadline. The HTTP route Table binds /live and /ready to these methods and maps the scalar result to HTTP status. The monitor is an external consumer.",
           "metrics": {
             "characters": 96,
             "nonblank_lines": 9,
             "utf8_bytes": 165,
-            "sha256": "e513405649f09c0f54005ec9012ac84b6ed6497d3aaffbf2698527bac90bd9df"
+            "sha256": "fcc8aedd1e18a6ca3e6ff4a64da28c47efc392f6087a230f35c71b7e6f0a8e38"
           }
         },
         {
@@ -924,14 +924,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "ProducerMessage:\n    int: value credit := 0\n    @: consumer\n    return: int\n    grant:\n        node\\int\\credit += 1\n        return: node\\int\\credit\n    offer:\n        if: node\\int\\credit = 0\n            return: 0\n        node\\int\\credit -= 1\n        post:\n            ask:\n                consumer\\accept(value := value)\n        ---\n        return: 1\n",
+          "code": "ProducerMessage:\n    value :int, credit :int 0\n    consumer :@\n    return: int\n    grant:\n        \\credit += 1\n        return: \\credit\n    offer:\n        if: \\credit = 0\n            return: 0\n        \\credit -= 1\n        post:\n            ask:\n                consumer\\accept(value := value)\n        ---\n        return: 1\n",
           "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. grant — запрос потребителя после освобождения одного места, offer — запрос upstream; оба проходят serial owner. consumer.accept(int)/send(int):void принимает ровно один элемент. Grant не дублируется в выбранном надёжном локальном сценарии; после завершения обработки потребитель выдаёт следующий credit.",
           "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. grant is sent by the consumer after freeing one slot; offer comes from upstream; both run on the serial owner. consumer.accept(int)/send(int):void admits one item. Credits are not duplicated in this reliable local scenario; completing processing grants the next credit.",
           "metrics": {
-            "characters": 201,
+            "characters": 172,
             "nonblank_lines": 16,
-            "utf8_bytes": 351,
-            "sha256": "35083e616feb178d58fa358b222dffa6ac990bd6e9e2dce4614f090148b83fa9"
+            "utf8_bytes": 322,
+            "sha256": "edeff8904c9d1889795daddecca6f43e84e284de003437185898efde9cd6b2c5"
           }
         },
         {

@@ -1,98 +1,87 @@
 C99Help_extras_tinyfiledialogs:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "extras:tinyfiledialogs"
-        revision := "2026-12-06"
-        adapterFile := "ui.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/extras_tinyfiledialogs.lmx"
-        methodGuide := "help/extras_tinyfiledialogs.md#method-capi_5ac89950768b6cae"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "extras:tinyfiledialogs"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "ui.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/extras_tinyfiledialogs.lmx"
+    methodGuide :[]char "help/extras_tinyfiledialogs.md#method-capi_5ac89950768b6cae"
     Brief:
-        []char:
-            title := "Dialog configuration lookup"
-            summary := "Tiny File Dialogs offers native or console dialogs plus a small configuration API. This example opens no dialog."
-            operation := "Reject an unknown integer configuration key."
-            nativeSymbol := "tinyfd_getGlobalInt"
-            cDeclaration := "int tinyfd_getGlobalInt ( char const * aIntVariableName )"
-            nativeResult := "int"
-            resultModel := "int"
-            adapterResult := "int"
-            version := "3.22.2"
-            license := "Zlib"
-            nativeAvailability := "declared_source_profile_not_link_checked"
+        title :[]char "Dialog configuration lookup"
+        summary :[]char "Tiny File Dialogs offers native or console dialogs plus a small configuration API. This example opens no dialog."
+        operation :[]char "Reject an unknown integer configuration key."
+        nativeSymbol :[]char "tinyfd_getGlobalInt"
+        cDeclaration :[]char "int tinyfd_getGlobalInt ( char const * aIntVariableName )"
+        nativeResult :[]char "int"
+        resultModel :[]char "int"
+        adapterResult :[]char "int"
+        version :[]char "3.22.2"
+        license :[]char "Zlib"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "Настройки диалогов"
-                summary := "Tiny File Dialogs предоставляет системные и консольные диалоги и небольшой API настроек. Пример выполняет запрос настройки без открытия диалога."
-                operation := "Отклонение неизвестного ключа целочисленной настройки."
+            title :[]char "Настройки диалогов"
+            summary :[]char "Tiny File Dialogs предоставляет системные и консольные диалоги и небольшой API настроек. Пример выполняет запрос настройки без открытия диалога."
+            operation :[]char "Отклонение неизвестного ключа целочисленной настройки."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
     ---
     Fixture:
-        []char:
-            entry := "capi_5ac89950768b6cae"
-            adapter := "ui\\tinyfd_getGlobalInt"
-            call := "ui\\tinyfd_getGlobalInt"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_5ac89950768b6cae"
+        adapter :[]char "ui\\tinyfd_getGlobalInt"
+        call :[]char "ui\\tinyfd_getGlobalInt"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "aIntVariableName"
-                meaning := "NUL-terminated string \"lmx_unknown_option\"; it is not one of the recognized global names."
+            name :[]char "aIntVariableName"
+            meaning :[]char "NUL-terminated string \"lmx_unknown_option\"; it is not one of the recognized global names."
     ---
     Examples:
         usage:
-            const: @char: aIntVariableName
+            const: aIntVariableName :@char
             return: int
             run:
                 return: ui\tinyfd_getGlobalInt(aIntVariableName)
     ---
     Tests:
-        []char:
-            file := "extras_tinyfiledialogs.help.lm2"
-            entry := "C99Help_extras_tinyfiledialogs\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_extras_tinyfiledialogs\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Reject an unknown integer configuration key."
+        file :[]char "extras_tinyfiledialogs.help.lm2"
+        entry :[]char "C99Help_extras_tinyfiledialogs\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_extras_tinyfiledialogs\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Reject an unknown integer configuration key."
         behavior:
-            const: @char: aIntVariableName
+            const: aIntVariableName :@char
             return: int
             check:
-                const: @char: input00_00 := aIntVariableName
-                int: actual00 := C99Help_extras_tinyfiledialogs\Examples\usage\run(input00_00)
+                const: input00_00 :@char aIntVariableName
+                actual00 :int C99Help_extras_tinyfiledialogs\Examples\usage\run(input00_00)
                 if: actual00 != (-1)
                     return: 0
                 return: 1
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
-            int: line := 498
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Only the listed tinyfd global names are accepted; unmatched names return -1."
-                sha256 := "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
+            line :int 498
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Only the listed tinyfd global names are accepted; unmatched names return -1."
+            sha256 :[]char "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
         upstream000:
-            []char:
-                url := "https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://sourceforge.net/p/tinyfiledialogs/code/ci/5a93c0931fd3d298f9e045ce1d4cd37fa1ed8b2f/tree/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream001:
-            []char:
-                url := "https://sourceforge.net/projects/tinyfiledialogs/"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://sourceforge.net/projects/tinyfiledialogs/"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
-            int: line := 498
-            []char:
-                kind := "c_source"
-                symbol := "tinyfd_getGlobalInt"
-                sha256 := "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-498"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/tinyfiledialogs/tinyfiledialogs.c"
+            line :int 498
+            kind :[]char "c_source"
+            symbol :[]char "tinyfd_getGlobalInt"
+            sha256 :[]char "9a2113a00527333c2b4ad94d38c2b14f46e4180d982647b52c8ce0d89f608771"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=ru#line-498"

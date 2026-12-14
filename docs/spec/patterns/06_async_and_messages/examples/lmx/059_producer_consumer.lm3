@@ -1,5 +1,5 @@
 ProducerMessage:
-    @: consumer
+    consumer :@
     run:
         post:
             ask:
@@ -9,9 +9,9 @@ ProducerMessage:
                 consumer\finish()
 
 ConsumerMessage:
-    int: value total := 0
-    @: sink
+    value :int, total :int 0
+    sink :@
     accept:
-        up.int\total += value
+        \total += value
     finish:
-        sink\write(up.int\total)
+        sink\write(\total)

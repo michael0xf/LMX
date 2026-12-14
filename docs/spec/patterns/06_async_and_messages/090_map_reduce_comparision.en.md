@@ -14,10 +14,10 @@ There is no spill-to-disk, restart of failed map tasks, deduplication, key sorti
 
 ```lmx
 MapperMessage:
-    int: value
+    value :int
     @: even odd barrier
     map:
-        @: reducer := even
+        reducer :@ even
         if: value % 2 = 1
             reducer := odd
         post:
@@ -27,13 +27,13 @@ MapperMessage:
                 barrier\accepted
 
 ReducerMessage:
-    int: count := 0
+    count :int 0
     return: int
     add:
-        up.int\count += 1
+        \count += 1
         return: read()
     read:
-        return: up.int\count
+        return: \count
 ```
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
@@ -91,7 +91,7 @@ LMX expresses shuffle by explicitly selecting the Message that owns the key; Go 
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 224 | 20 |
+| LMX | 204 | 20 |
 | Go | 290 | 16 |
 | Erlang | 267 | 7 |
 

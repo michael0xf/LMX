@@ -64,8 +64,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 374 | 722 | 25 |
-| LMX — функциональный | 242 | 358 | 15 |
+| LMX — процедурный | 366 | 709 | 25 |
+| LMX — функциональный | 222 | 336 | 15 |
 | Common Lisp / SBCL | 231 | 353 | 8 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -74,56 +74,56 @@
 
 ```lmx
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        []@: cache := []
-        []int: result := []
-        sys\resize(result, length(items))
-        int: i := 0
+        throws: copy(@(sys.resize\throws))
+        cache :[]@ []
+        result :[]int []
+        sys.resize(result, length(items))
+        i :int 0
         while: i < length(items)
             int:
                 value := items[i]
                 j := 0
             while: j < length(cache)
-                @: row := cache[j]
-                if: \row[0] = value
+                row :@ cache[j]
+                if: row[0]@ = value
                     break
                 j += 1
             if: j = length(cache)
-                sys\resize(cache, j + 1)
+                sys.resize(cache, j + 1)
                 cache[j] := (value; value * value)
-            @: found := cache[j]
-            result[i] := \found[1]
+            found :@ cache[j]
+            result[i] := found[1]@
             i += 1
         return: (result; length(cache))
 ```
 
-[Полный исходник](source/lmx/procedural/S23.lm3). 374 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S23.lm3). 366 непробельных символов; 25 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Square:
-    int: value
+    value :int
     return: int
     run:
-        Example\int\calls += 1
+        Example\calls += 1
         return: value * value
 
 Example:
-    []int: items
-    int: calls := 0
+    items :[]int
+    calls :int 0
     return: @
     run:
-        throws: copy(@memoize\throws) copy(@map\throws)
-        node\int\calls := 0
-        @: result := (map items (memoize Square\run))
-        return: (result; node\int\calls)
+        throws: copy(@(memoize\throws)) copy(@(map\throws))
+        \calls := 0
+        result :@ (map items (memoize Square\run))
+        return: (result; \calls)
 ```
 
-[Полный исходник](source/lmx/S23.lm3). 242 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S23.lm3). 222 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

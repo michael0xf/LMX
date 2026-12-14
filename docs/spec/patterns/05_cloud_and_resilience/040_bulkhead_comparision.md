@@ -14,15 +14,15 @@
 
 ```lmx
 BulkheadMessage:
-    int: used := 0
+    used :int 0
     return: int
     acquire:
-        if: up.int\used = 1
+        if: \used = 1
             return: 0
-        up.int\used := 1
+        \used := 1
         return: 1
     release:
-        up.int\used := 0
+        \used := 0
         return: 1
 ```
 
@@ -67,7 +67,7 @@ LMX переносит владение разрешением к двум вл�
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 127 | 11 |
+| LMX | 101 | 11 |
 | Go | 238 | 7 |
 | C# | 196 | 6 |
 

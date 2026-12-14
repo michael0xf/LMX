@@ -5,14 +5,14 @@ include: "../bindings/extensions/storage_extra_fatfs.lm2"
 FatfsMemoryDisk:
     return: int
     run:
-        fs\fatfs\FATFS: filesystem
-        fs\fatfs\FIL: file
+        filesystem :fs\fatfs\FATFS
+        file :fs\fatfs\FIL
         FatfsNative\FormatOptions: options
         Standard\memset(@options, 0, sizeof(options))
-        [4096]uint8_t: work
-        [6]char: output
+        work :[4096]uint8_t
+        output :[6]char
         Standard\memset(@output[0], 0, 6)
-        uint: transferred := 0
+        transferred :uint 0
         options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
         FatfsNative\resetMemoryDisk()
         Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())

@@ -1,8 +1,8 @@
 Example:
-    []int: xs
-    int: baseline
+    xs :[]int
+    baseline :int
     return: int
     run:
-        throws: copy(@sum\throws)
-        @: delta := xs - baseline
-        return: \sum(delta * delta)
+        throws: copy(@(sum\throws))
+        delta :@ (xs - baseline)
+        return: sum(delta * delta)@

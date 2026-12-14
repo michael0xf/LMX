@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_tinycthread.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\thread](../bindings/os.lm2#L13442).
+Адаптеры: [os\thread](../bindings/os.lm2#L12891).
 
 Версия: `v1.1`.
 Записей: **28**; кандидатов вызова: **24**; scalar prototypes: **2**.

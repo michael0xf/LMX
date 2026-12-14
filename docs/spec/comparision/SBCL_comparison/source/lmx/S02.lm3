@@ -5,10 +5,10 @@ Eligible:
         return: value > 0 && value <= limit
 
 Example:
-    []int: items
-    int: limit
+    items :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@filter\throws) copy(@sum\throws)
-        @: accepted := (filter items partial(@Eligible\accepts, (limit)))
-        return: (accepted; \(sum accepted); length(items) - length(accepted))
+        throws: copy(@(partial\throws)) copy(@(filter\throws)) copy(@(sum\throws))
+        accepted :@ (filter items partial(@(Eligible\accepts), (limit)))
+        return: (accepted; (sum accepted)@; length(items) - length(accepted))

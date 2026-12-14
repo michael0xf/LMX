@@ -1,6 +1,5 @@
 Lamp:
-    int:
-        state := 0
-        command
+    state :int 0
+    command :int
     set:
-        node\int\state := command
+        \state := command

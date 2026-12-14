@@ -1,16 +1,16 @@
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
         int:
             balance := seed
             i := 0
         while: 1
             if: balance < 0
-                FxSeqPush\append(out, (balance record))
+                FxSeqPush\append(out, (record(balance)))
             if: i = length(xs)
                 break
             balance += xs[i]

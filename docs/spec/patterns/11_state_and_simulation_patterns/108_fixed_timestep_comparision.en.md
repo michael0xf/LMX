@@ -24,16 +24,15 @@ After every frame, `0 <= lag < step` and `ticks * step + lag = sum of processed 
 
 ```lmx
 SimulationState:
-    int:
-        step := 0
-        lag := 0
-        ticks := 0
-        position := 0
-        velocity := 0
+    step :int 0
+    lag :int 0
+    ticks :int 0
+    position :int 0
+    velocity :int 0
 
 SimulationMake:
-    int: step
-    []int: deltas
+    step :int
+    deltas :[]int
     return: @
     make:
         throws: InvalidStep InvalidElapsed TimeOverflow
@@ -41,25 +40,25 @@ SimulationMake:
             throw: InvalidStep()
         int: total := 0, i := 0
         while: i < length(deltas)
-            int: elapsed := deltas[i]
+            elapsed :int deltas[i]
             if: elapsed < 0
                 throw: InvalidElapsed()
             if: elapsed > 2147483647 - total
                 throw: TimeOverflow()
             total += elapsed
             i += 1
-        @: state := (merge(@SimulationState, ()))
-        state\int\step := step
+        state :@ (merge(@SimulationState, ()))
+        state\step := step
         return: state
 
 Tick:
-    @SimulationState: state
+    state :@SimulationState
     return: @
     update:
-        state\int\velocity := (state\int\velocity + 1) % 7
-        state\int\position := (state\int\position + state\int\velocity) % 97
-        state\int\ticks += 1
-        state\int\lag -= state\int\step
+        state\velocity := (state\velocity + 1) % 7
+        state\position := (state\position + state\velocity) % 97
+        state\ticks += 1
+        state\lag -= state\step
         return: state
 ```
 
@@ -69,20 +68,20 @@ Tick:
 
 ```lmx
 Frames:
-    int: step
-    []int: deltas
+    step :int
+    deltas :[]int
     return: @
     run:
-        throws: copy(@SimulationMake\make\throws) copy(@sys.resize\throws)
-        @: state := SimulationMake\make(step deltas)
-        []@: output := []
+        throws: copy(@(SimulationMake\make\throws)) copy(@(sys.resize\throws))
+        state :@ SimulationMake\make(step deltas)
+        output :[]@ []
         sys.resize(output, length(deltas))
-        int: frame := 0
+        frame :int 0
         while: frame < length(deltas)
             state\int\lag += deltas[frame]
             while: state\int\lag >= step
                 Tick\update(state)
-            @: snapshot := (merge(state, ()))
+            snapshot :@ (merge(state, ()))
             output[frame] := snapshot
             frame += 1
         return: output
@@ -94,32 +93,32 @@ Frames:
 
 ```lmx
 TickFold:
-    @SimulationState: state
-    int: index
+    state :@SimulationState
+    index :int
     return: @
     advance:
         return: Tick\update(state)
 
 Frame:
-    @SimulationState: state
-    int: elapsed
+    state :@SimulationState
+    elapsed :int
     return: @
     advance:
-        throws: copy(@foldl\throws) copy(@range\throws)
-        @: next := (merge(state, ()))
+        throws: copy(@(foldl\throws)) copy(@(range\throws))
+        next :@ (merge(state, ()))
         next\int\lag += elapsed
-        foldl(range(0, next\int\lag / next\int\step), next, @TickFold\advance)
+        foldl(range(0, next\int\lag / next\step), next, @(TickFold\advance))
         return: FxStdPair\make(next next)
 
 Frames:
-    int: step
-    []int: deltas
+    step :int
+    deltas :[]int
     return: @
     run:
-        throws: copy(@SimulationMake\make\throws) copy(@mapAccumL\throws)
+        throws: copy(@(SimulationMake\make\throws)) copy(@(mapAccumL\throws))
         @:
             initial := SimulationMake\make(step deltas)
-            result := mapAccumL(deltas, initial, @Frame\advance)
+            result := mapAccumL(deltas, initial, @(Frame\advance))
         return: result\second
 ```
 
@@ -216,8 +215,8 @@ LMX specification: [CORE](../../CORE.md), [semantics](../../LMX_semantics.en.md)
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 992 | 54 |
-| LMX — functional | 1155 | 62 |
+| LMX — procedural | 946 | 53 |
+| LMX — functional | 1119 | 61 |
 | C++ | 713 | 28 |
 | JavaScript | <span style="color:#176233"><u>501</u></span> | 20 |
 

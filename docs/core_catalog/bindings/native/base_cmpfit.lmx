@@ -1,18 +1,18 @@
 C99Native_base_cmpfit:
-    []char: component "base:cmpfit"
+    component :[]char "base:cmpfit"
     Types:
     Entries:
         capi_093ab4309a828439:
-            []char: symbol "mpfit"
-            []char: header "mpfit.h"
-            []char: signature "extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )"
-            []char: source "third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "int"
-            size_t: line 172
+            symbol :[]char "mpfit"
+            header :[]char "mpfit.h"
+            signature :[]char "extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )"
+            source :[]char "third_party/lmx_c99_compact/vendor/cmpfit/mpfit.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "int"
+            line :size_t 172
             Conditions:
-                []char: item0 "ifndef MPFIT_H"
+                item0 :[]char "ifndef MPFIT_H"
             Targets:
-                []char: item0 "LMX::cmpfit"
+                item0 :[]char "LMX::cmpfit"

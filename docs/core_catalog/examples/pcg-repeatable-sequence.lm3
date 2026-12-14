@@ -5,10 +5,10 @@ PcgRepeatableSequence:
     return: int
     run:
         random\pcg_c\struct_pcg_state_setseq_64: first second
-        [6]uint32_t: sequence
+        sequence :[6]uint32_t
         random\pcg_setseq_64_srandom_r(@first 42 54)
         random\pcg_setseq_64_srandom_r(@second 42 54)
-        int: i := 0
+        i :int 0
         while: i < 6
             sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
             Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))

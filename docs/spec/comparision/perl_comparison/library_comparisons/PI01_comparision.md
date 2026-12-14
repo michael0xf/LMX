@@ -12,7 +12,7 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX | 2879 | 4619 | 144 |
+| LMX | 2815 | 4523 | 144 |
 | Perl | <span style="color:#176233"><u>1387</u></span> | 1937 | 85 |
 
 ## LMX
@@ -24,7 +24,7 @@ FxMap:
     @: items transform
     return: @
     map:
-        throws: copy(@FxThrows\traversal)
+        throws: copy(@(FxThrows\traversal))
         @: columns := FxOne\make(items), result := FxMapOutput\make(columns)
         if: length(result) = 0
             return: result
@@ -34,26 +34,26 @@ FxFilter:
     @: items accepts
     return: @
     filter:
-        throws: copy(@FxThrows\traversal)
+        throws: copy(@(FxThrows\traversal))
         @: sourceItems := items, info := FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
-        @: result := FxSeqAllocate\make(info\lmx\arrayType count)
-        int: used := 0
+        count :int length(sourceItems)
+        result :@ FxSeqAllocate\make(info\arrayType count)
+        used :int 0
         if: count = 0
             return: result
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
                 flagRecord := FxApply\apply(callback, FxOne\make(item))
             # Keep filter's established ordinary int-result admission channel.
-            int: flag := \flagRecord
+            flag :int flagRecord@
             if: flag != 0
                 FxKernel\arrayWrite(target := result, index := used, value := item)
                 used += 1
             i += 1
-        sys\resize(result used)
+        sys.resize(result used)
         return: result
 
 FxFold:
@@ -61,16 +61,16 @@ FxFold:
     return: @
     fold:
         throws: FxCallFailure FxKernelFailure FxTypeToken ReceiverIndex
-        @: sourceItems := items
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
-        @: accumulator := seed
+        count :int length(sourceItems)
+        accumulator :@ seed
         if: count = 0
             return: accumulator
-        @: callback := step
-        int: i := 0
+        callback :@ step
+        i :int 0
         while: i < count
-            @: item := FxSeqRead\read(sourceItems i)
+            item :@ FxSeqRead\read(sourceItems i)
             accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
             i += 1
         return: accumulator
@@ -79,21 +79,21 @@ FxScan:
     @: items seed step
     return: @
     scan:
-        throws: copy(@FxThrows\traversal)
-        @: sourceItems := items
+        throws: copy(@(FxThrows\traversal))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         @: result := FxSeqAllocate\make([]@, 0), info := FxSeqInfo\get(result)
-        int: total := FxSeqSize\sum(count 1 info\int\maxLength)
-        sys\resize(result total)
-        @: accumulator := seed
+        total :int FxSeqSize\sum(count 1 info\maxLength)
+        sys.resize(result total)
+        accumulator :@ seed
         result[0] := accumulator
         if: count = 0
             return: result
-        @: callback := step
-        int: i := 0
+        callback :@ step
+        i :int 0
         while: i < count
-            @: item := FxSeqRead\read(sourceItems i)
+            item :@ FxSeqRead\read(sourceItems i)
             accumulator := FxApply\apply(callback, FxTwo\make(accumulator item))
             result[i + 1] := accumulator
             i += 1
@@ -103,14 +103,14 @@ FxSeqAny:
     @: items accepts
     return: int
     any:
-        throws: copy(@FxThrows\predicate)
-        @: sourceItems := items
+        throws: copy(@(FxThrows\predicate))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 0
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
@@ -124,14 +124,14 @@ FxSeqAll:
     @: items accepts
     return: int
     all:
-        throws: copy(@FxThrows\predicate)
-        @: sourceItems := items
+        throws: copy(@(FxThrows\predicate))
+        sourceItems :@ items
         FxSeqInfo\get(sourceItems)
-        int: count := length(sourceItems)
+        count :int length(sourceItems)
         if: count = 0
             return: 1
-        @: callback := accepts
-        int: i := 0
+        callback :@ accepts
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(sourceItems i)
@@ -145,15 +145,15 @@ FxSeqBind:
     @: items next
     return: @
     bind:
-        throws: copy(@FxThrows\traversal)
-        @: heldItems := items
+        throws: copy(@(FxThrows\traversal))
+        heldItems :@ items
         FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
+        count :int length(heldItems)
         @: out := FxSeqAllocate\make([]@, 0), info := FxSeqInfo\get(out)
         if: count = 0
             return: out
-        @: heldNext := next
-        int: i := 0
+        heldNext :@ next
+        i :int 0
         while: i < count
             @:
                 item := FxSeqRead\read(heldItems i)
@@ -162,9 +162,9 @@ FxSeqBind:
             int:
                 before := length(out)
                 added := length(part)
-                after := FxSeqSize\sum(before added info\int\maxLength)
-            sys\resize(out after)
-            int: j := 0
+                after := FxSeqSize\sum(before added info\maxLength)
+            sys.resize(out after)
+            j :int 0
             while: j < added
                 out[before + j] := FxSeqRead\read(part j)
                 j += 1

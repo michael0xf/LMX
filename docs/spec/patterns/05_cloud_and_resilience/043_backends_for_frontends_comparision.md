@@ -14,13 +14,13 @@ Backend даёт цену 12 и доставку 3. Мобильный экра�
 
 ```lmx
 MobileBffMessage:
-    @: backend
+    backend :@
     return: int
     show:
         return: backend\price()
 
 WebBffMessage:
-    @: backend
+    backend :@
     return: int
     checkout:
         return: backend\price() + backend\shipping()

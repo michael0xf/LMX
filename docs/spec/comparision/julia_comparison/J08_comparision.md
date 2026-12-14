@@ -33,8 +33,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 229 | 433 | 18 |
-| LMX функциональный | 211 | 292 | 12 |
+| LMX процедурный | 233 | 435 | 18 |
+| LMX функциональный | 221 | 301 | 12 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 110 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -43,18 +43,18 @@
 
 ```lmx
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
         int:
             balance := seed
             i := 0
         while: 1
             if: balance < 0
-                FxSeqPush\append(out, (balance record))
+                FxSeqPush\append(out, (record(balance)))
             if: i = length(xs)
                 break
             balance += xs[i]
@@ -62,27 +62,27 @@ Example:
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J08.lm3). 229 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J08.lm3). 233 непробельных символов; 18 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Negative:
-    int: value
+    value :int
     return: int
     accepts:
         return: value < 0
 
 Example:
-    []int: xs
-    int: seed
+    xs :[]int
+    seed :int
     return: @
     run:
-        throws: copy(@scanl\throws) copy(@record\throws) copy(@filter\throws)
-        return: filter(scanl(xs, (seed record), `+`), @Negative\accepts)
+        throws: copy(@(scanl\throws)) copy(@(record\throws)) copy(@(filter\throws))
+        return: filter(scanl(xs, (record(seed)), `+`), @(Negative\accepts))
 ```
 
-[Полный исходник](source/lmx/J08.lm3). 211 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J08.lm3). 221 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

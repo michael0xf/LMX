@@ -1,10 +1,9 @@
 Counter:
-    int:
-        value := 0
-        delta
+    value :int 0
+    delta :int
     return: int
     add:
-        node\int\value += delta
+        \value += delta
         return: read()
     read:
-        return: node\int\value
+        return: \value

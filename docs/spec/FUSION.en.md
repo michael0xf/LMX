@@ -25,22 +25,21 @@ The complete normative contract is [TENSOR_EXPRESSIONS.md](TENSOR_EXPRESSIONS.md
 
 ```lmx
 FuseMinimum:
-    int:
-        scalar := 1
-        map := 1
-        mapReduce := 0
-        contractionMap := 0
-        streamingWrite := 0
-        preserveScalarTypes := 1
-        preserveDemand := 1
-        reassociate := 0
+    scalar :int 1
+    map :int 1
+    mapReduce :int 0
+    contractionMap :int 0
+    streamingWrite :int 0
+    preserveScalarTypes :int 1
+    preserveDemand :int 1
+    reassociate :int 0
 ```
 
 These are ordinary fields. Setting mapReduce to 1 does not create a reducer or authorize a backend that cannot fulfill the promise. Implementation references, supported type domains and policy data are ordinary LMX structures and methods, not a second metadata language.
 
 ```lmx
 [2][3]int: A := [1 2 3; 4 5 6], B := [2 2 2; 2 2 2]
-@: result := fuse(A * B + 1)
+result :@ fuse(A * B + 1)
 # [3 5 7; 9 11 13]
 ```
 

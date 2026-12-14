@@ -1,5 +1,7 @@
 # Аудит исходного com.mtk.map и решений переноса
 
+**Граница редакции LMX.** Этот документ описывает сохранённый проект Java → LMX. Исходные `.lmx` и прежние receipts не перенесены на последующий ремонт. [Статус и конкретные отличия](CURRENT_RULES_STATUS.md) отделяют действующие правила от исторического проекта; Java и нативные исходники здесь не изменяются.
+
 **Статус LMX: DRAFT. Production parsing / TYPE admission / execution: NOT_RUN.**
 
 Проверена версия из `LMX-28-Nov-2026.tar.gz`, SHA-256 `6e383eadbb05a9e03ee849e04f025a688bffed18a90675433de12d2ae85018fb`. Исходный Java сохранён рядом с LMX в [java_original](java_original/) без правок. Старое расположение `include_languages/com.mtk.map/` записано в машинной таблице как происхождение. [Манифест оригиналов](validation/java_original_manifest.json) позволяет проверить каждый сохранённый файл по SHA-256.

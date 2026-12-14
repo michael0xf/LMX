@@ -35,8 +35,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 378 | 538 | 15 |
-| LMX функциональный | <span style="color:#176233"><u>78</u></span> | 125 | 7 |
+| LMX процедурный | 380 | 538 | 15 |
+| LMX функциональный | <span style="color:#176233"><u>80</u></span> | 127 | 7 |
 | Julia | 90 | 116 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -45,37 +45,37 @@
 
 ```lmx
 Example:
-    @: xs
+    xs :@
     int: lo hi
     return: @
     run:
-        throws: copy(@FxSeqBounds\count\throws) copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws)
-        int: count := FxSeqBounds\count(xs lo hi)
+        throws: copy(@(FxSeqBounds\count\throws)) copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws))
+        count :int FxSeqBounds\count(xs lo hi)
         @:
             info := FxSeqInfo\get(xs)
-            out := FxSeqAllocate\make(info\lmx\arrayType count)
-        int: i := 0
+            out := FxSeqAllocate\make(info\arrayType count)
+        i :int 0
         while: i < count
             FxSeqStore\write(out, i, FxSeqRead\read(xs, lo + i))
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/J02.lm3). 378 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J02.lm3). 380 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: xs
+    xs :@
     int: lo hi
     return: @
     run:
-        throws: copy(@slice\throws)
+        throws: copy(@(slice\throws))
         return: slice(xs lo hi)
 ```
 
-[Полный исходник](source/lmx/J02.lm3). 78 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J02.lm3). 80 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

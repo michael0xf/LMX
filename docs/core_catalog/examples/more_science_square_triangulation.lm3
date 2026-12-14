@@ -5,17 +5,17 @@ include: "../bindings/extensions/text_hash_extra_libtess2.lm2"
 SquareTriangulation:
     return: int
     run:
-        [8]float: contour := [0, 0, 2, 0, 2, 2, 0, 2]
-        @geo\tessellation\libtess2\TESStesselator: tess := geo\tessellation\tessNewTess(0)
+        contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
+        tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
         Standard\assert(tess != 0)
         geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
         Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-        int: count := geo\tessellation\tessGetElementCount(tess)
+        count :int geo\tessellation\tessGetElementCount(tess)
         Standard\assert(count = 2)
-        const: @float: vertices := geo\tessellation\tessGetVertices(tess)
-        const: @int: indices := geo\tessellation\tessGetElements(tess)
-        double: area := 0
-        int: i := 0
+        const: vertices :@float geo\tessellation\tessGetVertices(tess)
+        const: indices :@int geo\tessellation\tessGetElements(tess)
+        area :double 0
+        i :int 0
         while: i < count
             int:
                 a := indices[3 * i]

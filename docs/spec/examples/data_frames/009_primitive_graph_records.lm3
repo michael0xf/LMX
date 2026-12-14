@@ -1,7 +1,6 @@
 PrimitiveData:
-    int:
-        empty
-        zero := 0
-        seven := 7
+    empty :int
+    zero :int 0
+    seven :int 7
     const:
-        int: fixed := 11
+        fixed :int 11

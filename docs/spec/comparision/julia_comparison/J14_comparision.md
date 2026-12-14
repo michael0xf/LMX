@@ -32,8 +32,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 186 | 318 | 12 |
-| LMX функциональный | 347 | 461 | 14 |
+| LMX процедурный | 184 | 315 | 12 |
+| LMX функциональный | 355 | 469 | 14 |
 | Julia | <span style="color:#176233"><u>141</u></span> | 167 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -47,7 +47,7 @@ Example:
     run:
         if: length(required) != length(available)
             return: 0
-        int: i := 0
+        i :int 0
         while: i < length(required)
             if: required[i] <= 0 || required[i] > available[i]
                 return: 0
@@ -55,14 +55,14 @@ Example:
         return: 1
 ```
 
-[Полный исходник](source/lmx/procedural/J14.lm3). 186 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J14.lm3). 184 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Fits:
     []int: required available
-    int: i
+    i :int
     return: int
     accepts:
         return: required[i] > 0 && required[i] <= available[i]
@@ -71,13 +71,13 @@ Example:
     []int: required available
     return: int
     run:
-        throws: copy(@partial\throws) copy(@FxSeqRange\range\throws) copy(@all\throws)
+        throws: copy(@(partial\throws)) copy(@(FxSeqRange\range\throws)) copy(@(all\throws))
         if: length(required) != length(available)
             return: 0
-        return: all(range(0, length(required), 1), partial(@Fits\accepts, (required; available)))
+        return: all(range(0, length(required), 1), partial(@(Fits\accepts), (required; available)))
 ```
 
-[Полный исходник](source/lmx/J14.lm3). 347 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J14.lm3). 355 непробельных символов; 14 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

@@ -4,11 +4,11 @@ include: "../bindings/image.lm2"
 PngRgbaRoundtrip:
     return: int
     run:
-        []uchar: pixels := [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
+        pixels :[]uchar [255 0 0 255 0 255 0 255 0 0 255 128 255 255 255 255]
         @uchar:
             png := 0
             restored := 0
-        size_t: size := 0
+        size :size_t 0
         uint:
             width := 0
             height := 0
@@ -21,7 +21,7 @@ PngRgbaRoundtrip:
         if: error != 0
             Standard\free(restored)
             return: 1
-        int: ok := width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0
+        ok :int (width = 2 && height = 2 && Standard\memcmp(restored @pixels[0] 16) = 0)
         Standard\free(restored)
         if: ok = 0
             return: 1

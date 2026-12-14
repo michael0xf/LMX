@@ -33,8 +33,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 259 | 408 | 15 |
-| LMX функциональный | <span style="color:#176233"><u>129</u></span> | 177 | 7 |
+| LMX процедурный | 261 | 405 | 15 |
+| LMX функциональный | 135 | 182 | 7 |
 | Perl | <span style="color:#176233"><u>129</u></span> | 162 | 7 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -43,37 +43,37 @@
 
 ```lmx
 Example:
-    []int: deltas
-    int: initial
+    deltas :[]int
+    initial :int
     return: @
     run:
-        throws: copy(@FxSeqPush\append\throws) copy(@record\throws)
-        []@: out := []
-        int: total := initial
-        FxSeqPush\append(out, (total record))
-        int: i := 0
+        throws: copy(@(FxSeqPush\append\throws)) copy(@(record\throws))
+        out :[]@ []
+        total :int initial
+        FxSeqPush\append(out, (record(total)))
+        i :int 0
         while: i < length(deltas)
             total += deltas[i]
-            FxSeqPush\append(out, (total record))
+            FxSeqPush\append(out, (record(total)))
             i += 1
         return: out
 ```
 
-[Полный исходник](source/lmx/procedural/P04.lm3). 259 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/P04.lm3). 261 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    []int: deltas
-    int: initial
+    deltas :[]int
+    initial :int
     return: @
     run:
-        throws: copy(@scanl\throws) copy(@record\throws)
-        return: scanl(deltas, (initial record), `+`)
+        throws: copy(@(scanl\throws)) copy(@(record\throws))
+        return: scanl(deltas, (record(initial)), `+`)
 ```
 
-[Полный исходник](source/lmx/P04.lm3). 129 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/P04.lm3). 135 непробельных символов; 7 непустых строк. Все объявления и Throws включены.
 
 ## Perl
 

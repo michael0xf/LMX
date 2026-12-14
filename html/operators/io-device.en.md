@@ -32,7 +32,7 @@ Reading returns data and the length actually received; handle end of input and e
 | `buf`, `buf_size` | The output report-descriptor buffer and its byte capacity. |
 | `milliseconds` | The read_timeout limit in milliseconds; -1 selects a blocking wait. |
 
-- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L169)
+- [`io\device\hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162)
 
   Get an input report from a HID device.
 
@@ -40,7 +40,7 @@ Reading returns data and the length actually received; handle end of input and e
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L169):**
+  **Call shape [`SDL_hid_get_input_report`](../../docs/core_catalog/bindings/io.lm2#L162):**
 
   ```lm2
   io\device\sdl\hid_get_input_report(input_dev input_data input_length)
@@ -73,20 +73,20 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_hidapi.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1623)
 
-  Source: [SDL_hidapi.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-441) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141) · [SDL_hidapi.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-462) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141)
+  Source: [SDL_hidapi.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-441) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134) · [SDL_hidapi.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-462) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_52c8bc95baeec7cc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_input_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_input_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L137)
+- [`io\device\hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130)
 
   Get a report descriptor from a HID device.
 
   **Result:** the number of bytes actually copied or -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L137):**
+  **Call shape [`SDL_hid_get_report_descriptor`](../../docs/core_catalog/bindings/io.lm2#L130):**
 
   ```lm2
   io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
@@ -104,13 +104,13 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_hidapi.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1683)
 
-  Source: [SDL_hidapi.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-540) · [LMX adapter: io.lm2:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-126) · [SDL_hidapi.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-554) · [LMX adapter: io.lm2:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-126)
+  Source: [SDL_hidapi.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-540) · [LMX adapter: io.lm2:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-119) · [SDL_hidapi.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-554) · [LMX adapter: io.lm2:119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-119)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_02e93c1250e57912).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_report_descriptor](https://wiki.libsdl.org/SDL3/SDL_hid_get_report_descriptor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L180)
+- [`io\device\hid_read`](../../docs/core_catalog/bindings/io.lm2#L173)
 
   Read an Input report from a HID device.
 
@@ -119,7 +119,7 @@ Reading returns data and the length actually received; handle end of input and e
   be read and the handle is in non-blocking mode, this function
   returns 0.
 
-  **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L180):**
+  **Call shape [`SDL_hid_read`](../../docs/core_catalog/bindings/io.lm2#L173):**
 
   ```lm2
   io\device\sdl\hid_read(input_dev input_data input_length)
@@ -138,13 +138,13 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_hidapi.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1595)
 
-  Source: [SDL_hidapi.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-353) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141) · [SDL_hidapi.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-372) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141)
+  Source: [SDL_hidapi.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-353) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134) · [SDL_hidapi.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-372) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f0c71d80cac7b5db).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_read](https://wiki.libsdl.org/SDL3/SDL_hid_read) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L200)
+- [`io\device\hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193)
 
   Read an Input report from a HID device with timeout.
 
@@ -152,7 +152,7 @@ Reading returns data and the length actually received; handle end of input and e
   SDL_GetError() for more information. If no packet was available to
   be read within the timeout period, this function returns 0.
 
-  **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L200):**
+  **Call shape [`SDL_hid_read_timeout`](../../docs/core_catalog/bindings/io.lm2#L193):**
 
   ```lm2
   io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
@@ -171,7 +171,7 @@ Reading returns data and the length actually received; handle end of input and e
 
   **C implementation:** [SDL_hidapi.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1588)
 
-  Source: [SDL_hidapi.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-332) · [LMX adapter: io.lm2:185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-185) · [SDL_hidapi.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-351) · [LMX adapter: io.lm2:185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-185)
+  Source: [SDL_hidapi.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-332) · [LMX adapter: io.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-178) · [SDL_hidapi.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-351) · [LMX adapter: io.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-178)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1ba930e6a7821a3a).
 
@@ -187,14 +187,14 @@ Writing sends prepared data and reports how much of the operation completed.
 | `dev` | The open destination HID device. |
 | `data`, `length` | The input report and its byte size, including the Report ID in data[0]. Pass 0 as the first byte for an unnumbered report. |
 
-- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L80)
+- [`io\device\hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73)
 
   Send a Feature report to the device.
 
   **Result:** the actual number of bytes written and -1 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L80):**
+  **Call shape [`SDL_hid_send_feature_report`](../../docs/core_catalog/bindings/io.lm2#L73):**
 
   ```lm2
   io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
@@ -219,20 +219,20 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_hidapi.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1609)
 
-  Source: [SDL_hidapi.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-393) · [LMX adapter: io.lm2:69](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-69) · [SDL_hidapi.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-416) · [LMX adapter: io.lm2:69](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-69)
+  Source: [SDL_hidapi.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-393) · [LMX adapter: io.lm2:62](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-62) · [SDL_hidapi.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-416) · [LMX adapter: io.lm2:62](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03559425693b43f5).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_send_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_send_feature_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L89)
+- [`io\device\hid_write`](../../docs/core_catalog/bindings/io.lm2#L82)
 
   Write an Output report to a HID device.
 
   **Result:** the actual number of bytes written and -1 on on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L89):**
+  **Call shape [`SDL_hid_write`](../../docs/core_catalog/bindings/io.lm2#L82):**
 
   ```lm2
   io\device\sdl\hid_write(input_dev input_data input_length)
@@ -271,7 +271,7 @@ Writing sends prepared data and reports how much of the operation completed.
 
   **C implementation:** [SDL_hidapi.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1581)
 
-  Source: [SDL_hidapi.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-305) · [LMX adapter: io.lm2:69](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-69) · [SDL_hidapi.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-330) · [LMX adapter: io.lm2:69](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-69)
+  Source: [SDL_hidapi.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-305) · [LMX adapter: io.lm2:62](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-62) · [SDL_hidapi.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-330) · [LMX adapter: io.lm2:62](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-62)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fbd36be6838c0d6).
 
@@ -293,11 +293,11 @@ Opening selects a source or destination and creates state for subsequent operati
 
 Init/exit manage the HID subsystem without arguments; device_change_count returns the device-list change counter.
 
-- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L260)
+- [`io\device\hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253)
 
   Start or stop a BLE scan on iOS and tvOS to pair Steam Controllers.
 
-  **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L260):**
+  **Call shape [`SDL_hid_ble_scan`](../../docs/core_catalog/bindings/io.lm2#L253):**
 
   ```lm2
   io\device\sdl\hid_ble_scan(input_active)
@@ -312,20 +312,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1690)
 
-  Source: [SDL_hidapi.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-556) · [LMX adapter: io.lm2:255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-255) · [SDL_hidapi.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-563) · [LMX adapter: io.lm2:255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-255)
+  Source: [SDL_hidapi.h:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-556) · [LMX adapter: io.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-248) · [SDL_hidapi.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-563) · [LMX adapter: io.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-248)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb18ed571759d8b6).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_ble_scan](https://wiki.libsdl.org/SDL3/SDL_hid_ble_scan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L312)
+- [`io\device\hid_close`](../../docs/core_catalog/bindings/io.lm2#L305)
 
   Close a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L312):**
+  **Call shape [`SDL_hid_close`](../../docs/core_catalog/bindings/io.lm2#L305):**
 
   ```lm2
   io\device\sdl\hid_close(input_dev)
@@ -340,20 +340,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1630)
 
-  Source: [SDL_hidapi.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-464) · [LMX adapter: io.lm2:305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-305) · [SDL_hidapi.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-473) · [LMX adapter: io.lm2:305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-305)
+  Source: [SDL_hidapi.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-464) · [LMX adapter: io.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-298) · [SDL_hidapi.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-473) · [LMX adapter: io.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-298)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b4d54f4f91eefd37).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_close](https://wiki.libsdl.org/SDL3/SDL_hid_close) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L272)
+- [`io\device\hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265)
 
   Check to see if devices may have been added or removed.
 
   **Result:** a change counter that is incremented with each potential device
   change, or 0 if device change detection isn't available.
 
-  **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L272):**
+  **Call shape [`SDL_hid_device_change_count`](../../docs/core_catalog/bindings/io.lm2#L265):**
 
   ```lm2
   io\device\sdl\hid_device_change_count()
@@ -379,13 +379,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1320)
 
-  Source: [SDL_hidapi.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-194) · [LMX adapter: io.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-264) · [SDL_hidapi.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-213) · [LMX adapter: io.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-264)
+  Source: [SDL_hidapi.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-194) · [LMX adapter: io.lm2:257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-257) · [SDL_hidapi.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-213) · [LMX adapter: io.lm2:257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-257)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dc3ac42d9858536).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_device_change_count](https://wiki.libsdl.org/SDL3/SDL_hid_device_change_count) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L349)
+- [`io\device\hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342)
 
   Enumerate the HID Devices.
 
@@ -394,7 +394,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   in the case of failure. Free this linked list by calling
   SDL_hid_free_enumeration().
 
-  **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L349):**
+  **Call shape [`SDL_hid_enumerate`](../../docs/core_catalog/bindings/io.lm2#L342):**
 
   ```lm2
   io\device\sdl\hid_enumerate(input_vendor_id input_product_id)
@@ -406,8 +406,8 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   Save the address returned by `hid_enumerate` and check it before accessing the data.
 
   ```lm2
-  @io\device\sdl\SDL_hid_device_info: address := io\device\sdl\hid_enumerate(vendor_id product_id)
-  int: hasAddress := address != 0
+  address :@io\device\sdl\SDL_hid_device_info io\device\sdl\hid_enumerate(vendor_id product_id)
+  hasAddress :int (address != 0)
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
@@ -433,20 +433,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1400)
 
-  Source: [SDL_hidapi.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-215) · [LMX adapter: io.lm2:339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-339) · [SDL_hidapi.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-241) · [LMX adapter: io.lm2:339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-339)
+  Source: [SDL_hidapi.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-215) · [LMX adapter: io.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-332) · [SDL_hidapi.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-241) · [LMX adapter: io.lm2:332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-332)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1951b67f3cebbbd8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_enumerate](https://wiki.libsdl.org/SDL3/SDL_hid_enumerate) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L282)
+- [`io\device\hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275)
 
   Finalize the HIDAPI library.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L282):**
+  **Call shape [`SDL_hid_exit`](../../docs/core_catalog/bindings/io.lm2#L275):**
 
   ```lm2
   io\device\sdl\hid_exit()
@@ -466,17 +466,17 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1275)
 
-  Source: [SDL_hidapi.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-179) · [LMX adapter: io.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-275) · [SDL_hidapi.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-192) · [LMX adapter: io.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-275)
+  Source: [SDL_hidapi.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-179) · [LMX adapter: io.lm2:268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-268) · [SDL_hidapi.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-192) · [LMX adapter: io.lm2:268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3946230861bc0584).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_exit](https://wiki.libsdl.org/SDL3/SDL_hid_exit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L334)
+- [`io\device\hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327)
 
   Free an enumeration linked list.
 
-  **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L334):**
+  **Call shape [`SDL_hid_free_enumeration`](../../docs/core_catalog/bindings/io.lm2#L327):**
 
   ```lm2
   io\device\sdl\hid_free_enumeration(input_devs)
@@ -493,13 +493,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1476)
 
-  Source: [SDL_hidapi.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-243) · [LMX adapter: io.lm2:329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-329) · [SDL_hidapi.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-253) · [LMX adapter: io.lm2:329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-329)
+  Source: [SDL_hidapi.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-243) · [LMX adapter: io.lm2:322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-322) · [SDL_hidapi.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-253) · [LMX adapter: io.lm2:322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-322)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5bf5a74159897a17).
 
   **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_free_enumeration](https://wiki.libsdl.org/SDL3/SDL_hid_free_enumeration) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L324)
+- [`io\device\hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317)
 
   Get the device info from a HID device.
 
@@ -507,7 +507,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   on failure; call SDL_GetError() for more information. This struct
   is valid until the device is closed with SDL_hid_close().
 
-  **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L324):**
+  **Call shape [`SDL_hid_get_device_info`](../../docs/core_catalog/bindings/io.lm2#L317):**
 
   ```lm2
   io\device\sdl\hid_get_device_info(input_dev)
@@ -522,13 +522,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1668)
 
-  Source: [SDL_hidapi.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-528) · [LMX adapter: io.lm2:316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-316) · [SDL_hidapi.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-538) · [LMX adapter: io.lm2:316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-316)
+  Source: [SDL_hidapi.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-528) · [LMX adapter: io.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-309) · [SDL_hidapi.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-538) · [LMX adapter: io.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-309)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c51ea612764c4e66).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_device_info](https://wiki.libsdl.org/SDL3/SDL_hid_get_device_info) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L156)
+- [`io\device\hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149)
 
   Get a feature report from a HID device.
 
@@ -536,7 +536,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   still in the first byte), or -1 on on failure; call SDL_GetError()
   for more information.
 
-  **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L156):**
+  **Call shape [`SDL_hid_get_feature_report`](../../docs/core_catalog/bindings/io.lm2#L149):**
 
   ```lm2
   io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
@@ -556,20 +556,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1616)
 
-  Source: [SDL_hidapi.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-418) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141) · [SDL_hidapi.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-439) · [LMX adapter: io.lm2:141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-141)
+  Source: [SDL_hidapi.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-418) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134) · [SDL_hidapi.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-439) · [LMX adapter: io.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-134)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_efc010c3e4ba20dc).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_feature_report](https://wiki.libsdl.org/SDL3/SDL_hid_get_feature_report) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L121)
+- [`io\device\hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114)
 
   Get a string from a HID device, based on its string index.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L121):**
+  **Call shape [`SDL_hid_get_indexed_string`](../../docs/core_catalog/bindings/io.lm2#L114):**
 
   ```lm2
   io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
@@ -584,20 +584,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1661)
 
-  Source: [SDL_hidapi.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-514) · [LMX adapter: io.lm2:108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-108) · [SDL_hidapi.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-526) · [LMX adapter: io.lm2:108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-108)
+  Source: [SDL_hidapi.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-514) · [LMX adapter: io.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-101) · [SDL_hidapi.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-526) · [LMX adapter: io.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-101)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_97adcbe6ce69b39b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_indexed_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_indexed_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L216)
+- [`io\device\hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209)
 
   Get The Manufacturer String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L216):**
+  **Call shape [`SDL_hid_get_manufacturer_string`](../../docs/core_catalog/bindings/io.lm2#L209):**
 
   ```lm2
   io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
@@ -612,20 +612,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1640)
 
-  Source: [SDL_hidapi.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-475) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205) · [SDL_hidapi.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-486) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205)
+  Source: [SDL_hidapi.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-475) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198) · [SDL_hidapi.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-486) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b67b2a31ff5a56a).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_manufacturer_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_manufacturer_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L225)
+- [`io\device\hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218)
 
   Get The Product String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L225):**
+  **Call shape [`SDL_hid_get_product_string`](../../docs/core_catalog/bindings/io.lm2#L218):**
 
   ```lm2
   io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
@@ -640,20 +640,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1647)
 
-  Source: [SDL_hidapi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-488) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205) · [SDL_hidapi.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-499) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205)
+  Source: [SDL_hidapi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-488) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198) · [SDL_hidapi.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-499) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57f8d82559a34ec9).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_product_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_product_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L301)
+- [`io\device\hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294)
 
   Get the properties associated with an SDL_hid_device.
 
   **Result:** a valid property ID on success or 0 on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L301):**
+  **Call shape [`SDL_hid_get_properties`](../../docs/core_catalog/bindings/io.lm2#L294):**
 
   ```lm2
   io\device\sdl\hid_get_properties(input_dev)
@@ -673,20 +673,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1571)
 
-  Source: [SDL_hidapi.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-287) · [LMX adapter: io.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-294) · [SDL_hidapi.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-301) · [LMX adapter: io.lm2:294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-294)
+  Source: [SDL_hidapi.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-287) · [LMX adapter: io.lm2:287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-287) · [SDL_hidapi.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-301) · [LMX adapter: io.lm2:287](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-287)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_290fb28b0b8e66cf).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_properties](https://wiki.libsdl.org/SDL3/SDL_hid_get_properties) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L234)
+- [`io\device\hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227)
 
   Get The Serial Number String from a HID device.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L234):**
+  **Call shape [`SDL_hid_get_serial_number_string`](../../docs/core_catalog/bindings/io.lm2#L227):**
 
   ```lm2
   io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
@@ -701,20 +701,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1654)
 
-  Source: [SDL_hidapi.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-501) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205) · [SDL_hidapi.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-512) · [LMX adapter: io.lm2:205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-205)
+  Source: [SDL_hidapi.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-501) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198) · [SDL_hidapi.h:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-512) · [LMX adapter: io.lm2:198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-198)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aded1b6ed32a8).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_get_serial_number_string](https://wiki.libsdl.org/SDL3/SDL_hid_get_serial_number_string) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L289)
+- [`io\device\hid_init`](../../docs/core_catalog/bindings/io.lm2#L282)
 
   Initialize the HIDAPI library.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L289):**
+  **Call shape [`SDL_hid_init`](../../docs/core_catalog/bindings/io.lm2#L282):**
 
   ```lm2
   io\device\sdl\hid_init()
@@ -739,20 +739,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1205)
 
-  Source: [SDL_hidapi.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-159) · [LMX adapter: io.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-275) · [SDL_hidapi.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-177) · [LMX adapter: io.lm2:275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-275)
+  Source: [SDL_hidapi.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-159) · [LMX adapter: io.lm2:268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-268) · [SDL_hidapi.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-177) · [LMX adapter: io.lm2:268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-268)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58d415123058211b).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_init](https://wiki.libsdl.org/SDL3/SDL_hid_init) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L250)
+- [`io\device\hid_open`](../../docs/core_catalog/bindings/io.lm2#L243)
 
   Open a HID device using a Vendor ID (VID), Product ID (PID) and optionally a serial number.
 
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L250):**
+  **Call shape [`SDL_hid_open`](../../docs/core_catalog/bindings/io.lm2#L243):**
 
   ```lm2
   io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
@@ -770,20 +770,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1489)
 
-  Source: [SDL_hidapi.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-255) · [LMX adapter: io.lm2:239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-239) · [SDL_hidapi.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-271) · [LMX adapter: io.lm2:239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-239)
+  Source: [SDL_hidapi.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-255) · [LMX adapter: io.lm2:232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-232) · [SDL_hidapi.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-271) · [LMX adapter: io.lm2:232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-232)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_66a104d18d2902a3).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_open](https://wiki.libsdl.org/SDL3/SDL_hid_open) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L64)
+- [`io\device\hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57)
 
   Open a HID device by its path name.
 
   **Result:** a pointer to a SDL_hid_device object on success or NULL on
   failure; call SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L64):**
+  **Call shape [`SDL_hid_open_path`](../../docs/core_catalog/bindings/io.lm2#L57):**
 
   ```lm2
   io\device\sdl\hid_open_path(input_path)
@@ -801,20 +801,20 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1530)
 
-  Source: [SDL_hidapi.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-273) · [LMX adapter: io.lm2:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-56) · [SDL_hidapi.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-285) · [LMX adapter: io.lm2:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-56)
+  Source: [SDL_hidapi.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-273) · [LMX adapter: io.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-49) · [SDL_hidapi.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-285) · [LMX adapter: io.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-49)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08eac81d3fb4233d).
 
   **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_hid_open_path](https://wiki.libsdl.org/SDL3/SDL_hid_open_path) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
 
-- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L103)
+- [`io\device\hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96)
 
   Set the device handle to be non-blocking.
 
   **Result:** 0 on success or a negative error code on failure; call
   SDL_GetError() for more information.
 
-  **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L103):**
+  **Call shape [`SDL_hid_set_nonblocking`](../../docs/core_catalog/bindings/io.lm2#L96):**
 
   ```lm2
   io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
@@ -835,7 +835,7 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   **C implementation:** [SDL_hidapi.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1602)
 
-  Source: [SDL_hidapi.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-374) · [LMX adapter: io.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-94) · [SDL_hidapi.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-391) · [LMX adapter: io.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-94)
+  Source: [SDL_hidapi.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-374) · [LMX adapter: io.lm2:87](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-87) · [SDL_hidapi.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_hidapi.h&lang=en#line-391) · [LMX adapter: io.lm2:87](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=en#line-87)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eed71aaba108679e).
 

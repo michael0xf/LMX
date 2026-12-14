@@ -47,8 +47,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 1021 | 1543 | 39 |
-| LMX функциональный | <span style="color:#176233"><u>102</u></span> | 156 | 8 |
+| LMX процедурный | 1019 | 1538 | 39 |
+| LMX функциональный | <span style="color:#176233"><u>104</u></span> | 158 | 8 |
 | Julia | 128 | 157 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -57,28 +57,28 @@
 
 ```lmx
 Example:
-    @: target
+    target :@
     int: lo hi
-    @: values
+    values :@
     return: @
     run:
-        throws: copy(@FxSeqInfo\get\throws) copy(@FxSeqAllocate\make\throws) copy(@FxSeqRead\read\throws) copy(@FxSeqStore\write\throws) copy(@FxSeqBounds\count\throws) copy(@FxSeqSize\sum\throws) copy(@FxKernel\arrayWrite\throws) copy(@sys\resize\throws)
-        int: removedCount := FxSeqBounds\count(target lo hi)
-        @: info := FxSeqInfo\get(target)
+        throws: copy(@(FxSeqInfo\get\throws)) copy(@(FxSeqAllocate\make\throws)) copy(@(FxSeqRead\read\throws)) copy(@(FxSeqStore\write\throws)) copy(@(FxSeqBounds\count\throws)) copy(@(FxSeqSize\sum\throws)) copy(@(FxKernel\arrayWrite\throws)) copy(@(sys.resize\throws))
+        removedCount :int FxSeqBounds\count(target lo hi)
+        info :@ FxSeqInfo\get(target)
         FxSeqInfo\get(values)
         int:
             oldSize := length(target)
-            newSize := FxSeqSize\sum(oldSize - removedCount, length(values), info\int\maxLength)
+            newSize := FxSeqSize\sum(oldSize - removedCount, length(values), info\maxLength)
         @:
-            removed := FxSeqAllocate\make(info\lmx\arrayType removedCount)
-            staged := FxSeqAllocate\make(info\lmx\arrayType newSize)
-        int: i := 0
+            removed := FxSeqAllocate\make(info\arrayType removedCount)
+            staged := FxSeqAllocate\make(info\arrayType newSize)
+        i :int 0
         while: i < removedCount
             FxSeqStore\write(removed, i, FxSeqRead\read(target, lo + i))
             i += 1
         i := 0
         while: i < newSize
-            @: value
+            value :@
             if: i < lo
                 value := FxSeqRead\read(target i)
             else:
@@ -89,7 +89,7 @@ Example:
             ---
             FxSeqStore\write(staged i value)
             i += 1
-        sys\resize(target newSize)
+        sys.resize(target newSize)
         i := 0
         while: i < newSize
             FxKernel\arrayWrite(target, i, FxSeqRead\read(staged i))
@@ -97,22 +97,22 @@ Example:
         return: removed
 ```
 
-[Полный исходник](source/lmx/procedural/J18.lm3). 1021 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J18.lm3). 1019 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Example:
-    @: target
+    target :@
     int: lo hi
-    @: values
+    values :@
     return: @
     run:
-        throws: copy(@splice\throws)
+        throws: copy(@(splice\throws))
         return: splice(target lo hi values)
 ```
 
-[Полный исходник](source/lmx/J18.lm3). 102 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J18.lm3). 104 непробельных символов; 8 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

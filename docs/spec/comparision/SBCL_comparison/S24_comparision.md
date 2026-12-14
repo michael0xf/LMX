@@ -43,8 +43,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 445 | 853 | 39 |
-| LMX — функциональный | 584 | 1042 | 45 |
+| LMX — процедурный | 417 | 805 | 38 |
+| LMX — функциональный | 568 | 1006 | 44 |
 | Common Lisp / SBCL | 251 | 305 | 8 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -53,10 +53,10 @@
 
 ```lmx
 ProducerMessage:
-    []int: items
+    items :[]int
     @: worker collector
     start:
-        int: i := 0
+        i :int 0
         while: i < length(items)
             post:
                 ask:
@@ -70,41 +70,40 @@ ProducerMessage:
                 collector\accept
 
 WorkerMessage:
-    int: total := 0
+    total :int 0
     Add:
-        int: value
+        value :int
         add:
-            @: owner := parent()
-            owner\int\total += value
+            owner :@ parent()
+            owner\total += value
     ---
     Finish:
         return: int
         finish:
-            @: owner := parent()
+            owner :@ parent()
             success := 1
-            return: owner\int\total
+            return: owner\total
 
 CollectorMessage:
-    int:
-        value
-        result := 0
-        completed := 0
+    value :int
+    result :int 0
+    completed :int 0
     accept:
-        node\int\result := value
-        node\int\completed := 1
+        \result := value
+        \completed := 1
         success := 1
 ```
 
-[Полный исходник](source/lmx/procedural/S24.lm3). 445 непробельных символов; 39 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S24.lm3). 417 непробельных символов; 38 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 ProducerMessage:
-    []int: items
+    items :[]int
     @: worker collector
     Send:
-        @: worker
+        worker :@
         int: state value
         return: int
         send:
@@ -115,8 +114,8 @@ ProducerMessage:
             return: state
     ---
     start:
-        throws: copy(@foldl\throws) copy(@record\throws) copy(@partial\throws)
-        foldl(items, (0 record), partial(@Send\send, (worker)))
+        throws: copy(@(foldl\throws)) copy(@(record\throws)) copy(@(partial\throws))
+        foldl(items, (record(0)), partial(@(Send\send), (worker)))
         post:
             ask:
                 worker\Finish\finish()
@@ -124,32 +123,31 @@ ProducerMessage:
                 collector\accept
 
 WorkerMessage:
-    int: total := 0
+    total :int 0
     Add:
-        int: value
+        value :int
         add:
-            @: owner := parent()
-            owner\int\total += value
+            owner :@ parent()
+            owner\total += value
     ---
     Finish:
         return: int
         finish:
-            @: owner := parent()
+            owner :@ parent()
             success := 1
-            return: owner\int\total
+            return: owner\total
 
 CollectorMessage:
-    int:
-        value
-        result := 0
-        completed := 0
+    value :int
+    result :int 0
+    completed :int 0
     accept:
-        node\int\result := value
-        node\int\completed := 1
+        \result := value
+        \completed := 1
         success := 1
 ```
 
-[Полный исходник](source/lmx/S24.lm3). 584 непробельных символов; 45 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S24.lm3). 568 непробельных символов; 44 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

@@ -4,14 +4,14 @@
 
 | ID | Сценарий | LMX | Java | Go | Слой |
 | --- | --- | --- | --- | --- | --- |
-| 011 | [CQRS](011_cqrs_comparision.md) | <span style="color:#176233"><u>271</u></span> | 395 | 347 | Сценарий |
-| 012 | [Event Sourcing](012_event_sourcing_comparision.md) | <span style="color:#176233"><u>250</u></span> | 372 | 366 | Сценарий |
-| 041 | [Saga](041_saga_comparision.md) | <span style="color:#176233"><u>319</u></span> | 452 | 359 | Сценарий |
-| 048 | [Transactional Outbox](048_transactional_outbox_comparision.md) | <span style="color:#176233"><u>324</u></span> | 563 | 588 | Сценарий |
-| 050 | [Materialized View](050_materialized_view_comparision.md) | 220 | <span style="color:#176233"><u>205</u></span> | 269 | Сценарий |
+| 011 | [CQRS](011_cqrs_comparision.md) | <span style="color:#176233"><u>237</u></span> | 395 | 347 | Сценарий |
+| 012 | [Event Sourcing](012_event_sourcing_comparision.md) | <span style="color:#176233"><u>236</u></span> | 372 | 366 | Сценарий |
+| 041 | [Saga](041_saga_comparision.md) | <span style="color:#176233"><u>277</u></span> | 452 | 359 | Сценарий |
+| 048 | [Transactional Outbox](048_transactional_outbox_comparision.md) | <span style="color:#176233"><u>299</u></span> | 563 | 588 | Сценарий |
+| 050 | [Materialized View](050_materialized_view_comparision.md) | <span style="color:#176233"><u>188</u></span> | 205 | 269 | Сценарий |
 | 051 | [Sharding](051_sharding_comparision.md) | <span style="color:#176233"><u>173</u></span> | 291 | 240 | Сценарий |
-| 055 | [Leader Election](055_leader_election_comparision.md) | <span style="color:#176233"><u>199</u></span> | 319 | 278 | Сценарий |
-| 057 | [Claim Check](057_claim_check_comparision.md) | <span style="color:#176233"><u>409</u></span> | 488 | 476 | Сценарий |
+| 055 | [Leader Election](055_leader_election_comparision.md) | <span style="color:#176233"><u>195</u></span> | 319 | 278 | Сценарий |
+| 057 | [Claim Check](057_claim_check_comparision.md) | <span style="color:#176233"><u>387</u></span> | 488 | 476 | Сценарий |
 | 086 | [Idempotent Consumer / Transactional Inbox](086_idempotent_consumer_inbox_comparision.md) | <span style="color:#176233"><u>161</u></span> | 337 | 405 | Сценарий |
 
 Java представляет явные интерфейсы сервисов и зрелую экосистему транзакционных приложений; Go — компактные сервисные обработчики и явную обработку ошибок. Сравниваются одинаковые протоколы и одинаковые внешние гарантии, а не разные по полноте фреймворки.

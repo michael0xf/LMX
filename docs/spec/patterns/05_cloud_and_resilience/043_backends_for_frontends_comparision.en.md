@@ -14,13 +14,13 @@ Monetary amounts in the example are integer abstract units. A cache, independent
 
 ```lmx
 MobileBffMessage:
-    @: backend
+    backend :@
     return: int
     show:
         return: backend\price()
 
 WebBffMessage:
-    @: backend
+    backend :@
     return: int
     checkout:
         return: backend\price() + backend\shipping()

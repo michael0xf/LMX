@@ -8,11 +8,11 @@ AfanNeuralNetworkNative:
             return: c.LINEAR
     ---
     LinearActivationCallSignature :: LinearActivationCall
-    @LinearActivationCallSignature: linearActivation := LinearActivationCall\run
+    linearActivation :@LinearActivationCallSignature @(LinearActivationCall\run)
     MeanSquaredErrorCall:
         return: ml\afan_neural_network\LossFunction
         run:
             return: c.MSE
     ---
     MeanSquaredErrorCallSignature :: MeanSquaredErrorCall
-    @MeanSquaredErrorCallSignature: meanSquaredError := MeanSquaredErrorCall\run
+    meanSquaredError :@MeanSquaredErrorCallSignature @(MeanSquaredErrorCall\run)

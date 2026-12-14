@@ -9,9 +9,9 @@
 
 ```lm2
 EnableVectors:
-    @db\sql\vector\sqlite_vec\sqlite3: database
-    @@char: errorMessage
-    const: @db\sql\vector\sqlite_vec\sqlite3_api_routines: api
+    database :@db\sql\vector\sqlite_vec\sqlite3
+    errorMessage :@@char
+    const: api :@db\sql\vector\sqlite_vec\sqlite3_api_routines
     return: int
     run:
         return: db\sql\vector\sqlite_vec\sqlite3_vec_init(database errorMessage api)
@@ -56,7 +56,7 @@ SQLITE_VEC_API int sqlite3_vec_init ( sqlite3 * db , char * * pzErrMsg , const s
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_init`](../db.lm2#L32082):**
+**Форма вызова [`sqlite3_vec_init`](../db.lm2#L31117):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
@@ -64,7 +64,7 @@ db\sql\vector\sqlite_vec\sqlite3_vec_init(input_db input_pzErrMsg input_pApi)
 
 **Реализация C:** [sqlite-vec.c:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:32073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-32073)
+Источник: [sqlite-vec.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:31108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31108)
 
 **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Vector database (англ.)](https://en.wikipedia.org/wiki/Vector_database) · [Википедия: База данных](https://ru.wikipedia.org/wiki/%D0%91%D0%B0%D0%B7%D0%B0_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85) · [Репозиторий: sqlite_vec](https://github.com/asg017/sqlite-vec)
 
@@ -81,8 +81,8 @@ include: "../bindings/extensions/sqlite3.lm2"
 SqliteVecDistance:
     return: int
     run:
-        @db\sql\sqlite3\sqlite3: database := 0
-        @db\sql\sqlite3\sqlite3_stmt: query := 0
+        database :@db\sql\sqlite3\sqlite3 0
+        query :@db\sql\sqlite3\sqlite3_stmt 0
         Standard\assert(db\sql\open(":memory:", @database) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\vector\sqlite3_vec_init(database, 0, 0) = SqliteNative\SQLITE_OK())
         Standard\assert(db\sql\prepare_v2(database, "SELECT vec_distance_L2('[1,2]', '[4,6]')", -1, @query, 0) = SqliteNative\SQLITE_OK())
@@ -117,7 +117,7 @@ SQLITE_VEC_API int sqlite3_vec_numpy_init ( sqlite3 * db , char * * pzErrMsg , c
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L32089):**
+**Форма вызова [`sqlite3_vec_numpy_init`](../db.lm2#L31124):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_numpy_init(input_db input_pzErrMsg input_pApi)
@@ -162,7 +162,7 @@ SQLITE_VEC_API int sqlite3_vec_static_blobs_init ( sqlite3 * db , char * * pzErr
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L32096):**
+**Форма вызова [`sqlite3_vec_static_blobs_init`](../db.lm2#L31131):**
 
 ```lm2
 db\sql\vector\sqlite_vec\sqlite3_vec_static_blobs_init(input_db input_pzErrMsg input_pApi)

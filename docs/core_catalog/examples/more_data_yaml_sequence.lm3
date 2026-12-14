@@ -5,13 +5,13 @@ include: "../bindings/extensions/documents_libyaml.lm2"
 YamlSequence:
     return: int
     run:
-        []char: input := "- red\n- blue\n\0"
-        document\config\libyaml\yaml_parser_t: parser
-        document\config\libyaml\yaml_document_t: yamlDocument
+        input :[]char "- red\n- blue\n\0"
+        parser :document\config\libyaml\yaml_parser_t
+        yamlDocument :document\config\libyaml\yaml_document_t
         Standard\assert(document\config\yaml_parser_initialize(@parser))
         document\config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
         Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
-        @document\config\libyaml\yaml_node_t: root := document\config\yaml_document_get_root_node(@yamlDocument)
+        root :@document\config\libyaml\yaml_node_t document\config\yaml_document_get_root_node(@yamlDocument)
         Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
         Standard\assert(YamlNative\sequenceLength(root) = 2)
         @document\config\libyaml\yaml_node_t:

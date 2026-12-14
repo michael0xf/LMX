@@ -31,8 +31,8 @@ LMX Maybe.present/value сопоставляется с Julia nothing/Int. Вы�
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 151 | 269 | 12 |
-| LMX функциональный | 188 | 267 | 12 |
+| LMX процедурный | 153 | 270 | 12 |
+| LMX функциональный | 194 | 273 | 12 |
 | Julia | <span style="color:#176233"><u>90</u></span> | 117 | 4 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -41,12 +41,12 @@ LMX Maybe.present/value сопоставляется с Julia nothing/Int. Вы�
 
 ```lmx
 Example:
-    []int: xs
-    int: limit
+    xs :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@some\throws) copy(@none\throws)
-        int: i := 0
+        throws: copy(@(some\throws)) copy(@(none\throws))
+        i :int 0
         while: i < length(xs)
             if: xs[i] > limit
                 return: some(i)
@@ -54,7 +54,7 @@ Example:
         return: none()
 ```
 
-[Полный исходник](source/lmx/procedural/J15.lm3). 151 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J15.lm3). 153 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -66,15 +66,15 @@ Above:
         return: value > limit
 
 Example:
-    []int: xs
-    int: limit
+    xs :[]int
+    limit :int
     return: @
     run:
-        throws: copy(@partial\throws) copy(@index\throws)
-        return: index(xs, partial(@Above\accepts, (limit)))
+        throws: copy(@(partial\throws)) copy(@(index\throws))
+        return: index(xs, partial(@(Above\accepts), (limit)))
 ```
 
-[Полный исходник](source/lmx/J15.lm3). 188 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J15.lm3). 194 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

@@ -2,242 +2,202 @@
 # Current documentation takes precedence over historical selfbuild.
 KernelBridges:
     entry0001:
-        []char:
-            name := "signature"
-            package := "internal\\kernel"
-            target := "FxKernel\\signature"
-            signature := "(@: subject; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 6
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "signature"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\signature"
+        signature :[]char "(subject :@; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 6
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0002:
-        []char:
-            name := "normalizeType"
-            package := "internal\\kernel"
-            target := "FxKernel\\normalizeType"
-            signature := "(@: token; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 8
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "normalizeType"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\normalizeType"
+        signature :[]char "(token :@; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 8
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0003:
-        []char:
-            name := "signatureData"
-            package := "internal\\kernel"
-            target := "FxKernel\\signatureData"
-            signature := "(@: inputs result labels; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 10
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "signatureData"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\signatureData"
+        signature :[]char "(@: inputs result labels; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 10
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0004:
-        []char:
-            name := "callable"
-            package := "internal\\kernel"
-            target := "FxKernel\\callable"
-            signature := "(@: contract labels bodyGraph state failures policy; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 12
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "callable"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\callable"
+        signature :[]char "(@: contract labels bodyGraph state failures policy; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 12
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0005:
-        []char:
-            name := "attempt"
-            package := "internal\\kernel"
-            target := "FxKernel\\attempt"
-            signature := "(@: operation args failures; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 14
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "attempt"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\attempt"
+        signature :[]char "(@: operation args failures; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 14
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0006:
-        []char:
-            name := "raise"
-            package := "internal\\kernel"
-            target := "FxKernel\\raise"
-            signature := "([]char: name; @: payload)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 16
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "raise"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\raise"
+        signature :[]char "(name :[]char; payload :@)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 16
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0007:
-        []char:
-            name := "fieldNames"
-            package := "internal\\kernel"
-            target := "FxKernel\\fieldNames"
-            signature := "(@: source; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 18
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "fieldNames"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\fieldNames"
+        signature :[]char "(source :@; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 18
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0008:
-        []char:
-            name := "renameFields"
-            package := "internal\\kernel"
-            target := "FxKernel\\renameFields"
-            signature := "(@: target indices labels)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 20
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "renameFields"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\renameFields"
+        signature :[]char "(@: target indices labels)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 20
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0009:
-        []char:
-            name := "acceptsRequirement"
-            package := "internal\\kernel"
-            target := "FxKernel\\acceptsRequirement"
-            signature := "(@: candidate requirement consumer := 0; return: int)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 23
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "acceptsRequirement"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\acceptsRequirement"
+        signature :[]char "(@: candidate requirement consumer := 0; return: int)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 23
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0010:
-        []char:
-            name := "currentCall"
-            package := "internal\\kernel"
-            target := "FxKernel\\currentCall"
-            signature := "(@: owner; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 40
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "currentCall"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\currentCall"
+        signature :[]char "(owner :@; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 40
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0011:
-        []char:
-            name := "frameSlot"
-            package := "internal\\kernel"
-            target := "FxKernel\\frameSlot"
-            signature := "(@: frame; int: index demand; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 42
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "frameSlot"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\frameSlot"
+        signature :[]char "(frame :@; int: index demand; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 42
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0012:
-        []char:
-            name := "prepare"
-            package := "internal\\kernel"
-            target := "FxKernel\\prepare"
-            signature := "(@: operation entries; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 44
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "prepare"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\prepare"
+        signature :[]char "(@: operation entries; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 44
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0013:
-        []char:
-            name := "enter"
-            package := "internal\\kernel"
-            target := "FxKernel\\enter"
-            signature := "(@: frame failures; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 46
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "enter"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\enter"
+        signature :[]char "(@: frame failures; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 46
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0014:
-        []char:
-            name := "releaseCall"
-            package := "internal\\kernel"
-            target := "FxKernel\\releaseCall"
-            signature := "(@: frame)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 48
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "releaseCall"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\releaseCall"
+        signature :[]char "(frame :@)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 48
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0015:
-        []char:
-            name := "operandDepthContext"
-            package := "internal\\kernel"
-            target := "FxKernel\\operandDepthContext"
-            signature := "(@: frame arguments; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 52
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "operandDepthContext"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\operandDepthContext"
+        signature :[]char "(@: frame arguments; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 52
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0016:
-        []char:
-            name := "arrayInfo"
-            package := "internal\\kernel"
-            target := "FxKernel\\arrayInfo"
-            signature := "(@: source; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 131
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "arrayInfo"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\arrayInfo"
+        signature :[]char "(source :@; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 139
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0017:
-        []char:
-            name := "arrayRead"
-            package := "internal\\kernel"
-            target := "FxKernel\\arrayRead"
-            signature := "(@: source; int: index; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 133
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "arrayRead"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\arrayRead"
+        signature :[]char "(source :@; index :int; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 141
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0018:
-        []char:
-            name := "arrayAdmit"
-            package := "internal\\kernel"
-            target := "FxKernel\\arrayAdmit"
-            signature := "(@: target value; return: @)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 135
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "arrayAdmit"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\arrayAdmit"
+        signature :[]char "(@: target value; return: @)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 143
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0019:
-        []char:
-            name := "arrayWrite"
-            package := "internal\\kernel"
-            target := "FxKernel\\arrayWrite"
-            signature := "(@: target; int: index; @: value)"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
-        int: sourceLine := 137
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "arrayWrite"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\arrayWrite"
+        signature :[]char "(target :@; index :int; value :@)"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx"
+        sourceLine :int 145
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0
     entry0020:
-        []char:
-            name := "attemptAccepted"
-            package := "internal\\kernel"
-            target := "FxKernel\\attemptAccepted"
-            signature := "attemptAccepted(form) -> FxOutcome; current receiving activation; gate AE01"
-            source := "docs/spec/patterns/LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md"
-        int: sourceLine := 1
-        []char:
-            status := "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
-            cSymbol := ""
-        int: executed := 0
+        name :[]char "attemptAccepted"
+        package :[]char "internal\\kernel"
+        target :[]char "FxKernel\\attemptAccepted"
+        signature :[]char "attemptAccepted(form) -> FxOutcome; current receiving activation; gate AE01"
+        source :[]char "docs/spec/patterns/LMX_Fn_Receivers/CORE_EXAMPLE_HELPERS.md"
+        sourceLine :int 1
+        status :[]char "REQUIRED_KERNEL_INTERFACE_NOT_IMPLEMENTED"
+        cSymbol :[]char ""
+        executed :int 0

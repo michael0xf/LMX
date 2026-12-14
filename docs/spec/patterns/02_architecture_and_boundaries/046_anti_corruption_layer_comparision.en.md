@@ -24,7 +24,7 @@ ACL:
         return: Legacy\dollars() * 100
 
 Checkout:
-    int: quantity
+    quantity :int
     return: int
     total:
         return: quantity * ACL\cents()

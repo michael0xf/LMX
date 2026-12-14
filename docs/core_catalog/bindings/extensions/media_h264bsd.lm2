@@ -9,4 +9,4 @@ H264bsdNative:
             return: c.HANTRO_OK
     ---
     HANTRO_OKCallSignature :: HANTRO_OKCall
-    @HANTRO_OKCallSignature: HANTRO_OK := HANTRO_OKCall\run
+    HANTRO_OK :@HANTRO_OKCallSignature @(HANTRO_OKCall\run)

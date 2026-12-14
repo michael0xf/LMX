@@ -15,7 +15,7 @@ LinmathTriangleNormal:
         math\linear\linmath\vec3_sub(ab b a)
         math\linear\linmath\vec3_sub(ac c a)
         math\linear\vec3_mul_cross(cross ab ac)
-        float: area := 0.5 * math\linear\vec3_len(cross)
+        area :float (0.5 * math\linear\vec3_len(cross))
         Standard\assert(area > 0.0)
         math\linear\linmath\vec3_norm(normal cross)
         Standard\assert(area = 6.0)

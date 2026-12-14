@@ -12,21 +12,20 @@
 
 ```lmx
 SharedValue:
-    int: value := 7
+    value :int 7
 
 SharedPair:
-    @:
-        left := @SharedValue
-        right := @SharedValue
+    left :@ @SharedValue
+    right :@ @SharedValue
 SharingProbe:
     return: int
     run:
-        @: copied := (merge(@SharedPair, ()))
-        copied\@\left\int\value := 21
-        return: copied\@\right\int\value * 100 + SharedValue\int\value
+        copied :@ (merge(@SharedPair, ()))
+        copied\left\value := 21
+        return: copied\right\value * 100 + SharedValue\value
 ```
 
-[Общий исходник](source/lmx/R06a.lm3). Обе формы используют этот текст. 218 непробельных символов; 12 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/R06a.lm3). Обе формы используют этот текст. 196 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -74,6 +73,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 218 | 12 |
-| LMX — функциональный | 218 | 12 |
+| LMX — процедурный | 196 | 11 |
+| LMX — функциональный | 196 | 11 |
 | Haskell | 909 | 31 |

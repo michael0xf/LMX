@@ -11,7 +11,7 @@
 ImageCentre:
     return: int
     run:
-        int: width := image\nanojpeg\njGetWidth()
+        width :int image\nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -55,7 +55,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
-**Форма вызова [`njDecode`](../image.lm2#L71887):**
+**Форма вызова [`njDecode`](../image.lm2#L70026):**
 
 ```lm2
 image\nanojpeg\njDecode(input_jpeg input_size)
@@ -83,7 +83,7 @@ void njDone ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njDone`](../image.lm2#L71952):**
+**Форма вызова [`njDone`](../image.lm2#L70079):**
 
 ```lm2
 image\nanojpeg\njDone()
@@ -113,7 +113,7 @@ int njGetHeight ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetHeight`](../image.lm2#L71910):**
+**Форма вызова [`njGetHeight`](../image.lm2#L70037):**
 
 ```lm2
 image\nanojpeg\njGetHeight()
@@ -154,7 +154,7 @@ unsigned char * njGetImage ( void )
 
 **Нативный результат:** `unsigned char *`.
 
-**Форма вызова [`njGetImage`](../image.lm2#L71943):**
+**Форма вызова [`njGetImage`](../image.lm2#L70070):**
 
 ```lm2
 image\nanojpeg\njGetImage()
@@ -184,7 +184,7 @@ int njGetImageSize ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetImageSize`](../image.lm2#L71917):**
+**Форма вызова [`njGetImageSize`](../image.lm2#L70044):**
 
 ```lm2
 image\nanojpeg\njGetImageSize()
@@ -214,7 +214,7 @@ int njGetWidth ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njGetWidth`](../image.lm2#L71924):**
+**Форма вызова [`njGetWidth`](../image.lm2#L70051):**
 
 ```lm2
 image\nanojpeg\njGetWidth()
@@ -242,7 +242,7 @@ void njInit ( void )
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`njInit`](../image.lm2#L71959):**
+**Форма вызова [`njInit`](../image.lm2#L70086):**
 
 ```lm2
 image\nanojpeg\njInit()
@@ -269,12 +269,12 @@ MoreSystemsJpegGray:
     return: int
     run:
         image\nanojpeg\njInit()
-        Standard\assert(image\nanojpeg\njDecode(@SystemsFixtures\jpeg[0] length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+        Standard\assert(image\nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
         Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
         Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-        @uchar: pixels := image\nanojpeg\njGetImage()
+        pixels :@uchar image\nanojpeg\njGetImage()
         Standard\assert(pixels != 0)
-        int: i := 0
+        i :int 0
         while: i < 64
             Standard\assert(pixels[i] = 128)
             i += 1
@@ -305,7 +305,7 @@ int njIsColor ( void )
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`njIsColor`](../image.lm2#L71931):**
+**Форма вызова [`njIsColor`](../image.lm2#L70058):**
 
 ```lm2
 image\nanojpeg\njIsColor()

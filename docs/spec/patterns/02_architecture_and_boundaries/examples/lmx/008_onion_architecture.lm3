@@ -7,11 +7,10 @@ Order:
         return: quantity * price
 
 Repository:
-    @:
-        last := 0
-        order
+    last :@ 0
+    order :@
     save:
-        up.@\last := order
+        \last := order
 
 Application:
     @: order save
@@ -20,4 +19,4 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order, @Repository\save)
+        return: submit(@Order, @(Repository\save))

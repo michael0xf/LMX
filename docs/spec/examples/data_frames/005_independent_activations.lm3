@@ -1,5 +1,5 @@
 Counter:
-    int: count := 0
+    count :int 0
     return: int
     Child:
         add:
@@ -15,4 +15,4 @@ Check:
     return: @
     run:
         int: first := Counter\run(), second := Counter\run()
-        return: (first second Counter\int\count)
+        return: (first second Counter\count)

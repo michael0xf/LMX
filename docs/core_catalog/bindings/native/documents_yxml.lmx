@@ -1,65 +1,65 @@
 C99Native_documents_yxml:
-    []char: component "documents:yxml"
+    component :[]char "documents:yxml"
     Types:
         lmx_documents_yxml_readonly_char_ab82662916:
-            []char: source "const char *"
-            []char: role "parameter"
+            source :[]char "const char *"
+            role :[]char "parameter"
     Entries:
         capi_23a6863cfadd7c26:
-            []char: symbol "yxml_eof"
-            []char: header "yxml.h"
-            []char: signature "yxml_ret_t yxml_eof ( yxml_t * )"
-            []char: source "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "yxml_ret_t"
-            size_t: line 143
+            symbol :[]char "yxml_eof"
+            header :[]char "yxml.h"
+            signature :[]char "yxml_ret_t yxml_eof ( yxml_t * )"
+            source :[]char "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "yxml_ret_t"
+            line :size_t 143
             Conditions:
-                []char: item0 "ifndef YXML_H"
+                item0 :[]char "ifndef YXML_H"
             Targets:
-                []char: item0 "LMX::yxml"
+                item0 :[]char "LMX::yxml"
         capi_9ebfdf3b6695c6fa:
-            []char: symbol "yxml_init"
-            []char: header "yxml.h"
-            []char: signature "void yxml_init ( yxml_t * , void * , size_t )"
-            []char: source "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "void"
-            size_t: line 131
+            symbol :[]char "yxml_init"
+            header :[]char "yxml.h"
+            signature :[]char "void yxml_init ( yxml_t * , void * , size_t )"
+            source :[]char "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "void"
+            line :size_t 131
             Conditions:
-                []char: item0 "ifndef YXML_H"
+                item0 :[]char "ifndef YXML_H"
             Targets:
-                []char: item0 "LMX::yxml"
+                item0 :[]char "LMX::yxml"
         capi_97192bcdb93d77e2:
-            []char: symbol "yxml_parse"
-            []char: header "yxml.h"
-            []char: signature "yxml_ret_t yxml_parse ( yxml_t * , int )"
-            []char: source "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "yxml_ret_t"
-            size_t: line 134
+            symbol :[]char "yxml_parse"
+            header :[]char "yxml.h"
+            signature :[]char "yxml_ret_t yxml_parse ( yxml_t * , int )"
+            source :[]char "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "yxml_ret_t"
+            line :size_t 134
             Conditions:
-                []char: item0 "ifndef YXML_H"
+                item0 :[]char "ifndef YXML_H"
             Targets:
-                []char: item0 "LMX::yxml"
+                item0 :[]char "LMX::yxml"
         capi_0a12629201f8dfec:
-            []char: symbol "yxml_symlen"
-            []char: header "yxml.h"
-            []char: signature "static inline size_t yxml_symlen ( yxml_t * x , const char * s )"
-            []char: source "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
-            []char: availability "declared_source_profile_not_link_checked"
-            []char: status "DIRECT_C_SOURCE_NOT_RUN"
-            []char: resolution "retained_declaration"
-            []char: return_source "size_t"
-            size_t: line 156
+            symbol :[]char "yxml_symlen"
+            header :[]char "yxml.h"
+            signature :[]char "static inline size_t yxml_symlen ( yxml_t * x , const char * s )"
+            source :[]char "third_party/lmx_c99_compact/vendor/yxml/yxml.h"
+            availability :[]char "declared_source_profile_not_link_checked"
+            status :[]char "DIRECT_C_SOURCE_NOT_RUN"
+            resolution :[]char "retained_declaration"
+            return_source :[]char "size_t"
+            line :size_t 156
             Aliases:
-                []char: item0 "lmx_documents_yxml_readonly_char_ab82662916"
+                item0 :[]char "lmx_documents_yxml_readonly_char_ab82662916"
             Conditions:
-                []char: item0 "ifndef YXML_H"
+                item0 :[]char "ifndef YXML_H"
             Targets:
-                []char: item0 "LMX::yxml"
+                item0 :[]char "LMX::yxml"

@@ -18,7 +18,7 @@ Both variants call half in order and terminate the chain after none. The procedu
 
 ```lmx
 Example:
-    int: x
+    x :int
     return: @FxMaybe
     half:
         throws: FxRecordArity
@@ -26,20 +26,20 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: copy(@half\throws)
-        @: result := half()
-        if: result\int\present = 0
+        throws: copy(@(half\throws))
+        result :@ half()
+        if: result\present = 0
             return: result
-        return: half(\result\value)
+        return: half((result\value)@)
 ```
 
-[Full source](examples/lmx/procedural/082_monad.lm3). 197 non-whitespace characters; 14 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/082_monad.lm3). 195 non-whitespace characters; 14 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
 ```lmx
 Example:
-    int: x
+    x :int
     return: @FxMaybe
     half:
         throws: FxRecordArity
@@ -47,11 +47,11 @@ Example:
             return: some(x / 2)
         return: none()
     run:
-        throws: FxRecordArity copy(@FxMaybeBindOperand\bind\throws)
+        throws: FxRecordArity copy(@(FxMaybeBindOperand\bind\throws))
         return: some(x) bind @half bind @half
 ```
 
-[Full source](examples/lmx/082_monad.lm3). 183 non-whitespace characters; 11 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/082_monad.lm3). 185 non-whitespace characters; 11 non-empty lines. All declarations and Throws are included.
 
 ## Haskell
 
@@ -83,8 +83,8 @@ object MonadExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | 197 | 14 |
-| LMX — functional | 183 | 11 |
+| LMX — procedural | 195 | 14 |
+| LMX — functional | 185 | 11 |
 | Haskell | <span style="color:#176233"><u>125</u></span> | 5 |
 | Scala | 135 | 5 |
 

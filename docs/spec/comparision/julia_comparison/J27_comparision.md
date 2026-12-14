@@ -42,8 +42,8 @@
 
 | Полный исходник | Непробельные символы | Все Unicode-символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX процедурный | 245 | 439 | 17 |
-| LMX функциональный | 207 | 301 | 10 |
+| LMX процедурный | 243 | 434 | 17 |
+| LMX функциональный | 213 | 306 | 10 |
 | Julia | <span style="color:#176233"><u>130</u></span> | 181 | 8 |
 
 Обе LMX-формы опубликованы и считаются независимо. Все определения, обработчики и ссылки на throws входят в полный размер. Выбор единственного LMX-варианта по длине не выполняется.
@@ -55,11 +55,11 @@ Example:
     @: values next
     return: @
     run:
-        throws: copy(@sys\resize\throws)
-        int: n := length(values)
-        []int: same := []
-        sys\resize(same n)
-        int: i := n - 1
+        throws: copy(@(sys.resize\throws))
+        n :int length(values)
+        same :[]int []
+        sys.resize(same n)
+        i :int (n - 1)
         while: i > 0
             same[i] := values[i] = values[i - 1]
             values[i] := values[i - 1]
@@ -70,7 +70,7 @@ Example:
         return: same
 ```
 
-[Полный исходник](source/lmx/procedural/J27.lm3). 245 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/J27.lm3). 243 непробельных символов; 17 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -79,15 +79,15 @@ Example:
     @: values next
     return: @
     run:
-        throws: copy(@slice\throws) copy(@`.:`\throws) copy(@`:=`\throws) copy(@`=`\throws)
-        @: before := values[:]
+        throws: copy(@(slice\throws)) copy(@(`.:`\throws)) copy(@(`:=`\throws)) copy(@(`=`\throws))
+        before :@ values[:]
         values[1:] .: values[:-1]
         if: length(values) > 0
             values[0] := next
         return: values = before
 ```
 
-[Полный исходник](source/lmx/J27.lm3). 207 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/J27.lm3). 213 непробельных символов; 10 непустых строк. Все объявления и Throws включены.
 
 ## Julia
 

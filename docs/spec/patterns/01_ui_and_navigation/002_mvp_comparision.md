@@ -14,28 +14,27 @@
 
 ```lmx
 Model:
-    int: count := 5
+    count :int 5
 
 Screen:
-    int:
-        shown := 0
-        value
+    shown :int 0
+    value :int
     show:
-        up.int\shown := value
+        \shown := value
 
 Presenter:
     @: model := @Model, view := @Screen
-    int: delta
+    delta :int
     click:
-        model\int\count += delta
-        view\show(value := model\int\count)
+        model\count += delta
+        view\show(value := model\count)
 
 Demo:
     return: int
     run:
-        Model\int\count := 5
+        Model\count := 5
         Presenter\click(delta := 2)
-        return: Model\int\count * 10 + Screen\int\shown
+        return: Model\count * 10 + Screen\shown
 ```
 
 Вызов `Demo\run()`. Screen не знает Model; все переходы координирует Presenter.
@@ -106,7 +105,7 @@ static class Example {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 281 | 20 |
+| LMX | 253 | 19 |
 | TypeScript | 390 | 17 |
 | C# | 478 | 21 |
 

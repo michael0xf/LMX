@@ -14,18 +14,18 @@ kind ограничен 0 и 1; иной kind в этом fixture использ
 
 ```lmx
 Factory:
-    int: kind
+    kind :int
     return: @
     create:
         if: kind = 0
-            return: (int: cost := 5)
-        return: (int: cost := 9)
+            return: (cost :int 5)
+        return: (cost :int 9)
 
 Demo:
     return: int
     run:
         @: a := Factory\create(0), b := Factory\create(1)
-        return: a\int\cost + b\int\cost
+        return: a\cost + b\cost
 ```
 
 Каждый вызов `create` формирует запись с полем `cost`. Вызов `Demo\run()` складывает цены двух продуктов и возвращает 14.
@@ -72,7 +72,7 @@ def demo():
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 170 | 12 |
+| LMX | 158 | 12 |
 | Java | 155 | 5 |
 | Python | 141 | 7 |
 

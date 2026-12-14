@@ -14,16 +14,16 @@
 
 ```lmx
 SupervisorMessage:
-    int: failed restarts := 0
-    @: template lifecycle child := 0
+    failed :int, restarts :int 0
+    template :@, lifecycle :@, child :@ 0
     stopped:
         if: failed = 0
             return
-        if: up.int\restarts >= 1
+        if: \restarts >= 1
             lifecycle\reportExhausted()
             return
-        up.int\restarts += 1
-        up.@\child := lifecycle\startChild(template)
+        \restarts += 1
+        \child := lifecycle\startChild(template)
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
@@ -70,7 +70,7 @@ LMX использует штатное отношение прямого род
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 211 | 11 |
+| LMX | 196 | 11 |
 | Go | 181 | 10 |
 | Erlang | 269 | 6 |
 

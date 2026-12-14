@@ -20,8 +20,8 @@ System methods access LMX’s own representation: types, headers, storage and th
 Without an argument, `descriptor`, `storage`, `capacity` and `native` select the current call's DATA. A fixed Array has an immutable size and no capacity.
 
 ```lmx
-[]int: obj := [1 2 3]
-lmx: savedType := type(obj)
+obj :[]int [1 2 3]
+savedType :lmx type(obj)
 @:
     valueFields := sys.descriptor(obj)
     typeInfo := sys.descriptor(savedType)
@@ -55,8 +55,8 @@ A missing or ambiguous occurrence makes two-argument `indexof` fail. In the thre
 | `sys.priority(name)` | The ready precedence of an available operation selected by the bytes of string name. |
 
 ```lmx
-[]char: spelling := sys.name(userField)
-int: additionPriority := sys.priority("+")
+spelling :[]char sys.name(userField)
+additionPriority :int sys.priority("+")
 ```
 
 The first query returns the bytes of `userField`; reading its spelling requires no declaration of that field. The second reads ordinary addition's precedence. Both queries use existing descriptions.

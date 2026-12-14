@@ -56,7 +56,7 @@ def lmx_support(project, path, read):
     return sources
 
 
-def load_examples(catalog_root, records=None, snapshots=None):
+def load_examples(catalog_root, records=None, snapshots=None, *, verify_native_sources=True):
     root = Path(catalog_root).resolve()
     project = root.parents[1]
     seen = set()
@@ -150,7 +150,7 @@ def load_examples(catalog_root, records=None, snapshots=None):
                 if not isinstance(profile, dict):
                     raise ValueError("Expected a CMake build profile: " + ident)
                 source = project / str(repository_path(profile.get("source_dir")))
-                if not (source / "CMakeLists.txt").is_file():
+                if verify_native_sources and not (source / "CMakeLists.txt").is_file():
                     raise ValueError("Missing CMake profile: " + str(source))
                 for name in ("options", "targets", "include_dirs", "archives"):
                     value = profile.get(name, [])
@@ -174,7 +174,7 @@ def load_examples(catalog_root, records=None, snapshots=None):
                 if name in ("sources", "include_dirs", "system_include_dirs"):
                     for item in value:
                         resolved = project / str(repository_path(item))
-                        if not (resolved.is_file() if name == "sources" else resolved.is_dir()):
+                        if verify_native_sources and not (resolved.is_file() if name == "sources" else resolved.is_dir()):
                             raise ValueError("Missing native build input: " + item)
             if not isinstance(row.get("stdout"), str):
                 raise ValueError("Expected output is missing: " + ident)

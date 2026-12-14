@@ -22,11 +22,10 @@ Order:
         return: quantity * price
 
 Repository:
-    @:
-        last := 0
-        order
+    last :@ 0
+    order :@
     save:
-        up.@\last := order
+        \last := order
 
 Application:
     @: order save
@@ -35,7 +34,7 @@ Application:
         save(order := order)
         return: order\total()
     demo:
-        return: submit(@Order, @Repository\save)
+        return: submit(@Order, @(Repository\save))
 ```
 
 Вызов `Application\demo()`. Order не зависит от Repository; save(order:@) сохраняет ссылку в тестовом адаптере. Сокращение: The retained save callback receives the caller order by its declared same-name input.
@@ -85,7 +84,7 @@ func demo() int { return submit(&Order{3, 10}, &Memory{}) }
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 236 | 21 |
+| LMX | 232 | 20 |
 | Java | 363 | 13 |
 | Go | 308 | 8 |
 

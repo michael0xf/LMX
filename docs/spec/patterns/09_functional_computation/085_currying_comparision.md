@@ -20,22 +20,22 @@
 
 ```lmx
 CapturePrototype:
-    int: saved := 0
-    @: operation := 0
+    saved :int 0
+    operation :@ 0
     inputs:
-        int: second
+        second :int
         return: int
         apply:
-            @: owner := parent()
-            return: owner\@\operation(owner\int\saved second)
+            owner :@ parent()
+            return: owner\operation(owner\saved second)
 
 Curry:
-    @: binary
-    int: first
+    binary :@
+    first :int
     return: @
     capture:
-        @: instance := (merge(@CapturePrototype, (int: saved := first; @: operation := binary)))
-        return: @instance\inputs\apply
+        instance :@ (merge(@CapturePrototype, (saved :int first; operation :@ binary)))
+        return: @(instance\inputs\apply)
 
 Addition:
     int: first second
@@ -47,13 +47,13 @@ Demo:
     return: int
     run:
         @:
-            add5 := Curry\capture(@Addition\apply, 5)
-            add100 := Curry\capture(@Addition\apply, 100)
-        int: saved := 1000
+            add5 := Curry\capture(@(Addition\apply), 5)
+            add100 := Curry\capture(@(Addition\apply), 100)
+        saved :int 1000
         return: add5(1) * 1000000 + add100(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/lmx/procedural/085_currying.lm3). 505 непробельных символов; 29 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/procedural/085_currying.lm3). 491 непробельных символов; 29 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -67,12 +67,12 @@ Addition:
 Demo:
     return: int
     run:
-        throws: copy(@curry\throws) FxRecordArity
-        @: add := curry(@Addition\apply), add5 := add(5)
+        throws: copy(@(curry\throws)) FxRecordArity
+        @: add := curry(@(Addition\apply)), add5 := add(5)
         return: add5(1) * 1000000 + add(100)(1) * 1000 + add5(1)
 ```
 
-[Полный исходник](examples/lmx/085_currying.lm3). 206 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
+[Полный исходник](examples/lmx/085_currying.lm3). 210 непробельных символов; 11 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -110,8 +110,8 @@ object CurryingExample {
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 505 | 29 |
-| LMX — функциональный | 206 | 11 |
+| LMX — процедурный | 491 | 29 |
+| LMX — функциональный | 210 | 11 |
 | Haskell | <span style="color:#176233"><u>131</u></span> | 6 |
 | Scala | 169 | 8 |
 

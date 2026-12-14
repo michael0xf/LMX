@@ -14,7 +14,7 @@ A long-running user session does not hold a database lock. Retries, conflict mer
 
 ```lmx
 Save:
-    @: db
+    db :@
     int: id version cents
     execute:
         throws: Conflict

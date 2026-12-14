@@ -12,8 +12,8 @@
 
 ```lmx
 strategy:
-    int: value
-    @: selected := @twice
+    value :int
+    selected :@ @twice
     return: int
     twice:
         return: value * 2
@@ -22,7 +22,7 @@ strategy:
     apply:
         return: selected(value)
     demo:
-        int: first := apply(5)
+        first :int apply(5)
         selected := @thrice
         return: first + apply(5)
 ```
@@ -242,14 +242,14 @@ pub fn demo() -> i32 {
 
 | Язык | Непробельных символов | Всего символов | Строк | К размеру LMX |
 |---|---:|---:|---:|---:|
-| LMX | 177 | 287 | 14 | 1.00× |
-| Python | 204 | 272 | 17 | 1.15× |
-| Java | 428 | 605 | 26 | 2.42× |
-| C++ | 304 | 393 | 22 | 1.72× |
-| C# | 360 | 540 | 26 | 2.03× |
-| TypeScript | 345 | 439 | 20 | 1.95× |
-| Go | 318 | 434 | 25 | 1.80× |
-| Rust | 305 | 398 | 20 | 1.72× |
+| LMX | 173 | 281 | 14 | 1.00× |
+| Python | 204 | 272 | 17 | 1.18× |
+| Java | 428 | 605 | 26 | 2.47× |
+| C++ | 304 | 393 | 22 | 1.76× |
+| C# | 360 | 540 | 26 | 2.08× |
+| TypeScript | 345 | 439 | 20 | 1.99× |
+| Go | 318 | 434 | 25 | 1.84× |
+| Rust | 305 | 398 | 20 | 1.76× |
 
 ## Источники
 

@@ -17,14 +17,14 @@ FxFindFirst:
     @: items accepts
     return: @
     findFirst:
-        throws: copy(@FxThrows\predicate)
-        @: heldItems := items
+        throws: copy(@(FxThrows\predicate))
+        heldItems :@ items
         FxSeqInfo\get(heldItems)
-        int: count := length(heldItems)
+        count :int length(heldItems)
         if: count = 0
             return: FxNone\none()
-        @: heldAccepts := accepts
-        int: i := 0
+        heldAccepts :@ accepts
+        i :int 0
         while: i < count
             @:
                 value := FxSeqRead\read(heldItems i)
@@ -77,7 +77,7 @@ public static class FirstMatch {
 
 | Язык | Непробельные символы |
 | --- | ---: |
-| LMX | 400 |
+| LMX | 394 |
 | Python | 153 |
 | C# | 336 |
 

@@ -6,7 +6,7 @@ FxEquals:
         same := 0
     return: int
     equals:
-        throws: copy(@FxThrows\predicate)
+        throws: copy(@(FxThrows\predicate))
         @:
             heldFirst := first
             heldSecond := second

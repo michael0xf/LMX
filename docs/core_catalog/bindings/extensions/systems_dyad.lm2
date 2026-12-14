@@ -8,11 +8,11 @@ DyadNative:
             return: c.more_systems_dyad_destroyed
     ---
     destroyCallbackCallSignature :: destroyCallbackCall
-    @destroyCallbackCallSignature: destroyCallback := destroyCallbackCall\run
+    destroyCallback :@destroyCallbackCallSignature @(destroyCallbackCall\run)
     DYAD_EVENT_DESTROYCall:
         return: int
         run:
             return: c.DYAD_EVENT_DESTROY
     ---
     DYAD_EVENT_DESTROYCallSignature :: DYAD_EVENT_DESTROYCall
-    @DYAD_EVENT_DESTROYCallSignature: DYAD_EVENT_DESTROY := DYAD_EVENT_DESTROYCall\run
+    DYAD_EVENT_DESTROY :@DYAD_EVENT_DESTROYCallSignature @(DYAD_EVENT_DESTROYCall\run)

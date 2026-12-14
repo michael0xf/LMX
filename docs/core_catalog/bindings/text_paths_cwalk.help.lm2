@@ -1,111 +1,101 @@
 C99Help_text_paths_cwalk:
-    int: formatVersion := 2
-    []char:
-        language := "en"
-        component := "text_paths:cwalk"
-        revision := "2026-12-06"
-        adapterFile := "os.lm2"
-        typeSettings := "../types/type_table.lmx"
-        nativeFile := "native/text_paths_cwalk.lmx"
-        methodGuide := "help/text_paths_cwalk.md#method-capi_1470bbef0221734d"
+    formatVersion :int 2
+    language :[]char "en"
+    component :[]char "text_paths:cwalk"
+    revision :[]char "2026-12-14"
+    adapterFile :[]char "os.lm2"
+    typeSettings :[]char "../types/type_table.lmx"
+    nativeFile :[]char "native/text_paths_cwalk.lmx"
+    methodGuide :[]char "help/text_paths_cwalk.md#method-capi_1470bbef0221734d"
     Brief:
-        []char:
-            title := "cwalk: lexical path normalization"
-            summary := "Filesystem-independent path manipulation handles roots, separators and dot segments without opening files."
-            operation := "Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes."
-            nativeSymbol := "cwk_path_normalize"
-            cDeclaration := "CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_t buffer_size )"
-            nativeResult := "size_t"
-            resultModel := "size_t"
-            adapterResult := "size_t"
-            version := "1.2.9"
-            license := "MIT"
-            nativeAvailability := "declared_source_profile_not_link_checked"
-            upstreamNote00 := "Normalization returns the untruncated required length excluding the terminating NUL."
-            upstreamNote01 := "Destination capacity includes the terminator. The existing LMX native frame requires nonoverlapping spans even though upstream permits some in-place uses."
+        title :[]char "cwalk: lexical path normalization"
+        summary :[]char "Filesystem-independent path manipulation handles roots, separators and dot segments without opening files."
+        operation :[]char "Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes."
+        nativeSymbol :[]char "cwk_path_normalize"
+        cDeclaration :[]char "CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_t buffer_size )"
+        nativeResult :[]char "size_t"
+        resultModel :[]char "size_t"
+        adapterResult :[]char "size_t"
+        version :[]char "1.2.9"
+        license :[]char "MIT"
+        nativeAvailability :[]char "declared_source_profile_not_link_checked"
+        upstreamNote00 :[]char "Normalization returns the untruncated required length excluding the terminating NUL."
+        upstreamNote01 :[]char "Destination capacity includes the terminator. The existing LMX native frame requires nonoverlapping spans even though upstream permits some in-place uses."
     ---
     BriefTranslations:
         ru:
-            []char:
-                title := "cwalk — нормализация пути"
-                summary := "Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов."
-                operation := "Нормализация /a/./b/../c по правилам Unix в четырёхбайтовый путь /a/c."
-                upstreamNote00 := "Нормализация возвращает полную требуемую длину без усечения и без завершающего NUL."
-                upstreamNote01 := "Ёмкость выходного буфера включает завершающий NUL. Нативный вызов через LMX требует непересекающихся диапазонов, хотя библиотека допускает некоторые операции на месте."
+            title :[]char "cwalk — нормализация пути"
+            summary :[]char "Обработка корней, разделителей и сегментов . и .. независимо от файловой системы и без открытия файлов."
+            operation :[]char "Нормализация /a/./b/../c по правилам Unix в четырёхбайтовый путь /a/c."
+            upstreamNote00 :[]char "Нормализация возвращает полную требуемую длину без усечения и без завершающего NUL."
+            upstreamNote01 :[]char "Ёмкость выходного буфера включает завершающий NUL. Нативный вызов через LMX требует непересекающихся диапазонов, хотя библиотека допускает некоторые операции на месте."
     ---
     Requirements:
-        []char:
-            load := "Load the component native declarations and the named package adapter under the selected C header/build profile."
-            inputs := "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
-            condition00 := "Select CWK_STYLE_UNIX for this fixture, independent of the host OS, and restore the previous library path style after the isolated test."
-            condition01 := "The bound adapter profile must admit nonoverlapping input/output regions; do not rely on upstream in-place support where the LMX bridge is stricter."
-            condition02 := "The caller owns both buffers. The returned length excludes the terminator and reports required untruncated length even if capacity were insufficient."
-            observations := "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
-            observationScope := "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
+        load :[]char "Load the component native declarations and the named package adapter under the selected C header/build profile."
+        inputs :[]char "Supply the initialized native arguments described in Fixture. The caller creates, retains and releases their resources and backing storage. The example performs the named operation on those inputs."
+        condition00 :[]char "Select CWK_STYLE_UNIX for this fixture, independent of the host OS, and restore the previous library path style after the isolated test."
+        condition01 :[]char "The bound adapter profile must admit nonoverlapping input/output regions; do not rely on upstream in-place support where the LMX bridge is stricter."
+        condition02 :[]char "The caller owns both buffers. The returned length excludes the terminator and reports required untruncated length even if capacity were insufficient."
+        observations :[]char "Observation callables receive snapshots of the exact native inputs and the native result when present. They inspect real output storage or resources. Their independent expected values are checked below."
+        observationScope :[]char "Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents."
     ---
     Fixture:
-        []char:
-            entry := "capi_1470bbef0221734d"
-            adapter := "os\\path\\cwk_path_normalize"
-            call := "os\\path\\cwk_path_normalize"
-            state := "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
+        entry :[]char "capi_1470bbef0221734d"
+        adapter :[]char "os\\path\\cwk_path_normalize"
+        call :[]char "os\\path\\cwk_path_normalize"
+        state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
-            []char:
-                name := "path"
-                meaning := "A readable NUL-terminated string /a/./b/../c."
+            name :[]char "path"
+            meaning :[]char "A readable NUL-terminated string /a/./b/../c."
         argument01:
-            []char:
-                name := "buffer"
-                meaning := "A distinct writable destination buffer with capacity at least eight bytes."
+            name :[]char "buffer"
+            meaning :[]char "A distinct writable destination buffer with capacity at least eight bytes."
         argument02:
-            []char:
-                name := "buffer_size"
-                meaning := "Destination byte capacity, including room for a NUL terminator."
-                valueNotation := "8"
+            name :[]char "buffer_size"
+            meaning :[]char "Destination byte capacity, including room for a NUL terminator."
+            valueNotation :[]char "8"
     ---
     Contracts:
-        ObserveBuffer :: (const: @char: input0; @char: input1; size_t: input2 nativeResult; return: []uint8_t)
+        ObserveBuffer :: (const: input0 :@char; input1 :@char; size_t: input2 nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            const: @char: path
-            @char: buffer
-            size_t: buffer_size
+            const: path :@char
+            buffer :@char
+            buffer_size :size_t
             return: size_t
             run:
                 return: os\path\cwk_path_normalize(path buffer buffer_size)
     ---
     Tests:
-        []char:
-            file := "text_paths_cwalk.help.lm2"
-            entry := "C99Help_text_paths_cwalk\\Tests\\behavior\\check"
-            exampleEntry := "C99Help_text_paths_cwalk\\Examples\\usage\\run"
-            status := "NOT_RUN"
-            result := "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
-            oracle := "Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes."
+        file :[]char "text_paths_cwalk.help.lm2"
+        entry :[]char "C99Help_text_paths_cwalk\\Tests\\behavior\\check"
+        exampleEntry :[]char "C99Help_text_paths_cwalk\\Examples\\usage\\run"
+        status :[]char "NOT_RUN"
+        result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
+        oracle :[]char "Normalize /a/./b/../c using Unix path rules; the result /a/c has four bytes."
         observationBuffer:
-            []char:
-                argument := "observeBuffer"
-                meaning := "The normalized NUL-terminated path /a/c. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
-                resultType := "[]uint8_t"
-                expected := "[47, 97, 47, 99, 0]"
+            argument :[]char "observeBuffer"
+            meaning :[]char "The normalized NUL-terminated path /a/c. Return exactly these published output bytes as a live LMX []u8 array; comparison is performed by the LMX check."
+            resultType :[]char "[]uint8_t"
+            expected :[]char "[47, 97, 47, 99, 0]"
         behavior:
-            const: @char: path
-            @char: buffer
-            size_t: buffer_size
-            @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: observeBuffer
+            const: path :@char
+            buffer :@char
+            buffer_size :size_t
+            observeBuffer :@C99Help_text_paths_cwalk\Contracts\ObserveBuffer
             return: int
             check:
                 throws: copy(@observeBuffer\throws)
-                @C99Help_text_paths_cwalk\Contracts\ObserveBuffer: savedBuffer := observeBuffer
-                const: @char: input00_00 := path
-                @char: input00_01 := buffer
+                savedBuffer :@C99Help_text_paths_cwalk\Contracts\ObserveBuffer observeBuffer
+                const: input00_00 :@char path
+                input00_01 :@char buffer
                 size_t:
                     input00_02 := buffer_size
                     actual00 := C99Help_text_paths_cwalk\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (4)
                     return: 0
-                []uint8_t: observed0Buffer := savedBuffer(input00_00 input00_01 input00_02 actual00)
+                observed0Buffer :[]uint8_t savedBuffer(input00_00 input00_01 input00_02 actual00)
                 if: length(observed0Buffer) != 5
                     return: 0
                 if: observed0Buffer[0] != 47
@@ -122,70 +112,59 @@ C99Help_text_paths_cwalk:
     ---
     Sources:
         local000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
-            int: line := 340
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Pinned declaration for cwk_path_normalize."
-                sha256 := "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            line :int 340
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Pinned declaration for cwk_path_normalize."
+            sha256 :[]char "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f"
         local001:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
-            int: line := 1146
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Delegates to the normalizing join engine."
-                sha256 := "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+            line :int 1146
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Delegates to the normalizing join engine."
+            sha256 :[]char "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
         local002:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
-            int: line := 340
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "The public contract takes explicit destination capacity."
-                sha256 := "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cwalk/include/cwalk.h"
+            line :int 340
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "The public contract takes explicit destination capacity."
+            sha256 :[]char "27bd306a2ec3cb0a21baa92cd9b6daea7b14073b0ba4e705894ac97cc553d71f"
         local003:
-            []char: file := "../../../third_party/lmx_c99_compact/examples/collection/text_paths.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "00a159c7a39c6d851459193a7cd13dec6a300e6704eaf8c690bd2aa5ccdc18f0"
+            file :[]char "../../../third_party/lmx_c99_compact/examples/collection/text_paths.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "00a159c7a39c6d851459193a7cd13dec6a300e6704eaf8c690bd2aa5ccdc18f0"
         local004:
-            []char: file := "../bridge/cwalk_normalize_example.c"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "3af89c2e97e17b1637e1cec8580e212b66371d6a51e72cc955af5c4d06279dcd"
+            file :[]char "../bridge/cwalk_normalize_example.c"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
+            sha256 :[]char "3af89c2e97e17b1637e1cec8580e212b66371d6a51e72cc955af5c4d06279dcd"
         local005:
-            []char: file := "../ADAPTER_DRAFTS_2026-11-29.ru.md"
-            int: line := 1
-            []char:
-                role := "Source of this example and its expected behavior; not the LMX test entry."
-                note := "Retained upstream/collection usage source reviewed for library guidance; the selected LMX behavioral scenario is identified separately above."
-                sha256 := "29791666d35e6da17e82020275f1807d3a9cf509a0a7510fac133b7dbfa7896f"
+            file :[]char "../GROUPED_ADAPTERS.ru.md"
+            line :int 1
+            role :[]char "Source of this example and its expected behavior; not the LMX test entry."
+            note :[]char "Current local adapter-layout guidance; native declarations and behavioral evidence are recorded separately. This document is not an upstream C source."
+            sha256 :[]char "20ae77095f5bd6c7dce915e04169e1cc1f520566df064be12c029f26041b40c4"
         upstream000:
-            []char:
-                url := "https://likle.github.io/cwalk/reference/cwk_path_normalize.html"
-                review := "Primary upstream page read during this help review; the retained pinned source remains authoritative."
+            url :[]char "https://likle.github.io/cwalk/reference/cwk_path_normalize.html"
+            review :[]char "Primary upstream page read during this help review; the retained pinned source remains authoritative."
         upstream001:
-            []char:
-                url := "https://github.com/likle/cwalk"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/likle/cwalk"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream002:
-            []char:
-                url := "https://codeload.github.com/likle/cwalk/tar.gz/f45a23a13abf39d94b347d7c83810eca26a5a8d0"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://codeload.github.com/likle/cwalk/tar.gz/f45a23a13abf39d94b347d7c83810eca26a5a8d0"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         upstream003:
-            []char:
-                url := "https://github.com/likle/cwalk/releases/tag/v1.2.9"
-                review := "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
+            url :[]char "https://github.com/likle/cwalk/releases/tag/v1.2.9"
+            review :[]char "Recorded source/provenance URL from this pinned archive; not independently retrieved for this topic."
         nativeImplementation000:
-            []char: file := "../../../third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
-            int: line := 1146
-            []char:
-                kind := "c_source"
-                symbol := "cwk_path_normalize"
-                sha256 := "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
-                role := "Native implementation source; source variants do not select a build profile."
-                viewerEn := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146"
-                viewerRu := "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1146"
+            file :[]char "../../../third_party/lmx_c99_compact/vendor/cwalk/src/cwalk.c"
+            line :int 1146
+            kind :[]char "c_source"
+            symbol :[]char "cwk_path_normalize"
+            sha256 :[]char "d7cff795c2e0828e2c0bbe5a71b281239d780919f3dd4c7ac3cddf1d8c17856f"
+            role :[]char "Native implementation source; source variants do not select a build profile."
+            viewerEn :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146"
+            viewerRu :[]char "../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1146"

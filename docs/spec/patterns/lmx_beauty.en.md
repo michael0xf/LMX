@@ -2,7 +2,7 @@
 
 13 December 2026. [Русская версия](lmx_beauty.ru.md).
 
-The [Interpreter](23_interpreter_comparison.md) uses **182** non-whitespace characters in LMX and **185** in Python. The difference is three characters. A more visible difference is where each solution defines addition and where it writes the formula.
+The [Interpreter](23_interpreter_comparison.md) uses **162** non-whitespace characters in LMX and **185** in Python. The difference is 23 characters. A more visible difference is where each solution defines addition and where it writes the formula.
 
 The task is to retain `(x + 3) + x`, evaluate it at `x = 2` and `x = 5`, and add the results. These are `7`, `13`, and finally `20`. The LMX input is called `n`; the computation is the same.
 
@@ -12,19 +12,17 @@ The complete application listing from the [Interpreter comparison](23_interprete
 
 ```lmx
 operands:
-    lmx: T
-    T: left
-    operatorPriority: "+"
-    T: right
+    T :lmx
+    T: left right
     required: left right
     return: T
     add:
         return: left + right
     example:
-        int: n
+        n :int
         return: int
         calculate:
-            return: (n add 3) add n
+            return: add(add(n 3) n)
         demo:
             return: calculate(2) + calculate(5)
 ```
@@ -52,6 +50,7 @@ def demo():
     tree = add(add(v, number(3)), v)
     return tree(2) + tree(5)
 ```
+
 The reading difficulty comes from familiar names referring to things at a different level:
 
 | Notation | What it means in this example |
@@ -76,6 +75,7 @@ def add(left_calculator, right_calculator):
 
     return calculate
 ```
+
 A new function is created, retaining access to two other functions. After `add` returns, the new function continues to use them. This is how the closure works in this example.
 
 Now the line:
@@ -83,6 +83,7 @@ Now the line:
 ```python
 tree = add(add(v, number(3)), v)
 ```
+
 reads as follows: assemble a sum evaluator; on the left, place another sum evaluator that combines reading the variable with producing the constant three; on the right, place another reading of the variable.
 
 The entire algorithm is present in the listing. However, the reader needs to keep both **building the future computation** and **running it later** in mind at the same time. The names `number`, `variable`, and `add` do not, on their own, reveal this distinction. The compact notation encompasses creating functions, retaining connections to names in the enclosing scope, and deferred execution.
@@ -93,14 +94,14 @@ An experienced Python reader may recognize this construction immediately. Nevert
 
 | Main listing | Non-whitespace characters | All characters | Lines |
 | --- | ---: | ---: | ---: |
-| LMX | 182 | 314 | 16 |
+| LMX | 162 | 281 | 14 |
 | Python | 185 | 247 | 13 |
 
-The difference is 3 characters, or 1.62% of the Python count. With indentation and line breaks the LMX listing uses 67 more characters.
+The difference is 23 characters, or 12.43% of the Python count. With indentation and line breaks the LMX listing uses 34 more characters.
 
 The count includes the entire `operands` header, including the result type and the requirement for both operands.
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.
 
 ## Why the Other Versions Look Different Too
 
@@ -122,11 +123,11 @@ Python also allows an ordinary arithmetic formula to be written directly. In thi
 
 For this example, LMX did not require separate user-written constructs for “a number as an evaluator,” “a variable as an evaluator,” and “a sum as an evaluator factory.” The graph of the `calculate` body already retains the structure of the computation. Two calls pass different input values while preserving the written expression.
 
-Here `operatorPriority` gives `add` the precedence of addition. Ordinary lexical lookup makes `add` visible inside `calculate`.
+Ordinary lexical lookup makes `add` visible inside `calculate`. This example uses ordinary calls; their graph already retains the structure of the computation.
 
 This fits the intent behind LMX: to derive different capabilities from a small number of shared mechanisms. In this example, an ordinary method, its DATA, name resolution, and the expression mechanism together provide a user-defined operand. To read an expression that uses this operand, it is enough to see the formula itself.
 
-The first `lmx` input receives the common operation type. `operatorPriority` separates at most one left input from at most one right input. The supplied sides determine the use, subject to `required`. Only explicit depth adds a final named argument.
+The type descriptor and explicit named `depth` follow ordinary call rules. User operator notation requires registration of a unary or binary form in `sys.operators` and has the highest expression priority. Unary notation is adjacent; binary notation is space-separated. `required` checks mandatory inputs.
 
 ## Brevity, Clarity, and Substance
 

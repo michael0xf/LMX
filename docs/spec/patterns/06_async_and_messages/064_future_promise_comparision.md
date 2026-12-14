@@ -14,31 +14,30 @@
 
 ```lmx
 FutureMessage:
-    int:
-        requestId
-        next
-        ready := 0
-        value := 0
+    requestId :int
+    next :int
+    ready :int 0
+    value :int 0
     @: waiters replies
     reply:
-        replies\send(requestId up.int\value)
+        replies\send(requestId \value)
     get:
-        if: up.int\ready = 1
+        if: \ready = 1
             reply()
             return
         waiters\push(requestId)
     resolve:
-        if: up.int\ready = 1
+        if: \ready = 1
             return
-        up.int\value := next
-        up.int\ready := 1
+        \value := next
+        \ready := 1
         while: waiters\size() > 0
             reply(waiters\pop())
 ```
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
 
-waiters — supplied owner-local FIFO ID; replies.send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее up.value.
+waiters — supplied owner-local FIFO ID; replies.send(id,value):void доставляет ответ живому клиентскому Message. Это явно выбранный future protocol, не встроенный тип Future LMX; callback не ссылается на завершённый кадр. Повтор resolve игнорируется без изменения результата во всех трёх версиях. Общий reply полностью включён в листинг и подсчёт. reply() получает requestId явно, а reply(waiters\pop()) получает очередной ID позиционно; оба читают текущее \value.
 
 [Отдельный листинг](examples/lmx/064_future_promise.lm3)
 
@@ -82,7 +81,7 @@ LMX/Erlang сохраняют ожидающих у владельца. Go close
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 277 | 21 |
+| LMX | 245 | 20 |
 | Go | 256 | 7 |
 | Erlang | 292 | 11 |
 

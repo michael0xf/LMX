@@ -10,34 +10,34 @@
 
 | Сценарий | LMX процедурный | LMX функциональный | Julia |
 | --- | ---: | ---: | ---: |
-| [J01. Полуоткрытый диапазон с направлением](J01_comparision.md) | 381 | <span style="color:#176233"><u>101</u></span> | 109 |
-| [J02. Копия среза](J02_comparision.md) | 378 | <span style="color:#176233"><u>78</u></span> | 90 |
-| [J03. Последние уникальные события из журнала](J03_comparision.md) | 495 | 98 | <span style="color:#176233"><u>66</u></span> |
-| [J04. Отбор по числовой маске](J04_comparision.md) | 370 | <span style="color:#176233"><u>86</u></span> | 97 |
-| [J05. Энергия отклонений от опорного показания](J05_comparision.md) | 135 | 110 | <span style="color:#176233"><u>66</u></span> |
-| [J06. Уникальные задания для нечётного раздела](J06_comparision.md) | 251 | 112 | <span style="color:#176233"><u>59</u></span> |
-| [J07. Последовательные списания и возвраты с нижней границей](J07_comparision.md) | 131 | 228 | <span style="color:#176233"><u>95</u></span> |
-| [J08. История отрицательных остатков](J08_comparision.md) | 229 | 211 | <span style="color:#176233"><u>90</u></span> |
-| [J09. Общий дефицит по сопоставленным позициям склада](J09_comparision.md) | 149 | 229 | <span style="color:#176233"><u>121</u></span> |
-| [J10. Пороговый отбор калиброванных оценок](J10_comparision.md) | 306 | 224 | <span style="color:#176233"><u>149</u></span> |
-| [J11. Уникальные позиции вокруг событий](J11_comparision.md) | 309 | 282 | <span style="color:#176233"><u>110</u></span> |
-| [J12. Группировка уникальных ID по разделам](J12_comparision.md) | 435 | 161 | <span style="color:#176233"><u>90</u></span> |
-| [J13. Сигнал только после двух превышений подряд](J13_comparision.md) | 114 | 269 | <span style="color:#176233"><u>94</u></span> |
-| [J14. Проверка заказа против доступных запасов](J14_comparision.md) | 186 | 347 | <span style="color:#176233"><u>141</u></span> |
-| [J15. Первый найденный индекс без sentinel](J15_comparision.md) | 151 | 188 | <span style="color:#176233"><u>90</u></span> |
-| [J16. Доля годных измерений в промилле](J16_comparision.md) | 186 | 177 | <span style="color:#176233"><u>103</u></span> |
-| [J17. Добавление пачки в ограниченный журнал](J17_comparision.md) | 748 | 192 | <span style="color:#176233"><u>128</u></span> |
-| [J18. Splice с возвратом удалённых элементов](J18_comparision.md) | 1021 | <span style="color:#176233"><u>102</u></span> | 128 |
-| [J19. Итоги каналов после вычитания фона](J19_comparision.md) | 534 | 321 | <span style="color:#176233"><u>105</u></span> |
-| [J20. Ограниченная очередь по приоритету](J20_comparision.md) | 598 | 310 | <span style="color:#176233"><u>111</u></span> |
-| [J21. Первые уникальные значения из пачек](J21_comparision.md) | 907 | 106 | <span style="color:#176233"><u>83</u></span> |
-| [J22. Последние четыре цифры нормализованного номера](J22_comparision.md) | 323 | 158 | <span style="color:#176233"><u>72</u></span> |
-| [J23. Обратный порядок операций из сохранённых пачек](J23_comparision.md) | 766 | 104 | <span style="color:#176233"><u>82</u></span> |
-| [J24. Пары покупок в пределах бюджета](J24_comparision.md) | 263 | 390 | <span style="color:#176233"><u>78</u></span> |
-| [J25. Калибровка сигнала и отбор по порогу](J25_comparision.md) | 334 | 213 | <span style="color:#176233"><u>93</u></span> |
-| [J26. Хвостовое окно истории в выбранном направлении](J26_comparision.md) | 411 | 200 | <span style="color:#176233"><u>172</u></span> |
-| [J27. Сдвиг истории на месте и маска неизменившихся позиций](J27_comparision.md) | 245 | 207 | <span style="color:#176233"><u>130</u></span> |
-| **Всего** | 10356 | 5204 | <span style="color:#176233"><u>2752</u></span> |
+| [J01. Полуоткрытый диапазон с направлением](J01_comparision.md) | 373 | <span style="color:#176233"><u>103</u></span> | 109 |
+| [J02. Копия среза](J02_comparision.md) | 380 | <span style="color:#176233"><u>80</u></span> | 90 |
+| [J03. Последние уникальные события из журнала](J03_comparision.md) | 499 | 102 | <span style="color:#176233"><u>66</u></span> |
+| [J04. Отбор по числовой маске](J04_comparision.md) | 372 | <span style="color:#176233"><u>88</u></span> | 97 |
+| [J05. Энергия отклонений от опорного показания](J05_comparision.md) | 135 | 112 | <span style="color:#176233"><u>66</u></span> |
+| [J06. Уникальные задания для нечётного раздела](J06_comparision.md) | 251 | 116 | <span style="color:#176233"><u>59</u></span> |
+| [J07. Последовательные списания и возвраты с нижней границей](J07_comparision.md) | 131 | 238 | <span style="color:#176233"><u>95</u></span> |
+| [J08. История отрицательных остатков](J08_comparision.md) | 233 | 221 | <span style="color:#176233"><u>90</u></span> |
+| [J09. Общий дефицит по сопоставленным позициям склада](J09_comparision.md) | 149 | 237 | <span style="color:#176233"><u>121</u></span> |
+| [J10. Пороговый отбор калиброванных оценок](J10_comparision.md) | 308 | 226 | <span style="color:#176233"><u>149</u></span> |
+| [J11. Уникальные позиции вокруг событий](J11_comparision.md) | 307 | 292 | <span style="color:#176233"><u>110</u></span> |
+| [J12. Группировка уникальных ID по разделам](J12_comparision.md) | 427 | 167 | <span style="color:#176233"><u>90</u></span> |
+| [J13. Сигнал только после двух превышений подряд](J13_comparision.md) | 112 | 277 | <span style="color:#176233"><u>94</u></span> |
+| [J14. Проверка заказа против доступных запасов](J14_comparision.md) | 184 | 355 | <span style="color:#176233"><u>141</u></span> |
+| [J15. Первый найденный индекс без sentinel](J15_comparision.md) | 153 | 194 | <span style="color:#176233"><u>90</u></span> |
+| [J16. Доля годных измерений в промилле](J16_comparision.md) | 184 | 177 | <span style="color:#176233"><u>103</u></span> |
+| [J17. Добавление пачки в ограниченный журнал](J17_comparision.md) | 750 | 196 | <span style="color:#176233"><u>128</u></span> |
+| [J18. Splice с возвратом удалённых элементов](J18_comparision.md) | 1019 | <span style="color:#176233"><u>104</u></span> | 128 |
+| [J19. Итоги каналов после вычитания фона](J19_comparision.md) | 534 | 333 | <span style="color:#176233"><u>105</u></span> |
+| [J20. Ограниченная очередь по приоритету](J20_comparision.md) | 584 | 296 | <span style="color:#176233"><u>111</u></span> |
+| [J21. Первые уникальные значения из пачек](J21_comparision.md) | 883 | 110 | <span style="color:#176233"><u>83</u></span> |
+| [J22. Последние четыре цифры нормализованного номера](J22_comparision.md) | 327 | 160 | <span style="color:#176233"><u>72</u></span> |
+| [J23. Обратный порядок операций из сохранённых пачек](J23_comparision.md) | 746 | 108 | <span style="color:#176233"><u>82</u></span> |
+| [J24. Пары покупок в пределах бюджета](J24_comparision.md) | 263 | 406 | <span style="color:#176233"><u>78</u></span> |
+| [J25. Калибровка сигнала и отбор по порогу](J25_comparision.md) | 336 | 221 | <span style="color:#176233"><u>93</u></span> |
+| [J26. Хвостовое окно истории в выбранном направлении](J26_comparision.md) | 403 | 202 | <span style="color:#176233"><u>172</u></span> |
+| [J27. Сдвиг истории на месте и маска неизменившихся позиций](J27_comparision.md) | 243 | 213 | <span style="color:#176233"><u>130</u></span> |
+| **Всего** | 10286 | 5334 | <span style="color:#176233"><u>2752</u></span> |
 
 [Единые библиотечные реализации](library_comparisons/README.md) JI01–JI04 и [общие зависимости](validation/implementation_dependencies.json) учитываются отдельно.
 

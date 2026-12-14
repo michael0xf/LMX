@@ -199,7 +199,7 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `setProperty` | `setProperty(properties, key, value, same=0)` | default: [FxSetProperty\setProperty](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `removeProperty` | `removeProperty(properties, key, same=0)` | default: [FxRemoveProperty\removeProperty](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `getProperties` | `getProperties(properties, indicators, same=0)` | default: [FxGetProperties\getProperties](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
-| `asOperand` | `asOperand(operation priority)` | default: [FxAsOperand\asOperand](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
+| `asOperand` | `asOperand(operation template)` | default: [FxAsOperand\asOperand](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `mismatch` | `mismatch(first, second, same=0)` | default: [FxMismatch\mismatch](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `searchSequence` | `searchSequence(items, pattern, same=0, start=0)` | default: [FxSearchSequence\searchSequence](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
 | `substitute` | `substitute(items, oldValue, newValue, same=0)` | default: [FxSubstitute\substitute](LMX_Fn_Receivers/src/coreStandardLisp.lmx) |
@@ -216,8 +216,8 @@ P0 уже принимает все ресиверы в Expression. Поддер
 | `parse` | `parse(text, base=10) / parse(source, profile, arguments=())` | default: [FxParse\parse](LMX_Fn_Receivers/src/coreStandardText.lmx); profile: [FxProfileParse\parse](LMX_Fn_Receivers/src/sequence_profiles.lmx) |
 | `removePrefix` | `removePrefix(text, affix, same=0)` | default: [FxRemovePrefix\remove](LMX_Fn_Receivers/src/coreStandardText.lmx) |
 | `removeSuffix` | `removeSuffix(text, affix, same=0)` | default: [FxRemoveSuffix\remove](LMX_Fn_Receivers/src/coreStandardText.lmx) |
-| `sum` | `sum(items, initial=(0 record))` | default: [FxSum\sum](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
-| `product` | `product(items, initial=(1 record))` | default: [FxProduct\product](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `sum` | `sum(items, initial=record(0))` | default: [FxSum\sum](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
+| `product` | `product(items, initial=record(1))` | default: [FxProduct\product](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `minimum` | `minimum(items)` | default: [FxMinimum\minimum](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `maximum` | `maximum(items)` | default: [FxMaximum\maximum](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |
 | `argMin` | `argMin(items)` | default: [FxArgMin\argMin](LMX_Fn_Receivers/src/coreStandardNumeric.lmx) |

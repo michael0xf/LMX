@@ -1,6 +1,7 @@
 Example:
-    []int: items
+    items :[]int
     return: @
     run:
-        @: calibrated := items * 3
-        return: (calibrated; (+ 0 copy(calibrated)))
+        throws: copy(@(sum\throws))
+        calibrated :@ (items * 3)
+        return: (calibrated; sum(calibrated)@)

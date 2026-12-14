@@ -93,8 +93,8 @@
 
 | Источник | Без пробельных | Все символы | Непустые строки |
 | --- | ---: | ---: | ---: |
-| LMX — процедурный | 496 | 984 | 33 |
-| LMX — функциональный | 234 | 322 | 9 |
+| LMX — процедурный | 498 | 986 | 33 |
+| LMX — функциональный | 238 | 326 | 9 |
 | Common Lisp / SBCL | 234 | 293 | 5 |
 
 Оба стиля LMX сравниваются независимо по одному договору. Все объявления, вспомогательные определения и Throws входят в размер. Реализация общих библиотечных операций учитывается отдельно один раз.
@@ -106,12 +106,12 @@ Example:
     []int: items completed
     return: @
     run:
-        throws: copy(@sys\resize\throws)
+        throws: copy(@(sys.resize\throws))
         []int:
             seen := []
             pending := []
-        sys\resize(seen, length(items))
-        sys\resize(pending, length(items))
+        sys.resize(seen, length(items))
+        sys.resize(pending, length(items))
         int:
             distinct := 0
             used := 0
@@ -133,11 +133,11 @@ Example:
                     used += 1
                 ---
             i += 1
-        sys\resize(pending used)
+        sys.resize(pending used)
         return: (pending; length(items) - distinct; distinct - used)
 ```
 
-[Полный исходник](source/lmx/procedural/S08.lm3). 496 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/S08.lm3). 498 непробельных символов; 33 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
@@ -146,14 +146,14 @@ Example:
     []int: items completed
     return: @
     run:
-        throws: copy(@unique\throws) copy(@difference\throws)
+        throws: copy(@(unique\throws)) copy(@(difference\throws))
         @:
             distinct := (unique items)
             pending := (difference distinct completed)
         return: (pending; length(items) - length(distinct); length(distinct) - length(pending))
 ```
 
-[Полный исходник](source/lmx/S08.lm3). 234 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/S08.lm3). 238 непробельных символов; 9 непустых строк. Все объявления и Throws включены.
 
 ## Common Lisp / SBCL
 

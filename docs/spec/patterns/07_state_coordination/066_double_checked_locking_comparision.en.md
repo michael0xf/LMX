@@ -14,16 +14,15 @@ Equal fast-path cost is not promised: an LMX client sends a request. A reentrant
 
 ```lmx
 LazyMessage:
-    @: build
-    int:
-        ready := 0
-        value := 0
+    build :@
+    ready :int 0
+    value :int 0
     return: int
     get:
-        if: up.int\ready = 0
-            up.int\value := build()
-            up.int\ready := 1
-        return: up.int\value
+        if: \ready = 0
+            \value := build()
+            \ready := 1
+        return: \value
 ```
 
 In LMX a single owner receives [messages](../MESSAGE_HTTP_PROFILE.md) and processes them one at a time. Only that owner can change the data.
@@ -77,7 +76,7 @@ LMX does not need a double check because concurrent clients are serialized at th
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 133 | 11 |
+| LMX | 101 | 10 |
 | Java | 292 | 15 |
 | Rust | 179 | 8 |
 

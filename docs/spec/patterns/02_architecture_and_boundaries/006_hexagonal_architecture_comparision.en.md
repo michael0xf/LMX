@@ -21,13 +21,13 @@ Adapters:
         return: 12
 
 Core:
-    int: quantity
-    @: price
+    quantity :int
+    price :@
     return: int
     quote:
         return: quantity * price()
     demo:
-        return: quote(2, @Adapters\memory) + quote(2, @Adapters\alternate)
+        return: quote(2, @(Adapters\memory)) + quote(2, @(Adapters\alternate))
 ```
 
 Call `Core\demo()`. price is an explicitly supplied callable; there is neither a global service locator nor lookup of an implementation by name.
@@ -70,7 +70,7 @@ In every language, the port has a ()→int contract and is called once. A functi
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 183 | 14 |
+| LMX | 187 | 14 |
 | Java | 264 | 9 |
 | Go | 183 | 5 |
 

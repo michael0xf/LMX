@@ -13,20 +13,20 @@ The call `glyphs\drawing\demo()` returns **81**.
 <!-- counted-lmx: primary -->
 ```lmx
 glyphs:
-    int: kind
+    kind :int
     return: @
-    immutable: thin: int: width := 2
-    immutable: thick: int: width := 3
+    immutable: thin: width :int 2
+    immutable: thick: width :int 3
     get:
         if: kind = 0
             return: @thin
         return: @thick
     drawing:
-        @: glyph
-        int: position
+        glyph :@
+        position :int
         return: int
         render:
-            return: glyph\int\width * 10 + position
+            return: glyph\width * 10 + position
         demo:
             @:
                 first := get(0)
@@ -238,14 +238,14 @@ Compare the eight solutions to the same task. The last column divides each listi
 
 | Language | Non-whitespace characters | Total characters | Lines | Relative to LMX size |
 |---|---:|---:|---:|---:|
-| LMX | 293 | 529 | 21 | 1.00× |
-| Python | 309 | 396 | 20 | 1.05× |
-| Java | 354 | 517 | 20 | 1.21× |
-| C++ | 312 | 411 | 20 | 1.06× |
-| C# | 359 | 522 | 20 | 1.23× |
-| TypeScript | 391 | 495 | 18 | 1.33× |
-| Go | 303 | 418 | 25 | 1.03× |
-| Rust | 328 | 444 | 21 | 1.12× |
+| LMX | 285 | 519 | 21 | 1.00× |
+| Python | 309 | 396 | 20 | 1.08× |
+| Java | 354 | 517 | 20 | 1.24× |
+| C++ | 312 | 411 | 20 | 1.09× |
+| C# | 359 | 522 | 20 | 1.26× |
+| TypeScript | 391 | 495 | 18 | 1.37× |
+| Go | 303 | 418 | 25 | 1.06× |
+| Rust | 328 | 444 | 21 | 1.15× |
 
 The combined table for these five patterns is available in [Excel](LMX_Comparison_19-23.xlsx) and [PDF](LMX_Comparison_19-23.pdf).
 

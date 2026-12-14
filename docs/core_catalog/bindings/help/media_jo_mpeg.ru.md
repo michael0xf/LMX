@@ -9,8 +9,8 @@
 
 ```lm2
 BlackVideoFrame:
-    @FILE: file
-    const: @uchar: pixels
+    file :@FILE
+    const: pixels :@uchar
     run:
         int:
             width := 16
@@ -56,7 +56,7 @@ extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width ,
 
 **Нативный результат:** `void`.
 
-**Форма вызова [`jo_write_mpeg`](../video.lm2#L2279):**
+**Форма вызова [`jo_write_mpeg`](../video.lm2#L2221):**
 
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
@@ -85,31 +85,31 @@ include: "../bindings/standard.lm2"
 MoreSystemsMpegGrayClip:
     return: int
     run:
-        [1024]uchar: pixels
-        [768]uchar: rgb
-        int: i := 0
+        pixels :[1024]uchar
+        rgb :[768]uchar
+        i :int 0
         while: i < 256
             pixels[4 * i] := 128
             pixels[4 * i + 1] := 128
             pixels[4 * i + 2] := 128
             pixels[4 * i + 3] := 255
             i += 1
-        @Standard\File: file := Standard\tmpfile()
+        file :@Standard\File Standard\tmpfile()
         Standard\assert(file != 0)
-        int: n := 0
+        n :int 0
         while: n < 4
             video\jo_mpeg\jo_write_mpeg(file @pixels[0] 16 16 25)
             n += 1
         Standard\assert(Standard\fflush(file) = 0)
         Standard\rewind(file)
-        @video\pl_mpeg\plm_buffer_t: buffer := video\pl_mpeg\plm_buffer_create_with_file(file 0)
+        buffer :@video\pl_mpeg\plm_buffer_t video\pl_mpeg\plm_buffer_create_with_file(file 0)
         Standard\assert(buffer != 0)
-        @video\pl_mpeg\plm_video_t: decoder := video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
+        decoder :@video\pl_mpeg\plm_video_t video\pl_mpeg\plm_video_create_with_buffer(buffer 1)
         Standard\assert(decoder != 0)
         video\pl_mpeg\plm_video_set_no_delay(decoder 1)
         n := 0
         while: n < 4
-            @video\pl_mpeg\plm_frame_t: frame := video\pl_mpeg\plm_video_decode(decoder)
+            frame :@video\pl_mpeg\plm_frame_t video\pl_mpeg\plm_video_decode(decoder)
             Standard\assert(frame != 0 && frame\width = 16 && frame\height = 16)
             Standard\assert(video\pl_mpeg\plm_video_get_framerate(decoder) = 25.0)
             video\pl_mpeg\plm_frame_to_rgb(frame @rgb[0] 48)

@@ -14,11 +14,11 @@
 
 ```lmx
 EventMessage:
-    @: store
+    store :@
     int: expected delta
     return: int
     balance:
-        @: events := up.@\store\read()
+        events :@ \store\read()
         int: result := 0, i := 0
         while: i < length(events)
             result += events[i]
@@ -26,7 +26,7 @@ EventMessage:
         return: result
     append:
         throws: Conflict
-        if: !up.@\store\append(expected delta)
+        if: !\store\append(expected delta)
             throw: Conflict()
         return: balance()
 ```
@@ -87,7 +87,7 @@ func (a *EventAccount) Append(expected,delta int) (int,error) {
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 250 | 16 |
+| LMX | 236 | 16 |
 | Java | 372 | 17 |
 | Go | 366 | 13 |
 

@@ -19,28 +19,28 @@ The client contract is parity of finite nonnegative n: 0→1, 1→0, 100001→0.
 ```lmx
 Steps:
     Example:
-        int: n
+        n :int
         return: int
         run:
-            int: value := 1
+            value :int 1
             while: n > 0
                 value := 1 - value
                 n -= 1
             return: value
 ```
 
-[Full source](examples/lmx/procedural/083_trampoline.lm3). 84 non-whitespace characters; 10 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/procedural/083_trampoline.lm3). 82 non-whitespace characters; 10 non-empty lines. All declarations and Throws are included.
 
 ## LMX — functional
 
 ```lmx
 Trampoline:
-    int: n
+    n :int
     return: @
-    Throws: copy(@partial\throws) FxCallFailure
+    Throws: copy(@(partial\throws)) FxCallFailure
     lib:
         int: x n
-        @: next
+        next :@
         f:
             throws: copy(@Throws)
             if: n = 0
@@ -54,14 +54,14 @@ Trampoline:
         throws: copy(@Throws)
         return: lib\f(0, n, @evenStep)
     Example:
-        int: n
+        n :int
         return: int
         run:
             throws: copy(@Throws)
-            return: \trampoline(evenStep(n))
+            return: trampoline(evenStep(n))@
 ```
 
-[Full source](examples/lmx/083_trampoline.lm3). 353 non-whitespace characters; 25 non-empty lines. All declarations and Throws are included.
+[Full source](examples/lmx/083_trampoline.lm3). 355 non-whitespace characters; 25 non-empty lines. All declarations and Throws are included.
 
 ## Haskell
 
@@ -102,8 +102,8 @@ object TrampolineExample {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — procedural | <span style="color:#176233"><u>84</u></span> | 10 |
-| LMX — functional | 353 | 25 |
+| LMX — procedural | <span style="color:#176233"><u>82</u></span> | 10 |
+| LMX — functional | 355 | 25 |
 | Haskell | 307 | 10 |
 | Scala | 265 | 8 |
 

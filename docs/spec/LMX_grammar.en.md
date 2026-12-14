@@ -51,7 +51,7 @@ Indentation also places `return`, `end` and `until`. In a data description (DATA
 In this method-body fragment, `if`, `else` and the last `return` are siblings:
 
 ```lmx
-@size_t: place reserve_query\find(arena item)
+place :@size_t reserve_query\find(arena item)
 if: place = 0
     \result := item\length
 else:
@@ -93,31 +93,33 @@ The [source comparison](source-comparison.en.md) describes the document's origin
 
 ## 2. Structures, fields, and Frames
 
-A **Structure** is an ordered collection of fields. A field can be a name, a primitive value or a nested structure. The surrounding structure is the nested structure's **parent**. Every field position is a separate **occurrence**, even when a name or value is repeated.
+A **Structure** is an ordered collection of fields. A field may be a name, a primitive value or a nested Structure. The surrounding Structure is the nested Structure's **parent**. Every field position is a separate **occurrence**, even when names or values repeat.
 
-A **Frame** is a structure with a head and a body of fields. In `f(1 2)`, the head is `f` and the body contains the numbers `1` and `2`. A colon provides another notation for the same form: `f: 1 2`. It separates the head from the body. The form gains its meaning from its use, either as a data description or through processing by a selected method. Thus `int: value := 5` and `if: ready` follow the same reading rule although they have different uses.
+A **Frame** has a head and a body of fields. In `f(1 2)` its head is `f` and its body contains `1` and `2`. A colon writes the same form as `f: 1 2`. It separates the head from its body. The consumer determines the form's role as data or as an operation.
 
-The parser identifies **atoms**, the indivisible parts of a form. Names, literals and operation signs make up these parts. It recognises every compound mathematical operator described by the grammar: for example, `:=`, `**` and `<=` remain whole. In `value := 5`, the assignment sign occupies one field. The [expression section](#operators) collects the detailed rules.
+The field stream is LMX `storage`, an array of pointers. It may contain several values and expressions; the whole stream is not implicitly one expression. A unary operation is stored as a Structure headed by its operator with one operand; a binary operation has two operands. Operands retain their groups and order. Language operators have defined roles even when their spelling resembles a user Structure.
 
-The clean graph preserves order and nesting. Written methods, groups, comments and Mix marks remain in it. Visual alignment helps readers but does not determine the number of arguments or table columns. [Source forms](#frames), [separators](#separators) and [levels](#levels) establish the boundaries.
+The parser recognizes complete signs including `:=`, `**` and `<=`. Grouping associates operations with operands using adjacency, spaces and priority. The operation's contract determines whether to obtain values, places or unevaluated forms. See [expressions](#operators).
 
-### Primitive values in the graph
+### Primitive values and declarations
 
-The graph builder knows primitives and Arrays. In `S: int: value := 5` the leaf `{int 5}` is stored under the written `int` Structure. The full path is `S\int\value`.
+The single declaration `value :int 5` creates a directly named `{int 5}` record. The common `address → name` table holds `value`; the parent's `storage` contains a pointer to the value. For `S: value :int 5` the path is `S\value`.
 
-`int: value := other` and `int: value := f()` preserve the source computation. Parsing does not run it. The parent remains `int`.
+The grouped form `int: a := 1, b := 2` retains the field `int` and defines a dense `[2]int` with named elements. Their paths are `S\int\a` and `S\int\b`; values are contiguous. After resolving a type variable `T`, the same rules apply to `T: a := 1, b := 2`.
 
-Every program that reads an LMX tree therefore receives the same primitive values and basic operation signs. It does not need to assign its own meaning to the types or split a compound sign into characters. Executing the described operations belongs to semantics; an [explicit graph change](LMX_semantics.en.md#graph-fragment-assignment) can replace a retained fragment.
+An ordinary user Structure `Struct: ...` does not declare variables of its own type. Use `lmx` or typed pointers for structural values. Type branches immediately under `case` remain ordinary Structures; the modifier does not propagate further.
 
-### Using a structure
+The builder evaluates closed values using built-in operations: `value :int (2 + 2)` stores `{int 4}`. An expression involving a variable, call or user operator remains structural for its frame. An actual argument suppresses the corresponding default when the variable is bound. The same declaration forms are available in CODE.
 
-Groups and Frames describe data, pass arguments and express operations. For example, `Name :: (int: a; return: int)` describes a signature, and `(a b) := (b a)` writes an assignment to a group of places. [Expressions](#operators) covers their syntax; the semantics of [signatures](LMX_semantics.en.md#fn-signature) and [group assignment](LMX_semantics.en.md#group-assign) explains their purpose.
+Numeric atoms also have names in the common `address → name` table. No separate literal-name table or positional substitute is introduced.
 
-Methods are structures too. Their data and execution, including a shared parent context for several methods, are described under [structural calls](LMX_semantics.en.md#call-receivers). Nesting alone does not execute code: it shows how the written parts are related.
+### From a Structure to its use
 
-Example sources: §§0, 3.2–3.4, 4.0, 4.8–4.9, 5, 15.
+Groups and Frames describe data, pass arguments and express operations. For example, `Name :: (a :int; return: int)` describes a signature, and `(a b) := (b a)` assigns to a group of places. Their meaning follows the contracts for [signatures](LMX_semantics.en.md#fn-signature) and [group assignment](LMX_semantics.en.md#group-assign).
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2148–2148.
+Methods are Structures too. Their DATA and CODE, including a shared parent of several methods, are covered by [structural calls](LMX_semantics.en.md#call-receivers). Nesting alone does not execute code. Order, groups, comments and Mix marks remain in the graph; visual alignment does not determine argument count. Boundaries come from [written forms](#frames), [separators](#separators) and [levels](#levels).
+
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2148–2148.
 
 ````text
     f(a, b, c)
@@ -145,7 +147,7 @@ A free number takes its spelling as its field name in the graph. After grouping,
 
 Numeric literals are values written directly in the source. Their forms follow ANSI C/C99: decimal, octal and hexadecimal integers; decimal and hexadecimal floating-point numbers; and their respective suffixes and exponents.
 
-A space separates adjacent numeric fields. An operation sign follows the [expression rules](#operators): `1+2` contains two numbers and the sign `+`. Number-like text enclosed in backticks is an [exact name](#identifiers).
+A space separates adjacent numeric fields. An operation sign follows the [expression rules](#operators): `1 + 2` is a binary operation, while `1+2` violates its required spacing. Number-like text enclosed in backticks is an [exact name](#identifiers).
 
 A dot before a digit starts a number anywhere on a line: `.5` means one half. The forms `1.5` and `1.` are also valid. One significant boundary applies: `.(` starts a [depth modifier](#conditional-slice-grammar), so the first number in `1.(2)+3` is `1`, without the dot.
 
@@ -157,7 +159,7 @@ The field boundary is determined before its value is checked. The spellings `08`
 
 Source: §3.4.1.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2187–2194.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2187–2194.
 
 ````text
     0
@@ -170,7 +172,7 @@ Source: §3.4.1.
     0xffULL
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2198–2206.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2198–2206.
 
 ````text
     1.0
@@ -194,7 +196,7 @@ An unquoted name can contain any characters except those used by the grammar for
 
 Spaces, tabs, newlines, commas, semicolons, brackets `( ) [ ] { }`, `#` and all three kinds of quote separate words. The signs `= : . \ ? + - * / % ! < > & | ^ ~` have their own rules: they form structural boundaries and [operators](#operators), including compound operators.
 
-A dot inside a word remains part of its name. The character `@` also belongs to a word: `@x` is one name, while `@ x` is two. A digit starts a [number](#numbers). A zero byte is forbidden in names; all other characters not used by the grammar are allowed, including non-ASCII characters.
+A dot inside a word remains part of its name. Attached `@x` and `x@` are prefix and postfix operations; `@ x` does not spell address-of. Backticks can retain such a spelling as an exact name. A digit starts a [number](#numbers). A zero byte is forbidden in names; all other characters not used by the grammar are allowed, including non-ASCII characters.
 
 ### Names in executable code
 
@@ -210,7 +212,7 @@ Such an **exact identifier** retains its entire spelling, including the outer ba
 
 A backslash inside the name is an ordinary character; it does not introduce escaping. A doubled inner backtick retains both characters. The closing backtick is required. Two backticks with no content form a two-character name.
 
-Names are compared exactly, preserving case and the original Unicode form. The service roots `up.`, `math.` and `sys.` are recognized by their dotted path forms; bare `up`, `math`, `sys` and `node` are ordinary user names. Exact quoted names, including `` `node` ``, are resolved by the ordinary rules.
+Names are compared exactly, preserving case and the original Unicode form. A leading `\` denotes lexical scope. Service families without continuation are `math.*` and `sys.*`; concrete names such as `sys.operators` remain whole. Bare `up`, `math`, `sys` and `node` are ordinary names. Exact quoted names, including `` `node` ``, are resolved by the ordinary rules.
 
 ### Passing a name as a string
 
@@ -220,13 +222,13 @@ In an ordinary value position, a string remains data. Methods that specifically 
 
 Source: §§3.4.2–3.4.3.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2224–2224.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2224–2224.
 
 ````text
     [A-Za-z_][A-Za-z0-9_]*
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2297–2297.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2297–2297.
 
 ````text
     `exact name`
@@ -248,7 +250,7 @@ A closing ordinary quote must be followed by a field boundary. Adjacent ordinary
 str := "должен" "стоять" "пробел" ",не как в Си"
 ```
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2365–2376.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2365–2376.
 
 ````text
     "hello"
@@ -265,7 +267,7 @@ str := "должен" "стоять" "пробел" ",не как в Си"
     L"wide text"
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2380–2381.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2380–2381.
 
 ````text
 "physical\
@@ -297,14 +299,14 @@ To begin the text with quotes of the same kind, choose a different delimiter; ot
 '''text""'''
 ```
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2422–2423.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2422–2423.
 
 ````text
     """text"""
     '''text'''
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2450–2452.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2450–2452.
 
 ````text
     text: """line one
@@ -354,14 +356,14 @@ y
 
 All three raw forms can carry bytes of a selected text representation. `utf8`, `utf16`, `utf32`, and width markers are ordinary data/methods, not special P0 rules. Encoding validation and transcoding belong to the consumer.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2495–2496.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2495–2496.
 
 ````text
     ===
     ====
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2549–2552.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2549–2552.
 
 ````text
 ===
@@ -394,14 +396,14 @@ Between the fences, any character, including character code 0, is content. Brack
 
 Source: §4.10.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 4016–4017.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 4016–4017.
 
 ````text
 print: count # print the current value of count
 # this whole physical line is a comment
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 4061–4063.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 4061–4063.
 
 ````text
     ***
@@ -425,9 +427,9 @@ A line break alone does not close the Frame. The level of the next item determin
 
 In `int: a b c := 1` all three names have type `int`. Only `c` gets the initial value `1`. A comma separates short initializers, as in `int: x := 4, y := 5`. In a vertical block each assignment goes on its own line under the common `int:` head.
 
-In `int: i := 5` the head is `int` and the body is `i := 5`. In `@Model: ptr := @Other` the full head is `@Model`. Short and nested bodies yield the same Structure. During traversal an unknown atom takes the type of the current Structure, while a resolved name keeps its existing binding. `int: x` has no initializer.
+In `i :int 5` the head is `int` and the body is `i := 5`. In `ptr :@Model @Other` the full head is `@Model`. Short and nested bodies yield the same Structure. During traversal an unknown atom takes the type of the current Structure, while a resolved name keeps its existing binding. `x :int` has no initializer.
 
-`[]int: values := [1 2 3]` gives a named Array and `[]int: [1 2 3]` gives an anonymous one. `[]int: values` also constructs an instance. See [declaration forms](TYPE_DECLARATION_FORMS.md).
+`values :[]int [1 2 3]` gives a named Array and `[]int: [1 2 3]` gives an anonymous one. `values :[]int` also constructs an instance. See [declaration forms](TYPE_DECLARATION_FORMS.md).
 
 The parser preserves every written group. `f()` has no arguments, `f(())` has one empty group, `f(a b)` has two occurrences, and `f((a b))` has one group of two fields. A separate nested body also retains its boundary rather than merging into the preceding line's flat tail.
 
@@ -444,23 +446,23 @@ Struct:
 
 Expression grouping, named argument selection and declarations passed as data are explained in the [argument contract](LMX_semantics.en.md#whole-arguments) and [declaration argument examples](LMX_semantics_guide.en.md#declaration-arguments). These rules describe what a method receives from the structure already built.
 
-An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys.compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: int: x` the type is fixed. In `context: T: x` it comes from an earlier `lmx: T`. See [binding](LMX_semantics.en.md#context-binding).
+An ordinary call `C(args)`, an explicit `call(@A @C)` and `sys.compile([@S])` all use the same P0 body parser. Here `[@S]` is one Array actual containing entrypoint address `S`. The example illustrates only the parsed call form; the receiver's formal argument and its meaning come from its contract, not the grammar. The `context` modifier encloses a typed declaration. In `context: x :int` the type is fixed. In `context: x :T` it comes from an earlier `T :lmx`. See [binding](LMX_semantics.en.md#context-binding).
 
 Source: §§4.0–4.3.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2606–2606.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2606–2606.
 
 ````text
     head: tail
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2770–2770.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2770–2770.
 
 ````text
     f: a b c
 ````
 
-**Adapted example** — `Lingvamyxa_spec.txt`, 2901–2904 (terminology of 2026-12-03).
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2901–2904 (terminology of 2026-12-03).
 
 ````text
     method:
@@ -505,13 +507,13 @@ Why is `a` separate in the fourth row? Another value, `b`, follows it directly. 
 
 Fields in a vertical body continue across lines. To keep the next field from continuing an expression, end the expression with a comma. The parser recognises operator signs. Name binding identifies words that also act as operators. See the [grouping rules](EXPRESSION_GROUPING.md).
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2950–2950.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2950–2950.
 
 ````text
     head: arg0, arg1
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2958–2958.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2958–2958.
 
 ````text
     head: arg0; arg1
@@ -523,7 +525,7 @@ Fields in a vertical body continue across lines. To keep the next field from con
 
 An argument list is a Structure. An anonymous field keeps its boundary both among other fields and when it is the only one in the list: P0 does not unwrap a sole anonymous Structure ([empty bodies](#empty-colon)). Headless atoms, expressions, and empty Structures are also valid in a body. P0 preserves order and nesting but does not decide whether a field is executed, discarded, or accepted as a value. A semantic consumer cannot retroactively change tree boundaries.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2709–2714.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2709–2714.
 
 ````text
     f: a b c
@@ -534,7 +536,7 @@ An argument list is a Structure. An anonymous field keeps its boundary both amon
         c
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 2729–2729.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 2729–2729.
 
 ````text
     f: a (1 2 3) b
@@ -548,19 +550,19 @@ An argument list is a Structure. An anonymous field keeps its boundary both amon
 
 The same rule applies to every name. In `b: merge A C`, the body of Frame `b` contains the atoms `merge`, `A` and `C`; there is no nested `merge` call. Such a call requires an explicit form, for example `merge(A C)`. A bare name does not capture neighbouring fields.
 
-Operation signs have their own lexical boundaries, so `print: a+b c` and `print: a + b c` retain the same fields. During evaluation, `+` connects `a` and `b`, while `c` remains a separate expression. This is [semantic grouping](LMX_semantics.en.md#expression-structural-grouping): it uses written groups and priorities while leaving the source graph intact.
+Binary operations use spaces: `print: a + b c` contains expression `a + b` followed by separate value `c`. `a+b` is invalid. Grouping retains these boundaries.
 
 Parsing is therefore the same for known and unknown names. The head's purpose, accepted arguments and their use are determined when the [form is resolved and consumed](LMX_semantics.en.md#resolved-head-consumption).
 
 Source: §4.4.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3105–3105.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3105–3105.
 
 ````text
     print: 1 + 2
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3140–3140.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3140–3140.
 
 ````text
     print: (a + b)
@@ -615,7 +617,7 @@ Dots in the canonical leading zone instead establish [levels](#levels). The pair
 
 The parser reads every square region using the common rules. Position and content determine its purpose: `a[index]` selects an element, `[]T` and `[size]T` describe an array type, and `[data]` in a value position creates an array.
 
-Empty round and square groups differ: `()` is an empty structure, while `[]` is an empty array. In `[arr2]`, one element holds the whole value of `arr2`. A square initializer can be passed to a declaration, for example `[]int: values := [1 2 3]`. [Axis sizes](#sized-array-postfix) covers types and dimensions, and [arrays](#array-rank-and-values) covers values.
+Empty round and square groups differ: `()` is an empty structure, while `[]` is an empty array. In `[arr2]`, one element holds the whole value of `arr2`. A square initializer can be passed to a declaration, for example `values :[]int [1 2 3]`. [Axis sizes](#sized-array-postfix) covers types and dimensions, and [arrays](#array-rank-and-values) covers values.
 
 Evaluation does not change the region's role. For example, `a[()]` remains an index form although it contains an empty group. In `s\(myIndex())field`, the call computes a field occurrence number. [Semantic analysis of square brackets](BRACKET_SUBPARSER.en.md) distinguishes operations, indices and slices.
 
@@ -627,14 +629,16 @@ A blank physical line completes the block up to the current document's root. If 
 
 Source: §§4.4, 4.5.2.1, 15.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3227–3228.
+The square call `callable[a b c]` passes one LMX argument. Nested squares in `callable[[a b][c d]]` preserve its nesting. Use `callable(one)` for one ordinary value. The callable recipient role distinguishes this call from array indexing.
+
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3227–3228.
 
 ````text
     (a b c)
     ()
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3257–3260.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3257–3260.
 
 ````text
     call(
@@ -754,10 +758,10 @@ For example, the blank line below closes all three nested bodies before `Next`:
 Root:
     Child:
         Leaf:
-            int: value := 1
+            value :int 1
 
 Next:
-    int: value := 2
+    value :int 2
 ```
 
 The first block needs no additional completion. Without the blank line, the written dedent itself completes the intervening blocks, in DATA and CODE. Pretty-printers may insert blank lines only where their full-root boundary is intended, because that independent structural rule remains in effect.
@@ -787,7 +791,7 @@ that blank line adds no boundary and is redundant.
 | 15 | An empty `f:`, then a blank line and a new root declaration | `f` has an empty body equivalent to `f()`; the new declaration does not get into it. |
 | 16 | A deep block, then a decrease through several established levels without a blank line or completion word | The dedent completes the intervening blocks and P0 builds the indicated tree. This is valid in DATA and CODE without a closing word or fence. |
 
-Compare the Factory of the guide with the equivalent variant with `---` in which the two returns keep `merge(@Product (int: payload := 10))` and `merge(@Product (int: payload := 20))` from the guide: when only the ways of completion differ, the structure of the graph and the behavior must be kept. If the kernel is available, `Demo\run()` must return `32`; the products kept after `small` and `large` must read `10` and `20`. Behavioral tests complement the check of the tree and do not replace it.
+Compare the Factory of the guide with the equivalent variant with `---` in which the two returns keep `merge(@Product (payload :int 10))` and `merge(@Product (payload :int 20))` from the guide: when only the ways of completion differ, the structure of the graph and the behavior must be kept. If the kernel is available, `Demo\run()` must return `32`; the products kept after `small` and `large` must read `10` and `20`. Behavioral tests complement the check of the tree and do not replace it.
 
 **Current-syntax adaptation** of the level example from `Lingvamyxa_spec.txt`, 3428–3432.
 
@@ -801,7 +805,7 @@ OuterData:
         return: inner(a)
 ````
 
-**Correct consecutive transitions** — `Lingvamyxa_spec.txt`, 3085–3088.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3085–3088.
 
 ````text
 ShortForm1: 1
@@ -810,7 +814,7 @@ ShortForm1: 1
 . ShortForm1_arg3
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3417–3421.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3417–3421.
 
 ````text
     .                               # head: open anonymous positional Structure
@@ -845,7 +849,7 @@ An anonymous Structure is delimited by the common source levels, markers, paired
 
 An explicitly formed empty vertical body preserves a Frame with an empty Structure-body. P0 normalizes it exactly like `f()` and `f:`: there is no extra anonymous empty field; `f: ()`, by contrast, is `f(())`. See [empty bodies](#empty-colon).
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3496–3504.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3496–3504.
 
 ````text
 match: value
@@ -859,7 +863,7 @@ match: value
 end: match
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 3623–3630.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 3623–3630.
 
 ````text
 match: value
@@ -876,15 +880,15 @@ match: value
 
 ## 17. Return and optional end
 
-A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `[]: matrix`, it is []. Exact-identifier spelling is retained.
+A written `end: head` is an ordinary Frame at its source level. Its optional completion role belongs to the semantic handler of the consuming context. That handler matches the complete written head and source position of the corresponding Structure. For `dataset: harvest`, the head is dataset; for `matrix :[]`, it is []. Exact-identifier spelling is retained.
 
 ```lmx
 D:
     Point:
         Inner:
-            int: x := 4
+            x :int 4
     end: Point
-    int: y := 2
+    y :int 2
 ```
 
 P0 gives D the sibling fields Point, end and int. The semantic handler refers to the existing Point while every source parent stays unchanged. The same nesting is valid with the end field omitted: the dedent itself completes the intervening blocks, in DATA and in CODE. If end is written with a completion meaning, the handler checks its target and applicable context. In ordinary stored data, end may be an ordinary field.
@@ -897,7 +901,7 @@ The role of return follows its written DATA or CODE context:
 
 ```lmx
 SquareData:
-    int: x
+    x :int
     return: int
     square:
         return: x * x
@@ -939,20 +943,20 @@ A Frame is processed according to its head and fields, rather than the choice be
 
 Source: §§4.0.1, 4.1, 15.
 
-**Valid: the same empty P0 Frame; parentheses do not select a call** — author, 2026-09-23.
+**Historical source excerpt; the section text states the current rule** — author, 2026-09-23.
 
 ````text
 f()
 ````
 
-**Valid: an empty container, zero arguments** — author, 2026-09-19 (example name updated 2026-12-03).
+**Historical source excerpt; the section text states the current rule** — author, 2026-09-19 (example name updated 2026-12-03).
 
 ````text
 method:
 ---
 ````
 
-**Valid: the same as `method(())` (author's decision of 2026-11-10)** — author, 2026-09-19 (example name updated 2026-12-03).
+**Historical source excerpt; the section text states the current rule** — author, 2026-09-19 (example name updated 2026-12-03).
 
 ````text
 method: ()
@@ -982,14 +986,14 @@ Marks inside a string use the same Mix scanner after the outer string payload ha
 
 Implementation status is separate from this normative grammar; consult the [implementation notes](implementation-notes.en.md) without treating earlier build records as acceptance of these requirements.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 212–213.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 212–213.
 
 ````text
     item: {color: red} value
     item: value {color: red}
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 218–218.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 218–218.
 
 ````text
     {color: red}    item: value
@@ -1007,7 +1011,7 @@ Closing one mark does not close later marks with other values, so intervals can 
 
 P0 does not reduce active entries to one flat table of winning values. A renderer may choose the latest value, but the full chain/set retains the others. Internal string marks have their own isolated context. `{end}` belongs to this Mix profile; the ban on bare `end` in ordinary LMX source must not be mechanically applied to it.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 253–257.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 253–257.
 
 ````text
     {color: red}
@@ -1023,96 +1027,95 @@ P0 does not reduce active entries to one flat table of winning values. A rendere
 
 <a id="expression"></a>
 
-An **expression** (Expression) is written as an ordinary LMX structure: names, literals, operation signs and nested groups appear in order. For example, `a + b * c` contains five fields. Parentheses, short forms and vertical forms can explicitly collect fields into groups.
+An atom stream is LMX `storage` and may contain several expressions and values. For example, `a + b * c` groups into a `+` Structure with operands `a` and a `*` Structure over `b` and `c`. Explicit groups retain boundaries; the whole sequence of fields is not implicitly one expression.
 
-### Operation signs are whole atoms
+### Spaces and complete signs
 
-The parser recognises every compound mathematical operator defined by the grammar. `:=`, `**`, `<=`, `&&` and compound assignments are each one atom; `.:`, `::` and `->` are also read whole. This is a common rule rather than a property of particular examples. Spaces around signs are optional: `x:=5` contains the fields `x`, `:=`, `5`.
+A unary operation touches its operand: `-x`, `++counter`, `counter++`, `@x`, `x@`. A binary operation is separated from both operands by spaces: `x := 5`, `a - b`, `a ** b`. `x:=5` and `a-b` are invalid. `1 +2` contains the value `1` and a separate unary `+2` form, not addition.
 
-An atom's boundary does not depend on how many arguments the operation uses. The form `1 +2` retains `1`, `+`, `2`. One-sided or two-sided use is determined when the expression is processed. Similarly, `++counter`, `counter++`, `--counter` and `counter--` preserve the compound sign's position relative to its argument.
+Compound signs `:=`, `**`, `<=`, `&&`, `.:`, `::` and `->` remain whole. Equality is `=`; `==` does not introduce another comparison. Structural `i: 5` differs from declaration `i :int 5` and assignment `i := 5`.
 
-An ordinary sign and an exact name differ: `+` and `` `+` `` are different tokens because the backticks belong to the name. A method published under an exact key is called by that key, for example `` `+`(a, b) ``. [Exact-name rules](#identifiers) also apply inside an expression.
-
-Adjacent signs do not always form an operator. LMX writes equality as `=`, while `==` is read as two `=` atoms and rejected when the expression is processed. Structural `i: 5` also differs from assignment `i := 5`: in the former, the colon separates a Frame's head from its body.
+An ordinary sign and an exact name are distinct keys. Backticks allow an exact name for an attached user operator. Operator application requires registration in `sys.operators`; merely defining a method does not assign that form.
 
 ### Groups and evaluation
 
-The parser preserves written nesting. Semantic analysis then selects operands according to forms and priorities. A two-sided form receives a left and a right operand, either of which can be a whole group. Thus `(a b c) op (d e f)` has one group on each side of `op`.
+A binary operator receives one left and one right operand, each possibly an entire group: `(a b c) op (d e f)`. A subsequent separate value does not become an additional right operand. During evaluation `(((1)))` yields `1` and `(((1 2 3)))` yields `(1 2 3)`. The graph remains as written.
 
-Expression evaluation gives `1` for `(((1)))` and the group `(1 2 3)` for `(((1 2 3)))`. The empty group remains. This does not rewrite the graph. [Grouping](LMX_semantics.en.md#operand-receiver) determines the sides.
+A reference to LMX data retains its own region. With `S: 2 + 3`, `10 * S` evaluates as `10 * (2 + 3)`. In `1 + 2 + S1 S2 + 4`, adjacent data values separate `1 + 2 + S1` from `S2 + 4`. For `S1: 3` and `S2: 5` the result is `(6 9)`. Computed references follow the same rule; `@Struct` passes an address to the entire Structure.
 
-An `lmx` link to data preserves its own grouping region. Given `S: 2 + 3`, `10 * S` evaluates as `10 * (2 + 3)`. In `1 + 2 + S1 S2 + 4`, adjacent values separate the expressions `1 + 2 + S1` and `S2 + 4`. With `S1: 3` and `S2: 5`, the result is the group `(6 9)`. A computed link follows the same rule; `@Struct` passes an ordinary pointer to the whole structure.
+### Priority and action order
 
-### Precedence and order of actions
+Registration defines a unary or binary user form; a unary form specifies its side of attachment. User operators have the highest expression-operator priority. A DATA field named `operatorPriority` no longer determines operator status, sides or priority.
 
-Operations with C counterparts preserve their relative precedence and associativity. The table lists levels from stronger to weaker binding. Associativity determines the grouping of several operations at the same level.
+A registration stores a method address `operation :@` and an ordinary template structure reference `template :lmx`. Its fields `left :int` and `right :int` are 0 or 1: `0/1` is prefix, `1/0` suffix, `1/1` binary; `0/0` is invalid. These count sides, excluding automatic `T` and `depth`, rather than naming formals. A method may have several registrations. The library example uses `FxOperatorTemplates\prefix`, `\suffix`, `\binary` and `FxRegisterOperator\register(operation template)`; these names are not new language keywords. [Registration contract](EXPRESSION_ALGORITHM.md#registered-operator-forms).
+
+Structural operations retain attachment. Pointer forms obey `@x` → `x@` → path `\`: address-of binds tighter than dereference, which binds tighter than transition. Thus `@ptr@` is `(@ptr)@`. To take the address of an entire path result, write `@(S\field)`.
+
+Other built-in operations retain the relative priorities and associativity of their C counterparts:
 
 | Level | Operations | Associativity |
 | --- | --- | --- |
-| Access | call, index, field, suffix updates | left to right |
-| Unary | prefix operations and addresses | right to left |
-| Multiplication | `*`, `/`, `%` | left to right |
-| Addition | `+`, `-` | left to right |
-| Shifts | `<<`, `>>` | left to right |
-| Relations | `<`, `<=`, `>`, `>=` | left to right |
-| Equality | `=`, `!=` | left to right |
-| Bitwise | `&`, then `^`, then `\|` | left to right |
-| Logical | `&&`, then `\|\|` | left to right |
-| Conditional | `?:` | right to left |
-| Assignment | `:=`, `.:` and compound assignments | right to left |
+| Access | calls, indices and explicit transitions | according to their form |
+| Unary | attached signs | according to the operator form |
+| Multiplicative | `*`, `/`, `%` | left |
+| Additive | `+`, `-` | left |
+| Shifts | `<<`, `>>` | left |
+| Relations | `<`, `<=`, `>`, `>=` | left |
+| Equality | `=`, `!=` | left |
+| Bitwise | `&`, then `^`, then `\|` | left |
+| Logical | `&&`, then `\|\|` | left |
+| Conditional | `?:` | right |
+| Assignment | `:=`, `.:` and compound assignments | right |
 
-Exponentiation `**` binds more strongly than multiplication and has a directional relationship with unary signs: `-2 ** 2` means `-(2 ** 2)`, while `2 ** -2` means `2 ** (-2)`. The chain `a ** b ** c` reads as `a ** (b ** c)`. Calls, indices and fields bind before exponentiation; `!` has a higher operand threshold. The [expression algorithm](EXPRESSION_ALGORITHM.md) defines the exact scale.
+Power `**` binds tighter than multiplication and associates right. `-2 ** 2` means `-(2 ** 2)`; `2 ** -2` means `2 ** (-2)`. Calls and indices bind before power. A declaration `a :T b` is an expression operation; numerical priority encoding does not replace its stated boundaries.
 
-Grouping itself executes nothing. The selected operation requests a value, so `0 && touch()` does not call `touch`. Assignment resolves its destination once and obtains its right-hand side according to its contract. [Expression and assignment semantics](LMX_semantics.en.md#assignment-inside-expression) explains these rules.
+Grouping does not execute anything. The operation demands values: `0 && touch()` does not call `touch`. Assignment resolves its destination once and consumes its right side under its contract. See [expression semantics](LMX_semantics.en.md#assignment-inside-expression).
 
-### Signatures and special queries
+### Signatures and ordinary calls
 
-`::` and `->` use the same atom and group rules. In `Name :: DATA`, the right side is one data description. In `int -> (int int)`, the final type describes the result and parentheses collect the right-hand types into one argument. The priority of `->` equals that of `+`, while `::` equals `:=`. The [signature section](LMX_semantics.en.md#fn-signature) describes inputs, results and compatibility.
+`Name :: DATA` receives one data description on the right; `int -> (int int)` describes inputs and a final result type. `->` retains the priority of `+`, and `::` that of `:=`. Both require spaces as binary operations.
 
-`sys.name` receives a written name, and `sys.priority` obtains the priority of an available operator. These queries do not execute its implementation or fill absent template fields. The [operator contract](LMX_semantics.en.md#operand-receiver) describes the template's purpose and the ways arguments are obtained.
+An ordinary call of a generic method with `T :lmx` and `return: T` obtains its computed type argument by the same rules as operator notation. An explicit modifier adds `depth := value`; absence does not insert zero. These spellings do not require duplicate implementations.
 
 <a id="expression-notation"></a>
-### Evaluation from left to right: `linear`
+### Left-to-right evaluation: `linear`
 
-The method `linear` evaluates an expression from left to right without comparing priorities at that level. Thus `linear(2 + 3 * 4)` yields 20, while the ordinary expression yields 14. Inner groups are evaluated in their own regions; argument roles and short-circuiting remain. The method receives the same expression graph and does not change the common source notation.
+`linear` evaluates its region from left to right without comparing priorities. `linear(2 + 3 * 4)` yields 20, whereas ordinary notation yields 14. Inner groups, argument roles and short-circuit behaviour remain. The method receives the same graph and does not change whitespace rules.
 
 <a id="paths"></a>
 
 ## 22. Address, index, and path forms
 
-### A composite declaration head
+### Single and grouped declarations
 
-The head before a colon can include type prefixes. In `@Model: ptr := @myModel`, the complete head is `@Model`, the declared place is named `ptr`, and `@myModel` supplies its target address. A head `@` without a base type declares a void pointer whose specific target type is not stated.
+The single form `ptr :@Model @myModel` declares a place `ptr`. The colon touches the complete type; spaces separate `:TYPE` from the name and value. `a :T b` uses the value of a type variable `T`. A formal input without a default is `a :T`; the ordinary call supplies its value.
 
-Prefix order matters: `[]@int` describes an array of pointers, while `@[]int` describes a pointer to an array. The same notation applies to `[][]int`, `[][3]int` and `[2][5]int`. A type constructor can also be used without a colon; the colon starts a declaration Frame. [Declaration forms](TYPE_DECLARATION_FORMS.md) gives detailed examples.
+`int: a := 1, b := 2` retains a named dense `[2]int`; after resolving `T` the same applies to `T: a := 1, b := 2`. Both forms are available in CODE. A user Structure `Model: ...` does not declare variables. `case` retains immediate child type heads as branch Structures.
 
-A round group immediately after `[]` supplies an axis count or an array of axis sizes; after `@`, it supplies pointer depth. Thus `[](3)` already fully describes a three-dimensional void array, while `[](3)int` additionally requires integer elements. In `@(N)Lib\T`, the group gives depth N and the following path gives the base type. [Computed prefix counts](#dynamic-type-postfix) covers these forms.
+Prefix order matters: `[]@int` is an array of pointers; `@[]int` is a pointer to an array. Bare `@` describes a void pointer. A group after `[]` supplies an axis count or array of sizes; after `@` it supplies pointer depth. `[](3)` describes a rank-three void array, and `@(N)Lib\T` a depth-N pointer to `Lib\T`. See [type forms](TYPE_DECLARATION_FORMS.md).
 
-The head in `(Model): p` retains its entire group. A type expression heads `type(sample): arg`. With a preceding `lmx: T`, `T: arg` resolves the type variable. The same requirements can appear in `return: type(sample)` and `return: T`. In `[](n)T` and `@(n)T` the group after the prefix sets its count.
+### Paths, computed steps and occurrences
 
-### Field paths and element indices
+The complete chain `item\price` or `S\field\child` is stored as **one** Structure headed by `\`. Its `storage` contains pointer steps in source order. A ready pointer performs a direct transition. A computation Structure in a slot evaluates in the current frame and must return the pointer for the next transition.
 
-A path selects successive fields with backslashes. For example, `товар\цена` selects field `цена` of `товар`; the next step starts from the selected value. If the field holds an Array, `товар\цена[i]` selects its element.
+```lmx
+light\(choose(type(pixel)))\white()
+S\(makePointer())\field
+```
 
-The service roots `up`, `math` and `sys` use a dot as their first separator: `up.var`, `sys.descriptor(up.var)`, `math.cephes\sqrt(81.0)` and `sys.c\layout`. Later path steps still use `\`. Where a value is admitted, the root itself is written with a final dot: `up.`, `math.`, `sys.`; pass the entire standard math group as `copy: math.`. In `f(math. other)`, `other` remains a separate next actual. Without the dot, `up`, `math` and `sys` are ordinary user names; this does not introduce general dotted field access for an arbitrary Structure.
+The slot content's type determines its role, independently of its source notation. The name `choose` resolves in the current frame, with the current path Structure supplied implicitly. `choose` selects the first matching `case` branch: by `satisfies` for Structures, by base type for primitives. `switch` selects by name. `dispatch(methods, code, args)` invokes the selected implementation and returns its call result, not a path pointer by definition.
 
-Path calls preserve their written actual boundaries: `struct\choose(type(a))\choose(type(b))\field` has two successive `choose` calls with one actual each; `struct\choose(type(a) type(b))\field` has one call with two actuals; `struct\choose(type(a b))\field` has one call with one actual, `type(a b)`. The call to `type` has two written arguments `a` and `b`. Its result is the group `(t1 t2)`. These are distinct written forms, not a general rule for spreading groups into actuals.
+A leading `\` starts from lexical scope: `\field`, `\(2)int\phase`. It replaces `node\` and `up.`. Concrete service names such as `sys.operators` and `math.cephes\sqrt` remain; use `sys.*` or `math.*` for a family without continuation. In `f(math.* other)` actual `other` remains separate.
 
-A same-name occurrence number is written as a round group before the name: `товар\(i)цена`. Expression `i` returns `size_t`, and the closing `)` must immediately precede the name. A space after `\` is not prohibited by itself, for example `товар\ (i)цена`. If the considered declarations contain more than one item of that name, selection requires an explicit number in a path, Frame, call or named actual; the number is not inferred from type or arity.
+A repeated name is selected as `(i)field`, or `S\(i)field` in a path. `i` yields a `size_t` occurrence number, counting same-name fields from zero in field order. Repeated declarations are permitted; once a repeated declaration is reached at the same CODE level, selection requires its number. Type or arity do not replace the explicit occurrence number.
 
-An ordinary Array element index follows its expression with no intervening space: `a[i]`, `makeArray()[i]` and `a[i][j]`. In the indexing role, `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than being reinterpreted as an Array. The unnamed square path step `a\[i]` keeps its separate contract. The opening bracket of TYPE forms — `[n]@(N)T`, `[]@int`, `[n]@[m]T` — and `@` stay adjacent to their operands. A square in another role keeps its notation: operation `A [*] B`, standalone Array actual `f(a, [i])`, literal `[@A, @B]`, and the three-argument form `method(@(@A, @B) @(@A, @B) [@A, @B])`.
+All path components touch: `S\(i)field` is valid; `S\ (i)field` is invalid. Element indices also attach: `a[i]`, `makeArray()[i]`, `a[i][j]`. `a [i]` is not another spelling for indexing. A separate Array actual `f(a, [i])` and a binary operation `A [*] B` retain their roles.
 
-At operand start the existing prefix forms `\p` and `\\p` remain, and `\s\p` still means `\(s\p)`. After a value, the first backslash starts a path step; additional backslashes dereference that right-hand step's result. An index, call or round occurrence selector belongs to the step before dereferencing. Ordinary TYPE, access and place checks remain. [Path semantics](LMX_semantics.en.md#fields) gives the examples and exact cases.
+### Address, dereference and retained forms
 
-### Target P0 graphs for computed forms
+Prefix `@` takes the address of a variable or Structure. Postfix `@` dereferences a pointer. Priority is prefix `@`, postfix `@`, then `\`. `@ptr@` yields the value of `ptr`, and `@int_value@` that of `int_value`. Runs of backslashes do not encode dereference. `()@()` is not a binary operation.
 
-P0 retains one whole system NAME template atom in a Structure head and the editable graph for each written expression in a separate field, in written order. For a computed TYPE form `[n]T`, the head template is `[n0]T` and the field contains graph `n`; for `[n]@(m)T`, head `[n0]@(n1)T` has fields `n` and `m`. Even a literal count remains a separate P0 field: `[4]char` has head `[n0]char` and field `4`; in the compound form `[5][n]T`, raw P0 has head `[n0][n1]T` and fields `5`, `n`, while Builder may fold the first extent into finished description `[5][n0]T` with field `n`.
-
-For same-name occurrence selection `S\(i)name`, P0 retains the whole NAME template `(n0)name` and a separate field with graph `i`; literal `S\(5)name` also has field `5` and does not change the NAME. `)name` remains attached to the head through printing and reparsing. P0 does not evaluate these graphs or choose their semantic role. Two identical templates retain distinct graphs, parents and slots even when finished TYPE values share a descriptor.
-
-The empty forms `[]char` and `[]@char` retain their exact system names without counter fields; the `[]@char` axis is `absent_size`, and `v` is not a counter. `[0]@char` is a separate zero-axis form. In `[n]@A\B: v`, the first system name `[n0]@A` has field `n`; the next separate `\` sign leads to a Frame with head `B` and body `v`, without a second `B` atom. The TYPE consumer applies the prefix to the full base `A\B`, so different qualified bases are not merged by their first head. In `S\(n)A\B`, `\B` remains the next path step. The internal qualified TypeRef representation remains open; the existing limits for user-defined bases and S3b remain. Forms without a computed part, such as `@Calls\Host`, are unchanged.
-
-The former square spelling for occurrence selection, such as `S\[5]name`, remains a fact of older sources and probes, not the current target. Do not confuse it with the current unnamed square index `S\[i]` or square TYPE forms `[n]T`, `@(n)T`, `[](n)T`. The chain `struct[ii] \ [i] \ [j] \ [k]` remains a written sequence of path elements; by itself it does not set actual boundaries in `f(struct[ii] \ [i] \ [j] \ [k] field)`.
+A computed TYPE retains its complete source head: `[n]@(m)T` retains written `n` and `m` without numbered template names. On execution its concrete type appears in the frame's local descriptor. In `(exp)name` the head retains its full spelling and the fields contain `exp` and `name`; for a call the second field is `name(args)`. Depth, indices and slices use the same expression-retention principle.
 
 ### A square operation or a slice
 
@@ -1130,7 +1133,9 @@ Operators, methods and values share one namespace. The meaning of `[op: a : b]` 
 
 Each slice part can be computed separately: in `values[lo():hi():step()]`, three methods provide the start, end and step. The common parser preserves these expression boundaries. The [square-bracket contract](BRACKET_SUBPARSER.en.md) explains their subsequent reading, while the [matrix operator template](TENSOR_EXPRESSIONS.md#matrix-operator-template) covers operation arguments.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 7458–7460.
+A standalone leading `\` denotes lexical scope; `@\` takes its address. It is the same starting scope used by `\field`. For example, `currentCall(\)` passes it as an ordinary argument.
+
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 7458–7460.
 
 ````text
     @
@@ -1138,7 +1143,7 @@ Each slice part can be computed separately: in `values[lo():hi():step()]`, three
     @@@
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 8215–8215.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 8215–8215.
 
 ````text
     result\harvest
@@ -1170,13 +1175,13 @@ The file profile and explicit methods determine the code level. An `.lm2` file i
 
 Source: §§6.6.6, 20.2.2–20.3.
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 5150–5150.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 5150–5150.
 
 ````text
     c.name
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 5196–5198.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 5196–5198.
 
 ````text
 L2:
@@ -1224,7 +1229,7 @@ Source: §15.0.
 
 These preserved lexical examples illustrate literal boundaries. They do not override the current automaton or establish implementation test results; validation expectations are specified in this grammar, in particular in the [observations of blank-line closure](#levels).
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 9297–9303.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 9297–9303.
 
 ````text
     f("""a
@@ -1236,7 +1241,7 @@ These preserved lexical examples illustrate literal boundaries. They do not over
     d''', tail)
 ````
 
-**Source excerpt** — `Lingvamyxa_spec.txt`, 9315–9321.
+**Historical source excerpt; the section text states the current rule** — `Lingvamyxa_spec.txt`, 9315–9321.
 
 ````text
     doc:
@@ -1298,7 +1303,7 @@ Every present slice part is a complete expression. An omitted part is absent: it
 
 ### The depth modifier
 
-The form `.(expression)` immediately before an operation or call supplies its named `depth` argument. The parser retains the modifier as a separate Frame headed by `.`, with the expression as its body. The same rule applies before a compact square operation.
+The form `.(expression)op` supplies an operation or call with its named `depth` argument. Its graph is one Structure headed by `.`, containing the depth expression and operation `op`. The same principle applies before a compact square operation.
 
 | Source | Base operation | Actual depth |
 | --- | --- | --- |
@@ -1318,7 +1323,7 @@ Ordinary elementwise arithmetic defaults to full traversal. Matrix operations `[
 
 A user method may give `depth` another meaning: a mode, count or setting. The ordinary argument contract accepts the declared integer type, including negative numbers. Standard traversal restrictions apply only to that traversal. Thus `a .(-1)myOp b` is valid for a method that accepts that setting.
 
-The common operation type fills the leading `lmx` input. At most one operand is declared on each side of `operatorPriority`. Omission preserves position. Only explicit depth adds `depth := val` last. A modifier leaves source grouping intact.
+Generic methods obtain the type argument automatically under the common call rules. Unary and binary forms are registered in `sys.operators`. Only explicit depth adds `depth := val`. The graph stores `.(exp)op` as a Structure headed by `.` with fields `exp` and `op`.
 
 ### Assignment and exact names
 
@@ -1358,7 +1363,7 @@ The forms `[f(x)]` and `[f: x]` produce the same Frame. Their meaning depends on
 
 A bracket attached to a word belongs to the head: `a[i]` produces a structure named `a[`. The form `a [i]` retains the atom `a` and a separate square structure `[`. After `)` or `]`, the next square region is also headed by `[`. The parser preserves the written structure; when processing selects ordinary indexing, `[` must directly follow the complete expression on its left, including after `)` or `]`. In that role `a [i]`, `makeArray() [i]` and `a[i] [j]` diagnose missing glue rather than falling back to Array. An Array value in a separate actual position and a square operation keep their roles. The clean graph and printed round-trip preserve logical attachment; the P0 representation remains open.
 
-The use position must suit the operation. For example, `A [*: 1:0] B` describes an operation between values, while `[*: 1:0]int: a` incorrectly uses it in a type position. [Square-region diagnostics](BRACKET_SUBPARSER.en.md#square-rejections) covers these cases.
+The use position must suit the operation. For example, `A [*: 1:0] B` describes an operation between values, while `a :[*: 1:0]int` incorrectly uses it in a type position. [Square-region diagnostics](BRACKET_SUBPARSER.en.md#square-rejections) covers these cases.
 
 Outside protected text, `.(` starts a modifier before the dot could become part of a number or indentation. Thus `1.(2)+3` contains the number `1`, a modifier with `2`, the sign `+` and the number `3`. In contrast, the first number in `1.+2` is `1.`. Decimal `1.5` and `.5` keep their numeric reading.
 
@@ -1368,9 +1373,9 @@ The type constructors `[](N)int` and `@(N)int`, square values and index suffixes
 
 ## 29. Flat Array rank and square VALUE constructors
 
-An array's type determines its axis count. The declaration `[][][]int: arr` has three unspecified axes; `[](3)int` describes the same type. The parser retains the complete head and initializer, and the graph builder uses the type description when constructing the array.
+An array's type determines its axis count. The declaration `arr :[][][]int` has three unspecified axes; `[](3)int` describes the same type. The parser retains the complete head and initializer, and the graph builder uses the type description when constructing the array.
 
-A declaration creates an array even without an initializer: it already has a descriptor, a description of its element storage. There is no `uninit:Array` state. When every axis length is specified, including zero lengths, the array has a fixed size. If any size is unspecified, the array is dynamic and can have reserved storage.
+A declaration is filled by the common argument/default rules. A supplied argument skips the default; an unfilled required place is an error. A constructed Array value has its element-storage descriptor, including an explicit empty Array. When every axis length is specified, including zero lengths, the array has a fixed size. If any size is unspecified, the array is dynamic and can have reserved storage.
 
 An array type differs from an array instance. Type descriptions are shared; declaring a pointer to the type does not create a target array. [Array storage](ARRAY_STORAGE.en.md#side-metadata) explains physical layout, reserve and writing through an existing descriptor.
 
@@ -1464,31 +1469,27 @@ count separately allocated blocks or recursively followed references.
 
 ## 30. Dynamic type-prefix counts
 
-The forms are `[](N)T`, with a count N before the base T, and `@(N)T`, with a count N of `@` prefixes. The count may also be an array of axis sizes, as in `[](sizes)T` and `[]([2 3])Model`. Repeated forms remain available, as in `[](3)int` and `@(3)int`. Their meaning, including the TYPE position of a count without a base, is stated in [Dynamic type-prefix counts](LMX_semantics.en.md#dynamic-type-prefix-counts) of the semantics.
-
-Examples of declaration forms:
+The forms `[](N)T` and `@(N)T` retain computations of axis count and pointer depth. In `[](sizes)T` an array supplies axis sizes. Prefix order and base matter: `[](R)@(P)int` and `@(P)[](R)int` are distinct requirements.
 
 ```lmx
-[](3): volume
-[](3)int: intVolume
+volume :[](3)
+intVolume :[](3)int
+ptr_to_ptr :@(2)int
+pointers :[](R)@(P)int
+arrayPtr :@(P)[](R)int
 ```
 
-Examples of count forms:
+A computed form remains **in its original structural form**, with its complete written head and expression graphs. `[n + 1]@(m + 2)T` retains both expressions. There is no `n0`/`n1` substitution, shared name template or unification of distinct lexical bindings. The same principle applies to `[e + 1]\(i + 2)@(j + 1)`, computed paths and `(exp)name` occurrence selection.
 
-```lmx
-[](1)int: [1 2 3 4]
-@(2)int: ptr_to_ptr
-[](1 + 2)int: volume
-[](R)@(P)int: pointers
-@(P)[](R)int: arrayPtr
-```
+The builder evaluates closed parts made of constants and built-in operations. `i :int (2 * 3)` stores `{int 6}`. A variable, call or user operator keeps the expression for its frame. Numeric operands alone do not authorize execution of a user method during graph building.
 
-[Complete contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix),
-[storage](ARRAY_STORAGE.en.md#dynamic-postfix).
+Each execution resolves the computed type afresh in its actual frame. Its description belongs to the local type descriptor, an ordinary Structure subject to `satisfies`. It is not automatically added to the process-wide shared type table. Dense storage appears after resolving the concrete type and binding values under the ordinary rules; an actual suppresses its default.
 
-When a counter is an expression, the written form keeps that expression in the graph: at the creation of the TYPE the builder makes one Structure with a system name — the written sequence of prefixes in which every expression counter is replaced by `n` numbered from zero in the written order, the base stands under its real name, literals remain, and no expression text enters the name (the author, 12 December 2026; [the note](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md)). The fields of the Structure hold the counter expression graphs in the written order. The approach covers every similar case: an expression counter after either prefix, `[` or `@`, with any base — `@(n)struct` makes the Structure `@(n0)struct` with the field `n`, while `@struct` without an expression derives from the type. The template name is duplicated in the shared TYPE description, and different descriptions of one type unify to the internal (the shortest) variant. A form whose counters are all literals needs none of this — it is computed from the type in `{type value}` and makes no such Structure. This is the norm of 12 December 2026; the draft does not build this Structure yet — the slice follows the [plan point](../../work_plan.md#type-template-structure-20261212); code and native acceptance remain open.
+`[]T` permits an unspecified axis size. `[0]T` specifies zero length and is distinct. Pointer depth must be determined when used. Compatibility follows requirements and resolved parameters, not equality of source head names.
 
-A type with a run-time-computed counter — an expression with a variable, a call or a custom operator — is general and has a descriptor of its own; the concrete type it becomes at run time need not store the general one. A general type admits a concrete one, and a concrete type admits a general one only when the parameters match. Two computed types are one type exactly when their templates are equal — the constant parts equal as numbers and the computed places matching. The graph builder knows the operators built into the kernel — all of them, without exception, including those written with letters: an expression whose every operand is known to the builder and whose every operator is built in is final and computable at the build stage, in a type counter and in a declaration value alike — `int: i := 2 * 3` becomes `int: i := 6`, the final primitive `{int 6}`; numbers are untyped constants, and special TYPEs were created for them. A custom operator is a method of the program: the builder knows that it is an operation but not its computation, so an expression with a custom operator is not computed at the build stage even when all its operands are numbers, and neither is a value with a variable; both stay in the graph as expressions. A constant word whose record is its value, a number under const, is not a variable: its value is known to the builder. A value with a variable, a call or a custom operator stays a Structure with a head executed in a frame. `@(N)type` is the analog of `[N]type`, not of `[]type`: only an axis size can be undefined, and the nesting of pointers is never undefined (the author, 12 December 2026, and the consequences of the lead; [the note, section 2a](../../design/stage-3-translator/TYPE-TEMPLATE-STRUCTURE.md#type-template-general-and-concrete)).
+[Full contract](TYPE_DECLARATION_FORMS.md#dynamic-postfix) · [Storage](ARRAY_STORAGE.en.md#dynamic-postfix).
+
+The head `[2 + 2]int` also retains its written form: obtaining the ready extent 4 does not rename it to `[4]int`. The retained expression and the resulting concrete requirement remain distinct.
 
 <a id="sized-array-postfix"></a>
 
@@ -1504,10 +1505,10 @@ Array each, not separate kinds of nested containers.
 The following independent declarations yield the same ordered payload; the written TYPE requirements remain distinct. The name may be omitted:
 
 ```lmx
-[][3]int: var := [1 2 3    4 5 6]
-[][]int: var := [1 2 3;    4 5 6]
-[][]int: var := [[1 2 3]  [4 5 6]]
-[][3]int: var := [1 2 3
+var :[][3]int [1 2 3    4 5 6]
+var :[][]int [1 2 3;    4 5 6]
+var :[][]int [[1 2 3]  [4 5 6]]
+var :[][3]int [1 2 3
               4 5 6]
 ```
 
@@ -1515,7 +1516,7 @@ The examples produce the same ordered elements but different shape requirements.
 
 Explicit initializer rows allow rectangularity to be checked before their elements are flattened into one sequence. The rows do not change the written type or become a hidden shape description. An ordinary line break inside a bounded initializer separates fields but does not create a row.
 
-`[][]int` and `[](2)int` are the same normalized type. In contrast, `[2][3]int` and `[3][2]int` are different types despite equal total lengths. Omitting the name creates an anonymous value with the same requirement. A declaration without an initializer also creates an array descriptor; this does not automatically initialize primitive elements.
+`[][]int` and `[](2)int` are the same normalized type. In contrast, `[2][3]int` and `[3][2]int` are different types despite equal total lengths. Omitting the name creates an anonymous value with the same requirement. An omitted written initializer leaves filling to the common argument rules; constructing a value does not imply zero-filled primitive elements.
 
 A flat initializer is valid even when several axes are unspecified. `[][]int: [1 2 3 4 5 6]` stores six elements without guessing shape `[2,3]` or `[3,2]`. Flat operations are available immediately; an operation requiring axis sizes detects the missing shape.
 
@@ -1528,8 +1529,8 @@ When an axis size is zero, another unknown axis is not guessed. Thus `[0][]int: 
 [2][5]int: [[1 2 3 4 5] [1 2 3 4 5]]
 [2][5]Struct: [[a b c d e] [e d c b a]]
 [2]Struct: [a b]
-[2]Struct: var := [a b]
-[]Struct: var := [a b]
+var :[2]Struct [a b]
+var :[]Struct [a b]
 ```
 
 `Struct` is the complete element requirement in these declarations, and each
@@ -1537,7 +1538,7 @@ supplied element must satisfy it. `[2]Struct` means “Array of Struct with leng
 2”; the following `: [a b]` constructs an anonymous initialized value. With a
 NAME before the initializer, the same requirement declares that named place.
 No missing name or new user-visible type box is invented. Without an initializer,
-`[2]Struct: var` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
+`var :[2]Struct` immediately creates a fixed descriptor and storage for two elements, without capacity; the element values need not yet be initialized.
 
 ### Common parse and role handoff
 
@@ -1545,7 +1546,7 @@ An axis size is an ordinary expression. It can contain names, calls, nested grou
 
 This distinction survives nesting. In `[][sizes[axis]]int`, the expression `sizes[axis]` selects an element rather than adding another axis. In `[][length(row)]int`, a call computes the size. Semantic analysis obtains each size exactly once, from left to right, before checking initializer elements.
 
-For example, `[rows()][cols + 1]int: matrix` retains two complete expression regions. The parser applies common nesting rules to them; colons and semicolons within nested forms remain in their own regions.
+For example, `matrix :[rows()][cols + 1]int` retains two complete expression regions. The parser applies common nesting rules to them; colons and semicolons within nested forms remain in their own regions.
 
 The receiving role is established before executing a head fragment. TYPE reads
 the complete requirement; VALUE/PLACE reads the ordinary indexed value or place.
@@ -1553,7 +1554,7 @@ A declaration NAME is raw NAME and is not resolved as an initializer source.
 The declaration delimiter `:` and the assignment operand `:=` are distinct:
 
 ```lmx
-[2]Struct: var := [a b]    # sized typed declaration
+var :[2]Struct [a b] # sized typed declaration
 [2]Struct: [a b]        # anonymous initialized value
 Struct[2] := [a b]     # indexed write
 Struct[2]: args        # indexed call
@@ -1596,7 +1597,7 @@ The EBNF records the forms described above. `::=` introduces a rule, `|` separat
 
 Lexical classes follow the rules for [names](#identifiers), [literals](#c-strings), [raw blocks](#raw-quotes) and [comments](#comments). Line endings outside protected forms follow the common [level rules](#levels): a blank physical line completes blocks to the local root and resets the level to 0.
 
-The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` is `f(())`. Rule labels PREFIX, GROUP and INDEX identify source positions, not execution roles. The rule `expression ::= source_region` names the same LMX Structure. Removing single-element wrappers during evaluation is described in [Expression semantics](LMX_semantics.en.md#expression-structural-grouping); this grammatical projection unwraps nothing.
+The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` is `f(())`. Rule labels PREFIX, GROUP and INDEX identify source positions, not execution roles. A source region is an LMX field stream; it may contain multiple values and expressions. Each grouped unary or binary operation has a structural head and operands. Removing single-element wrappers during evaluation is described in [Expression semantics](LMX_semantics.en.md#expression-structural-grouping); this grammatical projection unwraps nothing.
 
 ```ebnf
     program             ::= { empty_line | physical_item }
@@ -1756,11 +1757,14 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     lexical_token_boundary
                         ::= ? a scanner boundary between adjacent tokens,
-                            as between 1, + and 2 in the source 1+2 ?
+                            inside attached unary, call, type and path forms;
+                            a binary operator requires surrounding spaces ?
 
     source_item         ::= [ disable_prefix ] colon_frame_body
                           | bare_atom_body
                           | [ disable_prefix ] structural_value
+                          | single_declaration
+                          | operator_expression
 
     disable_prefix      ::= "#" ? written with no space before a Frame head
                             or the opening bracket of an anonymous
@@ -1812,8 +1816,32 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     common_composed_head
                         ::= ? a complete retained head with its written
                             prefixes, base and the squares glued to
-                            it, as `@` is; path steps stay separate
-                            fields (5.7, 6.1) ?
+                            it, as `@` is; a complete path forms one
+                            Structure with ordered pointer steps ?
+
+    single_declaration  ::= name horizontal_space+ ":" type_head
+                            [ horizontal_space+ expression ]
+    type_head           ::= ? a complete attached primitive, pointer, array,
+                            or computed type description; the colon touches it ?
+    // A missing initializer is filled under the ordinary call rules.
+    // In DATA/CODE a grouped type head retains a dense named array.
+    // A user Structure head does not itself declare variables.
+    // Direct children of case are branch Structures, including type names.
+
+    operator_expression ::= unary_expression | binary_expression
+    unary_expression    ::= prefix_operator operand
+                          | operand postfix_operator
+                            ? operator and operand touch ?
+    binary_expression   ::= operand horizontal_space+ binary_operator
+                            horizontal_space+ operand
+    operand             ::= ? one retained operand, including a grouped
+                            expression, value, place or unevaluated form ?
+    prefix_operator     ::= ? built-in or registered prefix operator ?
+    postfix_operator    ::= ? built-in or registered postfix operator,
+                            including postfix "@" dereference ?
+    binary_operator     ::= ? built-in or registered binary operator ?
+    // Grouping obeys the registered form and priority, not DATA field names.
+    // Prefix @ binds above postfix @, which binds above the path operator.
 
     bare_atom_body      ::= name
                             one ordinary atom with no attached body
@@ -1831,6 +1859,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     short_field         ::= colon_frame_body
                           | structural_value
+                          | single_declaration
+                          | operator_expression
 
     // In ordinary physical short-line form, comma separates fields in the
     // current short form. Semicolon is not a short-tail field separator: it
@@ -1862,6 +1892,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     bounded_item        ::= colon_frame_body
                           | bare_atom_body
                           | structural_value
+                          | single_declaration
+                          | operator_expression
 
     // Inside bounded Structures, short colon-forms may appear inline.
     // Horizontal whitespace separates simple bounded fields only when no
@@ -1892,37 +1924,43 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             local level-0 context and stored as a Mix-flagged
                             Structure node
 
-    access_suffix       ::= index_access_suffix | path_step
+    access_suffix       ::= index_access_suffix | path_step | dereference_suffix
                             attached to the preceding source item
     index_access_suffix ::= square_form
+    dereference_suffix  ::= "@"
+    path_form           ::= lexical_start
+                          | [ lexical_start ] path_base { path_step }
+    lexical_start       ::= "\"
+    path_base           ::= ? the initial value or lexical name ?
     path_step           ::= "\" name
+                          | "\" occurrence_form
+                          | "\" bounded_structure
                           | "\" square_form
-                          | "\" square_form name
-    // These productions describe the written form of a path. The parser
-    // keeps the backslash as an ordinary sign atom, and spaces around it
-    // change nothing; the translator assembles the steps (6.1). The space after
-    // the backslash stays allowed: the transitions are kept as a structure (see
-    // the adjacency rule in section 22).
-    // `@` before a path addresses its last step: in `@struct\field\field2`
-    // the semantic analysis joins the path and takes the address of `field2`.
+    occurrence_form     ::= bounded_structure name
+                            ? ')' touches the name; the expression is the
+                            zero-based same-name occurrence number ?
+    // All path components touch. One complete path is one Structure headed
+    // by backslash, whose storage holds pointer steps in source order.
+    // A computation Structure in a slot returns the next pointer.
+    // The called operation name resolves in the current frame.
+    // Occurrence (exp)name retains its full head and fields exp, name/call.
 
     square_form         ::= "[" [ field_list | vertical_field_list ] "]"
     // The general parser reads a square region like any bounded region;
     // there is no separate square parser. A colon right after a name or a
     // sign heads a Frame; a colon with no head on its left is an atom, and a
     // number is never a head. What the square Structure means, a head
-    // prefix, a group, an index, a slice, an occurrence or a matrix
+    // prefix, a group, a call argument, an index, a slice or a matrix
     // operation, is decided from the graph by the semantic analysis at
     // compilation or interpretation (5.5.1, 5.7).
 
-    depth_modifier      ::= "." bounded_structure
-                            ? a field of its own: a Frame headed by "."
-                            whose body is the bounded structure ?
-
-    // The immediate .( is one modifier opening, not a level dot or part
-    // of a number. Its region uses the same structural parser. The grouper
-    // gives the item after it, an operation or a call, the named argument
-    // depth.
+    depth_modifier      ::= "." bounded_structure operation_or_call
+                            ? one Structure headed by ".", containing
+                            the depth expression and operation/call ?
+    operation_or_call   ::= ? the following operation or explicit call ?
+    // The immediate .( opens the modifier. Its expression is preserved
+    // and supplies named depth only when explicitly present.
+    // No textual substitution or separate shadow expression is introduced.
 
     source_line         ::= empty_line | physical_item
 
@@ -1950,8 +1988,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // One common parser retains the bounded region and its groups.
     // Source-region labels describe retained fields, not a distinct graph kind.
 
-    expression          ::= source_region
-    // A descriptive name for the same Structure considered as an Expression.
+    expression          ::= operator_expression | single_declaration
+                          | structural_value
+    // A source_region can contain multiple expressions and values.
     // Round, short, vertical and square forms retain all written fields
     // and nesting. Square regions recursively admit the other forms.
     // Runtime grouping and removal of single-element Expression wrappers
@@ -1980,6 +2019,10 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  BoundedStructure
          |  AnonymousStructure(K)
          |  ComposedForm
+         |  UnaryOperation
+         |  BinaryOperation
+         |  NamedPrimitiveRecord
+         |  PathStructure
          |  MixStructure
 
     FrameElement(K)
@@ -2001,7 +2044,7 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  CharacterLiteral
          |  BareIdentifier
          |  ExactIdentifier
-         |  OperatorToken
+
 
     BoundedStructure
         ::= Structure({ BlockElement(bounded) },
@@ -2015,6 +2058,21 @@ In this projection, `Structure(...)` and `Frame(...)` describe the parse result.
          |  RetainedItemWithSuffixes
          |  RetainedSquareOperation
          |  RetainedModifiedForm
+
+
+    UnaryOperation
+        ::= Frame(OperatorName, Structure(Operand))
+
+    BinaryOperation
+        ::= Frame(OperatorName, Structure(LeftOperand, RightOperand))
+
+    NamedPrimitiveRecord
+        ::= NamedRecord(DeclaredType, ValueOrRetainedComputation)
+        // address -> name stores the declared variable name.
+
+    PathStructure
+        ::= Frame("\\", Structure({ PointerStep | ComputationStructure }))
+        // A computation step returns a pointer, not a new name lookup table.
 
     MixStructure
         ::= Structure(LocalRootBlock, MIX_BRACES)

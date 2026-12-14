@@ -1,5 +1,7 @@
 # Author clarification: complete program graph, methods binary, zero-payload uninit, and graph assignment
 
+**Historical assignment.** The text and examples below retain their earlier edition; they are not the current language contract or evidence of a repaired implementation. Use the [current repair rules](../../lmx-dev/redesign/astra/01-LMX-rules.ru.md) and [archive status](README.md#current-repair-status). Source changes and dated receipts are not re-certified by this documentation review.
+
 > **Историческая постановка; не текущая норма.** Уточнения 1 декабря 2026 заменяют ниже любые требования W/E, глубокого copy, повторных объявлений переменных и вариативного right. Для реализации используются [текущая редакция](../spec/REVISION_2026-12-01_LMX.md) и основные главы. Примеры и результаты этого датированного задания относятся к прежней постановке и не заявляют прохождения новым ядром.
 
 

@@ -14,7 +14,7 @@ The same atomicity and locking contract is specified for all variants. Exception
 
 ```lmx
 Transfer:
-    @: db
+    db :@
     int: fromId toId amount
     body:
         throws: Funds

@@ -14,13 +14,13 @@
 
 ```lmx
 OrderTable:
-    []@: rows
+    rows :[]@
     return: int
     total:
         int: result := 0, i := 0
         while: i < length(rows)
-            @: row := rows[i]
-            result += row\int\quantity * row\int\price
+            row :@ rows[i]
+            result += row\quantity * row\price
             i += 1
         return: result
 ```
@@ -67,7 +67,7 @@ LMX и Python обходят строки, C# использует цикл с �
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 142 | 10 |
+| LMX | 132 | 10 |
 | Python | 142 | 7 |
 | C# | 224 | 9 |
 

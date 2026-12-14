@@ -14,7 +14,7 @@ If the owner is blocked and the handler cannot be reached, liveness does not ret
 
 ```lmx
 HealthMessage:
-    @: database
+    database :@
     return: int
     live:
         return: 200

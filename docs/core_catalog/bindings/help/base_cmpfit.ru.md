@@ -9,16 +9,16 @@
 
 ```lm2
 MissingResidualFunction:
-    math.fit\cmpfit\mp_func: residual
-    @double: parameters
-    @math.fit\cmpfit\mp_par: limits
-    @math.fit\cmpfit\mp_config: options
-    @: userData
-    @math.fit\cmpfit\mp_result: report
+    residual :math\fit\cmpfit\mp_func
+    parameters :@double
+    limits :@math\fit\cmpfit\mp_par
+    options :@math\fit\cmpfit\mp_config
+    userData :@
+    report :@math\fit\cmpfit\mp_result
     return: int
     run:
         int: samples := 1, parameterCount := 1
-        return: math.fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
+        return: math\fit\cmpfit\mpfit(residual samples parameterCount parameters limits options userData report)
 ```
 
 Код `MP_ERR_FUNC` (−17) означает, что вычислять отклонение нечем. Это позволяет сообщить о пропущенном аргументе до начала подгонки.
@@ -63,10 +63,10 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 
 **Нативный результат:** `int`.
 
-**Форма вызова [`mpfit`](../math.lm2#L2846):**
+**Форма вызова [`mpfit`](../math.lm2#L2784):**
 
 ```lm2
-math.fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
 ```
 
 <details>
@@ -189,7 +189,7 @@ wa4 — рабочий array длиной m.
 
 **Реализация C:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272)
 
-Источник: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2823) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:2823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2823)
+Источник: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2761) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2761)
 
 **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Алгоритм Левенберга — Марквардта](https://ru.wikipedia.org/wiki/%D0%90%D0%BB%D0%B3%D0%BE%D1%80%D0%B8%D1%82%D0%BC_%D0%9B%D0%B5%D0%B2%D0%B5%D0%BD%D0%B1%D0%B5%D1%80%D0%B3%D0%B0_%E2%80%94_%D0%9C%D0%B0%D1%80%D0%BA%D0%B2%D0%B0%D1%80%D0%B4%D1%82%D0%B0) · [Исходники автора: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
 
@@ -205,12 +205,12 @@ include: "../bindings/extensions/base_cmpfit.lm2"
 FitCalibrationLine:
     return: int
     run:
-        [2]double: parameters := [0, 0]
-        math.fit\cmpfit\mp_result: result
+        parameters :[2]double [0, 0]
+        result :math\fit\cmpfit\mp_result
         Standard\memset(@result 0 sizeof(result))
-        int: status := math.fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
+        status :int math\fit\mpfit(CmpfitNative\calibrationResidual() 4 2 @parameters[0] 0 0 0 @result)
         Standard\assert(status >= CmpfitNative\chiConverged() && status <= CmpfitNative\directionConverged())
-        Standard\assert(math.fabs(parameters[0] - 1) < 1e-9 && math.fabs(parameters[1] - 2) < 1e-9)
+        Standard\assert(math\fabs(parameters[0] - 1) < 1e-9 && math\fabs(parameters[1] - 2) < 1e-9)
         Standard\assert(result\bestnorm < 1e-18)
         Standard\puts("fitted calibration: y = 1 + 2*x")
         return: 0

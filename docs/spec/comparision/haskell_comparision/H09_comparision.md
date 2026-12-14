@@ -23,24 +23,24 @@ Cycles:
             body()
 
 Numbers:
-    int: position := 0
+    position :int 0
     return: int
     next:
         throws: Stop
-        if: node\int\position >= 3
+        if: \position >= 3
             throw: Stop()
-        node\int\position += 1
-        return: node\int\position
+        \position += 1
+        return: \position
     demo:
-        node\int\position := 0
-        int: total := 0
-        Cycles\iterate: int: item := Numbers\next()
+        \position := 0
+        total :int 0
+        Cycles\iterate: item :int Numbers\next()
             item *= 2
             total += item
         return: total
 ```
 
-[Общий исходник](source/lmx/H09.lm3). Обе формы используют этот текст. 307 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
+[Общий исходник](source/lmx/H09.lm3). Обе формы используют этот текст. 269 непробельных символов; 26 непустых строк. Все объявления и Throws включены.
 
 ## Haskell
 
@@ -98,6 +98,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 307 | 26 |
-| LMX — функциональный | 307 | 26 |
+| LMX — процедурный | 269 | 26 |
+| LMX — функциональный | 269 | 26 |
 | Haskell | 569 | 22 |

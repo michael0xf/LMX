@@ -2,7 +2,7 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_png.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image](../bindings/image.lm2#L2304).
+Адаптеры: [image](../bindings/image.lm2#L2236).
 
 Версия: `1.06`.
 Записей: **71**; кандидатов вызова: **16**; scalar prototypes: **0**.

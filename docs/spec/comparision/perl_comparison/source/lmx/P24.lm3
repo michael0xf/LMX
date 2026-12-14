@@ -1,50 +1,48 @@
 Resource:
-    int:
-        value := 42
-        width := 8
+    value :int 42
+    width :int 8
 
 Trace:
-    int:
-        x
-        failureMode
-        mode := 0
-        events := 0
+    x :int
+    failureMode :int
+    mode :int 0
+    events :int 0
     eval:
-        node\int\events := node\int\events * 10 + x
+        \events := \events * 10 + x
     code:
         throws: ResourceFailure
         eval(x)
-        if: node\int\mode = failureMode
+        if: \mode = failureMode
             throw: ResourceFailure()
     end: code
     Acquire:
         return: @
         open:
-            throws: copy(@Trace\code\throws)
+            throws: copy(@(Trace\code\throws))
             Trace\code(1 2)
             return: Resource
     Action:
-        @: resource
+        resource :@
         return: int
         use:
-            throws: copy(@Trace\code\throws)
+            throws: copy(@(Trace\code\throws))
             Trace\code(2 1)
-            return: resource\int\value + resource\int\width
+            return: resource\value + resource\width
     Release:
-        @: resource
+        resource :@
         close:
             Trace\eval(3)
 
 Example:
-    int: mode
+    mode :int
     return: @
     run:
-        throws: copy(@bracket\throws)
-        Trace\int\mode := mode
-        Trace\int\events := 0
-        int: value := \bracket(@Trace\Acquire\open, @Trace\Release\close, @Trace\Action\use)
-        return: (value; Trace\int\events)
+        throws: copy(@(bracket\throws))
+        Trace\mode := mode
+        Trace\events := 0
+        value :int (bracket(@(Trace\Acquire\open), @(Trace\Release\close), @(Trace\Action\use)))@
+        return: (value; Trace\events)
         catch:
-            @: failure
+            failure :@
             FxCallFailure:
-                return: (0; Trace\int\events)
+                return: (0; Trace\events)

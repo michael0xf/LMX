@@ -8,4 +8,4 @@ LibFixMathNative:
             return: c.fix16_one
     ---
     OneCallSignature :: OneCall
-    @OneCallSignature: one := OneCall\run
+    one :@OneCallSignature @(OneCall\run)

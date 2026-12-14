@@ -1,7 +1,7 @@
 ScalarPlace:
     return: int
     run:
-        throws: copy(@`:=`\throws) copy(@`*`\throws) copy(@`+`\throws)
+        throws: copy(@(`:=`\throws)) copy(@(`*`\throws)) copy(@(`+`\throws))
         int:
             price := 12
             quantity := 3

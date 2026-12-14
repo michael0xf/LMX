@@ -14,7 +14,7 @@ Removal is not equivalent to durable acknowledgment. A failure after take can lo
 
 ```lmx
 JobQueueMessage:
-    @: queue
+    queue :@
     return: int
     take:
         if: queue\size() = 0
@@ -22,7 +22,7 @@ JobQueueMessage:
         return: queue\pop()
 
 WorkerMessage:
-    int: job
+    job :int
     @: queueOwner selfAddress process
     start:
         post:

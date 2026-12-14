@@ -1,15 +1,15 @@
 # Source acceptance fixture, NOT an executed test report.
 # Expected: ("abcabc", 2); replacement text is not rescanned
 Replacer:
-    int: calls := 0
+    calls :int 0
     Apply:
-        @Match: matched
+        matched :@Match
         return: []char
         replace:
-            @: owner := parent()
-            owner\int\calls += 1
+            owner :@ parent()
+            owner\calls += 1
             return: "abc"
 
-@: pattern := then(patterns := ((literal("a") | "ab") "c"))
-[]char: result := replace(utf8Text("abcabc"), pattern, @Replacer\Apply\replace)
-(result; Replacer\int\calls)
+pattern :@ then(patterns := ((literal("a") | "ab") "c"))
+result :[]char replace(utf8Text("abcabc"), pattern, @(Replacer\Apply\replace))
+(result; Replacer\calls)

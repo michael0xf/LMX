@@ -17,7 +17,7 @@ FxPartial:
     @: operation prefix
     return: @
     partial:
-        throws: copy(@FxThrows\capture)
+        throws: copy(@(FxThrows\capture))
         @: target := operation, info := FxKernel\signature(subject := target)
         int: n := length(info\inputTypes), k := length(prefix)
         if: k > n
@@ -28,7 +28,7 @@ FxPartial:
             contract := FxSignatures\make(remaining info\resultType)
             policy := FxPrefixPolicy\make(target captured)
             emptyPayload := ()
-        return: FxWrap\make(contract, @FxForwardEngine\run, emptyPayload, info\throws, policy)
+        return: FxWrap\make(contract, @(FxForwardEngine\run), emptyPayload, info\throws, policy)
 ```
 
 [Source](examples/lmx/099_integer_partial_application_implementation.lm3)
@@ -85,7 +85,7 @@ object Partial {
 
 | Form | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX — shared implementation | 501 | 16 |
+| LMX — shared implementation | 505 | 16 |
 | Haskell | 699 | 17 |
 | Scala | <span style="color:#176233"><u>263</u></span> | 7 |
 

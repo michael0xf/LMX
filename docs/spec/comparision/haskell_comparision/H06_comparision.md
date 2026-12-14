@@ -10,7 +10,7 @@ next(twice(4))=9; twice(next(4))=10. Оба порядка обязательн�
 
 ```lmx
 Functions:
-    int: x
+    x :int
     return: int
     twice:
         return: x * 2
@@ -20,20 +20,20 @@ Functions:
 CompositionProbe:
     return: int
     run:
-        int: first := Functions\twice(4)
+        first :int Functions\twice(4)
         first := Functions\next(first)
-        int: second := Functions\next(4)
+        second :int Functions\next(4)
         second := Functions\twice(second)
         return: first * 100 + second
 ```
 
-[Полный исходник](source/lmx/procedural/H06.lm3). 227 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
+[Полный исходник](source/lmx/procedural/H06.lm3). 223 непробельных символов; 15 непустых строк. Все объявления и Throws включены.
 
 ## LMX — функциональный
 
 ```lmx
 Functions:
-    int: x
+    x :int
     return: int
     twice:
         return: x * 2
@@ -82,6 +82,6 @@ LMX всегда стартует с корня как L3 Thread без DATA и 
 
 | Запись | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX — процедурный | 227 | 15 |
+| LMX — процедурный | 223 | 15 |
 | LMX — функциональный | 167 | 11 |
 | Haskell | 67 | 3 |

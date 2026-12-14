@@ -30,14 +30,14 @@
       "listings": [
         {
           "language": "LMX",
-          "code": "BreakerMessage:\n    int: now\n    @: request\n    int:\n        failures := 0\n        until := 0\n    return: int\n    invoke:\n        if: now < node\\[1]int\\until\n            return: -1\n        int: ok := request()\n        if: ok = 1\n            node\\[1]int\\failures := 0\n            node\\[1]int\\until := 0\n            return: 1\n        node\\[1]int\\failures += 1\n        if: node\\[1]int\\failures >= 2\n            node\\[1]int\\until := now + 5\n        return: 0\n",
-          "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. request(): int возвращает 1 только при семантическом успехе, 0 при отказе; now — монотонное время из хоста. Провайдер завершает одну попытку до возврата; тест подаёт последовательность 0,0,1. Все три реализации вызываются последовательно одним владельцем.",
-          "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. request(): int returns 1 only for semantic success and 0 for failure; now is host monotonic time. One attempt completes before return; the fixture supplies 0,0,1. All three implementations are called serially by one owner.",
+          "code": "# OCC occurrence selection requires new P0 support; not yet validated.\nBreakerMessage:\n    int: now\n    @: request\n    int:\n        failures := 0\n        until := 0\n    return: int\n    invoke:\n        if: now < node\\(1)int\\until\n            return: -1\n        int: ok := request()\n        if: ok = 1\n            node\\(1)int\\failures := 0\n            node\\(1)int\\until := 0\n            return: 1\n        node\\(1)int\\failures += 1\n        if: node\\(1)int\\failures >= 2\n            node\\(1)int\\until := now + 5\n        return: 0\n",
+          "notes_ru": "LMX: структура с суффиксом Message — шаблон отдельного исполняемого Message. Хост явно создаёт его Thread с собственной ареной; удалённые вызовы допускаются через post/HTTP-профиль. Каждый обработчик выполняется на последовательной полосе владельца. Это ядро обработчика, а не полный запускаемый сервер. Общая обвязка и её стоимость описаны в MESSAGE_HTTP_PROFILE.md. request(): int возвращает 1 только при семантическом успехе, 0 при отказе; now — монотонное время из хоста. Провайдер завершает одну попытку до возврата; тест подаёт последовательность 0,0,1. Все три реализации вызываются последовательно одним владельцем. Выбор вхождения OCC требует поддержки нового P0; этот LMX-пример ещё не принят на новом синтаксисе.",
+          "notes_en": "LMX: a structure suffixed Message is a template for a separately created executable Message. The host explicitly creates its Thread and arena; addressed calls use post or the HTTP profile. Handlers run on the owner serial lane. This is a handler core, not a complete runnable server. Shared integration and its cost are documented in MESSAGE_HTTP_PROFILE.md. request(): int returns 1 only for semantic success and 0 for failure; now is host monotonic time. One attempt completes before return; the fixture supplies 0,0,1. All three implementations are called serially by one owner. OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.",
           "metrics": {
-            "characters": 260,
-            "nonblank_lines": 19,
-            "utf8_bytes": 455,
-            "sha256": "0c4b1de7369aca8a11dd143ed0368d29ea3ea773b0fab498e8779a845b1230fc"
+            "characters": 320,
+            "nonblank_lines": 20,
+            "utf8_bytes": 526,
+            "sha256": "dd628ff2338579dd46ecfef8f3ed3bfcde76de9f3d2b1e118ae126169a104aae"
           }
         },
         {

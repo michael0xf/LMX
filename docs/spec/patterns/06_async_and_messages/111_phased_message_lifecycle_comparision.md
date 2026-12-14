@@ -10,9 +10,12 @@
 
 ## LMX
 
+**Статус:** Целевая запись OCC ещё не проверена с новым P0; квадратные обращения дочернего Message сохранены исторически до проверки владельца и номеров вхождений.
+
 Поле `phase` последовательно принимает значения 0, 1, 2 и 3. В фазах 1 и 2 родитель продолжает отвечать на `query`. Идентификатор ребёнка и номер поколения `epoch` не позволяют повторному или устаревшему уведомлению уменьшить счётчик второй раз. При ошибке записи ресурсы также освобождаются, а итог сообщает об отказе.
 
 ```lmx
+# OCC target is unverified; child occurrence indices retain the historical square form.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
@@ -29,38 +32,38 @@ PhasedParentMessage:
         drainedSeen := [0 0]
         stoppedSeen := [0 0]
     beginStop:
-        if: node\[2]int\phase != 0
+        if: node\(2)int\phase != 0
             return
-        node\[2]int\phase := 1
+        node\(2)int\phase := 1
         post:
             ask:
-                first\drain(epoch := node\[1]i64\generation)
-                second\drain(epoch := node\[1]i64\generation)
+                first\drain(epoch := node\(1)i64\generation)
+                second\drain(epoch := node\(1)i64\generation)
     drained:
-        if: node\[2]int\phase != 1 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
+        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\drainedSeen[childId] = 1
             return
         node\[]int\drainedSeen[childId] := 1
         if: ok != 1
-            node\[2]int\failed := 1
-        node\[2]int\pendingDrain -= 1
-        if: node\[2]int\pendingDrain = 0
-            node\[2]int\phase := 2
-            lifecycle\requestChildrenClose(node\[1]i64\generation)
+            node\(2)int\failed := 1
+        node\(2)int\pendingDrain -= 1
+        if: node\(2)int\pendingDrain = 0
+            node\(2)int\phase := 2
+            lifecycle\requestChildrenClose(node\(1)i64\generation)
     stopped:
-        if: node\[2]int\phase != 2 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
+        if: node\(2)int\phase != 2 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\stoppedSeen[childId] = 1
             return
         node\[]int\stoppedSeen[childId] := 1
-        node\[2]int\pendingStop -= 1
-        if: node\[2]int\pendingStop = 0
-            node\[2]int\phase := 3
-            events\finished(1 - node\[2]int\failed)
+        node\(2)int\pendingStop -= 1
+        if: node\(2)int\pendingStop = 0
+            node\(2)int\phase := 3
+            events\finished(1 - node\(2)int\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\[2]int\phase node\[2]int\pendingDrain node\[2]int\pendingStop)
+        events\status(node\(2)int\phase node\(2)int\pendingDrain node\(2)int\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
@@ -224,7 +227,7 @@ phase_child_loop(Id,Gen,Observer,Flush,Release,Phase,Parent) ->
 
 | Язык | Непробельные символы | Непустые строки |
 | --- | ---: | ---: |
-| LMX | 1710 | 75 |
+| LMX | 1785 | 76 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

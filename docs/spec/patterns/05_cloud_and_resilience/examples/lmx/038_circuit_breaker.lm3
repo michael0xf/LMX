@@ -1,3 +1,4 @@
+# OCC occurrence selection requires new P0 support; not yet validated.
 BreakerMessage:
     int: now
     @: request
@@ -6,14 +7,14 @@ BreakerMessage:
         until := 0
     return: int
     invoke:
-        if: now < node\[1]int\until
+        if: now < node\(1)int\until
             return: -1
         int: ok := request()
         if: ok = 1
-            node\[1]int\failures := 0
-            node\[1]int\until := 0
+            node\(1)int\failures := 0
+            node\(1)int\until := 0
             return: 1
-        node\[1]int\failures += 1
-        if: node\[1]int\failures >= 2
-            node\[1]int\until := now + 5
+        node\(1)int\failures += 1
+        if: node\(1)int\failures >= 2
+            node\(1)int\until := now + 5
         return: 0

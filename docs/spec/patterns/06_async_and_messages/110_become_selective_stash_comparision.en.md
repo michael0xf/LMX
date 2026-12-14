@@ -10,9 +10,12 @@ After `become(1)` the jobs produce **4** and **6** in order. If the handler stop
 
 ## LMX
 
+**Status:** Historical occurrence selection: owner and indices await ASTRA-OCC-1213 review. This LMX example is not validated for the new P0.
+
 Phases 0, 1 and 2 mean paused, running and stopped. A ring buffer stores job IDs and values. `head` identifies the first job and `count` tracks the queue length. `pump` removes a job before acting on it and posts a message to itself for the next step. An extra call cannot repeat a completed job.
 
 ```lmx
+# Historical square occurrence selection; owner and occurrence indices await review.
 # Only queued work is deferred. Control, queries and replies keep their routes.
 SelectiveMessage:
     int: requestId value mode
@@ -184,7 +187,7 @@ All three solutions defer work alone. Putting the resume command in the same que
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1290 | 64 |
+| LMX | 1364 | 65 |
 | Go | 936 | 43 |
 | Erlang | 1120 | 36 |
 

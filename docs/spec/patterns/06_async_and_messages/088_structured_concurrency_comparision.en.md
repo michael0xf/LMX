@@ -12,7 +12,10 @@ The parent-child hierarchy alone does not compute the joined result. A stuck, un
 
 ## LMX
 
+**Status:** Historical occurrence selection: owner and indices await ASTRA-OCC-1213 review. This LMX example is not validated for the new P0.
+
 ```lmx
+# Historical square occurrence selection; owner and occurrence indices await review.
 ScopeMessage:
     int: childId ok value
     []int: seen := [0 0]
@@ -109,7 +112,7 @@ LMX uses the Message hierarchy already described and adds an explicit result bar
 
 | Language | Non-whitespace characters | Non-empty lines |
 | --- | ---: | ---: |
-| LMX | 360 | 20 |
+| LMX | 434 | 21 |
 | Go | 517 | 20 |
 | Erlang | 602 | 18 |
 

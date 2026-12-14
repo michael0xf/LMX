@@ -10,9 +10,12 @@ The parent waits for both replies and requests shutdown of its children. Only af
 
 ## LMX
 
+**Status:** The OCC target has not been checked with the new P0; the child Message retains historical square selections pending owner and occurrence-index review.
+
 `phase` advances from 0 through 1 and 2 to 3. In phases 1 and 2 the parent can still answer `query`. A child ID and a generation number, `epoch`, prevent duplicate or stale notifications from decrementing a counter twice. A failed flush still releases its resources and produces a failed outcome.
 
 ```lmx
+# OCC target is unverified; child occurrence indices retain the historical square form.
 # A live parent drains, requests child close, then closes itself safely.
 PhasedParentMessage:
     int: childId
@@ -29,38 +32,38 @@ PhasedParentMessage:
         drainedSeen := [0 0]
         stoppedSeen := [0 0]
     beginStop:
-        if: node\[2]int\phase != 0
+        if: node\(2)int\phase != 0
             return
-        node\[2]int\phase := 1
+        node\(2)int\phase := 1
         post:
             ask:
-                first\drain(epoch := node\[1]i64\generation)
-                second\drain(epoch := node\[1]i64\generation)
+                first\drain(epoch := node\(1)i64\generation)
+                second\drain(epoch := node\(1)i64\generation)
     drained:
-        if: node\[2]int\phase != 1 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
+        if: node\(2)int\phase != 1 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\drainedSeen[childId] = 1
             return
         node\[]int\drainedSeen[childId] := 1
         if: ok != 1
-            node\[2]int\failed := 1
-        node\[2]int\pendingDrain -= 1
-        if: node\[2]int\pendingDrain = 0
-            node\[2]int\phase := 2
-            lifecycle\requestChildrenClose(node\[1]i64\generation)
+            node\(2)int\failed := 1
+        node\(2)int\pendingDrain -= 1
+        if: node\(2)int\pendingDrain = 0
+            node\(2)int\phase := 2
+            lifecycle\requestChildrenClose(node\(1)i64\generation)
     stopped:
-        if: node\[2]int\phase != 2 || epoch != node\[1]i64\generation || childId < 0 || childId > 1
+        if: node\(2)int\phase != 2 || epoch != node\(1)i64\generation || childId < 0 || childId > 1
             return
         if: node\[]int\stoppedSeen[childId] = 1
             return
         node\[]int\stoppedSeen[childId] := 1
-        node\[2]int\pendingStop -= 1
-        if: node\[2]int\pendingStop = 0
-            node\[2]int\phase := 3
-            events\finished(1 - node\[2]int\failed)
+        node\(2)int\pendingStop -= 1
+        if: node\(2)int\pendingStop = 0
+            node\(2)int\phase := 3
+            events\finished(1 - node\(2)int\failed)
             lifecycle\requestOwnerClose()
     query:
-        events\status(node\[2]int\phase node\[2]int\pendingDrain node\[2]int\pendingStop)
+        events\status(node\(2)int\phase node\(2)int\pendingDrain node\(2)int\pendingStop)
 
 PhasedChildMessage:
     i64: epoch
@@ -224,7 +227,7 @@ A completed write and a terminated child are two distinct events. Here both chil
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 1710 | 75 |
+| LMX | 1785 | 76 |
 | Go | 1233 | 55 |
 | Erlang | 1858 | 52 |
 

@@ -12,7 +12,10 @@ This is a minimal breaker based on consecutive failures. Windowed statistics, co
 
 ## LMX
 
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
+
 ```lmx
+# OCC occurrence selection requires new P0 support; not yet validated.
 BreakerMessage:
     int: now
     @: request
@@ -21,16 +24,16 @@ BreakerMessage:
         until := 0
     return: int
     invoke:
-        if: now < node\[1]int\until
+        if: now < node\(1)int\until
             return: -1
         int: ok := request()
         if: ok = 1
-            node\[1]int\failures := 0
-            node\[1]int\until := 0
+            node\(1)int\failures := 0
+            node\(1)int\until := 0
             return: 1
-        node\[1]int\failures += 1
-        if: node\[1]int\failures >= 2
-            node\[1]int\until := now + 5
+        node\(1)int\failures += 1
+        if: node\(1)int\failures >= 2
+            node\(1)int\until := now + 5
         return: 0
 ```
 
@@ -84,7 +87,7 @@ LMX expresses the state machine through Message state; Go and C# use instance st
 
 | Language | Non-whitespace characters | Nonempty lines |
 | --- | ---: | ---: |
-| LMX | 260 | 19 |
+| LMX | 320 | 20 |
 | Go | 205 | 8 |
 | C# | 200 | 10 |
 

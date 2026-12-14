@@ -10,9 +10,12 @@ The handler accepts a job and answers a status query. Next it receives `beginClo
 
 ## LMX
 
+**Status:** OCC occurrence selection requires new P0 support; this LMX example has not yet been validated with the new syntax.
+
 `submit` returns immediately with 1 if it admitted the job or 0 if it refused it. The worker copies the input and holds the resources it needs during the library call. After releasing them it sends `completed`. Only a successful completion carries a usable value.
 
 ```lmx
+# OCC occurrence selection requires new P0 support; not yet validated.
 # Method submit is nonblocking. The physical blocking call belongs to native L2.
 BlockingClientMessage:
     int: value
@@ -26,41 +29,41 @@ BlockingClientMessage:
         next := 0
         current := 0
     submit:
-        if: node\[2]int\phase != 0 || node\[2]int\active = 1
+        if: node\(2)int\phase != 0 || node\(2)int\active = 1
             events\rejected(1)
             return
-        if: node\[1]i64\next = 9223372036854775807
+        if: node\(1)i64\next = 9223372036854775807
             events\rejected(2)
             return
-        node\[1]i64\next += 1
-        node\[1]i64\current := node\[1]i64\next
-        node\[2]int\active := 1
-        int: admitted := native\submit(node\[1]i64\current value selfAddress)
+        node\(1)i64\next += 1
+        node\(1)i64\current := node\(1)i64\next
+        node\(2)int\active := 1
+        int: admitted := native\submit(node\(1)i64\current value selfAddress)
         if: admitted != 1
-            node\[2]int\active := 0
+            node\(2)int\active := 0
             events\rejected(3)
     completed:
-        if: node\[2]int\active = 0 || token != node\[1]i64\current
+        if: node\(2)int\active = 0 || token != node\(1)i64\current
             return
-        node\[2]int\active := 0
+        node\(2)int\active := 0
         events\finished(token ok value)
-        if: node\[2]int\phase = 1
+        if: node\(2)int\phase = 1
             finishClose()
     beginClose:
-        if: node\[2]int\phase != 0
+        if: node\(2)int\phase != 0
             return
-        node\[2]int\phase := 1
-        if: node\[2]int\active = 0
+        node\(2)int\phase := 1
+        if: node\(2)int\active = 0
             finishClose()
     finishClose:
-        if: node\[2]int\phase != 1 || node\[2]int\active != 0
+        if: node\(2)int\phase != 1 || node\(2)int\active != 0
             return
         native\releaseIdle()
-        node\[2]int\phase := 2
+        node\(2)int\phase := 2
         events\closed()
         lifecycle\requestOwnerClose()
     query:
-        events\status(node\[2]int\phase node\[2]int\active)
+        events\status(node\(2)int\phase node\(2)int\active)
 ```
 
 [Source](examples/lmx/112_external_blocking_adapter.lm3)
@@ -159,7 +162,7 @@ Accepting work and completing it are different events. Here the call eventually 
 
 | Language | Non-whitespace characters | Nonblank lines |
 | --- | ---: | ---: |
-| LMX | 975 | 48 |
+| LMX | 1035 | 49 |
 | Go | 1031 | 37 |
 | Erlang | 1109 | 33 |
 

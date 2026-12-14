@@ -132,7 +132,7 @@ ordinary structural model matches only used fields, by name. See
 <a id="receiver-arities"></a>
 ## Place and value with `int` and `@`
 
-A new atom takes the type of its enclosing Structure. Thus `Struct` determines both fields' type even when `other` has a more specific type. A known name retains its own rules. The walker traverses type Structures and modifiers. A frame variable is visible by name. Graph access requires a complete path such as `Object\int\count`. Repeated occurrences stay separate, as in `Pair\[1]int\second`.
+A new atom takes the type of its enclosing Structure. Thus `Struct` determines both fields' type even when `other` has a more specific type. A known name retains its own rules. The walker traverses type Structures and modifiers. A frame variable is visible by name. Graph access requires a complete path such as `Object\int\count`. Repeated occurrences stay separate, as in `Pair\(1)int\second`.
 
 ```lmx
 Struct:
@@ -327,7 +327,7 @@ permit narrowing admission when the actual type does not establish the
 receiving size requirement. See [canonical types](ARRAY_STORAGE.en.md#array-profiles) and
 [representation](ARRAY_STORAGE.en.md#side-metadata).
 
-A declaration establishes a new place. When CODE executes two distinct variable declarations with the same name at one level, the second is rejected whether or not it supplies a candidate. Use `:=` to update an existing place. Reexecution of one source declaration in a loop/call remains ordinary execution. Same-named ordinary Structure definitions remain distinct indexed occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
+A declaration establishes a new place. Same-named declarations at one level are allowed and remain distinct; when the considered set contains more than one such declaration, an explicit `(i)` is required to select it in a path, Frame, call or named actual. A repeated declaration does not become an assignment; use `:=` to write the selected place. Reexecuting one source form keeps its ordinary behavior. Nested levels retain shadowing. After evaluation, identical Structures and literals also remain separate occurrences. A form with the place in an outer head, such as `x: int: 5`, does not declare int x: in DATA it declares an ordinary Structure x, and in CODE it calls x. [Declarations](LMX_semantics.en.md#receiver-args-only).
 
 A declaration `int: x` without a value stores only the absence description `uninit:int` in the graph; it has no value bytes. An executing call can create and fill its own local x cell while leaving the original record without a value.
 
@@ -481,7 +481,7 @@ Here `state` is a CODE local. Assignment changes it in the current frame. If the
 
 For an ordinary pointer, `@state` addresses the pointer’s own place. For an `lmx` link, `@` addresses the target structure. Taking an address does not extend its lifetime.
 
-In this example `state := @opened` updates the existing variable. Another distinct declaration `@: state` at the same CODE level would be a duplicate. A bare `closed` is an `lmx` link subject to expression grouping. The form `@closed` passes the whole method.
+In this example `state := @opened` updates the existing variable. Another distinct declaration `@: state` at the same CODE level establishes another place; when multiple matches remain, use an explicit `(i)` because `state` without a number is ambiguous. A bare `closed` is an `lmx` link subject to expression grouping. The form `@closed` passes the whole method.
 
 <a id="native-structures"></a>
 ## Native and interpreter frames
@@ -533,29 +533,12 @@ Lexical visibility determines which Structure a name finds. The selected target'
 
 ```lmx
 @: D := (
-    return: int
-    const:
-        Inner(return: 7)
-    end: const
-    Call(return: Inner())
-)
-int: a := 0
-a := D\Call()
-send: exit(exit_code: a; stdout: ""; stderr: "")
-return
-```
-
-This version cannot obtain a result from `Inner()`. Inner's parent is the `const` record, which has no result description. The result-consuming call is rejected before Inner executes. The `return: int` in D describes Call, a direct child of D; it does not describe Inner through the intervening const node. Finding Inner by its bare name does not change that parent.
-
-Now replace only the declaration of D, keeping the lines from `int: a := 0` through `return`:
-
-```lmx
-@: D := (
-    return: int
-    Inner(return: 7)
-    Call(return: Inner())
+    int: a := 1
+    int: a := 2
 )
 ```
+
+These are two distinct declarations with initial values, not a declaration followed by a write. Bare `a` is ambiguous, including on the right-hand side of an assignment; `(1)a := 9` writes to the explicitly selected place. Path selectors use `D\(0)a` and `D\(1)a`.
 
 Without const, Inner is a direct child of D. Its actual DATA now contains `return: int`, so `Inner()` yields 7, a becomes 7, and the program sends exit code 7.
 
@@ -583,10 +566,10 @@ A Structure declaration already binds its name permanently in the frame. When an
     7
 )
 size_t: i := 1
-int: selected := S\[i]int\field
+int: selected := S\(i)int\field
 ```
 
-`S` has two occurrences of `int` separated by a literal `7`. The path `S\[0]int\field` gives 10 and `S\[i]int\field` gives 20 when `i = 1`. In `S\[nextIndex()]int\field` the index computation returning `size_t` runs once. Preparing a call with two declarations of the same variable at the same level fails.
+`S` has two occurrences of `int` separated by a literal `7`. The path `S\(0)int\field` gives 10 and `S\(i)int\field` gives 20 when `i = 1`. In `S\(nextIndex())int\field` the index computation returning `size_t` runs once.
 
 ```lmx
 @: D := (
@@ -598,8 +581,19 @@ int: selected := S\[i]int\field
 int: result := D\Run()
 ```
 
-Here `parent(Run) = D`. The call `D\Run()` fails to compile because its DATA declares the variable `v` twice at one level. Changing the call to `D\Run(v := 5)` gives the same error before the argument is bound or the body runs. Without the call the two fields are accessible through `D\[0]int\v` and `D\[1]int\v`. A different method that does not use `D` can compile with both records present. [Declaration levels](LMX_semantics.en.md#shadowing-levels)
+Two formals with the same label also remain distinct inputs. If `f` has two inputs named `a`, positional call `f(10, 20)` and named call `f((0)a := 10, (1)a := 20)` supply the same places. `f(a := 10)` is ambiguous, while `f((0)a := 10, (0)a := 20)` supplies one place twice. In the author’s control environment after `float: i`, `int: a`, `int: b`, `int: a`, CODE `int: i := 5` is valid and establishes a second place; `(0)i` is float, `(1)i` is int, `b := (1)i` yields 5, and `b := i` is ambiguous. Neither the expected TYPE of `b` nor the RHS TYPE selects an occurrence. Different physical parents alone do not establish different lexical levels.
 
+
+The round-group occurrence number is counted over physical slots of one owner for every field with that name. Fields of another kind and same-named TYPE heads remain in the count; the expected TYPE and callability do not filter slots first. In the control D, `D\(5)field` selects slot 7, while `D\(6)field` is absent although physical slot 6 exists. TYPE remains square: `[n]T` and `[n]@(m)T` retain their separate P0 templates. For a selected occurrence `s\(n)field`, the target P0 template is whole `(n0)field`, with graph `n` in a separate field; `)field` remains attached. The index returns `size_t`.
+
+<a id="path-step-dereference"></a>
+### Dereferencing a path-step result
+
+At operand start, the existing prefix forms `\p` and `\\p` remain, and `\s\p` still means `\(s\p)`. After a value, the first `\` begins the next path step. Each additional `\` dereferences the result of that right-hand step by one level. Thus `s\\field` means `\(s\field)`, and `s\\\field` means `\(\(s\field))`. Depth is local to each step: `s\\p\q` means `(\(s\p))\q`, while `s\p\\q` means `\(s\p\q)`. Prefix dereference on the left in `(\s)\field` has a different order.
+
+An index, call or occurrence selection belongs to the right-hand step before its result is dereferenced. `s\\p[i]` means `\(s\p[i])`, `s\\method()` means `\(s\method())`, and `s\\(i)field` means `\(s\(i)field)`. The reverse order `s\(\p)[i] = (s\\p)[i] = (\(s\p))[i]` selects `p` from `s` inside the group and applies `i` outside. The base, index and call each execute once. The rule applies to reads, place selection, address-taking and ordinary TYPE/access checks; `s\\field := 5` writes through the selected pointer. In the admitted call position, `s\\method: 2` uses the same step as `s\\method(2)` and dereferences the result after its argument. `(s\\method): 2` has an explicitly grouped receiver. This rule does not extend to TYPE.
+
+Once a name has been resolved as a member of the right-hand step, its absence from `s` does not trigger a search for an outer homonym. In `s\(p + k)`, the role of `k` inside the group remains open; the form is not forbidden and no outer fallback is presumed. Actual boundaries remain written: `f(a \\p)` contains one path, while `f(a, \\p)` contains two actuals, the second with double prefix dereference. Their count is not inferred from formal parameters or successful type checking.
 
 <a id="root-entry"></a>
 R0 is a procedural entry without DATA and without user arguments. It receives no artificial D = C binding,
@@ -738,7 +732,7 @@ An anonymous group used as a standalone CODE statement still executes in place u
 <a id="declaration-selection"></a>
 ### Resolve the target, then fill its DATA places
 
-1. Resolve the explicitly named/referenced target by ordinary visibility. Same-named Structures remain distinct and must be selected explicitly by index, for example `S\[1]func()`. Argument types do not choose between them.
+1. Resolve the explicitly named/referenced target by ordinary visibility. Same-named Structures remain distinct and must be selected explicitly by index, for example `S\(1)func()`. Argument types do not choose between them.
 2. Read the DATA declarations in order. Create own inputs for this invocation under [the frame rule](LMX_semantics.en.md#retained-data-frame). Ordinary Structure definitions do not take input positions.
 3. Process the one actual sequence with the common expression/link mechanism, without evaluating unneeded occurrences or repeating effects. Checks possible before effects remain before them; processing resumes after a computed lmx becomes available.
 4. Fill the already determined places by index. A named actual selecting the current position also advances the positional counter. Naming a different position disables further positional supply; it never restarts. Unknown names, repeated supply of a place and excess actuals are errors.
@@ -752,14 +746,15 @@ A signature-constrained pointer maps its public labels to the known target posit
 
 | Source/condition | Required behavior |
 | --- | --- |
-| Two same-named Structures with compatible inputs | Explicit occurrence index; no selection by arity or input types |
+| Two same-named Structures with compatible inputs | Explicit `(i)` selector in the call, e.g. `S\(1)func()`; no selection by arity or input types |
+| Two formals named `a` | `f(10, 20)` is equivalent to `f((0)a := 10, (1)a := 20)`; `f(a := 10)` is ambiguous; supplying `(0)a` twice is an error |
 | `f(S)` where S is data | Group S within its own boundary and supply one actual under the selected place contract |
 | `f(@S)` | One whole structural pointer |
 | `f((a b))` | One multi-field group; its fields do not become outer actuals |
 | `f(makeLmx())` | Producer runs once; process its lmx result before continuing |
 | `f(a := 1, b := 2)` in a,b order | Named supply also advances positional order |
 | `f(b := 2, 1)` for a,b inputs | Positional supply after an out-of-position name is rejected |
-| Two written same-level variable declarations x | Reject before treating them as selectable frame positions |
+| Two written same-level places named x | Keep both; bare `x` is ambiguous and explicit `(i)` selects one |
 | Same source declaration runs again in a loop | Normal repeated execution of that declaration |
 | A sibling is called with the same header | Explicit supply or autofill gives the sibling an own formal. The caller retains its own input after return. |
 
@@ -810,15 +805,16 @@ When removing an obsolete `private` wrapper, update field paths. For `context: i
 Source lookup does not merge namespaces or modify the lexical graph. Explicit paths retain their targets, and actual parent links are unchanged. Interpreter and native use the same declaration, source and place rules; native bridge locals do not become an extra language caller.
 
 <a id="shadowing-levels"></a>
+<a id="same-level-repetition"></a>
 ### Declaration levels and repeated execution
 
-When CODE executes a second distinct declaration of the same variable name at the same level, it raises an error even if the types agree or the initializer is omitted. Assignment to an existing place uses `:=` or another admitted assignment operation. The former last-declaration-wins and same-level redeclaration-as-write rules are removed.
+Same-named declarations at one level are allowed and remain distinct declarations; a second one does not become an assignment. If the considered set contains more than one declaration with that name, an explicit `(i)` is required to select it in a path, Frame, call or named actual. A bare name is ambiguous, including on the right-hand side of an assignment. In DATA, `int: a := 1` and `int: a := 2` are two declarations; `(1)a := 9` writes the selected place. [Formal and named-actual examples](#selection-examples) show positional and named supply without type-based selection.
 
 An own declaration in a nested lexical level creates its own place and shadows the visible outer declaration. Sequential visibility remains: before that declaration is reached, lookup uses already visible bindings. After leaving that nested level the outer place is visible again. A future declaration is not hoisted into an earlier use.
 
-This restriction concerns distinct **source declarations**. Executing one declaration again in a loop, executing a retained declaration form again, or invoking the same method in another activation is not a duplicate declaration. Initializer timing follows the existing contract. Separate calls get their own places.
+Executing one source declaration again in a loop, executing a retained declaration form again, or invoking the same method again does not create a new source declaration. Initializer timing follows its ordinary contract. Separate calls get their own places.
 
-Same-named ordinary Structure definitions remain legal and retain distinct indexed occurrences. They are not frame variables. Access/call selects the intended occurrence explicitly, such as `S\[1]func()`; neither a last declaration nor argument-type selection resolves the name.
+Same-named ordinary Structure definitions remain legal and retain distinct indexed occurrences. They are not frame variables. Access/call selects the intended occurrence explicitly, such as `S\(1)func()`; neither a last declaration nor argument-type selection resolves the name.
 
 <a id="inline-declaration-control"></a>
 In the [control example](LMX_semantics.en.md#inline-declaration-control), the new local `missing` has no actual, initializer, or available lexical/contextual source. `int: seen := missing` rejects the distinct `uninit:int` type; initializer 9 permits consumption while outer x stays 5. This is a negative control for absent sources. An empty source-graph record does not itself cancel binding to an initialized active lexical DATA place; the [frame-value example](examples/dynamic_binding/008_frame_value_binding.lm3) provides the positive omitted-actual control.
@@ -854,7 +850,7 @@ is first needed, the common mechanism evaluates the stored initializer and retai
 place. Later reads use that place's current value rather than invoking the initializer again; reexecution of that same original
 declaration can obtain and assign a new value under its existing contract.
 
-A second same-level source declaration is forbidden. A resulting reference does not automatically call its referent. For `@: fptr := getFuncPtr()`, the explicit call `fptr("hello world")` first obtains the pointer as
+A second distinct declaration at one level establishes another place; when the considered set contains multiple matches, bare-name access is ambiguous and requires explicit `(i)`. A nested declaration continues to shadow outer names. A resulting reference does not automatically call its referent. For `@: fptr := getFuncPtr()`, the explicit call `fptr("hello world")` first obtains the pointer as
 needed and then calls the selected function. A direct source path only inspects the written source record;
 it neither obtains a transformed namespace result nor runs a method. A computed declaration `int: field := f()` is
 stored at `D\int\field`.
@@ -863,12 +859,11 @@ DATA variables, const and Structure/callable declarations become visible from th
 the branch. Previously written code does not resolve a bare name to a later declaration; a written forward reference
 or cycle is built only by direct hops from an accessible base over fields/slots, e.g.
 
-`S\[n]x`; the ordinary graph builder collects those fields.
+`S\(n)x`; the ordinary graph builder collects those fields.
 
-At entry the runtime binds arguments and starts CODE. Binding determines the role of a head. Reexecuting
-the same `int: x := bump()` performs its required computation. A separate declaration of `x` at the same level is an error. Same-named graph fields can be selected by `S\[index]field`, with `index` returning `size_t`.
+At entry the runtime binds arguments and starts CODE. Binding determines a head's role. Reexecuting one source `int: x := bump()` performs its required computation. Same-named declarations at one level are allowed; when the considered set has more than one, explicit `(i)` selection is required. A path to a repeated field is written `S\(index)field`, where `index` returns `size_t`.
 
-Bare x and `@x` select the place established by binding: an own place for an ordinary actual, autofill, or preserved
+When `x` is unique or explicitly selected, `x` and `@x` select the place established by binding: an own place for an ordinary actual, autofill, or preserved
 fallback without an active lexical owner, the retained place of an active outer DATA owner, or the caller's real place for transparent contextual binding. Own selected values/descriptions remain independent
 of later source-field replacement without deep-copying referenced objects.
 

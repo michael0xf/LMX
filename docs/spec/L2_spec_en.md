@@ -67,7 +67,7 @@ The graph builder uses the common grouper and knows every kernel operator. Acros
 
 An uninitialized scalar has only a TypeRef. An initializer that depends on a call remains available until execution. Its known argument subexpressions are folded in the same way.
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 During a call, the selected Structure performs the CODE role, and its actual parent performs the DATA role ([§11](#call-receivers)). The translator or interpreter examines DATA for root declarations and their `context`, `required`, `const`, `immutable`, and `independent` modifiers. Variables declared through these modifiers are also root-level ones. A nested receiver is executed only when its consuming operation's contract requires it. [Processing DATA declarations](LMX_semantics.en.md#data-root-declaration-execution).
 
@@ -433,7 +433,7 @@ Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
 receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
-for example `owner\[1]method()`. Actual types or alternative readings do not
+for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
 
 The built-in launch forms retain their explicit inputs:
@@ -516,8 +516,7 @@ overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.
 
 The visible name/path selects a concrete target; same-named Structure
 occurrences require an explicit index. The target's DATA variable places and
-order are known before filling them. Two same-named variable declarations at
-one level are an error, not a last-wins overlay. Reexecuting one source
+order are known before filling them. Two same-named declarations at one level remain separate places; a bare name is ambiguous when both are in the considered set, and explicit `(i)` selects one. Reexecuting one source
 declaration in a loop or another call is distinct from duplicate declaration.
 
 There is one common argument sequence, not W/E candidates. Type-driven `lmx`
@@ -625,7 +624,7 @@ that coincidence does not select it. For example, with reference inputs `a`, the
 `g(b := int: a := producer())` explicitly supplies the declaration to `b`, retaining its internal
 name `a`. Neither transfer runs `next()` or `producer()`.
 
-Executing the accepted declaration form extends the root namespace of the receiving execution. The first reached execution establishes its typed place; later executions update that same place as execution of that one original declaration and reevaluate its RHS. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+Executing the accepted declaration form extends the root namespace of the receiving execution. The first reached execution establishes its typed place; later executions update that same place as execution of that one original declaration and reevaluate its RHS. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition).
 
 The binding holding the accepted form is not replaced by the value it produced. In the iteration example, `body()` reads and writes the established `item` directly; entering the body or reading `item` does not call `numbers\next()` again.
 
@@ -649,16 +648,16 @@ A method's body is consumed after its owner's DATA has been completed. It may th
 
 Visibility is checked at the reached use, not by executing a method while its DATA declaration is being built. [Full rule](LMX_semantics.en.md#declaration-visibility).
 
-A direct path such as `S\[i]field` from an available `S` can link to a later field during clean-graph construction. In CODE a declaration introduces a local name when reached. A branch-local name stays within its branch.
+A direct path such as `S\(i)field` from an available `S` can link to a later field during clean-graph construction. In CODE a declaration introduces a local name when reached. A branch-local name stays within its branch.
 
 <a id="shadowing-levels"></a>
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
+shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
 an earlier outer-name use. Same-named ordinary Structure definitions may coexist
-and require explicit occurrence indexing; this does not admit duplicate variables.
+and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one.
 Explicit graph paths retain their visibility/access and do not execute a selected
 initializer merely by reading its record.
 
@@ -769,7 +768,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\(index)field` accepts any expression returning `size_t`. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition).
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -850,12 +849,12 @@ consumption: `u16(256)` into `u8` can fail its range check. A primitive write do
 extra automatic `satisfies` call or rerun all user tests merely because it changes a value.
 
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
+shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
 an earlier outer-name use. Same-named ordinary Structure definitions may coexist
-and require explicit occurrence indexing; this does not admit duplicate variables.
+and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one.
 Explicit graph paths retain their visibility/access and do not execute a selected
 initializer merely by reading its record.
 
@@ -927,7 +926,7 @@ has no arbitrary numerical cap. An ordinary Structure call used as an expression
 value described by `return` in its actual parent DATA; neither fncall nor separate substituted
 DATA is required. Structural declaration names themselves are not mutable reference variables.
 
-`@: ptr := @method` declares a new pointer place initialized with the address of the known method Structure. `ptr(args)` invokes its stored target; `ptr := @otherMethod` updates that pointer place under its existing type requirement. Executing a second declaration of ptr at that level in CODE is an error.
+`@: ptr := @method` declares a new pointer place initialized with the address of the known method Structure. `ptr(args)` invokes its stored target; `ptr := @otherMethod` updates that pointer place under its existing type requirement. A second declaration of ptr at that level in CODE creates another place; bare `ptr` is ambiguous when both are candidates, so explicit `(i)` is required.
 
 A value already held in a pointer variable is passed as that value, without adding another address operator.
 
@@ -1078,7 +1077,7 @@ The machine profile retains grouping, arithmetic, comparisons, logic, bitwise op
 `++/--`, indexing, and ordinary control flow. `=` compares and `:=` writes an already known place;
 a colon form declares or calls under its role. Overflow and raw indexing follow the machine
 contract, not L3 guarantees. `a[i][j]` addresses a rectangular multidimensional Array;
-`a[i]\[j]` follows a reference to a separate Array, while `s\[N]field` selects a source name
+`a[i]\[j]` follows a reference to a separate Array, while `s\(N)field` selects a source name
 occurrence. [Expressions, assignment and demand](LMX_semantics.en.md#assignment-inside-expression).
 
 <a id="lowlevel-sync"></a>

@@ -51,7 +51,7 @@ removed; `node` remains lexical.
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `int: x := 2 + 2` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 Import, copying, merging, argument binding, and expression planning do not rewrite their source
 receiver records. Ordinary explicit graph assignment can replace any receiver structure,
@@ -538,7 +538,7 @@ In `int: x := 10` the `int` Structure contains the slot named `x`, pointing at t
 In `int: x := f()` the same path `S\int\x` reaches the written initializer without executing it.
 Namespace consumption obtains the result separately. Retain every type and modifier step during
 construction, serialization and reload. With two separate `int` Structures select the occurrence
-explicitly, e.g. `S\[1]int\x`.
+explicitly, e.g. `S\(1)int\x`.
 
 **P01 — resolved by the author, 2026-11-21.** `uninit:T` is its TypeRef alone:
 `sizeof(value) = 0`. There is no inner T record, preallocated T cell, unwritten T payload, or
@@ -662,7 +662,7 @@ Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
 receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
-for example `owner\[1]method()`. Actual types or alternative readings do not
+for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
 
 The built-in launch forms retain their explicit inputs:
@@ -734,8 +734,7 @@ overload selection or an evaluator for DATA. [Signature contract](LMX_semantics.
 
 The visible name/path selects a concrete target; same-named Structure
 occurrences require an explicit index. The target's DATA variable places and
-order are known before filling them. Two same-named variable declarations at
-one level are an error, not a last-wins overlay. Reexecuting one source
+order are known before filling them. Two same-named declarations at one level remain separate places; a bare name is ambiguous when both are in the considered set, and explicit `(i)` selects one. Reexecuting one source
 declaration in a loop or another call is distinct from duplicate declaration.
 
 There is one common argument sequence, not W/E candidates. Type-driven `lmx`
@@ -802,12 +801,12 @@ Direct paths from already available Structures can link to later fields and form
 A variable, including a reference to a callable, is visible from its declaration.
 Until an inner declaration is reached, ordinary outer lookup applies.
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
+shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
 an earlier outer-name use. Same-named ordinary Structure definitions may coexist
-and require explicit occurrence indexing; this does not admit duplicate variables.
+and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one.
 Explicit graph paths retain their visibility/access and do not execute a selected
 initializer merely by reading its record.
 
@@ -914,9 +913,9 @@ computed from the source (the author's clarifications of 2026-11-30).
 
 <a id="named-field-lookup"></a>
 Named lookup follows the physical slot/name association. Same-named ordinary
-Structure definitions retain their occurrences: `S\[N]field` selects the Nth,
+Structure definitions retain their occurrences: `S\(N)field` selects the Nth,
 counted from zero. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE;
-there is no last-variable or same-level-update declaration rule. Reexecuting one
+a second distinct declaration creates another place; assignment to an existing place remains explicit. Reexecuting one
 source declaration remains distinct from adding another declaration. The raw
 pointer-array store changes the address held in a slot, so its existing field
 name remains with the slot. A named typed-place store retains type and changes
@@ -1042,7 +1041,7 @@ An activation retains its namespace, selected values/descriptions or places, and
 control state. Ready own values use ordinary value/reference copying; computed descriptions
 remain deferred until demanded. Once a place is initialized, later reads reuse its current value;
 they do not call that initializer again. A repeated execution of the same source declaration or a new dynamic
-expression evaluation performs its own required computation; executing a second distinct declaration of that variable at the same level in CODE is an error. There is no eager pass over defaults,
+expression evaluation performs its own required computation; a distinct declaration of that variable at the same level in CODE creates a separate place; ambiguous access requires explicit `(i)`. There is no eager pass over defaults,
 automatic executable-graph copy, permanent source-result cache, or copied environment. Ordinary activation
 values and selected bindings are not a materialized namespace/program graph. Local declarations are sequential; source-path access remains explicit
 and does not execute a computed declaration. Passed declaration forms and their associated body
@@ -1085,7 +1084,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\(index)field` accepts any expression returning `size_t`. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition).
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -1308,7 +1307,7 @@ with different ordinary ownership:
 | External name transparently denoting caller | Caller x becomes 9 immediately | Caller cell |
 | Retained fallback copy | Copy becomes 9; source stays 5 | Own activation cell |
 
-All three activation places have language type T. During execution, `const` protects a frame or namespace binding. A direct assignment selects a place of the clean graph, and the place has a type. `D\int\x := v` and `D\[n]int\x := v` are a write into the clean graph: the field with its declared type receives the value. It differs from a write of a frame variable in that the latter is not published to the graph. `D[n] := p`, with D admitted as a raw `[]@` view, is the physical array write: into a cell, which holds an address in a Structure; the address and index undergo the ordinary array-store checks for that execution mode. An assignment stores a value into the selected place and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. The next traversal reads the value from that slot.
+All three activation places have language type T. During execution, `const` protects a frame or namespace binding. A direct assignment selects a place of the clean graph, and the place has a type. `D\int\x := v` and `D\(n)int\x := v` are a write into the clean graph: the field with its declared type receives the value. It differs from a write of a frame variable in that the latter is not published to the graph. `D[n] := p`, with D admitted as a raw `[]@` view, is the physical array write: into a cell, which holds an address in a Structure; the address and index undergo the ordinary array-store checks for that execution mode. An assignment stores a value into the selected place and does not change the type of the place; the translator, the interpreter and native L3 track it by `satisfies`, native L2 does not do this automatically, and such a store checks no modifiers. The next traversal reads the value from that slot.
 
 For receiving inputs iteration/body, the accepted form
 `iterate(int: item := numbers\next(); (item *= 2))` transfers two Structures. At transfer, next

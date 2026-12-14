@@ -37,7 +37,7 @@ In the actual parent's DATA, `x` occupies an input position. In CODE it declares
 
 The graph builder uses the common grouper and knows every kernel operator. Across DATA and CODE it folds every subexpression whose operands are known and whose built-in operations give a defined result. A finished primitive occupies a `{type value}` record. Thus `int: x := 2 + 2` yields a leaf `x` holding `{int 4}`. Both `x := 2 + 2` and `f(2 + 2)` already contain `4`. The write to `x` and the call to `f` await execution. In `f() + (2 + 2)` the remaining addition uses the call result and `4`. Variables and user operators are handled at execution. [Primitives in the graph](LMX_semantics.en.md#primitive-graph-values).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 The interpreter and translator in separate L3 Threads prepare process-wide tables for primitive, pointer and Array types. The descriptors used by finished graph records must be available before compilation. Each user Structure serves as its own type in its graph. For Structures, `satisfies` checks the contents required by the consumer. [Shared descriptions and local Structures](LMX_semantics.en.md#process-type-context).
 
@@ -288,8 +288,7 @@ the same receiving `context` and binding rules, and removal of sub/fncall does n
 
 The visible name/path selects a concrete target; same-named Structure
 occurrences require an explicit index. The target's DATA variable places and
-order are known before filling them. Two same-named variable declarations at
-one level are an error, not a last-wins overlay. Reexecuting one source
+order are known before filling them. Two same-named declarations at one level remain separate places; a bare name is ambiguous when both are in the considered set, and explicit `(i)` selects one. Reexecuting one source
 declaration in a loop or another call is distinct from duplicate declaration.
 
 There is one common argument sequence, not W/E candidates. Type-driven `lmx`
@@ -301,12 +300,12 @@ admission and existing implicit binding act on that selected target; they do
 not search for another declaration. [Current rule](LMX_semantics.en.md#declaration-selection).
 
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
+shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
 an earlier outer-name use. Same-named ordinary Structure definitions may coexist
-and require explicit occurrence indexing; this does not admit duplicate variables.
+and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one.
 Explicit graph paths retain their visibility/access and do not execute a selected
 initializer merely by reading its record.
 
@@ -324,7 +323,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\(index)field` accepts any expression returning `size_t`. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition).
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -1883,7 +1882,7 @@ the roles `data` and `code`,
 the parser tree is not expanded). The registry of data is
 `lmx_graph_data_find`: the records of a data level that declare a name are read whole at every consultation, with no
 table; one record answers, with two or more the name without an index answers nothing (answer 3), and an occurrence is
-chosen by the path `s\[N]name`; slice355's string encoding of the step is replaced in slice388 by the structural
+chosen by the path `s\(N)name`; slice355's string encoding of the step is replaced in slice388 by the structural
 representation below. The path step and the atom are `lmx_graph_step`, `lmx_graph_step_place` (the kernel
 export, 43 names) and `lmx_graph_atom_target`: the atom of a declaration's tail is not bound when the declaration
 is executed and the slot is not rewritten, while the name of the atom is looked up when a path goes through it --
@@ -1995,7 +1994,7 @@ continues into its fields, and the `parent` of `Struct2` itself -- its place in 
 slot of the atom is rewritten by index (`Struct1[0] := …`), and a mutable reference is declared by a receiver
 (`Model: @: ptr knownModel`). The dump prints the tree -- the atom, not the referent. All names — variables, const, named Structures and callables — are visible from their declaration onward on the
 lexical level and below; bare-name two-way visibility is removed (author clarification). A written forward reference
-or cycle is built by direct hops from an accessible base over fields/slots, e.g. `S\[n]x`, and is collected by the
+or cycle is built by direct hops from an accessible base over fields/slots, e.g. `S\(n)x`, and is collected by the
 ordinary clean-graph construction; a cycle of such hops is no error. The data stands before the code in every form: the
 two-argument launch is `call: data code`. A Structure launched over itself -- `call(code)` and the root of
 a unit -- has no rules of its own: its forms are read in both roles by the general rules, and an uncertainty is an

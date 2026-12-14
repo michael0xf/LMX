@@ -1,6 +1,6 @@
 # Prefix types, declarations and square initializers
 
-The complete requirement heads a Structure. It determines the type of each new atom in that Structure, including user-defined types. Existing names retain their ordinary bindings. P0 preserves the Structure, including its head and nesting. A named initializer uses `:=`. An anonymous Array accepts a square initializer directly.
+A complete requirement is a Structure head and determines each new atom type, including user-defined types. Existing names retain their bindings. P0 preserves the Structure, head and nesting. A named initializer uses `:=`; an anonymous Array accepts a square initializer.
 
 ```lmx
 int:
@@ -15,7 +15,7 @@ Struct:
     b := a
 ```
 
-Here `a` and `b` have type `int` in the first example and `Struct` in the second. The RHS must be admitted to that type. An uninitialized field still belongs to its Structure. A user-defined type need not recursively construct a value for each such field. Within a call the walker visits type Structures and modifiers to expose their declared variables. The graph path includes both, as in `D\const\int\x`. Repeated heads are separate occurrences, as in `Pair\[1]int\second`.
+Here the fields take their types from their heads, and each RHS must be admitted. An uninitialized field still belongs to its Structure; a user-defined type need not recursively construct it. The call walker visits TYPE Structures and modifiers, so graph paths include them, as in `D\const\int\x`. Repeated heads remain separate occurrences, as in `Pair\(1)int\second`.
 
 All Array and pointer type constructors are prefixes, including in a standalone
 TYPE expression with no colon or declared name. Here `type` stands for a type
@@ -23,7 +23,7 @@ description or a name in the indicated role.
 
 - `[5]type` is the Array type with extent 5 and element type `type`.
 - `type[5]` selects physical index 5 of an existing value.
-- `struct\[5]type` selects occurrence 5 of the field named `type` in `struct`.
+- `struct\(5)type` selects occurrence 5 of the field named `type` in `struct`.
 
 `type[n]: args` uses `type[n]` as an indexed call head. The ordinary index
 selects the callable from `type`, and `args` follow its ordinary call contract.
@@ -36,9 +36,9 @@ of the existing `type`. The consumer
 and the written boundary select the role before execution. `@: name` retains
 its universal-reference contract.
 
-A primitive, pointer or Array uses a shared descriptor for its complete type. Every mention of `@[]int` or `@[N]int` establishes the target Array type as well as the pointer type. A pointer declaration alone creates no target Array. A Structure is its own type. Admission by structural `satisfies` preserves the declared requirement of the receiving variable. A constructor takes its complete type from the normalized head. Initializer length, row boundaries and reserve never specialize it. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
+Primitives, pointers and Arrays use complete shared descriptors; `@[]int` and `@[N]int` include the target Array type. A pointer declaration alone does not create that Array. A Structure is its own type, and structural `satisfies` preserves the receiving requirement. Constructors use normalized heads, not initializer length, row boundaries or reserve. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
 
-This chapter explains how declarations distinguish type requirements, names, and initializers. It supplements the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [worked guide](LMX_semantics_guide.en.md#receiver-arities), and [complete type contract](CORE_SEQUENCES_REGEX.en.md#types).
+See the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [complete type contract](CORE_SEQUENCES_REGEX.en.md#types), and [computed TYPE and occurrence templates](#computed-type-templates).
 
 <a id="dynamic-computed-type"></a>
 <a id="context-computed-type"></a>
@@ -119,7 +119,7 @@ There is no separate declaration tail meaning “allocate N elements”. An expl
 
 For a new name, `name := initializer` initializes the place with the head’s requirement. A known name follows its existing contract. The square group after the colon in an anonymous declaration supplies its initializer directly.
 
-For a type admitting absence, such as a typed pointer, an omitted initializer may leave zero payload bytes; it does not manufacture null. An admitted literal `0` pointer initializer constructs null under that initializer contract. Array declaration always constructs its instance descriptor in value: `uninit:Array` does not exist. Fixed storage may contain primitive element values that are not yet initialized. TYPE inspection neither executes a written initializer nor constructs an instance. DATA/CODE placement, const/immutable places and admission keep their ordinary rules. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE; reexecution of one source declaration is not another declaration. Same-named Structures may coexist and are selected by occurrence index.
+For a type admitting absence, such as a typed pointer, an omitted initializer may leave zero payload bytes; it does not manufacture null. An admitted literal `0` pointer initializer constructs null under that initializer contract. Array declaration always constructs its instance descriptor in value: `uninit:Array` does not exist. Fixed storage may contain primitive element values that are not yet initialized. TYPE inspection neither executes a written initializer nor constructs an instance. DATA/CODE placement, const/immutable places and admission keep their ordinary rules. Distinct same-level variable and Structure declarations remain separate. When the considered set contains multiple matches, bare-name selection is ambiguous and explicit `(i)` is required; reexecuting one source declaration does not create another declaration. See [same-level repetition](LMX_semantics.en.md#same-level-repetition).
 
 The square constructor admits each element against the complete left requirement
 and retains its actual value, reference identity and supported storage profile.
@@ -661,3 +661,10 @@ Ordinary pointer RHS and numeric address candidates follow existing pointer admi
 The Array's primary instance descriptor is in its value. A View's separately required access context is available through its **system parent**. Ordinary construction and deep merge build a derived access context; copy transfers prepared field addresses with shared original targets. Their respective contracts preserve required source/owner relationships, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
 
 This distinction preserves all prefix type forms and the TypeRef ABI above. New `[op ...]` grammar is documented in [the bracket contract](BRACKET_SUBPARSER.en.md); complete algebra, result, View and execution contracts are in [the tensor specification](TENSOR_EXPRESSIONS.md).
+
+<a id="computed-type-templates"></a>
+## 10. Computed TYPE templates and occurrence selection
+
+For a computed square prefix, the P0 target keeps a whole system NAME template in the square Structure head and each written expression graph in a separate editable field. Thus `[n]field` has head `[n0]field` plus field `n`, and `[n]@(m)T` has head `[n0]@(n1)T` plus fields `n` and `m` in written order. P0 preserves this shape and does not compute the expressions or decide whether the consumer will read TYPE or select an occurrence. A Builder may fold a numeric TYPE into a ready descriptor, so a concrete TYPE need not retain an extra empty Structure.
+
+`[]@char` keeps its exact NAME without counter fields, has the absent-size axis `absent_size`, and does not use `v` as a counter. `[0]@char` is the separate zero-axis form. In `[n]@A\B: v`, the first P0 NAME is `[n0]@A` with field `n`; `\B` and Frame `B` with body `v` remain next, while the TYPE consumer applies the prefix to the full base `A\B`. Different qualified bases are not merged by their first head alone. This description does not extend existing user-defined base or S3b limits; internal qualified TypeRef representation and interning remain open. `@Calls\Host` without a computed part keeps its existing contract. See [path grammar](LMX_grammar.en.md#paths) and [square-Structure acceptance](BRACKET_SUBPARSER.en.md#square-occurrence-graph).

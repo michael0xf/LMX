@@ -73,7 +73,7 @@ In an argument list, an lmx-link target is processed within its own region under
 
 Lowering preserves the graph for the walker and `sys	oLmx`. A graph field can be selected by position or through the common name table. A typed primitive needs no additional wrapper. [L2 projection](L2_spec_en.md#interpretable-tree).
 
-The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The ordinary `[i]name` selector distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
+The common slot-address-to-name table records the spelling of a number in an expression. The spellings `7` and `0x7` are distinct names. Replacing an intermediate `literal_spelling` with a numeric record preserves the name. The occurrence selector `(i)name` distinguishes duplicate names in `Numbers: 7 7`. A standalone numeric result takes its canonical spelling, such as `4` for `2 + 2`. A declared field `x` retains the name `x`.
 
 Lowering `sys\indexof(field parent)` finds the unique reference occurrence and returns its physical
 index; absence or ambiguity is an error. `sys\indexof(field index parent)` selects occurrence index,
@@ -162,7 +162,7 @@ Resolve the target Structure first; its actual `parent(C)` supplies DATA and
 result requirements. An ordinary method call is `C()` / `C(args)` or the
 receiver form `C: args`; a bare atom is a `lmx` link, not an implicit call.
 Same-named Structures remain distinct and require explicit occurrence selection,
-for example `owner\[1]method()`. Actual types or alternative readings do not
+for example `owner\(1)method()`. Actual types or alternative readings do not
 select another same-named method.
 
 The built-in launch forms retain their explicit inputs:
@@ -257,17 +257,17 @@ An explicit value replaces its default source in the working namespace. A ready 
 An explicit path in the source graph reads the written form. For example, `int: field := f()` remains a Structure `int`, accessible as `D\int`; reading it does not execute `f()`. In contrast, consuming local `fptr` from `@: fptr := getFuncPtr()` obtains its initializer's value. A subsequent `fptr("hello world")` invokes that target. Merely mentioning the reference does not invoke it.
 
 DATA declarations are visible from their declaration onward in their lexical DATA scope and subordinate DATA scopes. Reached CODE locals are visible in their own activation and its nested control blocks, not captured by another called CODE Structure.
-A direct path such as `S\[i]field` from an available `S` can link to a later field during clean-graph construction.
+A direct path such as `S\(i)field` from an available `S` can link to a later field during clean-graph construction.
 CODE introduces a local name on reaching its declaration. The current Structure supplies the requirement for an unknown atom. A known name keeps its meaning. Namespace traversal visits type levels and modifiers. Graph paths retain them, as in `S\int\x` for `int: x := 1` in `S`. A branch-local name stays within that branch.
 
 <a id="shadowing-levels"></a>
 A variable declaration in a genuinely nested scope creates its own place and
-shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a
+shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a
 later call follows that declaration's ordinary initialization/update contract;
 it is not a second source declaration. On leaving the inner scope the outer
 place and its binding policy remain. A future local declaration does not mask
 an earlier outer-name use. Same-named ordinary Structure definitions may coexist
-and require explicit occurrence indexing; this does not admit duplicate variables.
+and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one.
 Explicit graph paths retain their visibility/access and do not execute a selected
 initializer merely by reading its record.
 
@@ -346,7 +346,7 @@ Import exposes eligible root constant declarations by reference and retains
 their original owners. Ordinary Structure definitions and constant signature
 names are eligible; mutable variables are not. An import nested in another
 consumer supplies only that consumer. Copy and merge do not inherit import's
-const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\[index]field` accepts any expression returning `size_t`. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE.
+const filter. The pure graph retains all repeated Structures and literals. For same-named fields, `struct\(index)field` accepts any expression returning `size_t`. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition).
 
 Copy transfers **the addresses held in source storage slots** to destination
 slots. It neither copies the addresses of the slots nor clones their typed
@@ -409,9 +409,9 @@ The common kernel's required table of completed directed TYPE-pair checks is sep
 
 Different field order cannot be reduced to identity ordinals; reading, address-taking, and explicit writes to the original graph follow that same correspondence.
 
-A variable declaration in a genuinely nested scope creates its own place and shadows an outer name. A call rejects two distinct variable declarations of the same name at one level in its DATA or CODE. Reaching one original declaration again in a loop or a later call follows that declaration's ordinary initialization/update contract; it is not a second source declaration. On leaving the inner scope the outer place and its binding policy remain. A future local declaration does not mask an earlier outer-name use.
+A variable declaration in a genuinely nested scope creates its own place and shadows an outer name. Distinct same-level declarations with the same name remain separate places; when the considered set contains more than one, bare-name access is ambiguous and explicit `(i)` is required. See [the current repetition rule](LMX_semantics.en.md#same-level-repetition). Reaching one original declaration again in a loop or a later call follows that declaration's ordinary initialization/update contract; it is not a second source declaration. On leaving the inner scope the outer place and its binding policy remain. A future local declaration does not mask an earlier outer-name use.
 
-Same-named ordinary Structure definitions may coexist and require explicit occurrence indexing; this does not admit duplicate variables. Explicit graph paths retain their visibility/access and do not execute a selected initializer merely by reading its record.
+Same-named ordinary Structure definitions may coexist and repeated same-level declarations remain separate; a bare-name use is ambiguous when several occurrences match, and explicit `(i)` selects one. Explicit graph paths retain their visibility/access and do not execute a selected initializer merely by reading its record.
 
 The map contains no runtime names and does not keep its graph alive.
 

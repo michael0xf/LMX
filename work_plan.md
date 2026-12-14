@@ -52,7 +52,12 @@ TYPE из C-реестра и отдельной постоянной привя
 уровня кадра действует [уточнение 13 декабря](#occurrence-selection-20261213).
 [Объявления под TYPE](docs/spec/LMX_semantics.ru.md#computed-type-head) · [Поиск ссылок в P3](design/stage-3-translator/P3-BINDING.md)
 
-Для p03 ожидаются 1507 и 2, для p04 — 120 и 120, для p14 — 1. [Проверка `PlacesCheck`](#kernel-2-places).
+[Наблюдения по кадрам](#kernel-2-frame-comparison) · [Проверка `PlacesCheck`](#kernel-2-places).
+
+<a id="kernel-2-frame-comparison"></a>
+## Сравнение собственных кадров вызова
+
+Для p03 ожидаются 1507 и 2, для p04 — 120 и 120, для p14 — 1.
 
 На `cd4808de49e60446e894e8d646a3f0a70925250d` проверены p03/p04/p14 из прежних
 фикстур Fable с переводом инициализаторов на `:=`. TinyCC и все четыре процесса

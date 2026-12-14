@@ -169,7 +169,7 @@ margin :[3]double [1.5 2.5 3.5]
 
 The variable `x` receives the value `1.5`, while `pending` has only its declared type, `double`. This state is called typed absence.
 
-The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. In LMX a number written in the source is an untyped constant. Such constants have special TYPE descriptions. For example, `5` denotes a value. The declaration specifies the type of the place that will hold it.
+The [C99 rules](LMX_grammar.en.md#numbers) govern the spelling of numbers. A source numeral retains its typed spelling until the representation of its value is selected. In `x :ldouble 0.1`, the declaration supplies the representation, so the initializer is read directly at `ldouble` precision. A suffix such as `f` or `L` specifies the precision of the literal itself. A later conversion follows the usual admission rules.
 
 In `a :[2][2]double [2 0; 0 4]`, the element type is already given on the left, so representable literals on the right initialize double elements directly. No intermediate int Array is built for later conversion. This rule applies to the written initializer; an already computed numeric value retains its own type.
 
@@ -190,9 +190,9 @@ A numeric constant under `const` with a finished record is also known to the bui
 
 #### Literals and field names
 
-A number in an expression is an untyped numeric constant of the language until the receiving type is selected. Its graph record has a special TYPE and value bytes. For example, the `7` in `n + 7` is stored as a decimal literal. The literal description accounts for the form of the numeral and its numeric representation. When the receiving type is known, the finished value is recorded with that type under the admission rules.
+While an expression awaits selection of a numeric representation, its numeral remains a typed spelling in the graph. The value of a parser record of type `literal_spelling` points to the full text, including radix notation and suffix. The same applies to a standalone `0.1` whose representation has yet to be selected.
 
-The parser's intermediate `literal_spelling` record holds a pointer to the text of the numeral. For a representable number the builder replaces this with a value record whose description captures the literal family (`decimal`, `hex` or `octal`) and numeric representation. A number outside the supported representations retains its spelling for a diagnostic on use.
+When a direct initializer has a known destination type, the builder reads the original spelling under the admission rules and creates the destination's value record. A ready machine value keeps its actual type. In particular, consuming a ready C99 `double` uses the applicable admission or explicit conversion.
 
 A standalone occurrence of a number has its own name, the full literal spelling including radix notation and suffix. When the builder replaces the intermediate record with a numeric value, it explicitly transfers this binding to the new value address in the common name table. The spellings `7` and `0x7` are distinct keys even when their numeric values coincide. A [string key](#field-name-keys) such as `"0x7"` can supply a name. In `Numbers: 7 7` two slots have the same name `7`. The ordinary `(i)name` rule distinguishes occurrences. Their positions `Numbers[0]` and `Numbers[1]` also select them.
 
